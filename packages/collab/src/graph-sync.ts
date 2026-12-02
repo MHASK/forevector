@@ -384,20 +384,36 @@ export function createYjsGraphSync({
    * Removes the layers under the document's root that the room does not hold. A stored document
    * opened in several tabs numbers its layers afresh each time, so its copies of layers the room
    * already has would otherwise sit beside the room's own.
+   *
+   * Forevector: the layers of `keep.pages`, pages of a room not given its document whole that it
+   * holds none of the layers of, stay, and go into the room when `keep.share` says this peer may
+   * write to it: only the file had them.
    */
-  function dropLayersOutsideRoom() {
+  function dropLayersOutsideRoom(keep?: { pages: ReadonlySet<string>; share: boolean }) {
     const graph = getEditor().graph
     const ynodes = getYnodes()
     if (!ynodes) return
     const outside: string[] = []
+    const kept = createLocalEdit()
+    const keepLayer = (id: string) => {
+      kept.changed.add(id)
+      kept.placed.add(id)
+      for (const childId of graph.getNode(id)?.childIds ?? []) keepLayer(childId)
+    }
     const visit = (id: string) => {
       for (const childId of graph.getNode(id)?.childIds ?? []) {
         if (ynodes.has(childId)) visit(childId)
+        else if (keep?.pages.has(id)) keepLayer(childId)
         else outside.push(childId)
       }
     }
     visit(graph.rootId)
     for (const id of outside) graph.deleteNode(id)
+    // Written as the edits made before the room's root was known are, which places them under it.
+    if (keep?.share && !isLocalEditEmpty(kept)) {
+      mergeLocalEdit(heldBack, kept)
+      syncHeldBackEdits()
+    }
     // The page the tab was on may have been the file's own; it moves to one of the room's.
     if (outside.length > 0) onApplied?.()
   }

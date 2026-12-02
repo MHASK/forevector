@@ -2,6 +2,7 @@ import { shallowReactive } from 'vue'
 
 import type { RoomEditor } from '@open-pencil/collab'
 import { createDefaultEditorState, createEditor, type Editor } from '@open-pencil/core'
+import { populateWholeFigDocument } from '@open-pencil/core/io/formats/fig'
 import { SceneGraph } from '@open-pencil/scene-graph'
 import { createShaderRasterizer } from '@open-pencil/vue/canvas/surface'
 
@@ -45,6 +46,10 @@ export function embedRoomEditor(editor: Editor): RoomEditor {
     setDocumentName: (name) => {
       editor.state.documentName = name
     },
-    onDocumentRenamed: () => () => undefined
+    onDocumentRenamed: () => () => undefined,
+    // Forevector: the shared document loads whole before its room's layers reach it.
+    loadWholeDocument: () => {
+      populateWholeFigDocument(editor.graph)
+    }
   }
 }

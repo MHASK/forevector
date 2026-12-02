@@ -133,6 +133,26 @@ export function populateFigInternalPages(graph: SceneGraph): boolean {
 }
 
 /**
+ * Forevector: load every page the reader has not, internal ones included, into the document's own
+ * graph, and release the reader. A document whose layers also come from elsewhere, as a room's
+ * do, must not load a page later: its records would land beside the layers the room already gave
+ * those GUIDs, under new IDs, and bring back the ones the room removed.
+ */
+export function populateWholeFigDocument(graph: SceneGraph): boolean {
+  const state = states.get(graph)
+  if (!state || state.complete) return false
+  const session = liveReaderSession(graph, state)
+  let changed = false
+  for (const page of session.pages) {
+    if (session.loadedPageIds.has(page.id)) continue
+    graph.applyImportedStateDuring(() => session.loadPage(page.id))
+    changed = true
+  }
+  releaseLoadedReader(state)
+  return changed
+}
+
+/**
  * Whether a save still has pages to read from the archive, which it reads into a copy of the
  * document: a population worker still fills the graph, or a page is not loaded yet.
  */

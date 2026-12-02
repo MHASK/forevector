@@ -18,6 +18,8 @@ export {
   pendingReaderPageOfNode as pendingFigPageOfNode,
   populateFigPage,
   populateAllFigPages,
+  // Forevector: a document that follows a room loads whole before the room's layers reach it.
+  populateWholeFigDocument,
   readerDiagnostics
 } from '#core/kiwi/fig/session/document-state'
 export { buildFontDigestMap } from '#core/kiwi/fig/node-change/font/digests'

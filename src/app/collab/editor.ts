@@ -1,4 +1,5 @@
 import type { RoomEditor } from '@open-pencil/collab'
+import { populateWholeFigDocument } from '@open-pencil/core/io/formats/fig'
 
 import type { EditorStore } from '@/app/editor/active-store'
 
@@ -24,6 +25,10 @@ export function collabEditor(store: EditorStore): RoomEditor {
     setDocumentName: (name) => {
       store.state.documentName = name
     },
-    onDocumentRenamed: (handler) => store.onDocumentRenamed(handler).off
+    onDocumentRenamed: (handler) => store.onDocumentRenamed(handler).off,
+    // Forevector: a stored document loads whole before its room's layers reach it.
+    loadWholeDocument: () => {
+      populateWholeFigDocument(store.graph)
+    }
   }
 }

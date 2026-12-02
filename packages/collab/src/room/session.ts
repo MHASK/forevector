@@ -19,6 +19,7 @@ import { bindVariableSync } from '../variables'
 import { connectCollabRoom, type CollabRoomConnection } from './connection'
 import { bindRoomImages, type RoomImageStore } from './images'
 import type { JoinCollabRoom } from './transport'
+import { holdsWholeDocument, markWholeDocument, pagesWithoutRoomLayers } from './whole-document'
 
 /**
  * What a room needs of the editor that shows its document, beyond what keeps the graph in step:
@@ -36,6 +37,12 @@ export interface RoomEditor extends CollabEditor {
   setDocumentName(name: string): void
   /** Calls back with each name the person gives the document; returns the unsubscribe. */
   onDocumentRenamed(handler: (name: string) => void): () => void
+  /**
+   * Forevector: loads every page of a document opened from a file that has not loaded yet. A page
+   * loaded once the room's layers are in the graph would bring the file's copies of them beside
+   * the room's, and back the ones the room removed; a share without them leaves them out.
+   */
+  loadWholeDocument?(): void
 }
 
 /** This device's saved copy of a room, so it opens before anyone else is online. */
@@ -194,6 +201,21 @@ export function openCollabRoom({
   /** Whether an editor that holds a stored document has given way to the room's copy of it. */
   let followsRoom = false
   let disposed = false
+  // Forevector: whether the editor's document is whole, so no page of it loads from its file later.
+  let loadedWhole = false
+
+  /** Loads the editor's whole document once, as no edit, before the room's layers reach it. */
+  function loadWholeDocument() {
+    if (loadedWhole || !editor.loadWholeDocument) return
+    loadedWhole = true
+    const suppressed = suppressGraphSync
+    suppressGraphSync = true
+    try {
+      editor.loadWholeDocument()
+    } finally {
+      suppressGraphSync = suppressed
+    }
+  }
 
   const sync = createYjsGraphSync({
     getEditor: () => editor,
@@ -215,14 +237,23 @@ export function openCollabRoom({
     // The room's document is what a stored document's editor shows once the room holds it.
     if (holdsDocument && hasDocument && rootId !== undefined && !followsRoom) {
       followsRoom = true
+      // Forevector: the file's layers keep their records' IDs, which are the room's for them.
+      loadWholeDocument()
+      const share = loadedWhole && !editor.isReadOnly()
       suppressGraphSync = true
       try {
         // What the person drew while the room loaded is theirs; the rest is the file's copy.
         sync.syncHeldBackEdits()
-        adopt(sync.dropLayersOutsideRoom)
+        // Forevector: a room not given the document whole keeps the pages only the file has.
+        const pages =
+          loadedWhole && !holdsWholeDocument(meta)
+            ? pagesWithoutRoomLayers(editor.graph, ynodes)
+            : new Set<string>()
+        adopt(() => sync.dropLayersOutsideRoom({ pages, share }))
       } finally {
         suppressGraphSync = false
       }
+      if (share) markWholeDocument(meta)
     }
     if (hasDocument) documentSync.follow()
     // Newcomers wait for someone who has the file, so peers say whether they do.
@@ -244,6 +275,8 @@ export function openCollabRoom({
       suppressGraphSync = value
     },
     applyYjsToGraph: (events) => {
+      // Forevector: before the room's layers, which the file's would otherwise land beside.
+      if (holdsDocument) loadWholeDocument()
       adopt(() => sync.applyYjsToGraph(events))
       refreshDocument()
     }
@@ -302,11 +335,14 @@ export function openCollabRoom({
       return () => presenceHandlers.delete(handler)
     },
     shareDocument() {
+      // Forevector: every page goes into the room, not only those the editor had loaded.
+      loadWholeDocument()
       // Before the root is claimed, which makes the editor follow the room's document data.
       documentSync.share()
       sync.syncAllNodesToYjs()
       variableSync.share()
       writeRoomName(meta, editor.documentName)
+      if (loadedWhole) markWholeDocument(meta)
       refreshDocument()
     },
     roomHasDocument: () => readRoot(meta) !== undefined,
