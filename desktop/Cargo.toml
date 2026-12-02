@@ -14,7 +14,8 @@ native-test = ["dep:tauri-plugin-wdio-webdriver"]
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [[bin]]
-name = "OpenPencil"
+# Forevector: the executable people see in Activity Monitor and crash reports.
+name = "Forevector"
 path = "src/main.rs"
 
 [lib]
