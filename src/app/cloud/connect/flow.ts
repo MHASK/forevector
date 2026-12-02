@@ -10,7 +10,12 @@ import {
 } from '@open-pencil/cloud/client'
 import type { CloudDiscovery } from '@open-pencil/cloud/contract'
 
-import { FOREVECTOR_SELF_HOSTED_ONLY, IS_TAURI, OFFICIAL_CLOUD_URL } from '@/constants'
+import {
+  FOREVECTOR_SELF_HOSTED_ONLY,
+  FOREVECTOR_TEAM_SERVER_URL,
+  IS_TAURI,
+  OFFICIAL_CLOUD_URL
+} from '@/constants'
 
 import { normalizeCloudServerURL } from '../servers/address'
 import { addCloudServer, findCloudServer, type CloudServer } from '../servers/store'
@@ -38,7 +43,8 @@ export const cloudConnectKind = ref<CloudServer['kind']>(
 )
 /** Whether the dialog asks which server to use; Settings already asked when it names one. */
 export const cloudConnectChoosing = ref(true)
-export const cloudConnectAddress = ref('')
+// Forevector: a team's build fills in its server.
+export const cloudConnectAddress = ref(FOREVECTOR_TEAM_SERVER_URL)
 export const cloudConnectError = ref<CloudConnectError | null>(null)
 /** Why the email form's last attempt failed. */
 export const cloudConnectFailure = ref<CloudAuthFailure | null>(null)
@@ -134,7 +140,7 @@ export function openCloudConnect(options: { kind?: CloudServer['kind']; serverId
   const kind = FOREVECTOR_SELF_HOSTED_ONLY ? 'self-hosted' : options.kind
   cloudConnectChoosing.value = !kind
   cloudConnectKind.value = kind ?? 'official'
-  cloudConnectAddress.value = ''
+  cloudConnectAddress.value = FOREVECTOR_TEAM_SERVER_URL
   if (kind === 'official') {
     void check(OFFICIAL_CLOUD_URL, 'official')
     return

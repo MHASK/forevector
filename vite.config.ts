@@ -59,6 +59,8 @@ export default defineConfig(async ({ command, mode }) => {
       __OPENPENCIL_OFFICIAL_CLOUD_URL__: JSON.stringify(
         env.VITE_OPENPENCIL_OFFICIAL_CLOUD_URL ?? null
       ),
+      // Forevector: a team's build names its server, so connecting starts on that address.
+      __FOREVECTOR_TEAM_SERVER_URL__: JSON.stringify(env.VITE_FOREVECTOR_TEAM_SERVER_URL ?? null),
       __OPENPENCIL_LOCAL_AUTOMATION_TOKEN__: JSON.stringify(
         automation ? localAutomationToken(command) : null
       ),

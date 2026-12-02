@@ -97,6 +97,10 @@ export const OFFICIAL_CLOUD_URL =
  */
 export const FOREVECTOR_SELF_HOSTED_ONLY = true
 
+/** The team server this build connects to first, such as a company's own; empty when unset. */
+export const FOREVECTOR_TEAM_SERVER_URL =
+  (typeof __FOREVECTOR_TEAM_SERVER_URL__ === 'string' && __FOREVECTOR_TEAM_SERVER_URL__) || ''
+
 export const IS_CLOUD_SITE =
   typeof __OPENPENCIL_CLOUD_SITE__ === 'boolean' && __OPENPENCIL_CLOUD_SITE__
 /** Where the desktop app's installers are published. */

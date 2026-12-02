@@ -8,10 +8,6 @@
         "accelerator": "CmdOrCtrl+N"
       },
       {
-        "id": "new-board",
-        "label": "New Board"
-      },
-      {
         "id": "new-tab",
         "label": "New Tab",
         "accelerator": "CmdOrCtrl+T"
@@ -32,6 +28,7 @@
       {
         "id": "place",
         "label": "Place…",
+        "accelerator": "CmdOrCtrl+Shift+K",
         "feature": "document"
       },
       {
@@ -530,8 +527,7 @@
       },
       {
         "id": "selection.createComponentSet",
-        "label": "Create Component Set",
-        "accelerator": "CmdOrCtrl+Shift+K"
+        "label": "Create Component Set"
       },
       {
         "id": "selection.createInstance",
@@ -733,11 +729,13 @@
     "items": [
       {
         "id": "help-docs",
-        "label": "OpenPencil Documentation"
+        "label": "Forevector Documentation",
+        "feature": "docs"
       },
       {
         "id": "help-shortcuts",
-        "label": "Keyboard Shortcuts"
+        "label": "Keyboard Shortcuts",
+        "feature": "docs"
       },
       {
         "id": "help-whats-new",
@@ -772,11 +770,11 @@
       },
       {
         "id": "help-github",
-        "label": "OpenPencil on GitHub"
+        "label": "Forevector on GitHub"
       },
       {
         "id": "support-openpencil",
-        "label": "Support OpenPencil…",
+        "label": "Support Forevector…",
         "feature": "donation"
       }
     ]

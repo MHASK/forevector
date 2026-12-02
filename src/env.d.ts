@@ -14,6 +14,8 @@ declare const __OPENPENCIL_CLOUD__: boolean
 declare const __OPENPENCIL_CLOUD_SITE__: boolean
 /** `VITE_OPENPENCIL_OFFICIAL_CLOUD_URL`: the official Cloud server an official deployment's build names. */
 declare const __OPENPENCIL_OFFICIAL_CLOUD_URL__: string | null
+/** Forevector: the team server a build connects to first, from VITE_FOREVECTOR_TEAM_SERVER_URL. */
+declare const __FOREVECTOR_TEAM_SERVER_URL__: string | null
 /** The donation page `.github/FUNDING.yml` names first, or `null` when the build has none. */
 declare const __OPENPENCIL_DONATION_URL__: string | null
 declare const __OPENPENCIL_LOCAL_AUTOMATION_TOKEN__: string | null
