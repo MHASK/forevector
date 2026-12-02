@@ -1,0 +1,124 @@
+# The Forevector team server's settings, for compose.yml. start.mjs fills in ${NAME} from the
+# server's environment (set them in .env) and keeps a block between "# @if NAME" and "# @end" only
+# when NAME is set. Every setting is explained in ../openpencil-cloud.example.toml.
+schema_version = 2
+
+[deployment]
+mode = "self-hosted"
+public_url = "${FOREVECTOR_PUBLIC_URL}"
+indexing = "deny"
+local_editor = true
+
+[deployment.branding]
+name = "Forevector"
+
+[database]
+
+# "approval": new accounts wait until an administrator approves them; "open": anyone who reaches
+# the server may sign up; "closed": nobody new. The first administrator is made with
+#   docker compose exec server node admin.mjs grant you@example.com
+[authentication.enrollment]
+mode = "${FOREVECTOR_ENROLLMENT}"
+notification_emails = []
+
+[authentication.email_password]
+enabled = ${FOREVECTOR_EMAIL_PASSWORD}
+sign_up = true
+minimum_password_length = 10
+maximum_password_length = 128
+verification_link_lifetime_minutes = 60
+password_reset_link_lifetime_minutes = 60
+compromised_password_check = false
+
+[authentication.mfa]
+required_for_admins = false
+totp = true
+recovery_codes = true
+trusted_device_lifetime_days = 14
+
+[authentication.passkeys]
+enabled = true
+rp_name = "Forevector"
+
+# Behind a reverse proxy, name the header it sets and its address, so rate limits count people
+# rather than the proxy: headers = ["x-forwarded-for"], addresses = ["172.16.0.0/12"].
+[authentication.trusted_proxies]
+headers = []
+addresses = []
+
+# Google sign-in, on once GOOGLE_CLIENT_ID is set. The client ID and secret come from
+# GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET; the redirect URI to register with Google is
+# <FOREVECTOR_PUBLIC_URL>/api/auth/callback/google.
+# @if GOOGLE_CLIENT_ID
+[authentication.providers.google]
+# @end
+
+[object_storage]
+endpoint = "${FOREVECTOR_STORAGE_URL}"
+region = "garage"
+bucket = "forevector"
+force_path_style = true
+checksum_verification = "metadata"
+maximum_upload_bytes = 1073741824
+
+[collaboration]
+maximum_message_bytes = 1048576
+maximum_connections_per_room = 1000
+
+# Peer-to-peer rooms ("Share live") meet through this server's signalling and relay through the
+# compose file's coturn, with TURN credentials signed by TURN_SECRET that expire.
+[collaboration.peer_to_peer]
+signaling = true
+stun_urls = ["stun:${FOREVECTOR_TURN_HOST}:${FOREVECTOR_TURN_PORT}"]
+turn_urls = [
+  "turn:${FOREVECTOR_TURN_HOST}:${FOREVECTOR_TURN_PORT}?transport=udp",
+  "turn:${FOREVECTOR_TURN_HOST}:${FOREVECTOR_TURN_PORT}?transport=tcp"
+]
+credential_lifetime_minutes = 720
+
+[documents]
+retention_days = 30
+purge_grace_days = 7
+
+[email]
+transport = "smtp"
+from = "${SMTP_FROM}"
+
+# The user and password come from SMTP_USER and SMTP_PASSWORD in .env when the relay needs them.
+[email.smtp]
+host = "${SMTP_HOST}"
+port = ${SMTP_PORT}
+secure = ${SMTP_SECURE}
+
+[workers.email]
+batch_size = 50
+interval_ms = 5000
+lease_ms = 300000
+maximum_attempts = 5
+
+[workers.cleanup]
+enabled = true
+batch_size = 100
+interval_ms = 60000
+lease_ms = 300000
+
+# Free and self-hosted: every account gets everything; storage is capped only by your disks.
+[entitlements]
+source = "static"
+
+[entitlements.documents]
+maximum_file_bytes = 1073741824
+revision_history = true
+
+[entitlements.storage]
+maximum_bytes = 1099511627776
+
+[entitlements.sharing]
+links = true
+guest_view = true
+guest_edit = false
+guest_presence = true
+
+[entitlements.collaboration]
+enabled = true
+maximum_participants = 100

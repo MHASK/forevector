@@ -1,0 +1,196 @@
+# Forevector team server: the editor and API, PostgreSQL, Garage for files, coturn for TURN, and
+# Mailpit to catch email until you point the server at your own SMTP relay.
+#
+#   cp .env.example .env      # then fill in the secrets it lists
+#   docker compose up -d      # builds the server image from this checkout the first time
+#
+# Open FOREVECTOR_PUBLIC_URL (http://localhost:8787 by default). Guide:
+# docs/self-hosting.md at the top of the Forevector repository.
+name: forevector
+
+services:
+  # Holds the address the server and the object store share. Browsers upload straight to object
+  # storage with presigned URLs, so the server must reach storage at the same URL they do:
+  # http://localhost:3900 here, your storage hostname behind a proxy in production.
+  network:
+    image: busybox:1.37
+    command: ['sleep', 'infinity']
+    init: true
+    restart: unless-stopped
+    ports:
+      - '${FOREVECTOR_BIND_ADDRESS:-127.0.0.1}:${FOREVECTOR_HTTP_PORT:-8787}:8787'
+      - '${FOREVECTOR_BIND_ADDRESS:-127.0.0.1}:3900:3900'
+
+  server:
+    image: ${FOREVECTOR_SERVER_IMAGE:-forevector-server:local}
+    build:
+      context: ../../../..
+      dockerfile: packages/cloud/deploy/Dockerfile
+    network_mode: service:network
+    restart: unless-stopped
+    depends_on:
+      network:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+      storage:
+        condition: service_healthy
+      storage-cors:
+        condition: service_completed_successfully
+    # Renders forevector-cloud.toml from the settings below, then starts the server.
+    command: ['node', '/etc/forevector/start.mjs']
+    environment:
+      FOREVECTOR_PUBLIC_URL: ${FOREVECTOR_PUBLIC_URL:-http://localhost:8787}
+      FOREVECTOR_STORAGE_URL: ${FOREVECTOR_STORAGE_URL:-http://localhost:3900}
+      FOREVECTOR_ENROLLMENT: ${FOREVECTOR_ENROLLMENT:-approval}
+      FOREVECTOR_EMAIL_PASSWORD: ${FOREVECTOR_EMAIL_PASSWORD:-true}
+      FOREVECTOR_TURN_HOST: ${FOREVECTOR_TURN_HOST:-localhost}
+      FOREVECTOR_TURN_PORT: ${FOREVECTOR_TURN_PORT:-3478}
+      SMTP_HOST: ${SMTP_HOST:-mailpit}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_FROM: ${SMTP_FROM:-Forevector <forevector@localhost>}
+      DATABASE_URL: postgresql://forevector:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/forevector
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Set BETTER_AUTH_SECRET in .env (openssl rand -hex 32)}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:?Set S3_ACCESS_KEY_ID in .env}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:?Set S3_SECRET_ACCESS_KEY in .env}
+      TURN_SECRET: ${TURN_SECRET:?Set TURN_SECRET in .env (openssl rand -hex 32)}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      OPENPENCIL_CLOUD_SMTP_USER: ${SMTP_USER:-}
+      OPENPENCIL_CLOUD_SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+    volumes:
+      - ./forevector-cloud.toml:/etc/forevector/forevector-cloud.toml:ro
+      - ./start.mjs:/etc/forevector/start.mjs:ro
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8787/ready').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      retries: 6
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: forevector
+      POSTGRES_USER: forevector
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U forevector -d forevector']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - database:/var/lib/postgresql/data
+
+  # Garage, single node, with the bucket and key the server uses made on first start.
+  storage:
+    image: dxflrs/garage:v2.3.0
+    network_mode: service:network
+    restart: unless-stopped
+    depends_on:
+      network:
+        condition: service_started
+    command: ['/garage', 'server', '--single-node', '--default-bucket']
+    environment:
+      GARAGE_RPC_SECRET: ${GARAGE_RPC_SECRET:?Set GARAGE_RPC_SECRET in .env (openssl rand -hex 32)}
+      GARAGE_ADMIN_TOKEN: ${GARAGE_ADMIN_TOKEN:?Set GARAGE_ADMIN_TOKEN in .env (openssl rand -hex 32)}
+      GARAGE_DEFAULT_ACCESS_KEY: ${S3_ACCESS_KEY_ID:?Set S3_ACCESS_KEY_ID in .env}
+      GARAGE_DEFAULT_SECRET_KEY: ${S3_SECRET_ACCESS_KEY:?Set S3_SECRET_ACCESS_KEY in .env}
+      GARAGE_DEFAULT_BUCKET: forevector
+    volumes:
+      - storage-meta:/var/lib/garage/meta
+      - storage-data:/var/lib/garage/data
+      - ./garage.toml:/etc/garage.toml:ro
+    healthcheck:
+      test: ['CMD', '/garage', '-c', '/etc/garage.toml', 'status']
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  # Lets the editor's pages upload to the bucket from FOREVECTOR_PUBLIC_URL. Runs once per start.
+  storage-cors:
+    image: amazon/aws-cli:2.27.49
+    network_mode: service:network
+    depends_on:
+      storage:
+        condition: service_healthy
+    environment:
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:?Set S3_ACCESS_KEY_ID in .env}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:?Set S3_SECRET_ACCESS_KEY in .env}
+      AWS_DEFAULT_REGION: garage
+      ORIGIN: ${FOREVECTOR_PUBLIC_URL:-http://localhost:8787}
+    entrypoint: ['/bin/sh', '-c']
+    # One rule per origin: the server's pages and the desktop app (tauri://localhost on macOS and
+    # Linux, http(s)://tauri.localhost on Windows). Garage joins a matching rule's origins in one
+    # header, which browsers refuse unless it names just one.
+    command:
+      - >-
+        RULE='{"AllowedOrigins":["%s"],"AllowedMethods":["GET","PUT","HEAD"],"AllowedHeaders":["*"],"ExposeHeaders":["ETag"],"MaxAgeSeconds":3600}';
+        RULES=$$(printf "$$RULE," "$${ORIGIN%/}" tauri://localhost http://tauri.localhost https://tauri.localhost);
+        aws --endpoint-url http://127.0.0.1:3900 s3api put-bucket-cors --bucket forevector
+        --cors-configuration "{\"CORSRules\":[$${RULES%,}]}"
+
+  # TURN for peers behind strict NATs, with credentials the server signs (use-auth-secret).
+  # The image's entrypoint expands $VARIABLES in each argument, so the secret stays in the
+  # environment. Relayed media uses the UDP range below; widen it for more people at once.
+  turn:
+    image: coturn/coturn:4.7.0-alpine
+    restart: unless-stopped
+    environment:
+      TURN_SECRET: ${TURN_SECRET:?Set TURN_SECRET in .env (openssl rand -hex 32)}
+      TURN_EXTERNAL_IP: ${FOREVECTOR_TURN_EXTERNAL_IP:-127.0.0.1}
+      TURN_REALM: ${FOREVECTOR_TURN_REALM:-forevector}
+    command:
+      - --log-file=stdout
+      - --listening-port=3478
+      - --min-port=${FOREVECTOR_TURN_MIN_PORT:-49160}
+      - --max-port=${FOREVECTOR_TURN_MAX_PORT:-49200}
+      - --external-ip=$$TURN_EXTERNAL_IP
+      - --realm=$$TURN_REALM
+      - --use-auth-secret
+      - --static-auth-secret=$$TURN_SECRET
+      - --fingerprint
+      - --no-cli
+      - --no-tls
+      - --no-dtls
+      - --no-multicast-peers
+      - --denied-peer-ip=0.0.0.0-0.255.255.255
+      - --denied-peer-ip=169.254.0.0-169.254.255.255
+    # TURN is not proxied: people's devices reach these ports directly, so on a server they are
+    # published on FOREVECTOR_TURN_BIND_ADDRESS (0.0.0.0) even while HTTP stays behind a proxy.
+    ports:
+      - '${FOREVECTOR_TURN_BIND_ADDRESS:-127.0.0.1}:${FOREVECTOR_TURN_PORT:-3478}:3478/udp'
+      - '${FOREVECTOR_TURN_BIND_ADDRESS:-127.0.0.1}:${FOREVECTOR_TURN_PORT:-3478}:3478/tcp'
+      - '${FOREVECTOR_TURN_BIND_ADDRESS:-127.0.0.1}:${FOREVECTOR_TURN_MIN_PORT:-49160}-${FOREVECTOR_TURN_MAX_PORT:-49200}:${FOREVECTOR_TURN_MIN_PORT:-49160}-${FOREVECTOR_TURN_MAX_PORT:-49200}/udp'
+    healthcheck:
+      test: ['CMD', 'turnutils_stunclient', '-p', '3478', '127.0.0.1']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Catches every email the server sends (sign-up confirmations, invitations) at
+  # http://localhost:8025 until SMTP_HOST names your own relay.
+  mailpit:
+    image: axllent/mailpit:v1.31.0
+    restart: unless-stopped
+    environment:
+      MP_DATABASE: /data/mailpit.db
+      MP_DISABLE_VERSION_CHECK: 'true'
+      MP_SMTP_DISABLE_RDNS: 'true'
+      MP_MAX_MESSAGES: 500
+    ports:
+      - '127.0.0.1:${FOREVECTOR_MAIL_PORT:-8025}:8025'
+    volumes:
+      - mail:/data
+
+volumes:
+  database:
+  storage-meta:
+  storage-data:
+  mail:

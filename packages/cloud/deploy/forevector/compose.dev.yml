@@ -1,0 +1,112 @@
+# Forevector: the services a team server needs while you develop it, with the server itself run
+# from source by dev.ts (so a code change restarts it) rather than from an image.
+#
+#   bun packages/cloud/deploy/forevector/dev.ts up     # services, then the server and its pages
+#   bun packages/cloud/deploy/forevector/dev.ts down   # stops the services; their data is kept
+#
+# Everything listens on 127.0.0.1 only. dev.ts passes the secrets, which it keeps in
+# packages/cloud/deploy/generated/ (ignored by git).
+name: forevector-dev
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: forevector
+      POSTGRES_USER: forevector
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?dev.ts sets POSTGRES_PASSWORD}
+    ports:
+      - '127.0.0.1:${FOREVECTOR_DEV_POSTGRES_PORT:-54330}:5432'
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U forevector -d forevector']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - database:/var/lib/postgresql/data
+
+  # Garage, single node, with the bucket and key the server uses made on first start. Browsers
+  # upload to it straight from the editor with presigned URLs, so it is published as is.
+  storage:
+    image: dxflrs/garage:v2.3.0
+    command: ['/garage', 'server', '--single-node', '--default-bucket']
+    environment:
+      GARAGE_RPC_SECRET: ${GARAGE_RPC_SECRET:?dev.ts sets GARAGE_RPC_SECRET}
+      GARAGE_ADMIN_TOKEN: ${GARAGE_ADMIN_TOKEN:?dev.ts sets GARAGE_ADMIN_TOKEN}
+      GARAGE_DEFAULT_ACCESS_KEY: ${S3_ACCESS_KEY_ID:?dev.ts sets S3_ACCESS_KEY_ID}
+      GARAGE_DEFAULT_SECRET_KEY: ${S3_SECRET_ACCESS_KEY:?dev.ts sets S3_SECRET_ACCESS_KEY}
+      GARAGE_DEFAULT_BUCKET: forevector
+    ports:
+      - '127.0.0.1:${FOREVECTOR_DEV_STORAGE_PORT:-3900}:3900'
+    volumes:
+      - storage-meta:/var/lib/garage/meta
+      - storage-data:/var/lib/garage/data
+      - ./garage.toml:/etc/garage.toml:ro
+    healthcheck:
+      test: ['CMD', '/garage', '-c', '/etc/garage.toml', 'status']
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  # Lets the editor's development server and the team server's own pages upload to the bucket.
+  storage-cors:
+    image: amazon/aws-cli:2.27.49
+    depends_on:
+      storage:
+        condition: service_healthy
+    environment:
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:?dev.ts sets S3_ACCESS_KEY_ID}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:?dev.ts sets S3_SECRET_ACCESS_KEY}
+      AWS_DEFAULT_REGION: garage
+      # One rule per origin (dev.ts `storageCORS`): Garage joins a matching rule's origins in one
+      # header, which browsers refuse unless it names just one.
+      CORS: ${FOREVECTOR_DEV_CORS:?dev.ts sets FOREVECTOR_DEV_CORS}
+    entrypoint: ['/bin/sh', '-c']
+    command:
+      - >-
+        aws --endpoint-url http://storage:3900 s3api put-bucket-cors --bucket forevector
+        --cors-configuration "$${CORS}"
+
+  # STUN and TURN for peer-to-peer rooms, with credentials the server signs (use-auth-secret).
+  turn:
+    image: coturn/coturn:4.7.0-alpine
+    environment:
+      TURN_SECRET: ${TURN_SECRET:?dev.ts sets TURN_SECRET}
+    command:
+      - --log-file=stdout
+      - --listening-port=3478
+      - --min-port=49160
+      - --max-port=49170
+      - --external-ip=127.0.0.1
+      - --realm=forevector
+      - --use-auth-secret
+      - --static-auth-secret=$$TURN_SECRET
+      - --fingerprint
+      - --no-cli
+      - --no-tls
+      - --no-dtls
+      - --no-multicast-peers
+    ports:
+      - '127.0.0.1:${FOREVECTOR_DEV_TURN_PORT:-3478}:3478/udp'
+      - '127.0.0.1:${FOREVECTOR_DEV_TURN_PORT:-3478}:3478/tcp'
+      - '127.0.0.1:49160-49170:49160-49170/udp'
+
+  # Catches every email the server sends (sign-up confirmations, invitations).
+  mailpit:
+    image: axllent/mailpit:v1.31.0
+    environment:
+      MP_DATABASE: /data/mailpit.db
+      MP_DISABLE_VERSION_CHECK: 'true'
+      MP_SMTP_DISABLE_RDNS: 'true'
+      MP_MAX_MESSAGES: 500
+    ports:
+      - '127.0.0.1:${FOREVECTOR_DEV_MAIL_PORT:-8025}:8025'
+      - '127.0.0.1:${FOREVECTOR_DEV_SMTP_PORT:-1025}:1025'
+    volumes:
+      - mail:/data
+
+volumes:
+  database:
+  storage-meta:
+  storage-data:
+  mail:

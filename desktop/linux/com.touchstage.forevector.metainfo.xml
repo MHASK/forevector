@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Forevector: the store text every Linux package reads: the .deb and .rpm install it. -->
+<component type="desktop-application">
+  <id>com.touchstage.forevector</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Forevector</name>
+  <summary>Open-source design editor for teams that host their own server</summary>
+  <!-- One line per paragraph: stores keep line breaks inside a paragraph. -->
+  <description>
+    <p>Forevector is a free, open-source design editor for interfaces, with components, variables, auto layout, and prototypes.</p>
+    <p>Teams run their own server for shared files, version history, and live collaboration, so their work never passes through anyone else's servers. Files on your computer stay there unless you share them.</p>
+  </description>
+  <launchable type="desktop-id">Forevector.desktop</launchable>
+  <icon type="stock">Forevector</icon>
+  <categories>
+    <category>Graphics</category>
+  </categories>
+  <keywords>
+    <keyword>design</keyword>
+    <keyword>interface</keyword>
+    <keyword>prototype</keyword>
+    <keyword>collaboration</keyword>
+  </keywords>
+  <provides>
+    <mediatype>application/x-pencil-pen</mediatype>
+  </provides>
+  <!-- People in a shared file can talk in an unmoderated voice call. -->
+  <content_rating type="oars-1.1">
+    <content_attribute id="social-audio">intense</content_attribute>
+  </content_rating>
+</component>

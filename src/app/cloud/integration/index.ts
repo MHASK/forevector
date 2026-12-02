@@ -1,0 +1,118 @@
+import { provideTeamPeerToPeer } from '@/app/collab/transport/team-server'
+import { useLibraryService } from '@/app/libraries/service'
+
+import { watchCloudComments } from '../comments/sync'
+import { watchCloudDocumentNotices } from '../documents/notifications'
+/**
+ * Everything the rest of the app uses from Cloud. A build with `VITE_OPENPENCIL_CLOUD=off`
+ * resolves this module to `./off`, which offers the same names and does nothing, so Cloud's code
+ * stays out of that build; app code outside Cloud's folders imports Cloud only from here.
+ */
+import type { SaveToCloud } from '../drafts/save'
+import { communityLibraryCatalog, followWorkspaceLibraries } from '../libraries'
+import type { HandleAutomationRequest } from '../pairing/run'
+import { watchCloudRooms } from '../rooms/live'
+import { cloudPeerToPeerConfig } from '../rooms/peer-to-peer'
+import { watchCloudAccountSwitches } from '../sessions/forget'
+import { startCloudSessions } from '../sessions/startup'
+
+export {
+  cloudAIAvailable,
+  cloudAIIdentity,
+  cloudAIClient,
+  cloudAIWorkspaces,
+  firstCloudAIWorkspace,
+  cloudBillingURL,
+  cloudMonthlyAllowance,
+  cloudOwnsWorkspace,
+  renewCloudAIToken,
+  type CloudAIWorkspace
+} from '../ai/access'
+export { fetchOfficialTour } from '../community/tour'
+export { cloudDocumentAddress } from '../documents/link'
+export { isCloudBinding } from '../documents/status'
+export { followWorkspaceLibraries, workspaceLibraryCatalog } from '../libraries'
+export { saveDocument } from '../drafts/save'
+export { openCloudShare } from '../sharing/dialog'
+export { cloudSaveDestinations, cloudUploadFailure, signInToSaveTo } from '../documents/save'
+export { useHomeCloud } from '../home'
+// Forevector: a new document on Home lands in the project Home shows.
+export { createInHomeScope as createCloudDocument } from '../teams/structure'
+// Forevector: an imported document lands in the project Home shows.
+export { fileInHomeProject } from '../teams/structure'
+export { pairedWithAgent } from '../pairing/stored'
+export { officialCloudSignedIn } from '../servers/official'
+export { openingCloudLink } from '../sessions/startup'
+export { CLOUD_STORAGE_PROVIDER_ID } from '../sessions/token'
+// Forevector: what the person starred on a team server, for Home's Starred list.
+export {
+  cloudStarredChanged,
+  listCloudStarred,
+  listWorkspaceLibraries,
+  openCloudStarred,
+  starCloud,
+  unstarCloud
+} from '../teams/starred'
+// Forevector: canvas projects stored on a team server, their links and live rooms.
+export type { CanvasFolder } from '../canvas/bundle'
+export { cloudCanvasDestinations, type CloudCanvasDestination } from '../canvas/destinations'
+export {
+  cloudCanvasFailureOf,
+  createCloudCanvas,
+  openCloudCanvasLink,
+  saveCloudCanvasDocument,
+  type CloudCanvasFailure,
+  type CloudCanvasRef,
+  type OpenedCloudCanvas
+} from '../canvas/documents'
+export { cloudCanvasLinkOf, cloudCanvasURL, type CloudCanvasLink } from '../canvas/link'
+export { cloudCanvasRoom, type CloudCanvasRoom, type CloudCanvasRoomEvents } from '../canvas/rooms'
+export {
+  isVersionHistoryOpen,
+  openVersionDialog,
+  openVersionHistory,
+  shownEditorStore,
+  versionPreviewKey
+} from '../versions/history'
+
+/**
+ * Forevector: what the canvas, which runs without the editor, needs of Cloud: live rooms that
+ * meet through the signed-in team server's signalling and TURN. Returns what stops it.
+ */
+export function startCanvasCloud(): () => void {
+  return provideTeamPeerToPeer(async () => (await cloudPeerToPeerConfig())?.config ?? null)
+}
+
+/** This build has Cloud; whether it shows depends on the server's listing or a preview. */
+export const CLOUD_INCLUDED: boolean = true
+
+/**
+ * Starts Cloud sign-ins, links, live rooms, comments, document notifications, forgetting an
+ * account another replaced, and the community gallery's libraries; returns what stops their
+ * watchers.
+ */
+export function startCloud(options: {
+  leaveLinkAddress(): Promise<unknown>
+  saveTo: SaveToCloud
+  handleAutomationRequest: HandleAutomationRequest
+}): () => void {
+  const stopRooms = watchCloudRooms()
+  const stopComments = watchCloudComments()
+  const stopAccountSwitches = watchCloudAccountSwitches()
+  const stopNotices = watchCloudDocumentNotices()
+  const libraries = useLibraryService()
+  libraries.followWorkspacesWith(followWorkspaceLibraries)
+  libraries.useCommunityCatalog(communityLibraryCatalog())
+  void startCloudSessions(options)
+  // Forevector: live-sharing rooms meet through the signed-in team server's signaling and TURN.
+  const stopPeerToPeer = provideTeamPeerToPeer(
+    async () => (await cloudPeerToPeerConfig())?.config ?? null
+  )
+  return () => {
+    stopPeerToPeer()
+    stopRooms()
+    stopComments()
+    stopAccountSwitches()
+    stopNotices()
+  }
+}
