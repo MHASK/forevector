@@ -1,10 +1,9 @@
 name: Build
 
 on:
-  # Tonight's nightly of master, skipped when master has not moved since the last one
-  # (tools/release/release-packages/src/nightly).
-  schedule:
-    - cron: '17 3 * * *'
+  # Forevector: releases are built, notarized and published from a Mac with `bun run release:mac`
+  # (tools/release/release-packages/README.md), so this pipeline neither runs nightly nor on a tag:
+  # a release tag would start it against GitHub secrets this repository does not have.
   workflow_dispatch:
     inputs:
       tag:
@@ -15,9 +14,6 @@ on:
         description: Build a nightly of master instead of a release.
         type: boolean
         default: false
-  push:
-    tags:
-      - 'v*'
 
 permissions:
   contents: read

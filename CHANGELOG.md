@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## 0.18.0-beta.2 — 2026-12-03
+
+The first Forevector desktop release. Install it from the disk image once; after that the app updates itself from this repository's releases.
+
+### Added
+
+- The macOS app looks for a new release shortly after it opens, and when you choose Help → Check for Updates…. It shows the release notes, downloads the update, and installs it when you restart. It installs only updates signed with the Forevector release key, and you can turn the launch check off in Settings → General.
+- A team's build starts Connect to server on its team's address, `https://design.naridon.com` for this one.
+
+### Fixed
+
+- Joining a shared file no longer duplicates its layers: the app loads the whole stored file before it syncs with the room.
+- Activity Monitor and crash reports name the app's process Forevector.
+
 ## 0.18.0-beta.1 — 2026-12-01
 
 This is a pre-release that lists changes since 0.17.0: npm packages are published under the `next` tag, and installed apps on the stable release do not update to it. Linux package managers see `0.18.0-beta.1` as newer than `0.18.0`, so `.deb` and `.rpm` users should remove the beta before installing the final 0.18.0.
