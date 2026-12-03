@@ -57,6 +57,12 @@ if (options.publish && (options['skip-notarize'] || options['allow-dirty'])) {
 }
 
 const NOTARY_TIMEOUT_MS = 60 * 60_000
+/**
+ * The frontend as `bun run build` makes it, without its lint pass: lint is CI's check on changes,
+ * not a step of making the app, and a release must not wait on it.
+ */
+const FRONTEND_BUILD =
+  'bun run generate:icons --target desktop && bun run generate:tauri-menu && bun run build:packages && bunx vite build'
 const BUILD_TIMEOUT_MS = 90 * 60_000
 const UPLOAD_TIMEOUT_MS = 30 * 60_000
 
@@ -231,16 +237,29 @@ await rm(out, { recursive: true, force: true })
 await mkdir(out, { recursive: true })
 
 step(`Building ${productName} ${version} (${target}) from ${commit.slice(0, 12)}`)
-await run('bun', ['tauri', 'build', '--target', target, '--bundles', 'app,dmg'], {
-  output: 'inherit',
-  timeoutMs: BUILD_TIMEOUT_MS,
-  env: environment({
-    APPLE_SIGNING_IDENTITY: identity,
-    FOREVECTOR_UPDATER_FEED: feed,
-    FOREVECTOR_UPDATER_PUBKEY: publicKeyText,
-    VITE_FOREVECTOR_TEAM_SERVER_URL: config.teamServer
-  })
-})
+await run(
+  'bun',
+  [
+    'tauri',
+    'build',
+    '--target',
+    target,
+    '--bundles',
+    'app,dmg',
+    '--config',
+    JSON.stringify({ build: { beforeBuildCommand: FRONTEND_BUILD } })
+  ],
+  {
+    output: 'inherit',
+    timeoutMs: BUILD_TIMEOUT_MS,
+    env: environment({
+      APPLE_SIGNING_IDENTITY: identity,
+      FOREVECTOR_UPDATER_FEED: feed,
+      FOREVECTOR_UPDATER_PUBKEY: publicKeyText,
+      VITE_FOREVECTOR_TEAM_SERVER_URL: config.teamServer
+    })
+  }
+)
 await run('codesign', ['--verify', '--deep', '--strict', app])
 // A build without its feed would never update again, whatever later releases fix.
 const binary = await readFile(join(app, 'Contents', 'MacOS', productName))

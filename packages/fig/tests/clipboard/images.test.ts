@@ -9,7 +9,7 @@ describe('clipboardImages', () => {
   it('returns the images a copy embedded, under the names its paints use', () => {
     const bytes = new Uint8Array([137, 80, 78, 71, 1, 2, 3, 4])
     const hash = computeImageHash(bytes)
-    const changes = [
+    const changes: NodeChange[] = [
       {
         guid: { sessionID: 0, localID: 10 },
         type: 'RECTANGLE',
@@ -18,7 +18,7 @@ describe('clipboardImages', () => {
           { type: 'IMAGE', image: { hash } }
         ]
       }
-    ] as unknown as NodeChange[]
+    ]
     const blobs: Uint8Array[] = []
     embedClipboardImages(changes, blobs, new Map([[hash, bytes]]))
 
@@ -27,13 +27,13 @@ describe('clipboardImages', () => {
   })
 
   it('skips references without a blob', () => {
-    const changes = [
+    const changes: NodeChange[] = [
       {
         guid: { sessionID: 0, localID: 10 },
         type: 'RECTANGLE',
         fillPaints: [{ type: 'IMAGE', image: { hash: 'ab' } }]
       }
-    ] as unknown as NodeChange[]
+    ]
     expect(clipboardImages(changes, []).size).toBe(0)
   })
 })

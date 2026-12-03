@@ -43,7 +43,7 @@ writeFileSync(RENDERED, render(readFileSync(TEMPLATE, 'utf8'), process.env), { m
 // compose.yml passes every optional setting, empty when .env leaves it out; the server reads an
 // empty value as one that was given, so those are taken away.
 for (const [name, value] of Object.entries(process.env)) {
-  if (value === '') delete process.env[name]
+  if (value === '') Reflect.deleteProperty(process.env, name)
 }
 process.env.OPENPENCIL_CLOUD_CONFIG = RENDERED
 await import('/app/server.mjs')
