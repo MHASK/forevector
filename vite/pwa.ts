@@ -30,8 +30,8 @@ export function openPencilPwaPlugin() {
       globIgnores: ['assets/shiki/**']
     },
     manifest: {
-      name: 'Forevector',
-      short_name: 'Forevector',
+      name: 'Tomadora',
+      short_name: 'Tomadora',
       description: 'Self-hosted design editor for teams that create with AI',
       display: 'standalone',
       orientation: 'any',

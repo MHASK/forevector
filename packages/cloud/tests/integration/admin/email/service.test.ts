@@ -111,7 +111,7 @@ describe('admin email regeneration', () => {
       await email.deliverPending({ batchSize: 10, leaseDurationMs: 60_000 })
       expect(sent).toHaveLength(1)
       // Forevector: the product's name, as the brand rename wrote it.
-      expect(sent[0]?.subject).toBe('Your Forevector Cloud access is ready')
+      expect(sent[0]?.subject).toBe('Your Tomadora Cloud access is ready')
       expect(sent[0]?.text).toContain(CLOUD_LINKS.publicURL)
       expect(sent[0]?.text).not.toContain('/auth/sign-in')
     } finally {

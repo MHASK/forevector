@@ -123,7 +123,7 @@ export async function recentFolderHandle(id: string): Promise<FileSystemDirector
   const root = await (await handles.open()).get('handles', id)
   if (!root) throw new Error('This folder is no longer known here. Open it again.')
   if (!(await handleAccess(root)))
-    throw new Error('Forevector needs access to this folder to open it.')
+    throw new Error('Tomadora needs access to this folder to open it.')
   return root
 }
 

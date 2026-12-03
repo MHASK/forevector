@@ -571,7 +571,7 @@ const sharingNote = computed(() => {
             </MetricsCard>
             <MetricsCard
               heading="Cloud"
-              note="Counts from Forevector Cloud per finished day. Active accounts signed in or saved a revision; editing in a shared room alone is not counted."
+              note="Counts from Tomadora Cloud per finished day. Active accounts signed in or saved a revision; editing in a shared room alone is not counted."
             >
               <template v-if="cloud?.totals" #aside>
                 {{ formatCount(cloud.totals.documents) }} documents ·

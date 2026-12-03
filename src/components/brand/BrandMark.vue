@@ -32,7 +32,7 @@ const source = computed(() => {
   <img
     :src="source"
     :class="brandMark({ class: className })"
-    :alt="decorative ? '' : 'Forevector'"
+    :alt="decorative ? '' : 'Tomadora'"
     width="16"
     height="16"
   />

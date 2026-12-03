@@ -729,7 +729,7 @@
     "items": [
       {
         "id": "help-docs",
-        "label": "Forevector Documentation",
+        "label": "Tomadora Documentation",
         "feature": "docs"
       },
       {
@@ -770,11 +770,11 @@
       },
       {
         "id": "help-github",
-        "label": "Forevector on GitHub"
+        "label": "Tomadora on GitHub"
       },
       {
         "id": "support-openpencil",
-        "label": "Support Forevector…",
+        "label": "Support Tomadora…",
         "feature": "donation"
       }
     ]

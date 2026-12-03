@@ -124,7 +124,7 @@ export function brandGuide(kit: BrandKit, variables: ResolvedToken[] = []): stri
     GUIDE_START,
     `# ${name}: brand and design system`,
     '',
-    'Written by Forevector from `brand.json`; edit the brand there and this block is rewritten. Every agent working in this folder follows it.',
+    'Written by Tomadora from `brand.json`; edit the brand there and this block is rewritten. Every agent working in this folder follows it.',
     '',
     ...section('Design variables', variableLines(variables)),
     ...section('Colors', colorLines(kit)),

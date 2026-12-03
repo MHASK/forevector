@@ -28,9 +28,9 @@
   "allow": "سماح",
   "authorizeExpiredTitle": "انتهت صلاحية هذا الطلب",
   "authorizeExpiredDescription": "ارجع إلى التطبيق ووصّله مجددًا.",
-  "pairDescription": "يطلب التصميم في Forevector في هذا المتصفح، دون حساب.",
-  "pairAccess": "عرض وتغيير التصاميم المفتوحة في Forevector في هذا المتصفح",
+  "pairDescription": "يطلب التصميم في Tomadora في هذا المتصفح، دون حساب.",
+  "pairAccess": "عرض وتغيير التصاميم المفتوحة في Tomadora في هذا المتصفح",
   "pairReturns": "يعود إلى {host}",
   "pairWarning": "يختار التطبيق اسمه بنفسه. يمكنه تغيير أي تصميم مفتوح حتى تفصله من الإعدادات ← MCP.",
-  "pairBlocked": "حظر متصفحك نافذة Forevector. اسمح بالنوافذ المنبثقة لهذا الموقع وحاول مرة أخرى."
+  "pairBlocked": "حظر متصفحك نافذة Tomadora. اسمح بالنوافذ المنبثقة لهذا الموقع وحاول مرة أخرى."
 }

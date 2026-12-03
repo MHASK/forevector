@@ -96,7 +96,7 @@ export function bimiArtwork(source: string, adapter: ImageAdapter): string {
   const half = BIMI_SIZE / 2
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny-ps" viewBox="0 0 ${BIMI_SIZE} ${BIMI_SIZE}">`,
-    '<title>Forevector</title>',
+    '<title>Tomadora</title>',
     `<rect width="${BIMI_SIZE}" height="${BIMI_SIZE}" fill="${brand.background}"/>`,
     `<g transform="translate(${half} ${half}) scale(${scale.toFixed(4)}) translate(${-center.x} ${-center.y})">`,
     ...shapes,

@@ -1,6 +1,6 @@
-# Forevector brand sources
+# Tomadora brand sources
 
-Forevector uses the TouchStage mark (from `touchstage/apps/dashboard/src/app/touchstage.svg`): a
+Tomadora uses the TouchStage mark (from `touchstage/apps/dashboard/src/app/touchstage.svg`): a
 `#6047EC` disc holding three white shapes, a capsule, a dot and a rounded triangle.
 
 - `mark.svg` and `mark-micro.svg` are the same artwork on a `0 0 56 56` viewBox. The disc is

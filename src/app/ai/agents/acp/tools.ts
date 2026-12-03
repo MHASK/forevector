@@ -57,7 +57,7 @@ export async function linkOwnTools(
 /** The agent never opened its session with OpenPencil's MCP server, so it has no design tools. */
 export function toolsUnreachableError(agentDef: ACPAgentDef, reason: string | null): Error {
   return new Error(
-    `${agentDef.name} couldn't reach Forevector's tools, so your message wasn't sent.` +
+    `${agentDef.name} couldn't reach Tomadora's tools, so your message wasn't sent.` +
       (reason ? ` ${agentDef.name} reported: ${reason}` : '')
   )
 }

@@ -100,7 +100,7 @@ export class CloudAIUnavailableError extends Error {
   override readonly name = 'CloudAIUnavailableError'
 
   constructor() {
-    super('Forevector Cloud AI is unavailable')
+    super('Tomadora Cloud AI is unavailable')
   }
 }
 

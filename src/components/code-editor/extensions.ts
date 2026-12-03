@@ -102,7 +102,7 @@ function semanticDiagnostics(view: EditorView): Diagnostic[] {
           from: node.from,
           to: node.to,
           severity: 'warning',
-          message: `Unknown Forevector property “${name}”.`
+          message: `Unknown Tomadora property “${name}”.`
         })
         return
       }
@@ -117,7 +117,7 @@ function semanticDiagnostics(view: EditorView): Diagnostic[] {
           from: node.from,
           to: node.to,
           severity: 'warning',
-          message: `Unknown Forevector element <${name}>.`
+          message: `Unknown Tomadora element <${name}>.`
         })
       }
     }

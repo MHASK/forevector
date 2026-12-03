@@ -2,9 +2,9 @@
 
 `src/workflow.ts` owns npm release policy and reuses package-artifacts/package-quality mechanics. `src/native/` owns desktop release orchestration. Cross-directory imports within this package use `#release/*`; sibling modules remain relative.
 
-## Forevector releases
+## Tomadora releases
 
-Forevector publishes its macOS app from a Mac, with the Developer ID certificate in the keychain, so no signing secret leaves it. Installed apps update from the repository's GitHub releases.
+Tomadora publishes its macOS app from a Mac, with the Developer ID certificate in the keychain, so no signing secret leaves it. Installed apps update from the repository's GitHub releases.
 
 **Once per Mac**
 

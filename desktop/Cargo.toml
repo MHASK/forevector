@@ -15,7 +15,7 @@ native-test = ["dep:tauri-plugin-wdio-webdriver"]
 
 [[bin]]
 # Forevector: the executable people see in Activity Monitor and crash reports.
-name = "Forevector"
+name = "Tomadora"
 path = "src/main.rs"
 
 [lib]

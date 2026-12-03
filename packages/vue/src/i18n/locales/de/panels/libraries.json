@@ -71,6 +71,6 @@
   "storageLibrariesUnavailable": "Dieser Speicheranbieter unterstützt keine Bibliotheken",
   "workspaceLibrariesUnavailable": "Öffne ein Dokument aus einem Cloud-Arbeitsbereich, um dessen Bibliotheken zu verwenden",
   "communityLibraries": "Community",
-  "communityLibrariesDescription": "Von der Forevector-Cloud-Galerie für jedes Dokument veröffentlicht. Neue Versionen, die die Galerie veröffentlicht, erscheinen als Aktualisierungen.",
+  "communityLibrariesDescription": "Von der Tomadora-Cloud-Galerie für jedes Dokument veröffentlicht. Neue Versionen, die die Galerie veröffentlicht, erscheinen als Aktualisierungen.",
   "preferLibrary": "Diese Bibliothek bevorzugen"
 }

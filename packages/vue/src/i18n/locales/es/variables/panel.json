@@ -133,7 +133,7 @@
   "formulaIf": "condición, entonces, si no",
   "formulaText": "número como texto",
   "formulaTruthy": "valor como verdadero o falso",
-  "unsupportedExpression": "Forevector aún no puede evaluar {name}. Al guardar se conserva tal cual.",
+  "unsupportedExpression": "Tomadora aún no puede evaluar {name}. Al guardar se conserva tal cual.",
   "numberedCollection": "{name} ({number})",
   "appliedMode": "{collection}: {mode}"
 }

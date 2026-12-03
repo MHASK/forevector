@@ -34,7 +34,7 @@ export function useSiteIdentity() {
 
   return {
     official,
-    name: official ? 'Forevector' : (branding?.name ?? portal.host),
+    name: official ? 'Tomadora' : (branding?.name ?? portal.host),
     logoURL: official ? undefined : branding?.logoURL,
     /** Where help is: the operator's page, or OpenPencil's documentation. */
     helpURL: (official ? undefined : branding?.helpURL) ?? DOCS_URL,

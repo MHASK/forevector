@@ -13,8 +13,8 @@ import { CLOUD_SESSION_FIELD, CLOUD_STORAGE_PROVIDER_ID } from '../sessions/toke
 export const CLOUD_STORAGE_PROVIDERS: readonly StorageProviderRegistration[] = [
   defineStorageProvider({
     id: CLOUD_STORAGE_PROVIDER_ID,
-    label: 'Forevector Cloud',
-    description: 'Workspaces on Forevector Cloud or your team’s own server',
+    label: 'Tomadora Cloud',
+    description: 'Workspaces on Tomadora Cloud or your team’s own server',
     preferenceFields: [],
     credentialFields: [{ id: CLOUD_SESSION_FIELD, label: 'Session' }],
     keepsComments: true,

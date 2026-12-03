@@ -14,7 +14,7 @@ FROM --platform=$BUILDPLATFORM mcr.microsoft.com/playwright:v1.63.0-noble@sha256
 COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
 RUN ln -s /usr/local/bin/bun /usr/local/bin/bunx
 WORKDIR /src
-# Forevector: the package builds' type bundling outgrows Node's default heap on a Docker Desktop VM.
+# Tomadora: the package builds' type bundling outgrows Node's default heap on a Docker Desktop VM.
 ENV NODE_OPTIONS=--max-old-space-size=6144
 # The context carries the HTML engine's WebAssembly module, built beforehand (above).
 COPY . .

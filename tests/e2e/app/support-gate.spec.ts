@@ -46,7 +46,7 @@ test.describe('browser support gate', () => {
     await page.goto('/')
 
     const notice = page.getByRole('alert')
-    await expect(notice.getByRole('heading', { level: 1 })).toHaveText("Forevector couldn't start")
+    await expect(notice.getByRole('heading', { level: 1 })).toHaveText("Tomadora couldn't start")
     await expect(notice).toContainText('Chrome 111')
     await notice.getByText('Details', { exact: true }).click()
     await expect(notice.locator('pre')).toContainText('history is unavailable')
@@ -66,7 +66,7 @@ test.describe('browser support gate', () => {
     await page.goto('/')
 
     const notice = page.getByRole('alert')
-    await expect(notice.getByRole('heading', { level: 1 })).toHaveText("Forevector couldn't start")
+    await expect(notice.getByRole('heading', { level: 1 })).toHaveText("Tomadora couldn't start")
     await notice.getByText('Details', { exact: true }).click()
     await expect(notice.locator('pre')).toContainText('getRandomValues is unavailable')
   })

@@ -111,7 +111,7 @@ export type EmailLocalization = {
  * Forevector: the words the messages use, in every language, for the server an email comes
  * from. Each team runs its own, so an email names its server's address instead.
  */
-const SERVER_WORDS = 'Forevector Cloud'
+const SERVER_WORDS = 'Tomadora Cloud'
 
 /** Messages naming `host` wherever they name the server. */
 function namingServer(t: EmailMessages, host: string): EmailMessages {

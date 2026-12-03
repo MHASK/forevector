@@ -9,7 +9,7 @@ const main = defineCommand({
   meta: {
     name: 'openpencil',
     description:
-      'Forevector CLI — inspect, export, and lint design documents, and drive the running app',
+      'Tomadora CLI — inspect, export, and lint design documents, and drive the running app',
     version
   },
   subCommands: COMMANDS

@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Forevector",
+  "productName": "Tomadora",
   "version": "0.18.0-beta.2",
   "identifier": "com.touchstage.forevector",
   "build": {
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "Forevector",
+        "title": "Tomadora",
         "width": 1280,
         "height": 800,
         "dragDropEnabled": false,

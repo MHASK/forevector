@@ -100,12 +100,12 @@
   "showVersionHistory": "バージョン履歴を表示",
   "saveToVersionHistory": "バージョン履歴に保存…",
   "reportProblem": "問題を報告…",
-  "supportOpenPencil": "Forevector を支援…",
-  "documentation": "Forevector ドキュメント",
+  "supportOpenPencil": "Tomadora を支援…",
+  "documentation": "Tomadora ドキュメント",
   "keyboardShortcuts": "キーボードショートカット",
   "whatsNew": "新機能",
   "community": "Discord コミュニティ",
-  "github": "GitHub の Forevector",
+  "github": "GitHub の Tomadora",
   "newBoard": "新規ボード",
   "toggleAIChat": "AIチャットの切り替え"
 }

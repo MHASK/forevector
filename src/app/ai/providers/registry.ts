@@ -22,7 +22,7 @@ const MODEL_PROVIDER_ADAPTERS = {
         apiKey: config.apiKey,
         fetch: runtime.fetch,
         // Forevector: no HTTP-Referer; OpenRouter keys apps by it, so upstream's would retitle theirs.
-        headers: { 'X-OpenRouter-Title': 'Forevector' }
+        headers: { 'X-OpenRouter-Title': 'Tomadora' }
       })
       return provider(profileModelID(config))
     }

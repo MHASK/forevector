@@ -344,7 +344,7 @@ export const CODE_FORMATS: { id: CodeFormat; label: string; file: string }[] = [
 ]
 
 const HEADER =
-  '/* Design tokens, written by Forevector from tokens/. Change the tokens, not this file. */\n'
+  '/* Design tokens, written by Tomadora from tokens/. Change the tokens, not this file. */\n'
 
 /**
  * Declarations for a block. A variable that is an alias of another one in the output refers to its

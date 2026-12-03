@@ -10,7 +10,7 @@ export const DESIGN_TOOLS_INSTRUCTIONS =
  * work on a document take `document_id` and `page_id`, described here once instead of in each schema.
  */
 export const MCP_SERVER_INSTRUCTIONS = [
-  'Forevector is a design editor; these tools read and edit the documents open in it.',
+  'Tomadora is a design editor; these tools read and edit the documents open in it.',
   DESIGN_TOOLS_INSTRUCTIONS,
   "A call that names no document works on the one this session last worked on (at first, the active one), or an app chat's own document.",
   'Tools that work on a document take document_id and page_id from list_documents: page_id alone picks a page of that document, and a page in another document needs both.'

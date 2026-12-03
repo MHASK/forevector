@@ -20,7 +20,7 @@ import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools'
 
 const root = await resolveWorkspaceRoot(import.meta.dirname)
 
-describe('Forevector macOS releases', () => {
+describe('Tomadora macOS releases', () => {
   test('the checked-in release config and updater key are valid', async () => {
     const config = v.parse(
       releaseConfigSchema,
@@ -49,13 +49,13 @@ describe('Forevector macOS releases', () => {
   })
 
   test('names assets by version and architecture', () => {
-    expect(macAssets('Forevector', '0.18.0-beta.2', 'aarch64-apple-darwin')).toEqual({
-      dmg: 'Forevector_0.18.0-beta.2_aarch64.dmg',
-      archive: 'Forevector_0.18.0-beta.2_aarch64.app.tar.gz',
-      signature: 'Forevector_0.18.0-beta.2_aarch64.app.tar.gz.sig'
+    expect(macAssets('Tomadora', '0.18.0-beta.2', 'aarch64-apple-darwin')).toEqual({
+      dmg: 'Tomadora_0.18.0-beta.2_aarch64.dmg',
+      archive: 'Tomadora_0.18.0-beta.2_aarch64.app.tar.gz',
+      signature: 'Tomadora_0.18.0-beta.2_aarch64.app.tar.gz.sig'
     })
-    expect(macAssets('Forevector', '1.0.0', 'universal-apple-darwin').dmg).toBe(
-      'Forevector_1.0.0_universal.dmg'
+    expect(macAssets('Tomadora', '1.0.0', 'universal-apple-darwin').dmg).toBe(
+      'Tomadora_1.0.0_universal.dmg'
     )
   })
 
@@ -64,7 +64,7 @@ describe('Forevector macOS releases', () => {
       repository: 'o/r',
       version: '1.2.3',
       notes: 'Notes',
-      archive: 'Forevector_1.2.3_universal.app.tar.gz',
+      archive: 'Tomadora_1.2.3_universal.app.tar.gz',
       signature: 'c2ln',
       date: new Date('2026-12-03T10:00:00Z')
     }
@@ -76,11 +76,11 @@ describe('Forevector macOS releases', () => {
       platforms: {
         'darwin-aarch64': {
           signature: 'c2ln',
-          url: 'https://github.com/o/r/releases/download/v1.2.3/Forevector_1.2.3_universal.app.tar.gz'
+          url: 'https://github.com/o/r/releases/download/v1.2.3/Tomadora_1.2.3_universal.app.tar.gz'
         },
         'darwin-x86_64': {
           signature: 'c2ln',
-          url: 'https://github.com/o/r/releases/download/v1.2.3/Forevector_1.2.3_universal.app.tar.gz'
+          url: 'https://github.com/o/r/releases/download/v1.2.3/Tomadora_1.2.3_universal.app.tar.gz'
         }
       }
     })

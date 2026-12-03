@@ -13,7 +13,7 @@ describe('emails from a team server', () => {
         const rendered = await renderTransactionalEmail(content, locale, SERVER)
         for (const part of [rendered.subject, rendered.html, rendered.text]) {
           expect(part).not.toContain('openpencil.dev')
-          expect(part).not.toContain('Forevector Cloud')
+          expect(part).not.toContain('Tomadora Cloud')
         }
         // The footer links to the server, and the logo comes from it.
         expect(rendered.html).toContain(`href="${SERVER}"`)

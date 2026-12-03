@@ -7,15 +7,15 @@ export const targets = ['web', 'docs', 'desktop'] as const
 export type BrandTarget = (typeof targets)[number]
 
 export const brand = {
-  // Forevector: the TouchStage mark. Its purple is also the tile behind every app icon, and the
-  // dark-theme disc is a step lighter so it holds against Figma's #2C2C2C chrome.
-  background: '#6047EC',
+  // Forevector: the Tomadora dino on a cream badge. The tile behind every app icon is the dino's
+  // red-orange, and the dark-theme badge is a step deeper so it holds against #2C2C2C chrome.
+  background: '#F15A3B',
   /** Monochrome mark for light interfaces. */
   darkBackground: '#1E1E1E',
   /** Monochrome mark for dark interfaces. */
   monoLight: '#FFFFFF',
   darkPalette: {
-    body: '#7B66F0'
+    body: '#F3D6B4'
   },
   darkGridOpacity: 0.6,
   tileInset: 64,

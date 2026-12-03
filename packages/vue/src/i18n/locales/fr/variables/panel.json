@@ -133,7 +133,7 @@
   "formulaIf": "condition, alors, sinon",
   "formulaText": "nombre en texte",
   "formulaTruthy": "valeur en vrai ou faux",
-  "unsupportedExpression": "Forevector ne sait pas encore évaluer {name}. L’enregistrement le conserve tel quel.",
+  "unsupportedExpression": "Tomadora ne sait pas encore évaluer {name}. L’enregistrement le conserve tel quel.",
   "numberedCollection": "{name} ({number})",
   "appliedMode": "{collection} : {mode}"
 }

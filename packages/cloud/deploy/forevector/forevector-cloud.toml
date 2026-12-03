@@ -10,7 +10,7 @@ indexing = "deny"
 local_editor = true
 
 [deployment.branding]
-name = "Forevector"
+name = "Tomadora"
 
 [database]
 
@@ -38,7 +38,7 @@ trusted_device_lifetime_days = 14
 
 [authentication.passkeys]
 enabled = true
-rp_name = "Forevector"
+rp_name = "Tomadora"
 
 # Behind a reverse proxy, name the header it sets and its address, so rate limits count people
 # rather than the proxy: headers = ["x-forwarded-for"], addresses = ["172.16.0.0/12"].

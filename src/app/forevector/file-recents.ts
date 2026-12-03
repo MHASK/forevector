@@ -99,7 +99,7 @@ export async function openRecentFileHandle(entry: RecentFileHandle): Promise<voi
   const file = await (await handles.open()).get('handles', entry.id)
   if (!file) throw new Error('This file is no longer known here. Open it again.')
   if (!(await handleAccess(file)))
-    throw new Error('Forevector needs access to this file to open it.')
+    throw new Error('Tomadora needs access to this file to open it.')
   await openDesignFile(await file.getFile(), file)
 }
 

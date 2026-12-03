@@ -104,7 +104,7 @@ function deploymentTOML(google: GoogleClient | null): string {
       indexing: 'deny',
       trusted_origins: [...EDITOR_ORIGINS, PUBLIC_URL],
       local_editor: true,
-      branding: { name: 'Forevector' }
+      branding: { name: 'Tomadora' }
     },
     database: {},
     authentication: {
@@ -124,7 +124,7 @@ function deploymentTOML(google: GoogleClient | null): string {
         recovery_codes: true,
         trusted_device_lifetime_days: 14
       },
-      passkeys: { enabled: true, rp_name: 'Forevector' },
+      passkeys: { enabled: true, rp_name: 'Tomadora' },
       trusted_proxies: { headers: [], addresses: [] },
       // The secret is read from GOOGLE_CLIENT_SECRET, which the server gets below.
       providers: google ? { google: { client_id: { from_env: 'GOOGLE_CLIENT_ID' } } } : {}
@@ -150,7 +150,7 @@ function deploymentTOML(google: GoogleClient | null): string {
     documents: { retention_days: 30, purge_grace_days: 7 },
     email: {
       transport: 'smtp',
-      from: 'Forevector <forevector@localhost>',
+      from: 'Tomadora <forevector@localhost>',
       smtp: { host: '127.0.0.1', port: PORTS.smtp, secure: false }
     },
     workers: {
@@ -253,7 +253,7 @@ async function up(): Promise<void> {
     ['vite', '--mode', 'cloud', '--port', String(PORTS.site), '--strictPort'],
     { cwd: root, env: process.env, stdio: 'inherit' }
   )
-  console.warn(`Forevector team server: ${PUBLIC_URL}`)
+  console.warn(`Tomadora team server: ${PUBLIC_URL}`)
   console.warn(`Captured email:         http://127.0.0.1:8025`)
   console.warn(
     google

@@ -26,18 +26,19 @@ describe('brand generation', () => {
     expect(icoSizes(file('favicon.ico')).sort((a, b) => a - b)).toEqual([16, 32, 48])
   })
 
-  test('keeps the cut-outs transparent in monochrome and renders the micro master at 16px', async () => {
-    // The disc's center sits inside the capsule; a point near the top edge is the disc itself.
+  // Forevector: the mark is the Tomadora dino on a cream badge (assets/brand/mark.svg), whose hat
+  // breaks out above the badge; monochrome keeps only the badge.
+  test('keeps monochrome to the badge and renders the micro master at 16px', async () => {
     const mono = await sharp(file('brand/mark-mono.svg')).resize(256, 256).ensureAlpha().raw().toBuffer()
-    expect(mono[(155 * 256 + 92) * 4 + 3]).toBe(0)
-    expect(mono[(20 * 256 + 128) * 4 + 3]).toBe(255)
+    expect(mono[(150 * 256 + 128) * 4 + 3]).toBe(255)
+    expect(mono[(40 * 256 + 60) * 4 + 3]).toBe(0)
     const micro = await sharp(file('brand/mark-micro.svg')).ensureAlpha().raw().toBuffer()
-    expect(micro[(8 * 16 + 1) * 4 + 3]).toBe(255)
+    expect(micro[(9 * 16 + 8) * 4 + 3]).toBe(255)
     expect(micro[0 * 4 + 3]).toBe(0)
     expect(micro.length).toBe(16 * 16 * 4)
   })
 
-  test('keeps the white shapes white over the disc in both themes and sizes', async () => {
+  test('draws the dino over the badge in both themes and sizes', async () => {
     for (const name of ['mark', 'mark-micro']) {
       for (const suffix of ['', '-dark']) {
         const pixels = await sharp(file(`brand/${name}${suffix}.svg`), { density: 1152 })
@@ -45,15 +46,14 @@ describe('brand generation', () => {
           .ensureAlpha()
           .raw()
           .toBuffer()
-        const disc = suffix ? [123, 102, 240, 255] : [96, 71, 236, 255]
-        for (const [x, y, rgba] of [
-          [138, 82, [255, 255, 255, 255]],
-          [92, 155, [255, 255, 255, 255]],
-          [128, 20, disc]
-        ] as const) {
-          const offset = (y * 256 + x) * 4
-          expect([...pixels.subarray(offset, offset + 4)]).toEqual([...rgba])
-        }
+        const badge = suffix ? [243, 214, 180, 255] : [252, 233, 208, 255]
+        const at = (x: number, y: number) => [...pixels.subarray((y * 256 + x) * 4, (y * 256 + x) * 4 + 4)]
+        expect(at(160, 76)).toEqual(badge)
+        expect(at(192, 98)).toEqual(badge)
+        // The face, and the hat above the badge.
+        expect(at(150, 140)).toEqual([242, 90, 60, 255])
+        expect(at(60, 40)[3]).toBeGreaterThan(240)
+        expect(at(250, 5)[3]).toBe(0)
       }
     }
   })
@@ -86,7 +86,7 @@ describe('brand generation', () => {
     }
   })
 
-  test('shares the purple rounded tile across profile and any-purpose PWA assets', async () => {
+  test('shares the red-orange rounded tile across profile and any-purpose PWA assets', async () => {
     for (const [name, size] of [
       ['brand/app-icon-1024.png', 1024],
       ['brand/favicon-96x96.png', 96],
@@ -107,10 +107,10 @@ describe('brand generation', () => {
         [size / 2, size - 1]
       ]) {
         const edge = (y * size + x) * 4
-        expect([...data.subarray(edge, edge + 4)]).toEqual([96, 71, 236, 255])
+        expect([...data.subarray(edge, edge + 4)]).toEqual([241, 90, 59, 255])
       }
       const offset = (Math.round((size * 80) / 1024) * size + size / 2) * 4
-      expect([...data.subarray(offset, offset + 4)]).toEqual([96, 71, 236, 255])
+      expect([...data.subarray(offset, offset + 4)]).toEqual([241, 90, 59, 255])
     }
     const svg = await sharp(file('brand/app-icon.svg')).ensureAlpha().raw().toBuffer()
     const png = await sharp(file('brand/app-icon-1024.png')).ensureAlpha().raw().toBuffer()
@@ -124,14 +124,14 @@ describe('brand generation', () => {
     expect(svg.attr('baseProfile')).toBe('tiny-ps')
     // The profile forbids placing the root.
     expect(svg.node.hasAttribute('x') || svg.node.hasAttribute('y')).toBe(false)
-    expect(svg.findOne('title')?.node.textContent).toBe('Forevector')
+    expect(svg.findOne('title')?.node.textContent).toBe('Tomadora')
     // The profile has no patterns, clipping, references, scripts, or images, and no arcs in paths.
     expect(svg.find('pattern, clipPath, mask, filter, use, image, script, style, a')).toHaveLength(
       0
     )
     for (const path of svg.find('path')) expect(String(path.attr('d'))).not.toMatch(/[Aa]/)
 
-    // Mail apps crop the logo to a circle: everything outside it is the purple background.
+    // Mail apps crop the logo to a circle: everything outside it is the red-orange background.
     const size = 256
     const pixels = await sharp(file('brand/bimi.svg')).resize(size, size).raw().toBuffer()
     const channels = pixels.length / (size * size)
@@ -139,7 +139,7 @@ describe('brand generation', () => {
       for (let x = 0; x < size; x++) {
         if (Math.hypot(x + 0.5 - size / 2, y + 0.5 - size / 2) < (size / 2) * 0.9) continue
         const at = (y * size + x) * channels
-        expect([pixels[at], pixels[at + 1], pixels[at + 2]]).toEqual([0x60, 0x47, 0xec])
+        expect([pixels[at], pixels[at + 1], pixels[at + 2]]).toEqual([0xf1, 0x5a, 0x3b])
       }
     }
   })

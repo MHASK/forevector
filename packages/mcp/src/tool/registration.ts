@@ -550,7 +550,7 @@ interface CallableTool {
 }
 
 const callToolInputSchema = v.strictObject({
-  toolName: v.pipe(v.string(), v.description('The Forevector tool, such as create_shape')),
+  toolName: v.pipe(v.string(), v.description('The Tomadora tool, such as create_shape')),
   arguments: v.optional(
     v.pipe(v.record(v.string(), v.unknown()), v.description('The arguments its schema describes'))
   )
@@ -570,14 +570,14 @@ function registerCallTool(
     'call_mcp_tool',
     {
       description:
-        'Call an Forevector tool by name, with the arguments its schema describes. Use it for the Forevector tools that are not loaded as functions.',
+        'Call a Tomadora tool by name, with the arguments its schema describes. Use it for the Tomadora tools that are not loaded as functions.',
       inputSchema: toolInputSchema(callToolInputSchema),
       annotations: toolAnnotations('write')
     },
     async ({ toolName, arguments: args = {} }, context) => {
       try {
         const tool = callable.get(toolName)
-        if (!tool) return fail(new Error(`No Forevector tool named "${toolName}"`))
+        if (!tool) return fail(new Error(`No Tomadora tool named "${toolName}"`))
         const parsed = v.safeParse(tool.input, args)
         if (!parsed.success) {
           return fail(

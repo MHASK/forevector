@@ -28,9 +28,9 @@
   "allow": "Zezwól",
   "authorizeExpiredTitle": "To żądanie wygasło",
   "authorizeExpiredDescription": "Wróć do aplikacji i połącz ją ponownie.",
-  "pairDescription": "Chce projektować w Forevector w tej przeglądarce, bez konta.",
-  "pairAccess": "Wyświetlanie i zmienianie projektów otwartych w Forevector w tej przeglądarce",
+  "pairDescription": "Chce projektować w Tomadora w tej przeglądarce, bez konta.",
+  "pairAccess": "Wyświetlanie i zmienianie projektów otwartych w Tomadora w tej przeglądarce",
   "pairReturns": "Wraca do {host}",
   "pairWarning": "Aplikacja sama wybiera swoją nazwę. Może zmieniać każdy otwarty projekt, dopóki jej nie rozłączysz w Ustawienia → MCP.",
-  "pairBlocked": "Przeglądarka zablokowała okno Forevector. Zezwól na wyskakujące okna dla tej witryny i spróbuj ponownie."
+  "pairBlocked": "Przeglądarka zablokowała okno Tomadora. Zezwól na wyskakujące okna dla tej witryny i spróbuj ponownie."
 }

@@ -23,7 +23,7 @@ const RPC_TIMEOUT = APP_RPC_DEADLINE_MS
 const APP_WAIT_TIMEOUT = APP_WAIT_DEADLINE_MS
 
 const APP_NOT_CONNECTED_MESSAGE =
-  'Forevector app is not connected. STOP and tell the user: "The Forevector desktop app is not running, no document is open, or the desktop app is connected to a different MCP server. Please start Forevector, open a document, and try again." Do NOT attempt to start the app yourself or retry automatically.'
+  'Tomadora app is not connected. STOP and tell the user: "The Tomadora desktop app is not running, no document is open, or the desktop app is connected to a different MCP server. Please start Tomadora, open a document, and try again." Do NOT attempt to start the app yourself or retry automatically.'
 
 type BrowserRPCBridgeOptions = {
   /** Who may register as the app (`app`) and send it requests over the socket (`rpc`). */

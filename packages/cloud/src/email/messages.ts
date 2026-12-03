@@ -8,58 +8,58 @@ export const emailMessageDefaults = {
   greeting: params('Hi {name},'),
   greetingWithoutName: 'Hi,',
   someone: 'Someone',
-  openCloud: 'Open Forevector Cloud',
-  footer: 'Forevector, the open-source design editor',
+  openCloud: 'Open Tomadora Cloud',
+  footer: 'Tomadora, the open-source design editor',
   invitationExpires: params('This invitation expires on {date}.'),
 
   documentInvitationHeading: 'You’re invited to a document',
   documentInvitationViewSubject: params('{inviter} invited you to view “{document}”'),
   documentInvitationEditSubject: params('{inviter} invited you to edit “{document}”'),
-  documentInvitationView: params('{inviter} invited you to view “{document}” on Forevector Cloud.'),
-  documentInvitationEdit: params('{inviter} invited you to edit “{document}” on Forevector Cloud.'),
+  documentInvitationView: params('{inviter} invited you to view “{document}” on Tomadora Cloud.'),
+  documentInvitationEdit: params('{inviter} invited you to edit “{document}” on Tomadora Cloud.'),
   documentInvitationAction: 'Open document',
 
   workspaceInvitationSubject: params('{inviter} invited you to {workspace}'),
   workspaceInvitationHeading: params('Join {workspace}'),
   workspaceInvitationAdmin: params(
-    '{inviter} invited you to manage the workspace “{workspace}” on Forevector Cloud.'
+    '{inviter} invited you to manage the workspace “{workspace}” on Tomadora Cloud.'
   ),
   workspaceInvitationEditor: params(
-    '{inviter} invited you to edit in the workspace “{workspace}” on Forevector Cloud.'
+    '{inviter} invited you to edit in the workspace “{workspace}” on Tomadora Cloud.'
   ),
   workspaceInvitationViewer: params(
-    '{inviter} invited you to view the workspace “{workspace}” on Forevector Cloud.'
+    '{inviter} invited you to view the workspace “{workspace}” on Tomadora Cloud.'
   ),
   workspaceInvitationHome: 'You’ll see its documents on Home once you join.',
   workspaceInvitationAction: 'Join workspace',
 
-  enrollmentRequestedSubject: 'We received your Forevector Cloud request',
+  enrollmentRequestedSubject: 'We received your Tomadora Cloud request',
   enrollmentRequestedHeading: 'Request received',
-  enrollmentRequestedPreview: 'Your Forevector Cloud access request is awaiting review.',
+  enrollmentRequestedPreview: 'Your Tomadora Cloud access request is awaiting review.',
   enrollmentRequested: 'Your request is awaiting review. We’ll write again once it’s decided.',
-  enrollmentApprovedSubject: 'Your Forevector Cloud access is ready',
+  enrollmentApprovedSubject: 'Your Tomadora Cloud access is ready',
   enrollmentApprovedHeading: 'Access approved',
-  enrollmentApprovedPreview: 'You can now sign in to Forevector Cloud.',
+  enrollmentApprovedPreview: 'You can now sign in to Tomadora Cloud.',
   enrollmentApproved: 'Your access request was approved, so you can sign in now.',
   enrollmentApprovedAction: 'Sign in',
-  enrollmentRejectedSubject: 'Your Forevector Cloud request was reviewed',
+  enrollmentRejectedSubject: 'Your Tomadora Cloud request was reviewed',
   enrollmentRejectedHeading: 'Request reviewed',
   enrollmentRejectedPreview: 'Your access request was not approved.',
   enrollmentRejected: 'Your access request was not approved this time.',
   enrollmentRejectedAction: 'Request access again',
-  enrollmentRevokedSubject: 'Your Forevector Cloud access has changed',
+  enrollmentRevokedSubject: 'Your Tomadora Cloud access has changed',
   enrollmentRevokedHeading: 'Access changed',
-  enrollmentRevokedPreview: 'Your Forevector Cloud access is no longer active.',
-  enrollmentRevoked: 'Your Forevector Cloud access is no longer active.',
-  enrollmentRevokedAction: 'Open Forevector',
+  enrollmentRevokedPreview: 'Your Tomadora Cloud access is no longer active.',
+  enrollmentRevoked: 'Your Tomadora Cloud access is no longer active.',
+  enrollmentRevokedAction: 'Open Tomadora',
 
-  enrollmentNotificationSubject: 'New Forevector Cloud access request',
+  enrollmentNotificationSubject: 'New Tomadora Cloud access request',
   enrollmentNotificationHeading: 'New access request',
-  enrollmentNotificationPreview: params('{email} requested Forevector Cloud access.'),
+  enrollmentNotificationPreview: params('{email} requested Tomadora Cloud access.'),
   enrollmentNotification: params('{name} ({email}) requested access and wrote:'),
   enrollmentNotificationAction: 'Review request',
 
-  documentReportSubject: 'A shared Forevector Cloud document was reported',
+  documentReportSubject: 'A shared Tomadora Cloud document was reported',
   documentReportHeading: 'A shared document was reported',
   documentReportPreview: params('“{document}” was reported for {reason}.'),
   documentReport: params(
@@ -72,35 +72,35 @@ export const emailMessageDefaults = {
   reportReasonHarassment: 'harassment',
   reportReasonOther: 'something else',
 
-  verifyAccountSubject: 'Confirm your Forevector Cloud email',
+  verifyAccountSubject: 'Confirm your Tomadora Cloud email',
   verifyAccountHeading: 'Confirm your email',
-  verifyAccountPreview: 'One click to finish creating your Forevector Cloud account.',
+  verifyAccountPreview: 'One click to finish creating your Tomadora Cloud account.',
   verifyAccount:
-    'Confirm this address to finish creating your Forevector Cloud account. Then go back to Forevector; it signs you in by itself.',
+    'Confirm this address to finish creating your Tomadora Cloud account. Then go back to Tomadora; it signs you in by itself.',
   verifyAccountNote: 'Didn’t create an account? Ignore this email and nothing happens.',
-  verifyChangeSubject: 'Confirm your new Forevector Cloud email',
+  verifyChangeSubject: 'Confirm your new Tomadora Cloud email',
   verifyChangeHeading: 'Confirm your new email',
-  verifyChangePreview: 'One click to move your Forevector Cloud account to this address.',
+  verifyChangePreview: 'One click to move your Tomadora Cloud account to this address.',
   verifyChange:
-    'Confirm this address to make it your Forevector Cloud account’s email. Your old address stays until you do.',
+    'Confirm this address to make it your Tomadora Cloud account’s email. Your old address stays until you do.',
   verifyChangeNote: 'Didn’t ask for this? Ignore this email and nothing changes.',
   verifyAction: 'Confirm email',
 
-  passwordResetSubject: 'Reset your Forevector Cloud password',
+  passwordResetSubject: 'Reset your Tomadora Cloud password',
   passwordResetHeading: 'Reset your password',
   passwordResetPreview: 'Use this secure link to choose a new password.',
   passwordReset: 'Use the link below to choose a new password.',
   passwordResetNote: 'Didn’t ask for this? Ignore this email and your password stays the same.',
   passwordResetAction: 'Reset password',
 
-  passwordChangedSubject: 'Your Forevector Cloud password changed',
+  passwordChangedSubject: 'Your Tomadora Cloud password changed',
   passwordChangedHeading: 'Password changed',
-  passwordChangedPreview: 'Your Forevector Cloud password was changed.',
+  passwordChangedPreview: 'Your Tomadora Cloud password was changed.',
   passwordChanged: 'Your password was changed. If this wasn’t you, contact your administrator.',
 
-  emailChangeSubject: 'Your Forevector Cloud email is changing',
+  emailChangeSubject: 'Your Tomadora Cloud email is changing',
   emailChangeHeading: 'Your email is changing',
-  emailChangePreview: params('Your Forevector Cloud email is changing to {email}.'),
+  emailChangePreview: params('Your Tomadora Cloud email is changing to {email}.'),
   emailChange: params(
     'Someone signed in to your account asked to change its email to {email}. It changes once that address confirms it.'
   ),
@@ -108,19 +108,19 @@ export const emailMessageDefaults = {
     'If this wasn’t you, change your password and sign out of your other sessions.',
   reviewAccount: 'Review your account',
 
-  newSignInSubject: 'New sign-in to your Forevector Cloud account',
+  newSignInSubject: 'New sign-in to your Tomadora Cloud account',
   newSignInHeading: 'New sign-in to your account',
-  newSignInPreview: params('Your Forevector Cloud account was signed in to with {device}.'),
+  newSignInPreview: params('Your Tomadora Cloud account was signed in to with {device}.'),
   newSignIn: params('Your account was signed in to with {device} on {date}.'),
   newSignInFrom: params('Your account was signed in to with {device} from {address} on {date}.'),
   newSignInNotYou:
     'If this was you, there’s nothing to do. If it wasn’t, sign that session out and change your password.',
-  newSignInApp: 'the Forevector app',
+  newSignInApp: 'the Tomadora app',
   newSignInBrowser: params('{browser} on {system}'),
   newSignInUnknownBrowser: 'an unknown browser',
   reviewSessions: 'Review sessions',
 
-  twoStepSubject: 'How you sign in to Forevector Cloud changed',
+  twoStepSubject: 'How you sign in to Tomadora Cloud changed',
   authenticatorOnHeading: 'Authenticator app turned on',
   authenticatorOn: 'An authenticator app now confirms your sign-ins.',
   authenticatorOffHeading: 'Authenticator app turned off',
@@ -140,10 +140,10 @@ export const emailMessageDefaults = {
   twoStepNotYou: 'If this wasn’t you, change your password and contact your administrator.',
   reviewSecurity: 'Review security',
 
-  storageFullSubject: 'Your Forevector Cloud files are read-only',
+  storageFullSubject: 'Your Tomadora Cloud files are read-only',
   storageFullHeading: 'Your storage is full',
   storageFullPreview: params(
-    'Your Forevector Cloud files use {used} of {limit}, so they’re read-only.'
+    'Your Tomadora Cloud files use {used} of {limit}, so they’re read-only.'
   ),
   storageFull: params(
     'Your workspaces hold {used}, and your plan includes {limit}. Until they hold less, your documents open and download but take no edits or new files.'
@@ -155,7 +155,7 @@ export const emailMessageDefaults = {
   documentBlockedSubject: params('Your document “{document}” was blocked'),
   documentBlockedHeading: 'A document of yours was blocked',
   documentBlocked: params(
-    'An administrator of Forevector Cloud blocked your document “{document}”. Nobody can open it, you included, until it’s restored. Nothing in it was deleted.'
+    'An administrator of Tomadora Cloud blocked your document “{document}”. Nobody can open it, you included, until it’s restored. Nothing in it was deleted.'
   ),
   documentBlockedReason: params('The reason they gave: {reason}'),
   documentBlockedContest: params(

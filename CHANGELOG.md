@@ -4,17 +4,21 @@
 
 ## 0.18.0-beta.2 — 2026-12-03
 
-The first Forevector desktop release. Install it from the disk image once; after that the app updates itself from this repository's releases.
+The first Tomadora desktop release. Install it from the disk image once; after that the app updates itself from this repository's releases.
 
 ### Added
 
-- The macOS app looks for a new release shortly after it opens, and when you choose Help → Check for Updates…. It shows the release notes, downloads the update, and installs it when you restart. It installs only updates signed with the Forevector release key, and you can turn the launch check off in Settings → General.
-- A team's build starts Connect to server on its team's address, `https://design.naridon.com` for this one.
+- The macOS app looks for a new release shortly after it opens, and when you choose Help → Check for Updates…. It shows the release notes, downloads the update, and installs it when you restart. It installs only updates signed with the Tomadora release key, and you can turn the launch check off in Settings → General.
+- A team's build starts Connect to server on its team's address, `https://tomadora.com` for this one.
+
+### Changed
+
+- The app is now called Tomadora, with the dino as its icon. It keeps its settings and files from earlier builds.
 
 ### Fixed
 
 - Joining a shared file no longer duplicates its layers: the app loads the whole stored file before it syncs with the room.
-- Activity Monitor and crash reports name the app's process Forevector.
+- Activity Monitor and crash reports name the app's process Tomadora.
 
 ## 0.18.0-beta.1 — 2026-12-01
 

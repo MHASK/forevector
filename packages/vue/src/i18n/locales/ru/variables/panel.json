@@ -133,7 +133,7 @@
   "formulaIf": "условие, тогда, иначе",
   "formulaText": "число как текст",
   "formulaTruthy": "значение как истина или ложь",
-  "unsupportedExpression": "Forevector пока не умеет вычислять {name}. При сохранении оно остаётся как есть.",
+  "unsupportedExpression": "Tomadora пока не умеет вычислять {name}. При сохранении оно остаётся как есть.",
   "numberedCollection": "{name} ({number})",
   "appliedMode": "{collection}: {mode}"
 }

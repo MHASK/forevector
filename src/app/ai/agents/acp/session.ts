@@ -79,7 +79,7 @@ function sessionModel(response: OfferedSessionOptions): string | null {
 /** The agent offers no choice of model, so a session cannot run the one a profile names. */
 export class AgentModelChoiceError extends Error {
   constructor(agentDef: ACPAgentDef) {
-    super(`${agentDef.name} does not let Forevector choose its model.`)
+    super(`${agentDef.name} does not let Tomadora choose its model.`)
     this.name = 'AgentModelChoiceError'
   }
 }
@@ -93,7 +93,7 @@ const CHOICE_NAMES: Record<AgentChoiceCategory, string> = {
 /** The session offers no option of a category, so it cannot run the value a profile names. */
 export class AgentOptionChoiceError extends Error {
   constructor(agentDef: ACPAgentDef, category: AgentChoiceCategory) {
-    super(`${agentDef.name} does not let Forevector choose ${CHOICE_NAMES[category]}.`)
+    super(`${agentDef.name} does not let Tomadora choose ${CHOICE_NAMES[category]}.`)
     this.name = 'AgentOptionChoiceError'
   }
 }
@@ -176,7 +176,7 @@ export function isMissingCommandError(message: string): boolean {
 function missingCommandMessage(agentDef?: ACPAgentDef): string {
   if (!agentDef) return 'ACP agent CLI is not installed.'
   if (!agentDef.installCommand) {
-    return `"${agentDef.command}" is not installed. Install it and restart Forevector.`
+    return `"${agentDef.command}" is not installed. Install it and restart Tomadora.`
   }
   return `"${agentDef.command}" is not installed. Install it with: ${agentDef.installCommand}`
 }

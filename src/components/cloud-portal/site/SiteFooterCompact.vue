@@ -42,7 +42,7 @@ const operatorLinks = computed<SiteLinkTarget[]>(() => [
           {{ link.label }}
         </SiteLink>
       </nav>
-      <nav :class="ui.line()" aria-label="Forevector">
+      <nav :class="ui.line()" aria-label="Tomadora">
         <!-- Forevector: with no guides to link yet (`DOCS_URL`), the credit stands as text. -->
         <SiteLink v-if="DOCS_URL" :href="DOCS_URL" external>
           <span :class="ui.poweredBy()">

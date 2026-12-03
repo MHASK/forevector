@@ -13,7 +13,7 @@ export const HELP_MENU: AppMenuGroupSchema = {
   items: [
     {
       id: 'help-docs',
-      label: 'Forevector Documentation',
+      label: 'Tomadora Documentation',
       // Forevector: only while the build names published guides (`DOCS_URL`).
       feature: 'docs',
       handler: 'shell',
@@ -61,14 +61,14 @@ export const HELP_MENU: AppMenuGroupSchema = {
     },
     {
       id: 'help-github',
-      label: 'Forevector on GitHub',
+      label: 'Tomadora on GitHub',
       handler: 'shell',
       palette: { keywords: ['github', 'source', 'code', 'repository'] }
     },
     {
       id: 'support-openpencil',
       feature: 'donation',
-      label: 'Support Forevector…',
+      label: 'Support Tomadora…',
       handler: 'shell',
       palette: { keywords: ['donate', 'donation', 'sponsor', 'fund', 'tip'] }
     }

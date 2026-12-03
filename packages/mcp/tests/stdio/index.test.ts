@@ -72,7 +72,7 @@ async function createStdioClient(socketPath: string, authToken: string | null) {
         // Buffer stderr so the readiness marker is not missed if it
         // straddles a chunk boundary.
         stderrBuffer += chunk.toString()
-        if (stderrBuffer.includes('Connected to Forevector')) {
+        if (stderrBuffer.includes('Connected to Tomadora')) {
           clearTimeout(timer)
           resolve()
         }
@@ -348,7 +348,7 @@ describe('MCP stdio readiness without an open document', () => {
       const result = await client.callTool({ name: 'get_current_page', arguments: {} })
       expect(result.isError).toBe(true)
       const message = textContent(result.content)
-      expect(message).toContain('Forevector app is not connected')
+      expect(message).toContain('Tomadora app is not connected')
       expect(message).toContain('no document is open')
     } finally {
       await client?.close().catch(() => undefined)

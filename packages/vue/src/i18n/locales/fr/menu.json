@@ -100,12 +100,12 @@
   "showVersionHistory": "Afficher l’historique des versions",
   "saveToVersionHistory": "Enregistrer dans l’historique des versions…",
   "reportProblem": "Signaler un problème…",
-  "supportOpenPencil": "Soutenir Forevector…",
-  "documentation": "Documentation de Forevector",
+  "supportOpenPencil": "Soutenir Tomadora…",
+  "documentation": "Documentation de Tomadora",
   "keyboardShortcuts": "Raccourcis clavier",
   "whatsNew": "Nouveautés",
   "community": "Communauté sur Discord",
-  "github": "Forevector sur GitHub",
+  "github": "Tomadora sur GitHub",
   "newBoard": "Nouveau tableau blanc",
   "toggleAIChat": "Basculer le chat IA"
 }

@@ -300,7 +300,7 @@ test('an agent that offers no modes refuses a chat that names one', async () => 
     choices: { mode: 'plan' },
     resume: null
   })
-  expect(opening).rejects.toThrow(`${claude.name} does not let Forevector choose its mode.`)
+  expect(opening).rejects.toThrow(`${claude.name} does not let Tomadora choose its mode.`)
   await opening.catch(() => undefined)
   expect(fake.configured).toEqual([])
 })

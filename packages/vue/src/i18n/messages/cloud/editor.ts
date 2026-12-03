@@ -2,7 +2,7 @@ import { count, params } from '@nanostores/i18n'
 
 /** Copy for Forevector Cloud inside the editor: connecting, sharing, syncing, and Home. */
 export const cloudMessageDefaults = {
-  productName: 'Forevector Cloud',
+  productName: 'Tomadora Cloud',
   continue: 'Continue',
   tryAgain: 'Try again',
   signIn: 'Sign in',
@@ -21,10 +21,10 @@ export const cloudMessageDefaults = {
     'Someone saved a newer version while you had unsent changes. Nothing is lost until you choose.',
 
   // Connect
-  connectHeading: 'Connect to Forevector Cloud',
+  connectHeading: 'Connect to Tomadora Cloud',
   connectDescription: 'Keep files in sync across devices and invite people to edit with you.',
   connectServerHeading: 'Connect your team’s server',
-  connectServerDescription: 'Enter the address your team uses for Forevector Cloud.',
+  connectServerDescription: 'Enter the address your team uses for Tomadora Cloud.',
   checkingServer: 'Checking the server…',
   signInHeading: params('Sign in to {name}'),
   onHost: params('On {host}.'),
@@ -37,29 +37,29 @@ export const cloudMessageDefaults = {
   deviceHeading: 'Confirm in your browser',
   deviceDescription: params('Approve this sign-in on {host}.'),
   deviceDescriptionNoHost: 'Approve this sign-in on the server.',
-  officialDescription: params('Hosted by Forevector · {host}'),
+  officialDescription: params('Hosted by Tomadora · {host}'),
   selfHostedLabel: 'Your team’s server',
-  selfHostedDescription: 'A self-hosted Forevector Cloud',
+  selfHostedDescription: 'A self-hosted Tomadora Cloud',
   serverAddress: 'Server address',
   errorInvalidAddressHeading: 'Enter the server’s web address',
   errorInvalidAddressDescription:
     'Use the address your team gave you, such as https://cloud.example.com.',
   errorUnreachableHeading: 'Couldn’t reach this server',
   errorUnreachableDescription: 'Check the address and your connection, then try again.',
-  errorNotCloudHeading: 'This isn’t a Forevector Cloud server',
+  errorNotCloudHeading: 'This isn’t a Tomadora Cloud server',
   errorNotCloudDescription:
-    'The address answered, but not as Forevector Cloud. Ask your team for the right one.',
+    'The address answered, but not as Tomadora Cloud. Ask your team for the right one.',
   errorServerOutdatedHeading: 'This server needs an update',
   errorServerOutdatedDescription:
-    'It runs an older version of Forevector Cloud than this app supports.',
-  errorEditorOutdatedHeading: 'Update Forevector to use this server',
-  errorEditorOutdatedDescription: 'This server needs a newer version of Forevector than this one.',
+    'It runs an older version of Tomadora Cloud than this app supports.',
+  errorEditorOutdatedHeading: 'Update Tomadora to use this server',
+  errorEditorOutdatedDescription: 'This server needs a newer version of Tomadora than this one.',
   editorOutdatedBanner: params(
-    '{host} needs a newer version of Forevector. Update to keep working with your files there.'
+    '{host} needs a newer version of Tomadora. Update to keep working with your files there.'
   ),
-  updateOpenPencil: 'Update Forevector',
+  updateOpenPencil: 'Update Tomadora',
   movingBanner: params(
-    'Forevector is moving to {host} on {date}. Files kept in this browser stay here: save them to Cloud or download them first.'
+    'Tomadora is moving to {host} on {date}. Files kept in this browser stay here: save them to Cloud or download them first.'
   ),
   movingOpen: 'Open in Cloud',
   errorDeniedHeading: 'Sign-in was denied',
@@ -147,8 +147,8 @@ export const cloudMessageDefaults = {
   shareCanView: 'can view',
   shareView: 'View',
   shareEdit: 'Edit',
-  shareDescriptionInWorkspace: params('In {workspace} on Forevector Cloud'),
-  shareDescription: 'On Forevector Cloud',
+  shareDescriptionInWorkspace: params('In {workspace} on Tomadora Cloud'),
+  shareDescription: 'On Tomadora Cloud',
   // Forevector: Figma's wording.
   shareAddPeople: 'Add comma separated emails to invite',
   shareEmailAddress: 'Email address',
@@ -328,8 +328,8 @@ export const cloudMessageDefaults = {
   settingsEmptyDescription:
     'Keep files in sync across devices and edit them with others. Documents on this device stay where they are.',
   settingsConnectServer: 'Connect a server',
-  settingsOfficialDescription: 'Hosted by Forevector, nothing to set up.',
-  settingsSelfHostedDescription: 'A self-hosted Forevector Cloud, at the address your team uses.',
+  settingsOfficialDescription: 'Hosted by Tomadora, nothing to set up.',
+  settingsSelfHostedDescription: 'A self-hosted Tomadora Cloud, at the address your team uses.',
   settingsOnHome: 'On Home',
   settingsSignInExpired: 'Sign-in expired',
   settingsSignInExpiredFor: params('Sign-in expired for {email}'),
@@ -393,7 +393,7 @@ export const cloudMessageDefaults = {
   homeSignIn: 'Sign in…',
   homeStorage: 'Storage',
   homeStorageSettings: 'Storage settings',
-  homeCloudOnHost: params('Forevector Cloud · {host}'),
+  homeCloudOnHost: params('Tomadora Cloud · {host}'),
   homeUsageUsed: params('{used} used'),
   homeUsageOf: params('{used} of {total}'),
   // Every workspace an account owns shares its plan's storage, so this counts all of them.

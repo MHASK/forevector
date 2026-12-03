@@ -44,7 +44,7 @@ const { locale, dir, t, server } = useEmailLocalization()
           :src="`${server.url}${LOGO_PATH}`"
           :width="44"
           :height="44"
-          alt="Forevector"
+          alt="Tomadora"
           :style="styles.logo"
         />
         <Heading as="h1" :style="styles.heading">{{ heading }}</Heading>

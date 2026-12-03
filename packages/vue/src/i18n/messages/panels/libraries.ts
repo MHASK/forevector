@@ -74,6 +74,6 @@ export const libraryPanelMessageDefaults = {
   workspaceLibrariesUnavailable: 'Open a document from a Cloud workspace to use its libraries',
   communityLibraries: 'Community',
   communityLibrariesDescription:
-    'Published by the Forevector Cloud gallery for any document to use. New versions the gallery publishes show up as updates.',
+    'Published by the Tomadora Cloud gallery for any document to use. New versions the gallery publishes show up as updates.',
   preferLibrary: 'Prefer this library'
 } as const

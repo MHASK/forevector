@@ -38,7 +38,7 @@ export function createToolDescriptors(filesystemEnabled: boolean): ToolDescripto
     {
       name: 'list_documents',
       description:
-        'List open Forevector documents/tabs with their IDs, file paths, current pages, and pages.',
+        'List open Tomadora documents/tabs with their IDs, file paths, current pages, and pages.',
       effect: 'read',
       availability: 'default',
       capabilities: ['document:read'],

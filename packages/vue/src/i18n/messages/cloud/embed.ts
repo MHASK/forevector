@@ -4,7 +4,7 @@ export const cloudEmbedMessageDefaults = {
   unavailable: 'This file isn’t shared anymore, or the link is wrong.',
   failed: 'The file couldn’t open.',
   tryAgain: 'Try again',
-  openInEditor: 'Open in Forevector',
+  openInEditor: 'Open in Tomadora',
   zoomToFit: 'Zoom to fit',
   pages: 'Pages'
 }

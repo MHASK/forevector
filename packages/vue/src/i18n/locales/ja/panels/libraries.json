@@ -69,6 +69,6 @@
   "storageLibrariesUnavailable": "このストレージ プロバイダーはライブラリをサポートしていません",
   "workspaceLibrariesUnavailable": "Cloud のワークスペースのドキュメントを開くと、そのライブラリを使えます",
   "communityLibraries": "コミュニティ",
-  "communityLibrariesDescription": "Forevector Cloud のギャラリーが公開し、どのドキュメントでも使えます。ギャラリーが公開した新しいバージョンは更新として表示されます。",
+  "communityLibrariesDescription": "Tomadora Cloud のギャラリーが公開し、どのドキュメントでも使えます。ギャラリーが公開した新しいバージョンは更新として表示されます。",
   "preferLibrary": "このライブラリを優先"
 }

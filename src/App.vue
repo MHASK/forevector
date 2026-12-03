@@ -18,7 +18,7 @@ const { locale } = useLocale()
 const dir = useInterfaceDirection()
 
 useHead({
-  titleTemplate: (title) => (title ? `${title} – Forevector` : 'Forevector'),
+  titleTemplate: (title) => (title ? `${title} – Tomadora` : 'Tomadora'),
   htmlAttrs: {
     lang: locale,
     dir,

@@ -68,7 +68,7 @@
   "paletteSearchPlaceholder": "コマンドを入力または検索…",
   "paletteAriaLabel": "コマンドパレット",
   "paletteSearchAriaLabel": "コマンドを検索",
-  "paletteDescription": "Forevector のコマンドを検索して実行します。",
+  "paletteDescription": "Tomadora のコマンドを検索して実行します。",
   "paletteNoCommands": "コマンドが見つかりません。",
   "paletteBack": "戻る"
 }

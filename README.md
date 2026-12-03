@@ -1,8 +1,8 @@
-# Forevector
+# Tomadora
 
 [![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-Forevector is an open-source design tool for teams that host their own work. It runs on the web and
+Tomadora is an open-source design tool for teams that host their own work. It runs on the web and
 as a desktop app, edits in real time with everyone on the file, and keeps every file on a server you
 run.
 
@@ -26,7 +26,7 @@ web editor from source.
 
 ## Run from source
 
-Forevector needs [Bun](https://bun.sh) 1.4.4 or newer.
+Tomadora needs [Bun](https://bun.sh) 1.4.4 or newer.
 
 ```sh
 git clone https://github.com/MHASK/forevector.git
