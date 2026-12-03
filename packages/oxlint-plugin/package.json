@@ -7,7 +7,7 @@
     "oxlint",
     "oxlint-plugin"
   ],
-  "license": "MIT",
+  "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/open-pencil/open-pencil.git",

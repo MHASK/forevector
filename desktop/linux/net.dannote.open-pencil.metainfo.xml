@@ -3,7 +3,7 @@
 <component type="desktop-application">
   <id>net.dannote.open-pencil</id>
   <metadata_license>CC0-1.0</metadata_license>
-  <project_license>MIT</project_license>
+  <project_license>Apache-2.0</project_license>
   <name>OpenPencil</name>
   <summary>Open-source design editor that opens and saves Figma files</summary>
   <developer id="net.dannote">

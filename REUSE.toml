@@ -2,12 +2,13 @@
 # annotations override earlier ones for the paths they match.
 version = 1
 
-# The editor, its packages, and the repository tooling.
+# The editor, its packages, and the repository tooling. Portions first released under MIT are
+# relicensed under Apache-2.0 as MIT allows; their notice stays in LICENSES/MIT.txt.
 [[annotations]]
 path = "**"
 precedence = "override"
-SPDX-FileCopyrightText = "2026 Danila Poyarkov and OpenPencil contributors"
-SPDX-License-Identifier = "MIT"
+SPDX-FileCopyrightText = ["2026 Muhammed Ashique Kuthini", "2026 Danila Poyarkov and OpenPencil contributors"]
+SPDX-License-Identifier = "Apache-2.0"
 
 # OpenPencil Cloud's server, relay, and administration, and the pages it serves for signing in,
 # account security, and administration.

@@ -1,6 +1,6 @@
 # Tomadora
 
-[![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Apache 2.0 license](https://img.shields.io/badge/license-Apache_2.0-blue)](LICENSE)
 
 Tomadora is an open-source design tool for teams that host their own work. It runs on the web and
 as a desktop app, edits in real time with everyone on the file, and keeps every file on a server you
@@ -77,4 +77,5 @@ test and send a change.
 
 ## License
 
-MIT. See [LICENSE](LICENSE); third-party notices are in [LICENSES](LICENSES).
+Apache 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE); third-party notices are in
+[LICENSES](LICENSES). The Tomadora name and logo are trademarks: see [TRADEMARKS.md](TRADEMARKS.md).
