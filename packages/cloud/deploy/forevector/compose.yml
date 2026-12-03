@@ -160,8 +160,28 @@ services:
       - --no-tls
       - --no-dtls
       - --no-multicast-peers
+      # Every signed-in account gets TURN credentials, so the relay must never reach the host's
+      # private networks (Postgres, storage and the server share one with it), loopback,
+      # link-local or cloud metadata, nor open TCP to anything. The caps keep one account, or a
+      # flood of them, from taking the host's bandwidth: 256 KB/s a session, 50 Mbit/s in all.
+      - --no-tcp-relay
       - --denied-peer-ip=0.0.0.0-0.255.255.255
+      - --denied-peer-ip=10.0.0.0-10.255.255.255
+      - --denied-peer-ip=100.64.0.0-100.127.255.255
+      - --denied-peer-ip=127.0.0.0-127.255.255.255
       - --denied-peer-ip=169.254.0.0-169.254.255.255
+      - --denied-peer-ip=172.16.0.0-172.31.255.255
+      - --denied-peer-ip=192.0.0.0-192.0.0.255
+      - --denied-peer-ip=192.168.0.0-192.168.255.255
+      - --denied-peer-ip=198.18.0.0-198.19.255.255
+      - --denied-peer-ip=240.0.0.0-255.255.255.255
+      - --denied-peer-ip=::1
+      - --denied-peer-ip=fc00::-fdff:ffff:ffff:ffff:ffff:ffff:ffff:ffff
+      - --denied-peer-ip=fe80::-febf:ffff:ffff:ffff:ffff:ffff:ffff:ffff
+      - --user-quota=${FOREVECTOR_TURN_USER_QUOTA:-16}
+      - --total-quota=${FOREVECTOR_TURN_TOTAL_QUOTA:-400}
+      - --max-bps=${FOREVECTOR_TURN_SESSION_BPS:-262144}
+      - --bps-capacity=${FOREVECTOR_TURN_TOTAL_BPS:-6250000}
     # TURN is not proxied: people's devices reach these ports directly, so on a server they are
     # published on FOREVECTOR_TURN_BIND_ADDRESS (0.0.0.0) even while HTTP stays behind a proxy.
     ports:

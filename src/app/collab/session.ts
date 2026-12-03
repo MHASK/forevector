@@ -1,4 +1,5 @@
 import { useIntervalFn } from '@vueuse/core'
+import { throttle } from 'es-toolkit/function'
 import { computed, ref, shallowRef, watch, type ComputedRef, type Ref } from 'vue'
 import { IndexeddbPersistence } from 'y-indexeddb'
 import type * as Y from 'yjs'
@@ -26,6 +27,9 @@ import { attachRoomVoice, type RoomVoice } from '@/app/collab/voice/room'
 import type { EditorStore } from '@/app/editor/active-store'
 import { setPeers } from '@/app/presence/registry'
 import { ROOM_STATUS_TICK_MS, ROOM_UNREACHABLE_MS } from '@/constants'
+
+/** Forevector: the least time between two cursor updates a tab sends its room. */
+const CURSOR_PUBLISH_MS = 50
 
 /** How a tab came to be in a room: by sharing its own document, or by joining someone's. */
 export type RoomOrigin = 'shared' | 'joined'
@@ -198,6 +202,11 @@ export function openRoomSession({
     if (cursor) awareness.setLocalStateField('cursor', { ...cursor, zoom: viewport.zoom })
   })
   const stopAgentSync = publishLocalAgents(store, () => awareness, identity.color)
+  // Forevector: at most 20 cursor updates a second, the first and the last always sent. Each goes
+  // to every peer, some through TURN, and receivers already glide between positions.
+  const publishCursor = throttle((x: number, y: number, pageId: string) => {
+    awareness.setLocalStateField('cursor', { x, y, pageId, zoom: store.state.zoom })
+  }, CURSOR_PUBLISH_MS)
   const stopAgentPreviews = shareAgentPreviews(store, connection)
   const voice = attachRoomVoice({ awareness, peers, connection })
   let disposed = false
@@ -214,7 +223,7 @@ export function openRoomSession({
     leavable,
     saves: room.saves,
     updateCursor(x, y, pageId) {
-      awareness.setLocalStateField('cursor', { x, y, pageId, zoom: store.state.zoom })
+      publishCursor(x, y, pageId)
     },
     updateSelection(ids) {
       awareness.setLocalStateField('selection', ids)
@@ -238,6 +247,7 @@ export function openRoomSession({
       stopNameWatch()
       stopZoomWatch()
       stopAgentSync()
+      publishCursor.cancel()
       stopAgentPreviews()
       voice.dispose()
       stopChanges()

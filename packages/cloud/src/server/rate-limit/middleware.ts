@@ -44,6 +44,9 @@ export const CLOUD_RATE_LIMITS = {
     actorLimit: 60
   },
   workspaceCreation: { namespace: 'workspace-creation', windowMs: 60_000, limit: 30 },
+  // Forevector: TURN and signalling credentials. An editor asks again only as they near expiry or
+  // its rooms change; each answer is a new TURN username, so per-user TURN quotas lean on this.
+  peerToPeer: { namespace: 'peer-to-peer', windowMs: 3_600_000, limit: 60 },
   documentCreation: {
     namespace: 'document-creation',
     windowMs: 60_000,

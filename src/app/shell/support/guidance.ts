@@ -20,7 +20,8 @@ export interface SupportLink {
 
 // Forevector: no System requirements link, since upstream's page is on openpencil.dev.
 export const WEBVIEW2_DOWNLOAD_URL = 'https://developer.microsoft.com/microsoft-edge/webview2/'
-const ISSUE_URL = 'https://github.com/open-pencil/open-pencil/issues/new'
+// Forevector: reports go to our repository.
+const ISSUE_URL = 'https://github.com/MHASK/forevector/issues/new'
 
 export const MINIMUM_MACOS_VERSION = 13
 export const MINIMUM_WEBKITGTK_VERSION = '2.40'
@@ -71,7 +72,7 @@ const DESKTOP_ISSUE_PLATFORMS: Partial<Record<SupportEnvironment['os'], string>>
 const SELF_HOSTED_WEB_PLATFORM = 'Web (self-hosted or other address)'
 
 function issuePlatform(env: SupportEnvironment): string {
-  if (env.host === 'browser') return 'Web (app.openpencil.dev)'
+  if (env.host === 'browser') return 'Web (tomadora.com)'
   return DESKTOP_ISSUE_PLATFORMS[env.os] ?? 'Not sure'
 }
 

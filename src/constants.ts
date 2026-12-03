@@ -77,7 +77,8 @@ export const ROOM_UNREACHABLE_MS = 20_000
 /** How often a room tab rechecks its connection while it waits for the file. */
 export const ROOM_STATUS_TICK_MS = 500
 
-export const WEB_APP_ORIGIN = 'https://app.openpencil.dev'
+// Forevector: the web app is served at tomadora.com; this build never sends anyone to openpencil.dev.
+export const WEB_APP_ORIGIN = 'https://tomadora.com'
 /**
  * The privacy page: every request the app makes, and every usage event and field. Forevector:
  * upstream's is on openpencil.dev, which this build never links to, so there is none yet.
@@ -89,7 +90,8 @@ export const PRIVACY_URL: string | undefined = undefined
  */
 export const OFFICIAL_CLOUD_URL =
   (typeof __OPENPENCIL_OFFICIAL_CLOUD_URL__ === 'string' && __OPENPENCIL_OFFICIAL_CLOUD_URL__) ||
-  'https://cloud.openpencil.dev'
+  // Forevector: tomadora.com, the shared coordination server, never upstream's.
+  'https://tomadora.com'
 /** Whether this is the editor a Cloud server serves on its own address (`bun run build:cloud`). */
 /**
  * Forevector is self-hosted first: the editor lists only servers its people add (Settings → Cloud)
@@ -104,7 +106,8 @@ export const FOREVECTOR_TEAM_SERVER_URL =
 export const IS_CLOUD_SITE =
   typeof __OPENPENCIL_CLOUD_SITE__ === 'boolean' && __OPENPENCIL_CLOUD_SITE__
 /** Where the desktop app's installers are published. */
-export const DESKTOP_DOWNLOAD_URL = 'https://github.com/open-pencil/open-pencil/releases/latest'
+// Forevector: our releases, which installed apps also update from.
+export const DESKTOP_DOWNLOAD_URL = 'https://github.com/MHASK/forevector/releases/latest'
 export const NODE_DOWNLOAD_URL = 'https://nodejs.org/en/download'
 
 /**

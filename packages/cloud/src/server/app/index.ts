@@ -3,7 +3,8 @@ import {
   CLOUD_MCP_PATH,
   CLOUD_DISCOVERY_PATH,
   CLOUD_PROTOCOL_VERSION,
-  CLOUD_SERVICES_JWKS_PATH
+  CLOUD_SERVICES_JWKS_PATH,
+  PEER_TO_PEER_PATH
 } from '#cloud/contract'
 import type { CloudAPIEnvironment } from '#cloud/server/api'
 import { AUTH_BASE_PATH } from '#cloud/server/auth'
@@ -138,6 +139,7 @@ export function createCloudApp(services: CloudServices) {
     .use('/api/documents/:documentId/summary', checks.allowLeavingRead)
     .use('/api/*', checks.requireActiveActor)
     // Forevector: ICE servers and signalling for peer-to-peer rooms, for signed-in sessions.
+    .use(PEER_TO_PEER_PATH, limiters.peerToPeerLimiter)
     .route('/', createPeerToPeerRoutes(config))
     .route(ADMIN_API_PATH, routers.admin)
     .use('/api/*', limiters.authenticatedMutationLimiter)

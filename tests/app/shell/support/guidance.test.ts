@@ -142,9 +142,9 @@ describe('unsupported engine guidance', () => {
       MISSING
     )
     const url = reportLink(notice)
-    expect(url.origin + url.pathname).toBe('https://github.com/open-pencil/open-pencil/issues/new')
+    expect(url.origin + url.pathname).toBe('https://github.com/MHASK/forevector/issues/new')
     expect(url.searchParams.get('template')).toBe('bug_report.yml')
-    expect(url.searchParams.get('platform')).toBe('Web (app.openpencil.dev)')
+    expect(url.searchParams.get('platform')).toBe('Web (tomadora.com)')
     expect(url.searchParams.get('browser')).toBe('test-agent')
     expect(url.searchParams.get('logs')).toContain('Missing: String.prototype.isWellFormed')
     expect(url.searchParams.get('logs')).toContain('Browser: Firefox 115')
@@ -181,7 +181,7 @@ describe('problem report without the report service', () => {
         'other'
       )
     )
-    expect(url.origin + url.pathname).toBe('https://github.com/open-pencil/open-pencil/issues/new')
+    expect(url.origin + url.pathname).toBe('https://github.com/MHASK/forevector/issues/new')
     expect(url.searchParams.get('template')).toBe('bug_report.yml')
     expect(url.searchParams.get('platform')).toBe('macOS (Tauri)')
     expect(url.searchParams.get('logs')).toContain('OS: macos 15.1')
@@ -196,6 +196,6 @@ describe('problem report without the report service', () => {
     const official = new URL(
       problemReportIssueURL(environment({ os: 'linux', browser: 'firefox' }), 'web-app')
     )
-    expect(official.searchParams.get('platform')).toBe('Web (app.openpencil.dev)')
+    expect(official.searchParams.get('platform')).toBe('Web (tomadora.com)')
   })
 })

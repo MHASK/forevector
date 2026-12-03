@@ -156,6 +156,26 @@ describe('room sessions', () => {
     })
   })
 
+  // Forevector: cursor updates are throttled, since each goes to every peer and some through TURN.
+  test('a burst of cursor moves sends the first at once and settles on the last', async () => {
+    await withRooms(async (open, settle) => {
+      const host = newStore('Shared')
+      const shared = open({ roomId: ROOM_A, store: host, origin: 'shared' })
+      shared.shareDocument()
+      const guest = newStore()
+      const joined = open({ roomId: ROOM_A, store: guest, origin: 'joined' })
+      await settle()
+
+      for (const x of [1, 2, 3, 4, 5]) joined.updateCursor(x, 0, firstPageId(guest))
+      await settle()
+      expect(shared.peers.value.map((peer) => peer.cursor?.x)).toEqual([1])
+
+      await new Promise((resolve) => setTimeout(resolve, 80))
+      await settle()
+      expect(shared.peers.value.map((peer) => peer.cursor?.x)).toEqual([5])
+    })
+  })
+
   test('an edit in a tab whose room has no document yet stays in that tab', async () => {
     await withRooms(async (open, settle) => {
       const guest = newStore()

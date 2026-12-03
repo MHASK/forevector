@@ -2,7 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import { createCloudTestDatabase } from '#cloud-tests/helpers/database'
 import type { CloudAPIEnvironment } from '#cloud/server/api'
+import { PEER_TO_PEER_PATH } from '#cloud/contract'
 import {
+  CLOUD_RATE_LIMITS,
   createActorRateLimiter,
   createResourceRateLimiter,
   createRouteRateLimiter,
@@ -99,6 +101,34 @@ describe('rate limit budgets', () => {
       expect(await upload('b')).toEqual({ status: 200, limit: '3', remaining: '0' })
       // Three uploads in all: another document does not reopen the actor's budget.
       expect((await upload('c')).status).toBe(429)
+    } finally {
+      await runtime.close()
+    }
+  })
+
+  // Forevector: every answer is a new TURN username, so this budget is what holds coturn's
+  // per-user quota to one account rather than to one request.
+  test('limits how often one account takes peer-to-peer credentials', async () => {
+    const runtime = await createCloudTestDatabase()
+    try {
+      const signedIn = (userId: string) =>
+        new Hono<CloudAPIEnvironment>()
+          .use('/*', async (context, next) => {
+            context.set('actor', { userId, email: `${userId}@example.com`, name: userId })
+            await next()
+          })
+          .use(
+            PEER_TO_PEER_PATH,
+            createActorRateLimiter(runtime.database, SECRET, CLOUD_RATE_LIMITS.peerToPeer)
+          )
+          .get(PEER_TO_PEER_PATH, (context) => context.json({}))
+      const ada = signedIn('ada')
+      const { limit } = CLOUD_RATE_LIMITS.peerToPeer
+      for (let request = 0; request < limit; request++) {
+        expect((await ada.request(PEER_TO_PEER_PATH)).status).toBe(200)
+      }
+      expect((await ada.request(PEER_TO_PEER_PATH)).status).toBe(429)
+      expect((await signedIn('grace').request(PEER_TO_PEER_PATH)).status).toBe(200)
     } finally {
       await runtime.close()
     }

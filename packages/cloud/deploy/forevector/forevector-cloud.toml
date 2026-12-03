@@ -74,7 +74,7 @@ turn_urls = [
   "turn:${FOREVECTOR_TURN_HOST}:${FOREVECTOR_TURN_PORT}?transport=udp",
   "turn:${FOREVECTOR_TURN_HOST}:${FOREVECTOR_TURN_PORT}?transport=tcp"
 ]
-credential_lifetime_minutes = 720
+credential_lifetime_minutes = 240
 
 [documents]
 retention_days = 30
