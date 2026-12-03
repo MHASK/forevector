@@ -14,6 +14,8 @@ The first Tomadora desktop release. Install it from the disk image once; after t
 ### Changed
 
 - The app is now called Tomadora, with the dino as its icon. It keeps its settings and files from earlier builds.
+- Live rooms send at most 20 cursor updates a second, which keeps relayed connections light.
+- Help → Report a problem and the desktop download link point to this repository.
 
 ### Fixed
 
