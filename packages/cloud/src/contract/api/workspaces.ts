@@ -9,6 +9,8 @@ import {
   createdWorkspaceInvitationSchema,
   createWorkspaceInvitationSchema,
   createWorkspaceSchema,
+  joinedWorkspaceSchema,
+  pendingWorkspaceInvitationsSchema,
   updateWorkspaceMemberSchema,
   updateWorkspaceSchema,
   workspaceListSchema,
@@ -17,6 +19,7 @@ import {
 } from '../workspaces'
 import { WORKSPACE_ERRORS } from './errors'
 import {
+  invitationParamsSchema,
   workspaceInvitationParamsSchema,
   workspaceMemberParamsSchema,
   workspaceParamsSchema
@@ -70,7 +73,15 @@ export const workspacesContract = {
   entitlements: route
     .meta(at('GET', '/workspaces/{workspaceId}/entitlements'))
     .input(v.object({ params: workspaceParamsSchema }))
-    .output(v.object({ entitlements: workspaceEntitlementsSchema }))
+    .output(v.object({ entitlements: workspaceEntitlementsSchema })),
+  // Forevector: invitations waiting for the signed-in account, joined without their links.
+  pendingInvitations: route
+    .meta(at('GET', '/workspace-invitations'))
+    .output(pendingWorkspaceInvitationsSchema),
+  acceptPendingInvitation: route
+    .meta(at('POST', '/workspace-invitations/{invitationId}/accept'))
+    .input(v.object({ params: invitationParamsSchema }))
+    .output(joinedWorkspaceSchema)
 }
 
 /**

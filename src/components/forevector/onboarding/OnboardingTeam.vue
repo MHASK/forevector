@@ -1,26 +1,31 @@
 <script setup lang="ts">
 import { computed, shallowRef, useId } from 'vue'
 
+import type { PendingWorkspaceInvitation } from '@open-pencil/cloud/contract'
 import { useMessages } from '@open-pencil/vue/i18n'
 import { vTestId } from '@open-pencil/vue/testing'
 
 import type { HomeCloudWorkspace } from '@/app/cloud/home'
 import type { OnboardingTeam } from '@/app/forevector/onboarding/team'
 import AppButton from '@/components/ui/button/AppButton.vue'
+import AppAlert from '@/components/ui/feedback/AppAlert.vue'
 import AppInput from '@/components/ui/input/AppInput.vue'
+import { onboardingAlert } from '@/theme/forevector/onboarding'
 
 import OnboardingHeader from './OnboardingHeader.vue'
 import OnboardingRow from './OnboardingRow.vue'
 import { onboarding } from './ui'
 
 /**
- * Forevector: the team step. The person's teams, each with their part in it and how many people
- * are in it; choosing one opens Home on it. Under them, a name and Create make a new one.
+ * Forevector: the team step. Invitations to teams waiting for the account, each joined with a
+ * press; then the person's teams, each with their part in it and how many people are in it;
+ * choosing one opens Home on it. Under them, a name and Create make a new one.
  */
 const { team } = defineProps<{ team: OnboardingTeam }>()
 const emit = defineEmits<{ chosen: []; skip: [] }>()
 const files = useMessages('files')
 const cloud = useMessages('cloud/editor')
+const setup = useMessages('cloud/setup')
 const ui = onboarding()
 const id = useId()
 const name = shallowRef('')
@@ -42,6 +47,26 @@ function note(workspace: HomeCloudWorkspace): string {
   return people ? `${role(workspace)} · ${files.value.onboardingPeople(people)}` : role(workspace)
 }
 
+function invitationNote(invitation: PendingWorkspaceInvitation): string {
+  const roles = {
+    admin: cloud.value.roleAdmin,
+    editor: cloud.value.roleEditor,
+    viewer: cloud.value.roleViewer
+  }
+  return invitation.inviterName
+    ? `${roles[invitation.role]} · ${setup.value.invitedBy({ name: invitation.inviterName })}`
+    : roles[invitation.role]
+}
+
+const joinFailureText = computed(() => {
+  if (team.joinFailure.value === 'gone') return cloud.value.invitationUnavailableDescriptionNoName
+  return team.joinFailure.value ? setup.value.failedUnavailable : null
+})
+
+async function join(invitationId: string): Promise<void> {
+  if (await team.join(invitationId)) emit('chosen')
+}
+
 function choose(workspaceId: string): void {
   team.choose(workspaceId)
   emit('chosen')
@@ -54,6 +79,29 @@ async function create(): Promise<void> {
 
 <template>
   <OnboardingHeader :title="files.onboardingTeamTitle" :description="description" />
+
+  <div v-if="team.invitations.value.length" :class="ui.section()">
+    <div :class="ui.sectionHead()">
+      <span :class="ui.small()">{{ setup.invitations }}</span>
+    </div>
+    <div :class="ui.rows()" data-test-id="onboarding-invitations">
+      <OnboardingRow
+        v-for="invitation in team.invitations.value"
+        :key="invitation.id"
+        :label="setup.joinTitle({ workspace: invitation.workspaceName })"
+        :disabled="team.joining.value === invitation.id"
+        :blocked="team.joining.value !== null && team.joining.value !== invitation.id"
+        v-test-id="`onboarding-join-${invitation.workspaceId}`"
+        @click="join(invitation.id)"
+      >
+        <template #icon>
+          <span :class="ui.avatar()">{{ invitation.workspaceName.slice(0, 1) }}</span>
+        </template>
+        <template #note>{{ invitationNote(invitation) }}</template>
+      </OnboardingRow>
+    </div>
+  </div>
+  <AppAlert v-if="joinFailureText" tone="error" :heading="joinFailureText" :ui="onboardingAlert" />
 
   <div v-if="team.teams.value.length" :class="ui.rows()">
     <OnboardingRow

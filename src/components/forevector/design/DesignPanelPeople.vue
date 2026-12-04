@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { computed, watch } from 'vue'
 
-import { isCloudBinding } from '@/app/cloud/integration'
-import { cloudShareOpen } from '@/app/cloud/sharing/dialog'
+import { cloudShareOpen, isCloudBinding } from '@/app/cloud/integration'
 import { useEditorStore } from '@/app/editor/active-store'
 import { shareAsked } from '@/app/forevector/reviews/share'
 import { CloudShareButton } from '@/components/cloud/integration'

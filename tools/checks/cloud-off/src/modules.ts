@@ -18,6 +18,9 @@ const ALLOWED_MODULES = [
   /^src\/app\/cloud\/integration\/off\//,
   // The storage provider's identifier, which Home and Save to compare locations with.
   /^src\/app\/cloud\/sessions\/token\.ts$/,
+  // Forevector: the MCP server's name and the setup that pairs an agent with this editor, which
+  // terminal agents use without any Cloud; it imports only the shared contract.
+  /^src\/app\/cloud\/pairing\/setup\.ts$/,
   /^src\/components\/cloud\/integration\/off\.ts$/
 ]
 

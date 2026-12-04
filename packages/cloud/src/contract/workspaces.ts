@@ -85,6 +85,35 @@ export const createdWorkspaceInvitationSchema = v.object({
 })
 export type CreatedWorkspaceInvitation = v.InferOutput<typeof createdWorkspaceInvitationSchema>
 
+/**
+ * Forevector: an invitation to a workspace waiting for the signed-in account, addressed to its
+ * verified email, which it may accept without the link the email carried.
+ */
+export const pendingWorkspaceInvitationSchema = v.object({
+  id: v.pipe(v.string(), v.uuid()),
+  workspaceId: v.pipe(v.string(), v.uuid()),
+  workspaceName: v.string(),
+  role: workspaceRoleSchema,
+  /** Who sent it; null once their account is gone. */
+  inviterName: v.nullable(v.string()),
+  /** The email it was sent to, partly hidden, as an invitation link's preview shows it. */
+  recipientHint: v.string(),
+  expiresAt: v.string()
+})
+export type PendingWorkspaceInvitation = v.InferOutput<typeof pendingWorkspaceInvitationSchema>
+
+export const pendingWorkspaceInvitationsSchema = v.object({
+  invitations: v.array(pendingWorkspaceInvitationSchema)
+})
+export type PendingWorkspaceInvitations = v.InferOutput<typeof pendingWorkspaceInvitationsSchema>
+
+/** Forevector: the workspace an accepted invitation joined, and the role held there now. */
+export const joinedWorkspaceSchema = v.object({
+  workspaceId: v.pipe(v.string(), v.uuid()),
+  role: workspaceRoleSchema
+})
+export type JoinedWorkspace = v.InferOutput<typeof joinedWorkspaceSchema>
+
 export const updateWorkspaceMemberSchema = v.object({ role: workspaceRoleSchema })
 export type UpdateWorkspaceMemberInput = v.InferOutput<typeof updateWorkspaceMemberSchema>
 

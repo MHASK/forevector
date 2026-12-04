@@ -10,6 +10,8 @@ import {
   type InvitationPreview
 } from '@open-pencil/cloud/contract'
 
+// Forevector: a workspace joined from its invitation joins its open teams too.
+import { joinOpenTeams } from '@/app/forevector/workspace-setup/join'
 import { openHomeLocation } from '@/app/shell/menu/navigation'
 import { openStorageDocumentInNewTab } from '@/app/tabs'
 import { IS_BROWSER, OFFICIAL_CLOUD_URL } from '@/constants'
@@ -110,6 +112,9 @@ export async function checkCloudInvitation(): Promise<void> {
 /** Opens an invitation link: `/invitations/:id#token` on its server. */
 export function beginCloudInvitation(id: string, server: string, token: string): void {
   stored.value = JSON.stringify({ id, server, token } satisfies PendingInvitation)
+  // Forevector: a document's or a workspace's invitation opens in its own place, so the one
+  // before must not stand in for this one while it is read.
+  cloudInvitationPreview.value = null
   cloudInvitationOpen.value = true
   void checkCloudInvitation()
 }
@@ -168,6 +173,8 @@ export async function acceptCloudInvitation(router: Router): Promise<void> {
   }
   dismissCloudInvitation()
   if (accepted.kind === 'workspace') {
+    // Forevector: the open teams too, so the invitation's role reaches their projects' files.
+    await joinOpenTeams(server.id, accepted.workspaceId)
     await refreshCloudConnection(server)
     showCloudServerOnHome(server.id)
     openHomeLocation(router, { kind: 'workspace', id: accepted.workspaceId })

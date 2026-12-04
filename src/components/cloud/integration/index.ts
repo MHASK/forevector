@@ -23,3 +23,5 @@ export { default as CloudWorkspaceTree } from '../teams/CloudWorkspaceTree.vue'
 // Forevector: sharing and saving a canvas project on a team server, outside the editor.
 export { default as CloudDocumentShareDialog } from '../canvas/CloudDocumentShareDialog.vue'
 export { default as CloudSaveToTeamDialog } from '../canvas/CloudSaveToTeamDialog.vue'
+// Forevector: the first run's sign-in step, which signs in to a team server.
+export { default as CloudOnboardingSignIn } from '@/components/forevector/onboarding/OnboardingSignIn.vue'

@@ -32,7 +32,7 @@ import type { MenuEntry } from '@open-pencil/vue/editor/menu-model'
 import { useMessages } from '@open-pencil/vue/i18n'
 import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
 
-import { useCloudDocumentStatus } from '@/app/cloud/documents/status'
+import { useCloudDocumentStatus } from '@/app/cloud/integration'
 import { useEditorStore } from '@/app/editor/active-store'
 import { openStatusesDialog } from '@/app/editor/statuses/dialog'
 import { gitFolderOf, isGitBinding } from '@/app/forevector/git/binding'

@@ -18,6 +18,7 @@ import { personPortalMessageDefaults } from '#vue/i18n/messages/cloud/portal/per
 import { planPortalMessageDefaults } from '#vue/i18n/messages/cloud/portal/plan'
 import { requestPortalMessageDefaults } from '#vue/i18n/messages/cloud/portal/requests'
 import { accessTokenPortalMessageDefaults } from '#vue/i18n/messages/cloud/portal/tokens'
+import { cloudSetupMessageDefaults } from '#vue/i18n/messages/cloud/setup'
 import { cloudTeamsMessageDefaults } from '#vue/i18n/messages/cloud/teams'
 import { codeMessageDefaults } from '#vue/i18n/messages/code'
 import { collaborationMessageDefaults } from '#vue/i18n/messages/collaboration'
@@ -106,6 +107,8 @@ export const messageDefaults = {
   'cloud/portal/plan': planPortalMessageDefaults,
   'cloud/portal/requests': requestPortalMessageDefaults,
   'cloud/portal/tokens': accessTokenPortalMessageDefaults,
+  // Forevector: setting up and joining workspaces.
+  'cloud/setup': cloudSetupMessageDefaults,
   'cloud/teams': cloudTeamsMessageDefaults,
   code: codeMessageDefaults,
   collaboration: collaborationMessageDefaults,

@@ -11,6 +11,7 @@ import { computed, watch } from 'vue'
 
 import type { ProjectSummary, TeamSummary } from '@open-pencil/cloud/contract'
 import { useMessages } from '@open-pencil/vue/i18n'
+import { vTestId } from '@open-pencil/vue/testing'
 
 import { homeCloudServer } from '@/app/cloud/servers/store'
 import { cloudConnection } from '@/app/cloud/sessions/connection'
@@ -31,6 +32,11 @@ import {
   openNameDialog
 } from '@/app/cloud/teams/structure'
 import { openNewWorkspace, openWorkspaceMembers } from '@/app/cloud/workspaces/manage'
+import {
+  loadPendingWorkspaceInvitations,
+  pendingWorkspaceInvitations
+} from '@/app/forevector/workspace-setup/join'
+import { openWorkspaceSetup } from '@/app/forevector/workspace-setup/state'
 import { homeLocation } from '@/app/home/location'
 // Forevector: drawn as the file browser's sidebar.
 import { fileBrowser } from '@/components/forevector/home/ui'
@@ -75,6 +81,11 @@ const ownWorkspaces = computed(() => {
   return (connection.value?.workspaces ?? []).filter((workspace) => workspace.id !== gallery)
 })
 const workspace = computed(() => ownWorkspaces.value.find((entry) => entry.id === workspaceId))
+const invitations = computed(() => pendingWorkspaceInvitations(serverId.value))
+const setup = useMessages('cloud/setup')
+function menuOpened(isOpen: boolean) {
+  if (isOpen && serverId.value) void loadPendingWorkspaceInvitations(serverId.value)
+}
 const initial = computed(
   () => Array.from(workspace.value?.name.trim() ?? '')[0]?.toLocaleUpperCase() ?? ''
 )
@@ -110,6 +121,13 @@ watch(
   },
   { immediate: true }
 )
+watch(
+  serverId,
+  (id) => {
+    if (id) void loadPendingWorkspaceInvitations(id)
+  },
+  { immediate: true }
+)
 
 const projectsOf = (team: TeamSummary): ProjectSummary[] =>
   browser.value?.projects.filter((project) => project.teamId === team.id) ?? []
@@ -135,7 +153,7 @@ const canAskToJoin = (team: TeamSummary) =>
 
 <template>
   <div v-if="place" :class="teams.tree()" data-test-id="cloud-workspace-tree">
-    <AppDropdownMenuRoot :modal="false">
+    <AppDropdownMenuRoot :modal="false" @update:open="menuOpened">
       <DropdownMenuTrigger :class="ui.team()" data-test-id="home-team">
         <span :class="ui.teamMark()" aria-hidden="true">{{ initial }}</span>
         <span :class="ui.teamName()">{{ workspace?.name }}</span>
@@ -166,7 +184,20 @@ const canAskToJoin = (team: TeamSummary) =>
             <span class="truncate">{{ entry.name }}</span>
           </DropdownMenuItem>
           <DropdownMenuItem
+            v-for="invitation in invitations"
+            :key="invitation.id"
             :class="menuUI.item({ justify: 'start' })"
+            v-test-id="`home-join-workspace-${invitation.workspaceId}`"
+            @select="openWorkspaceSetup({ kind: 'join', serverId: place.serverId, invitation })"
+          >
+            <icon-lucide-log-in :class="menuUI.icon()" data-direction="reading" />
+            <span class="truncate">{{
+              setup.joinTitle({ workspace: invitation.workspaceName })
+            }}</span>
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            :class="menuUI.item({ justify: 'start' })"
+            data-test-id="home-new-workspace"
             @select="openNewWorkspace(place.serverId)"
           >
             <icon-lucide-plus :class="menuUI.icon()" />
@@ -176,7 +207,8 @@ const canAskToJoin = (team: TeamSummary) =>
           <DropdownMenuItem
             v-if="browser?.canCreateTeams"
             :class="menuUI.item({ justify: 'start' })"
-            @select="openNameDialog(place, { kind: 'new-team' })"
+            data-test-id="home-new-team"
+            @select="openWorkspaceSetup({ kind: 'team', ...place })"
           >
             <icon-lucide-users :class="menuUI.icon()" />
             {{ t.newTeam }}
@@ -266,7 +298,7 @@ const canAskToJoin = (team: TeamSummary) =>
           <IconButton
             :label="t.newTeam"
             size="xs"
-            @click="openNameDialog(place, { kind: 'new-team' })"
+            @click="openWorkspaceSetup({ kind: 'team', ...place })"
           >
             <icon-lucide-plus class="size-3.5" />
           </IconButton>

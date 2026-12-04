@@ -10,14 +10,14 @@
 import { cloudDocumentURL } from '@open-pencil/cloud/contract'
 
 import {
+  CLOUD_STORAGE_PROVIDER_ID,
+  cloudCanvasPath,
   createCloudCanvas,
+  findCloudServer,
   openCloudCanvasDocument,
   saveCloudCanvasDocument,
   signedInCloud
-} from '@/app/cloud/canvas/documents'
-import { cloudCanvasPath } from '@/app/cloud/canvas/link'
-import { findCloudServer } from '@/app/cloud/servers/store'
-import { CLOUD_STORAGE_PROVIDER_ID } from '@/app/cloud/sessions/token'
+} from '@/app/cloud/integration'
 import { DEVICE_SPACE, projectSpaceId } from '@/app/forevector/work/model'
 import type { FileRef, WorkSnapshot } from '@/app/forevector/work/types'
 import { writable } from '@/app/home/files/model'

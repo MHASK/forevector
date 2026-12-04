@@ -37,6 +37,10 @@ describe('onboardingSteps', () => {
     ])
   })
 
+  test('keeps Team with a single team when invitations to others wait to be joined', () => {
+    expect(onboardingSteps({ ...base, signedIn: true, teams: 1, invitations: 1 })).toContain('team')
+  })
+
   test('leaves Team out for an invitation, which names the team', () => {
     expect(onboardingSteps({ ...base, invited: true })).toEqual(['sign-in', 'ai', 'start'])
   })

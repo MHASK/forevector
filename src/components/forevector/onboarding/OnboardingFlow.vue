@@ -6,10 +6,12 @@ import { useMessages } from '@open-pencil/vue/i18n'
 
 import {
   acceptCloudInvitation,
+  CLOUD_INCLUDED,
   cloudInvitationOpen,
-  dismissCloudInvitation
-} from '@/app/cloud/invitations/flow'
-import { useOnboardingSignIn } from '@/app/forevector/onboarding/sign-in'
+  dismissCloudInvitation,
+  useOnboardingSignIn,
+  useOnboardingTeam
+} from '@/app/cloud/integration'
 import { useOnboardingRecents } from '@/app/forevector/onboarding/start'
 import {
   finishOnboarding,
@@ -23,16 +25,15 @@ import {
   stepAfter,
   type OnboardingPage
 } from '@/app/forevector/onboarding/steps'
-import { useOnboardingTeam } from '@/app/forevector/onboarding/team'
 // Forevector: the welcome file, made when the first run ends.
 import { welcomeAfterFirstRun } from '@/app/forevector/welcome/file'
 import { homeLocation } from '@/app/home/location'
 import { openFileDialog } from '@/app/shell/menu/files'
 import { activeTab, createDocumentTab } from '@/app/tabs'
+import { CloudOnboardingSignIn as OnboardingSignIn } from '@/components/cloud/integration'
 
 import OnboardingAI from './OnboardingAI.vue'
 import OnboardingShell from './OnboardingShell.vue'
-import OnboardingSignIn from './OnboardingSignIn.vue'
 import OnboardingStart from './OnboardingStart.vue'
 import OnboardingTeam from './OnboardingTeam.vue'
 
@@ -65,15 +66,18 @@ watch(
   { immediate: true }
 )
 
-const steps = computed(() =>
-  onboardingSteps({
+const steps = computed(() => {
+  const listed = onboardingSteps({
     invited: invited.value,
     skippedSignIn: skippedSignIn.value,
     signedIn: team.signedIn.value,
-    teams: team.checking.value ? null : team.teams.value.length
+    teams: team.checking.value ? null : team.teams.value.length,
+    invitations: team.invitations.value.length
   })
-)
+  return CLOUD_INCLUDED ? listed : listed.filter((step) => step !== 'sign-in' && step !== 'team')
+})
 const page = computed(() => onboardingPage(onboardingStep.value))
+if (!CLOUD_INCLUDED && page.value === 'sign-in') showOnboardingStep('ai')
 const reached = shallowRef(new Set<OnboardingPage>([page.value]))
 watch(page, (current) => {
   if (!reached.value.has(current)) reached.value = new Set([...reached.value, current])
@@ -100,11 +104,13 @@ async function onSignedIn(): Promise<void> {
   if (passing) return
   passing = true
   skippedSignIn.value = false
-  const [only, ...others] = team.teams.value
   try {
     if (invited.value) await acceptCloudInvitation(router)
-    // One team: Home opens on it, with nothing to choose.
-    else if (only && others.length === 0) team.choose(only.id)
+    // One team: Home opens on it, with nothing to choose, unless invitations to others wait.
+    else if ((await team.loadInvitations()) === 0) {
+      const [only, ...others] = team.teams.value
+      if (only && others.length === 0) team.choose(only.id)
+    }
   } finally {
     passing = false
   }

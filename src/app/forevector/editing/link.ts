@@ -1,7 +1,7 @@
 import type { CommentThread } from '@open-pencil/scene-graph'
 import { messageStores } from '@open-pencil/vue/i18n'
 
-import { cloudLayerLinkURL } from '@/app/cloud/documents/link'
+import { cloudLayerLinkURL } from '@/app/cloud/integration'
 import type { EditorStore } from '@/app/editor/active-store'
 import { notificationMessages } from '@/app/i18n/notifications'
 import { toast } from '@/app/shell/ui'

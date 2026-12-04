@@ -8,17 +8,27 @@ import {
   cloudConnection,
   refreshCloudConnection
 } from '@/app/cloud/sessions/connection'
+import {
+  acceptPendingWorkspaceInvitation,
+  loadPendingWorkspaceInvitations,
+  pendingWorkspaceInvitations,
+  type JoinFailure
+} from '@/app/forevector/workspace-setup/join'
 import { homeLocation } from '@/app/home/location'
 
 /**
  * Forevector: the team step. A company is one workspace on the server, so the person picks
- * theirs, which Home then opens on, or makes one. The server's community gallery is no team.
- * Each team says the person's part in it and how many people are in it.
+ * theirs, which Home then opens on, joins one an invitation waits with, or makes one. The
+ * server's community gallery is no team. Each team says the person's part in it and how many
+ * people are in it.
  */
 export function useOnboardingTeam() {
   const cloud = useHomeCloud()
   const creating = shallowRef(false)
   const failed = shallowRef(false)
+  /** The invitation being joined, and why the last one could not be. */
+  const joining = shallowRef<string | null>(null)
+  const joinFailure = shallowRef<JoinFailure | null>(null)
 
   const teams = computed(() => cloud.workspaces.value.filter((workspace) => !workspace.public))
 
@@ -42,6 +52,37 @@ export function useOnboardingTeam() {
     )
     return new Map(counts.filter(([, count]) => count > 0))
   }, new Map<string, number>())
+
+  /** Invitations to teams waiting for the signed-in account, as the server last listed them. */
+  const invitations = computed(() =>
+    cloud.signedIn.value ? pendingWorkspaceInvitations(cloud.serverId.value) : []
+  )
+
+  /** Asks the server for the invitations waiting; none when signed out or out of reach. */
+  async function loadInvitations(): Promise<number> {
+    const serverId = cloud.serverId.value
+    if (!serverId || !cloud.signedIn.value) return 0
+    return (await loadPendingWorkspaceInvitations(serverId)).length
+  }
+
+  /** Joins the team an invitation names and chooses it; false when that didn't go through. */
+  async function join(invitationId: string): Promise<boolean> {
+    const serverId = cloud.serverId.value
+    if (!serverId || joining.value) return false
+    joining.value = invitationId
+    joinFailure.value = null
+    try {
+      const outcome = await acceptPendingWorkspaceInvitation(serverId, invitationId)
+      if ('failure' in outcome) {
+        joinFailure.value = outcome.failure
+        return false
+      }
+      choose(outcome.workspaceId)
+      return true
+    } finally {
+      joining.value = null
+    }
+  }
 
   function choose(workspaceId: string): void {
     const serverId = cloud.serverId.value
@@ -77,6 +118,11 @@ export function useOnboardingTeam() {
     people,
     creating,
     failed,
+    invitations,
+    joining,
+    joinFailure,
+    loadInvitations,
+    join,
     choose,
     create
   }

@@ -172,6 +172,92 @@ describe('workspace members', () => {
     }
   })
 
+  test('lists invitations waiting for a verified address and joins one without its link', async () => {
+    const { runtime, as } = await testApp()
+    try {
+      const created = await as(people.alice).workspaces.create({ body: { name: 'Acme' } })
+      const workspaceId = created.workspace.id
+      const invited = await as(people.alice).workspaces.invite({
+        params: { workspaceId },
+        body: { email: 'BOB@example.com', role: 'editor' }
+      })
+      const invitationId = invited.invitation.id
+
+      expect(await as(people.bob).workspaces.pendingInvitations()).toEqual({
+        invitations: [
+          {
+            id: invitationId,
+            workspaceId,
+            workspaceName: 'Acme',
+            role: 'editor',
+            inviterName: 'Alice',
+            recipientHint: 'bo***@example.com',
+            expiresAt: expect.any(String)
+          }
+        ]
+      })
+      // Someone else neither sees it nor joins with it.
+      expect(await as(people.carol).workspaces.pendingInvitations()).toEqual({ invitations: [] })
+      expect(
+        await outcome(
+          as(people.carol).workspaces.acceptPendingInvitation({ params: { invitationId } })
+        )
+      ).toMatchObject({ status: 404 })
+
+      // An address nobody verified waits for its link.
+      await runtime.database
+        .updateTable('user')
+        .set({ emailVerified: false })
+        .where('id', '=', people.bob.userId)
+        .execute()
+      expect(await as(people.bob).workspaces.pendingInvitations()).toEqual({ invitations: [] })
+      expect(
+        await outcome(
+          as(people.bob).workspaces.acceptPendingInvitation({ params: { invitationId } })
+        )
+      ).toMatchObject({ status: 404 })
+      await runtime.database
+        .updateTable('user')
+        .set({ emailVerified: true })
+        .where('id', '=', people.bob.userId)
+        .execute()
+
+      expect(
+        await as(people.bob).workspaces.acceptPendingInvitation({ params: { invitationId } })
+      ).toEqual({ workspaceId, role: 'editor' })
+      expect((await as(people.bob).workspaces.list()).workspaces).toContainEqual(
+        expect.objectContaining({ id: workspaceId, role: 'editor' })
+      )
+      // Used, it waits no more, and its link no longer works either.
+      expect(await as(people.bob).workspaces.pendingInvitations()).toEqual({ invitations: [] })
+      expect(
+        await outcome(
+          as(people.bob).workspaces.acceptPendingInvitation({ params: { invitationId } })
+        )
+      ).toMatchObject({ status: 404 })
+      expect(
+        await outcome(
+          as(people.bob).sharing.acceptInvitation({
+            params: { invitationId },
+            body: { token: new URL(invited.acceptanceURL).hash.slice(1) }
+          })
+        )
+      ).toMatchObject({ status: 404 })
+
+      // A withdrawn invitation stops waiting.
+      const withdrawn = await as(people.alice).workspaces.invite({
+        params: { workspaceId },
+        body: { email: 'carol@example.com', role: 'viewer' }
+      })
+      await as(people.alice).workspaces.revokeInvitation({
+        params: { workspaceId, invitationId: withdrawn.invitation.id }
+      })
+      expect(await as(people.carol).workspaces.pendingInvitations()).toEqual({ invitations: [] })
+    } finally {
+      await runtime.close()
+    }
+  })
+
   test('answers 429 past the recipient’s daily budget, which deleting the workspace keeps', async () => {
     const { runtime, as } = await testApp()
     try {

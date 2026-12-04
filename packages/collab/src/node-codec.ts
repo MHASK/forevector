@@ -1,12 +1,21 @@
-import { cloneDeep, isPlainObject, omit } from 'es-toolkit'
+import { cloneDeep, isEqual, isPlainObject, omit } from 'es-toolkit'
 import * as v from 'valibot'
 
-import type { Fill, GeometryPath, SceneNode, SourceMetadata } from '@open-pencil/scene-graph'
+import type {
+  Fill,
+  GeometryPath,
+  NodeType,
+  SceneNode,
+  SourceMetadata
+} from '@open-pencil/scene-graph'
 import {
   deserializeInstanceOverrideState,
   serializeInstanceOverrideState
 } from '@open-pencil/scene-graph/instances/overrides'
-import { createDefaultSourceMetadata } from '@open-pencil/scene-graph/node-defaults'
+import {
+  createDefaultNode,
+  createDefaultSourceMetadata
+} from '@open-pencil/scene-graph/node-defaults'
 import { fillSchema } from '@open-pencil/scene-graph/paints'
 import {
   matrixSchema,
@@ -56,6 +65,40 @@ export function encodeNodeForYjs(node: SceneNode): Record<string, unknown> {
  */
 export const DOCUMENT_NODE_FIELDS: readonly (keyof SceneNode)[] = ['pluginData']
 
+/**
+ * Forevector: a new layer's fields by type, as a layer's map would hold them. Its ID is the
+ * layer's own and its type names the layer, so both are always written.
+ */
+const typeDefaults = new Map<string, Record<string, unknown>>()
+function encodedDefaults(type: NodeType): Record<string, unknown> {
+  let defaults = typeDefaults.get(type)
+  if (!defaults) {
+    defaults = omit(encodeNodeForYjs(createDefaultNode(() => '', type)), ['id', 'type'])
+    typeDefaults.set(type, defaults)
+  }
+  return defaults
+}
+
+/**
+ * Forevector: the fields of an encoded layer its map has to hold. A field still at its type's
+ * default is left out of a map that never held it, as a version snapshot leaves it out
+ * (`versions/engine/snapshot.ts`), and reads back as that default. Writing all ~180 fields of every
+ * layer made a 20,000-layer file's room a 150 MB update of 3.7 million Yjs items, over a
+ * gigabyte of the tab's memory, which crashed the tab. A field the map already holds is written
+ * whatever its value, so a change back to the default reaches the room.
+ */
+function fieldsToWrite(encoded: Record<string, unknown>, ynode: YFields): Record<string, unknown> {
+  const type = encoded.type
+  if (typeof type !== 'string') return encoded
+  const defaults = encodedDefaults(type as NodeType)
+  const fields: Record<string, unknown> = {}
+  for (const [key, value] of Object.entries(encoded)) {
+    if (key in defaults && !ynode.has(key) && isEqual(defaults[key], value)) continue
+    fields[key] = value
+  }
+  return fields
+}
+
 export function syncEncodedNodeToYMap(
   node: SceneNode,
   ynode: YFields,
@@ -65,7 +108,9 @@ export function syncEncodedNodeToYMap(
     if (ynode.has(key)) ynode.delete(key)
   }
   // The tree's fields live beside the layer's own, so fields the layer lacks are left alone.
-  writeRecord(ynode, omit(encodeNodeForYjs(node), omitted), { drop: false })
+  writeRecord(ynode, fieldsToWrite(omit(encodeNodeForYjs(node), omitted), ynode), {
+    drop: false
+  })
 }
 
 /**
@@ -80,6 +125,15 @@ export function decodeNodeFromYjs(ynode: YjsNodeLike): Partial<SceneNode> {
     if (DERIVED_NODE_FIELDS.has(key as keyof SceneNode) || TREE_FIELDS.has(key)) continue
     // eslint-disable-next-line unicorn/prefer-structured-clone -- copies a byte array view's own bytes, not its whole buffer.
     props[key] = cloneDeep(value)
+  }
+  // Forevector: a field the map leaves out is at its type's default (`fieldsToWrite`), which a
+  // layer the peer already has takes too.
+  if (typeof props.type === 'string') {
+    for (const [key, value] of Object.entries(encodedDefaults(props.type as NodeType))) {
+      if (key in props) continue
+      // eslint-disable-next-line unicorn/prefer-structured-clone -- copies a byte array view's own bytes, not its whole buffer.
+      props[key] = cloneDeep(value)
+    }
   }
 
   props.source = normalizeSourceMetadata(props.source)

@@ -25,6 +25,7 @@ import {
 } from '#cloud/server/sharing/continuation'
 import { dateString } from '#cloud/server/sharing/contracts'
 import { hashCapability } from '#cloud/server/sharing/crypto'
+import { pendingInvitation, pendingInvitations } from '#cloud/server/workspaces/pending'
 import { findWorkspace, type WorkspaceDatabase } from '#cloud/server/workspaces/repository'
 import { compact, uniq } from 'es-toolkit'
 import type { Kysely, Transaction } from 'kysely'
@@ -307,6 +308,41 @@ export function createWorkspaceMemberService(
     }
   }
 
+  /** Adds the person at the invitation's role, unless they belong already, and marks it used. */
+  async function join(
+    actor: CloudActor,
+    invitationId: string,
+    invitation: { workspaceId: string; role: WorkspaceRole }
+  ): Promise<{ workspaceId: string; role: WorkspaceRole }> {
+    const joined = await database.transaction().execute(async (transaction) => {
+      await transaction
+        .insertInto('workspaceMember')
+        .values({
+          workspaceId: invitation.workspaceId,
+          userId: actor.userId,
+          role: invitation.role
+        })
+        .onConflict((conflict) => conflict.columns(['workspaceId', 'userId']).doNothing())
+        .execute()
+      await transaction
+        .updateTable('workspaceInvitation')
+        .set({ acceptedAt: new Date() })
+        .where('id', '=', invitationId)
+        .where('acceptedAt', 'is', null)
+        .execute()
+      const member = await transaction
+        .selectFrom('workspaceMember')
+        .select('role')
+        .where('workspaceId', '=', invitation.workspaceId)
+        .where('userId', '=', actor.userId)
+        .executeTakeFirstOrThrow()
+      const owner = await ownerIn(transaction, invitation.workspaceId)
+      return { joined: { workspaceId: invitation.workspaceId, role: member.role }, owner }
+    })
+    seatsChanged([joined.owner])
+    return joined.joined
+  }
+
   return {
     async rename(userId: string, workspaceId: string, name: string): Promise<WorkspaceSummary> {
       await requireAccess(userId, workspaceId, { workspace: ['update'] })
@@ -546,33 +582,17 @@ export function createWorkspaceMemberService(
       ) {
         throw new WorkspaceInvitationInvalidError()
       }
-      const joined = await database.transaction().execute(async (transaction) => {
-        await transaction
-          .insertInto('workspaceMember')
-          .values({
-            workspaceId: invitation.workspaceId,
-            userId: actor.userId,
-            role: invitation.role
-          })
-          .onConflict((conflict) => conflict.columns(['workspaceId', 'userId']).doNothing())
-          .execute()
-        await transaction
-          .updateTable('workspaceInvitation')
-          .set({ acceptedAt: new Date() })
-          .where('id', '=', invitationId)
-          .where('acceptedAt', 'is', null)
-          .execute()
-        const member = await transaction
-          .selectFrom('workspaceMember')
-          .select('role')
-          .where('workspaceId', '=', invitation.workspaceId)
-          .where('userId', '=', actor.userId)
-          .executeTakeFirstOrThrow()
-        const owner = await ownerIn(transaction, invitation.workspaceId)
-        return { joined: { workspaceId: invitation.workspaceId, role: member.role }, owner }
-      })
-      seatsChanged([joined.owner])
-      return joined.joined
+      return join(actor, invitationId, invitation)
+    },
+
+    /** Forevector: the invitations waiting for the person (`./pending`). */
+    pending: (actor: CloudActor) => pendingInvitations(database, actor),
+
+    /** Forevector: joins a waiting invitation's workspace, as its link would, without the link. */
+    async acceptPending(actor: CloudActor, invitationId: string) {
+      const invitation = await pendingInvitation(database, actor, invitationId)
+      if (!invitation) throw new WorkspaceNotFoundError()
+      return join(actor, invitationId, invitation)
     }
   }
 }

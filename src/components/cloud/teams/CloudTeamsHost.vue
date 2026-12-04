@@ -4,35 +4,12 @@ import { computed } from 'vue'
 import { useMessages } from '@open-pencil/vue/i18n'
 
 import { cloudConnection } from '@/app/cloud/sessions/connection'
-import {
-  addDomain,
-  admin,
-  auditEvents,
-  auditFilter,
-  auditLoading,
-  auditNext,
-  createdLink,
-  createInviteLink,
-  filterAudit,
-  inviteLinks,
-  pageAudit,
-  removeDomain,
-  revokeInviteLink,
-  setDomainJoinRole,
-  signIn
-} from '@/app/cloud/teams/admin'
 import { workspaceBrowser } from '@/app/cloud/teams/browser'
 import { teamFailureText, type TeamFailure } from '@/app/cloud/teams/client'
 import {
-  addGroupMember,
-  createGroup,
   declineRequest,
-  deleteGroup,
-  groups,
   removeGroup,
-  removeGroupMember,
   removePerson,
-  renameGroup,
   roleHolders,
   roles,
   setGroupRole,
@@ -52,15 +29,14 @@ import {
 import AppConfirmationDialog from '@/components/ui/dialog/AppConfirmationDialog.vue'
 import { useHeldContent } from '@/components/ui/overlay/held'
 
-import CloudGroupsDialog from './CloudGroupsDialog.vue'
 import CloudMoveDocumentDialog from './CloudMoveDocumentDialog.vue'
 import CloudRoleMembersDialog from './CloudRoleMembersDialog.vue'
 import CloudTeamNameDialog from './CloudTeamNameDialog.vue'
-import CloudWorkspaceAdminDialog from './CloudWorkspaceAdminDialog.vue'
 
 /**
- * Forevector: the dialogs that manage a workspace's teams, projects, groups, and settings, for
- * whichever place in Home's sidebar opened them.
+ * Forevector: the dialogs that manage a workspace's teams and projects, for whichever place in
+ * Home's sidebar opened them. Groups and the workspace's settings are pages of the workspace
+ * window (`components/forevector/workspace/WorkspaceWindow.vue`).
  */
 const t = useMessages('cloud/teams')
 const failure = (kind: TeamFailure | null) => (kind ? teamFailureText(t.value, kind) : null)
@@ -116,19 +92,6 @@ const groupChoices = computed(() =>
     memberCount: group.members.length
   }))
 )
-
-const adminTarget = useHeldContent(admin.target, admin.open)
-const adminWorkspace = computed(() => {
-  const target = adminTarget.value
-  if (!target) return { name: '', teams: [] }
-  const workspace = cloudConnection(target.serverId).workspaces.find(
-    (entry) => entry.id === target.workspaceId
-  )
-  return {
-    name: workspace?.name ?? '',
-    teams: workspaceBrowser(target.serverId, target.workspaceId)?.teams ?? []
-  }
-})
 </script>
 
 <template>
@@ -175,40 +138,5 @@ const adminWorkspace = computed(() => {
     @set-group="setGroupRole"
     @remove-group="removeGroup"
     @decline="declineRequest"
-  />
-  <CloudGroupsDialog
-    v-model:open="groups.open.value"
-    :groups="workspaceGroups"
-    :people="workspacePeople"
-    :loading="groups.loading.value"
-    :busy="groups.busy.value"
-    :error="failure(groups.failure.value)"
-    @create="(name) => createGroup(name, '')"
-    @rename="renameGroup"
-    @delete="deleteGroup"
-    @add-member="addGroupMember"
-    @remove-member="removeGroupMember"
-  />
-  <CloudWorkspaceAdminDialog
-    v-model:open="admin.open.value"
-    :workspace-name="adminWorkspace.name"
-    :sign-in="signIn"
-    :links="inviteLinks"
-    :created="createdLink"
-    :teams="adminWorkspace.teams"
-    :audit="auditEvents"
-    :audit-filter="auditFilter"
-    :audit-has-more="auditNext !== null"
-    :audit-loading="auditLoading"
-    :loading="admin.loading.value"
-    :busy="admin.busy.value"
-    :error="failure(admin.failure.value)"
-    @add-domain="addDomain"
-    @remove-domain="removeDomain"
-    @join-role="setDomainJoinRole"
-    @create-link="createInviteLink"
-    @revoke-link="revokeInviteLink"
-    @filter-audit="filterAudit"
-    @more-audit="pageAudit(true)"
   />
 </template>

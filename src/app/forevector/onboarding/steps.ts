@@ -16,16 +16,18 @@ export interface OnboardingStepsInput {
   signedIn: boolean
   /** How many teams the account is in, or null while the server is still asked. */
   teams: number | null
+  /** How many invitations to other teams wait for the account; each is joined on the Team step. */
+  invitations?: number
 }
 
 /**
  * The steps shown, in order. Team stands out of the list when there is nothing to choose: an
  * invitation decides it, going on without an account has none, and a single team is chosen
- * for the person.
+ * for the person, unless invitations to others wait to be joined.
  */
 export function onboardingSteps(input: OnboardingStepsInput): OnboardingPage[] {
-  const choosesTeam =
-    !input.invited && !input.skippedSignIn && !(input.signedIn && input.teams === 1)
+  const single = input.signedIn && input.teams === 1 && !input.invitations
+  const choosesTeam = !input.invited && !input.skippedSignIn && !single
   return choosesTeam ? ['sign-in', 'team', 'ai', 'start'] : ['sign-in', 'ai', 'start']
 }
 

@@ -12,6 +12,7 @@ import {
   cloudInvitation,
   cloudInvitationAccount,
   cloudInvitationOpen,
+  cloudInvitationPreview,
   cloudInvitationState,
   dismissCloudInvitation,
   openCloudInvitationInDesktop,
@@ -49,7 +50,13 @@ const shownAccount = useHeldContent(cloudInvitationAccount, cloudInvitationOpen)
 
 // Forevector: signing in takes the invitation's place, as Figma's login page does, so the two
 // dialogs never stack; the invitation comes back when the sign-in closes.
-const shown = computed(() => cloudInvitationOpen.value && !cloudConnectOpen.value)
+const shown = computed(
+  () =>
+    cloudInvitationOpen.value &&
+    !cloudConnectOpen.value &&
+    cloudInvitationPreview.value?.kind !== 'workspace' &&
+    (cloudInvitationPreview.value !== null || cloudInvitationState.value !== 'loading')
+)
 
 // Signing in for the invitation comes back here; check it again with the new account.
 watch(cloudSignedIn, () => {
@@ -58,6 +65,7 @@ watch(cloudSignedIn, () => {
 </script>
 
 <template>
+  <!-- Forevector: an invitation to a workspace opens its full-window Join page (WorkspaceSetupHost), not this dialog; nothing shows until the link says which it is. -->
   <CloudInvitationDialog
     :open="shown"
     :state="shownState"

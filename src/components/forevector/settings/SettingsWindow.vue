@@ -14,9 +14,7 @@ import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
 import { useMessages } from '@open-pencil/vue/i18n'
 import { vTestId } from '@open-pencil/vue/testing'
 
-import { CLOUD_INCLUDED } from '@/app/cloud/integration'
-import { homeCloudServer } from '@/app/cloud/servers/store'
-import { cloudConnection } from '@/app/cloud/sessions/connection'
+import { CLOUD_INCLUDED, homeCloudAccount } from '@/app/cloud/integration'
 import { nativeSizePx } from '@/app/forevector/interface-scale/native-size'
 import {
   provideSettingsLayoutTheme,
@@ -286,10 +284,7 @@ const windowControls = computed(
 )
 
 /** Who is signed in to the team server, shown at the top of the sidebar as in Aura. */
-const account = computed(() => {
-  const server = homeCloudServer.value
-  return server ? cloudConnection(server.id).account : null
-})
+const account = homeCloudAccount
 // The open page draws its own title, as in Aura; an editor under the breadcrumb draws none.
 provideSettingsPageTitle(
   computed(() => (crumb.value ? null : (activeSection.value?.label ?? settings.value.title)))

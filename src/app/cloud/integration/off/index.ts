@@ -1,24 +1,34 @@
 import { noop } from 'es-toolkit'
-import { computed, ref } from 'vue'
+import { computed, ref, shallowRef } from 'vue'
 
 import type { CloudServicesClient } from '@open-pencil/cloud/client'
-import type { DocumentVersion, StarredItem } from '@open-pencil/cloud/contract'
+import type {
+  DocumentVersion,
+  PendingWorkspaceInvitation,
+  StarredItem
+} from '@open-pencil/cloud/contract'
 import type { LibraryCatalog, LibrarySummary } from '@open-pencil/core/library'
 
 import type { CloudAIWorkspace } from '@/app/cloud/ai/access'
 import type { CloudCanvasDestination } from '@/app/cloud/canvas/destinations'
 import type { CloudCanvasFailure } from '@/app/cloud/canvas/documents'
 import type { CloudCanvasLink } from '@/app/cloud/canvas/link'
+import type { CloudSyncState } from '@/app/cloud/documents/status'
 import type { HomeCloudWorkspace } from '@/app/cloud/home'
 import type { HomeCloudFile, HomeCloudMember } from '@/app/cloud/home-files'
-import type { CloudAccount } from '@/app/cloud/servers/store'
+import type { CloudAccount, CloudServer } from '@/app/cloud/servers/store'
+import type { CloudSignInMethod } from '@/app/cloud/sessions/sign-in'
 import { CLOUD_STORAGE_PROVIDER_ID as CLOUD_PROVIDER } from '@/app/cloud/sessions/token'
 import type { EditorStore } from '@/app/editor/session'
+import type { OnboardingSignIn } from '@/app/forevector/onboarding/sign-in'
+import type { OnboardingTeam } from '@/app/forevector/onboarding/team'
 import type { RoomPassSource } from '@/app/forevector/roles/access'
 import type { WorkLink } from '@/app/forevector/work/sync/link'
+import type { JoinFailure } from '@/app/forevector/workspace-setup/join'
 import type { StorageLocation } from '@/app/integrations/storage'
 import { readLibraryCatalogSource } from '@/app/libraries/preferences'
 import type { LibraryService } from '@/app/libraries/service'
+import type { LocalCanvasMeta } from '@/app/storage/local-store'
 import type { SaveDestination, SaveFailure } from '@/app/storage/save-to/model'
 
 /**
@@ -188,6 +198,76 @@ export function useHomeCloud() {
     signOut: () => Promise.resolve()
   }
 }
+
+// Forevector: without Cloud, the first run has no sign-in or team step, and no invitation.
+export function useOnboardingSignIn(): OnboardingSignIn {
+  return {
+    host: computed(() => null),
+    checking: computed(() => false),
+    unreachable: computed(() => false),
+    methods: computed<CloudSignInMethod[]>(() => []),
+    legal: computed(() => null),
+    offersOwnServer: computed(() => false),
+    invite: computed(() => null),
+    signedIn: computed(() => false),
+    active: computed(() => null),
+    used: computed(() => null),
+    code: computed(() => null),
+    failure: computed(() => null),
+    begin: () => Promise.resolve(false),
+    cancel: noop,
+    retry: noop,
+    useServer: () => Promise.resolve('unreachable')
+  }
+}
+
+export function useOnboardingTeam(): OnboardingTeam {
+  return {
+    ...useHomeCloud(),
+    teams: computed<HomeCloudWorkspace[]>(() => []),
+    people: shallowRef(new Map<string, number>()),
+    creating: shallowRef(false),
+    failed: shallowRef(false),
+    invitations: computed<readonly PendingWorkspaceInvitation[]>(() => []),
+    joining: shallowRef<string | null>(null),
+    joinFailure: shallowRef<JoinFailure | null>(null),
+    loadInvitations: () => Promise.resolve(0),
+    join: () => Promise.resolve(false),
+    choose: noop,
+    create: () => Promise.resolve(false)
+  }
+}
+
+export const cloudInvitationOpen = ref(false)
+export async function acceptCloudInvitation(): Promise<void> {}
+export const dismissCloudInvitation = noop
+
+// Forevector: without Cloud, no layer has a team server's link, Share, or sync state.
+export function cloudLayerLinkURL(): string | null {
+  return null
+}
+export const cloudShareOpen = ref(false)
+export type { CloudSyncState } from '@/app/cloud/documents/status'
+export function useCloudDocumentStatus() {
+  return {
+    state: computed<CloudSyncState | null>(() => null),
+    location: computed<{ serverId: string; host: string; workspace: string | undefined } | null>(
+      () => null
+    ),
+    meta: shallowRef<LocalCanvasMeta | null>(null)
+  }
+}
+
+// Forevector: without Cloud, Home has no file on a team server to act on, nor an account there.
+export const openCloudCanvasDocument = async (..._args: unknown[]): Promise<never> => withoutCloud()
+export const signedInCloud = async (..._args: unknown[]): Promise<never> => withoutCloud()
+export function cloudCanvasPath(): string {
+  return ''
+}
+export function findCloudServer(_id: string): CloudServer | null {
+  return null
+}
+export const homeCloudAccount = computed<CloudAccount | null>(() => null)
 
 // Forevector: without Cloud, no canvas project is stored on a team server.
 export type { CanvasFolder } from '@/app/cloud/canvas/bundle'

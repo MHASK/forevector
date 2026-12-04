@@ -1,3 +1,5 @@
+import { computed } from 'vue'
+
 import { provideTeamPeerToPeer } from '@/app/collab/transport/team-server'
 import { useLibraryService } from '@/app/libraries/service'
 
@@ -13,6 +15,8 @@ import { communityLibraryCatalog, followWorkspaceLibraries } from '../libraries'
 import type { HandleAutomationRequest } from '../pairing/run'
 import { watchCloudRooms } from '../rooms/live'
 import { cloudPeerToPeerConfig } from '../rooms/peer-to-peer'
+import { homeCloudServer } from '../servers/store'
+import { cloudConnection } from '../sessions/connection'
 import { watchCloudAccountSwitches } from '../sessions/forget'
 import { startCloudSessions } from '../sessions/startup'
 
@@ -40,6 +44,20 @@ export { saveDocument } from '../drafts/save'
 export { openCloudShare } from '../sharing/dialog'
 export { cloudSaveDestinations, cloudUploadFailure, signInToSaveTo } from '../documents/save'
 export { useHomeCloud } from '../home'
+// Forevector: the first run's sign-in and team steps, and the invitation they take in.
+export { useOnboardingSignIn } from '@/app/forevector/onboarding/sign-in'
+export { useOnboardingTeam } from '@/app/forevector/onboarding/team'
+export {
+  acceptCloudInvitation,
+  cloudInvitationOpen,
+  dismissCloudInvitation
+} from '../invitations/flow'
+// Forevector: a layer's link on its team server, the open Share popover, a file's sync state.
+export { cloudLayerLinkURL } from '../documents/link'
+export { cloudShareOpen } from '../sharing/dialog'
+export { useCloudDocumentStatus, type CloudSyncState } from '../documents/status'
+// Forevector: the server a Home file card's link and copies name.
+export { findCloudServer } from '../servers/store'
 // Forevector: a new document on Home lands in the project Home shows.
 export { createInHomeScope as createCloudDocument } from '../teams/structure'
 // Forevector: an imported document lands in the project Home shows.
@@ -77,13 +95,20 @@ export { cloudCanvasDestinations, type CloudCanvasDestination } from '../canvas/
 export {
   cloudCanvasFailureOf,
   createCloudCanvas,
+  openCloudCanvasDocument,
   openCloudCanvasLink,
   saveCloudCanvasDocument,
+  signedInCloud,
   type CloudCanvasFailure,
   type CloudCanvasRef,
   type OpenedCloudCanvas
 } from '../canvas/documents'
-export { cloudCanvasLinkOf, cloudCanvasURL, type CloudCanvasLink } from '../canvas/link'
+export {
+  cloudCanvasLinkOf,
+  cloudCanvasPath,
+  cloudCanvasURL,
+  type CloudCanvasLink
+} from '../canvas/link'
 export { cloudCanvasRoom, type CloudCanvasRoom, type CloudCanvasRoomEvents } from '../canvas/rooms'
 export {
   isVersionHistoryOpen,
@@ -107,6 +132,12 @@ export { versionBytes } from '../versions/bytes'
 export function startCanvasCloud(): () => void {
   return provideTeamPeerToPeer(async () => (await cloudPeerToPeerConfig())?.config ?? null)
 }
+
+/** Forevector: the account signed in to the server Home shows, as Settings names it. */
+export const homeCloudAccount = computed(() => {
+  const server = homeCloudServer.value
+  return server ? cloudConnection(server.id).account : null
+})
 
 /** This build has Cloud; whether it shows depends on the server's listing or a preview. */
 export const CLOUD_INCLUDED: boolean = true

@@ -180,7 +180,9 @@ function services() {
       remove: notUsed,
       delete: notUsed,
       preview: async () => null,
-      accept: async () => null
+      accept: async () => null,
+      pending: async () => [],
+      acceptPending: notUsed
     }
   }
 }

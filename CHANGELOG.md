@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## 0.18.0-beta.4 — 2026-12-04
+
+Big team files open again, and setting up or joining a workspace takes a full page instead of a dialog.
+
+### Added
+
+- New workspace, New team, and Join open as full pages, and a workspace's Members, Groups, and Settings share one window.
+- Invitations waiting for you show in the workspace menu and on the first-run screens, where you can accept them.
+
+### Fixed
+
+- Big team files open without crashing the browser: each layer shares only what differs from its defaults, so a file with 20,000 layers uses about a third of the memory.
+- The Linux `.deb` names Tomadora's contributors as its maintainer, and the desktop app answers only to `tomadora://` links (and `forevector://` ones from earlier builds).
+
 ## 0.18.0-beta.3 — 2026-12-04
 
 Tomadora now runs on Linux, and a team's server can keep the team's shared files.

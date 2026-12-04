@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import WorkspaceSetupHost from '@/components/forevector/workspace/WorkspaceSetupHost.vue'
+import WorkspaceWindow from '@/components/forevector/workspace/WorkspaceWindow.vue'
+
 import CloudConnectHost from './connect/CloudConnectHost.vue'
 import CloudDraftSaveHost from './draft/CloudDraftSaveHost.vue'
 import CloudInvitationHost from './invitation/CloudInvitationHost.vue'
@@ -6,8 +9,6 @@ import CloudReportHost from './report/CloudReportHost.vue'
 import CloudShareHost from './share/CloudShareHost.vue'
 // Forevector: teams, projects, groups, and workspace settings.
 import CloudTeamsHost from './teams/CloudTeamsHost.vue'
-import CloudNewWorkspaceHost from './workspace/CloudNewWorkspaceHost.vue'
-import CloudWorkspaceMembersHost from './workspace/CloudWorkspaceMembersHost.vue'
 
 /**
  * Cloud's app-wide dialogs: connecting a server, keeping a file without an account, invitations,
@@ -21,7 +22,8 @@ import CloudWorkspaceMembersHost from './workspace/CloudWorkspaceMembersHost.vue
   <CloudInvitationHost />
   <CloudShareHost />
   <CloudReportHost />
-  <CloudNewWorkspaceHost />
-  <CloudWorkspaceMembersHost />
+  <!-- Forevector: setting up, joining, and managing a workspace happen in full-window pages, not dialogs. -->
+  <WorkspaceSetupHost />
+  <WorkspaceWindow />
   <CloudTeamsHost />
 </template>

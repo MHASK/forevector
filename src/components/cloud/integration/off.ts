@@ -25,3 +25,5 @@ export const CloudWorkspaceTree = absent('CloudWorkspaceTree')
 // Forevector: sharing and saving a canvas project on a team server, outside the editor.
 export const CloudDocumentShareDialog = absent('CloudDocumentShareDialog')
 export const CloudSaveToTeamDialog = absent('CloudSaveToTeamDialog')
+// Forevector: the first run's sign-in step, which signs in to a team server.
+export const CloudOnboardingSignIn = absent('CloudOnboardingSignIn')

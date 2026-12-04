@@ -35,6 +35,7 @@ describe('cloudModulesIn', () => {
           '/repo/src/app/cloud/integration/off/index.ts',
           '/repo/src/app/cloud/integration/off/storage.ts',
           '/repo/src/app/cloud/sessions/token.ts',
+          '/repo/src/app/cloud/pairing/setup.ts',
           '/repo/src/components/cloud/integration/off.ts',
           '/repo/src/app/storage/save-to.ts',
           '/repo/node_modules/vue/index.js',

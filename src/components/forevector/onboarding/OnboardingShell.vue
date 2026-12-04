@@ -18,11 +18,12 @@ import { onboarding } from './ui'
  * window, leave the macOS traffic lights their corner, and keep Windows' own buttons. There is no
  * Escape: until setup is done there is nowhere to go back to.
  */
-const { steps, current, furthest, pageKey } = defineProps<{
+const { steps, current, furthest, pageKey, label } = defineProps<{
   steps: readonly { id: string; label: string }[]
   current: number
   furthest: number
   pageKey: string
+  label?: string
 }>()
 const emit = defineEmits<{ step: [index: number] }>()
 const files = useMessages('files')
@@ -43,15 +44,21 @@ const setupStyle = { paddingTop: `max(${nativeSizePx(56)}, 56px)` }
     :class="ui.root()"
     role="dialog"
     aria-modal="true"
-    :aria-label="files.onboardingSetUp"
+    :aria-label="label ?? files.onboardingSetUp"
     data-test-id="onboarding"
   >
     <!-- The title bar, and the room left under it, keep at least their size on screen under the interface scale. -->
     <div :class="ui.bar()" :style="barStyle" :data-tauri-drag-region="draggable || undefined">
-      <div v-if="windowControls" :class="ui.barEnd()"><WindowControls /></div>
+      <div v-if="windowControls || $slots.bar" :class="ui.barEnd()">
+        <!-- A flow that can be left, as setting up a workspace, puts its way out here. -->
+        <slot name="bar" />
+        <WindowControls v-if="windowControls" />
+      </div>
     </div>
     <div :class="ui.setup()" :style="setupStyle">
+      <!-- A flow of one page, as joining a workspace, shows no steps. -->
       <OnboardingSteps
+        v-if="steps.length > 1"
         :steps="steps"
         :current="current"
         :furthest="furthest"
