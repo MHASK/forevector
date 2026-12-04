@@ -6,6 +6,8 @@ test('expand while thinking auto-collapses but preserves manual opening', async 
   page
 }) => {
   await chat.openModelSettings()
+  // Forevector: chat options sit in the AI page's Advanced.
+  await chat.showModelList()
   await page.getByRole('combobox', { name: 'Reasoning display' }).click()
   await page.getByRole('option', { name: 'Expand while thinking', exact: true }).click()
   await page.getByTestId('app-settings-done').click()
@@ -33,11 +35,11 @@ test('collapsed reasoning respects reduced motion and does not scroll old conten
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await chat.submit('Show reasoning')
-  const trigger = page.locator('[data-slot="chat-reasoning-trigger"]').first()
+  const trigger = chat.panel.locator('[data-slot="chat-reasoning-trigger"]').first()
   await expect(trigger).toHaveAttribute('aria-expanded', 'false')
   await chat.submit(Array.from({ length: 60 }, (_, i) => `Follow-up line ${i}`).join('\n'))
   await expect(chat.assistantMessage()).toBeVisible()
-  const viewport = page.getByTestId('chat-panel').locator('[data-reka-scroll-area-viewport]')
+  const viewport = chat.panel.locator('[data-reka-scroll-area-viewport]')
   await viewport.evaluate((element) => {
     element.scrollTop = 0
   })
@@ -68,6 +70,8 @@ test('reasoning preferences use AI settings and persist across reload', async ({
   page
 }) => {
   await chat.openModelSettings()
+  // Forevector: chat options sit in the AI page's Advanced.
+  await chat.showModelList()
   const display = page.getByRole('combobox', { name: 'Reasoning display' })
   await expect(display).toContainText('Collapsed by default')
   await display.click()
@@ -89,5 +93,7 @@ test('reasoning preferences use AI settings and persist across reload', async ({
   await page.reload()
   await chat.chatTab.click()
   await chat.openModelSettings()
+  // Forevector: chat options sit in the AI page's Advanced.
+  await chat.showModelList()
   await expect(display).toContainText('Expanded by default')
 })

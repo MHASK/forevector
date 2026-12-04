@@ -32,8 +32,9 @@ describe('teams and projects', () => {
 
       // An open team's files every member may view.
       expect(await listed(bob)).toEqual(['Logo', 'Sketch'])
+      // Forevector: viewing a workspace or team file includes commenting on it, as in Figma.
       expect(await accessOf(bob, filed)).toMatchObject({
-        permission: 'view',
+        permission: 'comment',
         canManageSharing: false
       })
       const browsed = await as(bob).teams.browse({ params: { workspaceId } })
@@ -89,8 +90,9 @@ describe('teams and projects', () => {
         params: { teamId: team.id, userId: vic.userId },
         body: { role: 'admin' }
       })
+      // Forevector: viewing a workspace or team file includes commenting on it, as in Figma.
       expect(await accessOf(vic, filed)).toEqual({
-        permission: 'view',
+        permission: 'comment',
         canManageSharing: false,
         sources: ['workspace']
       })
@@ -208,8 +210,9 @@ describe('teams and projects', () => {
         params: { projectId: icons.id, groupId: group.id },
         body: { role: 'editor' }
       })
+      // Forevector: viewing a workspace or team file includes commenting on it, as in Figma.
       expect(await accessOf(vic, icon)).toMatchObject({
-        permission: 'view'
+        permission: 'comment'
       })
       const members = await as(alice).teams.projectMembers({ params: { projectId: icons.id } })
       expect(members.groups).toEqual([

@@ -14,6 +14,7 @@ import {
   TERMS_PAGE
 } from '@/app/cloud-portal/navigation'
 import { pairsAgents } from '@/app/cloud-portal/pairing'
+import { FOREVECTOR_BILLING } from '@/constants'
 
 /**
  * The Cloud portal's pages, guarded by the portal's access rules (`portalDestination`). The
@@ -147,7 +148,9 @@ export function createCloudPortalRouter(context: PortalContext) {
         component: () => import('@/views/cloud/ConsoleView.vue'),
         meta: { account: true },
         // Only a server that sells plans has one to show; editors link here only then.
-        beforeEnter: () => (context.discovery.billing ? true : { name: 'profile' })
+        // Forevector: and only while this build turns billing on.
+        beforeEnter: () =>
+          FOREVECTOR_BILLING && context.discovery.billing ? true : { name: 'profile' }
       },
       {
         path: '/account/tokens',

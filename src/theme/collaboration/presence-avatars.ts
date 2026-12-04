@@ -16,5 +16,20 @@ export default {
     ],
     card: ['z-50 w-60 p-2', floatingSurface, motionStyles.floating],
     leave: 'mt-2 w-full'
-  }
+  },
+  variants: {
+    size: {
+      /**
+       * Forevector: beside Aura's face stack, "+N" is plain 12px text in the muted colour 4 after
+       * the faces (`.ui-assignee-stack-more`); as a button it takes the ghost hover lift.
+       */
+      xs: {
+        chevron: 'size-3',
+        overflow:
+          'ms-1 h-5 w-auto min-w-5 rounded border-0 bg-transparent px-1 text-xs font-normal text-muted hover:bg-hover hover:text-surface'
+      },
+      sm: {}
+    }
+  },
+  defaultVariants: { size: 'sm' }
 } as const

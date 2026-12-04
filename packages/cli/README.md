@@ -1,17 +1,19 @@
-# @open-pencil/cli
+# Tomadora CLI
 
-Headless command line for [OpenPencil](https://openpencil.dev) and `.fig` files: inspect documents and layers, query with XPath, export to PNG, JPG, WEBP, SVG, PDF, PPTX, JSX, HTML, or `.fig`, import HTML/CSS/Tailwind, lint design files, analyze and extract design tokens, and script documents through `eval` with a Figma Plugin API-compatible `figma` global and an `openpencil` global for what OpenPencil adds, such as component behaviours and slots.
+<!-- Forevector: rebranded; the CLI runs from the Tomadora source. -->
+
+Headless command line for [Tomadora](https://tomadora.com) and `.fig` files: inspect documents and layers, query with XPath, export to PNG, JPG, WEBP, SVG, PDF, PPTX, JSX, HTML, or `.fig`, import HTML/CSS/Tailwind, lint design files, analyze and extract design tokens, and script documents through `eval` with a Figma Plugin API-compatible `figma` global and a `tomadora` global for what Tomadora adds, such as component behaviours and slots.
+
+From a Tomadora checkout (the command is `tomadora`):
 
 ```sh
-npm install -g @open-pencil/cli   # or: bun add -g @open-pencil/cli
-openpencil --help
-openpencil eval design.fig -c "return figma.currentPage.children.length"
+bun packages/cli/src/index.ts --help
+bun packages/cli/src/index.ts eval design.fig -c "return figma.currentPage.children.length"
 ```
 
-Inspection commands support `--json` for automation. The MCP server ships separately as `@open-pencil/mcp`.
+Inspection commands support `--json` for automation. The MCP server is in [`packages/mcp`](../mcp).
 
-- CLI reference: https://openpencil.dev/programmable/cli/inspecting
-- Scripting with the Plugin API: https://openpencil.dev/programmable/cli/scripting
-- Source and issues: https://github.com/open-pencil/open-pencil
+- Agent skill, with the commands agents use most: [`skills/tomadora`](../../skills/tomadora/SKILL.md)
+- Source and issues: https://github.com/MHASK/forevector
 
-MIT License.
+Apache 2.0. See [LICENSE](../../LICENSE) and [NOTICE](../../NOTICE).

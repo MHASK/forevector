@@ -45,6 +45,8 @@ const KEPT_FIELDS = [
   'opacity',
   'blendMode',
   'effects',
+  // Forevector: the layer's CSS-style filters.
+  'filters',
   'visible',
   'locked',
   'horizontalConstraint',

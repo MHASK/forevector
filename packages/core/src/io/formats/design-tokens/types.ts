@@ -60,8 +60,18 @@ export function designTokenIssueMessage(issue: DesignTokenIssue): string {
   return `${issue.style}: an effect style with no visible shadow has no token`
 }
 
-/** The key OpenPencil's own token data is kept under in `$extensions`. */
-export const OPENPENCIL_EXTENSION = 'dev.openpencil'
+/**
+ * The key the app's own token data is kept under in `$extensions`. Forevector: the rebranded key;
+ * files upstream wrote under {@link LEGACY_OPENPENCIL_EXTENSION} are read through `ownExtension`.
+ */
+export const OPENPENCIL_EXTENSION = 'com.tomadora'
+/** The key upstream kept its own token data under, still read from files it wrote. */
+const LEGACY_OPENPENCIL_EXTENSION = 'dev.openpencil'
+
+/** The app's own data in a token's or file's `$extensions`, under its key or upstream's. */
+export function ownExtension(extensions: Record<string, unknown>): unknown {
+  return extensions[OPENPENCIL_EXTENSION] ?? extensions[LEGACY_OPENPENCIL_EXTENSION]
+}
 
 /** The resolver document version DTCG 2025.10 requires. */
 export const RESOLVER_VERSION = '2025-11-01'

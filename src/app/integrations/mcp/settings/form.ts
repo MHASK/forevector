@@ -5,6 +5,7 @@ import { computed, reactive, ref, watch, type Ref } from 'vue'
 
 import {
   createMCPConnectionDraft,
+  isReservedMCPConnectionName,
   validateMCPConnectionURL,
   mcpConnectionSettings,
   MCP_CONNECTION_NAME_MAX_LENGTH
@@ -35,7 +36,7 @@ export function useMCPConnectionForm(
           v.check(
             (name) =>
               name.length <= MCP_CONNECTION_NAME_MAX_LENGTH &&
-              name.toLowerCase() !== 'open-pencil' &&
+              !isReservedMCPConnectionName(name) &&
               !mcpConnectionSettings.value.connections.some(
                 (connection) =>
                   connection.id !== id.value && connection.name.toLowerCase() === name.toLowerCase()

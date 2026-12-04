@@ -17,8 +17,10 @@ import {
   applyResizedRect,
   cancelResizePreview,
   commitResizePreview,
-  scaledChanges
+  scaledChanges,
+  type ResizeModifiers
 } from '#vue/shared/input/resize/apply'
+import { centredResizedRect } from '#vue/shared/input/resize/centred'
 import {
   resizedRect,
   roundsToPixels,
@@ -105,14 +107,16 @@ function resizedBox(
   cy: number,
   shiftKey: boolean,
   ctrlKey: boolean,
-  editor: Editor
+  editor: Editor,
+  centred = false
 ): Rect {
   const { origBounds } = d
   const aspect =
     shiftKey && origBounds.width > 0 && origBounds.height > 0
       ? origBounds.width / origBounds.height
       : null
-  return resizedRect(
+  // Forevector: ⌥ resizes the selection's box from its centre, as in Figma.
+  return (centred ? centredResizedRect : resizedRect)(
     d.handle,
     origBounds,
     { x: cx - d.startX, y: cy - d.startY },
@@ -130,12 +134,14 @@ export function applySelectionResize(
   cy: number,
   shiftKey: boolean,
   editor: Editor,
-  ctrlKey = false
+  ctrlKey = false,
+  // Forevector: ⌥ and ⌘ while resizing.
+  modifiers: ResizeModifiers = {}
 ) {
   // As in applyResize: reactive drag state must not leak into graph writes.
   const d = toRaw(dragState)
   const { origBounds } = d
-  const bounds = resizedBox(d, cx, cy, shiftKey, ctrlKey, editor)
+  const bounds = resizedBox(d, cx, cy, shiftKey, ctrlKey, editor, modifiers.centred === true)
   // A layer locked to its ratio lands on whole pixels in a design, as Figma rounds it.
   const pixels = roundsToPixels(editor)
   const round = pixels ? wholePixels : undefined
@@ -153,7 +159,7 @@ export function applySelectionResize(
       { keepRatio: drag.lockedAspectRatio !== null, round, wholeEdges }
     )
     const changes = { ...scaledChanges(drag, node.type, rect), rotation, flipX, flipY }
-    applyResizedRect(drag, node, rect, changes, editor)
+    applyResizedRect(drag, node, rect, changes, editor, modifiers)
   }
   editor.requestRepaint()
 }

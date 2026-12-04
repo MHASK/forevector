@@ -182,6 +182,7 @@ function openProject(id: string) {
     v-model:view="view"
     :heading="t.homeSharedWithYou"
     :documents="matching"
+    :query="query"
     :state="state"
     @open="open"
     @refresh="refresh"

@@ -5,7 +5,7 @@ import type { ComputedRef } from 'vue'
 
 import type { Editor } from '@open-pencil/core'
 import { BUILTIN_IO_FORMATS, IORegistry, type BuiltinIOFormatId } from '@open-pencil/core/io'
-import type { ExportSetting, PluginDataEntry } from '@open-pencil/scene-graph'
+import type { ExportSetting, ExportSize, PluginDataEntry } from '@open-pencil/scene-graph'
 import {
   compactExportSetting,
   EXPORT_FORMAT_IDS,
@@ -198,11 +198,38 @@ export function createExportSettingActions(editor: Editor, targetIds: ComputedRe
     )
   }
 
+  /**
+   * Forevector: a fixed width or height in place of the scale, as Figma's `512w` and `64h`;
+   * undefined goes back to the scale.
+   */
+  function updateSize(index: number, size: ExportSize | undefined) {
+    updateEveryTarget(editor, targetIds, 'Update export size', (settings) =>
+      settings.map((setting, i) => {
+        if (i !== index) return setting
+        return size ? { ...setting, size } : omit(setting, ['size'])
+      })
+    )
+  }
+
+  /** Forevector: the setting's other options, such as its suffix and SVG's; defaults left out. */
+  function updateOptions(
+    index: number,
+    options: Partial<Omit<ExportSetting, 'scale' | 'format' | 'size'>>
+  ) {
+    updateEveryTarget(editor, targetIds, 'Update export settings', (settings) =>
+      settings.map((setting, i) =>
+        i === index ? compactExportSetting({ ...setting, ...options }) : setting
+      )
+    )
+  }
+
   return {
     addSetting,
     removeSetting,
     updateScale,
     updateFormat,
+    updateSize,
+    updateOptions,
     addSelectionSetting: addSetting,
     addPageSetting: addSetting,
     removeSelectionSetting: removeSetting,

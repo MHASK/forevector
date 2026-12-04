@@ -19,6 +19,11 @@ export interface DocumentFontFaceStatus {
   substituteFamily: string | null
   /** Why the requested face could not be loaded, when the host reported a reason. */
   reason: FontUnavailableReason | null
+  /**
+   * Forevector: drawn in another face only while its own still loads, after its page stopped
+   * waiting for it; not unavailable unless the load fails. Absent otherwise.
+   */
+  loading?: true
   nodeIds: string[]
   nodeNames: string[]
 }
@@ -140,6 +145,7 @@ export class DocumentFontUses {
 }
 
 function faceStatus(use: MutableFontFaceUse, manager: FontManager): DocumentFontFaceStatus {
+  const loading = manager.isFaceDeferred(use.family, use.style) ? { loading: true as const } : {}
   const exactSource = manager.loadedFontSource(use.family, use.style)
   // A family nobody may ship is drawn by an open font in its place, which still substitutes it.
   const standIn = exactSource === 'stand-in' ? fontStandIn(use.family) : null
@@ -152,6 +158,7 @@ function faceStatus(use: MutableFontFaceUse, manager: FontManager): DocumentFont
       source: exactSource,
       substituteFamily: standIn.family,
       reason: manager.unavailableReason(use.family, use.style),
+      ...loading,
       nodeIds: [...use.nodeIds],
       nodeNames: [...use.nodeNames]
     }
@@ -165,6 +172,7 @@ function faceStatus(use: MutableFontFaceUse, manager: FontManager): DocumentFont
       source: exactSource,
       substituteFamily: null,
       reason: null,
+      ...loading,
       nodeIds: [...use.nodeIds],
       nodeNames: [...use.nodeNames]
     }
@@ -179,6 +187,7 @@ function faceStatus(use: MutableFontFaceUse, manager: FontManager): DocumentFont
       source: null,
       substituteFamily: use.family,
       reason: manager.unavailableReason(use.family, use.style),
+      ...loading,
       nodeIds: [...use.nodeIds],
       nodeNames: [...use.nodeNames]
     }
@@ -193,6 +202,7 @@ function faceStatus(use: MutableFontFaceUse, manager: FontManager): DocumentFont
     source: null,
     substituteFamily: defaultSource ? DEFAULT_FONT_FAMILY : null,
     reason: manager.unavailableReason(use.family, use.style),
+    ...loading,
     nodeIds: [...use.nodeIds],
     nodeNames: [...use.nodeNames]
   }

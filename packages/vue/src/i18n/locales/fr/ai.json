@@ -54,6 +54,8 @@
   "chatAgentWorkingOn": "{agent} travaille sur « {page} »",
   "chatGoToPage": "Aller à la page",
   "connectProvider": "Connectez un fournisseur d’IA pour commencer à discuter.",
+  "connectModel": "Connectez un modèle d’IA",
+  "connectModelHelp": "Les agents dessinent, vérifient et rangent vos fichiers.",
   "connectionTestSuccess": "Connexion réussie. Le modèle est accessible.",
   "connectionTestMissingAPIKey": "Saisissez une clé API avant le test.",
   "connectionTestMissingSignIn": "Connectez-vous avant le test.",

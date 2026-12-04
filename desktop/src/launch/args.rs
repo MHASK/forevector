@@ -41,14 +41,15 @@ pub fn open_paths_from_args(args: Vec<String>, cwd: &Path) -> Vec<PathBuf> {
         .collect()
 }
 
-/// `forevector://` and `openpencil://` URLs among a second launch's arguments: Windows and Linux
-/// start a new process for a link, and the single-instance plugin hands its arguments to this one.
+/// The app's links (`tomadora://`, and the older `forevector://` and `openpencil://`) among a
+/// second launch's arguments: Windows and Linux start a new process for a link, and the
+/// single-instance plugin hands its arguments to this one.
 #[cfg(all(
     any(target_os = "macos", windows, target_os = "linux"),
     not(feature = "native-test")
 ))]
 pub fn deep_links_from_args(args: &[String]) -> Vec<url::Url> {
-    // Forevector: either scheme (`links::SCHEMES`), not only upstream's.
+    // Forevector: any of the app's schemes (`links::SCHEMES`), not only upstream's.
     args.iter()
         .filter_map(|arg| url::Url::parse(arg).ok())
         .filter(|url| super::links::is_app_scheme(url.scheme()) && url.has_host())
@@ -70,12 +71,14 @@ mod tests {
         not(feature = "native-test")
     ))]
     #[test]
-    fn takes_links_of_either_scheme_from_a_second_launch() {
+    fn takes_links_of_any_app_scheme_from_a_second_launch() {
         let args = [
             "--flag".to_string(),
+            "tomadora://cloud?url=https%3A%2F%2Fcloud.example.com".to_string(),
             "forevector://join?room=abcdefghijklmnopqrstuvwxyz012345".to_string(),
             "openpencil://open?file=a.pen".to_string(),
             "https://example.com".to_string(),
+            "tomadora:no-host".to_string(),
             "forevector:no-host".to_string(),
             "designs/a.fig".to_string(),
         ];
@@ -86,6 +89,7 @@ mod tests {
         assert_eq!(
             links,
             [
+                "tomadora://cloud?url=https%3A%2F%2Fcloud.example.com",
                 "forevector://join?room=abcdefghijklmnopqrstuvwxyz012345",
                 "openpencil://open?file=a.pen"
             ]

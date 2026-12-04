@@ -1,3 +1,4 @@
+import { fromUint8Array } from 'js-base64'
 import * as v from 'valibot'
 
 import { DEFAULT_COMMENT_AUTHOR, OpenPencilAPI } from '#core/openpencil-api'
@@ -17,8 +18,9 @@ export const getComments = defineTool({
   description:
     'Read the comments people left on the canvas, oldest first: each thread with its text, ' +
     'author, page, the layer it is pinned to, its position, replies, and whether it is ' +
-    'resolved. Open threads only unless includeResolved is set. Use it to find review ' +
-    'feedback to act on, then reply_to_comment and resolve_comment.',
+    'resolved. Open threads only unless includeResolved is set. A comment or reply may carry ' +
+    'images (screenshots, references): look at each with get_comment_image. Use it to find ' +
+    'review feedback to act on, then reply_to_comment and resolve_comment.',
   execution: { kind: 'sync', mutation: 'none' },
   input: v.strictObject({
     includeResolved: v.optional(v.pipe(v.boolean(), v.description('Also list resolved threads'))),
@@ -110,6 +112,42 @@ export const resolveComment = defineTool({
       const comment = new OpenPencilAPI(figma).getComment(id)
       if (!comment) return { error: `No comment ${id}` }
       return (resolved ? comment.resolve() : comment.reopen()).toJSON()
+    } catch (error) {
+      return toolFailure(error)
+    }
+  }
+})
+
+/** Forevector: the picture a comment or reply carries, as an image the agent sees. */
+export const getCommentImage = defineTool({
+  name: 'get_comment_image',
+  description:
+    'See an image attached to a comment thread or one of its replies, such as a screenshot or ' +
+    'a reference someone left with their feedback. Pass the thread ID and the image hash from ' +
+    'list_comments.',
+  execution: { kind: 'sync', mutation: 'none' },
+  input: v.strictObject({
+    id: v.pipe(v.string(), v.description('Comment thread ID')),
+    image: v.pipe(v.string(), v.description('The image hash list_comments gives'))
+  }),
+  execute: (figma, { id, image }) => {
+    try {
+      const comment = new OpenPencilAPI(figma).getComment(id)
+      if (!comment) return { error: `No comment ${id}` }
+      const found = comment.imageData(image)
+      if (!found) {
+        return {
+          error: `Comment ${id} has no image ${image} here yet; it may still be arriving from a collaborator.`
+        }
+      }
+      const { picture } = found
+      return {
+        base64: fromUint8Array(found.data),
+        mimeType: picture.mimeType,
+        width: picture.width,
+        height: picture.height,
+        name: picture.name
+      }
     } catch (error) {
       return toolFailure(error)
     }

@@ -43,11 +43,15 @@ type AsyncFunctionConstructor = new (...args: string[]) => (...args: unknown[]) 
 
 /**
  * Compile a script for a document: it sees the `figma` global, the Figma Plugin API, and the
- * `openpencil` global, what OpenPencil adds to it, both over the same document.
+ * `tomadora` global, what the app adds to it, both over the same document. Forevector:
+ * `openpencil` stays as the same object, for scripts written before the rename.
  */
 export function compileScript(code: string): (figma: FigmaAPI) => Promise<unknown> {
   const AsyncFunction = Object.getPrototypeOf(async () => undefined)
     .constructor as AsyncFunctionConstructor
-  const run = new AsyncFunction('figma', 'openpencil', wrapEvalCode(code))
-  return (figma) => run(figma, new OpenPencilAPI(figma))
+  const run = new AsyncFunction('figma', 'openpencil', 'tomadora', wrapEvalCode(code))
+  return (figma) => {
+    const api = new OpenPencilAPI(figma)
+    return run(figma, api, api)
+  }
 }

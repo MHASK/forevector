@@ -15,6 +15,13 @@ export default {
   },
   variants: {
     size: {
+      // Forevector: the measured top bar's faces overlap by 4 (panel-spec § 18a), and "+N" is
+      // plain 12px text in the muted colour, 4 after the last face.
+      xs: {
+        root: '-space-x-1',
+        overflow:
+          'ms-1 size-auto rounded-none border-0 bg-transparent text-xs font-normal text-muted'
+      },
       sm: { overflow: 'size-6' },
       md: { overflow: 'size-7' }
     }

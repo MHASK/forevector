@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { tv } from 'tailwind-variants'
 
-import { settingsTheme } from '@open-pencil/theme'
+import { useSettingsLayoutTheme } from '@/app/forevector/settings/layout'
 
-const ui = tv(settingsTheme)()
+// Forevector: the Settings window lays its pages out as Aura's, and spaces what follows a group.
+const ui = tv(useSettingsLayoutTheme())()
 </script>
 
 <template>
-  <div :class="ui.group()">
+  <div :class="ui.group()" data-slot="settings-group">
     <slot />
   </div>
 </template>

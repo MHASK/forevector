@@ -5,7 +5,14 @@ import { computed, provide } from 'vue'
 import { useOverlayOpen } from '@open-pencil/vue/lifecycle/overlays'
 
 import { appButtonSizeKey } from '@/components/ui/button/button'
-import { useDialogUI, type DialogUI, type DialogVariants } from '@/components/ui/dialog/ui'
+import {
+  appAlertDialogKey,
+  useDialogUI,
+  type DialogUI,
+  type DialogVariants
+} from '@/components/ui/dialog/ui'
+import { appInputSizeKey } from '@/components/ui/input/input'
+import { appSelectSizeKey } from '@/components/ui/select/select'
 
 defineOptions({ inheritAttrs: false })
 
@@ -17,7 +24,7 @@ const {
 } = defineProps<{
   size?: DialogVariants['size']
   height?: DialogVariants['height']
-  /** Forevector: Figma centres short dialogs and hangs growing ones 10% from the top. */
+  /** Forevector: short dialogs sit centred and growing ones hang 10% from the top. */
   placement?: DialogVariants['placement']
   ui?: DialogUI
 }>()
@@ -29,8 +36,12 @@ const emit = defineEmits<{
 
 const open = defineModel<boolean>('open', { default: false })
 useOverlayOpen(open)
-// Forevector: Figma's dialog buttons are 24px.
-provide(appButtonSizeKey, 'xs')
+
+// Forevector: Aura's dialog buttons and fields are its default 32px control.
+provide(appButtonSizeKey, 'md')
+provide(appInputSizeKey, 'md')
+provide(appSelectSizeKey, 'md')
+provide(appAlertDialogKey, true)
 const cls = computed(() => useDialogUI(ui, { size, height, placement }))
 </script>
 

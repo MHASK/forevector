@@ -8,7 +8,7 @@ import { isMarkdownElement, markdownAttribute } from '@open-pencil/core/text'
 
 /**
  * Mentions in comment text, written as Markdown links to the person's account, as chat writes
- * its references (`@/app/ai/chat/references/link.ts`): `[@Ana](openpencil://person/<account>)`.
+ * its references (`@/app/ai/chat/references/link.ts`): `[@Ana](tomadora://person/<account>)`.
  * The composer shows `@Ana` while it is written, keeps where each one picked stands as the text
  * changes, and turns exactly those into links on send; links are read and written with Comark.
  */
@@ -16,14 +16,18 @@ import { isMarkdownElement, markdownAttribute } from '@open-pencil/core/text'
 /** Someone a comment may name: a person the document's server lists for it. */
 export type MentionPerson = CommentPerson
 
-const PERSON = 'openpencil://person/'
+// Forevector: mentions are written with the product's scheme and still read with upstream's,
+// which comments written before the rename hold.
+const PERSON = 'tomadora://person/'
+const PERSON_PREFIXES = [PERSON, 'openpencil://person/'] as const
 /** What an account ID may hold, so it stands in a URL as it is. */
 const ACCOUNT_ID = /^[\w-]+$/
 
 /** The account a link names, or null for any other link. */
 export function mentionedAccount(url: string): string | null {
-  if (!url.startsWith(PERSON)) return null
-  const id = url.slice(PERSON.length)
+  const prefix = PERSON_PREFIXES.find((candidate) => url.startsWith(candidate))
+  if (!prefix) return null
+  const id = url.slice(prefix.length)
   return ACCOUNT_ID.test(id) ? id : null
 }
 

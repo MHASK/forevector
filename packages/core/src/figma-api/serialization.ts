@@ -37,6 +37,28 @@ function appendTextProps(obj: Record<string, unknown>, n: SceneNode): void {
   if (n.maxLines != null) obj.maxLines = n.maxLines
 }
 
+/** Forevector: the style references a layer can have, as Figma's plugin API names them. */
+const STYLE_ID_FIELDS = [
+  'fillStyleId',
+  'strokeStyleId',
+  'effectStyleId',
+  'gridStyleId',
+  'textStyleId'
+] as const
+
+/**
+ * Forevector: the styles the layer uses, each by its ID, so an agent can tell a styled layer from
+ * one with the same values typed in. A text whose characters use several reads `mixed`.
+ */
+function appendStyleIds(obj: Record<string, unknown>, proxy: object): void {
+  for (const field of STYLE_ID_FIELDS) {
+    if (!(field in proxy)) continue
+    const value: unknown = Reflect.get(proxy, field)
+    if (typeof value === 'symbol') obj[field] = 'mixed'
+    else if (typeof value === 'string' && value !== '') obj[field] = value
+  }
+}
+
 function appendComponentProperties(obj: Record<string, unknown>, n: SceneNode): void {
   if (
     (n.type === 'COMPONENT' || n.type === 'COMPONENT_SET') &&
@@ -75,8 +97,10 @@ export function nodeProxyToJSON(
   if (n.opacity !== 1) obj.opacity = n.opacity
   if (n.cornerRadius > 0) obj.cornerRadius = n.cornerRadius
   // As Figma's plugin API reads it: counterclockwise, about the top-left corner.
-  const rotation = api.wrapNode(nodeId).rotation
+  const proxy = api.wrapNode(nodeId)
+  const rotation = proxy.rotation
   if (rotation !== 0) obj.rotation = rotation
+  appendStyleIds(obj, proxy)
   if (!n.visible) obj.visible = false
   if (n.locked) obj.locked = true
   if (n.text) obj.characters = n.text

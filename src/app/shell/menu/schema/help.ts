@@ -1,3 +1,5 @@
+import { SHORTCUT_SHEET_KEYS } from '@/app/forevector/editing/keys'
+
 import type { AppMenuActionItem, AppMenuGroupSchema } from './types'
 
 /** Check for Updates…, where each platform expects it: the macOS application menu, otherwise Help. */
@@ -19,10 +21,11 @@ export const HELP_MENU: AppMenuGroupSchema = {
       handler: 'shell',
       palette: { keywords: ['docs', 'guide', 'manual', 'help'] }
     },
+    // Forevector: the app's own sheet of every key (forevector/shortcuts), not a web page.
     {
       id: 'help-shortcuts',
       label: 'Keyboard Shortcuts',
-      feature: 'docs',
+      shortcut: SHORTCUT_SHEET_KEYS,
       handler: 'shell',
       palette: { keywords: ['hotkeys', 'keys', 'shortcuts'] }
     },
@@ -32,7 +35,13 @@ export const HELP_MENU: AppMenuGroupSchema = {
       handler: 'shell',
       palette: { keywords: ['release notes', 'changelog', 'version', 'updates'] }
     },
-    { id: 'open-tour', label: 'Open the Tour', handler: 'shell' },
+    // Forevector: the welcome file (forevector/welcome), under the tour's id.
+    {
+      id: 'open-tour',
+      label: 'Open Welcome File',
+      handler: 'shell',
+      palette: { keywords: ['welcome', 'tour', 'start', 'learn', 'guide'] }
+    },
     {
       ...CHECK_UPDATES_MENU_ITEM,
       feature: 'self-update',
@@ -56,6 +65,8 @@ export const HELP_MENU: AppMenuGroupSchema = {
     {
       id: 'help-community',
       label: 'Community on Discord',
+      // Forevector: only while the build names a community (`COMMUNITY_URL`).
+      feature: 'community',
       handler: 'shell',
       palette: { keywords: ['discord', 'chat', 'community', 'ask'] }
     },

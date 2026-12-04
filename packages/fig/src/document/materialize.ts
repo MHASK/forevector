@@ -32,6 +32,7 @@ import {
   type MotionPresetLookup
 } from '../node-change/motion'
 import { readNodeChangePluginData } from '../node-change/plugin-data'
+import { linkReactionDestinations } from '../node-change/prototype/read'
 import { linkSlideAnimations } from '../node-change/slides'
 import { applyDocumentEffectBindings } from './bindings/effects'
 import { applyDocumentLayoutBindings } from './bindings/layout'
@@ -502,6 +503,11 @@ function materializeReaderInto(
     generatedFrameCodec(node.type)?.link?.(graph, node, record, layerOf)
   }
   for (const record of slides) linkSlideAnimations(graph, record, layerOf)
+  // Forevector: interactions name the frames they go to by GUID too.
+  linkReactionDestinations(
+    [...graph.nodes.values()].filter((node) => !existingNodeIds.has(node.id)),
+    layerOf
+  )
   // Layers and ranges name their styles by the styles' own IDs, which the records' GUIDs are,
   // so only links to other layers are renamed to the layers this page added.
   for (const node of graph.getAllNodes()) {

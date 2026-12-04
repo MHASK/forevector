@@ -22,6 +22,7 @@ provideColorSpace('srgb')
 const styles = tv(theme)()
 
 const presetLabels = computed<Record<AccentPreset, string>>(() => ({
+  sand: messages.value.accentSand,
   blue: messages.value.accentBlue,
   purple: messages.value.accentPurple,
   pink: messages.value.accentPink,

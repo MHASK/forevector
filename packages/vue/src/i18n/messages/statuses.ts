@@ -31,5 +31,17 @@ export const statusMessageDefaults = {
   chooseWhere: 'Choose where the layers in each deleted status go',
   discardTitle: 'Discard changes to statuses?',
   discardDescription: 'The changes you made here have not been applied.',
-  discard: 'Discard'
+  discard: 'Discard',
+  // Forevector: who approved Ready for dev, and Review changes (src/app/forevector/handoff/).
+  changedSinceReady: 'Changed since ready',
+  approvedBy: params('Approved by {name} · {time}'),
+  someone: 'Someone',
+  reviewChanges: 'Review changes',
+  changesSinceReady: params('Changes to {name} since it was ready'),
+  changedLayers: count({ one: '{count} layer changed', many: '{count} layers changed' }),
+  noCopyKept:
+    'No copy of this layer was kept when it was approved, as it was too large, so it can’t be shown as it was.',
+  nothingChanged: 'Nothing inside has changed since it was approved.',
+  openBranchReview: 'Open branch review',
+  markReadyAgain: 'Mark ready again'
 } as const

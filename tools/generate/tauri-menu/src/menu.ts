@@ -35,6 +35,8 @@ function cleanEntry(entry: AppMenuEntry): unknown | null {
     macAccelerator: macAccelerator(entry),
     checkbox: entry.checkbox,
     feature: entry.feature,
+    // Forevector: an item that only shows a value, as View › Interface scale's current scale.
+    disabled: entry.disabled,
     sub: entry.sub ? compact(entry.sub.map(cleanEntry)) : undefined
   }
 }

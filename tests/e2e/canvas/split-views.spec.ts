@@ -83,19 +83,22 @@ test.describe('split canvas views', () => {
     await canvas.waitForInit()
     await page.keyboard.press('ControlOrMeta+Shift+Backslash')
     const headers = page.locator('[data-slot="canvas-pane-header"]')
-    const play = page.getByTestId('editor-start-preview')
+    // Forevector: in a design, Preview sits in Play's menu; Play presents the prototype.
+    const play = page.getByTestId('prototype-play-options')
+    const preview = page.getByTestId('editor-start-preview')
 
     await play.click()
-    await expect(play).toHaveAttribute('aria-pressed', 'true')
+    await preview.click()
     await expect(headers.nth(1).getByTestId('pane-previewing')).toBeVisible()
     await expect(headers.nth(0).getByTestId('pane-previewing')).toHaveCount(0)
 
     await headers.nth(1).getByTestId('pane-leave-preview').click()
     await expect(headers.getByTestId('pane-previewing')).toHaveCount(0)
-    await expect(play).toHaveAttribute('aria-pressed', 'false')
 
-    await play.click()
-    await play.click()
+    for (let turn = 0; turn < 2; turn++) {
+      await play.click()
+      await preview.click()
+    }
     await expect(headers.getByTestId('pane-previewing')).toHaveCount(0)
     canvas.assertNoErrors()
   })

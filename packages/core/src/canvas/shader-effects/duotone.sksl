@@ -1,0 +1,11 @@
+// Maps each colour's luminance from `shadows` at black to `highlights` at white.
+uniform float4 shadows;
+uniform float4 highlights;
+
+half4 main(float2 p) {
+  half4 color = source.eval(p);
+  if (color.a <= 0) return half4(0);
+  half4 tone = half4(mix(shadows, highlights, float(luminance(unpremultiplied(color)))));
+  half alpha = color.a * tone.a;
+  return half4(tone.rgb * alpha, alpha);
+}

@@ -3,6 +3,10 @@ import { describe, expect, test } from 'bun:test'
 import { pollCloudDeviceToken, requestCloudDeviceAuthorization } from '#cloud/client'
 import type { CloudDeviceAuthorization, CloudFetch } from '#cloud/client'
 import type { CloudDiscovery } from '#cloud/contract'
+// Forevector: Tomadora's names.
+import * as v from 'valibot'
+
+const requestBodySchema = v.pipe(v.string(), v.parseJson(), v.object({ client_id: v.string() }))
 
 const discovery: CloudDiscovery = {
   protocolVersion: '1',
@@ -17,7 +21,8 @@ const discovery: CloudDiscovery = {
     collaboration: true,
     embedding: false,
     apps: false,
-    agents: false
+    agents: false,
+    teamFileStorage: true
   }
 }
 
@@ -45,15 +50,17 @@ describe('Cloud device authorization client', () => {
       fetch: request
     })
     expect(result.device_code).toBe('device-code')
-    expect(requestBody).toMatchObject({ client_id: 'openpencil-desktop:connection-id' })
+    expect(requestBody).toMatchObject({ client_id: 'tomadora-desktop:connection-id' })
   })
 
   test('polls pending authorization until a bearer token is available', async () => {
     let calls = 0
+    const clientIds: unknown[] = []
     const token = await pollCloudDeviceToken(discovery, 'connection-id', authorization(), {
       sleep: immediateSleep,
-      async fetch() {
+      async fetch(_input, init) {
         calls++
+        clientIds.push(v.parse(requestBodySchema, init?.body).client_id)
         return calls === 1
           ? Response.json(
               { error: 'authorization_pending', error_description: 'Pending' },
@@ -69,6 +76,7 @@ describe('Cloud device authorization client', () => {
     })
     expect(token.access_token).toBe('session-token')
     expect(calls).toBe(2)
+    expect(clientIds).toEqual(['tomadora-desktop:connection-id', 'tomadora-desktop:connection-id'])
   })
 
   test('maps denial without retrying', async () => {

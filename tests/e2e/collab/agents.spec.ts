@@ -52,7 +52,9 @@ test("a guest's agent shows on their avatar and can be followed until Escape", a
     await expect(card.getByText(agent.name)).toBeVisible()
     await expect(card.getByText('Editing · Checkout')).toBeVisible()
 
+    // Following from the card closes it, so Escape is left to stop following.
     await card.getByRole('button', { name: `Follow ${agent.name}` }).click()
+    await expect(card).toBeHidden()
     await expect
       .poll(() => host?.page.evaluate(() => window.openPencil?.getStore?.().state.currentPageId))
       .toBe(agent.pageId)
@@ -113,18 +115,19 @@ test('an MCP session shows as an agent at the layers it touches, to collaborator
     expect(agent).toMatchObject({ x: 240, y: 160 })
     const name = agent?.name ?? ''
 
-    // With Follow agents on, as by default, its owner's view follows it as soon as it works.
+    // An agent working over MCP never takes its owner's view, so nothing follows it yet.
     const frame = host.page.getByTestId('follow-frame')
-    await expect(frame).toContainText(`Following ${name}`)
-    await frame.getByRole('button', { name: 'Stop following' }).click()
     await expect(frame).toHaveCount(0)
 
-    // Its owner lists it on their avatar and can follow it again like any agent.
-    await host.page.getByTestId('collab-local-avatar').click()
-    const menu = host.page.getByTestId('collab-self-menu')
-    await expect(menu.getByText(name)).toBeVisible()
-    await menu.getByRole('button', { name: `Follow ${name}` }).click()
-    await expect(frame).toContainText(`Following ${name}`)
+    // Its owner sees it among the top bar's faces, after their own, which opens no menu, and
+    // follows it from there like any agent. The face and the frame name the agent itself.
+    const agentName = name.split(' · ')[0]
+    await expect(host.page.getByTestId('collab-local-face')).toHaveAccessibleName('Host (you)')
+    await expect(host.page.getByTestId('collab-self-menu')).toHaveCount(0)
+    const face = host.page.getByTestId('agent-face')
+    await expect(face).toHaveAccessibleName(`Follow ${agentName}`)
+    await face.click()
+    await expect(frame).toContainText(`Following ${agentName}`)
 
     // Collaborators see it on its owner's avatar.
     await expect(guest.page.getByTestId('collab-peer-avatar')).toContainText('1')

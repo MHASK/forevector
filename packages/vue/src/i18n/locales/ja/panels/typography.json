@@ -51,5 +51,10 @@
   "stylisticSet": "スタイルセット {number}",
   "characterVariants": "字形バリアント",
   "characterVariant": "字形バリアント {number}",
-  "otherFeatures": "その他の機能"
+  "otherFeatures": "その他の機能",
+  "textSettings": "テキスト設定",
+  "fontSizePresets": "フォントサイズのプリセット",
+  "letterSpacingPresets": "文字間隔のプリセット",
+  "addUnderline": "下線を追加",
+  "removeDecoration": "装飾を削除"
 }

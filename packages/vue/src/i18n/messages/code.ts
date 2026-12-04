@@ -23,5 +23,26 @@ export const codeMessageDefaults = {
   noSelection: 'Select a layer to see its code',
   noSelectionDesignJSX: 'Or write Design JSX to add new layers to the page.',
   noSelectionComponents: params('{framework} components are generated for the selected layers.'),
-  writeJSX: 'Write JSX'
+  writeJSX: 'Write JSX',
+  // Forevector: script layers (`src/app/forevector/script`).
+  keepAsScript: 'Keep as script layer',
+  scriptHint: 'A script builds this frame’s children. Change it or its values, then run it again.',
+  scriptSource: 'Script',
+  scriptParams: 'Values',
+  scriptParamsEmpty: 'No values yet. The script reads each one as params.name.',
+  addParam: 'Add value',
+  removeParam: 'Remove value',
+  paramName: 'Name',
+  paramValue: 'Value',
+  runAgain: 'Run again',
+  running: 'Running…',
+  scriptRanBy: params('Ran by {name} · {time}'),
+  scriptNotRun: 'Not run yet',
+  scriptChanged: 'Changes not run yet',
+  detachScript: 'Detach script',
+  paramNameInvalid: params(
+    '“{name}” can’t be a value name. Use letters, digits and _, and don’t start with a digit.'
+  ),
+  paramNameTwice: params('“{name}” is used twice.'),
+  paramsTooMany: params('A script reads at most {count} values.')
 } as const

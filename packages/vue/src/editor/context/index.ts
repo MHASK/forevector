@@ -53,8 +53,9 @@ export function provideEditor(editor: Editor, options: ProvideEditorOptions = {}
 export function useEditor(): Editor {
   const editor = inject(EDITOR_KEY)
   if (!editor) {
+    // Forevector: messages carry the rebranded prefix.
     throw new Error(
-      '[open-pencil] useEditor() called without an injected editor. ' +
+      '[tomadora] useEditor() called without an injected editor. ' +
         'Call provideEditor(editor) near the top of your Vue subtree first.'
     )
   }

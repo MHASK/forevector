@@ -7,5 +7,8 @@
   "goToPage": "Ir a la página…",
   "recentPage": "Reciente",
   "currentPage": "Página actual",
-  "pageNameLabel": "Nombre de la página"
+  "pageNameLabel": "Nombre de la página",
+  "duplicatePage": "Duplicar",
+  "addDivider": "Añadir separador",
+  "copyOfPage": "Copia de {name}"
 }

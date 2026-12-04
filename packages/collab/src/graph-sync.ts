@@ -7,6 +7,7 @@ import { layerImageHashes } from '@open-pencil/scene-graph/transfer'
 
 import type { CollabEditor } from './editor'
 import { decodeNodeFromYjs, DOCUMENT_NODE_FIELDS, syncEncodedNodeToYMap } from './node-codec'
+import { ROOM_UPLOAD_ORIGIN } from './room/protocol'
 import {
   claimRoot,
   markTreeFormat,
@@ -297,7 +298,8 @@ export function createYjsGraphSync({
         }
         claimRoot(ydoc.getMap('meta'), graph.rootId)
         markTreeFormat(ydoc.getMap('meta'))
-      })
+        // Forevector: marked, so what reads edits as they come knows the document arriving.
+      }, ROOM_UPLOAD_ORIGIN)
       heldBack = createLocalEdit()
       recordLocalLayers(sharedTreeOf(ydoc), ynodes, ydoc.getMap('meta'), ynodes.keys())
     } catch (error) {

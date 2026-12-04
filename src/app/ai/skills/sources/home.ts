@@ -8,7 +8,10 @@ import type { SkillScan, SkillSourceID } from '../types'
 /** The folders other agents install skills into, in the order a repeated name resolves. */
 export const HOME_SKILL_SOURCES: readonly { id: SkillSourceID; folder: readonly string[] }[] = [
   { id: 'agents', folder: ['.agents', 'skills'] },
-  { id: 'claude', folder: ['.claude', 'skills'] }
+  { id: 'claude', folder: ['.claude', 'skills'] },
+  // Forevector: Codex's and Cursor's skills folders too, so every agent's skills reach the chat.
+  { id: 'codex', folder: ['.codex', 'skills'] },
+  { id: 'cursor', folder: ['.cursor', 'skills'] }
 ]
 
 const skillFoldersSchema = v.array(

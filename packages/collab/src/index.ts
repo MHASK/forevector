@@ -15,6 +15,14 @@ export {
 } from './shared-tree/fields'
 export { bindVariableSync } from './variables'
 export {
+  COMMENT_ROOTS,
+  roleAdmitsUpdate,
+  updateRoots,
+  type PeerGrant,
+  type PeerRole,
+  type RoomAccess
+} from './room/access'
+export {
   connectCollabRoom,
   type CollabConnectionOptions,
   type CollabRoomConnection
@@ -32,7 +40,10 @@ export {
   encodeSyncReply,
   encodeSyncReplyFromUpdate,
   MAX_COLLAB_MESSAGE_BYTES,
-  RELAY_SERVER_PEER
+  RELAY_SERVER_PEER,
+  REMOTE_BACKLOG_ORIGIN,
+  REMOTE_ORIGIN,
+  ROOM_UPLOAD_ORIGIN
 } from './room/protocol'
 export {
   followRoomPages,

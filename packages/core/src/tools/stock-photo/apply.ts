@@ -7,7 +7,8 @@ import type { FigmaNodeProxy } from '#core/figma-api/proxy'
 
 import type { StockPhotoProvider, StockPhotoResult } from './providers'
 
-const STOCK_PHOTO_TARGET_TYPES: ReadonlySet<FigmaNodeProxy['type']> = new Set([
+// Forevector: exported for `generate_image`, which takes the same targets.
+export const STOCK_PHOTO_TARGET_TYPES: ReadonlySet<FigmaNodeProxy['type']> = new Set([
   'FRAME',
   'SLOT',
   'RECTANGLE',
@@ -43,10 +44,13 @@ export interface PhotoResult {
 type Download = { request: PhotoRequest; photo: StockPhotoResult; bytes: Uint8Array }
 
 /** Finds and downloads the photo `request` asks for, writing nothing. */
-/** Why `node` cannot take a photo, or `null` when it can. */
-function targetProblem(node: FigmaNodeProxy): string | null {
+/**
+ * Why `node` cannot take a photo, or `null` when it can. Forevector: shared with `generate_image`,
+ * which names its own kind of target.
+ */
+export function targetProblem(node: FigmaNodeProxy, kind = 'stock photo'): string | null {
   if (!STOCK_PHOTO_TARGET_TYPES.has(node.type)) {
-    return `"${node.name}" (${node.type}) is not a suitable stock photo target`
+    return `"${node.name}" (${node.type}) is not a suitable ${kind} target`
   }
   if (node.type === 'VECTOR' && (node.vectorNetwork.regions?.length ?? 0) === 0) {
     return `"${node.name}" has no closed vector regions — use closed area geometry`

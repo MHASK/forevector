@@ -1,6 +1,9 @@
 import type { Editor } from '@open-pencil/core'
 
-import { handleMarqueeMove as handleMarqueeMoveAction } from '#vue/canvas/transform/marquee'
+import {
+  handleMarqueeMove as handleMarqueeMoveAction,
+  type MarqueeOptions
+} from '#vue/canvas/transform/marquee'
 import { handlePanMove as handlePanMoveAction } from '#vue/canvas/transform/pan'
 import {
   handleRotateMove as handleRotateMoveAction,
@@ -28,8 +31,14 @@ export function createTransformInputActions(editor: Editor, setDrag: SetDrag) {
     handleTextSelectMoveAction(editor, cx, cy)
   }
 
-  function handleMarqueeMove(d: DragMarquee, cx: number, cy: number) {
-    handleMarqueeMoveAction(editor, d, cx, cy)
+  function handleMarqueeMove(
+    d: DragMarquee,
+    cx: number,
+    cy: number,
+    // Forevector: ⌘ (Ctrl elsewhere) selects nested layers, as in Figma.
+    options?: MarqueeOptions
+  ) {
+    handleMarqueeMoveAction(editor, d, cx, cy, options)
   }
 
   return {

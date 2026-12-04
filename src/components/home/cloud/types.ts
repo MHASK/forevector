@@ -36,13 +36,20 @@ export type CloudDocumentRow = {
   sync: CloudSyncState
   /** Shared beyond the workspace, with people or a link. */
   shared?: boolean
-  permission: 'edit' | 'view'
+  /** Forevector: `comment` too. */
+  permission: 'edit' | 'comment' | 'view'
   /** The library the document is published as in its workspace. */
   libraryName?: string
   /** Forevector: the project it is filed under, null for a draft. */
   projectId?: string | null
   /** Forevector: whether its library reaches the whole workspace rather than its team. */
   libraryWorkspaceWide?: boolean
+  /** Forevector: who made it, whose face its card shows; null when Cloud does not say. */
+  owner?: { id: string; name: string; image?: string | null } | null
+  /** Forevector: whether Home's archive holds it, the mark its list's "Hiding archived" reads. */
+  archived?: boolean
+  /** Forevector: whether the person may archive it here. */
+  archivable?: boolean
 }
 
 /** A document in Trash as Home lists it. */

@@ -2,6 +2,23 @@
   "selectAffectedLayers": "Ebenen auswählen",
   "affectedLayer": "1 betroffene Ebene",
   "affectedLayerCount": "{count} betroffene Ebenen",
+  "replaceFonts": "Schriften ersetzen",
+  "missingFonts": "Fehlende Schriften",
+  "missingFontsDescription": "Jede Schrift wird in der ganzen Datei ersetzt, in allen Ebenen und Textstilen, die sie verwenden.",
+  "missingFont": "Fehlende Schrift",
+  "replacement": "Ersatz",
+  "missingFontLayers": {
+    "one": "{count} Ebene",
+    "many": "{count} Ebenen"
+  },
+  "missingFontStyles": {
+    "one": "{count} Textstil",
+    "many": "{count} Textstile"
+  },
+  "checkingFonts": "Schriften der Datei werden geprüft…",
+  "noMissingFonts": "Alle Schriften dieser Datei sind verfügbar.",
+  "replacementFamilyLabel": "Ersatzschrift für {font}",
+  "replacementStyleLabel": "Ersatzschnitt für {font}",
   "localFonts": "Lokale Schriften",
   "onlineFonts": "Online-Schriften",
   "downloadedCache": "Download-Cache",
@@ -26,6 +43,8 @@
   "settingsTitle": "Schrifteinstellungen",
   "issueFound": "Ein Schriftschnitt ist nicht verfügbar oder wurde ersetzt",
   "issuesFound": "{count} Schriftschnitte sind nicht verfügbar oder wurden ersetzt",
+  "loadingFont": "1 Schrift wird geladen…",
+  "loadingFonts": "{count} Schriften werden geladen…",
   "retry": "Schriften erneut laden",
   "retrying": "Wird erneut versucht…",
   "expandIssues": "Schriftprobleme anzeigen",

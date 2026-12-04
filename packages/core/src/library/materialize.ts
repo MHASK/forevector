@@ -9,7 +9,13 @@ import { applyLibraryResources } from './resources'
 import type { ComponentLibraryRevision, LibraryAssetDescriptor } from './types'
 import { assetComponent } from './variants'
 
-const INTERNAL_LIBRARY_PAGE_NAME = 'OpenPencil library definitions'
+// Forevector: new pages take the rebranded name; documents saved before keep upstream's, which
+// still finds them.
+const INTERNAL_LIBRARY_PAGE_NAME = 'Tomadora library definitions'
+const INTERNAL_LIBRARY_PAGE_NAMES: ReadonlySet<string> = new Set([
+  INTERNAL_LIBRARY_PAGE_NAME,
+  'OpenPencil library definitions'
+])
 
 export interface MaterializedLibraryAsset {
   componentId: string
@@ -21,7 +27,7 @@ export interface MaterializedLibraryAsset {
 export function getInternalLibraryPage(graph: SceneGraph): SceneNode {
   const existing = graph
     .getPages(true)
-    .find((page) => page.internalOnly && page.name === INTERNAL_LIBRARY_PAGE_NAME)
+    .find((page) => page.internalOnly && INTERNAL_LIBRARY_PAGE_NAMES.has(page.name))
   if (existing) return existing
   const page = graph.addPage(INTERNAL_LIBRARY_PAGE_NAME)
   graph.updateNode(page.id, { internalOnly: true, visible: false, locked: true })

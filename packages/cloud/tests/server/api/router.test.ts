@@ -22,6 +22,9 @@ function services() {
       },
       issueShareTicket: async () => {
         throw new Error('not used')
+      },
+      issueProjectRoomPass: async () => {
+        throw new Error('not used')
       }
     },
     documentTools: {

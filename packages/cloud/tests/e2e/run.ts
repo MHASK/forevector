@@ -3,7 +3,8 @@ import { composeCommand, runProcess } from '#cloud-tests/helpers/process'
 
 const deployDirectory = cloudDeployPath()
 const e2ePath = (...segments: string[]) => cloudPackagePath('tests/e2e', ...segments)
-const compose = composeCommand(`openpencil-cloud-e2e-${process.pid}`, 'compose.yml')
+// Forevector: Tomadora's names.
+const compose = composeCommand(`tomadora-cloud-e2e-${process.pid}`, 'compose.yml')
 const portOffset = process.pid % 1_000
 const environment = {
   ...process.env,

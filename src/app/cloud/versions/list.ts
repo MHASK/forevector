@@ -62,7 +62,11 @@ function createVersionList(document: EditorStore) {
         (!onlyYours.value || version.createdBy.id === accountId.value)
     )
   )
-  const canEdit = computed(() => cloudRoomPermissions.value.get(document) !== 'view')
+  // Forevector: someone who may only comment changes no versions either.
+  const canEdit = computed(() => {
+    const permission = cloudRoomPermissions.value.get(document)
+    return permission !== 'view' && permission !== 'comment'
+  })
 
   return {
     document,

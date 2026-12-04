@@ -9,6 +9,7 @@ import { computed, ref, watch } from 'vue'
 
 import { useMessages } from '@open-pencil/vue/i18n'
 
+import HomeStatusLine from '@/components/forevector/character/HomeStatusLine.vue'
 import type { HomeCloudAccount, HomeLocation } from '@/components/home/cloud/types'
 import IconButton from '@/components/ui/button/IconButton.vue'
 import AppSkeleton from '@/components/ui/feedback/AppSkeleton.vue'
@@ -16,16 +17,16 @@ import AppDropdownMenuRoot from '@/components/ui/menu/AppDropdownMenuRoot.vue'
 import { menu } from '@/components/ui/menu/menu'
 
 import FileBrowserAccount from './FileBrowserAccount.vue'
-import FileBrowserSearch from './FileBrowserSearch.vue'
 import FileBrowserStarred from './FileBrowserStarred.vue'
 import { fileBrowser } from './ui'
 
 /**
- * Forevector: the file browser's sidebar, laid out as Figma's (research/figma-home.md at the
- * Forevector root): the account, the search, Recents and Community, then the team: a Cloud
- * workspace with its drafts, projects, Resources, teams, and Trash from the `workspace` slot, or
- * this device with its drafts and Resources while signed out. Then the storage bucket as Figma's
- * plan card, and Starred.
+ * Forevector: the file browser's sidebar, its places in Figma's order (research/figma-home.md at
+ * the Forevector root) and drawn as Aura's app navigation (theme/forevector/file-browser.ts): the
+ * account, Board and Home in Aura's order, and Community, then the team: a
+ * Cloud workspace with its drafts, projects, Resources, teams, and Trash from the `workspace`
+ * slot, or this device with its drafts and Resources while signed out. Then the storage bucket as
+ * Aura's sidebar notice, Starred, and the status line at its foot.
  */
 const {
   active,
@@ -64,16 +65,18 @@ const emit = defineEmits<{
   signOut: []
   newDraft: []
 }>()
-const query = defineModel<string>('query', { required: true })
 
 const ui = fileBrowser()
 const menuUI = menu()
 const t = useMessages('cloud/editor')
 const teams = useMessages('cloud/teams')
 const files = useMessages('files')
+const work = useMessages('work/home')
+const reviews = useMessages('reviews/home')
 const isActive = (location: HomeLocation) =>
   active.kind === location.kind && active.id === location.id
 const RECENT = { kind: 'recent', id: 'recent' } as const satisfies HomeLocation
+const REVIEWS = { kind: 'reviews', id: 'reviews' } as const satisfies HomeLocation
 const DRAFTS = { kind: 'drafts', id: 'drafts' } as const satisfies HomeLocation
 const STORAGE = { kind: 'storage', id: 'storage' } as const satisfies HomeLocation
 const RESOURCES = { kind: 'resources', id: 'resources' } as const satisfies HomeLocation
@@ -116,22 +119,34 @@ const team = computed(() => {
       @new-workspace="emit('newWorkspace')"
       @sign-out="emit('signOut')"
     />
-    <div :class="ui.search()"><FileBrowserSearch v-model="query" /></div>
+    <!-- Search is the list's own, in its toolbar (aura-shell components/ui/cloud-home.tsx:182-190). -->
 
     <div :class="ui.group()">
+      <!-- Home as Aura's Home row (aura-shell components/nav/AppSidebar.tsx:78-92), then Reviews
+           (user, 2026-12-04: "Reviews"), plain, with no count. -->
       <button
         type="button"
-        :class="ui.item()"
+        :class="ui.primaryItem()"
         :data-active="onRecents"
         data-test-id="home-recents"
         @click="emit('select', RECENT)"
       >
-        <icon-lucide-clock :class="ui.icon()" />
-        <span :class="ui.label()">{{ files.recents }}</span>
+        <icon-lucide-house :class="ui.icon()" />
+        <span :class="ui.label()">{{ work.home }}</span>
       </button>
       <button
         type="button"
-        :class="ui.item()"
+        :class="ui.primaryItem()"
+        :data-active="isActive(REVIEWS)"
+        data-test-id="home-reviews-place"
+        @click="emit('select', REVIEWS)"
+      >
+        <icon-lucide-eye :class="ui.icon()" />
+        <span :class="ui.label()">{{ reviews.reviews }}</span>
+      </button>
+      <button
+        type="button"
+        :class="ui.primaryItem()"
         :data-active="isActive(community)"
         data-test-id="home-community"
         @click="emit('select', community)"
@@ -140,6 +155,12 @@ const team = computed(() => {
         <span :class="ui.label()">{{ files.community }}</span>
       </button>
     </div>
+
+    <!-- Forevector: the projects and what is in them, as Aura's workspace list (WorkspaceRoster). -->
+    <template v-if="$slots.projects">
+      <div :class="ui.divider()" />
+      <slot name="projects" />
+    </template>
 
     <div :class="ui.divider()" />
 
@@ -157,7 +178,7 @@ const team = computed(() => {
         role="status"
         :aria-label="t.checkingServer"
       >
-        <AppSkeleton class="m-0.5 size-5 shrink-0 rounded-[0.3125rem]" />
+        <AppSkeleton class="size-4 shrink-0 rounded-full" />
         <AppSkeleton class="w-28" />
       </div>
       <template v-else>
@@ -238,5 +259,7 @@ const team = computed(() => {
 
     <div :class="ui.divider()" />
     <FileBrowserStarred />
+    <!-- The quiet status row at the foot, kept in view as the places scroll. -->
+    <HomeStatusLine />
   </nav>
 </template>

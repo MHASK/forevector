@@ -119,10 +119,11 @@ describe('comment routes', () => {
 
   test('read and write through a share link', async () => {
     const { api, runtime, documentId } = await testApp()
+    // Forevector: a link to comment on; a view-only one reads comments and writes none.
     const link = await createDocumentSharingService(runtime.database).createShare(
       'alice',
       documentId,
-      { permission: 'view' }
+      { permission: 'comment' }
     )
     const shared = api.sharedComments
     const params = { shareId: link.share.id }

@@ -1,0 +1,27 @@
+{
+  "exportSettings": "Ustawienia eksportu",
+  "suffix": "Przyrostek",
+  "suffixPlaceholder": "Brak",
+  "outlineText": "Zamień tekst na kontury",
+  "includeId": "Dołącz atrybut id",
+  "simplifyStroke": "Uprość obrys",
+  "includeBounds": "Uwzględnij ramkę ograniczającą",
+  "dialogTitle": "Eksportuj",
+  "dialogDescription": "Warstwy z ustawieniami eksportu na wszystkich stronach.",
+  "selectAll": "Zaznacz wszystko",
+  "layers": "Warstwy do eksportu",
+  "noLayers": "Nic nie ma ustawionego eksportu",
+  "noLayersHint": "Dodaj eksport do warstwy w panelu Projekt, a pojawi się tutaj.",
+  "fileCount": {
+    "one": "{count} plik",
+    "few": "{count} pliki",
+    "many": "{count} plików"
+  },
+  "exportFiles": {
+    "one": "Eksportuj {count} plik",
+    "few": "Eksportuj {count} pliki",
+    "many": "Eksportuj {count} plików"
+  },
+  "exporting": "Eksportowanie…",
+  "exportFailed": "Eksport nie został ukończony. {message}"
+}

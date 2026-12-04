@@ -4,6 +4,7 @@ import type { Ref } from 'vue'
 
 import type { Fill, GradientStop } from '@open-pencil/scene-graph'
 import { DEFAULT_GRADIENT_TRANSFORM, defaultGradientStops } from '@open-pencil/scene-graph/gradient'
+import { densifyGradientStops } from '@open-pencil/scene-graph/paints'
 import type { Color } from '@open-pencil/scene-graph/primitives'
 
 import {
@@ -31,7 +32,7 @@ function effectiveColor(color: Color, opacity: number): Color {
   return { ...color, a: color.a * opacity }
 }
 
-function gradientCSS(stops: GradientStop[], opacity: number, spaces: ColorSpaces): string {
+function gradientCSS(stops: readonly GradientStop[], opacity: number, spaces: ColorSpaces): string {
   return linearGradientCSS(
     'to right',
     stops.map((stop) => ({ color: effectiveColor(stop.color, opacity), position: stop.position })),
@@ -53,7 +54,13 @@ export function fillIsTransparent(fill: Fill): boolean {
 /** A swatch's CSS background for `fill`, whose colors are stored and shown in `spaces`. */
 export function fillSwatchBackground(fill: Fill, spaces: ColorSpaces = SRGB_SPACES): string {
   if (fillCategory(fill) === 'GRADIENT' && fill.gradientStops?.length) {
-    return gradientCSS(fill.gradientStops, fill.opacity, spaces)
+    // Forevector: blended as the canvas draws it, in OKLab or OKLCH when the paint is set to.
+    const stops = densifyGradientStops(
+      fill.gradientStops,
+      fill.gradientInterpolation,
+      spaces.stored
+    )
+    return gradientCSS(stops, fill.opacity, spaces)
   }
   return colorCSS(effectiveColor(fill.color, fill.opacity), spaces)
 }

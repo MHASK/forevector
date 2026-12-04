@@ -176,3 +176,69 @@ describe('MCP runtime service', () => {
     expect(calls).toEqual(['connect', 'disconnect-bridge', 'disconnect-server', 'connect'])
   })
 })
+
+// Forevector: Settings says whether an editor is registered, and a restart waits for this one.
+describe('MCP runtime editor registration', () => {
+  const quick = { attempts: 3, delayMs: 1 }
+
+  test('a restart is done once the editor registered with the new server', async () => {
+    const statuses = ['ok', 'no_app', 'no_app', 'ok'] as const
+    let reads = 0
+    const { service } = setup({
+      registrationWait: quick,
+      readHealth: async () => ({
+        status: statuses[Math.min(reads++, statuses.length - 1)],
+        version: '0.14.0',
+        tools: [descriptor()]
+      })
+    })
+
+    expect(await service.start(getStore)).toEqual({ ok: true })
+    expect(await service.restart()).toEqual({ ok: true })
+    expect(service.state.status).toBe('running')
+    expect(service.state.editorConnected).toBe(true)
+    expect(service.state.failure).toBeNull()
+  })
+
+  test('says why agents reach no document when the editor never registers', async () => {
+    const { service } = setup({
+      registrationWait: quick,
+      readHealth: async () => ({ status: 'no_app', version: '0.14.0', tools: [descriptor()] })
+    })
+
+    // The first start reports the server as it is and lets the launch go on.
+    expect(await service.start(getStore)).toEqual({ ok: true })
+    expect(service.state.editorConnected).toBe(false)
+    expect(service.state.failure).toBeNull()
+
+    expect(await service.restart()).toEqual({ ok: true })
+    expect(service.state.status).toBe('running')
+    expect(service.state.editorConnected).toBe(false)
+    expect(service.state.failure?.code).toBe('editor-not-connected')
+    expect(service.state.failure?.detail).toContain('no editor registered')
+  })
+
+  test('a restart before the editor is ready says so rather than a bare error', async () => {
+    const { service } = setup()
+
+    const result = await service.restart()
+    expect(result.ok).toBe(false)
+    expect(service.state.status).toBe('error')
+    expect(service.state.failure?.detail).toContain('No editor is open')
+  })
+
+  test('a quiet poll leaves the Restart button alone', async () => {
+    let checking: boolean[] = []
+    const { service } = setup({
+      readHealth: async () => {
+        checking.push(service.state.checking)
+        return { status: 'ok', version: '0.14.0', tools: [descriptor()] }
+      }
+    })
+    await service.poll()
+    expect(checking).toEqual([false])
+    checking = []
+    await service.refresh()
+    expect(checking).toEqual([true])
+  })
+})

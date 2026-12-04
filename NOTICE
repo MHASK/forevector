@@ -7,5 +7,29 @@ Portions of this software are licensed under the MIT License; their copyright
 notice and license text are in LICENSES/MIT.txt. Notices for other bundled
 third-party components are in LICENSES/.
 
+The desktop app carries its MCP server, `tomadora-mcp`, compiled with Bun
+(MIT, https://github.com/oven-sh/bun). Bun links JavaScriptCore, from WebKit,
+and TinyCC statically; both are free software under the GNU Lesser General
+Public License, whose version 2.1 text is in LICENSES/LGPL-2.1-or-later.txt.
+Their source is at https://github.com/oven-sh/WebKit and
+https://github.com/oven-sh/tinycc, at the revisions the Bun release pins:
+for Bun 1.4.4, WebKit d6375c72affe0f70222cdcb45012b10f0bf3a9d5 and TinyCC
+05f0fafaa3be31e31d7b4b5c17dc60f62c991171. The app carries the server's full
+notices in its resources, as notices/tomadora-mcp-NOTICES.md: these
+revisions, how to relink the server with a changed library, Bun's own notice,
+and the licenses of the npm packages the server bundles
+(tools/release/release-packages/src/forevector/mcp-notices.ts writes them).
+
+The desktop app links libgit2 1.9.7 (https://libgit2.org), as the git2 crate
+builds it, to commit designs saved in git folders. libgit2 is under the GNU
+General Public License version 2 with a linking exception, which lets it be
+linked into other programs and distributed with them without restriction. It
+bundles code under other licenses: LibXDiff under the GNU Lesser General
+Public License version 2.1 (LICENSES/LGPL-2.1-or-later.txt), PCRE2 under the
+BSD license, and llhttp and SHA-1 collision detection under the MIT License.
+Its license file, with every text, is
+https://github.com/libgit2/libgit2/blob/v1.9.7/COPYING; the app's source, from
+which it can be built again with a changed libgit2, is this repository.
+
 "Tomadora" and the Tomadora dino logo are trademarks of Muhammed Ashique Kuthini;
 see TRADEMARKS.md.

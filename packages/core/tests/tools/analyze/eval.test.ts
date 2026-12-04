@@ -37,6 +37,12 @@ test('a script result makes a tool message the AI SDK accepts in the next prompt
   expect(toolModelMessageSchema.safeParse(message).success).toBe(true)
 })
 
+test('a script reaches the app API as `tomadora`, and as `openpencil` for older scripts', async () => {
+  expect(await run('return tomadora === openpencil && typeof tomadora.setBehaviour')).toBe(
+    'function'
+  )
+})
+
 test('reports a script with no result, keeps a null one, and describes a function', async () => {
   expect(await run('const x = 1')).toEqual({ ok: true, message: 'Code executed (no return value)' })
   expect(await run('return figma.getNodeById("missing")')).toBeNull()

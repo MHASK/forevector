@@ -201,7 +201,8 @@ export function setLayerTextBinding(
 ): void {
   if (!LAYER_TEXT_FIELDS.has(field)) {
     throw new Error(
-      `in setBoundVariable: OpenPencil binds ${field} only on text that has characters`
+      // Forevector: errors scripts see name the rebranded app.
+      `in setBoundVariable: Tomadora binds ${field} only on text that has characters`
     )
   }
   if (variable) graph.bindVariable(node.id, field, variable.id)

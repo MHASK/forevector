@@ -97,9 +97,11 @@ export function recordTurn(
  */
 export async function recordReplyTurn(
   messageId: string,
-  store: EditorStore
+  store: EditorStore,
+  // Forevector: the chat's lane in the document (`reply/run.ts`).
+  lane?: string
 ): Promise<ReplyUndo | null> {
-  const run = currentRun(store)
+  const run = currentRun(store, lane)
   await run.settled()
   recordTurn(messageId, store, run.undoCalls)
   const turn = turns.get(messageId)

@@ -58,10 +58,22 @@ class ArithmeticParser {
   private parseUnary(): number {
     this.skipWhitespace()
     const operator = this.source[this.index]
-    if (operator !== '+' && operator !== '-') return this.parsePrimary()
+    if (operator !== '+' && operator !== '-') return this.parsePower()
     this.index += 1
     const value = this.parseUnary()
     return operator === '-' ? -value : value
+  }
+
+  /**
+   * Forevector: `^` raises to a power, as Figma's fields take it: binding tighter than a sign and
+   * from the right, so `-2^2` is −4 and `2^3^2` is 2⁹.
+   */
+  private parsePower(): number {
+    const base = this.parsePrimary()
+    this.skipWhitespace()
+    if (this.source[this.index] !== '^') return base
+    this.index += 1
+    return base ** this.parseUnary()
   }
 
   private parsePrimary(): number {
@@ -114,7 +126,8 @@ export function evaluateNumberExpression(
       : { ok: false, error: 'non-finite' }
   }
 
-  const relative = /^[+\-*/]/.test(source)
+  // Forevector: `^2` squares the current value, as `*2` doubles it.
+  const relative = /^[+\-*/^]/.test(source)
   if (relative && mixed) return { ok: false, error: 'relative-requires-value' }
   if (relative && !Number.isFinite(current)) return { ok: false, error: 'non-finite' }
 

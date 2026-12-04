@@ -54,6 +54,8 @@
   "chatAgentWorkingOn": "{agent} работает над «{page}»",
   "chatGoToPage": "Перейти к странице",
   "connectProvider": "Подключите AI-провайдера, чтобы начать чат.",
+  "connectModel": "Подключите AI-модель",
+  "connectModelHelp": "Агенты рисуют, проверяют и приводят в порядок ваши файлы.",
   "connectionTestSuccess": "Подключение установлено. Модель доступна.",
   "connectionTestMissingAPIKey": "Введите API-ключ перед проверкой.",
   "connectionTestMissingSignIn": "Войдите перед проверкой.",

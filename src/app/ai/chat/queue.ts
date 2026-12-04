@@ -1,4 +1,4 @@
-import { computed, shallowRef } from 'vue'
+import { computed, shallowRef, type ComputedRef } from 'vue'
 
 import { revokeImagePreviewURL } from '@/app/ai/attachment/image/prepare'
 import type { ChatSubmission } from '@/app/ai/chat/submission/types'
@@ -16,43 +16,66 @@ export interface QueuedMessage {
   submission: ChatSubmission
 }
 
-const items = shallowRef<readonly QueuedMessage[]>([])
-
-/** Messages the person wrote while the agent was working, in the order they wrote them. */
-export const queuedMessages = computed(() => items.value)
-
-/** Whether a message is waiting to go in mid-turn; the built-in chat ends its run for it. */
-export function hasSteeringMessage(): boolean {
-  return items.value.some((item) => item.kind === 'steer')
+/** One chat's waiting messages. Forevector: each chat instance (`instance.ts`) has its own. */
+export interface MessageQueue {
+  /** Messages the person wrote while the agent was working, in the order they wrote them. */
+  readonly queuedMessages: ComputedRef<readonly QueuedMessage[]>
+  /** Whether a message is waiting to go in mid-turn; the built-in chat ends its run for it. */
+  hasSteeringMessage: () => boolean
+  enqueueMessage: (submission: ChatSubmission, kind: QueuedMessageKind) => void
+  /** The next message to send: steering first, then follow-ups, each in the order written. */
+  takeNextMessage: () => ChatSubmission | null
+  /** Takes every queued message back, oldest first, so the person can edit them. */
+  takeBackMessages: () => ChatSubmission[]
+  removeQueuedMessage: (id: string) => void
+  /** Drops the queue, as when the conversation changes underneath it. */
+  clearQueuedMessages: () => void
 }
 
-export function enqueueMessage(submission: ChatSubmission, kind: QueuedMessageKind): void {
-  items.value = [...items.value, { id: crypto.randomUUID(), kind, submission }]
+export function createMessageQueue(): MessageQueue {
+  const items = shallowRef<readonly QueuedMessage[]>([])
+
+  function removeQueuedMessage(id: string): void {
+    const removed = items.value.find((item) => item.id === id)
+    if (!removed) return
+    items.value = items.value.filter((item) => item !== removed)
+    for (const image of removed.submission.images) revokeImagePreviewURL(image.previewURL)
+  }
+
+  return {
+    queuedMessages: computed(() => items.value),
+    hasSteeringMessage: () => items.value.some((item) => item.kind === 'steer'),
+    enqueueMessage(submission, kind) {
+      items.value = [...items.value, { id: crypto.randomUUID(), kind, submission }]
+    },
+    takeNextMessage() {
+      const next = items.value.find((item) => item.kind === 'steer') ?? items.value.at(0)
+      if (!next) return null
+      items.value = items.value.filter((item) => item !== next)
+      return next.submission
+    },
+    takeBackMessages() {
+      const taken = items.value.map((item) => item.submission)
+      items.value = []
+      return taken
+    },
+    removeQueuedMessage,
+    clearQueuedMessages() {
+      for (const item of items.value) removeQueuedMessage(item.id)
+    }
+  }
 }
 
-/** The next message to send: steering first, then follow-ups, each in the order written. */
-export function takeNextMessage(): ChatSubmission | null {
-  const next = items.value.find((item) => item.kind === 'steer') ?? items.value.at(0)
-  if (!next) return null
-  items.value = items.value.filter((item) => item !== next)
-  return next.submission
-}
+/** The editor chat's queue. */
+const editorQueue = createMessageQueue()
 
-/** Takes every queued message back, oldest first, so the person can edit them. */
-export function takeBackMessages(): ChatSubmission[] {
-  const taken = items.value.map((item) => item.submission)
-  items.value = []
-  return taken
-}
+export const queuedMessages = editorQueue.queuedMessages
+export const hasSteeringMessage = editorQueue.hasSteeringMessage
+export const enqueueMessage = editorQueue.enqueueMessage
+export const takeNextMessage = editorQueue.takeNextMessage
+export const takeBackMessages = editorQueue.takeBackMessages
+export const removeQueuedMessage = editorQueue.removeQueuedMessage
+export const clearQueuedMessages = editorQueue.clearQueuedMessages
 
-export function removeQueuedMessage(id: string): void {
-  const removed = items.value.find((item) => item.id === id)
-  if (!removed) return
-  items.value = items.value.filter((item) => item !== removed)
-  for (const image of removed.submission.images) revokeImagePreviewURL(image.previewURL)
-}
-
-/** Drops the queue, as when the conversation changes underneath it. */
-export function clearQueuedMessages(): void {
-  for (const item of items.value) removeQueuedMessage(item.id)
-}
+/** The editor chat's queue as a whole, which its chat instance hands out. */
+export const editorMessageQueue: MessageQueue = editorQueue

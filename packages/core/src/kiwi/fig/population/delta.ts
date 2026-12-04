@@ -2,6 +2,8 @@ import { isEqual } from 'es-toolkit/predicate'
 
 import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
 
+import type { SentLayer } from './sparse'
+
 export interface FigPopulationDelta {
   created: Array<[string, SceneNode]>
   updated: Array<[string, Partial<SceneNode>]>
@@ -51,7 +53,8 @@ export function installFigMutationJournal(graph: SceneGraph): FigMutationJournal
   }
   graph.updateNode = (id, changes) => {
     const node = graph.getNode(id)
-    if (node) {
+    // Forevector: a layer this load created is sent whole, so its updates need no snapshot.
+    if (node && !created.has(id)) {
       const fields = (Object.keys(changes) as (keyof SceneNode)[]).filter(
         (field) => !isEqual(node[field], changes[field])
       )
@@ -160,8 +163,8 @@ export function beginFigPopulation(graph: SceneGraph) {
     get created(): number {
       return created.length
     },
-    /** Adds new layers, each after its parent. */
-    add(nodes: Iterable<SceneNode>): void {
+    /** Adds new layers, each after its parent; a layer sent sparse takes its type's defaults. */
+    add(nodes: Iterable<SentLayer>): void {
       graph.applyImportedStateDuring(() => {
         for (const node of nodes) {
           if (graph.getNode(node.id) || (node.parentId && !graph.getNode(node.parentId))) {

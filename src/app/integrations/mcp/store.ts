@@ -2,6 +2,8 @@ import { isEqual } from 'es-toolkit'
 import * as v from 'valibot'
 import { computed, ref, toRaw, watch } from 'vue'
 
+import { OPEN_PENCIL_MCP_SERVER } from '@open-pencil/core/constants'
+
 import { appCredentialServices } from '@/app/settings/credentials/app'
 import { credentialRef } from '@/app/settings/credentials/reference'
 import type { CredentialRef, CredentialStatus } from '@/app/settings/credentials/types'
@@ -16,6 +18,21 @@ import type {
 } from './types'
 
 export const MCP_CONNECTION_NAME_MAX_LENGTH = 80
+
+/**
+ * Forevector: the names the app's own server goes by, `tomadora` and `open-pencil` from before the
+ * rename, which a person's server may not take, nor `<name>_…`: an agent joins server and tool
+ * with `_`, so the desktop app refuses a session holding one (`desktop/src/host/acp.rs`).
+ */
+const RESERVED_MCP_CONNECTION_NAMES = [OPEN_PENCIL_MCP_SERVER, 'open-pencil']
+
+/** Whether a person's MCP server may not take `name`, as the app's own server goes by it. */
+export function isReservedMCPConnectionName(name: string): boolean {
+  const normalized = name.toLowerCase()
+  return RESERVED_MCP_CONNECTION_NAMES.some(
+    (reserved) => normalized === reserved || normalized.startsWith(`${reserved}_`)
+  )
+}
 const MAX_URL_LENGTH = 2048
 const MCP_CONNECTION_ID_PATTERN = /^mcp-[a-z0-9._-]{1,60}$/
 
@@ -73,7 +90,7 @@ export function parseMCPConnectionSettings(value: unknown): MCPConnectionSetting
     const connection = parseConnection(candidate)
     if (!connection || ids.has(connection.id)) continue
     const normalizedName = connection.name.toLowerCase()
-    if (normalizedName === 'open-pencil' || names.has(normalizedName)) continue
+    if (isReservedMCPConnectionName(normalizedName) || names.has(normalizedName)) continue
     ids.add(connection.id)
     names.add(normalizedName)
     connections.push(connection)
@@ -137,7 +154,7 @@ export function saveMCPConnectionDraft(draft: MCPConnectionDraft): MCPConnection
   const name = draft.name.trim()
   if (!name) throw new Error('Connection name is required')
   if (name.length > MCP_CONNECTION_NAME_MAX_LENGTH) throw new Error('Connection name is too long')
-  if (name.toLowerCase() === 'open-pencil') throw new Error('The open-pencil name is reserved')
+  if (isReservedMCPConnectionName(name)) throw new Error(`The ${name} name is reserved`)
   const duplicateName = mcpConnectionSettings.value.connections.some(
     (connection) =>
       connection.id !== draft.id && connection.name.toLowerCase() === name.toLowerCase()

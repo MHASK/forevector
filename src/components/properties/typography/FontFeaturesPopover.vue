@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { uniq } from 'es-toolkit'
 import { PopoverClose, PopoverContent, PopoverPortal, PopoverTrigger } from 'reka-ui'
-import { computed } from 'vue'
+import { computed, ref, useSlots, watch } from 'vue'
 
 import type { FontFeatureInfo } from '@open-pencil/core/text'
 import type { FontFeature } from '@open-pencil/scene-graph'
@@ -47,9 +47,15 @@ const panels = useMessages('panels')
 const common = useMessages('common')
 const startSide = useInlineSide('start')
 const { open: popupOpen, portalActive } = useRetainedPopup()
+const slots = useSlots()
+const triggerWrap = ref<HTMLElement | null>(null)
+const anchor = ref<HTMLElement | undefined>()
+watch(popupOpen, (open) => {
+  if (open && slots.trigger) anchor.value = triggerWrap.value?.closest('section') ?? undefined
+})
 const styles = usePopoverUI({
   content: 'flex max-h-[min(36rem,calc(100vh-2rem))] w-72 max-w-[calc(100vw-1rem)] flex-col',
-  header: 'flex items-center gap-1.5 border-b border-border px-3 py-2',
+  header: 'flex h-10 shrink-0 items-center gap-1.5 border-b border-separator ps-3 pe-2',
   body: 'flex flex-col gap-3 overflow-y-auto p-3'
 })
 
@@ -138,7 +144,15 @@ const groups = computed(() => {
 
 <template>
   <AppPopoverRoot v-model:open="popupOpen">
+    <!-- Forevector: a header button can open the features; the list then stands beside the
+    section, out of the panel, as the text settings do. -->
+    <span v-if="$slots.trigger" ref="triggerWrap" class="contents">
+      <PopoverTrigger as-child>
+        <slot name="trigger" />
+      </PopoverTrigger>
+    </span>
     <PopoverTrigger
+      v-else
       data-property="more-font-features"
       :class="[
         'flex w-full cursor-pointer items-center justify-between gap-1.5 rounded text-2xs text-muted hover:text-surface',
@@ -151,15 +165,16 @@ const groups = computed(() => {
     <PopoverPortal v-if="portalActive">
       <PopoverContent
         :side="startSide"
-        align="end"
+        :align="anchor ? 'start' : 'end'"
         :side-offset="8"
+        :reference="anchor"
         :collision-padding="8"
         :aria-label="typography.fontFeatures"
         :class="styles.content"
         data-property="font-features"
       >
         <div :class="styles.header">
-          <h3 class="text-xs font-semibold text-surface">
+          <h3 class="text-xs font-medium text-gray-1">
             {{ typography.fontFeatures }}
           </h3>
           <PopoverClose as-child>
@@ -169,11 +184,11 @@ const groups = computed(() => {
           </PopoverClose>
         </div>
         <div :class="styles.body">
-          <p v-if="groups.length === 0" class="text-2xs text-muted">
+          <p v-if="groups.length === 0" class="text-xs text-gray-2">
             {{ typography.noFontFeatures }}
           </p>
           <section v-for="group in groups" :key="group.title" class="flex flex-col gap-2">
-            <h4 class="text-2xs font-semibold text-surface">{{ group.title }}</h4>
+            <h4 class="text-2xs font-caption text-gray-2">{{ group.title }}</h4>
             <template v-if="group.numbers">
               <PanelFieldGroup v-if="numberStyles.length > 0" :label="typography.numberStyle">
                 <AppSelect
@@ -217,7 +232,7 @@ const groups = computed(() => {
             <label
               v-for="feature in group.toggles"
               :key="feature.tag"
-              class="flex items-center justify-between gap-1.5 text-2xs text-muted"
+              class="flex h-6 items-center justify-between gap-2 text-xs text-gray-1"
             >
               <span class="min-w-0">{{ label(feature) }}</span>
               <AppSwitch

@@ -200,7 +200,10 @@ export function createReadOnlyActions(
    * replaces the one before; one left out stays. A tool no longer on offer gives way to Move.
    */
   function setHostRestrictions(
-    restrictions: Partial<Pick<EditorRestrictions, 'tools' | 'pathEdits' | 'layerEdits'>>
+    // Forevector: `comments` keeps the Comment tool on a read-only document.
+    restrictions: Partial<
+      Pick<EditorRestrictions, 'tools' | 'pathEdits' | 'layerEdits' | 'comments'>
+    >
   ): void {
     const fixing =
       restrictions.layerEdits !== undefined &&

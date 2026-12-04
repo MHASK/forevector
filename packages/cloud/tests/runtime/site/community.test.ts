@@ -9,7 +9,8 @@ const REVISION_ID = '5d4c3b2a-1f0e-4d9c-8b7a-6f5e4d3c2b1a'
 const VERSION_ID = '7a6b5c4d-3e2f-4a1b-9c8d-7e6f5a4b3c2d'
 
 const portal =
-  '<!doctype html><html><head><title>OpenPencil Cloud</title></head><body><div id="app"></div></body></html>'
+  // Forevector: Tomadora's names.
+  '<!doctype html><html><head><title>Tomadora</title></head><body><div id="app"></div></body></html>'
 const site: SiteFiles = async (path) =>
   path === '/pages/cloud.html'
     ? { body: Uint8Array.from(new TextEncoder().encode(portal)), type: 'text/html' }
@@ -17,7 +18,7 @@ const site: SiteFiles = async (path) =>
 
 function server(
   gallery: boolean | 'limited',
-  name = 'Tour <of> "OpenPencil"',
+  name = 'Tour <of> "Tomadora"',
   indexingPolicy: 'allow' | 'deny' = 'allow'
 ) {
   const api = {
@@ -113,12 +114,10 @@ describe('community pages', () => {
     const head = await headOf(page)
     // One title, the file's, whatever its name holds; the page's own is replaced.
     expect(head.titles).toEqual([
-      'Tour &lt;of&gt; &quot;OpenPencil&quot; · Community · cloud.example'
+      'Tour &lt;of&gt; &quot;Tomadora&quot; · Community · cloud.example'
     ])
     // As written in the page, which keeps the quotes in the attribute escaped.
-    expect(head.meta['og:title']).toBe(
-      'Tour <of> &quot;OpenPencil&quot; · Community · cloud.example'
-    )
+    expect(head.meta['og:title']).toBe('Tour <of> &quot;Tomadora&quot; · Community · cloud.example')
     expect(head.meta['og:image']).toBe(
       `https://cloud.example/api/community/thumbnails/${DOCUMENT_ID}/${REVISION_ID}`
     )
@@ -158,8 +157,8 @@ describe('community pages', () => {
   test('draw the document into the app root, escaped, for crawlers that run no script', async () => {
     const html = await (await visit(server(true), `/community/${DOCUMENT_ID}`)).text()
     const root = html.slice(html.indexOf('<div id="app">'), html.indexOf('</body>'))
-    expect(root).toContain('<h1>Tour &lt;of&gt; &quot;OpenPencil&quot;</h1>')
-    expect(root).toContain(`href="/community/${DOCUMENT_ID}/open"`)
+    expect(root).toContain('<h1>Tour &lt;of&gt; &quot;Tomadora&quot;</h1>')
+    expect(root).toContain(`<a href="/community/${DOCUMENT_ID}/open">Open in Tomadora</a>`)
     expect(root).toContain('<time datetime="2026-11-14T00:00:00.000Z">0.17.0</time>')
     expect(root).toContain('License: MIT')
     expect(root).toContain('<a href="https://ui.shadcn.com">shadcn/ui</a> by shadcn, MIT')
@@ -181,7 +180,7 @@ describe('community pages', () => {
         expect.objectContaining({
           '@id': `${url}#main-entity`,
           '@type': 'CreativeWork',
-          name: 'Tour <of> "OpenPencil"',
+          name: 'Tour <of> "Tomadora"',
           description: 'Notes </script><b>bold</b>',
           url,
           version: '0.17.0'
@@ -310,7 +309,7 @@ describe('community pages', () => {
     expect(communityDocumentDescription(document)).toBe('A tour of the editor.')
     expect(communityDocumentDescription({ ...document, description: null })).toBe('What changed')
     expect(communityDocumentDescription({ ...document, description: null, versions: [] })).toBe(
-      'Tour, a file to open in OpenPencil and copy into your own workspace.'
+      'Tour, a file to open in Tomadora and copy into your own workspace.'
     )
   })
 })

@@ -1,0 +1,9 @@
+{
+  "addContext": "添加上下文",
+  "addImages": "添加图片",
+  "queueMessage": "将消息加入队列",
+  "stopResponse": "停止回复",
+  "cancel": "取消",
+  "mentionSuggestions": "提及建议",
+  "commandSuggestions": "命令建议"
+}

@@ -1,0 +1,18 @@
+{
+  "leaveComment": "Оставьте комментарий",
+  "markResolved": "Отметить как решённый",
+  "markUnresolved": "Отметить как нерешённый",
+  "threadActions": "Действия с комментарием",
+  "closeComment": "Закрыть комментарий",
+  "replies": {
+    "one": "{count} ответ",
+    "few": "{count} ответа",
+    "many": "{count} ответов"
+  },
+  "discardTitle": "Отменить изменения?",
+  "discardText": "В этом комментарии есть неотправленные изменения. Отменить их?",
+  "keepEditing": "Продолжить",
+  "discard": "Отменить",
+  "commentsHidden": "Комментарии скрыты",
+  "commentsShown": "Комментарии показаны"
+}

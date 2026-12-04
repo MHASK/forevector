@@ -10,6 +10,7 @@ import {
   makeCanvasNodeChange,
   makeDocumentNodeChange,
   savedPropertyCopyIds,
+  serializePagePrototype,
   videoReferenceNames
 } from '@open-pencil/fig/node-change'
 import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
@@ -268,6 +269,8 @@ function buildCanvasEntries(
       backgroundEnabled: true
     })
     applyImportedCanvasFields(page, canvasNc)
+    // Forevector: the page's prototype device and background.
+    serializePagePrototype(page, canvasNc)
     if (page.internalOnly) canvasNc.internalOnly = true
     canvasEntries.push({ page, canvasGuid, canvasNc })
   }

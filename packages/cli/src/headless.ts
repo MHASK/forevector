@@ -1,9 +1,9 @@
-import { readFile, realpath } from 'node:fs/promises'
-import { dirname, isAbsolute, relative, resolve, sep } from 'node:path'
+import { readFile, realpath, stat } from 'node:fs/promises'
+import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 
 import type { SkiaRenderer } from '@open-pencil/core/canvas'
 import { flushPendingComponentSync, startPendingComponentSync } from '@open-pencil/core/figma-api'
-import { BUILTIN_IO_FORMATS, IORegistry } from '@open-pencil/core/io'
+import { BUILTIN_IO_FORMATS, IORegistry, isTomadoraFolderName } from '@open-pencil/core/io'
 import {
   figThumbnailPageId,
   pendingFigPageOfNode,
@@ -77,17 +77,29 @@ function documentImportReader(filePath: string) {
   }
 }
 
+/**
+ * Forevector: the file a document is read from: a `.tomadora` folder is read through its
+ * `document.json`, which names every other file relative to the folder.
+ */
+async function documentEntryFile(filePath: string): Promise<string> {
+  if (!isTomadoraFolderName(filePath)) return filePath
+  const info = await stat(filePath).catch(() => null)
+  return info?.isDirectory() ? join(filePath, 'document.json') : filePath
+}
+
 export async function loadDocument(filePath: string): Promise<SceneGraph> {
   installSystemFonts()
-  const bytes = new Uint8Array(await readFile(filePath))
+  // Forevector: a `.tomadora` folder reads through its `document.json`.
+  const entryFile = await documentEntryFile(filePath)
+  const bytes = new Uint8Array(await readFile(entryFile))
   // A format laid out as it is read places its layers by their text's size, which is measured
   // as an export draws it rather than estimated.
-  if (io.findReader(filePath)?.laysOutOnRead) await measureTextHeadlessly()
+  if (io.findReader(entryFile)?.laysOutOnRead) await measureTextHeadlessly()
   const { graph } = await io.readDocument({
-    name: filePath,
+    name: entryFile,
     data: bytes,
-    readAsset: documentAssetReader(filePath),
-    readImport: documentImportReader(filePath)
+    readAsset: documentAssetReader(entryFile),
+    readImport: documentImportReader(entryFile)
   })
   graph.applyDerivedLayoutDuring(() => computeAllLayouts(graph))
   return graph

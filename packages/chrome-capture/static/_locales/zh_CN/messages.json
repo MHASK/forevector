@@ -1,0 +1,47 @@
+{
+  "extName": {
+    "message": "Tomadora Capture"
+  },
+  "extDescription": {
+    "message": "复制网页或其中一部分，以可编辑图层的形式粘贴到 Tomadora。所有内容都不会离开你的电脑。"
+  },
+  "actionTitle": {
+    "message": "为 Tomadora 复制此页面"
+  },
+  "commandCapturePage": {
+    "message": "复制整个页面"
+  },
+  "commandPickElement": {
+    "message": "选择页面的一部分进行复制"
+  },
+  "popupCopyPage": {
+    "message": "复制整个页面"
+  },
+  "popupPickElement": {
+    "message": "选择元素"
+  },
+  "popupHint": {
+    "message": "然后粘贴到 Tomadora 文件中。"
+  },
+  "popupPrivacy": {
+    "message": "所有内容都不会离开你的电脑。"
+  },
+  "statusCopying": {
+    "message": "正在复制…"
+  },
+  "statusCopied": {
+    "message": "已复制。请粘贴到 Tomadora 文件中。"
+  },
+  "statusTooLarge": {
+    "message": "此页面太大，无法复制（超过 15 MB）。请改为选择其中一部分。"
+  },
+  "statusRestricted": {
+    "message": "无法复制此页面。浏览器页面和扩展商店不在范围内。"
+  },
+  "statusFailed": {
+    "message": "无法复制此页面。"
+  },
+  "pickerHint": {
+    "message": "点击页面的一部分即可复制。按 Esc 停止。"
+  }
+}

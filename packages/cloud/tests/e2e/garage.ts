@@ -3,7 +3,8 @@ import { composeCommand, runProcess } from '#cloud-tests/helpers/process'
 
 const deployDirectory = cloudDeployPath()
 const objectStoreTest = cloudPackagePath('tests/e2e/object-store.ts')
-const projectName = `openpencil-cloud-garage-e2e-${process.pid}`
+// Forevector: Tomadora's names.
+const projectName = `tomadora-cloud-garage-e2e-${process.pid}`
 const compose = composeCommand(projectName, 'compose.garage.yml')
 const environment = {
   ...process.env,

@@ -7,7 +7,8 @@ export const ROOM_LINKS_EVENT = 'open-room-links'
 const TAKE_PENDING_ROOMS = 'take_pending_rooms'
 
 export function roomLinkURL(roomId: string): string {
-  // Forevector: the app's own scheme; it still answers to upstream's `openpencil://join`.
+  // Forevector: `forevector://`, which every released desktop answers to; `tomadora://` is new in
+  // 0.18.0-beta.3, so links served from the web switch to it once older desktops have updated.
   return `forevector://join?room=${encodeURIComponent(roomId)}`
 }
 

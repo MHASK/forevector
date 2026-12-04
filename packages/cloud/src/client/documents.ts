@@ -1,6 +1,7 @@
 import type {
   CloudUserProfile,
   CollaborationTicket,
+  CollaborationTicketRequest,
   CommitUploadRequest,
   CreateDocumentRequest,
   CreateUploadInput,
@@ -66,8 +67,12 @@ export function createDocumentRequests(
     async getDocumentAccess(documentId: string): Promise<DocumentAccess> {
       return (await contract.access({ params: { documentId } })).access
     },
-    async getCollaborationTicket(documentId: string): Promise<CollaborationTicket> {
-      return (await sharing.collaborationTicket({ params: { documentId } })).ticket
+    /** Forevector: with `peerKey`, the ticket carries a room pass bound to it. */
+    async getCollaborationTicket(
+      documentId: string,
+      request?: CollaborationTicketRequest
+    ): Promise<CollaborationTicket> {
+      return (await sharing.collaborationTicket({ params: { documentId }, body: request })).ticket
     },
     async createUpload(documentId: string, input: CreateUploadInput): Promise<CloudUpload> {
       return contract.createUpload({ params: { documentId }, body: input })

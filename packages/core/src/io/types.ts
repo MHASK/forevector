@@ -96,6 +96,17 @@ export interface SVGExportOptions {
   colorSpace?: ColorProfile
   /** Receives each effect the export leaves out because SVG cannot draw it. */
   onWarning?: (warning: ExportEffectWarning) => void
+  /** Forevector: Figma's "Include id attribute", each layer's name as its element's `id`. */
+  layerIds?: boolean
+  /** Forevector: size the drawing to the layers' boxes rather than everything they draw. */
+  useAbsoluteBounds?: boolean
+  /**
+   * Forevector: Figma's "Outline text", glyphs as paths; needs the host's renderer, without which
+   * text stays `<text>`.
+   */
+  outlineText?: boolean
+  /** Forevector: Figma's "Simplify stroke", aligned strokes on boxes and ellipses without a clip. */
+  simplifyStroke?: boolean
 }
 
 /** A file written next to an export's main file, at a path relative to it. */

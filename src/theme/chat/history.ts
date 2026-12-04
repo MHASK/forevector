@@ -12,7 +12,7 @@ export default {
     icon: 'size-3.5 shrink-0',
     content: ['z-50 w-80 max-w-[calc(100vw-1rem)] p-2', floatingSurface, motionStyles.floating],
     input:
-      'w-full rounded border border-border bg-input px-2 py-1.5 text-xs outline-none focus:border-panel-focus',
+      'w-full rounded border border-border bg-input px-2 py-1.5 text-xs outline-none focus:border-ring',
     scope: 'my-2 flex gap-1',
     scopeButton:
       'flex-1 rounded px-2 py-1 text-2xs text-muted hover:bg-hover data-[active=true]:bg-hover data-[active=true]:text-surface',

@@ -7,12 +7,9 @@ import { tooltipSurface } from '@/theme/overlay'
 
 const tooltipTheme = {
   slots: {
-    // Long text wraps rather than running across the window. Forevector: Figma's tooltip, 24 tall
-    // padded 4 8, 11/16 text, at most 300 wide (research/figma-overlays.md).
-    content: [
-      'z-50 max-w-[18.75rem] px-2 py-1 text-2xs leading-4 font-[450] break-words',
-      tooltipSurface
-    ]
+    // Long text wraps rather than running across the window. Forevector: the measured tooltip,
+    // padded 3.5 8 4.5, so one line of 12/16 text stands 24 tall, at most 320 wide.
+    content: ['z-50 max-w-80 p-(--fv-space-tooltip) text-xs leading-4 break-words', tooltipSurface]
   }
 } as const
 

@@ -1,4 +1,5 @@
 import { serviceCatalogSchema, type ServiceCatalog } from '#cloud/contract'
+import { environmentValue } from '#cloud/server/config/environment'
 import { httpURLSchema } from '#cloud/server/config/schema'
 import { parse as parseTOML } from 'smol-toml'
 import * as v from 'valibot'
@@ -28,9 +29,10 @@ export class ServicesConfigError extends Error {
   }
 }
 
+// Forevector: `TOMADORA_SERVICES_*`, which also reads upstream's `OPENPENCIL_SERVICES_*`.
 const DEFAULT_SECRET_NAMES = {
   databaseURL: 'DATABASE_URL',
-  upstreamKey: 'OPENPENCIL_SERVICES_UPSTREAM_KEY'
+  upstreamKey: 'TOMADORA_SERVICES_UPSTREAM_KEY'
 } as const
 
 const textSchema = v.pipe(v.string(), v.trim(), v.minLength(1))
@@ -88,7 +90,7 @@ const servicesConfigSchema = v.object({
 export type ServicesConfigInput = v.InferInput<typeof servicesConfigSchema>
 
 function requiredSecret(environment: ServicesEnvironment, name: string): string {
-  const value = environment[name]
+  const value = environmentValue(environment, name)
   if (!value) throw new ServicesConfigError(`Required secret binding is unavailable: ${name}`)
   return value
 }

@@ -6,3 +6,5 @@ pub mod address;
 pub mod http;
 pub mod oauth;
 pub mod page;
+// Forevector: the proxy a rendered page's connections go through, to public addresses only.
+pub mod render_proxy;

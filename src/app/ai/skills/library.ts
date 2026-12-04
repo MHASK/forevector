@@ -6,6 +6,7 @@ import { IS_TAURI } from '@open-pencil/core/constants'
 import { getActiveEditorStoreOrNull } from '@/app/editor/active-store'
 
 import { enabledSkillsFrom, skillPreferences } from './preferences'
+import { builtinSkills } from './sources/builtin'
 import { nativeHomeSkillReader, readHomeSkills } from './sources/home'
 import {
   nativeProjectSkillReader,
@@ -71,7 +72,8 @@ let requests = 0
 /**
  * Reads uploaded skills and the skill folders again. A repeated name resolves to the first:
  * uploads, then the document's folders, nearest first, then the user's own, as project skills
- * win over personal ones in Claude Code and pi.
+ * win over personal ones in Claude Code and pi. Forevector: the project's team skills come after
+ * uploads, and the app's own design skills last.
  */
 export function refreshSkills(): Promise<void> {
   // A caller that arrives mid-read, such as one that just saved an upload, gets a read that
@@ -92,15 +94,35 @@ export function refreshSkills(): Promise<void> {
   return reading
 }
 
+/** Forevector: the open document's team skills, read lazily so the library stays light. */
+async function readTeam(): Promise<SkillScan> {
+  const { readTeamSkills } = await import('@/app/forevector/skills/team')
+  return readTeamSkills(() => void refreshSkills())
+}
+
 async function readSkills(): Promise<void> {
   try {
-    const [uploaded, { project, home }] = await Promise.all([
+    const [uploaded, team, { project, home }] = await Promise.all([
       uploadedSkillStore().list().then(skillsFromUploads),
+      readTeam().catch(() => NO_SKILLS),
       readFolders()
     ])
+    const builtin = builtinSkills()
     foundSkills.value = {
-      skills: [...uploaded.skills, ...project.skills, ...home.skills],
-      problems: [...uploaded.problems, ...project.problems, ...home.problems]
+      skills: [
+        ...uploaded.skills,
+        ...team.skills,
+        ...project.skills,
+        ...home.skills,
+        ...builtin.skills
+      ],
+      problems: [
+        ...uploaded.problems,
+        ...team.problems,
+        ...project.problems,
+        ...home.problems,
+        ...builtin.problems
+      ]
     }
   } catch (error) {
     // The last read stays, so a message never fails over a folder, except the skills next to

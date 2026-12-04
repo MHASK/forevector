@@ -24,7 +24,9 @@ pub struct McpLookup {
 
 #[tauri::command]
 pub fn mcp_lookup() -> McpLookup {
-    let resolved = which::which(MCP_EXECUTABLE).ok();
+    // Forevector: the server a release bundles comes first (`host::bundled`).
+    let resolved = crate::host::bundled::program(crate::host::bundled::MCP_SERVER)
+        .or_else(|| which::which(MCP_EXECUTABLE).ok());
     let path = resolved.as_ref().map(|p| p.display().to_string());
     let mut searched: Vec<String> = Vec::new();
     if let Some(dir) = resolved.as_ref().and_then(|p| p.parent()) {

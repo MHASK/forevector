@@ -57,8 +57,20 @@ export const requestImageLinksSchema = v.object({
 })
 export type RequestImageLinksInput = v.InferOutput<typeof requestImageLinksSchema>
 
-export const documentPermissionSchema = v.picklist(['view', 'edit'])
+/**
+ * What someone may do with a document: look at it, also comment on it, or also edit it.
+ * Forevector: `comment` between them, so viewing no longer includes commenting.
+ */
+export const documentPermissionSchema = v.picklist(['view', 'comment', 'edit'])
 export type DocumentPermission = v.InferOutput<typeof documentPermissionSchema>
+
+/** Forevector: the permissions from least to most, each including the ones before it. */
+export const DOCUMENT_PERMISSIONS: readonly DocumentPermission[] = ['view', 'comment', 'edit']
+
+/** Forevector: whether `permission` includes `needed`, as editing includes commenting. */
+export function permissionAllows(permission: DocumentPermission, needed: DocumentPermission) {
+  return DOCUMENT_PERMISSIONS.indexOf(permission) >= DOCUMENT_PERMISSIONS.indexOf(needed)
+}
 
 export const documentAccessSourceSchema = v.picklist(['owner', 'workspace', 'direct-grant'])
 export type DocumentAccessSource = v.InferOutput<typeof documentAccessSourceSchema>
@@ -175,7 +187,12 @@ export const documentSummarySchema = v.object({
    * its team alone; servers from before teams share every library with the workspace, so none
    * reads as true.
    */
-  libraryWorkspaceWide: v.optional(v.boolean())
+  libraryWorkspaceWide: v.optional(v.boolean()),
+  /**
+   * Forevector: who made the file, by user id, for Home's owner column and teammate filter;
+   * servers from before Home's list say none.
+   */
+  createdBy: v.optional(v.string())
 })
 export type DocumentSummary = v.InferOutput<typeof documentSummarySchema>
 

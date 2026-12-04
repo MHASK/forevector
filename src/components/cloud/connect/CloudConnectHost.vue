@@ -15,6 +15,7 @@ import {
   cloudConnectError,
   cloudConnectFailure,
   cloudConnectKind,
+  cloudConnectOffersOwnServer,
   cloudConnectOpen,
   cloudConnectResent,
   cloudConnectServer,
@@ -29,7 +30,8 @@ import {
   showCloudSignUp,
   signInToCloudServer,
   signInWithCloudEmail,
-  signUpWithCloudEmail
+  signUpWithCloudEmail,
+  chooseOwnCloudServer
 } from '@/app/cloud/connect/flow'
 import { cloudServerHost } from '@/app/cloud/servers/address'
 import { findCloudServer } from '@/app/cloud/servers/store'
@@ -83,7 +85,8 @@ const shown = useHeldContent(
     email: cloudConnectEmail.value,
     resent: cloudConnectResent.value,
     device: device.value,
-    canGoBack: cloudConnectCanGoBack.value
+    canGoBack: cloudConnectCanGoBack.value,
+    offersOwnServer: cloudConnectOffersOwnServer.value
   }),
   cloudConnectOpen
 )
@@ -123,6 +126,7 @@ function forgotPassword() {
     :device="shown.device"
     :desktop="shown.server?.route === 'device'"
     :can-go-back="shown.canGoBack"
+    :offers-own-server="shown.offersOwnServer"
     @update:open="onOpenChange"
     @continue="continueCloudConnect"
     @back="backCloudConnect"
@@ -135,5 +139,6 @@ function forgotPassword() {
     @forgot-password="forgotPassword"
     @reopen-browser="reopenCloudSignInPage"
     @cancel="cancelCloudConnect"
+    @own-server="chooseOwnCloudServer"
   />
 </template>

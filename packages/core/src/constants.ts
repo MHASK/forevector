@@ -61,8 +61,9 @@ export const DEFAULT_FONT_FAMILY = 'Inter'
 export const DEFAULT_FONT_SIZE = 14
 export const DEFAULT_STROKE_MITER_LIMIT = 4
 /** Figma's stroke weight for a node that has not been given one. */
-export const LABEL_FONT_SIZE = 11
-export const SIZE_FONT_SIZE = 10
+/** Forevector: frame titles 12px and the size label 11px, as the measured canvas draws them. */
+export const LABEL_FONT_SIZE = 12
+export const SIZE_FONT_SIZE = 11
 export const HUD_FONT_SIZE = 10
 export const VALUE_FONT_SIZE = 11
 
@@ -74,6 +75,17 @@ export const SIZE_PILL_PADDING_Y = 6
 export const SIZE_PILL_HEIGHT = 18
 export const SIZE_PILL_RADIUS = 4
 export const SIZE_PILL_TEXT_OFFSET_Y = 13
+/**
+ * Forevector: the name chip over a hovered component, instance or named layer, as the measured
+ * canvas draws it: 16px tall at the layer's top-left, 2px above its outline, radius 3, padded 4,
+ * its 11px name on a 12px baseline and cut with an ellipsis past 160px.
+ */
+export const HOVER_CHIP_HEIGHT = 16
+export const HOVER_CHIP_GAP = 2
+export const HOVER_CHIP_RADIUS = 3
+export const HOVER_CHIP_PADDING_X = 4
+export const HOVER_CHIP_TEXT_OFFSET_Y = 12
+export const HOVER_CHIP_MAX_TEXT_WIDTH = 160
 
 export const MARQUEE_FILL_ALPHA = 0.08
 export const SELECTION_DASH_ALPHA = 0.6
@@ -180,10 +192,15 @@ export const AUTOMATION_HTTP_PORT = 7600
  * Request header the app's own ACP and Pi harness chats send to the MCP server, so their sessions
  * show as those agents rather than as an outside MCP client.
  */
-export const MCP_AGENT_HEADER = 'x-openpencil-agent'
+// Forevector: renamed from `x-openpencil-agent`, which the server still reads for one release.
+export const MCP_AGENT_HEADER = 'x-tomadora-agent'
 
-/** The name the app's chats give OpenPencil's MCP server in an agent's session. */
-export const OPEN_PENCIL_MCP_SERVER = 'open-pencil'
+/**
+ * The name the app's chats give its MCP server in an agent's session, so agents see its tools as
+ * `mcp__tomadora__…`. Forevector: renamed from `open-pencil`; the desktop app takes both names as
+ * its own server's for one release (`desktop/src/host/acp.rs`).
+ */
+export const OPEN_PENCIL_MCP_SERVER = 'tomadora'
 
 /**
  * Request header naming the app chat whose agent opens an MCP session, so the app can tell that

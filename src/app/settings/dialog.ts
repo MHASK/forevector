@@ -18,8 +18,11 @@ export type SettingsSection =
   | 'privacy'
   | 'diagnostics'
 
-/** A part of a page that opening Settings scrolls to, such as the toolbar on the Editor page. */
-export type SettingsAnchor = 'toolbar'
+/**
+ * A part of a page that opening Settings scrolls to, such as the toolbar on the Editor page.
+ * Forevector: `nudge`, General's Nudge amount under Advanced (`forevector/settings/nudge`).
+ */
+export type SettingsAnchor = 'toolbar' | 'nudge'
 
 export const settingsDialogOpen = ref(false)
 export const settingsDialogSection = ref<SettingsSection>('general')

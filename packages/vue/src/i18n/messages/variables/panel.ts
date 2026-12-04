@@ -72,6 +72,11 @@ export const variablesMessageDefaults = {
   moveToGroup: 'Move to group',
   noGroup: 'No group',
   newGroup: 'New group…',
+  // Forevector: the token row menu's Move up, down, first and last.
+  moveUp: 'Move up',
+  moveDown: 'Move down',
+  moveFirst: 'Move first',
+  moveLast: 'Move last',
   groupName: 'Group name',
   move: 'Move',
   deleteVariables: 'Delete variables',

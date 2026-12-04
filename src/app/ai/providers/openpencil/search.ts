@@ -52,7 +52,7 @@ export async function cloudWebSearch(
   try {
     return (await services.catalog()).search ? provider : null
   } catch (error) {
-    console.warn('Could not read the OpenPencil services catalog', error)
+    console.warn('Could not read the Tomadora Cloud services catalog', error)
     return provider
   }
 }

@@ -51,5 +51,10 @@
   "stylisticSet": "Стилистический набор {number}",
   "characterVariants": "Варианты знаков",
   "characterVariant": "Вариант знака {number}",
-  "otherFeatures": "Другие возможности"
+  "otherFeatures": "Другие возможности",
+  "textSettings": "Настройки текста",
+  "fontSizePresets": "Готовые размеры шрифта",
+  "letterSpacingPresets": "Готовые значения межбуквенного интервала",
+  "addUnderline": "Добавить подчёркивание",
+  "removeDecoration": "Убрать оформление"
 }

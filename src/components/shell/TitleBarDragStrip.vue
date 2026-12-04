@@ -7,6 +7,8 @@ import { tabBarIsTitleBar, titleBarRowStyle, windowButtonsShown } from '@/app/sh
   so the window would not move while a dialog is open. This strip keeps the title-bar row draggable above
   the overlay and below the dialog. It shows only while a dialog overlay is on the page, and the
   dialog does not count a press on it as one outside (`AppDialogRoot.vue`).
+  Forevector: its row is as tall on screen whatever the interface scale (`titleBarRowStyle`), as
+  the tab strip is (theme/forevector/tab-bar.ts), so it keeps covering exactly the window buttons' row.
 -->
 <template>
   <div

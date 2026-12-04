@@ -53,7 +53,9 @@ export function strongestPermission(
   let strongest: DocumentPermission | null = null
   for (const permission of permissions) {
     if (permission === 'edit') return 'edit'
-    if (permission === 'view') strongest = 'view'
+    // Forevector: commenting is between viewing and editing.
+    if (permission === 'comment') strongest = 'comment'
+    if (permission === 'view' && !strongest) strongest = 'view'
   }
   return strongest
 }

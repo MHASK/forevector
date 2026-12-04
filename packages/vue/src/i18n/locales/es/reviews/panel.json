@@ -1,0 +1,87 @@
+{
+  "checking": "Comprobando el estado",
+  "working": "{agent} está trabajando",
+  "clashes": {
+    "one": "{count} capa en conflicto",
+    "many": "{count} capas en conflicto"
+  },
+  "reopened": "Reabierta",
+  "layers": {
+    "one": "{count} capa",
+    "many": "{count} capas"
+  },
+  "changedAfterApprovalBy": "Cambiada tras la aprobación: {layers} por {by}",
+  "newChanges": "Cambios nuevos",
+  "newChangesHint": "Cambiado desde que se solicitó: {layers}",
+  "changesAsked": "{name} pidió cambios",
+  "inReview": "En revisión",
+  "waitingFor": "Esperando a {name}",
+  "waitingForReviewers": {
+    "one": "Esperando a {count} revisor",
+    "many": "Esperando a {count} revisores"
+  },
+  "waitingForYou": "Esperándote",
+  "approved": "Aprobada",
+  "branchEdits": "Ediciones en tu rama",
+  "deviceOnly": "Solo en este dispositivo",
+  "deviceOnlyHint": "Nadie más puede verlo todavía",
+  "changesToReview": {
+    "one": "{count} cambio por revisar",
+    "many": "{count} cambios por revisar"
+  },
+  "upToDate": "Al día",
+  "reviewsOnPage": {
+    "one": "{count} revisión",
+    "many": "{count} revisiones"
+  },
+  "pickReview": "Elegir una revisión",
+  "resolve": "Resolver",
+  "askAgain": "Pedir de nuevo",
+  "approve": "Aprobar",
+  "merge": "Fusionar",
+  "mergeIntoMain": "Fusionar en main",
+  "share": "Compartir",
+  "requestReview": "Solicitar revisión",
+  "openReview": "Abrir la revisión #{number}",
+  "openInHome": "Abrir #{number} en Inicio, Revisiones",
+  "tabsLabel": "Panel lateral",
+  "changes": "Cambios",
+  "reviews": "Revisiones",
+  "checks": "Comprobaciones",
+  "askedBy": "Solicitada por",
+  "reviewers": "Revisores",
+  "frames": "Marcos",
+  "page": "Página",
+  "status": "Estado",
+  "changedAfterApproval": "Cambiada tras la aprobación",
+  "seeChanges": "Ver cambios",
+  "toAskAgain": {
+    "one": "{count} revisor al que volver a pedir",
+    "many": "{count} revisores a los que volver a pedir"
+  },
+  "moreReviews": {
+    "one": "{count} revisión más en esta página",
+    "many": "{count} revisiones más en esta página"
+  },
+  "open": "Abrir",
+  "notShared": "Aún no compartido con la sala",
+  "clashesWithMain": "En conflicto con main",
+  "sharedWithRoom": "Compartido con la sala",
+  "reviewsOnThisPage": "Revisiones en esta página",
+  "needsYou": "Te necesita",
+  "noReviews": "Aún no hay revisiones en esta página.",
+  "askedByLine": "Solicitada por {name} · {age} · {page}",
+  "showChangesSince": "Mostrar cambios desde",
+  "sinceReviewOpened": "Desde que se abrió la revisión",
+  "sinceApproval": "Desde la aprobación",
+  "sinceBranchStarted": "Desde que empezó la rama",
+  "afterApproval": "Tras la aprobación",
+  "changedLayers": "Capas cambiadas",
+  "countsLabel": "{added} añadidas, {changed} cambiadas, {removed} eliminadas",
+  "added": "Añadida",
+  "changed": "Cambiada",
+  "removed": "Eliminada",
+  "restore": "Restaurar",
+  "showLayers": "Mostrar las capas de {name}",
+  "noChanges": "Aquí no ha cambiado nada todavía."
+}

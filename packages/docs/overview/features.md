@@ -4,7 +4,7 @@
 
 Open and save native Figma files directly. The import/export pipeline uses the same Kiwi binary codec as Figma — 194 schema definitions, ~390 fields per node. Save with <kbd>⌘</kbd><kbd>S</kbd>, Save As with <kbd>⇧</kbd><kbd>⌘</kbd><kbd>S</kbd>.
 
-**Copy & paste with Figma** — select nodes in Figma, <kbd>⌘</kbd><kbd>C</kbd>, switch to OpenPencil, <kbd>⌘</kbd><kbd>V</kbd>. Fills, strokes, auto-layout, text, effects, corner radii, and vector networks are preserved. Works both ways.
+**Copy & paste with Figma** — select nodes in Figma, <kbd>⌘</kbd><kbd>C</kbd>, switch to Tomadora, <kbd>⌘</kbd><kbd>V</kbd>. Fills, strokes, auto-layout, text, effects, corner radii, and vector networks are preserved. Works both ways.
 
 ## Drawing & Editing
 
@@ -70,7 +70,7 @@ CLI: `openpencil export design.fig -f jsx --style tailwind`
 
 ## AI Chat
 
-Press <kbd>⌘</kbd><kbd>J</kbd> to open the AI assistant. It has 100+ tools that can create shapes, set styles, manage layout, work with components and variables, run boolean operations, analyze design tokens, and export assets. Connect Anthropic, OpenAI, Google AI, OpenRouter, any compatible endpoint, or the AI your [OpenPencil Cloud](/cloud/ai) plan includes. A core set of tools is on by default; turn on the rest in **Settings → Tool access**.
+Press <kbd>⌘</kbd><kbd>J</kbd> to open the AI assistant. It has 100+ tools that can create shapes, set styles, manage layout, work with components and variables, run boolean operations, analyze design tokens, and export assets. Connect Anthropic, OpenAI, Google AI, OpenRouter, any compatible endpoint, or the AI your [Tomadora Cloud](/cloud/ai) server offers. A core set of tools is on by default; turn on the rest in **Settings → Tool access**.
 
 Tool calls display as collapsible timeline entries. Visual verification — the assistant renders its work and checks it against your request. Full undo support for all AI mutations.
 
@@ -80,21 +80,13 @@ See [AI Chat](/user-guide/ai-chat) for setup and provider details.
 
 Connect Claude Code, Cursor, Windsurf, or any MCP client to the running app to read and change the open document. 100+ tools. Two transports: stdio and HTTP. To work on `.fig` files without the app, use the [CLI](/developers/cli/inspecting).
 
+Open **Settings → AI → Connect a terminal agent** in the desktop app and run the command it shows for your agent once, for example:
+
 ```sh
-npm install -g @open-pencil/mcp
+claude mcp add --scope user tomadora -- /Applications/Tomadora.app/Contents/MacOS/Tomadora mcp
 ```
 
-```json
-{
-  "mcpServers": {
-    "open-pencil": {
-      "command": "openpencil-mcp"
-    }
-  }
-}
-```
-
-See [MCP Tools reference](/developers/mcp-server) for the full tool list.
+See [Connect a terminal agent](/developers/mcp-server#connect) for Codex and other clients, and the [MCP Tools reference](/developers/mcp-server) for the full tool list.
 
 ## CLI
 
@@ -143,4 +135,4 @@ brew install --cask openpencil
 
 ## Google Fonts Fallback
 
-When a font isn't available locally, OpenPencil fetches it from Google Fonts automatically. No manual installation needed when opening .fig files with unfamiliar fonts.
+When a font isn't available locally, Tomadora fetches it from Google Fonts automatically. No manual installation needed when opening .fig files with unfamiliar fonts.

@@ -25,9 +25,11 @@ const layerTreeTheme = {
     // While they show, they sit on the row's own background so a long name runs under them.
     // While the rows run past the panel's edge, names and badges fade out at the edge, or just
     // before this part while it shows, as a cut name fades.
+    // Forevector: Aura's hover and selection are translucent lifts (`--ui-hover`), so this part and
+    // its fade lay the row's colour over the panel to stay opaque, and the fade is a mask.
     trailing: [
       'sticky inset-e-0 flex shrink-0 items-center gap-(--layer-row-gap) pe-(--layer-row-gap) [&_[data-issue-severity]]:size-(--layer-row-issue-mark)',
-      'before:pointer-events-none before:absolute before:inset-y-0 before:inset-e-0 before:hidden before:w-(--layer-row-name-fade) before:from-transparent before:to-(--layer-row-bg) in-data-overflow-end:before:block ltr:before:bg-linear-to-r rtl:before:bg-linear-to-l'
+      'before:pointer-events-none before:absolute before:inset-y-0 before:inset-e-0 before:hidden before:w-(--layer-row-name-fade) before:bg-panel before:bg-[linear-gradient(var(--layer-row-bg),var(--layer-row-bg))] in-data-overflow-end:before:block ltr:before:mask-l-from-0% rtl:before:mask-r-from-0%'
     ],
     actions: 'flex shrink-0 items-center gap-(--layer-row-action-gap)',
     action: [
@@ -78,10 +80,13 @@ const layerTreeTheme = {
       false: {}
     },
     trailingShown: {
-      true: { trailing: 'bg-inherit before:inset-e-full' },
+      true: {
+        trailing:
+          'bg-panel bg-[linear-gradient(var(--layer-row-bg),var(--layer-row-bg))] before:inset-e-full'
+      },
       false: {
         trailing:
-          'group-focus-within/row:bg-inherit group-hover/row:bg-inherit group-focus-within/row:before:inset-e-full group-hover/row:before:inset-e-full'
+          'group-focus-within/row:bg-panel group-focus-within/row:bg-[linear-gradient(var(--layer-row-bg),var(--layer-row-bg))] group-hover/row:bg-panel group-hover/row:bg-[linear-gradient(var(--layer-row-bg),var(--layer-row-bg))] group-focus-within/row:before:inset-e-full group-hover/row:before:inset-e-full'
       }
     },
     actionsVisible: {

@@ -484,3 +484,85 @@ describe('tools for a kind of document', () => {
     expect(await list()).not.toContain('get_deck')
   })
 })
+
+describe('work tools', () => {
+  test('are listed, check their input, and reach the app as a checked work command', async () => {
+    const { commands, documentArgs, call, list } = await server({ work: { approval: null } })
+    const listed = await list()
+    expect(listed).toEqual(expect.arrayContaining(['list_files', 'archive_files', 'get_brand']))
+    // Forevector reviews: tasks, the Board and file stages are no longer offered.
+    for (const hidden of ['set_file_stage', 'list_tasks', 'claim_task', 'split_task']) {
+      expect(listed).not.toContain(hidden)
+    }
+
+    const args = { file_ids: ['file:/a.fig'], archived: false }
+    expect((await call('archive_files', args)).isError).toBeFalsy()
+    expect(commands).toEqual(['work', 'work'])
+    expect(documentArgs).toEqual([
+      expect.objectContaining({ name: 'archive_files', args, check: true }),
+      expect.objectContaining({ name: 'archive_files', args, approved: true })
+    ])
+
+    expect((await call('archive_files', { file_ids: [] })).isError).toBe(true)
+    expect(commands).toHaveLength(2)
+  })
+})
+
+// Forevector: an agent's HTML as layers; the app lays it out, the server only reads the page.
+describe('MCP import_html', () => {
+  const page = '<title>Card</title><div style="display:flex;gap:8px">Hi</div>'
+
+  test('sends inline HTML to the app with the call’s options', async () => {
+    const { commands, documentArgs, call } = await server({ import_html: { ids: ['1:2'] } })
+    const result = await call('import_html', { html: page, x: 10, width: 800 })
+    expect(result.isError).toBeFalsy()
+    expect(result.content[0].text).toContain('1:2')
+    expect(commands).toEqual(['import_html'])
+    expect(documentArgs[0]).toMatchObject({ html: page, x: 10, width: 800 })
+  })
+
+  test('reads a file inside the root once the person allows it, and sends its text', async () => {
+    const asked: Parameters<PathConsent>[0][] = []
+    const { root, documentArgs, call } = await server(
+      {},
+      {
+        pathConsent: async (request) => {
+          asked.push(request)
+        }
+      }
+    )
+    await writeFile(join(root, 'card.html'), page)
+    expect((await call('import_html', { path: 'card.html' })).isError).toBeFalsy()
+    expect(asked).toEqual([
+      {
+        tool: 'import_html',
+        access: 'read',
+        path: join(await realpath(root), 'card.html'),
+        client: 'test'
+      }
+    ])
+    expect(documentArgs[0]).toMatchObject({ html: page })
+    expect(documentArgs[0]).not.toHaveProperty('path')
+  })
+
+  test('passes a web page address for the app to fetch, without reading anything itself', async () => {
+    const { documentArgs, call } = await server({ import_html: { ids: ['1:3'] } })
+    const url = 'https://example.com/pricing'
+    expect((await call('import_html', { url, width: 390 })).isError).toBeFalsy()
+    expect(documentArgs[0]).toMatchObject({ url, width: 390 })
+    expect(documentArgs[0]).not.toHaveProperty('html')
+  })
+
+  test('takes one of html, path and url, and no path without a root', async () => {
+    const { commands, call } = await server({})
+    expect((await call('import_html', {})).isError).toBe(true)
+    expect((await call('import_html', { html: page, path: 'card.html' })).isError).toBe(true)
+    expect((await call('import_html', { html: page, url: 'https://example.com' })).isError).toBe(
+      true
+    )
+    const rootless = await server({}, { withRoot: false })
+    expect((await rootless.call('import_html', { path: 'card.html' })).isError).toBe(true)
+    expect(commands).toEqual([])
+    expect(rootless.commands).toEqual([])
+  })
+})

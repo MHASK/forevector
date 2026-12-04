@@ -2,6 +2,7 @@ import { getCurrentWindow } from '@tauri-apps/api/window'
 import { platform } from '@tauri-apps/plugin-os'
 import { computed, shallowRef, watch, type StyleValue } from 'vue'
 
+import { nativeSizePx } from '@/app/forevector/interface-scale/native-size'
 import { appPreferences, updateWindowFrame } from '@/app/settings/preferences/store'
 import { IS_TAURI } from '@/constants'
 
@@ -78,6 +79,8 @@ if (PLATFORM === 'macos' || PLATFORM === 'windows' || PLATFORM === 'linux') {
  * The traffic lights and Windows' caption buttons keep their native size and place whatever the
  * interface scale and reading direction, so their geometry is in pixels and on physical sides.
  * The row is the one `desktop/src/lib.rs` centres the traffic lights in.
+ * Forevector: the desktop interface scale zooms the page natively, so these lengths undo it
+ * (`nativeSizePx`) and the room stays the window buttons' size on screen.
  */
 const TRAFFIC_LIGHTS_INSET_PX = 88
 const TITLE_BAR_ROW_PX = 38
@@ -85,9 +88,12 @@ const TITLE_BAR_ROW_PX = 38
 /** The tab bar's room for the traffic lights, while they are shown. */
 export const titleBarStyle = computed<StyleValue>(() =>
   titleBar.value === 'traffic-lights' && windowButtonsShown.value
-    ? { paddingLeft: `${TRAFFIC_LIGHTS_INSET_PX}px`, minHeight: `${TITLE_BAR_ROW_PX}px` }
+    ? {
+        paddingLeft: nativeSizePx(TRAFFIC_LIGHTS_INSET_PX),
+        minHeight: nativeSizePx(TITLE_BAR_ROW_PX)
+      }
     : {}
 )
 
 /** The title-bar row, for what has to cover exactly it. */
-export const titleBarRowStyle: StyleValue = { height: `${TITLE_BAR_ROW_PX}px` }
+export const titleBarRowStyle: StyleValue = { height: nativeSizePx(TITLE_BAR_ROW_PX) }

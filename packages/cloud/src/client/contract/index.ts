@@ -22,8 +22,9 @@ export type CloudContractClient = JsonifiedClient<RouterContractClient<typeof co
 /** The error an answer's status and `{ "error": { "code": … } }` body stand for. */
 function cloudAPIError(status: number, body: unknown): CloudAPIError {
   const parsed = v.safeParse(cloudAPIErrorBodySchema, body)
+  // Forevector: the server product's name.
   return new CloudAPIError(
-    `OpenPencil Cloud request failed with HTTP ${status}`,
+    `Tomadora Cloud request failed with HTTP ${status}`,
     status,
     parsed.success ? parsed.output.error.code : undefined,
     typeof body !== 'object' || body === null

@@ -1,0 +1,11 @@
+{
+  "Set the address of your Tomadora app to open this file.": "Ustaw adres swojej aplikacji Tomadora, aby otworzyć ten plik.",
+  "Tomadora can’t use the address “{0}”. Use https, or http for an app on this computer.": "Tomadora nie może użyć adresu „{0}”. Użyj https albo http dla aplikacji na tym komputerze.",
+  "Open Settings": "Otwórz ustawienia",
+  "Opening Tomadora…": "Otwieranie Tomadora…",
+  "Tomadora isn’t answering at {0}. Start it, or change the address in Settings.": "Tomadora nie odpowiada pod adresem {0}. Uruchom aplikację albo zmień adres w ustawieniach.",
+  "This file’s editor is closed.": "Edytor tego pliku jest zamknięty.",
+  "Tomadora didn’t answer in time.": "Tomadora nie odpowiedziała na czas.",
+  "Tomadora couldn’t open this file: {0}": "Tomadora nie mogła otworzyć tego pliku: {0}",
+  "The file wasn’t saved.": "Plik nie został zapisany."
+}

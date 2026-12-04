@@ -5,6 +5,7 @@ import { MCP_AGENT_HEADER, MCP_DEFERS_TOOLS_HEADER } from '@open-pencil/core/con
 import {
   buildACPMCPServers,
   createMCPConnectionDraft,
+  isReservedMCPConnectionName,
   mcpConnectionCredentialRef,
   mcpConnectionSettingsSnapshot,
   parseMCPConnectionSettings,
@@ -128,8 +129,12 @@ describe('MCP connections', () => {
     duplicate.name = 'github'
     duplicate.url = 'https://other.example.com/mcp'
     expect(() => saveMCPConnectionDraft(duplicate)).toThrow('unique')
-    duplicate.name = 'open-pencil'
-    expect(() => saveMCPConnectionDraft(duplicate)).toThrow('reserved')
+    // The app's own server goes by both names, and an agent would read `tomadora_x` as its too.
+    for (const name of ['tomadora', 'open-pencil', 'Tomadora', 'tomadora_docs', 'open-pencil_x']) {
+      duplicate.name = name
+      expect(() => saveMCPConnectionDraft(duplicate)).toThrow('reserved')
+    }
+    expect(isReservedMCPConnectionName('tomadora-docs')).toBeFalse()
 
     duplicate.id = 'mcp-../../unsafe' as typeof duplicate.id
     duplicate.name = 'Safe name'
@@ -148,7 +153,7 @@ describe('MCP connections', () => {
       expect(await buildACPMCPServers({ authorizationToken: 'built-in-token' })).toEqual([
         {
           type: 'http',
-          name: 'open-pencil',
+          name: 'tomadora',
           url: expect.stringContaining('/mcp'),
           headers: [
             { name: MCP_AGENT_HEADER, value: 'acp' },
@@ -200,7 +205,7 @@ describe('MCP connections', () => {
     expect(await captureACPSessionMCPServers()).toEqual([
       {
         type: 'http',
-        name: 'open-pencil',
+        name: 'tomadora',
         url: expect.stringContaining('/mcp'),
         headers: [
           { name: MCP_AGENT_HEADER, value: 'acp' },

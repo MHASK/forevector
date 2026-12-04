@@ -261,13 +261,16 @@ const canAskToJoin = (team: TeamSummary) =>
     <template v-if="browser">
       <div :class="ui.header()">
         <span :class="ui.title()">{{ t.teams }}</span>
-        <IconButton
-          v-if="browser.canCreateTeams"
-          :label="t.newTeam"
-          @click="openNameDialog(place, { kind: 'new-team' })"
-        >
-          <icon-lucide-plus class="size-3.5" />
-        </IconButton>
+        <!-- Forevector: a group's action as Aura's, 24 wide and 4 from the row's end. -->
+        <div v-if="browser.canCreateTeams" :class="ui.actions()">
+          <IconButton
+            :label="t.newTeam"
+            size="xs"
+            @click="openNameDialog(place, { kind: 'new-team' })"
+          >
+            <icon-lucide-plus class="size-3.5" />
+          </IconButton>
+        </div>
       </div>
 
       <p v-if="browser.teams.length === 0" :class="teams.empty()">{{ t.noTeams }}</p>

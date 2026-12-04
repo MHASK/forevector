@@ -103,6 +103,28 @@ describe('MCP health probe diagnostics', () => {
     })
   })
 
+  test('records a server that answers but not to this origin as rejected, not unreachable', async () => {
+    installTauriMockWindow()
+    Object.assign(globalThis.window, { location: { origin: 'http://localhost:1440' } })
+    Object.defineProperty(globalThis, 'location', {
+      configurable: true,
+      value: { origin: 'http://localhost:1440' }
+    })
+    // The page may not read the answer; an opaque request still reaches the server.
+    vi.spyOn(globalThis, 'fetch').mockImplementation(
+      fetchStub(async (_url, init) => {
+        if (init?.mode === 'no-cors') return new Response(null, { status: 200 })
+        throw new TypeError('Failed to fetch')
+      })
+    )
+
+    await expect(readAutomationHealth('token')).resolves.toBeNull()
+    expect(getAutomationHealthFailure()).toEqual({
+      code: 'rejected',
+      detail: expect.stringContaining('not to http://localhost:1440 (CORS)')
+    })
+  })
+
   test('records an unexpected health payload and clears the failure on success', async () => {
     installTauriMockWindow()
     const fetchMock = vi
@@ -368,6 +390,16 @@ describe('Tauri MCP spawning', () => {
 
     expect(await spawnMCPIfNeeded({ earlyExitMs: 5, healthPollMs: 5 })).toBeNull()
     expect(getAutomationStartupFailure()).toMatchObject({ code: 'exited' })
+  })
+
+  test('reports why a server that answers never became healthy, not a timeout', async () => {
+    installDesktop('MacIntel', 'Macintosh')
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('', { status: 401 }))
+    await mockHost({ otherwise: desktopLaunch() })
+
+    const handle = await spawnMCPIfNeeded({ earlyExitMs: 5, healthPollMs: 5, healthDeadlineMs: 60 })
+    expect(handle).toBeNull()
+    expect(getAutomationStartupFailure()).toEqual({ code: 'rejected', detail: 'HTTP 401' })
   })
 
   test('reports a child that exits while the app waits as exited, not as a timeout', async () => {

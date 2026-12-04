@@ -1,0 +1,87 @@
+{
+  "checking": "Prüfe den Stand",
+  "working": "{agent} arbeitet",
+  "clashes": {
+    "one": "{count} Ebene kollidiert",
+    "many": "{count} Ebenen kollidieren"
+  },
+  "reopened": "Wieder geöffnet",
+  "layers": {
+    "one": "{count} Ebene",
+    "many": "{count} Ebenen"
+  },
+  "changedAfterApprovalBy": "Nach der Freigabe geändert: {layers} von {by}",
+  "newChanges": "Neue Änderungen",
+  "newChangesHint": "Seit der Anfrage geändert: {layers}",
+  "changesAsked": "{name} wünscht Änderungen",
+  "inReview": "In Prüfung",
+  "waitingFor": "Wartet auf {name}",
+  "waitingForReviewers": {
+    "one": "Wartet auf {count} Prüfer",
+    "many": "Wartet auf {count} Prüfer"
+  },
+  "waitingForYou": "Wartet auf dich",
+  "approved": "Freigegeben",
+  "branchEdits": "Änderungen in deinem Zweig",
+  "deviceOnly": "Nur auf diesem Gerät",
+  "deviceOnlyHint": "Noch kann niemand sonst das sehen",
+  "changesToReview": {
+    "one": "{count} Änderung zu prüfen",
+    "many": "{count} Änderungen zu prüfen"
+  },
+  "upToDate": "Aktuell",
+  "reviewsOnPage": {
+    "one": "{count} Überprüfung",
+    "many": "{count} Überprüfungen"
+  },
+  "pickReview": "Überprüfung wählen",
+  "resolve": "Auflösen",
+  "askAgain": "Erneut anfragen",
+  "approve": "Freigeben",
+  "merge": "Zusammenführen",
+  "mergeIntoMain": "In main zusammenführen",
+  "share": "Teilen",
+  "requestReview": "Überprüfung anfragen",
+  "openReview": "Überprüfung #{number} öffnen",
+  "openInHome": "#{number} in Start, Überprüfungen öffnen",
+  "tabsLabel": "Bereich",
+  "changes": "Änderungen",
+  "reviews": "Überprüfungen",
+  "checks": "Prüfungen",
+  "askedBy": "Angefragt von",
+  "reviewers": "Prüfende",
+  "frames": "Rahmen",
+  "page": "Seite",
+  "status": "Zustand",
+  "changedAfterApproval": "Nach der Freigabe geändert",
+  "seeChanges": "Änderungen ansehen",
+  "toAskAgain": {
+    "one": "{count} Prüfer erneut anfragen",
+    "many": "{count} Prüfer erneut anfragen"
+  },
+  "moreReviews": {
+    "one": "{count} weitere Überprüfung auf dieser Seite",
+    "many": "{count} weitere Überprüfungen auf dieser Seite"
+  },
+  "open": "Öffnen",
+  "notShared": "Noch nicht mit dem Raum geteilt",
+  "clashesWithMain": "Kollidiert mit main",
+  "sharedWithRoom": "Mit dem Raum geteilt",
+  "reviewsOnThisPage": "Überprüfungen auf dieser Seite",
+  "needsYou": "Wartet auf dich",
+  "noReviews": "Auf dieser Seite gibt es noch keine Überprüfungen.",
+  "askedByLine": "Angefragt von {name} · {age} · {page}",
+  "showChangesSince": "Änderungen anzeigen seit",
+  "sinceReviewOpened": "Seit Beginn der Überprüfung",
+  "sinceApproval": "Seit der Freigabe",
+  "sinceBranchStarted": "Seit Beginn des Zweigs",
+  "afterApproval": "Nach der Freigabe",
+  "changedLayers": "Geänderte Ebenen",
+  "countsLabel": "{added} hinzugefügt, {changed} geändert, {removed} entfernt",
+  "added": "Hinzugefügt",
+  "changed": "Geändert",
+  "removed": "Entfernt",
+  "restore": "Wiederherstellen",
+  "showLayers": "Ebenen in {name} zeigen",
+  "noChanges": "Hier hat sich noch nichts geändert."
+}

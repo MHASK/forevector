@@ -22,6 +22,7 @@ import { useLocalStyles } from '@/app/forevector/styles'
 import { brandCoversCanvas, brandPage } from '@/app/forevector/workspace'
 import { notificationMessages } from '@/app/i18n/notifications'
 import { toast } from '@/app/shell/ui'
+import EmptyState from '@/components/forevector/character/EmptyState.vue'
 import IconButton from '@/components/ui/button/IconButton.vue'
 import TokensPanel from '@/components/variables/TokensPanel.vue'
 
@@ -30,6 +31,7 @@ import DesignStylesList from './DesignStylesList.vue'
 
 const store = useEditorStore()
 const variables = useMessages('variables/panel')
+const panels = useMessages('panels')
 const copyTokens = createTokenCopy(store)
 const styles = useLocalStyles()
 
@@ -47,8 +49,10 @@ function exportTokens() {
 </script>
 
 <template>
+  <!-- In the measured panel look, as the pane beside it (`data-fv-chrome`, theme/forevector/chrome.css). -->
   <section
     v-if="brandCoversCanvas"
+    data-fv-chrome
     data-test-id="fv-brand-workspace"
     :aria-label="fvMessages.system.pages[brandPage]"
     class="absolute inset-0 z-30 flex flex-col bg-panel text-surface"
@@ -69,9 +73,11 @@ function exportTokens() {
       <div class="min-h-0 flex-1 overflow-y-auto border-t border-border pb-4">
         <div class="mx-auto w-full max-w-[47.5rem]">
           <DesignStylesList v-if="styles.length > 0" :groups="styles" />
-          <p v-else class="px-4 py-3 text-2xs leading-4 text-muted">
-            {{ fvMessages.design.noStyles }}
-          </p>
+          <!-- A swatch fan and a type specimen: the two things a brand kit starts with. -->
+          <div v-else class="pt-[10vh]">
+            <EmptyState :heading="panels.brandNoStyles" :detail="panels.brandNoStylesHint">
+            </EmptyState>
+          </div>
         </div>
       </div>
     </template>

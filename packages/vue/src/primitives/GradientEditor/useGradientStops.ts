@@ -2,6 +2,7 @@ import { computed, ref, type Ref } from 'vue'
 
 import type { Fill, GradientStop, GradientTransform } from '@open-pencil/scene-graph'
 import { DEFAULT_GRADIENT_TRANSFORM } from '@open-pencil/scene-graph/gradient'
+import { densifyGradientStops } from '@open-pencil/scene-graph/paints'
 import type { Color } from '@open-pencil/scene-graph/primitives'
 
 import { linearGradientCSS, useColorSpaces } from '#vue/controls/color-model/space'
@@ -38,8 +39,15 @@ export function useGradientStops(fill: Ref<Fill>, onUpdate: (fill: Fill) => void
   })
 
   const spaces = useColorSpaces()
+  // Forevector: the bar blends as the canvas does, in OKLab or OKLCH when the paint is set to.
   const barBackground = computed(() =>
-    stops.value.length ? linearGradientCSS('to right', stops.value, spaces.value) : ''
+    stops.value.length
+      ? linearGradientCSS(
+          'to right',
+          densifyGradientStops(stops.value, fill.value.gradientInterpolation, spaces.value.stored),
+          spaces.value
+        )
+      : ''
   )
 
   function emitStops(newStops: GradientStop[]) {

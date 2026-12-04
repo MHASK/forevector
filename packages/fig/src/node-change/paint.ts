@@ -12,6 +12,7 @@ import type {
 } from '@open-pencil/kiwi/fig/codec'
 import { guidToString, stringToGuid } from '@open-pencil/kiwi/fig/guid'
 import type {
+  ColorProfile,
   Fill,
   Stroke,
   Effect,
@@ -27,7 +28,7 @@ import type {
   StrokeJoin
 } from '@open-pencil/scene-graph'
 import { BLACK, UNSET_GLASS, UNSET_NOISE, UNSET_TEXTURE } from '@open-pencil/scene-graph/constants'
-import { isFigmaShaderPaint } from '@open-pencil/scene-graph/paints'
+import { densifyGradientStops, isFigmaShaderPaint } from '@open-pencil/scene-graph/paints'
 import type { Color, Matrix, Vector } from '@open-pencil/scene-graph/primitives'
 
 import { staticVariableData } from './variable/expression'
@@ -108,7 +109,17 @@ function applyCustomEffectId(fill: Fill, id: CodeComponentId | undefined): void 
   }
 }
 
+/** `fill` as a Kiwi paint, its colours in sRGB; a layer's own paints use {@link fillToKiwiPaintIn}. */
 export function fillToKiwiPaint(fill: Fill): Paint {
+  return fillToKiwiPaintIn(fill, 'srgb')
+}
+
+/**
+ * `fill` as a Kiwi paint, its colours in `profile`, the document's. Forevector: a gradient blending
+ * in OKLab or OKLCH is written with stops sampled in that space, since Figma blends only in sRGB;
+ * its author's stops travel in the node's `gradientInterpolation` plugin data.
+ */
+export function fillToKiwiPaintIn(fill: Fill, profile: ColorProfile): Paint {
   const paint: Paint = {
     type: fill.type,
     opacity: fill.opacity,
@@ -119,7 +130,8 @@ export function fillToKiwiPaint(fill: Fill): Paint {
     paint.color = safeColor(fill.color)
   }
   if (fill.gradientStops) {
-    paint.stops = fill.gradientStops.map((stop) => ({
+    const stops = densifyGradientStops(fill.gradientStops, fill.gradientInterpolation, profile)
+    paint.stops = stops.map((stop) => ({
       color: safeColor(stop.color),
       position: stop.position
     }))

@@ -13,3 +13,9 @@ export {
   parseToolScope,
   type MCPToolScope
 } from './scope'
+// Forevector: Home's work tools, which the app keeps equal to its own (`#mcp/tool/work/specs`).
+export { TASK_TOOL_SPECS, WORK_TOOL_SPECS } from './work/specs'
+// Forevector: the design memory's tools, whose suggesting the app's own agent keeps equal.
+export { MEMORY_TOOLS } from './memory/specs'
+// Forevector: the script layer tools, whose limits the app keeps equal to its own.
+export { SCRIPT_PARAMS_MAX, SCRIPT_SOURCE_MAX, SCRIPT_TOOLS } from './script/specs'

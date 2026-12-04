@@ -14,10 +14,12 @@ import { appPreferences } from '@/app/settings/preferences/store'
 const stores: ReturnType<typeof createEditorStore>[] = []
 afterEach(() => {
   for (const store of stores.splice(0)) store.dispose()
-  appPreferences.value.chat.followAgents = true
+  appPreferences.value.chat.followAgents = false
 })
 
 function setup() {
+  // Forevector: Follow agents is the person's to turn on; these tests are about it being on.
+  appPreferences.value.chat.followAgents = true
   const store = createEditorStore()
   stores.push(store)
   return { store, pageId: store.state.currentPageId }

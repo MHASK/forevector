@@ -120,7 +120,7 @@ Pi nie odczytuje obrazów. Po ponownym uruchomieniu Pi lub OpenPencil rozmowa to
 
 - **Nie znaleziono po instalacji.** Aplikacje uruchamiane z Docka lub menu Start nie widzą wszystkich folderów, które widzi terminal. OpenPencil szuka w typowych folderach npm, Buna, Volty, mise i Homebrew. Jeśli twój jest gdzie indziej, dodaj go do `PATH` powłoki logowania i uruchom ponownie OpenPencil.
 - **Wymaga aktualizacji.** Wersja serwera MCP lub programu pomocniczego Pi nie pasuje do wersji aplikacji. Kliknij przycisk aktualizacji albo uruchom polecenie, które pokazuje konfiguracja z przewodnikiem, a potem **Sprawdź ponownie**.
-- **Agent nie ma dostępu do narzędzi OpenPencil** albo nie może edytować płótna. Sprawdź, czy serwer MCP jest widoczny w konfiguracji z przewodnikiem jako zainstalowany i czy działa w **Ustawienia → MCP**. Codex pomija serwer OpenPencil, gdy jego własny `config.toml` zawiera serwer o nazwie `open-pencil`: usuń ten wpis.
+- **Agent nie ma dostępu do narzędzi OpenPencil** albo nie może edytować płótna. Sprawdź, czy serwer MCP jest widoczny w konfiguracji z przewodnikiem jako zainstalowany i czy działa w **Ustawienia → MCP**. Serwer o nazwie `tomadora` we własnym `config.toml` Codex nie przeszkadza: w czacie aplikacji Codex używa zamiast niego serwera samej aplikacji.
 - **Agent prosi o zalogowanie.** Kliknij **Zaloguj się** w konfiguracji z przewodnikiem albo zaloguj się własnym poleceniem agenta, a potem wyślij wiadomość ponownie.
 
 Agent pracuje we własnym folderze w danych aplikacji OpenPencil, więc nie przejmuje ustawień projektów z twojego folderu domowego. Nadal używa jednak własnych ustawień, takich jak serwery MCP i reguły w `~/.codex` lub `~/.claude`.

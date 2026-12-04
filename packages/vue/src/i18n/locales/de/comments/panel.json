@@ -1,0 +1,33 @@
+{
+  "search": "Suchen",
+  "clearSearch": "Suche leeren",
+  "sort": "Kommentare sortieren",
+  "newestFirst": "Neueste zuerst",
+  "oldestFirst": "Älteste zuerst",
+  "byPage": "Nach Seite",
+  "author": "Verfasser",
+  "anyone": "Alle",
+  "page": "Seite",
+  "anyPage": "Alle Seiten",
+  "showResolved": "Erledigte Kommentare anzeigen",
+  "markResolved": "Als erledigt markieren",
+  "markUnresolved": "Als unerledigt markieren",
+  "threadActions": "Aktionen für den Kommentar",
+  "markUnread": "Als ungelesen markieren",
+  "copyLink": "Link kopieren",
+  "deleteComment": "Kommentar löschen",
+  "askAgain": "Erneut anfragen",
+  "closeReview": "Review schließen",
+  "linkUnavailable": "Speichere diese Datei in einem Projekt, um einen Link zu ihren Kommentaren zu kopieren.",
+  "empty": "Klicke irgendwo auf die Arbeitsfläche, um einen neuen Kommentar zu setzen",
+  "noMatches": "Keine Kommentare passen zu deinen Filtern",
+  "replies": {
+    "one": "{count} Antwort",
+    "many": "{count} Antworten"
+  },
+  "justNow": "gerade eben",
+  "commentResolved": "Kommentar erledigt",
+  "reviewClosed": "Review geschlossen",
+  "undo": "Rückgängig",
+  "approved": "Freigegeben"
+}

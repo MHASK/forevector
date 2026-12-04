@@ -9,10 +9,10 @@ import { activeRoom } from '@/app/collab/rooms'
 import { useLiveSharingSource } from '@/app/collab/transport/source'
 import { DEFAULT_COLLAB_STATE, useCollabInjected } from '@/app/collab/use'
 import { useActiveEditorStoreRef } from '@/app/editor/active-store'
-import { useNotificationMessages } from '@/app/i18n/notifications'
+import { roomShareURL } from '@/app/forevector/roles/rooms'
 import { presenceOf, renameAgent } from '@/app/presence/registry'
 import type { FollowTarget } from '@/app/presence/types'
-import { toast } from '@/app/shell/ui'
+import { useLinkCopiedNotice } from '@/components/forevector/share/copied'
 import { presenceRows as buildPresenceRows } from '@/components/presence/rows'
 import { getShareURL } from '@/constants'
 
@@ -22,7 +22,7 @@ function createCollabPanelContext() {
   const { copy } = useClipboard()
   const common = useMessages('common')
   const collaboration = useMessages('collaboration')
-  const notifications = useNotificationMessages()
+  const linkCopied = useLinkCopiedNotice()
 
   const state = computed(() => collab?.state.value ?? DEFAULT_COLLAB_STATE)
   const joinInput = ref('')
@@ -81,8 +81,10 @@ function createCollabPanelContext() {
     saveName()
     const roomId = collab.shareCurrentDoc()
     if (!roomId) return
-    void copy(getShareURL(roomId))
-    toast.info(notifications.value.linkCopied)
+    // Forevector: the link carries its access, an edit link's, as sharing always gave; Share's
+    // own notice says it was copied, as Copy link's does.
+    void roomShareURL(getShareURL(roomId), roomId, 'edit').then(copy)
+    linkCopied.show()
     popoverOpen.value = false
   }
 

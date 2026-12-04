@@ -53,7 +53,12 @@ export function useCanvasInput(
   onActivate?: () => void,
   isEnabled: () => boolean = () => true,
   /** How far wheel and pinch zoom move per event; 1 is the default rate. */
-  zoomSpeed: () => number = () => 1
+  zoomSpeed: () => number = () => 1,
+  /**
+   * Forevector: whether hovering measures without ⌥, as Dev Mode's redlines do: from the
+   * selection to the hovered layer, or to its parent's edges.
+   */
+  measureOnHover: () => boolean = () => false
 ) {
   const drag = ref<DragState | null>(null)
   const profile = () => resolveEditorProfile(editor.state)
@@ -102,8 +107,14 @@ export function useCanvasInput(
     return e ? e.metaKey || e.ctrlKey : metaHeld || controlHeld
   }
 
+  function measurementMode() {
+    // Forevector: Dev Mode measures on hover alone.
+    const measuring = (altHeld || measureOnHover()) && canMeasure()
+    return measuring ? (metaHeld || controlHeld ? 'deep' : 'shallow') : 'off'
+  }
+
   function refreshMeasurement() {
-    const mode = altHeld && canMeasure() ? (metaHeld || controlHeld ? 'deep' : 'shallow') : 'off'
+    const mode = measurementMode()
     editor.setMeasurementMode(mode)
     const pointer = lastPointer.value
     if (!pointer || drag.value || editor.state.activeTool !== 'SELECT' || !pointerInside.value)
@@ -259,6 +270,9 @@ export function useCanvasInput(
     if (openValueEdit) valueEdit.commit(openValueEdit.value)
     if (!editor.state.editingTextId) canvasRef.value?.focus()
     editor.setHoveredNode(null)
+    // Forevector: a right press opens the canvas menu, whose own selection rule keeps a selection
+    // pressed inside it (context-selection.ts); the tool's press would narrow it to one layer.
+    if (e.button === 2) return
     const { sx, sy, cx, cy } = getCoords(e)
     // Guides belong to the document, so a read-only one neither moves nor gains them. A press
     // with the Comment tool places a comment instead, and leaves a selected guide selected.
@@ -298,6 +312,11 @@ export function useCanvasInput(
       updateNodeEditHover(editor, cx, cy)
       editor.setShapeHandleHover(shapeHandleHoverAt(sx, sy, e.altKey))
       hoverCanvasTool({ event: e, ...coords }, toolContext)
+      // Forevector: hover measuring follows the selection and mode, set as the pointer moves.
+      if (measureOnHover() || editor.state.measurementMode !== 'off') {
+        const mode = measurementMode()
+        if (mode !== editor.state.measurementMode) editor.setMeasurementMode(mode)
+      }
     }
 
     if (drag.value) moveCanvasDrag(drag.value, e, () => getCoords(e), dragMoveContext)

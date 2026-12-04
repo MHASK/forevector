@@ -1,0 +1,47 @@
+{
+  "extName": {
+    "message": "Tomadora Capture"
+  },
+  "extDescription": {
+    "message": "Copiez une page web, ou une partie, et collez-la dans Tomadora sous forme de calques modifiables. Rien ne quitte votre ordinateur."
+  },
+  "actionTitle": {
+    "message": "Copier cette page pour Tomadora"
+  },
+  "commandCapturePage": {
+    "message": "Copier toute la page"
+  },
+  "commandPickElement": {
+    "message": "Choisir une partie de la page à copier"
+  },
+  "popupCopyPage": {
+    "message": "Copier toute la page"
+  },
+  "popupPickElement": {
+    "message": "Choisir un élément"
+  },
+  "popupHint": {
+    "message": "Collez-la ensuite dans un fichier Tomadora."
+  },
+  "popupPrivacy": {
+    "message": "Rien ne quitte votre ordinateur."
+  },
+  "statusCopying": {
+    "message": "Copie…"
+  },
+  "statusCopied": {
+    "message": "Copié. Collez-le dans un fichier Tomadora."
+  },
+  "statusTooLarge": {
+    "message": "Cette page est trop grande pour être copiée (plus de 15 Mo). Choisissez-en plutôt une partie."
+  },
+  "statusRestricted": {
+    "message": "Cette page ne peut pas être copiée. Les pages du navigateur et la boutique d’extensions sont exclues."
+  },
+  "statusFailed": {
+    "message": "Impossible de copier cette page."
+  },
+  "pickerHint": {
+    "message": "Cliquez sur une partie de la page pour la copier. Échap pour arrêter."
+  }
+}

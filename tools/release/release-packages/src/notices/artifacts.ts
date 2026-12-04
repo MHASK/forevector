@@ -22,6 +22,50 @@ export interface NoticedArtifact {
    */
   directory: string
   notices: string
+  /** Forevector: crates whose license metadata leaves out code they compile in. */
+  clarify?: readonly CrateClarification[]
+}
+
+/**
+ * Forevector: a crate whose declared license leaves out what it compiles into the binary, such as
+ * a vendored C library, stated as cargo-about's `clarify`: the license as compiled, and each file
+ * that says so, checked against its SHA-256 so a changed file fails the notices rather than
+ * shipping unread. `accepted` are licenses accepted for this crate alone, beyond `cargo deny`'s.
+ */
+export interface CrateClarification {
+  crate: string
+  /** An SPDX expression. */
+  license: string
+  accepted: readonly string[]
+  files: readonly { path: string; license: string; checksum: string }[]
+}
+
+/**
+ * Forevector: `libgit2-sys` declares only its bindings' `MIT OR Apache-2.0`, but builds the
+ * vendored libgit2 into the desktop app (`desktop/src/git/`), which is GPL-2.0 with the linking
+ * exception: its COPYING ships beside the bindings' license.
+ */
+export const LIBGIT2_CLARIFICATION: CrateClarification = {
+  crate: 'libgit2-sys',
+  license: '(MIT OR Apache-2.0) AND GPL-2.0-only WITH GCC-exception-2.0',
+  accepted: ['GPL-2.0-only WITH GCC-exception-2.0'],
+  files: [
+    {
+      path: 'LICENSE-MIT',
+      license: 'MIT',
+      checksum: '378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397'
+    },
+    {
+      path: 'LICENSE-APACHE',
+      license: 'Apache-2.0',
+      checksum: 'a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2'
+    },
+    {
+      path: 'libgit2/COPYING',
+      license: 'GPL-2.0-only WITH GCC-exception-2.0',
+      checksum: 'e0938121c0554985fe17196ac38fc590d149268e9c46e0c0e7a2eae1354fae71'
+    }
+  ]
 }
 
 /**
@@ -45,7 +89,8 @@ export const NOTICED_ARTIFACTS: readonly NoticedArtifact[] = [
     deny: 'desktop/deny.toml',
     targets: desktopTargets,
     directory: 'desktop',
-    notices: DESKTOP_RUST_NOTICES
+    notices: DESKTOP_RUST_NOTICES,
+    clarify: [LIBGIT2_CLARIFICATION]
   }
 ]
 

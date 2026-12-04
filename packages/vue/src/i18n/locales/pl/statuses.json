@@ -33,5 +33,19 @@
   "chooseWhere": "Wybierz, dokąd trafią warstwy z usuniętych statusów",
   "discardTitle": "Odrzucić zmiany statusów?",
   "discardDescription": "Zmiany wprowadzone tutaj nie zostały zastosowane.",
-  "discard": "Odrzuć"
+  "discard": "Odrzuć",
+  "changedSinceReady": "Zmienione od zatwierdzenia",
+  "approvedBy": "Zatwierdzone przez {name} · {time}",
+  "someone": "Ktoś",
+  "reviewChanges": "Przejrzyj zmiany",
+  "changesSinceReady": "Zmiany w {name} od zatwierdzenia",
+  "changedLayers": {
+    "one": "{count} zmieniona warstwa",
+    "few": "{count} zmienione warstwy",
+    "many": "{count} zmienionych warstw"
+  },
+  "noCopyKept": "Przy zatwierdzeniu nie zachowano kopii tej warstwy, bo była za duża, więc nie można pokazać, jak wyglądała.",
+  "nothingChanged": "Od zatwierdzenia nic się w niej nie zmieniło.",
+  "openBranchReview": "Otwórz przegląd gałęzi",
+  "markReadyAgain": "Oznacz ponownie jako gotowe"
 }

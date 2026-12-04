@@ -5,6 +5,7 @@ import { drawGuides } from '#core/canvas/guides/draw'
 import { drawIssueHighlight, drawIssueMarkers } from '#core/canvas/issues/draw'
 import { placeIssueMarkers } from '#core/canvas/issues/layout'
 import { drawComponentLabels, drawFrameTitles, drawSectionTitles } from '#core/canvas/labels/draw'
+import { drawHoverNameChip } from '#core/canvas/labels/hover-chip'
 import { cachedGlyphWidth } from '#core/canvas/labels/paragraphs'
 import {
   drawAutoLayoutHover,
@@ -186,6 +187,8 @@ export function drawOverlayPass(
   r.profiler.beginPhase('render:selection')
   drawSelectionOrEditHandles(r, canvas, graph, selectedIds, overlays)
   if (measuring) drawMeasurements(r, canvas, graph, selectedIds, overlays.hoveredNodeId)
+  // Forevector: the hovered layer's name chip, over the selection's outline.
+  drawHoverNameChip(r, canvas, graph, hoveredNodeId, selectedIds, overlays)
   r.profiler.endPhase('render:selection')
 
   drawFlashes(r, canvas, graph)

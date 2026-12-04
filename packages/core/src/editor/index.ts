@@ -12,6 +12,9 @@ export {
 } from './read-only'
 export { DEFAULT_SNAPPING_PREFERENCES } from './preferences'
 export type { SnappingPreferences } from './preferences'
+// Forevector: Nudge amount.
+export { DEFAULT_NUDGE_PREFERENCES } from './preferences'
+export type { NudgePreferences } from './preferences'
 export { createDocumentGraph } from './document-settings'
 export { gridNudge } from './nudge'
 export { figJamColoredLayers, figJamToolbarKind, type FigJamToolbarKind } from './figjam/toolbar'
@@ -97,6 +100,8 @@ export type {
 export type { ExposableComponentField } from './components/authoring/context'
 export type { VariableTokenFields } from './variables/actions'
 export { reapplyInstanceComponentProperties } from './components/properties'
+// Forevector: the properties the instance Reset menu names.
+export { OVERRIDE_PROPERTIES, type OverrideProperty } from './components/overrides'
 export { createGuideActions } from './guides'
 export { createPageLayouts } from './pages/layouts'
 export { createTextActions } from './text'
@@ -146,3 +151,37 @@ export type {
   MeshEdit,
   Tool
 } from './types'
+// Forevector: find and replace: layer search, text replace, and colour and variable replace.
+export {
+  findLayers,
+  isLayerSearchQuery,
+  LAYER_SEARCH_KINDS,
+  layerSearchKind,
+  searchLayers,
+  type LayerMatch,
+  type LayerSearchCursor,
+  type LayerSearchKind,
+  type LayerSearchQuery
+} from './search/layers'
+export {
+  countTextMatches,
+  findTextRanges,
+  replaceTextInLayers,
+  searchNeedle,
+  textReplacementChanges,
+  type TextRange,
+  type TextReplaceEditor,
+  type TextReplaceResult
+} from './search/text'
+export {
+  colorSourceKey,
+  colorUses,
+  documentColors,
+  paintColorPath,
+  replaceColorUses,
+  type ColorReplaceEditor,
+  type ColorSource,
+  type ColorTarget,
+  type ColorUse,
+  type DocumentColor
+} from './search/colors'

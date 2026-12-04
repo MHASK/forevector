@@ -37,8 +37,7 @@ const emit = defineEmits<{
   /** As `ColorPickerRoot` reports it: a press put back, or Escape with `escapeReverts`. */
   cancel: [cause: PickerCancelCause]
 }>()
-const cls = usePopoverUI({ content: 'w-60 p-4' })
-// Settings has no document behind it to sample, nor always an editor to sample with.
+const cls = usePopoverUI({ content: 'w-auto overflow-hidden rounded-md bg-chrome p-0' })
 const keepOpen = eyedropper ? useEyedropperKeepOpen() : undefined
 </script>
 
@@ -60,6 +59,9 @@ const keepOpen = eyedropper ? useEyedropperKeepOpen() : undefined
         <FillSwatchTrigger :fill="solidFill(color)" :label="pickerMessages.editColor" />
       </slot>
     </template>
+    <!-- Forevector: the measured 530 x 292 picker on the panel grey, radius 6. Settings has no
+    document behind it to sample, nor always an editor to sample with, so it may go without the
+    eyedropper. -->
     <template #default="{ color: currentColor, update }">
       <ColorPickerPanel
         :color="currentColor"

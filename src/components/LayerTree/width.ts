@@ -25,6 +25,8 @@ export interface LayerRowDecorations {
   /** Whether the row shows an issue mark; `expanded` is whether its children are listed. */
   showsIssue: (row: LayerRow, expanded: boolean) => boolean
   buttonsAlwaysShown: (row: LayerRow) => boolean
+  /** Forevector: the name the row shows, when it isn't the layer's own (a text layer's "Text"). */
+  shownName?: (row: LayerRow) => string
 }
 
 /** Text widths in a font, measured once each on a canvas. */
@@ -72,7 +74,7 @@ export function rowsOverflow(
   let widest = 0
   for (const [index, row] of rows.entries()) {
     const start = (row.level - 1) * metrics.indent + metrics.nameStart
-    const name = measure(row.node.name, metrics.font)
+    const name = measure(decorations.shownName?.(row) ?? row.node.name, metrics.font)
     const modeCount = decorations.modeCount(row)
     const badge = modeCount > 0 ? metrics.badge + measure(String(modeCount), metrics.badgeFont) : 0
     const expanded = row.hasChildren && (rows[index + 1]?.level ?? 0) > row.level

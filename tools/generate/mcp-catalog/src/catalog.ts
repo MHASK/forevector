@@ -22,9 +22,9 @@ const INPUT_SCHEMA_TARGET = 'draft-2020-12'
 
 /**
  * Tools that reach past the document an app was granted: the person's paid search provider, and
- * their component libraries.
+ * their component libraries. Forevector: and their paid image service (`generate_image`).
  */
-const OUTSIDE_DOCUMENT = new Set(['search_web', 'list_libraries'])
+const OUTSIDE_DOCUMENT = new Set(['search_web', 'list_libraries', 'generate_image'])
 
 /** Tools whose `path` names a file the local MCP server writes (`FILE_OUTPUTS` in `@open-pencil/mcp`). */
 const FILE_OUTPUT_TOOLS = new Set(['export_svg', 'get_jsx', 'export_image', 'export_pdf'])

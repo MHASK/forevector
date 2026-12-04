@@ -1,58 +1,50 @@
 <script setup lang="ts">
-import { DropdownMenuContent, DropdownMenuPortal, DropdownMenuTrigger } from 'reka-ui'
+import { tv } from 'tailwind-variants'
 import { computed, ref, useTemplateRef } from 'vue'
 
 import type { CommentThread } from '@open-pencil/scene-graph'
 import { liveReplies } from '@open-pencil/scene-graph/comments'
 import { useMessages } from '@open-pencil/vue/i18n'
 
-import type { MentionPerson } from '@/app/comments/mentions/links'
-import IconButton from '@/components/ui/button/IconButton.vue'
-import AppDropdownMenuRoot from '@/components/ui/menu/AppDropdownMenuRoot.vue'
-import { useMenuUI } from '@/components/ui/menu/menu'
-import MenuScrollArea from '@/components/ui/menu/MenuScrollArea.vue'
-import PanelHeader from '@/components/ui/panel/PanelHeader.vue'
+import type { CommentImageDraft } from '@/app/forevector/comments/images'
+import CommentCardHeader from '@/components/forevector/comments/CommentCardHeader.vue'
+import canvasTheme from '@/theme/forevector/comments/canvas'
 
 import CommentComposer from './CommentComposer.vue'
 import CommentMessage from './CommentMessage.vue'
-import { comments } from './ui'
 
 /** An open thread: the comment, its replies, and a reply box, as in Figma's comment card. */
+// Forevector: the measured reference's card (plans/figma-comments-spec.md §1.6): a 32px header
+// with no title, Mark as resolved, the thread's actions and Close at its end; the messages; then
+// the reply composer. Fix with agent moved into the actions menu (CommentActionsMenu); each
+// message's own menu edits or deletes it (CommentMessage).
 const {
   thread,
   readOnly = false,
-  mentionable,
-  canDeleteReply
+  attachable = false
 } = defineProps<{
   thread: CommentThread
-  /** Reading only, as a guest on a link does: no resolving, deleting, or replying. */
+  /** Reading only, as a guest on a link does: no resolving or replying. */
   readOnly?: boolean
-  /** Whom a reply may name. */
-  mentionable?: () => Promise<readonly MentionPerson[]>
-  /** Whether a reply may be deleted here; every one where the document keeps its comments. */
-  canDeleteReply?: (replyId: string) => boolean
+  attachable?: boolean
 }>()
 
 const emit = defineEmits<{
   close: []
   resolve: [threadId: string, resolved: boolean]
-  reply: [threadId: string, text: string]
-  deleteReply: [threadId: string, replyId: string]
+  reply: [threadId: string, text: string, images: CommentImageDraft[]]
 }>()
 
 defineSlots<{ menu?(): unknown }>()
 
 const messages = useMessages('comments')
-const common = useMessages('common')
-const menuCls = useMenuUI({ content: 'min-w-40' })
-const ui = comments()
+const ui = tv(canvasTheme)()
 const replyText = ref('')
 const composer = useTemplateRef<{ focus: () => void }>('composer')
 const replies = computed(() => liveReplies(thread))
-const deletable = (replyId: string) => canDeleteReply?.(replyId) ?? true
 
-function sendReply(text: string) {
-  emit('reply', thread.id, text)
+function sendReply(text: string, images: CommentImageDraft[]) {
+  emit('reply', thread.id, text, images)
   replyText.value = ''
 }
 
@@ -64,74 +56,47 @@ defineExpose({ focus: () => composer.value?.focus() })
     data-slot="comment-thread"
     :data-resolved="thread.resolved || undefined"
     :aria-label="messages.comment"
-    :class="ui.threadCard()"
+    :class="ui.cardBody()"
   >
-    <PanelHeader>
-      <template #icon><icon-lucide-message-circle class="size-3.5" /></template>
-      {{ messages.comment }}
-      <template #actions>
-        <AppDropdownMenuRoot v-if="$slots.menu" :modal="false">
-          <DropdownMenuTrigger as-child>
-            <IconButton :label="messages.moreActions">
-              <icon-lucide-ellipsis class="size-3.5" />
-            </IconButton>
-          </DropdownMenuTrigger>
-          <DropdownMenuPortal>
-            <DropdownMenuContent :class="menuCls.content" align="end" :side-offset="4">
-              <MenuScrollArea>
-                <slot name="menu" />
-              </MenuScrollArea>
-            </DropdownMenuContent>
-          </DropdownMenuPortal>
-        </AppDropdownMenuRoot>
-        <IconButton
-          v-if="!readOnly"
-          :label="thread.resolved ? messages.reopen : messages.resolve"
-          :active="thread.resolved"
-          data-command="comment-resolve"
-          @click="emit('resolve', thread.id, !thread.resolved)"
-        >
-          <icon-lucide-circle-check-big v-if="thread.resolved" class="size-3.5" />
-          <icon-lucide-circle-check v-else class="size-3.5" />
-        </IconButton>
-        <IconButton :label="common.close" @click="emit('close')">
-          <icon-lucide-x class="size-3.5" />
-        </IconButton>
-      </template>
-    </PanelHeader>
+    <CommentCardHeader
+      :resolvable="!readOnly"
+      :resolved="thread.resolved"
+      @resolve="emit('resolve', thread.id, !thread.resolved)"
+      @close="emit('close')"
+    >
+      <template v-if="$slots.menu" #menu><slot name="menu" /></template>
+    </CommentCardHeader>
 
-    <div :class="ui.thread()">
+    <div :class="ui.messages()">
       <CommentMessage
         :author="thread.author"
         :color="thread.authorColor"
+        :agent="thread.agent"
         :at="thread.createdAt"
         :text="thread.text"
+        :images="thread.images"
+        :thread-id="thread.id"
       />
       <CommentMessage
         v-for="entry in replies"
         :key="entry.id"
         :author="entry.author"
         :color="entry.authorColor"
+        :agent="entry.agent"
         :at="entry.createdAt"
         :text="entry.text"
-      >
-        <template v-if="!readOnly && deletable(entry.id)" #actions>
-          <IconButton
-            :label="messages.deleteReply"
-            @click="emit('deleteReply', thread.id, entry.id)"
-          >
-            <icon-lucide-trash-2 class="size-3" />
-          </IconButton>
-        </template>
-      </CommentMessage>
+        :images="entry.images"
+        :thread-id="thread.id"
+        :message-id="entry.id"
+      />
     </div>
 
-    <div v-if="!readOnly" :class="ui.composerSlot()">
+    <div v-if="!readOnly" :class="ui.form()">
       <CommentComposer
         ref="composer"
         v-model="replyText"
         :label="messages.reply"
-        :mentionable="mentionable"
+        :attachable="attachable"
         @submit="sendReply"
         @cancel="emit('close')"
       />

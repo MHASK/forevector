@@ -1,7 +1,6 @@
 import { maxBy } from 'es-toolkit'
 
 import type { SelectionTheme } from '@open-pencil/core/canvas'
-import { SELECTION_COLOR } from '@open-pencil/core/constants'
 import {
   colorToHex,
   contrastRatio,
@@ -15,17 +14,24 @@ import { minOf } from '@open-pencil/std/arrays'
 
 import type { AccentPreference, AccentPreset } from './schema'
 
-export const DEFAULT_ACCENT: Readonly<AccentPreference> = { kind: 'preset', preset: 'blue' }
+/** Forevector: Aura's tan, the first swatch, is the accent until someone picks another. */
+export const DEFAULT_ACCENT: Readonly<AccentPreference> = { kind: 'preset', preset: 'sand' }
 
-/** Base colors dark enough that white text reads on every accent surface in both themes. */
+/**
+ * The base of each preset. Forevector: sand is Aura's accent, its link tan (`--ui-link`, which
+ * Aura's `components/ui/interface.css` makes `--color-accent`), and draws in Aura's own colours as
+ * they are ({@link AURA_ACCENT}); green is the emerald of Aura's older styles.css layer. The others
+ * stay dark enough that white text reads on their accent surfaces.
+ */
 export const ACCENT_PRESET_COLORS: Readonly<Record<AccentPreset, string>> = {
+  sand: '#CCA694',
+  green: '#10B981',
   blue: '#2563EB',
   purple: '#9333EA',
   pink: '#BE185D',
   red: '#B91C1C',
   orange: '#C2410C',
   yellow: '#A16207',
-  green: '#15803D',
   graphite: '#52525B'
 }
 
@@ -46,31 +52,77 @@ export type AccentToken = (typeof ACCENT_TOKENS)[number]
 type DerivedToken = Exclude<AccentToken, '--color-on-accent' | '--color-on-primary'>
 
 /**
- * The default blue family as `src/app.css` defines it. Every other accent keeps each token's
- * lightness, chroma and hue relation to the base, so a new accent looks like the default one.
+ * Forevector: the sand preset is Aura's accent family copied as Aura's `components/ui/interface.css`
+ * sets it, not derived. The accent, focus and a selected control are `--color-accent`
+ * (`--ui-link`, lines 24 and 138) with `--color-accent-foreground` on it (`--ui-bg`, lines 9 and
+ * 123); a selected row is `--ui-hover` (lines 19 and 133), as `.ui-sidebar-item[data-selected]`
+ * (line 925) draws it; primary is `--ui-primary` on `--ui-primary-fg` (lines 20-21 and 134-135).
+ * Aura has no canvas; the canvas selects in the measured focus blue ({@link MEASURED_SELECTION}).
  */
-const REFERENCE_BASE = parseColor(ACCENT_PRESET_COLORS.blue)
-const REFERENCE_TOKENS: Readonly<Record<AccentTheme, Readonly<Record<DerivedToken, string>>>> = {
+const AURA_ACCENT: Readonly<Record<AccentTheme, Readonly<Record<AccentToken, string>>>> = {
   dark: {
-    '--color-accent': '#2563EB',
-    '--color-panel-focus': '#3B82F6',
-    '--color-panel-selected': '#2F6FDD',
-    '--color-panel-selected-muted': '#353B46',
-    '--color-primary': '#60A5FA'
+    '--color-accent': '#CCA694',
+    '--color-panel-focus': '#CCA694',
+    '--color-panel-selected': '#CCA694',
+    '--color-panel-selected-muted': '#FFFFFF0D',
+    '--color-primary': '#F3F2F1',
+    '--color-on-accent': '#141110',
+    '--color-on-primary': '#2C2826'
   },
   light: {
-    '--color-accent': '#2563EB',
-    '--color-panel-focus': '#2563EB',
-    '--color-panel-selected': '#2563EB',
-    '--color-panel-selected-muted': '#E5E7EB',
-    '--color-primary': '#1D4ED8'
+    '--color-accent': '#A4847F',
+    '--color-panel-focus': '#A4847F',
+    '--color-panel-selected': '#A4847F',
+    '--color-panel-selected-muted': '#14100F0D',
+    '--color-primary': '#413030',
+    '--color-on-accent': '#FFFFFF',
+    '--color-on-primary': '#F3F2F1'
   }
 }
+
+/**
+ * The emerald family of Aura's older styles.css layer, which every preset but sand is drawn from:
+ * the accent, its soft tint for selected rows (`--color-accent-soft`), and in the light theme the
+ * deeper emerald styles.css pulls it to on a white ground. Every other accent keeps each token's
+ * lightness, chroma and hue relation to the base, so a new accent looks like this one.
+ */
+const REFERENCE_BASE = parseColor(ACCENT_PRESET_COLORS.green)
+const REFERENCE_TOKENS: Readonly<Record<AccentTheme, Readonly<Record<DerivedToken, string>>>> = {
+  dark: {
+    '--color-accent': '#10B981',
+    '--color-panel-focus': '#10B981',
+    '--color-panel-selected': '#10B981',
+    '--color-panel-selected-muted': '#10261B',
+    '--color-primary': '#10B981'
+  },
+  light: {
+    '--color-accent': '#059669',
+    '--color-panel-focus': '#059669',
+    '--color-panel-selected': '#059669',
+    '--color-panel-selected-muted': '#E4F5EC',
+    '--color-primary': '#047857'
+  }
+}
+
+/**
+ * Forevector: the default accent's canvas selection, in either theme: the measured panel's focus
+ * blue, `color-focus` of the dark theme in `tokens/tomadora-controls.tokens.json` (the same value
+ * as `--color-focus` in `src/theme/forevector/controls.css`), with white text on its size label. The
+ * outline, handles, size label, hover, marquee and constraint lines then share the blue of the
+ * panel's focus outline, menu highlight and constraint pad.
+ */
+export const MEASURED_SELECTION: Readonly<SelectionTheme> = {
+  color: parseColor('oklch(0.6 0.15 258)'),
+  foreground: WHITE
+}
+
+/** The canvas's selection for the reference base: the emerald itself, in either theme. */
+const SELECTION_REFERENCE = parseColor('#10B981')
 
 /** Lightness band a base is held in, so a near-black or near-white pick still shows its controls. */
 export const ACCENT_LIGHTNESS_RANGE = { min: 0.4, max: 0.75 } as const
 
-/** WCAG AA contrast for normal text, which every accent's text keeps against its surface. */
+/** WCAG AA contrast for normal text, which every derived accent's text keeps against its surface. */
 export const ACCENT_TEXT_CONTRAST = 4.5
 
 /** Lightness steps tried, nearest first and up to 0.3, when a color's text would fall short of that contrast. */
@@ -78,22 +130,22 @@ const LIGHTNESS_SHIFTS = Array.from({ length: 121 }, (_, index) =>
   index % 2 === 0 ? index / 2 / 200 : -(index + 1) / 2 / 200
 )
 
-/** The interface's dark text, `--color-inverted` in the dark theme and `--color-surface` in light. */
-const INK = parseColor('#1F2328')
+/** The interface's dark ink, Aura's ground (`--color-inverted` in `src/theme/aura.css`). */
+const INK = parseColor('#141110')
 
 /**
- * The surfaces primary text such as a link sits on in each theme, from `packages/theme/src/tokens.css`:
- * the panel, the secondary panel, a hovered row or table header, and a field.
+ * The surfaces primary text such as a link sits on in each theme, from `src/theme/aura.css`: the
+ * ground, the panel, a sheet, a hovered row, and a field.
  */
 const TEXT_SURFACES: Readonly<Record<AccentTheme, readonly Color[]>> = {
-  dark: ['#2A2A2A', '#242424', '#353535', '#383838'].map((hex) => parseColor(hex)),
-  light: ['#FFFFFF', '#F7F8FA', '#EEF1F5', '#F0F1F3'].map((hex) => parseColor(hex))
+  dark: ['#141110', '#211E1C', '#1C1917', '#2C2A28', '#2C2826'].map((hex) => parseColor(hex)),
+  light: ['#FFFFFF', '#FAFAF9', '#FDFCFC', '#EEEEED', '#F2F1F0'].map((hex) => parseColor(hex))
 }
 
 export interface AccentPalette {
   /** Hex values for each recolored CSS custom property. */
   tokens: Record<AccentToken, string>
-  /** Canvas selection chrome, the same in both themes, with the interface's accent text color. */
+  /** Canvas selection chrome, with the text color that reads on it. */
   selection: SelectionTheme
 }
 
@@ -107,7 +159,7 @@ function clampLightness(lightness: number): number {
 }
 
 /**
- * Moves a reference token the way `base` differs from the default blue, in OkLCH, plus `shift`
+ * Moves a reference token the way `base` differs from the default emerald, in OkLCH, plus `shift`
  * in lightness. A tint keeps its own lightness, since it is a shade of the panel behind it rather
  * than of the accent.
  */
@@ -169,7 +221,8 @@ function primaryContrast(primary: Color, theme: AccentTheme): number {
  * The accent family for `theme`, derived from one base color. When its text would fall short of
  * {@link ACCENT_TEXT_CONTRAST}, the family moves by the smallest lightness shift that reaches it.
  * Primary moves on its own, since it is also text on the panel: a light accent's fills can stay
- * light while its links darken enough to read on a white panel.
+ * light while its links darken enough to read on a white panel. The canvas selection is the same
+ * in both themes.
  */
 export function deriveAccentPalette(base: Color, theme: AccentTheme): AccentPalette {
   const families = LIGHTNESS_SHIFTS.map((shift) => surfaces(base, theme, shift))
@@ -181,6 +234,7 @@ export function deriveAccentPalette(base: Color, theme: AccentTheme): AccentPale
   const { primary } = readable((candidate) => primaryContrast(candidate.primary, theme))
   const { relate, reference, accent, selected } = family
   const foreground = accentForeground([accent, selected])
+  const selection = relateTo(base, 0)(SELECTION_REFERENCE)
   return {
     tokens: {
       '--color-accent': colorToHex(accent),
@@ -193,6 +247,21 @@ export function deriveAccentPalette(base: Color, theme: AccentTheme): AccentPale
       '--color-on-accent': colorToHex(foreground),
       '--color-on-primary': colorToHex(accentForeground([primary]))
     },
-    selection: { color: relate(SELECTION_COLOR), foreground }
+    selection: { color: selection, foreground: accentForeground([selection]) }
   }
+}
+
+/**
+ * The accent family a preference draws in `theme`: Aura's own for sand, derived from the base for
+ * every other preset and a custom colour. Forevector: sand selects on the canvas in the measured
+ * blue; a chosen preset or custom colour selects in its own hue.
+ */
+export function accentPalette(preference: AccentPreference, theme: AccentTheme): AccentPalette {
+  if (preference.kind === 'preset' && preference.preset === 'sand') {
+    return {
+      tokens: { ...AURA_ACCENT[theme] },
+      selection: { color: { ...MEASURED_SELECTION.color }, foreground: { ...WHITE } }
+    }
+  }
+  return deriveAccentPalette(accentBaseColor(preference), theme)
 }

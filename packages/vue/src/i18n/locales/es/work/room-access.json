@@ -1,0 +1,7 @@
+{
+  "linkAccess": "Qué permite hacer el enlace",
+  "linkCanEdit": "Cualquiera con el enlace puede editar",
+  "linkCanComment": "Cualquiera con el enlace puede comentar",
+  "linkCanView": "Cualquiera con el enlace puede ver",
+  "linkProject": "Las personas del proyecto, según lo que permita su rol"
+}

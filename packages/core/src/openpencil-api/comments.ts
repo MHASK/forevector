@@ -1,4 +1,4 @@
-import type { CommentThread, SceneGraph } from '@open-pencil/scene-graph'
+import type { CommentImage, CommentThread, SceneGraph } from '@open-pencil/scene-graph'
 import {
   byCreatedAt,
   commentPosition,
@@ -7,6 +7,7 @@ import {
   createCommentThread,
   deleteCommentThread,
   editCommentThread,
+  findCommentImage,
   findLiveCommentThread,
   liveReplies,
   readComments,
@@ -16,6 +17,7 @@ import {
   writeComments,
   type CommentAuthor
 } from '@open-pencil/scene-graph/comments'
+import { imageMimeType } from '@open-pencil/scene-graph/images'
 import type { Vector } from '@open-pencil/scene-graph/primitives'
 
 import { nodeOf, type NodeRef } from './behaviours'
@@ -41,6 +43,34 @@ export interface NewComment {
   x?: number
   y?: number
   author?: string
+}
+
+/**
+ * Forevector: a picture of a comment as scripts and agents read it: which it is, how large, and
+ * whether its bytes are in this document yet (`get_comment_image` reads them).
+ */
+export interface CommentPicture {
+  hash: string
+  width: number
+  height: number
+  name: string | null
+  mimeType: string
+  available: boolean
+}
+
+function describe(image: CommentImage, data: Uint8Array | undefined): CommentPicture {
+  return {
+    hash: image.hash,
+    width: image.width,
+    height: image.height,
+    name: image.name ?? null,
+    mimeType: data ? imageMimeType(data) : 'image/png',
+    available: data !== undefined
+  }
+}
+
+function pictures(graph: SceneGraph, images: readonly CommentImage[]): CommentPicture[] {
+  return images.map((image) => describe(image, graph.images.get(image.hash)))
 }
 
 /** Scripts and agents comment as themselves, marked as an agent so Cloud names whom it wrote for. */
@@ -113,13 +143,36 @@ export class CommentHandle {
     return commentPosition(this.graph, this.thread)
   }
 
-  get replies(): { id: string; author: string; text: string; createdAt: string }[] {
-    return liveReplies(this.thread).map(({ id, author, text, createdAt }) => ({
+  get replies(): {
+    id: string
+    author: string
+    text: string
+    createdAt: string
+    images?: CommentPicture[]
+  }[] {
+    return liveReplies(this.thread).map(({ id, author, text, createdAt, images }) => ({
       id,
       author,
       text,
-      createdAt
+      createdAt,
+      ...(images?.length ? { images: pictures(this.graph, images) } : {})
     }))
+  }
+
+  /** Forevector: the pictures attached to the thread's first comment. */
+  get images(): CommentPicture[] {
+    return pictures(this.graph, this.thread.images ?? [])
+  }
+
+  /**
+   * Forevector: the bytes of the picture `hash` in the thread, with its type; null when the
+   * thread has no such picture, or its bytes have not reached this document yet.
+   */
+  imageData(hash: string): { picture: CommentPicture; data: Uint8Array } | null {
+    const image = findCommentImage(this.thread, hash)
+    const data = image ? this.graph.images.get(image.hash) : undefined
+    if (!image || !data) return null
+    return { picture: describe(image, data), data }
   }
 
   /** Answer the thread, which reopens it if it was resolved. */
@@ -153,6 +206,7 @@ export class CommentHandle {
       page: this.page,
       node: this.node,
       position: this.position,
+      ...(this.thread.images?.length ? { images: this.images } : {}),
       replies: this.replies
     }
   }

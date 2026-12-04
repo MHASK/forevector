@@ -32,5 +32,18 @@
   "chooseWhere": "Choisissez où vont les calques de chaque statut supprimé",
   "discardTitle": "Abandonner les modifications des statuts ?",
   "discardDescription": "Les modifications faites ici n’ont pas été appliquées.",
-  "discard": "Abandonner"
+  "discard": "Abandonner",
+  "changedSinceReady": "Modifié depuis la validation",
+  "approvedBy": "Validé par {name} · {time}",
+  "someone": "Quelqu’un",
+  "reviewChanges": "Voir les modifications",
+  "changesSinceReady": "Modifications de {name} depuis sa validation",
+  "changedLayers": {
+    "one": "{count} calque modifié",
+    "many": "{count} calques modifiés"
+  },
+  "noCopyKept": "Aucune copie de ce calque n’a été gardée lors de sa validation, car il était trop grand : son état d’alors ne peut pas être affiché.",
+  "nothingChanged": "Rien n’a changé à l’intérieur depuis sa validation.",
+  "openBranchReview": "Ouvrir la revue de la branche",
+  "markReadyAgain": "Marquer à nouveau comme prêt"
 }

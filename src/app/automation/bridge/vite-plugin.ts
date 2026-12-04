@@ -57,6 +57,10 @@ const MAX_CONFIGURATION_BYTES = 70_000
 const CHILD_EXIT_TIMEOUT_MS = 2_000
 const CHILD_HEALTH_ATTEMPTS = 200
 const CHILD_HEALTH_DELAY_MS = 50
+// Forevector: how often, and how far apart, the MCP child start is retried while an old dev
+// server (an in-place restart) still holds the port.
+const CHILD_START_ATTEMPTS = 10
+const CHILD_START_RETRY_MS = 1_000
 
 type DevMCPConfigurationErrorStatus = 400 | 413
 
@@ -232,7 +236,7 @@ export function automationPlugin(
       const text = data.toString()
       if (text.includes('EADDRINUSE')) {
         console.error(
-          `\x1b[31m[MCP] MCP bind failed (${options.browserURL}${socketPath ? ` or socket ${socketPath}` : ''}). Is another OpenPencil instance running?\x1b[0m`
+          `\x1b[31m[MCP] MCP bind failed (${options.browserURL}${socketPath ? ` or socket ${socketPath}` : ''}). Is another Tomadora instance running?\x1b[0m`
         )
         spawned.kill()
         if (child === spawned) child = null
@@ -259,6 +263,18 @@ export function automationPlugin(
         }
       }
     })
+  }
+
+  async function startChildWithRetry(): Promise<void> {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        await startChild()
+        return
+      } catch (error) {
+        if (attempt >= CHILD_START_ATTEMPTS) throw error
+        await delay(CHILD_START_RETRY_MS)
+      }
+    }
   }
 
   async function restartChild(nextConfiguration: DevMCPConfiguration): Promise<void> {
@@ -299,7 +315,14 @@ export function automationPlugin(
           }
         })()
       })
-      await enqueue(startChild)
+      // Forevector: a failed MCP start must never fail the dev server. On an in-place restart
+      // Vite builds the new server before it closes the old one, so the old child still holds the
+      // port. Throwing here left a half-built server whose watcher kept compiling Vue files
+      // without a dev server, which then served modules with two default exports. Start in the
+      // background instead, retrying while the old child shuts down.
+      void enqueue(startChildWithRetry).catch((error: unknown) => {
+        console.error(`[MCP] Automation server did not start: ${errorMessage(error)}`)
+      })
     },
     async buildEnd() {
       await enqueue(stopChild)

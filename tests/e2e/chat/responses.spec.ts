@@ -44,6 +44,8 @@ test('opening a tool call at the bottom keeps it in place instead of following',
   await chat.submit('Create a frame')
   const trigger = chat.assistantMessage().getByRole('button', { name: /^Done Create Shape\b/ })
   await expect(trigger).toBeVisible()
+  // The reply has ended: its actions row, shown at the end, no longer moves the transcript.
+  await expect(chat.assistantMessage().getByRole('button', { name: 'Copy response' })).toBeVisible()
   const top = async () => (await trigger.boundingBox())?.y ?? 0
   const before = await top()
 
@@ -62,9 +64,9 @@ test('scrolling back to the bottom resumes following new output', async ({
 }) => {
   await chat.submit('Paused stream')
   await expect(chat.assistantMessage()).toContainText('Line 39')
-  const viewport = page
+  const viewport = chat.panel
     .locator('[data-reka-scroll-area-viewport]')
-    .filter({ has: chat.assistantMessage() })
+    .filter({ has: page.getByTestId('chat-message-assistant') })
   const atBottom = () =>
     viewport.evaluate((element) => {
       return element.scrollTop + element.clientHeight >= element.scrollHeight - 2
@@ -91,9 +93,9 @@ test('scrolling up a reply that fits does not stop following', async ({
 }) => {
   await chat.submit('Paused short stream')
   await expect(chat.assistantMessage()).toContainText('Line 1')
-  const viewport = page
+  const viewport = chat.panel
     .locator('[data-reka-scroll-area-viewport]')
-    .filter({ has: chat.assistantMessage() })
+    .filter({ has: page.getByTestId('chat-message-assistant') })
   const box = await viewport.boundingBox()
   if (!box) throw new Error('Expected the transcript to be visible')
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)

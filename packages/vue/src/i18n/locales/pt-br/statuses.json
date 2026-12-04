@@ -32,5 +32,18 @@
   "chooseWhere": "Escolha para onde vão as camadas de cada status excluído",
   "discardTitle": "Descartar as alterações nos status?",
   "discardDescription": "As alterações que você fez aqui não foram aplicadas.",
-  "discard": "Descartar"
+  "discard": "Descartar",
+  "changedSinceReady": "Alterado desde a aprovação",
+  "approvedBy": "Aprovado por {name} · {time}",
+  "someone": "Alguém",
+  "reviewChanges": "Revisar alterações",
+  "changesSinceReady": "Alterações em {name} desde a aprovação",
+  "changedLayers": {
+    "one": "{count} camada alterada",
+    "many": "{count} camadas alteradas"
+  },
+  "noCopyKept": "Nenhuma cópia desta camada foi guardada na aprovação porque ela era grande demais, então não dá para mostrar como era.",
+  "nothingChanged": "Nada mudou dentro dela desde a aprovação.",
+  "openBranchReview": "Abrir revisão do branch",
+  "markReadyAgain": "Marcar como pronto de novo"
 }

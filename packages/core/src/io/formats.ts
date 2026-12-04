@@ -15,6 +15,7 @@ import { readPenDocument } from './formats/pen/read'
 import type { PPTXExportOptions } from './formats/pptx'
 import { rasterFormat } from './formats/raster/adapter'
 import { withBooleanOutlines } from './formats/svg/boolean/combine'
+import { tomadoraFormat } from './formats/tomadora/adapter'
 import { extractExportGraph } from './subgraph'
 import {
   resolveExportNodes,
@@ -82,7 +83,8 @@ export function documentKindOfFile(name: string): DocumentKind | undefined {
 
 export const figFormat: IOFormatAdapter<'fig'> = {
   id: 'fig',
-  label: 'OpenPencil Document',
+  // Forevector: rebranded document label.
+  label: 'Tomadora Document',
   role: 'native-document',
   category: 'document',
   extensions: Object.values(DOCUMENT_EXTENSIONS),
@@ -353,13 +355,19 @@ export const svgFormat: IOFormatAdapter<'svg'> = {
   mimeTypes: ['image/svg+xml'],
   support: EXPORT_EVERY_TARGET,
   exportOptions: { ...FIXED_SIZE_EXPORT, colorSpace: true },
-  async exportContent(request, options?: SVGExportOptions) {
+  async exportContent(request, options?: SVGExportOptions, context?: IOContext) {
     const target = resolveExportNodes(request)
     if (!target) throw new Error('Nothing to export')
     const { renderNodesToLaidOutSVG } = await import('./formats/svg/text/layout')
     const warnings: NonNullable<ExportResult['warnings']> = []
+    // Forevector: Figma's "Outline text", drawn from the glyphs the host's renderer shapes.
+    const renderer = options?.outlineText ? context?.renderer : undefined
+    const outlines = renderer ? await import('./formats/svg/text/outline') : undefined
     const data = await renderNodesToLaidOutSVG(request.graph, target.pageId, target.nodeIds, {
       ...options,
+      bounds: target.bounds,
+      textOutline:
+        renderer && outlines ? (node) => outlines.textOutlinePathData(renderer, node) : undefined,
       onWarning: (warning) => {
         warnings.push(warning)
         options?.onWarning?.(warning)
@@ -540,6 +548,8 @@ export const tailwindJSXFormat: IOFormatAdapter<'tailwind-jsx'> = {
 
 export const BUILTIN_IO_FORMATS = [
   figFormat,
+  // Forevector: before `.pen`, which takes any JSON, so a folder's `document.json` reads as one.
+  tomadoraFormat,
   penFormat,
   sketchFormat,
   drawioFormat,

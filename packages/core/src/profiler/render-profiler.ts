@@ -145,7 +145,8 @@ export class RenderProfiler {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `openpencil-frame-${Date.now()}.speedscope.json`
+    // Forevector: the saved profile names the rebranded app.
+    a.download = `tomadora-frame-${Date.now()}.speedscope.json`
     a.click()
     URL.revokeObjectURL(url)
   }

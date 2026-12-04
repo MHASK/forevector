@@ -23,6 +23,9 @@ import {
   type CloudServerConfig
 } from '#cloud/server'
 import { createPeerSignalingHub, verifySignalingCredentials } from '#cloud/server/collaboration'
+import { environmentValue } from '#cloud/server/config/environment'
+// Forevector: rooms save nothing on a server that doesn't store team files.
+import { readOnlyCollaborationStateStore } from '#cloud/server/documents/storage'
 import { fetchClientMetadataResource } from '@better-auth/cimd/node'
 
 import { MAX_COLLAB_MESSAGE_BYTES } from '@open-pencil/collab'
@@ -44,13 +47,12 @@ export type NodeCloudServerOptions = {
 function siteFiles(
   environment: Readonly<Record<string, string | undefined>>
 ): SiteFiles | undefined {
-  const developmentSite = environment.OPENPENCIL_CLOUD_DEV_SITE_URL
+  // Forevector: `TOMADORA_CLOUD_*`, else upstream's `OPENPENCIL_CLOUD_*`.
+  const developmentSite = environmentValue(environment, 'TOMADORA_CLOUD_DEV_SITE_URL')
   if (developmentSite) return developmentSiteFiles(developmentSite)
-  const siteDirectory = environment.OPENPENCIL_CLOUD_SITE_DIR
+  const siteDirectory = environmentValue(environment, 'TOMADORA_CLOUD_SITE_DIR')
   if (siteDirectory) return nodeSiteFiles(siteDirectory)
-  console.warn(
-    '[Cloud] OPENPENCIL_CLOUD_SITE_DIR is not set; the editor and sign-in pages are off.'
-  )
+  console.warn('[Cloud] TOMADORA_CLOUD_SITE_DIR is not set; the editor and sign-in pages are off.')
   return undefined
 }
 
@@ -136,7 +138,9 @@ async function startConfiguredServer(
     : undefined
   const relay = createCollaborationRelay({
     authSecret: config.authSecret,
-    store: createCollaborationStateStore(database, objects),
+    store: config.teamFileStorage
+      ? createCollaborationStateStore(database, objects)
+      : readOnlyCollaborationStateStore(createCollaborationStateStore(database, objects)),
     maximumMessageBytes: config.technicalLimits.maximumCollaborationMessageBytes,
     maximumConnectionsPerRoom: config.technicalLimits.maximumConnectionsPerRoom,
     onError: (message, error, { userId, ...resources } = {}) =>

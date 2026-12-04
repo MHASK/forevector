@@ -1,8 +1,9 @@
-# Deploying OpenPencil Cloud
+<!-- Forevector: Tomadora's names. -->
+# Deploying Tomadora Cloud
 
-OpenPencil Cloud runs as one Node 22+ process in front of PostgreSQL and an S3-compatible object
-store, with optional SMTP for email, or on Cloudflare Workers by copying [`cloudflare/`](./cloudflare). The project's own deployments
-live in [`openpencil/`](./openpencil). See
+Tomadora Cloud runs as one Node 22+ process in front of PostgreSQL and an S3-compatible object
+store, with optional SMTP for email, or on Cloudflare Workers by copying [`cloudflare/`](./cloudflare). A team
+server with Garage storage and TURN runs from [`forevector/`](./forevector). See
 [security.md](./security.md) for hardening checks.
 
 ## Local development
@@ -11,7 +12,7 @@ From the repository root, with Docker running:
 
 ```sh
 bun run cloud:dev
-# OpenPencil Cloud: https://<branch>.cloud.open-pencil.localhost
+# Tomadora Cloud:  https://<branch>.cloud.open-pencil.localhost
 # Captured email:  https://<branch>.mail.open-pencil.localhost
 ```
 
@@ -29,14 +30,14 @@ are kept.
 ## Self-hosting
 
 Building, configuring, and running a server, the editor address, the first administrator, operator
-commands, email, storage, backups, and upgrades are covered in the
-[self-hosting guide](https://openpencil.dev/cloud/self-hosting/)
-(`packages/docs/cloud/self-hosting/`). The example files it refers to are here:
-[`openpencil-cloud.example.toml`](./openpencil-cloud.example.toml) and [`.env.example`](./.env.example).
-[`Dockerfile`](./Dockerfile) builds the published image, `ghcr.io/open-pencil/cloud`, from the
+commands, email, storage, backups, and upgrades are covered in the self-hosting guide in
+[`packages/docs/cloud/self-hosting/`](../../docs/cloud/self-hosting/). The example files it refers to
+are here: [`tomadora-cloud.example.toml`](./tomadora-cloud.example.toml),
+[`tomadora-services.example.toml`](./tomadora-services.example.toml), and [`.env.example`](./.env.example).
+[`Dockerfile`](./Dockerfile) builds the server image, `tomadora-cloud`, from the
 repository root once the HTML engine's WebAssembly module is built there (`bun run --filter
-@open-pencil/html-engine build:wasm`, which needs Rust), and [`compose.self-hosted.yml`](./compose.self-hosted.yml) runs it on one machine
-with [`self-hosted/openpencil-cloud.toml`](./self-hosted/openpencil-cloud.toml).
+@open-pencil/html-engine build:wasm`, which needs Rust), and [`compose.self-hosted.yml`](./compose.self-hosted.yml) builds and runs it on one machine
+with [`self-hosted/tomadora-cloud.toml`](./self-hosted/tomadora-cloud.toml).
 
 ## End-to-end tests
 

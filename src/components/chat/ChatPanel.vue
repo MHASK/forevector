@@ -4,26 +4,21 @@ import type { UIMessage } from 'ai'
 import { computed, provide, shallowRef, useTemplateRef, watch } from 'vue'
 
 import { providerKind } from '@open-pencil/core/constants'
+import { errorMessage } from '@open-pencil/std/errors'
 import { useMessages } from '@open-pencil/vue/i18n'
 
 import { isAttachableImageFile, revokeImagePreviewURL } from '@/app/ai/attachment/image/prepare'
 import { useChatContext } from '@/app/ai/chat/compaction/limits'
 import { compactionOf } from '@/app/ai/chat/compaction/marker'
 import { useChatCompaction } from '@/app/ai/chat/compaction/use'
-import { chatDocumentId } from '@/app/ai/chat/history/document'
-import {
-  clearQueuedMessages,
-  enqueueMessage,
-  queuedMessages,
-  removeQueuedMessage,
-  takeNextMessage
-} from '@/app/ai/chat/queue'
+// Forevector: the panel shows the chat instance its parent provides, else the editor's.
+import { injectChatInstance } from '@/app/ai/chat/instance'
 import { leadingCommand, type LeadingCommand } from '@/app/ai/chat/references/command'
 import { useChatRunLocation } from '@/app/ai/chat/run-location'
 import type { ChatSubmission } from '@/app/ai/chat/submission/types'
 import { useChatSubmission } from '@/app/ai/chat/submission/use'
 import { saveChatTrace } from '@/app/ai/chat/trace/export'
-import { useAIChat } from '@/app/ai/chat/use'
+import { editorChat, useAIChat } from '@/app/ai/chat/use'
 import { ModelQuestionUnsupportedError } from '@/app/ai/models/ask'
 import { openAISetup } from '@/app/ai/models/settings/onboarding/dialog'
 import { reviewOf } from '@/app/ai/review/message'
@@ -35,7 +30,10 @@ import {
 import { useChatReview } from '@/app/ai/review/use'
 import { didHitStepLimit } from '@/app/ai/tools'
 import { cloudBillingURL } from '@/app/cloud/integration'
-import { getActiveEditorStore, getActiveEditorStoreOrNull } from '@/app/editor/active-store'
+// Forevector: the document identity moved to app/document, shared with Home's work.
+import { documentIdentity } from '@/app/document/identity'
+import { useRoomAgentChats } from '@/app/forevector/teammates/room-agent/chat'
+import { directionsBrief, startChatDirections } from '@/app/forevector/work/agent/chat-directions'
 import { useDateFormat } from '@/app/i18n/date'
 import { openSettingsDialog } from '@/app/settings/dialog'
 import { openExternalLink, toast } from '@/app/shell/ui'
@@ -46,37 +44,60 @@ import ChatCreditBalance from '@/components/chat/ChatCreditBalance.vue'
 import ChatFollowAgentsToggle from '@/components/chat/ChatFollowAgentsToggle.vue'
 import ChatHistory from '@/components/chat/ChatHistory.vue'
 import ChatInput from '@/components/chat/ChatInput.vue'
-import ChatProviderSetup from '@/components/chat/ChatProviderSetup.vue'
 import ChatRunLocation from '@/components/chat/ChatRunLocation.vue'
 import ChatTranscript from '@/components/chat/ChatTranscript.vue'
 import ChatSubagentHeader from '@/components/chat/subagent/ChatSubagentHeader.vue'
 import ChatSubagentThread from '@/components/chat/subagent/ChatSubagentThread.vue'
 import { useSubagentThread } from '@/components/chat/subagent/useSubagentThread'
 import { CHAT_CHANGE_REVIEW } from '@/components/chat/tool/context'
+import AgentAsks from '@/components/forevector/asks/AgentAsks.vue'
+import ChatConnectAI from '@/components/forevector/chat/ChatConnectAI.vue'
+import RoomAgentChat from '@/components/forevector/teammates/RoomAgentChat.vue'
 import AppButton from '@/components/ui/button/AppButton.vue'
 import { useImageDrop } from '@/components/ui/drop/useImageDrop'
 import AppAlert from '@/components/ui/feedback/AppAlert.vue'
 import PanelDrillIn from '@/components/ui/panel/PanelDrillIn.vue'
 
+const { isConfigured, providerID } = useAIChat()
+const instance = injectChatInstance(editorChat)
 const {
-  isConfigured,
   ensureChat,
   compactAgent,
   history,
-  chatFailure,
-  clearChatFailure,
-  providerID
-} = useAIChat()
+  failure: chatFailure,
+  clearFailure: clearChatFailure,
+  getEditor
+} = instance
+const {
+  queuedMessages,
+  enqueueMessage,
+  removeQueuedMessage,
+  takeNextMessage,
+  clearQueuedMessages
+} = instance.queue
 const ai = useMessages('ai')
+// Forevector: the editor's chat shows agents' questions while a file is in front; another
+// instance's panel, as Home's agent pane, while none is (`asks/placement.ts`).
+const askPlace = instance.followsActiveTab ? 'editor' : 'home'
 const dates = useDateFormat()
-const runLocation = useChatRunLocation()
+const followedRunLocation = useChatRunLocation()
+// Another instance's reply runs on its own document, not the one in front.
+const runLocation = computed(() => (instance.followsActiveTab ? followedRunLocation.value : null))
 
-const chat = shallowRef<Chat<UIMessage> | null>(null)
+// Forevector: a panel shown on an instance's reply in progress, as an agent run's, picks it up.
+const chat = shallowRef<Chat<UIMessage> | null>(
+  instance.followsActiveTab ? null : instance.liveChat.value
+)
+if (!instance.followsActiveTab) {
+  watch(instance.liveChat, (live) => {
+    if (live) chat.value = live
+  })
+}
 const compaction = useChatCompaction({ chat, ensureChat, flush: history.flush, compactAgent })
 const review = useChatReview({
   chat,
   ensureChat,
-  store: getActiveEditorStoreOrNull,
+  store: getEditor,
   generation: () => viewGeneration,
   flush: history.flush
 })
@@ -85,7 +106,7 @@ const submission = useChatSubmission({
   ensureChat,
   flush: history.flush,
   clearFailure: clearChatFailure,
-  getEditor: getActiveEditorStore,
+  getEditor,
   messages: computed(() => ({
     openSettings: ai.value.openProviderSettingsAction,
     requestFailed: ai.value.chatRequestFailed,
@@ -103,7 +124,8 @@ const submission = useChatSubmission({
   reportError: toast.error,
   openModelSettings: () => openSettingsDialog('ai'),
   openSetup: () => openAISetup(),
-  prepare: (current, text) => compaction.compactIfFull(current, text)
+  prepare: (current, text) => compaction.compactIfFull(current, text),
+  lane: instance.lane
 })
 
 const chatInput = useTemplateRef<{
@@ -252,15 +274,27 @@ watch(
       })
   }
 )
+const roomChats = useRoomAgentChats(() => instance.followsActiveTab)
 const historyOptions = computed(() => {
   const current = history.current.value
   const rows = [...history.conversations.value]
   if (current && !rows.some((row) => row.id === current.id)) rows.unshift(current)
-  return rows.map((conversation) => ({
-    ...conversation,
-    available: conversation.documentId === chatDocumentId(getActiveEditorStore())
-  }))
+  return [
+    ...roomChats.rows.value,
+    ...rows.map((conversation) => ({
+      ...conversation,
+      available: conversation.documentId === (instance.key ?? documentIdentity(getEditor()))
+    }))
+  ]
 })
+function selectConversation(id: string) {
+  if (roomChats.select(id)) return
+  void historyAction(() => history.open(id))
+}
+function createConversation() {
+  roomChats.close()
+  void historyAction(history.newChat)
+}
 const agentHistoryReadOnly = computed(
   () => history.agentReadOnly.value && (!chat.value || history.chatEnded.value)
 )
@@ -366,30 +400,54 @@ const status = computed(() => chat.value?.status ?? 'ready')
  * takes in once the current tool calls finish, and Alt+Enter waits until all work is done.
  */
 function sendOrQueue(message: ChatSubmission, afterWork: boolean) {
+  const directionsAsk = directionsBrief(message)
+  if (directionsAsk !== null) {
+    void sendDirections(message, directionsAsk)
+    return
+  }
   // A send still opening its chat has no status yet; sending now would replace it, so this waits
   // with the rest and goes after that reply. A send that fails first keeps it, as a failed reply does.
   const pending = submission.sending.value !== null
-  if (pending || status.value === 'streaming' || status.value === 'submitted') {
+  if (
+    pending ||
+    status.value === 'streaming' ||
+    status.value === 'submitted' ||
+    instance.sendsQueue()
+  ) {
     enqueueMessage(message, afterWork ? 'follow-up' : 'steer')
     return
   }
   void submitMessage(message)
 }
 // Once a reply ends, what waited goes next, one message per reply; a failed reply keeps them.
+async function sendDirections(message: ChatSubmission, brief: string) {
+  const started = await startChatDirections(brief, getEditor()).catch((error: unknown) => {
+    toast.error(errorMessage(error))
+    return false
+  })
+  if (!started) chatInput.value?.restoreDraft(message)
+}
 function sendNextQueued() {
   const next = takeNextMessage()
   if (next) void submitMessage(next)
 }
 watch(status, (now, before) => {
-  if (now !== 'ready' || before === 'ready' || queueHeld) return
+  if (now !== 'ready' || before === 'ready' || queueHeld || instance.sendsQueue()) return
   sendNextQueued()
 })
+watch(
+  () => queuedMessages.value.length,
+  (count, before) => {
+    if (count <= before || status.value !== 'ready' || queueHeld || instance.sendsQueue()) return
+    if (submission.sending.value === null && !submission.busy.value) sendNextQueued()
+  }
+)
 const showContinue = computed(() => {
   if (history.readOnly.value || agentHistoryReadOnly.value) return false
   if (status.value !== 'ready') return false
   if (messages.value.length === 0) return false
   const last = messages.value[messages.value.length - 1]
-  return last.role === 'assistant' && didHitStepLimit()
+  return last.role === 'assistant' && didHitStepLimit(getEditor(), instance.lane)
 })
 
 // Asking again clears the failure, and its notice goes with it.
@@ -437,7 +495,11 @@ function failureAction(failedId: string | undefined): { label: string; run: () =
     : { label: ai.value.retryRequest, run: () => retryFailed(failedId) }
 }
 watch(
-  () => [activeTab.value?.id, activeTab.value?.store.state.preparation] as const,
+  // Forevector: only the editor's chat follows the tab in front; another keeps its own place.
+  () =>
+    instance.followsActiveTab
+      ? ([activeTab.value?.id, activeTab.value?.store.state.preparation] as const)
+      : ([instance.key ?? '', null] as const),
   async ([tabId, preparation], [previousTabId]) => {
     // Another tab's waiting messages never go to this one, even one that opens still preparing.
     if (tabId !== previousTabId) clearQueuedMessages()
@@ -484,14 +546,19 @@ function handleStop() {
       :transcript="subagentThread.transcript.value"
       @back="subagentThread.close"
     />
+    <!-- Forevector: the room's shared agent sessions are listed and opened with the conversations
+         (`forevector/teammates/room-agent/chat.ts`); one open shows in the chat's place. -->
     <ChatHistory
       v-else
-      :saved="history.conversations.value.some((row) => row.id === history.current.value?.id)"
+      :saved="
+        !roomChats.openId.value &&
+        history.conversations.value.some((row) => row.id === history.current.value?.id)
+      "
       :conversations="historyOptions"
-      :selected-id="history.current.value?.id"
+      :selected-id="roomChats.openId.value ?? history.current.value?.id"
       :disabled="history.busy.value"
-      @create="historyAction(history.newChat)"
-      @select="historyAction(() => history.open($event))"
+      @create="createConversation"
+      @select="selectConversation"
       @rename="renameConversation"
       @save-trace="saveTrace"
       @delete="historyAction(() => history.remove($event))"
@@ -512,9 +579,23 @@ function handleStop() {
     <p v-if="history.storageError.value" role="alert" class="px-3 py-2 text-xs text-error">
       {{ ai.chatStorageFailed }}
     </p>
-    <ChatProviderSetup v-if="!isConfigured" />
+    <!-- Forevector: the connect rows in place of a settings link (ChatConnectAI), over a composer
+         that keeps a draft and offers "Set up an agent" but sends nothing until one connects. -->
+    <RoomAgentChat v-if="roomChats.session.value" :session="roomChats.session.value" />
+    <ChatConnectAI v-else-if="!isConfigured" />
+    <!-- Forevector: agents' questions over the composer, never a window over the file (asks/). -->
+    <AgentAsks
+      v-if="!roomChats.session.value && !isConfigured && !messages.length"
+      :place="askPlace"
+    />
+    <ChatInput
+      v-if="!roomChats.session.value && !isConfigured && !messages.length"
+      status="ready"
+      send-disabled
+      @error="toast.error"
+    />
 
-    <template v-if="isConfigured || messages.length">
+    <template v-if="!roomChats.session.value && (isConfigured || messages.length)">
       <!-- The thread's way back is in the header, which takes focus as the thread opens. -->
       <PanelDrillIn
         :open="subagentThread.open.value"
@@ -601,12 +682,14 @@ function handleStop() {
         :compacting="compaction.compacting.value"
         @compact="compactConversation()"
       />
+      <AgentAsks :place="askPlace" />
       <ChatInput
-        v-if="isConfigured && !agentHistoryReadOnly && !history.readOnly.value"
+        v-if="!agentHistoryReadOnly && !history.readOnly.value"
         ref="chatInput"
         :status="status"
         :dragging="draggingImages"
         :disabled="inputLocked"
+        :send-disabled="!isConfigured"
         @submit="sendOrQueue"
         @stop="handleStop"
         @interrupt="handleStop"

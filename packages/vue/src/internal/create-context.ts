@@ -12,8 +12,9 @@ export function createContext<T>(name: string) {
   const injectContext = (): T => {
     const value = inject(key)
     if (!value) {
+      // Forevector: messages carry the rebranded prefix.
       throw new Error(
-        `[open-pencil] Injection \`${name}\` not found. Component must be used within the corresponding Root.`
+        `[tomadora] Injection \`${name}\` not found. Component must be used within the corresponding Root.`
       )
     }
     return value

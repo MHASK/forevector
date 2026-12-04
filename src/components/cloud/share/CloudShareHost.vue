@@ -14,6 +14,8 @@ import { useActiveEditorStoreRef } from '@/app/editor/active-store'
 import { useDateFormat } from '@/app/i18n/date'
 import { useSendLink } from '@/app/shell/share/link'
 import { toast } from '@/app/shell/ui'
+import { useLinkCopiedNotice } from '@/components/forevector/share/copied'
+import LinkCopiedNotice from '@/components/forevector/share/LinkCopiedNotice.vue'
 import { useHeldContent } from '@/components/ui/overlay/held'
 
 import CloudShareDialog from './CloudShareDialog.vue'
@@ -47,12 +49,13 @@ const shownTarget = useHeldContent(target)
 const shown = useHeldContent(sharing, dialogOpen)
 const { sendsLink, copied, send } = useSendLink()
 const embedClipboard = useClipboard({ legacy: true })
-// Forevector: a copy is confirmed in a toast, as Figma's "Link copied to clipboard" is.
+// Forevector: a copy is confirmed in Share's own notice, as the measured Share's is.
+const notice = useLinkCopiedNotice()
 watch(copied, (now) => {
-  if (now) toast.info(t.value.shareLinkCopied)
+  if (now) notice.show(t.value.shareLinkCopied)
 })
 watch(embedClipboard.copied, (now) => {
-  if (now) toast.info(t.value.shareEmbedCopied)
+  if (now) notice.show(t.value.shareEmbedCopied)
 })
 
 /** Whether the document's server lets other sites show its shared documents in a frame. */
@@ -150,4 +153,5 @@ watch(
     @copy-embed="copyEmbed"
     @reset-link="resetLink"
   />
+  <LinkCopiedNotice />
 </template>

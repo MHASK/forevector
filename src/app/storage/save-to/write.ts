@@ -1,4 +1,5 @@
 import type { EditorStore } from '@/app/editor/session'
+import { savePlacing } from '@/app/forevector/versions/app/placed'
 import type { StorageDocumentBinding, StorageLocation } from '@/app/integrations/storage'
 import { rememberRecentStorageDocument } from '@/app/recent-files'
 
@@ -15,7 +16,10 @@ export async function writeDocumentTo(
   const previousName = store.state.documentName
   store.state.documentName = name
   // Writing this device's copy or queueing its upload can throw rather than answer false.
-  const saved = await store.saveFigFileToStorage(location).catch(() => false)
+  // Forevector: the saved copy branches from its next edit (versions/app/placed.ts).
+  const saved = await savePlacing(store, () => store.saveFigFileToStorage(location)).catch(
+    () => false
+  )
   const binding = saved ? store.getStorageBinding() : null
   if (!binding) {
     store.state.documentName = previousName

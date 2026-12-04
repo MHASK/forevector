@@ -1,6 +1,6 @@
 /**
- * References to things in OpenPencil, written in chat text as Markdown links with the
- * `openpencil:` scheme: `[Hero](openpencil://node/12:34)`. People insert them from the
+ * References to things in Tomadora, written in chat text as Markdown links with the
+ * `tomadora:` scheme: `[Hero](tomadora://node/12:34)`. People insert them from the
  * composer and the model cites what it touched with them; the chat shows them as chips. A
  * command chosen from `/` is one too, named by the command (`./command.ts`).
  */
@@ -20,11 +20,14 @@ export interface ChatReferenceMatch {
   end: number
 }
 
-const SCHEME = 'openpencil://'
+// Forevector: references are written with the product's scheme and still read with upstream's,
+// which chats saved before the rename hold.
+const SCHEME = 'tomadora://'
+const SCHEMES = [SCHEME, 'openpencil://'] as const
 const KINDS: ReadonlySet<string> = new Set<ChatReferenceKind>(['node', 'page', 'skill', 'command'])
 
 /** A link whose label holds no unescaped `]` or line break and whose URL has no space. */
-const LINK = /\[((?:\\.|[^\]\\\n])*)\]\(openpencil:\/\/([a-z]+)\/([^)\s]+)\)/g
+const LINK = /\[((?:\\.|[^\]\\\n])*)\]\((?:tomadora|openpencil):\/\/([a-z]+)\/([^)\s]+)\)/g
 
 function isKind(kind: string): kind is ChatReferenceKind {
   return KINDS.has(kind)
@@ -61,8 +64,9 @@ export function referenceLink(reference: ChatReference): string {
 
 /** The reference a link's URL names, or null when it names none. */
 export function parseReferenceURL(url: string): Pick<ChatReference, 'kind' | 'id'> | null {
-  if (!url.startsWith(SCHEME)) return null
-  const [kind = '', encoded = '', ...rest] = url.slice(SCHEME.length).split('/')
+  const scheme = SCHEMES.find((prefix) => url.startsWith(prefix))
+  if (!scheme) return null
+  const [kind = '', encoded = '', ...rest] = url.slice(scheme.length).split('/')
   const id = rest.length === 0 ? decodeID(encoded) : null
   return isKind(kind) && id ? { kind, id } : null
 }

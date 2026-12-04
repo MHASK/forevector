@@ -57,9 +57,15 @@ describe('APP_MENU_SCHEMA', () => {
       'theme-light',
       'theme-dark',
       'theme-auto',
+      // Forevector: View › Interface scale, in the desktop app.
+      'interface-scale-reset',
+      'interface-scale-larger',
+      'interface-scale-smaller',
       'snap-geometry',
       'snap-objects',
       'snap-pixel-grid',
+      'zoom-into-selection',
+      'nudge-amount',
       'help-docs',
       'help-shortcuts',
       'help-whats-new',
@@ -118,6 +124,12 @@ describe('APP_MENU_SCHEMA', () => {
       help?.items.find((entry) => 'id' in entry && entry.id === 'check-updates')
     ).toMatchObject({
       feature: 'self-update'
+    })
+    // Forevector: only while the build names a community to link (`COMMUNITY_URL`).
+    expect(
+      help?.items.find((entry) => 'id' in entry && entry.id === 'help-community')
+    ).toMatchObject({
+      feature: 'community'
     })
   })
 

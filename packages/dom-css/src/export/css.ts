@@ -2,6 +2,7 @@ import type {
   ColorProfile,
   Effect,
   Fill,
+  LayerFilter,
   SceneNode,
   Stroke,
   TextLength
@@ -9,7 +10,7 @@ import type {
 import { colorToCSS, colorToHex, colorToProfileCSS } from '@open-pencil/scene-graph/color'
 import { blurSigma } from '@open-pencil/scene-graph/geometry'
 import { gradientPoint } from '@open-pencil/scene-graph/gradient'
-import { isDrawnPaint } from '@open-pencil/scene-graph/paints'
+import { isDrawnPaint, layerFiltersToCSS } from '@open-pencil/scene-graph/paints'
 import type { Color } from '@open-pencil/scene-graph/primitives'
 
 import type { DesignStyleDeclaration } from '../types'
@@ -214,6 +215,19 @@ export function textEffectsToCSS(
   return style
 }
 
+/**
+ * Forevector: a layer's CSS-style filters, each as its CSS function, after its layer blur in one
+ * `filter`, in the order the canvas runs them.
+ */
+export function addLayerFiltersCSS(
+  style: DesignStyleDeclaration,
+  filters: readonly LayerFilter[]
+): void {
+  const value = layerFiltersToCSS(filters)
+  if (!value) return
+  style.filter = Object.hasOwn(style, 'filter') ? `${style.filter} ${value}` : value
+}
+
 /** A line height as CSS writes it: a percent as the unitless multiple that follows the font size. */
 export function lineHeightToCSS(length: TextLength): string {
   return length.unit === 'PIXELS' ? `${length.value}px` : String(length.value / 100)
@@ -272,8 +286,14 @@ function gradientStopsCSS(
     .join(', ')
 }
 
-/** A P3 gradient blends in its own components, as the canvas does; CSS would blend in Oklab. */
-function interpolation(profile: ColorProfile): string {
+/**
+ * The space a gradient blends in. A P3 gradient blends in its own components, as the canvas does;
+ * CSS would blend in Oklab. Forevector: one set to OKLab or OKLCH says so, as CSS can blend in
+ * either; OKLCH takes the shorter way round the hue wheel, as the canvas does.
+ */
+function interpolation(fill: Fill, profile: ColorProfile): string {
+  if (fill.gradientInterpolation === 'OKLAB') return ' in oklab'
+  if (fill.gradientInterpolation === 'OKLCH') return ' in oklch'
   return profile === 'display-p3' ? ' in display-p3' : ''
 }
 
@@ -329,7 +349,7 @@ export function gradientToCSS(
   if (fill.type === 'GRADIENT_LINEAR') {
     const angle = gradientAngle(fill, width, height)
     const stops = gradientStopsCSS(fill, profile, cssLinePosition(fill, width, height, angle))
-    return `linear-gradient(${angle}deg${interpolation(profile)}, ${stops})`
+    return `linear-gradient(${angle}deg${interpolation(fill, profile)}, ${stops})`
   }
   if (fill.type === 'GRADIENT_RADIAL') {
     const right = gradientPoint(t, { x: 1, y: 0.5 })
@@ -337,12 +357,12 @@ export function gradientToCSS(
     const rx = Math.hypot(right.x - center.x, right.y - center.y)
     const ry = Math.hypot(bottom.x - center.x, bottom.y - center.y)
     const shape = `${percent(rx)} ${percent(ry)} at ${percent(center.x)} ${percent(center.y)}`
-    return `radial-gradient(${shape}${interpolation(profile)}, ${gradientStopsCSS(fill, profile)})`
+    return `radial-gradient(${shape}${interpolation(fill, profile)}, ${gradientStopsCSS(fill, profile)})`
   }
   if (fill.type === 'GRADIENT_ANGULAR') {
     const from = gradientAngle(fill, width, height)
     const at = `${percent(center.x)} ${percent(center.y)}`
-    return `conic-gradient(from ${from}deg at ${at}${interpolation(profile)}, ${gradientStopsCSS(fill, profile)})`
+    return `conic-gradient(from ${from}deg at ${at}${interpolation(fill, profile)}, ${gradientStopsCSS(fill, profile)})`
   }
   return undefined
 }

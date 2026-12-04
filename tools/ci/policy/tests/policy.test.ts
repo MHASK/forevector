@@ -30,8 +30,9 @@ const documentation = [
   'tools/AGENTS.md',
   'packages/docs/developers/sdk/api/components/bindable-value.md',
   'packages/docs/public/logo.svg',
-  'skills/open-pencil/SKILL.md',
-  'skills/open-pencil/references/design-authoring.md',
+  // Forevector: the installable skill is `skills/tomadora`.
+  'skills/tomadora/SKILL.md',
+  'skills/tomadora/references/design-authoring.md',
   'openspec/proposal.md'
 ]
 const code = [
@@ -44,7 +45,7 @@ const code = [
   'packages/core/src/AGENTS.md.ts',
   'packages/docs/.vitepress/config.ts',
   'packages/docs/demo.vue',
-  'skills/open-pencil/scripts/create.ts',
+  'skills/tomadora/scripts/create.ts',
   'changes/1095/notes.txt',
   'package.json',
   'bun.lock',

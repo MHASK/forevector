@@ -54,7 +54,8 @@ export default defineConfig([
     name: 'node',
     entry: {
       'runtime-node': './src/runtime/node/index.ts',
-      // The package's commands, `openpencil-cloud` and `openpencil-services`.
+      // The package's commands, `tomadora-cloud` and `tomadora-services`. Forevector: upstream's
+      // `openpencil-cloud` and `openpencil-services` run them too.
       'bin/server': './src/runtime/node/main.ts',
       'bin/services': './src/runtime/node/services/main.ts'
     },

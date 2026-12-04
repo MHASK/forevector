@@ -30,11 +30,22 @@ import SkillDetails from './SkillDetails.vue'
 
 /** Skills as Tool access lists tools: a group per source with its switch, a switch per skill. */
 const ai = useMessages('ai')
+const extensions = useMessages('ai/extensions')
 const common = useMessages('common')
 const settings = useMessages('settings')
 const messages = useSkillMessages()
 const skills = useSkillsSettings()
-const { groups, loading, uploading, uploadFailure, selected, detailOpen } = skills
+const {
+  groups,
+  loading,
+  uploading,
+  uploadFailure,
+  selected,
+  detailOpen,
+  team,
+  sharing,
+  shareResult
+} = skills
 const search = ref('')
 const show = ref<CapabilityFilter>('all')
 const expanded = ref<Record<string, boolean>>({})
@@ -66,9 +77,18 @@ fileDialog.onChange((files) => {
 
 const SOURCE_TITLES: Record<SkillSourceID, () => string> = {
   openpencil: () => ai.value.skillsUploadedSource,
+  team: () => extensions.value.teamSource,
   project: () => ai.value.skillsProjectSource,
   agents: () => ai.value.skillsAgentsSource,
-  claude: () => ai.value.skillsClaudeSource
+  claude: () => ai.value.skillsClaudeSource,
+  codex: () => extensions.value.codexSource,
+  cursor: () => extensions.value.cursorSource,
+  tomadora: () => extensions.value.builtinSource
+}
+
+function emptyLabel(group: SkillSourceGroup): string {
+  if (group.source === 'team') return extensions.value.teamEmpty
+  return group.folder ? ai.value.skillsNoneInFolder : ai.value.skillsNoUploads
 }
 
 function matches(skill: Skill, query: string): boolean {
@@ -100,7 +120,7 @@ const listGroups = computed<CapabilityGroup[]>(() => {
         ...(entry.untrusted && { note: ai.value.skillsNotTrusted }),
         ...(entry.shadowed && { note: ai.value.skillsNotUsed })
       })),
-    ...(!query && { empty: group.folder ? ai.value.skillsNoneInFolder : ai.value.skillsNoUploads })
+    ...(!query && { empty: emptyLabel(group) })
   }))
   return filterCapabilities(all, show.value)
 })
@@ -181,6 +201,11 @@ async function remove() {
       <SkillDetails
         v-if="selected"
         :entry="selected"
+        :team="team"
+        :sharing="sharing"
+        :share-result="shareResult"
+        @share="skills.share(selected.skill)"
+        @unshare="skills.unshare(selected.skill)"
         @done="skills.close"
         @remove="deleteOpen = true"
         @set-enabled="skills.setSkillEnabled(selected.skill, $event)"

@@ -39,3 +39,29 @@ test('get_node includes component properties and layer references', async () => 
     ]
   })
 })
+
+// Forevector: an agent tells a styled layer from one with the same values typed in.
+test('get_node reports the styles a layer uses, by ID', async () => {
+  const graph = new SceneGraph()
+  const figma = new FigmaAPI(graph)
+  const frame = graph.createNode('FRAME', figma.currentPageId, {
+    name: 'Card',
+    fillStyleId: 'S:fill',
+    effectStyleId: 'S:shadow',
+    gridStyleId: 'S:columns'
+  })
+  const label = graph.createNode('TEXT', frame.id, {
+    name: 'Title',
+    text: 'Hi',
+    textStyleId: 'S:heading'
+  })
+
+  const result = await getNodeTool().execute(figma, { id: frame.id })
+  expect(result).toMatchObject({
+    fillStyleId: 'S:fill',
+    effectStyleId: 'S:shadow',
+    gridStyleId: 'S:columns',
+    children: [{ id: label.id, textStyleId: 'S:heading' }]
+  })
+  expect(result).not.toHaveProperty('strokeStyleId')
+})

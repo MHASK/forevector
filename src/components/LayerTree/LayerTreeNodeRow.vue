@@ -11,8 +11,10 @@ import {
   showsLayerIssueMark,
   type LayerIssueMark as LayerIssueMarkData
 } from '@/app/editor/design-check/layers'
-import { fvMessages } from '@/app/forevector/messages'
+import { layerShownName, layerTextWords } from '@/app/forevector/layer-names'
 import LayerIssueMark from '@/components/design-check/LayerIssueMark.vue'
+// Forevector: who is editing inside a frame, after its name.
+import LayerEditingMark from '@/components/forevector/layers/LayerEditingMark.vue'
 import { COMPONENT_TYPES, nodeIcon } from '@/components/icons'
 import Tip from '@/components/ui/overlay/Tip.vue'
 import { pane } from '@/theme/forevector/left-pane'
@@ -76,15 +78,12 @@ const fullBadgeFits = useFullModeBadgeFitsBesideName(
  * them; a layer still named after its words reads "Text" before them.
  */
 const textWords = computed(() => {
-  if (node.type !== 'TEXT') return ''
   void store.state.sceneVersion
-  return (store.graph.getNode(node.id)?.text ?? '').trim().replace(/\s+/g, ' ').slice(0, 200)
+  return layerTextWords(node.type, store.graph.getNode(node.id)?.text)
 })
-const shownName = computed(() => {
-  if (!textWords.value) return node.name
-  const named = store.graph.getNode(node.id)?.autoRename || node.name.trim() === textWords.value
-  return named ? (fvMessages.design.types.TEXT ?? node.name) : node.name
-})
+const shownName = computed(() =>
+  layerShownName(node.name, textWords.value, store.graph.getNode(node.id)?.autoRename)
+)
 const nameCut = useLayerNameCut(nameElement, () => shownName.value)
 
 const showIssue = computed(() => showsLayerIssueMark(issue, expanded))
@@ -146,13 +145,21 @@ function returnPointerFocusToRow(event: FocusEvent) {
 
     <component :is="nodeIcon(node)" data-slot="icon" :class="styles.icon({ class: ui?.icon })" />
     <span ref="label" data-slot="label" :class="styles.label({ class: ui?.label })">
-      <span ref="name" data-slot="name" :data-cut="nameCut || undefined" :class="styles.name()">{{
-        shownName
-      }}</span>
+      <!-- Forevector: a text layer's words give way before its name does, as /canvas's rows. -->
+      <span
+        ref="name"
+        data-slot="name"
+        :data-cut="nameCut || undefined"
+        :class="styles.name({ class: textWords ? 'shrink-0' : undefined })"
+        >{{ shownName }}</span
+      >
       <span v-if="textWords" data-slot="detail" :class="[pane.detail, 'min-w-0 truncate']"
         >“{{ textWords }}”</span
       >
-      <Tip v-if="firstMode" :label="modesLabel" as-child>
+      <!-- Forevector: who is editing inside the frame, in their colours. -->
+      <LayerEditingMark :node-id="node.id" />
+      <!-- Forevector: set up once pointed at, as the row's buttons' tooltips are. -->
+      <Tip v-if="firstMode" lazy :label="modesLabel" as-child>
         <span
           ref="badge"
           tabindex="0"
@@ -201,8 +208,10 @@ function returnPointerFocusToRow(event: FocusEvent) {
       </span>
     </template>
 
+    <!-- Forevector: only the row a drag points at holds an indicator. -->
     <LayerTreeDropIndicator
-      :active="chrome.instructionTargetId === node.id"
+      v-if="chrome.instructionTargetId === node.id"
+      active
       :instruction="chrome.instruction"
       :level="level"
       :indent="chrome.indent"

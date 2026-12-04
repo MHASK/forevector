@@ -33,6 +33,10 @@ import * as workspaceAudit from './migrations/028_workspace_audit'
 // Forevector: canvas projects as a kind of document.
 import * as canvas from './migrations/029_canvas'
 import * as star from './migrations/030_star'
+// Forevector: the server's copy of each project's work space.
+import * as projectSpace from './migrations/031_project_space'
+// Forevector: sharing a file to comment on it.
+import * as commentPermission from './migrations/032_comment_permission'
 import type { CloudDatabase } from './tables'
 
 /**
@@ -73,7 +77,9 @@ const migrations: Record<string, CloudMigration> = {
   '027_workspace_sign_in': workspaceSignIn,
   '028_workspace_audit': workspaceAudit,
   '029_canvas': canvas,
-  '030_star': star
+  '030_star': star,
+  '031_project_space': projectSpace,
+  '032_comment_permission': commentPermission
 }
 
 /** Cloud's migrations, in order. */
@@ -149,7 +155,8 @@ export async function migrateCloudDatabase(
 ): Promise<void> {
   await migrateToLatest(
     new Migrator({ db: database, provider: new CloudMigrationProvider() }),
-    'OpenPencil Cloud database migration failed'
+    // Forevector: the server product's name.
+    'Tomadora Cloud database migration failed'
   )
   if (authMigration) await migrateAuthSchema(database, authMigration)
 }

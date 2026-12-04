@@ -10,7 +10,8 @@ export const cloudPortalMessageDefaults = {
   tryAgain: 'Try again',
 
   welcomeTitle: 'Design together in Tomadora',
-  welcomeDescription: 'Keep your files on this server, share them, and edit them with others live.',
+  welcomeDescription:
+    'Sign in here to find your team and work on files together. Files stay on your devices.',
   useWithoutAccount: 'Use without an account',
   withoutAccountNote: 'Without an account, files stay on this device.',
   openEditor: 'Open editor',

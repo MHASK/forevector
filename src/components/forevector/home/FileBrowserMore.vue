@@ -13,6 +13,7 @@ import { ref } from 'vue'
 import { useMessages } from '@open-pencil/vue/i18n'
 
 import { useJoinRoom } from '@/app/collab/join'
+import { showOpenURLDialog } from '@/app/document/io/url/dialog'
 import { openFileDialog } from '@/app/shell/menu/use'
 import AppButton from '@/components/ui/button/AppButton.vue'
 import AppInput from '@/components/ui/input/AppInput.vue'
@@ -25,8 +26,8 @@ import { fileBrowser } from './ui'
 
 /**
  * Forevector: the header's More pill, as Figma's: what Home offers besides creating, which is
- * importing files into the place Home shows, opening a file, and joining someone's room by its
- * link or ID.
+ * importing files into the place Home shows, opening a file or a web page by its address, and
+ * joining someone's room by its link or ID, a prototype link among them.
  */
 const emit = defineEmits<{ import: [] }>()
 const files = useMessages('files')
@@ -44,7 +45,16 @@ const joinChosen = ref(false)
 const input = ref('')
 const invalid = ref(false)
 
+/** Open from URL was chosen, so its dialog opens once the menu has closed. */
+const urlChosen = ref(false)
+
 function openJoinAfterMenu(event: Event) {
+  if (urlChosen.value) {
+    urlChosen.value = false
+    event.preventDefault()
+    showOpenURLDialog()
+    return
+  }
   if (!joinChosen.value) return
   joinChosen.value = false
   // The field takes focus, rather than the pill the menu would hand it back to.
@@ -95,6 +105,14 @@ function join() {
             >
               <icon-lucide-folder-open :class="menuUI.icon" />
               {{ menu.open }}
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              :class="menuUI.item"
+              data-test-id="home-open-url"
+              @select="urlChosen = true"
+            >
+              <icon-lucide-globe :class="menuUI.icon" />
+              {{ menu.openURL }}
             </DropdownMenuItem>
             <DropdownMenuItem
               :class="menuUI.item"

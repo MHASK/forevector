@@ -1,5 +1,5 @@
 import { createEventHook, createGlobalState } from '@vueuse/core'
-import { computed, ref, watch, type WritableComputedRef } from 'vue'
+import { computed, ref } from 'vue'
 
 import {
   commentAnchor,
@@ -17,25 +17,16 @@ import { useCollabIdentity } from '@/app/collab/identity'
 import { roomForStore } from '@/app/collab/rooms'
 import { useActiveEditorStoreRef } from '@/app/editor/active-store'
 import type { PagePoint } from '@/app/editor/pages/point'
+import { keepCommentImages, type CommentImageDraft } from '@/app/forevector/comments/images'
+import { roleComments } from '@/app/forevector/roles/apply'
 import { setCommentsOnCanvas } from '@/app/settings/preferences/apply'
-import {
-  appPreferences,
-  updateCommentPreferences,
-  type CommentPreferences
-} from '@/app/settings/preferences/store'
+import { appPreferences } from '@/app/settings/preferences/store'
 
 import { commentsKeptElsewhere, followDocumentComments } from './document'
+// Forevector: Paper's list controls and resolve toast; this device's read state.
+import { announceResolved, commentListState } from './list-state'
 import type { MentionPerson } from './mentions/links'
-
-/** A comment preference the list and menus read and change in place. */
-function preference<K extends keyof CommentPreferences>(
-  key: K
-): WritableComputedRef<CommentPreferences[K]> {
-  return computed({
-    get: () => appPreferences.value.comments[key],
-    set: (value) => updateCommentPreferences({ [key]: value })
-  })
-}
+import { followThreadReads } from './read-state'
 
 /**
  * The active document's comments and the comment UI's state, one for the whole app: the canvas
@@ -53,12 +44,10 @@ export const useComments = createGlobalState(() => {
   const draft = ref<PagePoint | null>(null)
   /** Deleting asks first; the confirmation dialog listens for which thread. */
   const deleteRequested = createEventHook<string>()
-  const listQuery = ref('')
+  const { listQuery, listShowResolved, listAuthor, listPage, listSort } = commentListState()
   const showOnCanvas = computed(() => appPreferences.value.comments.showOnCanvas)
-  const listShowResolved = preference('showResolved')
-  const listOnlyPage = preference('onlyPage')
-  const listOnlyMine = preference('onlyMine')
-  const listSort = preference('sort')
+  // Forevector: whether the next card puts the caret in its reply: not from a row (Paper).
+  const focusReplyOnOpen = ref(true)
 
   // Another document is open: nothing from the last one stays open or half-written.
   const documentComments = followDocumentComments(storeRef, () => {
@@ -85,12 +74,23 @@ export const useComments = createGlobalState(() => {
     const store = storeRef.value
     return store ? commentsKeptElsewhere.value.get(store) : undefined
   })
-  const canComment = computed(() => kept.value?.canComment ?? true)
+  const canComment = computed(() => {
+    const store = storeRef.value
+    // Forevector: someone whose room role is to view reads comments and writes none.
+    if (store && !roleComments(roomForStore(store)?.role.value)) return false
+    return kept.value?.canComment ?? true
+  })
+  // Forevector: pictures go with comments the document keeps; a server keeping them takes text.
+  const canAttach = computed(() => canComment.value && !kept.value)
 
-  /** Whether someone else wrote in the thread since this account read it, where a server keeps. */
-  function isUnread(threadId: string): boolean {
-    return kept.value?.unread.has(threadId) ?? false
-  }
+  // Unread where a server keeps the comments; Forevector: elsewhere by this device (read-state).
+  const { isUnread, markUnread } = followThreadReads({
+    store: storeRef,
+    threads,
+    openThreadId: activeThreadId,
+    kept,
+    me: () => me.value.name
+  })
 
   /** Whether this tab may delete the thread, or a reply of it; anything where the file keeps them. */
   function canDelete(threadId: string, replyId?: string): boolean {
@@ -102,14 +102,6 @@ export const useComments = createGlobalState(() => {
     return kept.value?.people() ?? Promise.resolve([])
   }
 
-  // An open thread is read, including what arrives while it is open.
-  watch(
-    () => [activeThreadId.value, kept.value] as const,
-    ([threadId, current]) => {
-      if (threadId && current?.unread.has(threadId)) current.markRead(threadId)
-    }
-  )
-
   function startDraft(at: PagePoint) {
     if (!canComment.value) return
     activeThreadId.value = null
@@ -118,6 +110,7 @@ export const useComments = createGlobalState(() => {
 
   function toggleThread(threadId: string) {
     draft.value = null
+    focusReplyOnOpen.value = true
     activeThreadId.value = activeThreadId.value === threadId ? null : threadId
   }
 
@@ -129,19 +122,22 @@ export const useComments = createGlobalState(() => {
     return open
   }
 
-  function addThread(text: string) {
+  // Forevector: a comment or reply may carry pictures, whose bytes go among the document's images.
+  function addThread(text: string, images: readonly CommentImageDraft[] = []) {
     const place = draft.value
     const body = text.trim()
     const store = documentComments.store()
-    if (!store || !place || !body || !canComment.value) return
+    if (!store || !place || (!body && images.length === 0) || !canComment.value) return
     const thread = createCommentThread(store.graph, {
       pageId: place.pageId,
       at: place,
       author: me.value,
       text: body,
-      now: now()
+      now: now(),
+      images: keepCommentImages(store.graph, images)
     })
     draft.value = null
+    focusReplyOnOpen.value = true
     activeThreadId.value = thread.id
     mutate((current) => [...current, thread])
   }
@@ -153,20 +149,24 @@ export const useComments = createGlobalState(() => {
     update(threadId, (thread) => ({ ...thread, ...commentAnchor(store.graph, thread.pageId, at) }))
   }
 
-  function reply(threadId: string, text: string) {
+  function reply(threadId: string, text: string, images: readonly CommentImageDraft[] = []) {
     const body = text.trim()
-    if (!body || !canComment.value) return
-    const entry = createCommentReply(me.value, body, now())
+    const store = documentComments.store()
+    if (!store || (!body && images.length === 0) || !canComment.value) return
+    const entry = createCommentReply(me.value, body, now(), keepCommentImages(store.graph, images))
     update(threadId, (thread) => replyToCommentThread(thread, entry))
   }
 
+  /** Forevector: resolving closes the thread's card and says so, with Undo (Paper's toast). */
   function setResolved(threadId: string, resolved: boolean) {
     if (!canComment.value) return
     update(threadId, (thread) => resolveCommentThread(thread, resolved, now()))
-    // A resolved thread leaves the canvas unless resolved comments are shown.
-    if (resolved && !listShowResolved.value && activeThreadId.value === threadId) {
-      activeThreadId.value = null
-    }
+    if (!resolved) return
+    if (activeThreadId.value === threadId) activeThreadId.value = null
+    const review = threads.value.some((entry) => entry.id === threadId && entry.review)
+    announceResolved(review, () => {
+      if (canComment.value) update(threadId, (thread) => resolveCommentThread(thread, false, now()))
+    })
   }
 
   /** Ask before deleting; the confirmation dialog answers with `confirmDelete`. */
@@ -185,7 +185,10 @@ export const useComments = createGlobalState(() => {
     update(threadId, (thread) => deleteCommentReply(thread, replyId))
   }
 
-  /** Show a thread: its page, centered on its pin, with its card open. */
+  /**
+   * Show a thread: its page, centered on its pin, with its card open. Forevector: at 100%, the
+   * reply left alone, as Paper opens a row; only this tab's view moves (lead decision 1).
+   */
   async function focusThread(threadId: string) {
     const store = documentComments.store()
     const thread = threads.value.find((entry) => entry.id === threadId)
@@ -194,8 +197,9 @@ export const useComments = createGlobalState(() => {
       await store.switchPage(thread.pageId)
     }
     const { x, y } = pinPosition(thread)
-    store.centerOn(x, y)
+    store.centerOn(x, y, 1)
     draft.value = null
+    focusReplyOnOpen.value = false
     activeThreadId.value = threadId
   }
 
@@ -210,14 +214,17 @@ export const useComments = createGlobalState(() => {
     onDeleteRequested: deleteRequested.on,
     author: computed(() => me.value.name),
     canComment,
+    canAttach,
     isUnread,
+    markUnread,
+    focusReplyOnOpen: computed(() => focusReplyOnOpen.value),
     canDelete,
     mentionable,
     showOnCanvas,
     listQuery,
     listShowResolved,
-    listOnlyPage,
-    listOnlyMine,
+    listAuthor,
+    listPage,
     listSort,
     pinPosition,
     startDraft,

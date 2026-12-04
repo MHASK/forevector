@@ -42,16 +42,31 @@ export interface HitTestFns {
  * the open frame or section under the press. Without a drag it selects that section only when
  * nothing was selected; with a selection it only deselects, as in Figma.
  */
-function startMarquee(cx: number, cy: number, editor: Editor, setDrag: (d: DragState) => void) {
+function startMarquee(
+  cx: number,
+  cy: number,
+  editor: Editor,
+  setDrag: (d: DragState) => void,
+  // Forevector: a Shift marquee adds to the selection, as in Figma.
+  shiftKey = false
+) {
   const selectsSection = editor.state.selectedIds.size === 0
+  const keptIds = shiftKey ? [...editor.state.selectedIds] : undefined
   editor.exitContainers()
-  editor.clearSelection()
+  if (!keptIds) editor.clearSelection()
   const container = editor.graph.hitTestOpenContainer(
     cx,
     cy,
     canvasRootId(editor.graph, editor.state)
   )
-  setDrag({ type: 'marquee', startX: cx, startY: cy, containerId: container?.id, selectsSection })
+  setDrag({
+    type: 'marquee',
+    startX: cx,
+    startY: cy,
+    containerId: container?.id,
+    selectsSection,
+    keptIds
+  })
 }
 
 /**
@@ -157,7 +172,7 @@ function pressLayers(
   const deep = e.metaKey || e.ctrlKey
   const hit = tinySelectionAt(cx, cy, editor) ?? resolveHit(cx, cy, fns, deep)
   if (!hit) {
-    startMarquee(cx, cy, editor, setDrag)
+    startMarquee(cx, cy, editor, setDrag, e.shiftKey)
     return
   }
 

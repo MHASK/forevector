@@ -229,6 +229,8 @@ export interface DragMarquee {
   containerId?: string
   /** Whether a press without a drag selects the section it started in: only from no selection. */
   selectsSection: boolean
+  /** Forevector: the selection Shift kept at the press, which the marquee adds to, as in Figma. */
+  keptIds?: string[]
 }
 
 export interface DragRotate {
@@ -441,5 +443,6 @@ export const TOOL_TO_NODE: Partial<Record<Tool, NodeType>> = {
   POLYGON: 'POLYGON',
   STAR: 'STAR',
   TEXT: 'TEXT',
-  SHAPE_WITH_TEXT: 'SHAPE_WITH_TEXT'
+  SHAPE_WITH_TEXT: 'SHAPE_WITH_TEXT',
+  SLICE: 'SLICE' // Forevector
 }

@@ -106,6 +106,7 @@ export function provideLayerTree(ctx: LayerTreeContext) {
 
 export function useLayerTree(): LayerTreeContext {
   const ctx = inject(LAYER_TREE_KEY)
-  if (!ctx) throw new Error('[open-pencil] useLayerTree() called outside <LayerTreeRoot>')
+  // Forevector: messages carry the rebranded prefix.
+  if (!ctx) throw new Error('[tomadora] useLayerTree() called outside <LayerTreeRoot>')
   return ctx
 }

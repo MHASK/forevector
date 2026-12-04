@@ -10,12 +10,15 @@ import { applySolidStrokeColor, applyStrokePaint } from '@open-pencil/vue/contro
 import { MIXED, useNodeProps } from '@open-pencil/vue/controls/node-props'
 import { useOkHCL } from '@open-pencil/vue/controls/okhcl'
 import { useStrokeControls } from '@open-pencil/vue/controls/stroke'
+import { useMessages } from '@open-pencil/vue/i18n'
 import {
   BindableValueRoot,
   type BindableValueActions
 } from '@open-pencil/vue/primitives/BindableValue'
 
 import FillPicker from '@/components/fill-picker/FillPicker.vue'
+import StyleField from '@/components/forevector/styles/StyleField.vue'
+import StyleHeaderButton from '@/components/forevector/styles/StyleHeaderButton.vue'
 import NumberField from '@/components/inputs/NumberField.vue'
 import PaintField from '@/components/inputs/PaintField.vue'
 import VariableBindingPicker from '@/components/properties/binding/VariableBindingPicker.vue'
@@ -31,20 +34,10 @@ import { useGradientEditing } from '@/components/properties/paint/edit/gradient'
 import { createStrokeOkhclAdapter } from '@/components/properties/paint/okhcl'
 import PaintValue from '@/components/properties/paint/PaintValue.vue'
 import PropertyListRoot from '@/components/properties/PropertyListRoot.vue'
-import { useSharedStylePicker } from '@/components/properties/shared-style/useSharedStylePicker'
 import IconButton from '@/components/ui/button/IconButton.vue'
 import Tip from '@/components/ui/overlay/Tip.vue'
 import PanelSection from '@/components/ui/panel/PanelSection.vue'
 import AppSelect from '@/components/ui/select/AppSelect.vue'
-const {
-  visible: stylesVisible,
-  hasStyle,
-  value: styleValue,
-  options: styleOptions,
-  update: updateStyle
-} = useSharedStylePicker('stroke')
-
-import { useMessages } from '@open-pencil/vue/i18n'
 
 import StrokeSettingsPopover from './StrokeSettingsPopover.vue'
 
@@ -60,7 +53,7 @@ const colorProvider = useColorBindingProvider()
 const okhcl = useOkHCL()
 const gradients = useGradientEditing()
 
-/** Opening a paint's picker shows its gradient handles on the canvas; closing commits the edit. */
+/** Opening the picker of a paint shows its gradient handles on the canvas; closing commits the edit. */
 function onPickerOpenChange(
   nodeIds: readonly string[],
   index: number,
@@ -124,34 +117,71 @@ function onToggleSides(nodes: readonly SceneNode[]) {
   >
     <PanelSection :label="panels.stroke" :empty="!isMixed && items.length === 0">
       <template #actions>
-        <AppSelect
-          v-if="stylesVisible && !hasStyle"
-          :model-value="styleValue"
-          :options="styleOptions"
-          @update:model-value="updateStyle"
-        >
-          <template #trigger>
-            <IconButton :label="panels.strokeStyle" data-property="stroke-style"
-              ><icon-lucide-layout-grid class="size-3.5"
-            /></IconButton>
-          </template>
-        </AppSelect>
+        <!-- Forevector: the style picker makes, edits and manages styles (styles authoring). -->
+        <StyleHeaderButton kind="stroke" :label="panels.strokeStyle" />
+        <!-- Forevector: the measured Outline head carries the stroke settings beside add. -->
+        <StrokeSettingsPopover v-if="isMixed && advancedActive" />
+        <StrokeSettingsPopover
+          v-else-if="advancedActive && items.length > 0"
+          :stroke="items[0]"
+          @patch="actions.patch(0, $event)"
+        />
         <IconButton :label="panels.addStroke" @click="actions.add(strokeCtx.defaultStroke)">
           <icon-lucide-plus class="size-3.5" />
         </IconButton>
       </template>
 
-      <AppSelect
-        v-if="stylesVisible && hasStyle"
-        :model-value="styleValue"
-        :options="styleOptions"
-        :label="panels.strokeStyle"
-        data-property="stroke-style"
-        class="mb-1.5"
-        @update:model-value="updateStyle"
-      />
+      <StyleField kind="stroke" :label="panels.strokeStyle" />
 
-      <p v-if="isMixed" class="text-2xs text-muted">{{ panels.mixedStrokesHelp }}</p>
+      <p v-if="isMixed" class="text-2xs text-gray-2">{{ panels.mixedStrokesHelp }}</p>
+
+      <!-- Forevector: the measured first row, the weight (stacked lines) and the position (a
+      square with its centre dot) side by side, then the sides toggle; the colour rows follow. -->
+      <div
+        v-if="!isMixed && items.length > 0"
+        class="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-center gap-2"
+      >
+        <Tip v-if="!sidesShown" :label="panels.strokeWeight">
+          <NumberField
+            :model-value="items[0]?.weight ?? 1"
+            :aria-label="panels.strokeWeight"
+            :min="0"
+            data-property="stroke-weight"
+            @update:model-value="actions.patch(0, { weight: $event })"
+          >
+            <template #icon>
+              <icon-lucide-menu class="size-3" />
+            </template>
+          </NumberField>
+        </Tip>
+        <AppSelect
+          :class="sidesShown ? 'col-span-2' : undefined"
+          :label="panels.strokeType"
+          :model-value="alignValue"
+          :placeholder="panels.mixed"
+          :options="strokeCtx.alignOptions"
+          data-property="stroke-align"
+          @update:model-value="strokeCtx.updateAlign($event as Stroke['align'])"
+        >
+          <template #leading>
+            <span
+              class="-ms-1.5 flex w-6 shrink-0 items-center justify-center self-stretch text-control-icon"
+            >
+              <icon-lucide-square-dot class="size-3" />
+            </span>
+          </template>
+        </AppSelect>
+        <IconButton
+          v-if="sidesOffered"
+          :label="panels.strokeSides"
+          size="xs"
+          :active="expandedSides"
+          data-property="stroke-sides"
+          @click="onToggleSides(selectedNodes)"
+        >
+          <icon-lucide-layout-grid class="size-3.5" />
+        </IconButton>
+      </div>
 
       <PropertyItemRow
         v-for="(stroke, index) in items"
@@ -243,51 +273,7 @@ function onToggleSides(nodes: readonly SceneNode[]) {
         </BindableValueRoot>
       </PropertyItemRow>
 
-      <div v-if="!isMixed && items.length > 0" class="mt-1 flex items-center gap-1.5">
-        <AppSelect
-          :label="panels.strokeType"
-          :ui="{ trigger: 'w-22 flex-none' }"
-          :model-value="alignValue"
-          :placeholder="panels.mixed"
-          :options="strokeCtx.alignOptions"
-          data-property="stroke-align"
-          @update:model-value="strokeCtx.updateAlign($event as Stroke['align'])"
-        />
-        <Tip :label="panels.strokeWeight">
-          <NumberField
-            v-if="!sidesShown"
-            class="flex-1"
-            icon="W"
-            :model-value="items[0]?.weight ?? 1"
-            :min="0"
-            data-property="stroke-weight"
-            @update:model-value="actions.patch(0, { weight: $event })"
-          />
-        </Tip>
-        <StrokeSettingsPopover
-          v-if="advancedActive"
-          :stroke="items[0]"
-          @patch="actions.patch(0, $event)"
-        />
-        <IconButton
-          v-if="sidesOffered"
-          :label="panels.strokeSides"
-          size="xs"
-          class="size-6.5 shrink-0"
-          :active="expandedSides"
-          data-property="stroke-sides"
-          @click="onToggleSides(selectedNodes)"
-        >
-          <icon-lucide-layout-grid class="size-3.5" />
-        </IconButton>
-      </div>
-
-      <StrokeSettingsPopover v-if="isMixed && advancedActive" />
-
-      <div
-        v-if="!isMixed && items.length > 0 && sidesShown"
-        class="mt-1.5 grid grid-cols-2 gap-1.5"
-      >
+      <div v-if="!isMixed && items.length > 0 && sidesShown" class="grid grid-cols-2 gap-2">
         <NumberField
           v-for="side in strokeCtx.borderSides"
           :key="side"

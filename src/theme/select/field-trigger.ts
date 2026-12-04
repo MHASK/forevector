@@ -1,22 +1,23 @@
 import { focusStyles } from '@open-pencil/theme'
 
 /**
- * The menu button at the end of a field. It is the same 20px box as the variable button beside it,
- * so a field's trailing controls sit on one rhythm and share hover and open states. A tint of the
- * text colour marks hover and open, because the hover token is darker than a field in the dark theme.
+ * The menu button at the end of a field. It is the same 20px cell as the variable button beside it,
+ * so a field's trailing controls sit on one rhythm and share hover and open states. Forevector: the
+ * measured chevron cell, 20 wide and the field's full 24 tall, its 8px chevron in gray-2 that turns
+ * gray-1 under the pointer or while its menu is open; no fill of its own.
  */
 const selectFieldTriggerTheme = {
   slots: {
     root: [
-      'flex h-5 shrink-0 cursor-pointer items-center justify-center gap-0.5 rounded-sm border border-transparent bg-transparent text-3xs text-muted hover:bg-surface/10 hover:text-surface focus:text-surface data-[state=open]:bg-surface/10 data-[state=open]:text-surface',
+      'flex h-6 shrink-0 cursor-pointer items-center justify-center gap-0.5 rounded-md border-0 bg-transparent text-xs text-gray-2 hover:text-gray-1 focus:text-gray-1 data-[state=open]:text-gray-1',
       focusStyles.ring
     ],
-    chevron: 'size-3 shrink-0'
+    chevron: 'h-4 w-4 shrink-0'
   },
   variants: {
     /** A trigger that names the chosen mode, such as Hug, grows to fit it. */
     labelled: {
-      true: { root: 'px-0.75' },
+      true: { root: 'ps-1 pe-0.5' },
       false: { root: 'w-5' }
     }
   }

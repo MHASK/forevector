@@ -5,7 +5,8 @@
  * the panels, and under it where the file lives and whether it is saved, in plain text. The rail
  * has no main menu, so the name's menu carries the app's other menus as submenus, and the
  * document's own settings Figma keeps under File: its color profile and compression, and the
- * statuses its layers take.
+ * statuses its layers take. Forevector: a new version waiting is one line at its foot, which
+ * takes it; the update never opens a window or a toast on its own.
  */
 import { templateRef } from '@vueuse/core'
 import { basename, dirname } from 'pathe'
@@ -34,7 +35,15 @@ import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
 import { useCloudDocumentStatus } from '@/app/cloud/documents/status'
 import { useEditorStore } from '@/app/editor/active-store'
 import { openStatusesDialog } from '@/app/editor/statuses/dialog'
+import { gitFolderOf, isGitBinding } from '@/app/forevector/git/binding'
+import { gitFolderOfKey } from '@/app/forevector/git/versions'
 import { fvMessages as t } from '@/app/forevector/messages'
+import { teamFilePlace } from '@/app/forevector/team-files/place'
+import { takeUpdate, updateReady } from '@/app/forevector/updates'
+import { diskPathOf } from '@/app/forevector/versions/agents/branch-target'
+import { branchShownIn } from '@/app/forevector/versions/app/tabs'
+import { branchesOf } from '@/app/forevector/versions/model'
+import { useWorkStore } from '@/app/forevector/work/use'
 import { useAppMenu } from '@/app/shell/menu/app-menu'
 import { useDocumentNameRename } from '@/app/shell/menu/document-name'
 import { runMenuAction } from '@/app/shell/menu/entry'
@@ -44,9 +53,14 @@ import IconButton from '@/components/ui/button/IconButton.vue'
 import AppDropdownMenuRoot from '@/components/ui/menu/AppDropdownMenuRoot.vue'
 import { useMenuUI } from '@/components/ui/menu/menu'
 import MenuScrollArea from '@/components/ui/menu/MenuScrollArea.vue'
+import Tip from '@/components/ui/overlay/Tip.vue'
+import { sidebar } from '@/theme/forevector/left-pane'
 
 import FileColorProfileDialog from './design/FileColorProfileDialog.vue'
+import GitPlace from './git/GitPlace.vue'
 import MainMenuEntries from './MainMenuEntries.vue'
+import BranchMenu from './versions/branches/BranchMenu.vue'
+import BranchSaveStatus from './versions/branches/BranchSaveStatus.vue'
 
 const store = useEditorStore()
 const panels = useMessages('panels')
@@ -111,13 +125,36 @@ function changeProfile(mode: 'assign' | 'convert') {
   pendingProfile.value = null
 }
 
-// Where the file lives: its team space, the folder it was saved in, or the drafts.
+// Where the file lives: its team space, the folder it was saved in, or the drafts. A branch's tab
+// keeps no file of its own: it names the folder of main's file, which it reaches by merge.
 const cloud = useCloudDocumentStatus(() => store.getStorageBinding())
+const work = useWorkStore()
+const mainFile = computed(() => {
+  const shown = branchShownIn(store)
+  const branch = shown ? branchesOf(work.snapshot.value).get(shown) : undefined
+  return branch ? (diskPathOf(branch.fileKey) ?? gitFolderOfKey(branch.fileKey)) : null
+})
+// Where a team file lives, said plainly: on members' devices, or also on the team server.
+const teamFiles = useMessages('work/team-files')
+const where = computed(() => {
+  switch (teamFilePlace(store)) {
+    case 'devices':
+      return teamFiles.value.onMembersDevices
+    case 'server':
+      return teamFiles.value.alsoOnServer
+    case 'kept':
+      return teamFiles.value.keptOnServer
+    default:
+      return null
+  }
+})
 const location = computed(() => {
   void store.state.documentName
   const team = cloud.location.value
   if (team) return team.workspace ?? team.host
-  const path = store.getDocumentFilePath()
+  const binding = store.getStorageBinding()
+  const gitFolder = isGitBinding(binding) ? gitFolderOf(binding) : null
+  const path = store.getDocumentFilePath() ?? gitFolder ?? mainFile.value
   return path ? basename(dirname(path)) : t.drafts
 })
 const saveLabel = computed(() => {
@@ -144,13 +181,17 @@ const saveLabel = computed(() => {
 </script>
 
 <template>
-  <header data-test-id="fv-file-header" class="shrink-0 border-b border-border px-2 pt-3 pb-2.5">
-    <div class="flex h-6 min-w-0 items-center gap-1">
+  <!--
+    Forevector: the measured pane head (theme/forevector/left-pane.ts): the file name and the 24px
+    sidebar toggle in a 40px row, the file location and save state under them, a separator below.
+  -->
+  <header data-test-id="fv-file-header" class="shrink-0 border-b border-border pb-1.5">
+    <div :class="sidebar.header">
       <input
         v-if="editingName"
         ref="nameInput"
         data-test-id="app-document-name-input"
-        class="min-w-0 flex-1 rounded-[0.3125rem] border border-panel-focus bg-input px-1.5 py-0.5 text-[0.8125rem] font-semibold text-surface outline-none"
+        :class="sidebar.headerInput"
         :value="store.state.documentName"
         @blur="commitRename($event)"
         @keydown="rename.onKeydown"
@@ -158,11 +199,11 @@ const saveLabel = computed(() => {
       <AppDropdownMenuRoot v-else>
         <DropdownMenuTrigger
           data-test-id="app-document-name"
-          class="flex min-w-0 cursor-default items-center gap-1 rounded-[0.3125rem] px-1.5 py-0.5 text-[0.8125rem] leading-5 font-semibold text-surface outline-none hover:bg-hover data-[state=open]:bg-hover"
+          :class="sidebar.headerName"
           @dblclick="startRename"
         >
           <span class="truncate">{{ store.state.documentName }}</span>
-          <icon-lucide-chevron-down class="size-3 shrink-0 text-muted" />
+          <icon-lucide-chevron-down :class="sidebar.headerChevron" />
         </DropdownMenuTrigger>
         <DropdownMenuPortal>
           <DropdownMenuContent
@@ -269,6 +310,16 @@ const saveLabel = computed(() => {
                   </DropdownMenuSubContent>
                 </DropdownMenuPortal>
               </DropdownMenuSub>
+              <template v-if="updateReady">
+                <DropdownMenuSeparator :class="menuCls.separator" />
+                <DropdownMenuItem
+                  data-test-id="fv-file-update"
+                  :class="menuCls.item"
+                  @select="chosen = takeUpdate"
+                >
+                  <span class="flex-1">{{ updateReady.label }}</span>
+                </DropdownMenuItem>
+              </template>
             </MenuScrollArea>
           </DropdownMenuContent>
         </DropdownMenuPortal>
@@ -278,18 +329,26 @@ const saveLabel = computed(() => {
       <IconButton
         :label="`${t.hideUI} (${appMenuShortcutLabel('toggle-ui')})`"
         data-test-id="app-toggle-ui"
+        size="xs"
         @click="store.state.showUI = !store.state.showUI"
       >
         <icon-lucide-panel-left data-direction="reading" class="size-4" />
       </IconButton>
     </div>
-    <div
-      data-test-id="fv-file-location"
-      class="flex h-5 min-w-0 items-center gap-1.5 px-1.5 text-2xs text-muted"
-    >
+    <div data-test-id="fv-file-location" :class="sidebar.headerDetail">
       <span class="truncate">{{ location }}</span>
+      <!-- Forevector: the file's branch menu (versions), main or the branch this tab shows. -->
+      <BranchMenu />
       <span class="shrink-0">{{ saveLabel }}</span>
     </div>
+    <div v-if="where" data-test-id="fv-file-where" :class="sidebar.headerDetail">
+      <Tip :label="where" lazy as-child>
+        <span class="truncate">{{ where }}</span>
+      </Tip>
+    </div>
+    <!-- Forevector: a file in a git folder: its repository and branch, quietly (app/forevector/git). -->
+    <GitPlace />
+    <BranchSaveStatus />
     <FileColorProfileDialog
       :profile-name="pendingName"
       @choose="changeProfile"

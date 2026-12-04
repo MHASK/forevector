@@ -3,12 +3,15 @@ import { PopoverContent, PopoverPortal, PopoverTrigger } from 'reka-ui'
 
 import type { BlendMode } from '@open-pencil/scene-graph'
 import { POINT_COUNT_RANGE } from '@open-pencil/scene-graph/polygon'
-import { MIXED } from '@open-pencil/vue/controls/node-props'
+import { MIXED, useNodeProps } from '@open-pencil/vue/controls/node-props'
 import { useVariableModes } from '@open-pencil/vue/controls/variable-modes'
 import { useMessages } from '@open-pencil/vue/i18n'
+import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
 import { AppearanceControlsRoot } from '@open-pencil/vue/primitives/AppearanceControls'
 
-import { fvMessages } from '@/app/forevector/messages'
+import { offersPassThrough, shownSelectionBlendMode } from '@/app/forevector/design/blend-display'
+import NumberPresetMenu from '@/components/forevector/design/NumberPresetMenu.vue'
+import ValueSlider from '@/components/forevector/design/ValueSlider.vue'
 import NumberField from '@/components/inputs/NumberField.vue'
 import { useBlendModeGroups } from '@/components/properties/blend-mode/use'
 import VariableNumberField from '@/components/properties/VariableNumberField.vue'
@@ -30,15 +33,34 @@ const variableModes = useVariableModes()
 const popover = usePopoverUI({ content: 'p-2' })
 type BlendModeSelectValue = BlendMode | 'MIXED'
 
-const baseBlendModeGroups = useBlendModeGroups(true)
+const groupsWithPassThrough = useBlendModeGroups(true)
+const groupsWithoutPassThrough = useBlendModeGroups(false)
+const { nodes } = useNodeProps()
+const shownBlend = useSceneComputed(() => shownSelectionBlendMode(nodes.value))
+const passThroughOffered = useSceneComputed(() => offersPassThrough(nodes.value))
 
-function blendModeGroups(value: BlendMode | typeof MIXED) {
-  return value === MIXED
-    ? [
-        { options: [{ value: 'MIXED' as const, label: panels.value.mixed }] },
-        ...baseBlendModeGroups.value
-      ]
-    : baseBlendModeGroups.value
+function radiusSliderMax(node: { width: number; height: number } | null, multi: boolean) {
+  if (!node || multi) return 100
+  return Math.max(1, Math.round(Math.min(node.width, node.height) / 2))
+}
+
+const RADIUS_PRESETS = [0, 2, 4, 6, 8, 12, 16, 24, 32] as const
+
+function setRadius(
+  radius: { updateUniformRadius: (value: number) => void; commitUniformRadius: () => void },
+  value: number
+) {
+  radius.updateUniformRadius(value)
+  radius.commitUniformRadius()
+}
+
+function blendModeGroups(value: BlendMode | null) {
+  const base = passThroughOffered.value
+    ? groupsWithPassThrough.value
+    : groupsWithoutPassThrough.value
+  return value === null
+    ? [{ options: [{ value: 'MIXED' as const, label: panels.value.mixed }] }, ...base]
+    : base
 }
 </script>
 
@@ -60,131 +82,94 @@ function blendModeGroups(value: BlendMode | typeof MIXED) {
       cornerRadiusBindingPaths,
       cornerSmoothingPercent,
       opacityPercent,
-      blendModeValue,
       visibilityState,
       actions
     }"
   >
-    <!-- Forevector: Figma UI3's Appearance: the eye and the layer's blend mode in the header, then
-    one row of Opacity and Corner radius with the independent corners button. The four corners
-    open under it, corner smoothing behind the button that ends them. -->
-    <PanelSection v-if="active" :label="panels.appearance">
-      <template #actions>
-        <VisibilityControl
-          :node-id="node && !isMulti ? node.id : undefined"
-          :visibility="visibilityState"
-          @toggle="actions.toggleVisibility"
-        />
-        <AppSelect
-          :model-value="blendModeValue === MIXED ? 'MIXED' : blendModeValue"
-          :label="panels.blendMode"
-          :groups="blendModeGroups(blendModeValue)"
-          @update:model-value="
-            (value: BlendModeSelectValue) => value !== 'MIXED' && actions.setBlendMode(value)
-          "
+    <!-- Forevector: Radius and Blending as the measured panel has them, two sections in place of
+    Appearance. Radius holds the slider (up to half the shorter side) beside its 80px field, the
+    independent corners toggle in its head, the four corners under it with corner smoothing behind
+    the button that ends them, and a polygon's points and a star's ratio. Blending holds opacity
+    beside the blend mode select, the eye in its head, the visibility bindings and the variable
+    modes. The select names a shape's or text's stored Pass through as Normal and offers Pass
+    through only for layers that hold others, as Figma does (`blend-display`). -->
+    <PanelSection
+      v-if="active && (hasCornerRadius || hasPointCount)"
+      :label="panels.radius"
+      data-test-id="radius-section"
+    >
+      <template v-if="hasCornerRadius && (splitsCorners || showIndependentCorners)" #actions>
+        <IconButton
+          :label="panels.independentCornerRadii"
+          size="xs"
+          :active="showIndependentCorners"
+          :disabled="cornerRadiusDisabled && !showIndependentCorners"
+          @click="actions.toggleIndependentCorners"
         >
-          <template #trigger>
-            <IconButton
-              :label="panels.blendMode"
-              data-test-id="appearance-blend-mode"
-              :active="blendModeValue !== 'PASS_THROUGH' && blendModeValue !== 'NORMAL'"
-            >
-              <icon-lucide-droplet class="size-3.5" />
-            </IconButton>
-          </template>
-        </AppSelect>
+          <icon-lucide-scan class="size-3.5" />
+        </IconButton>
       </template>
-      <PropertyBoundField field="VISIBLE" />
-      <VariableBoundRow
-        v-if="node && !isMulti"
-        :node-id="node.id"
-        field="VISIBLE"
-        :label="panels.layerVisibility"
-      />
-
-      <PanelGrid :columns="2">
-        <PanelFieldGroup :label="panels.opacity">
-          <VariableNumberField
-            v-if="node && !isMulti"
-            suffix="%"
-            :aria-label="panels.opacity"
-            :model-value="opacityPercent"
-            :min="0"
-            :max="100"
-            :node-id="node.id"
-            binding-path="opacity"
-            @update:model-value="actions.updateProp('opacity', $event / 100)"
-            @commit="(v: number, p: number) => actions.commitProp('opacity', v / 100, p / 100)"
-          >
-            <template #icon>
-              <icon-lucide-blend class="size-3" />
-            </template>
-          </VariableNumberField>
-          <NumberField
-            v-else
-            suffix="%"
-            data-property="opacity"
-            :aria-label="panels.opacity"
-            :model-value="opacityPercent"
-            :min="0"
-            :max="100"
-            @update:model-value="actions.updateProp('opacity', $event / 100)"
-            @commit="(v: number, p: number) => actions.commitProp('opacity', v / 100, p / 100)"
-          >
-            <template #icon>
-              <icon-lucide-blend class="size-3" />
-            </template>
-          </NumberField>
-        </PanelFieldGroup>
-
-        <PanelFieldGroup v-if="hasCornerRadius" :label="fvMessages.design.cornerRadius">
-          <VariableNumberField
-            v-if="node && !isMulti"
-            :aria-label="panels.radius"
-            :model-value="cornerRadiusValue"
-            :min="0"
-            :node-id="node.id"
-            binding-path="cornerRadius"
-            :binding-paths="cornerRadiusBindingPaths"
-            @update:model-value="actions.updateUniformRadius"
-            @commit="actions.commitUniformRadius"
-          >
-            <template #icon>
-              <icon-lucide-square-round-corner class="size-3" />
-            </template>
-          </VariableNumberField>
-          <NumberField
-            v-else
-            data-property="cornerRadius"
-            :aria-label="panels.radius"
-            :model-value="cornerRadiusValue"
-            :disabled="cornerRadiusDisabled"
-            :min="0"
-            @update:model-value="actions.updateUniformRadius"
-            @commit="actions.commitUniformRadius"
-          >
-            <template #icon>
-              <icon-lucide-square-round-corner class="size-3" />
-            </template>
-          </NumberField>
-        </PanelFieldGroup>
-        <template v-if="hasCornerRadius && (splitsCorners || showIndependentCorners)" #actions>
-          <IconButton
-            :label="panels.independentCornerRadii"
-            size="xs"
-            :active="showIndependentCorners"
-            :disabled="cornerRadiusDisabled && !showIndependentCorners"
-            @click="actions.toggleIndependentCorners"
-          >
-            <icon-lucide-scan class="size-3.5" />
-          </IconButton>
-        </template>
-      </PanelGrid>
+      <div
+        v-if="hasCornerRadius"
+        class="grid grid-cols-[minmax(0,1fr)_5rem] items-center gap-2"
+        data-slot="radius-row"
+      >
+        <ValueSlider
+          :value="cornerRadiusValue === MIXED ? null : cornerRadiusValue"
+          :max="radiusSliderMax(node, isMulti)"
+          :label="panels.radius"
+          :disabled="cornerRadiusDisabled"
+          @update="actions.updateUniformRadius"
+          @commit="actions.commitUniformRadius"
+        />
+        <VariableNumberField
+          v-if="node && !isMulti"
+          :aria-label="panels.radius"
+          :model-value="cornerRadiusValue"
+          :min="0"
+          :node-id="node.id"
+          binding-path="cornerRadius"
+          :binding-paths="cornerRadiusBindingPaths"
+          @update:model-value="actions.updateUniformRadius"
+          @commit="actions.commitUniformRadius"
+        >
+          <template #icon>
+            <icon-lucide-square-round-corner class="size-3" />
+          </template>
+          <template v-if="!cornerRadiusDisabled" #menu>
+            <NumberPresetMenu
+              :label="panels.radius"
+              :values="RADIUS_PRESETS"
+              @select="setRadius(actions, $event)"
+            />
+          </template>
+        </VariableNumberField>
+        <NumberField
+          v-else
+          data-property="cornerRadius"
+          :aria-label="panels.radius"
+          :model-value="cornerRadiusValue"
+          :disabled="cornerRadiusDisabled"
+          :min="0"
+          @update:model-value="actions.updateUniformRadius"
+          @commit="actions.commitUniformRadius"
+        >
+          <template #icon>
+            <icon-lucide-square-round-corner class="size-3" />
+          </template>
+          <template v-if="!cornerRadiusDisabled" #suffix>
+            <NumberPresetMenu
+              :label="panels.radius"
+              :values="RADIUS_PRESETS"
+              @select="setRadius(actions, $event)"
+            />
+          </template>
+        </NumberField>
+      </div>
 
       <PanelGrid
         v-if="hasCornerRadius && showIndependentCorners && !isMulti && node"
         :columns="2"
-        class="mt-2"
         data-corner-grid
       >
         <VariableNumberField
@@ -261,7 +246,7 @@ function blendModeGroups(value: BlendMode | typeof MIXED) {
         </template>
       </PanelGrid>
 
-      <PanelGrid v-if="hasPointCount" :columns="2" class="mt-1">
+      <PanelGrid v-if="hasPointCount" :columns="2">
         <PanelFieldGroup :label="panels.pointCount">
           <NumberField
             :model-value="pointCount"
@@ -296,6 +281,74 @@ function blendModeGroups(value: BlendMode | typeof MIXED) {
             </template>
           </NumberField>
         </PanelFieldGroup>
+      </PanelGrid>
+    </PanelSection>
+
+    <PanelSection v-if="active" :label="panels.blending" data-test-id="blending-section">
+      <template #actions>
+        <VisibilityControl
+          :node-id="node && !isMulti ? node.id : undefined"
+          :visibility="visibilityState"
+          @toggle="actions.toggleVisibility"
+        />
+      </template>
+      <PropertyBoundField field="VISIBLE" />
+      <VariableBoundRow
+        v-if="node && !isMulti"
+        :node-id="node.id"
+        field="VISIBLE"
+        :label="panels.layerVisibility"
+      />
+
+      <PanelGrid :columns="2">
+        <VariableNumberField
+          v-if="node && !isMulti"
+          suffix="%"
+          :aria-label="panels.opacity"
+          :model-value="opacityPercent"
+          :min="0"
+          :max="100"
+          :node-id="node.id"
+          binding-path="opacity"
+          @update:model-value="actions.updateProp('opacity', $event / 100)"
+          @commit="(v: number, p: number) => actions.commitProp('opacity', v / 100, p / 100)"
+        >
+          <template #icon>
+            <icon-lucide-grip class="size-3" />
+          </template>
+        </VariableNumberField>
+        <NumberField
+          v-else
+          suffix="%"
+          data-property="opacity"
+          :aria-label="panels.opacity"
+          :model-value="opacityPercent"
+          :min="0"
+          :max="100"
+          @update:model-value="actions.updateProp('opacity', $event / 100)"
+          @commit="(v: number, p: number) => actions.commitProp('opacity', v / 100, p / 100)"
+        >
+          <template #icon>
+            <icon-lucide-grip class="size-3" />
+          </template>
+        </NumberField>
+        <AppSelect
+          :model-value="shownBlend ?? 'MIXED'"
+          :label="panels.blendMode"
+          :groups="blendModeGroups(shownBlend)"
+          data-test-id="appearance-blend-mode"
+          @update:model-value="
+            (value: BlendModeSelectValue) => value !== 'MIXED' && actions.setBlendMode(value)
+          "
+        >
+          <template #leading>
+            <span
+              class="-ms-1.5 flex w-6 shrink-0 items-center justify-center self-stretch text-control-icon"
+            >
+              <icon-lucide-droplet class="size-3" />
+            </span>
+          </template>
+        </AppSelect>
       </PanelGrid>
 
       <VariableModeRows :choices="variableModes.choices.value" @set="variableModes.setMode" />

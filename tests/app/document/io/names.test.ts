@@ -3,7 +3,8 @@ import { describe, expect, test } from 'bun:test'
 import {
   documentNameFromFigPath,
   downloadNameFromPath,
-  figDownloadName
+  figDownloadName,
+  saveAsFileName
 } from '@/app/document/io/names'
 
 describe('document names from paths', () => {
@@ -22,5 +23,18 @@ describe('document names from paths', () => {
     expect(figDownloadName('Landing.fig', 'fig')).toBe('Landing.fig')
     expect(figDownloadName('Landing.pen', 'pen')).toBe('Landing.fig')
     expect(figDownloadName('Landing', 'html')).toBe('Landing.fig')
+  })
+})
+
+// Forevector: Save As offers the document's own name.
+describe('Save As names', () => {
+  test('offer the document’s name, under its kind’s extension', () => {
+    expect(saveAsFileName('Coffee roaster', 'design')).toBe('Coffee roaster.fig')
+    expect(saveAsFileName('Pitch', 'slides')).toBe('Pitch.deck')
+  })
+
+  test('turn what a file name cannot hold into a dash, and fall back to Untitled', () => {
+    expect(saveAsFileName('Q3/Q4: plan', 'design')).toBe('Q3-Q4- plan.fig')
+    expect(saveAsFileName('  ', 'board')).toBe('Untitled.jam')
   })
 })

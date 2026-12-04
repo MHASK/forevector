@@ -7,7 +7,7 @@ const peerStateSchema = v.object({
     roomId: v.string(),
     documentId: v.pipe(v.string(), v.uuid()),
     roomEpoch: v.pipe(v.number(), v.integer(), v.minValue(0)),
-    permission: v.picklist(['view', 'edit']),
+    permission: v.picklist(['view', 'comment', 'edit']),
     principal: collaborationPrincipalSchema,
     expiresAt: v.number()
   }),

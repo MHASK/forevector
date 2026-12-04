@@ -25,7 +25,7 @@ describe('comment mentions', () => {
     const text = '@Sam and @Sam, not @Ana'
     const picked = [at(text, sam), at(text, otherSam, 5)]
     expect(await linkMentions(text, picked)).toBe(
-      '[@Sam](openpencil://person/acc-sam) and [@Sam](openpencil://person/acc-sam-2), not @Ana'
+      '[@Sam](tomadora://person/acc-sam) and [@Sam](tomadora://person/acc-sam-2), not @Ana'
     )
   })
 
@@ -50,9 +50,7 @@ describe('comment mentions', () => {
     // Picked again with the caret at the end of the name, before the space.
     const again = insertMention(first.text, { start: 0, end: 4 }, sam, first.picked)
     expect(again.picked).toEqual([at(again.text, sam)])
-    expect(await linkMentions(again.text, again.picked)).toBe(
-      '[@Sam](openpencil://person/acc-sam)  '
-    )
+    expect(await linkMentions(again.text, again.picked)).toBe('[@Sam](tomadora://person/acc-sam)  ')
   })
 
   test('move the mentions after the one picked', () => {
@@ -64,7 +62,7 @@ describe('comment mentions', () => {
 
   test('escape a name as Markdown writes a link’s text', async () => {
     const odd = { id: 'acc-odd', name: 'Ann [ops] *', image: null }
-    expect(await mentionLink(odd)).toBe('[@Ann \\[ops\\] \\*](openpencil://person/acc-odd)')
+    expect(await mentionLink(odd)).toBe('[@Ann \\[ops\\] \\*](tomadora://person/acc-odd)')
     expect(
       await mentionedAccounts(await linkMentions('hi @Ann [ops] *', [at('hi @Ann [ops] *', odd)]))
     ).toEqual(['acc-odd'])
@@ -74,8 +72,17 @@ describe('comment mentions', () => {
     const text = `${await mentionLink(ana)} ${await mentionLink(sam)} ${await mentionLink(ana)}`
     expect(await mentionedAccounts(text)).toEqual(['acc-ana', 'acc-sam'])
     expect(
-      await mentionedAccounts('[@Ana](https://example.com) `[@x](openpencil://person/y)`')
+      await mentionedAccounts('[@Ana](https://example.com) `[@x](tomadora://person/y)`')
     ).toEqual([])
+  })
+
+  test('still read the mentions comments hold from before the rename', async () => {
+    expect(
+      await mentionedAccounts(
+        '[@Ana](openpencil://person/acc-ana) [@Sam](tomadora://person/acc-sam)'
+      )
+    ).toEqual(['acc-ana', 'acc-sam'])
+    expect(await mentionedAccounts('[@Ana](forevector://person/acc-ana)')).toEqual([])
   })
 
   test('find the name being typed after an @', () => {

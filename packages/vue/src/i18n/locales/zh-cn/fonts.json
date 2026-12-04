@@ -2,6 +2,21 @@
   "selectAffectedLayers": "选择受影响图层",
   "affectedLayer": "1 个受影响图层",
   "affectedLayerCount": "{count} 个受影响图层",
+  "replaceFonts": "替换字体",
+  "missingFonts": "缺失的字体",
+  "missingFontsDescription": "每种字体都会在整个文件中替换，包括使用它的图层和文本样式。",
+  "missingFont": "缺失的字体",
+  "replacement": "替换为",
+  "missingFontLayers": {
+    "many": "{count} 个图层"
+  },
+  "missingFontStyles": {
+    "many": "{count} 个文本样式"
+  },
+  "checkingFonts": "正在检查文件的字体…",
+  "noMissingFonts": "此文件中的所有字体均可用。",
+  "replacementFamilyLabel": "替换 {font} 的字体",
+  "replacementStyleLabel": "替换 {font} 的样式",
   "localFonts": "本地字体",
   "onlineFonts": "在线字体",
   "downloadedCache": "下载缓存",
@@ -25,6 +40,8 @@
   "settingsTitle": "字体设置",
   "issueFound": "1 个字体样式不可用或已被替换",
   "issuesFound": "{count} 个字体样式不可用或已被替换",
+  "loadingFont": "正在加载 1 个字体…",
+  "loadingFonts": "正在加载 {count} 个字体…",
   "retry": "重试字体",
   "retrying": "正在重试…",
   "expandIssues": "显示字体问题",

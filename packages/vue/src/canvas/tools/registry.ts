@@ -111,5 +111,6 @@ export const CANVAS_TOOLS: Readonly<Record<Tool, CanvasTool>> = {
   LINE: shape,
   POLYGON: shape,
   STAR: shape,
-  SHAPE_WITH_TEXT: shape
+  SHAPE_WITH_TEXT: shape,
+  SLICE: shape // Forevector
 }

@@ -14,6 +14,7 @@ import {
 import { useAIChat } from '@/app/ai/chat/use'
 import { enabledSkills, refreshSkills } from '@/app/ai/skills/library'
 import { getActiveEditorStoreOrNull } from '@/app/editor/active-store'
+import { DIRECTIONS_COMMAND } from '@/app/forevector/work/agent/chat-directions'
 
 import { commandCompletion, referenceCompletion, type ComposerSections } from './complete'
 
@@ -41,7 +42,12 @@ export function useComposerCompletions() {
     const review = { name: 'review', description: ai.value.reviewCommand, hint: null }
     const agentId = acpAgentFor(providerID.value)?.id
     if (agentId) {
-      const own = (agentCommands.value[agentId] ?? []).filter(({ name }) => name !== review.name)
+      // Forevector: `/directions` is no longer offered, Reviews having replaced tasks, but the chat
+      // still takes it when typed (`work/agent/chat-directions.ts`), so an agent's own command of
+      // that name stays out.
+      const own = (agentCommands.value[agentId] ?? []).filter(
+        ({ name }) => name !== review.name && name !== DIRECTIONS_COMMAND
+      )
       return agentCommandCandidates([review, ...own])
     }
     const compact = { name: 'compact', description: ai.value.compactCommand, hint: null }

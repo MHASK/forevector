@@ -5,6 +5,7 @@ import type { LocationQuery, RouteLocationNormalizedLoaded, Router } from 'vue-r
 import { cloudDocumentAddress, openingCloudLink } from '@/app/cloud/integration'
 import { isRoomId } from '@/app/collab/room/id'
 import { activeRoom } from '@/app/collab/rooms'
+import { prototypeRoutePath } from '@/app/forevector/prototype/link'
 
 import { activeTab } from './index'
 
@@ -33,6 +34,8 @@ export function tabAddressFor(
 ): TabAddress {
   const query = omit(current.query, CLOUD_DOCUMENT_QUERY)
   if (cloud) return { path: cloud.path, query: { ...query, ...cloud.query } }
+  // Forevector: a prototype link keeps its own address while its room is the one on screen.
+  if (roomId && current.path === prototypeRoutePath(roomId)) return current
   if (roomId && isRoomId(roomId)) return { path: roomRoutePath(roomId), query }
   if (current.path.startsWith(ROOM_ROUTE_PREFIX)) return { path: '/', query }
   const onCloudDocument = CLOUD_DOCUMENT_PREFIXES.some((prefix) => current.path.startsWith(prefix))

@@ -7,7 +7,7 @@ import { printNodeResults } from '#cli/format'
 import { loadToolResult } from '#cli/tool-data'
 
 export default defineCommand({
-  meta: { description: 'Find nodes by name or type' },
+  meta: { description: 'Find nodes by name, text or type' },
   args: {
     file: {
       type: 'positional',
@@ -15,6 +15,8 @@ export default defineCommand({
       required: false
     },
     name: { type: 'string', description: 'Node name (partial match, case-insensitive)' },
+    // Forevector: text layers by their words, as the layers panel's search finds them.
+    text: { type: 'string', description: 'Text layer content (partial match, case-insensitive)' },
     type: { type: 'string', description: 'Node type: FRAME, TEXT, RECTANGLE, INSTANCE, etc.' },
     limit: { type: 'string', description: 'Max results (default: 100)', default: '100' },
     ...pageOptions('current page'),
@@ -26,6 +28,7 @@ export default defineCommand({
       'find_nodes',
       {
         name: args.name,
+        text: args.text,
         type: args.type?.toUpperCase(),
         limit: args.limit ? Number(args.limit) : undefined
       },

@@ -1,6 +1,6 @@
 import { useEventListener } from '@vueuse/core'
 
-import { gridNudge, resolveEditorProfile } from '@open-pencil/core'
+import { DEFAULT_NUDGE_PREFERENCES, gridNudge, resolveEditorProfile } from '@open-pencil/core'
 import type { Editor } from '@open-pencil/core'
 import type { Vector } from '@open-pencil/scene-graph/primitives'
 
@@ -58,7 +58,9 @@ export function bindNudgeKeys(
       const nudge = gridNudge(selectionOrigin(store), { x, y }, profile.snapGrid)
       store.nudgeSelected(nudge.x, nudge.y)
     } else {
-      const step = e.shiftKey ? 10 : 1
+      // Forevector: the nudge amounts from Settings, 1 and 10 unless changed.
+      const { small, big } = store.state.nudgePreferences ?? DEFAULT_NUDGE_PREFERENCES
+      const step = e.shiftKey ? big : small
       store.nudgeSelected(x * step, y * step)
     }
     e.preventDefault()

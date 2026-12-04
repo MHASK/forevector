@@ -1,7 +1,7 @@
 import { useEventListener } from '@vueuse/core'
 import { createUIMessageStream, DirectChatTransport, stepCountIs, ToolLoopAgent } from 'ai'
-import type { ChatTransport, LanguageModel, ToolExecutionOptions, UIMessage } from 'ai'
-import { toMerged } from 'es-toolkit'
+import type { ChatTransport, LanguageModel, ToolExecutionOptions, ToolSet, UIMessage } from 'ai'
+import { compact, toMerged } from 'es-toolkit'
 
 import type { AIProviderID, ReasoningEffort } from '@open-pencil/core/constants'
 
@@ -18,6 +18,7 @@ import { reasoningCallSettings, type AIProviderOptions } from '@/app/ai/models/r
 import type { ThinkingLevel } from '@/app/ai/models/types'
 import { createRunPreview } from '@/app/ai/preview/run'
 import { providerTakesWebPImages } from '@/app/ai/providers/tool-images'
+import { EDITOR_RUN_LANE } from '@/app/ai/reply/run'
 import { skillCatalog } from '@/app/ai/skills/catalog'
 import { appSkillLibrary, type SkillLibrary } from '@/app/ai/skills/library'
 import { createSkillTools, SKILL_TOOL_NAMES } from '@/app/ai/skills/tools'
@@ -35,6 +36,9 @@ import { aiToolOverrides } from '@/app/ai/tools/preferences'
 import { recordModelStepCompleted } from '@/app/diagnostics/events'
 import type { AIDiagnosticContext } from '@/app/diagnostics/events/ai'
 import type { getActiveEditorStore } from '@/app/editor/active-store'
+import { designMemoryPrompt } from '@/app/forevector/memory/agents'
+// Forevector: the file's design memory, in the instructions, and suggesting rules to it.
+import { designMemoryAITools, SUGGEST_DESIGN_RULE } from '@/app/forevector/memory/ai'
 
 type EditorStore = ReturnType<typeof getActiveEditorStore>
 
@@ -59,6 +63,21 @@ export type ToolLoopTransportOptions = {
   yieldWhen?: () => boolean
   /** The model's context limits, for compacting between steps; the Design model's by default. */
   contextLimits?: () => Promise<ContextLimits | null>
+  /**
+   * Forevector: whether the design tools on `store`'s document are offered, as in the editor's
+   * chat (the default); Home's chat has no document of its own and offers only `extraTools`.
+   */
+  designTools?: boolean
+  /** Forevector: tools offered beside the design tools, as Home's work tools. */
+  extraTools?: ToolSet
+  /** Forevector: the prompt in place of the Design prompt, as Home's. */
+  instructions?: string
+  /**
+   * Forevector: the chat's lane in the document, so its replies run beside other chats' there,
+   * each with its own run and agent (`reply/run.ts`); `laneTask` is the task its agent shows.
+   */
+  lane?: string
+  laneTask?: string
 }
 
 function callSettings(
@@ -93,15 +112,26 @@ export function createToolLoopTransport({
   recorder,
   skills = appSkillLibrary,
   yieldWhen = () => false,
-  contextLimits
+  contextLimits,
+  designTools = true,
+  extraTools = {},
+  instructions: ownPrompt,
+  lane = EDITOR_RUN_LANE,
+  laneTask
 }: ToolLoopTransportOptions) {
+  const aiTools = createAITools(
+    store,
+    diagnosticContext,
+    providerTakesWebPImages(providerID) ? encodeWebPModelImage : undefined,
+    lane
+  )
+  // Forevector: a chat without design tools keeps the catalog for reading its history only.
   const tools: AITools = {
-    ...createAITools(
-      store,
-      diagnosticContext,
-      providerTakesWebPImages(providerID) ? encodeWebPModelImage : undefined
-    ),
-    ...createSkillTools(() => offeredSkills)
+    ...aiTools,
+    ...createSkillTools(() => offeredSkills),
+    // Forevector: a chat on a design suggests rules to its file's memory; a person accepts them.
+    ...(designTools ? designMemoryAITools(store) : {}),
+    ...extraTools
   }
   // Read again for each message, so skills installed or switched off since apply to the next one.
   // Only skills the model may load: one the user runs by name stays out of the listing and tools.
@@ -109,13 +139,13 @@ export function createToolLoopTransport({
   let offeredSkills = modelSkills()
   // The Design prompt as it was when the chat started, as an agent's session keeps it; a change in
   // Settings applies to the next chat. The skill catalog is read again for each message.
-  const designPrompt = systemPrompt()
+  const designPrompt = ownPrompt ?? systemPrompt()
   let instructions = designPrompt
   // The reply in progress; a transport sends one message at a time.
-  let run = currentRun(store)
+  let run = currentRun(store, lane)
   // While JSX streams, the chat's agent moves through the elements as they appear, here and
   // on the screens of everyone else in the room.
-  const preview = createRunPreview(store)
+  const preview = createRunPreview(store, lane)
   const renderTool = tools.render
   renderTool.onInputStart = ({ toolCallId, abortSignal }) => preview.start(toolCallId, abortSignal)
   renderTool.onInputDelta = ({ toolCallId, inputTextDelta }) =>
@@ -138,10 +168,14 @@ export function createToolLoopTransport({
     include: { requestMessages: recorder !== undefined },
     prepareCall: (options) => {
       const enabledNames = new Set(
-        enabledAIToolDefinitions(aiToolOverrides.value, store.state.documentKind).map(
-          (tool) => tool.name
-        )
+        designTools
+          ? enabledAIToolDefinitions(aiToolOverrides.value, store.state.documentKind).map(
+              (tool) => tool.name
+            )
+          : []
       )
+      for (const name of Object.keys(extraTools)) enabledNames.add(name)
+      if (designTools) enabledNames.add(SUGGEST_DESIGN_RULE)
       if (offeredSkills.length > 0) for (const name of SKILL_TOOL_NAMES) enabledNames.add(name)
       preview.clear()
       // Keep the full catalog for validating history; offer only enabled tools to this request.
@@ -152,7 +186,7 @@ export function createToolLoopTransport({
       return {
         ...options,
         instructions,
-        stopWhen: [stepCountIs(currentRun(store).maxSteps), () => yieldWhen()],
+        stopWhen: [stepCountIs(currentRun(store, lane).maxSteps), () => yieldWhen()],
         tools: offered,
         maxOutputTokens,
         ...callSettings(providerID, cacheProviderOptions, thinkingLevel(), minReasoningEffort)
@@ -171,7 +205,7 @@ export function createToolLoopTransport({
         firstRequestTokens ??= usage.inputTokens
       }
       preview.clear()
-      recordStep(store)
+      recordStep(store, lane)
       recording?.step(step)
       recordModelStepCompleted(
         {
@@ -218,7 +252,7 @@ export function createToolLoopTransport({
       // A compacted conversation reaches the model as its summary and what followed it.
       const options = { ...sent, messages: messagesSinceCompaction(sent.messages) }
       // The run starts as the message is sent, so a Stop before the model is reached ends it.
-      const started = startRun(store, maxAgentSteps.value, effectiveModelID)
+      const started = startRun(store, maxAgentSteps.value, effectiveModelID, lane, laneTask)
       run = started
       lastStep = null
       firstRequestTokens = undefined
@@ -226,7 +260,9 @@ export function createToolLoopTransport({
       await skills.refresh()
       offeredSkills = modelSkills()
       const catalog = skillCatalog(offeredSkills)
-      instructions = catalog ? `${designPrompt}\n\n${catalog}` : designPrompt
+      // Forevector: the file's design memory, read again for each message as the skills are.
+      const memory = designTools ? designMemoryPrompt(store) : ''
+      instructions = compact([designPrompt, memory, catalog]).join('\n\n')
       const { sessionId, runId } = diagnosticContext
       const startedRecording =
         sessionId && runId

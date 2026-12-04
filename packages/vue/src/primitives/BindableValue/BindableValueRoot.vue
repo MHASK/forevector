@@ -35,8 +35,9 @@ const retainedActivity = useRetainedActivity()
 const injectedProvider = useBindingProvider<V>()
 const resolvedProvider = providerProp ?? injectedProvider
 if (!resolvedProvider) {
+  // Forevector: messages carry the rebranded prefix.
   throw new Error(
-    '[open-pencil] BindableValueRoot requires a provider prop or provideBindingProvider()'
+    '[tomadora] BindableValueRoot requires a provider prop or provideBindingProvider()'
   )
 }
 const provider: BindingProvider<V> = resolvedProvider

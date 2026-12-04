@@ -1,7 +1,15 @@
 import { tv } from 'tailwind-variants'
+import type { InjectionKey } from 'vue'
 
 import type { ComponentUI } from '@/components/ui/types'
+import type { ControlSize } from '@/theme/control'
 import theme from '@/theme/select/select'
+
+/**
+ * Forevector: the size a select that names none takes on its surface: a dialog or the Settings
+ * window gives Aura's 32px trigger, the editor's panels keep their dense 24px one.
+ */
+export const appSelectSizeKey: InjectionKey<ControlSize> = Symbol('app-select-size')
 
 export interface AppSelectOption<TValue extends string | number> {
   value: TValue

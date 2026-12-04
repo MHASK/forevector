@@ -34,25 +34,40 @@ export function recolor(
   return svg.svg()
 }
 
-/** Shared rounded app icon; touch and maskable variants leave cropping to the platform. */
+/**
+ * Forevector: the mark is a whole badge (cream squircle, dino rising from its bottom edge), so the
+ * app icon is the badge itself. The tile fills the image; the desktop icon keeps the macOS grid's
+ * margin and shadow; touch and maskable icons are opaque squares the platform crops, with the
+ * badge standing on the bottom edge so the dino's neck runs off the image, not into the cream.
+ */
 export function appArtwork(
   source: string,
   adapter: ImageAdapter,
   kind: 'web' | 'maskable' | 'tile' | 'desktop'
 ) {
   const svg = adapter.createSvg().size(1024, 1024).viewbox(0, 0, 1024, 1024)
-  const rounded = kind === 'tile' || kind === 'desktop'
-  const inset = kind === 'desktop' ? brand.tileInset : 0
-  const background = svg
-    .rect(1024 - inset * 2, 1024 - inset * 2)
-    .move(inset, inset)
-    .fill(brand.background)
-  if (rounded) background.radius(brand.tileRadius)
-  const regularScale = kind === 'tile' ? brand.tileScale : brand.appScale
-  const scale = kind === 'maskable' ? brand.maskableScale : regularScale
-  const mark = stringToSVG(source, adapter).size(1024 * scale, 1024 * scale)
-  mark.move((1024 * (1 - scale)) / 2, (1024 * (1 - scale)) / 2)
-  svg.add(mark)
+  const mark = stringToSVG(source, adapter)
+  if (kind === 'web' || kind === 'maskable') {
+    svg.rect(1024, 1024).fill(brand.background)
+    const scale = kind === 'maskable' ? brand.maskableScale : 1
+    svg.add(
+      mark.size(1024 * scale, 1024 * scale).move((1024 * (1 - scale)) / 2, 1024 * (1 - scale))
+    )
+  } else if (kind === 'desktop') {
+    const inset = brand.tileInset
+    const body = 1024 - inset * 2
+    const outline = String(mark.findOne('[data-part="body"]')?.attr('d'))
+    const { offsetY, blur, opacity } = brand.shadow
+    svg.svg(
+      `<defs><filter id="tomadora-shadow" x="-10%" y="-10%" width="120%" height="120%">` +
+        `<feGaussianBlur stdDeviation="${blur}"/></filter></defs>` +
+        `<path d="${outline}" fill="#000" opacity="${opacity}" filter="url(#tomadora-shadow)" ` +
+        `transform="translate(${inset} ${inset + offsetY}) scale(${body / 1024})"/>`
+    )
+    svg.add(mark.size(body, body).move(inset, inset))
+  } else {
+    svg.add(mark.size(1024, 1024).move(0, 0))
+  }
   return svg.svg()
 }
 
@@ -97,7 +112,7 @@ export function bimiArtwork(source: string, adapter: ImageAdapter): string {
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny-ps" viewBox="0 0 ${BIMI_SIZE} ${BIMI_SIZE}">`,
     '<title>Tomadora</title>',
-    `<rect width="${BIMI_SIZE}" height="${BIMI_SIZE}" fill="${brand.background}"/>`,
+    `<rect width="${BIMI_SIZE}" height="${BIMI_SIZE}" fill="${brand.accent}"/>`,
     `<g transform="translate(${half} ${half}) scale(${scale.toFixed(4)}) translate(${-center.x} ${-center.y})">`,
     ...shapes,
     '</g>',

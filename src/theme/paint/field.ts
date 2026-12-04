@@ -1,31 +1,37 @@
 import { panelFieldBase } from '@open-pencil/theme'
 
-/** A paint row: swatch, value, opacity, and variable button in one field. */
+/**
+ * A paint row: swatch, value, opacity, and variable button in one field. Forevector: the measured
+ * colour row, one elevated control: a 24px cell holding the 16px swatch, the hex in uppercase, and
+ * inside its end a 48px opacity field in gray-2, right-aligned 6 from its edge, with no fill or
+ * line of its own; a variable button follows in its 20px cell.
+ */
 export default {
   slots: {
     root: 'flex flex-1 items-center overflow-hidden',
-    preview: 'flex shrink-0 items-center',
-    value: 'flex min-w-0 flex-1 items-center pe-1',
-    divider: 'h-4 w-px shrink-0 bg-muted/40',
-    opacity: 'h-full w-13 flex-none shrink-0',
+    preview: 'flex w-6 shrink-0 items-center justify-center self-stretch',
+    value: 'flex min-w-0 flex-1 items-center pe-1 uppercase',
+    divider: 'hidden',
+    opacity:
+      'h-full w-12 flex-none shrink-0 text-gray-2 [&_[data-slot=number]]:text-gray-2 [&_[data-slot=unit]]:pe-0 [&_[data-slot=unit]]:text-gray-2',
     binding: 'flex shrink-0 items-center'
   },
   variants: {
     /**
-     * `panel` stands on the properties panel's field; `form` on the bordered input of forms such
-     * as the variables inspector, so a colour reads like the fields beside it there.
+     * `panel` stands on the properties panel's field; `form` on the inputs of forms such as the
+     * variables inspector, so a colour reads like the fields beside it there.
      */
     tone: {
       panel: {
-        root: [panelFieldBase, 'text-2xs'],
-        preview: 'ps-1',
-        value: 'ps-1',
-        binding: 'pe-0.5'
+        root: [panelFieldBase, 'text-xs'],
+        preview: '',
+        value: '',
+        binding: ''
       },
       form: {
-        root: 'h-7 min-w-0 rounded-md border border-border bg-input text-xs text-surface hover:border-muted/60 focus-within:border-panel-focus focus-within:ring-1 focus-within:ring-accent/25',
-        preview: 'ps-2',
-        value: 'ps-1.5',
+        root: [panelFieldBase, 'h-7 text-xs'],
+        preview: 'w-7',
+        value: 'ps-0.5',
         binding: 'pe-1'
       }
     }

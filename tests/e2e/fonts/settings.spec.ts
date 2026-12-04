@@ -52,6 +52,8 @@ test('the font settings gear opens Settings › Fonts without desktop-only cache
   await expect(page.getByTestId('font-settings-request-access')).toBeVisible()
   const online = panel.getByRole('switch', { name: 'Online fonts', exact: true })
   const provider = (name: string) => panel.getByRole('switch', { name, exact: true })
+  // Forevector: the providers sit in the page's Advanced.
+  await panel.getByTestId('settings-advanced').click()
   await expect(online).toBeChecked()
   await expect(provider('Google Fonts')).toBeChecked()
   await expect(provider('Fontsource')).toBeChecked()

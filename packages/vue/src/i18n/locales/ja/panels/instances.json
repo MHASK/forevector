@@ -1,0 +1,23 @@
+{
+  "swapInstance": "インスタンスを入れ替え",
+  "reset": "リセット",
+  "resetInstance": "インスタンスの入れ替えをリセット",
+  "resetName": "名前をリセット",
+  "resetText": "テキストをリセット",
+  "resetVisibility": "表示/非表示をリセット",
+  "resetLock": "ロックをリセット",
+  "resetLayout": "レイアウトをリセット",
+  "resetAppearance": "外観をリセット",
+  "resetTypography": "テキスト設定をリセット",
+  "resetFill": "塗りをリセット",
+  "resetStroke": "線をリセット",
+  "resetEffects": "エフェクトをリセット",
+  "resetLayoutGuide": "レイアウトガイドをリセット",
+  "editComponentDocs": "説明とリンクを編集",
+  "descriptionPlaceholder": "説明を追加",
+  "documentationLink": "ドキュメントのリンク",
+  "linkPlaceholder": "リンクを追加",
+  "showMore": "もっと見る",
+  "showLess": "表示を減らす",
+  "createComponentOptions": "コンポーネント作成のオプション"
+}

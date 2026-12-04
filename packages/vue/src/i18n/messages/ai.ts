@@ -13,8 +13,7 @@ export const aiMessageDefaults = {
   notificationsBlocked:
     'Notifications are blocked for this site. Allow them in the browser’s site settings.',
   notificationsUnsupported: 'This browser cannot show notifications.',
-  notificationsSystemHint:
-    'If none appear, allow Tomadora in your system’s notification settings.',
+  notificationsSystemHint: 'If none appear, allow Tomadora in your system’s notification settings.',
   notifyTitle: params('{agent} · {document}'),
   notifyPermission: 'Asks for permission.',
   notifyPermissionAction: params('Asks for permission: {action}'),
@@ -60,6 +59,8 @@ export const aiMessageDefaults = {
   chatAgentWorkingOn: params('{agent} is working on “{page}”'),
   chatGoToPage: 'Go to page',
   connectProvider: 'Connect an AI provider to start chatting.',
+  connectModel: 'Connect an AI model',
+  connectModelHelp: 'Agents draw, check and tidy your files.',
   connectionTestSuccess: 'Connected successfully. Model is reachable.',
   connectionTestMissingAPIKey: 'Enter an API key before testing.',
   connectionTestMissingSignIn: 'Sign in before testing.',

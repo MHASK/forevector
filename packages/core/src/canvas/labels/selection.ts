@@ -1,7 +1,8 @@
 import type { Canvas } from '@open-pencil/canvaskit'
 import type { SceneNode, SceneGraph } from '@open-pencil/scene-graph'
+import { layoutSizing, type LayoutSizingAxis } from '@open-pencil/scene-graph/layout'
 
-import type { SkiaRenderer, RenderOverlays } from '#core/canvas/renderer/skia'
+import type { SkiaRenderer, RenderOverlays, SizingWords } from '#core/canvas/renderer/skia'
 import {
   SIZE_PILL_PADDING_X,
   SIZE_PILL_PADDING_Y,
@@ -59,8 +60,32 @@ function drawSizePill(
     radius: SIZE_PILL_RADIUS,
     baseline: SIZE_PILL_TEXT_OFFSET_Y,
     fill: color,
-    textColor
+    textColor,
+    tabular: true
   })
+}
+
+/**
+ * Forevector: one side of a layer's size label, its number after the word for how it sizes when
+ * it hugs its content or fills its parent ("Hug 160"), as the measured canvas labels it.
+ */
+function sizeSide(
+  graph: SceneGraph,
+  node: SceneNode,
+  axis: LayoutSizingAxis,
+  words: SizingWords | undefined
+): string {
+  const value = String(panelNumber(axis === 'HORIZONTAL' ? node.width : node.height))
+  if (!words) return value
+  const sizing = layoutSizing(graph, node, axis)
+  if (sizing === 'HUG') return `${words.hug} ${value}`
+  if (sizing === 'FILL') return `${words.fill} ${value}`
+  return value
+}
+
+/** The size label under one selected layer: "120 × 80", "Hug 177 × Hug 17". */
+export function sizeLabelText(graph: SceneGraph, node: SceneNode, words?: SizingWords): string {
+  return `${sizeSide(graph, node, 'HORIZONTAL', words)} × ${sizeSide(graph, node, 'VERTICAL', words)}`
 }
 
 export function drawSingleSelectionSize(
@@ -71,7 +96,7 @@ export function drawSingleSelectionSize(
   overlays: RenderOverlays,
   sizeFont: NonNullable<SkiaRenderer['chromeFonts']['size']>
 ): void {
-  const sizeText = `${panelNumber(node.width)} × ${panelNumber(node.height)}`
+  const sizeText = sizeLabelText(graph, node, overlays.sizingWords)
   const pillColor = r.outlineColor(node, graph)
   const transform = frameLabelPlacement(node, graph, overlays.rotationPreview, {
     x: 0.5,

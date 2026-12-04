@@ -2,6 +2,29 @@
 
 ## Unreleased
 
+## 0.18.0-beta.3 — 2026-12-04
+
+Tomadora now runs on Linux, and a team's server can keep the team's shared files.
+
+### Added
+
+- Tomadora for Linux (x86-64), as a `.deb` package and an AppImage. Both update themselves from this repository's releases, as the macOS app does. Signing in to a team server opens your browser, and `tomadora://` links, such as invitations, open the app.
+- First-run screens that set up your team and sign you in to its server, starting with the server's own sign-in providers.
+- Settings opens as a full-window page with search.
+- A team's server can keep its shared files, with teams and projects to organize them.
+- Editor improvements: Figma Motion keyframes and presets survive opening and saving `.fig` files and play when presenting; specs are Markdown documents on the canvas; Sketch files open; libraries' styles and variables can be used on their own.
+
+### Changed
+
+- The dino icon is redrawn on a cream badge.
+- The Draw and Motion modes are hidden for now.
+- Opening a `.fig` file is about 30% faster, and open files use less memory.
+
+### Fixed
+
+- Reviews, comments, export, interface scale, and the file tab strip had fixes throughout.
+- Boolean operations keep image fills and blend modes, and many `.fig`, `.pen`, and vector-editing details match Figma more closely.
+
 ## 0.18.0-beta.2 — 2026-12-03
 
 The first Tomadora desktop release. Install it from the disk image once; after that the app updates itself from this repository's releases.

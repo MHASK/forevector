@@ -19,13 +19,16 @@ export default {
     // A 32px speech bubble whose square corner points at the commented spot, as Figma draws it;
     // hovering opens it in place into a preview of the comment.
     // The active pin is ringed in the accent, so focus keeps the same ring rather than focusStyles.
-    pin: 'group/pin pointer-events-auto absolute flex w-max -translate-y-full cursor-pointer touch-none items-start rounded-2xl rounded-es-none bg-panel p-1 text-start shadow-md ring-1 ring-black/10 outline-none select-none hover:shadow-lg focus-visible:ring-2 focus-visible:ring-accent data-[active]:ring-2 data-[active]:ring-accent data-[draft]:pointer-events-none data-[draft]:size-8 data-[draft]:bg-accent data-[dragging]:cursor-grabbing data-[dragging]:shadow-lg data-[resolved]:grayscale',
+    // Forevector: its edge is the field border (white on a dark canvas, ink on a light one), so
+    // the bubble reads on both and its avatar never floats loose as a coloured blob.
+    pin: 'group/pin pointer-events-auto absolute flex w-max -translate-y-full cursor-pointer touch-none items-start rounded-2xl rounded-es-none bg-panel p-1 text-start shadow-md ring-1 ring-input-border outline-none select-none hover:shadow-lg focus-visible:ring-2 focus-visible:ring-accent data-[active]:ring-2 data-[active]:ring-accent data-[draft]:pointer-events-none data-[draft]:size-8 data-[draft]:bg-accent data-[dragging]:cursor-grabbing data-[dragging]:shadow-lg data-[resolved]:grayscale',
     // Grows from nothing to its content's size, so the bubble opens smoothly in both directions.
     pinPreview:
       'grid grid-cols-[0fr] grid-rows-[0fr] opacity-0 transition-[grid-template-columns,grid-template-rows,opacity] duration-150 ease-out group-hover/pin:grid-cols-[1fr] group-hover/pin:grid-rows-[1fr] group-hover/pin:opacity-100 group-focus-visible/pin:grid-cols-[1fr] group-focus-visible/pin:grid-rows-[1fr] group-focus-visible/pin:opacity-100 motion-reduce:transition-none',
     // Pins crowded together when zoomed out, as one round bubble with their count, as in Figma.
+    // Forevector: edged as a pin is.
     cluster: [
-      'pointer-events-auto absolute flex size-16 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-panel text-sm font-medium text-surface shadow-md ring-1 ring-black/10 select-none hover:shadow-lg',
+      'pointer-events-auto absolute flex size-16 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-panel text-sm font-medium text-surface shadow-md ring-1 ring-input-border select-none hover:shadow-lg',
       focusStyles.ringStrong
     ],
     pinPreviewClip: 'min-h-0 min-w-0 overflow-hidden',
@@ -53,10 +56,29 @@ export default {
     // One line with the send button beside it, growing as the comment does, as in Figma.
     // People offered for an `@`, just above the composer, as menus are drawn.
     mentions: 'absolute bottom-full inset-s-0 z-10 mb-1 w-56',
+    // Forevector: wraps, so the pictures it holds take a row of their own above the text.
     composer:
-      'relative flex items-end gap-1 rounded-lg border border-border bg-input py-1 pe-1 ps-3 focus-within:border-panel-focus focus-within:ring-1 focus-within:ring-accent/25',
+      'relative flex flex-wrap items-end gap-1 rounded-lg border border-border bg-input py-1 pe-1 ps-3 focus-within:border-ring focus-within:ring-1 focus-within:ring-ring',
     composerInput:
       'max-h-40 min-w-0 flex-1 resize-none bg-transparent py-0.5 text-xs leading-5 text-surface outline-none placeholder:text-muted',
+    // Forevector: pictures in a comment: the composer's, each with a way to take it out, and a
+    // message's, each opening larger.
+    composerImages: 'flex basis-full flex-wrap gap-1 pt-1 pe-2',
+    composerImage:
+      'group/image relative size-10 shrink-0 overflow-hidden rounded-md border border-border bg-canvas',
+    composerImageRemove:
+      'absolute top-0.5 inset-e-0.5 flex size-4 items-center justify-center rounded-full bg-panel text-muted opacity-0 shadow-sm group-focus-within/image:opacity-100 group-hover/image:opacity-100 hover:text-surface',
+    messageImages: 'col-start-2 mt-1 flex flex-wrap gap-1',
+    messageImage: [
+      'block h-16 max-w-40 min-w-10 cursor-zoom-in overflow-hidden rounded-md border border-border bg-canvas',
+      focusStyles.ring
+    ],
+    image: 'size-full object-cover',
+    // The viewer opens from a comment card, a popover, so it stands above popovers.
+    imageViewerOverlay: 'z-[120]',
+    imageViewerContent: 'z-[130]',
+    imageViewer: 'flex min-h-0 items-center justify-center bg-canvas p-4',
+    imageViewerPicture: 'max-h-[75vh] max-w-full object-contain',
     panel: 'flex min-h-0 flex-1 flex-col',
     panelSearch: 'shrink-0 border-b border-border px-3 py-2',
     list: 'min-h-0 flex-1 overflow-y-auto',

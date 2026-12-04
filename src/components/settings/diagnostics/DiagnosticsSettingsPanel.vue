@@ -78,7 +78,8 @@ async function saveDiagnostics() {
 </script>
 
 <template>
-  <SettingsSection data-test-id="settings-diagnostics-panel">
+  <SettingsSection intro data-test-id="settings-diagnostics-panel">
+    <!-- Forevector: the page's opening section, named as the page is, reads as its intro. -->
     <template #title>{{ diagnosticMessages.title }}</template>
     <template #description>{{ diagnosticMessages.description }}</template>
     <SettingsGroup>

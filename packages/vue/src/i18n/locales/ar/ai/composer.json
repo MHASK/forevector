@@ -1,0 +1,9 @@
+{
+  "addContext": "إضافة سياق",
+  "addImages": "إضافة صور",
+  "queueMessage": "إضافة الرسالة إلى قائمة الانتظار",
+  "stopResponse": "إيقاف الرد",
+  "cancel": "إلغاء",
+  "mentionSuggestions": "اقتراحات الإشارة",
+  "commandSuggestions": "اقتراحات الأوامر"
+}

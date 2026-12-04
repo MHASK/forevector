@@ -61,6 +61,8 @@ export {
 
 import type { Color } from '@open-pencil/scene-graph/primitives'
 
+import { PRESENCE_PALETTE } from '@/theme/forevector/presence/palette'
+
 /**
  * The collaboration namespace. It names the shared document format and how peers send it, so
  * builds that sync the layer tree or variables differently, or encode what they send
@@ -99,6 +101,16 @@ export const OFFICIAL_CLOUD_URL =
  */
 export const FOREVECTOR_SELF_HOSTED_ONLY = true
 
+/**
+ * Forevector: billing, plans, credits and seats, upstream's paid tiers. Off, nothing about them
+ * shows or runs in the editor or a server's portal, whatever a server advertises. The code stays
+ * for a later paid team plan (team file storage on the server is its first candidate).
+ */
+export const FOREVECTOR_BILLING: boolean = false
+
+/** Forevector: the product's name, as its wordmark spells it in every language. */
+export const FOREVECTOR_PRODUCT_NAME = 'Tomadora'
+
 /** The team server this build connects to first, such as a company's own; empty when unset. */
 export const FOREVECTOR_TEAM_SERVER_URL =
   (typeof __FOREVECTOR_TEAM_SERVER_URL__ === 'string' && __FOREVECTOR_TEAM_SERVER_URL__) || ''
@@ -132,14 +144,20 @@ export const DOCS_URL = guideURL('/getting-started')
 export const KEYBOARD_SHORTCUTS_URL = guideURL('/reference/keyboard-shortcuts')
 /** Where SF Symbols are offered and how to get them, for hosts that cannot draw them. */
 export const SF_SYMBOLS_DOCS_URL = guideURL('/user-guide/icons#sf-symbols')
-export const COMMUNITY_URL = 'https://discord.gg/4wXc9fuZfm'
-export const REPOSITORY_URL = 'https://github.com/open-pencil/open-pencil'
+/**
+ * Forevector: upstream's community is its own chat server, which this build never sends people
+ * to, and Forevector runs none, so the community link is left out (`community` menu feature);
+ * questions go to the repository's issues. Name a community here to bring it back.
+ */
+export const COMMUNITY_URL: string | undefined = undefined
+// Forevector: our repository, which the releases below are published from.
+export const REPOSITORY_URL = 'https://github.com/MHASK/forevector'
 export const CODING_AGENTS_GUIDE_URL = guideURL('/programmable/coding-agents')
 export const PI_GUIDE_URL = guideURL('/programmable/coding-agents#pi')
 
 /** The published release page, with its full notes, for a desktop version. */
 export function releaseNotesURL(version: string): string {
-  return `https://github.com/open-pencil/open-pencil/releases/tag/v${version}`
+  return `${REPOSITORY_URL}/releases/tag/v${version}`
 }
 
 export function getShareURL(roomId: string): string {
@@ -147,16 +165,11 @@ export function getShareURL(roomId: string): string {
   return `${base}/rooms/${roomId}`
 }
 
-export const PEER_COLORS: Color[] = [
-  { r: 0.96, g: 0.26, b: 0.21, a: 1 },
-  { r: 0.13, g: 0.59, b: 0.95, a: 1 },
-  { r: 0.3, g: 0.69, b: 0.31, a: 1 },
-  { r: 1.0, g: 0.76, b: 0.03, a: 1 },
-  { r: 0.61, g: 0.15, b: 0.69, a: 1 },
-  { r: 1.0, g: 0.34, b: 0.13, a: 1 },
-  { r: 0.0, g: 0.74, b: 0.83, a: 1 },
-  { r: 0.91, g: 0.12, b: 0.39, a: 1 }
-]
+/**
+ * Forevector: people's colours in a room are the curated multiplayer palette, tuned to read on
+ * both canvas themes (tokens/tomadora-controls.tokens.json `multiplayer.palette`).
+ */
+export const PEER_COLORS: Color[] = [...PRESENCE_PALETTE]
 
 export {
   DEFAULT_SHAPE_FILL,

@@ -10,7 +10,12 @@ import { computed, nextTick, onBeforeUnmount, shallowRef, useTemplateRef, watch 
 import type { Vector } from '@open-pencil/scene-graph/primitives'
 
 import { viewOnly } from '@/app/forevector/canvas/cloud'
-import { closeComment, placeComment } from '@/app/forevector/canvas/comments'
+import {
+  closeComment,
+  commentDraft,
+  openThread,
+  placeComment
+} from '@/app/forevector/canvas/comments'
 import { moveElement, pressElement, releaseElement } from '@/app/forevector/canvas/drag'
 import { constrain } from '@/app/forevector/canvas/draw'
 import {
@@ -72,6 +77,7 @@ import {
 } from '@/app/forevector/canvas/state'
 import { canvasInFront } from '@/app/forevector/canvas/tabs'
 import { drawsShape, selects } from '@/app/forevector/canvas/tools'
+import { dropUnsent } from '@/app/forevector/comments/discard'
 
 import CanvasBoard, { type FrameEventKind } from './CanvasBoard.vue'
 import CanvasComments from './CanvasComments.vue'
@@ -363,7 +369,12 @@ function openMenuAt(event: MouseEvent, board: string) {
 
 watch(tool, (next) => {
   if (next !== 'PEN' && penPoints.value.length > 0) endPen(boards.value)
-  if (next !== 'COMMENT') closeComment()
+  // Another tool asks before an unsent comment is lost; Keep editing comes back to Comment.
+  if (next !== 'COMMENT' && (commentDraft.value || openThread.value)) {
+    dropUnsent(closeComment, () => {
+      tool.value = 'COMMENT'
+    })
+  }
 })
 
 function onShieldMove(event: PointerEvent) {

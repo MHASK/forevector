@@ -2,7 +2,6 @@ import dedent from 'dedent'
 
 import { ACP_AGENTS, type ACPAgentID } from '@open-pencil/core/constants'
 
-import { MCP_INSTALL_COMMAND } from '@/app/automation/mcp/failure'
 import { detectUserAgent } from '@/app/tauri/command'
 import { CODING_AGENTS_GUIDE_URL } from '@/constants'
 
@@ -25,7 +24,10 @@ export function codingAgentGuideURL(agentID: ACPAgentID): string | undefined {
 
 /**
  * Markdown to paste into a coding agent the person already uses, asking it to install what
- * OpenPencil needs to start it. Written for the agent, so it stays in English.
+ * Tomadora needs to start it. Written for the agent, so it stays in English.
+ *
+ * Forevector: the desktop app ships its MCP server (`desktop/src/host/bundled.rs`), so only the
+ * agent needs installing.
  */
 export function codingAgentSetupPrompt(
   agentID: ACPAgentID,
@@ -39,17 +41,16 @@ export function codingAgentSetupPrompt(
     ? `install it: \`${command}\``
     : `install ${agent.name} from ${agent.setupURL}`
   const prompt = dedent`
-    Help me connect ${agent.name} to Tomadora, an open-source design editor. Tomadora starts ${agent.name} through the Agent Client Protocol and gives it canvas tools through Tomadora's local MCP server, so both need to be installed on this computer.
+    Help me connect ${agent.name} to Tomadora, an open-source design editor. Tomadora starts ${agent.name} through the Agent Client Protocol and gives it canvas tools through the MCP server that comes with Tomadora's desktop app, so only ${agent.name} needs to be installed on this computer.
 
     Please do this for me:
 
     1. If \`${agent.command}\` is not on my PATH, ${install}
-    2. If \`openpencil-mcp-http\` is not on my PATH, install Tomadora's MCP server: \`${MCP_INSTALL_COMMAND}\`
-    3. If npm fails with a permission error (EACCES), set up a global npm folder in my home directory (for example \`npm config set prefix ~/.npm-global\` and add \`~/.npm-global/bin\` to my PATH) and install again; use sudo only if I agree.
-    4. Confirm both commands are found, for example with \`which ${agent.command}\` and \`which openpencil-mcp-http\` (\`where\` on Windows). If a global npm folder is missing from my PATH, tell me how to add it.
-    5. ${SIGN_IN[agentID]}
+    2. If npm fails with a permission error (EACCES), set up a global npm folder in my home directory (for example \`npm config set prefix ~/.npm-global\` and add \`~/.npm-global/bin\` to my PATH) and install again; use sudo only if I agree.
+    3. Confirm the command is found, for example with \`which ${agent.command}\` (\`where\` on Windows). If a global npm folder is missing from my PATH, tell me how to add it.
+    4. ${SIGN_IN[agentID]}
 
-    Then tell me what you installed and anything I still need to do myself. I will press "Check again" in Tomadora's AI setup afterwards.
+    Then tell me what you installed and anything I still need to do myself. I will press "Check again" in Tomadora's AI setup afterwards. To work with ${agent.name} in my own terminal instead, Tomadora's Settings → AI → "Connect a terminal agent" connects it to the app.
   `
   const guide = codingAgentGuideURL(agentID)
   return guide === undefined ? prompt : `${prompt}\n\nSetup guide: ${guide}`

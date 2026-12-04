@@ -1,0 +1,17 @@
+{
+  "leaveComment": "Deja un comentario",
+  "markResolved": "Marcar como resuelto",
+  "markUnresolved": "Marcar como no resuelto",
+  "threadActions": "Acciones del comentario",
+  "closeComment": "Cerrar comentario",
+  "replies": {
+    "one": "{count} respuesta",
+    "many": "{count} respuestas"
+  },
+  "discardTitle": "¿Descartar los cambios?",
+  "discardText": "Este comentario tiene cambios sin enviar. ¿Quieres descartarlos?",
+  "keepEditing": "Seguir editando",
+  "discard": "Descartar",
+  "commentsHidden": "Comentarios ocultos",
+  "commentsShown": "Comentarios visibles"
+}

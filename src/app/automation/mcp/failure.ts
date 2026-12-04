@@ -33,6 +33,8 @@ export type MCPFailureCode =
   | 'rejected'
   | 'malformed'
   | 'unreachable'
+  // Forevector: the server runs, but no editor registered with it, so agents reach no document.
+  | 'editor-not-connected'
   | 'unknown'
 
 export interface MCPFailure {
@@ -58,6 +60,7 @@ const RESTART_FIXES: ReadonlySet<MCPFailureCode> = new Set([
   'rejected',
   'malformed',
   'unreachable',
+  'editor-not-connected',
   'unknown'
 ])
 

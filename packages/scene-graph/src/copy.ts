@@ -292,6 +292,22 @@ function copyArcData(a: ArcData): ArcData {
  */
 export type NodeCloneMode = 'deep' | 'fig-import'
 
+/** Forevector: a layer's prototype, copied so a clone never shares it. */
+function copyPrototype(
+  src: SceneNode
+): Pick<
+  SceneNode,
+  'reactions' | 'flowStartingPoint' | 'overlaySettings' | 'prototypeDevice' | 'prototypeBackground'
+> {
+  return structuredClone({
+    reactions: src.reactions,
+    flowStartingPoint: src.flowStartingPoint,
+    overlaySettings: src.overlaySettings,
+    prototypeDevice: src.prototypeDevice,
+    prototypeBackground: src.prototypeBackground
+  })
+}
+
 /** A text's line height and letter spacing, copied so a clone never shares them. */
 function copyTextLengths(src: SceneNode): Pick<SceneNode, 'lineHeight' | 'letterSpacing'> {
   return {
@@ -333,6 +349,8 @@ export function cloneNodeProps(
 
     strokes: copyOpt(src.strokes, (value) => markCopySource(value, copyStrokes(value))),
     effects: copyOpt(src.effects, (value) => markCopySource(value, copyEffects(value))),
+    // Forevector: a layer's CSS-style filters, copied so a clone never shares them.
+    filters: copyOpt(src.filters, (filters) => filters.map((filter) => ({ ...filter }))),
     layoutGrids: copyOpt(src.layoutGrids, copyLayoutGrids),
     guides: copyOpt(src.guides, (guides) => guides.map((guide) => ({ ...guide }))),
     styleRuns: copyOpt(src.styleRuns, (value) => markCopySource(value, copyStyleRuns(value))),
@@ -378,6 +396,8 @@ export function cloneNodeProps(
     keyframeTracks: structuredClone(src.keyframeTracks),
     timeline: structuredClone(src.timeline),
     motionPresets: structuredClone(src.motionPresets),
+    // Forevector: prototyping.
+    ...copyPrototype(src),
     connectorStart: src.connectorStart ? copyConnectorEndpoint(src.connectorStart) : null,
     connectorEnd: src.connectorEnd ? copyConnectorEndpoint(src.connectorEnd) : null,
     connectorControlPoints: structuredClone(src.connectorControlPoints),

@@ -104,7 +104,7 @@ describe('design token export', () => {
       $root: {
         $type: 'dimension',
         $value: { value: 24, unit: 'px' },
-        $extensions: { 'dev.openpencil': { unit: 'rem' } }
+        $extensions: { 'com.tomadora': { unit: 'rem' } }
       },
       Small: { $type: 'dimension', $value: { value: 8, unit: 'px' } }
     })
@@ -112,7 +112,7 @@ describe('design token export', () => {
       Fast: {
         $type: 'duration',
         $value: { value: 0.15, unit: 's' },
-        $extensions: { 'dev.openpencil': { unit: 'ms' } }
+        $extensions: { 'com.tomadora': { unit: 'ms' } }
       }
     })
     expect(light.Flags).toEqual({
@@ -122,7 +122,7 @@ describe('design token export', () => {
       Body: {
         $type: 'fontFamily',
         $value: 'Inter',
-        $extensions: { 'dev.openpencil': { scopes: ['FONT_FAMILY'] } }
+        $extensions: { 'com.tomadora': { scopes: ['FONT_FAMILY'] } }
       }
     })
   })
@@ -133,13 +133,13 @@ describe('design token export', () => {
     expect(dark['Ratio 1-5']).toEqual({
       $type: 'dimension',
       $value: { value: 1.5, unit: 'px' },
-      $extensions: { 'dev.openpencil': { name: 'Ratio 1.5' } }
+      $extensions: { 'com.tomadora': { name: 'Ratio 1.5' } }
     })
     expect(dark.Accent).toMatchObject({
       $value: { colorSpace: 'srgb', components: [1, 1, 1], alpha: 1, hex: '#ffffff' }
     })
     expect(dark.$extensions).toEqual({
-      'dev.openpencil': { collection: 'Theme', mode: 'Dark', default: false }
+      'com.tomadora': { collection: 'Theme', mode: 'Dark', default: false }
     })
   })
 
@@ -273,7 +273,7 @@ describe('design token publishing flag', () => {
     Object.assign(shared, { key: 'library-shared', version: '1:1', hiddenFromPublishing: true })
 
     expect(file(graph, 'Local/Mode 1.tokens.json').Draft).toMatchObject({
-      $extensions: { 'dev.openpencil': { hiddenFromPublishing: true } }
+      $extensions: { 'com.tomadora': { hiddenFromPublishing: true } }
     })
     expect(file(graph, 'Library/Mode 1.tokens.json').Shared).not.toHaveProperty('$extensions')
   })

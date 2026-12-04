@@ -94,6 +94,18 @@ export {
   cloudPresenceSchema,
   collaborationPrincipalSchema,
   collaborationTicketSchema,
+  // Forevector: room passes, which show a peer's role in a peer-to-peer room.
+  collaborationTicketRequestSchema,
+  projectRoomPassRequestSchema,
+  projectRoomPassRoom,
+  projectRoomPassSchema,
+  roomKeySchema,
+  roomPassClaimsSchema,
+  type CollaborationTicketRequest,
+  type ProjectRoomPass,
+  type ProjectRoomPassRequest,
+  type RoomKey,
+  type RoomPassClaims,
   type CloudPresence,
   type CollaborationPrincipal,
   type CollaborationTicket,
@@ -116,6 +128,8 @@ export {
   CLOUD_DISCOVERY_PATH,
   CLOUD_EDITOR_VERSION_HEADER,
   CLOUD_PROTOCOL_VERSION,
+  LEGACY_CLOUD_DISCOVERY_PATH,
+  LEGACY_CLOUD_EDITOR_VERSION_HEADER,
   cloudAuthenticationSchema,
   cloudBrandingSchema,
   cloudCapabilitiesSchema,
@@ -158,6 +172,9 @@ export {
   documentImageDownloadSchema,
   documentImageLinkSchema,
   documentPermissionSchema,
+  // Forevector: view, comment, and edit, each including the ones before it.
+  DOCUMENT_PERMISSIONS,
+  permissionAllows,
   imageUploadOfferSchema,
   objectUploadSchema,
   documentKindSchema,
@@ -308,6 +325,8 @@ export * from './versions'
 export * from './libraries'
 // Forevector: teams, projects, groups, and workspace access.
 export * from './teams'
+// Forevector: the server's copy of each project's work space.
+export * from './work'
 export * from './comments'
 export * from './community'
 export {

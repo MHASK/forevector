@@ -27,6 +27,11 @@ export interface CollabEditor {
   readonly graph: SceneGraph
   /** Whether this peer only receives the room's changes and sends none of its own. */
   isReadOnly(): boolean
+  /**
+   * Forevector: whether a read-only peer still writes comments, as one who may comment but not
+   * edit does; its comment threads then reach the room, and nothing else of its own.
+   */
+  canComment?(): boolean
   onEditorEvent<K extends keyof CollabEditorEvents>(
     event: K,
     handler: CollabEditorEvents[K]

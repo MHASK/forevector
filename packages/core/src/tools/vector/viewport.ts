@@ -23,7 +23,9 @@ export const viewportGet = defineTool({
 export const viewportSet = defineTool({
   name: 'set_viewport',
 
-  description: 'Set viewport position and zoom.',
+  // Forevector: in the app an agent's view is its own; people see it only by following the agent.
+  description:
+    'Set viewport position and zoom. In the app the view is your own, which people see when they follow you; theirs stays put.',
   execution: { kind: 'sync', mutation: 'view' },
   input: v.strictObject({
     x: toolNumber(v.pipe(v.number(), v.description('Center X'))),
@@ -43,7 +45,7 @@ export const viewportZoomToFit = defineTool({
   name: 'zoom_to_fit',
 
   description:
-    'Scroll and zoom the view so the given layers fit in it, zooming in no further than 100%. The layers must be on the current page.',
+    'Scroll and zoom the view so the given layers fit in it, zooming in no further than 100%. The layers must be on the current page. In the app the view is your own, which people see when they follow you.',
   execution: { kind: 'sync', mutation: 'view' },
   input: v.strictObject({
     ids: v.pipe(v.array(v.string()), v.minLength(1), v.description('Node IDs to fit in view'))
@@ -58,7 +60,7 @@ export const viewportZoomToFit = defineTool({
       return {
         error:
           `Layers not on page "${figma.currentPage.name}": ${elsewhere.map((node) => node.id).join(', ')}. ` +
-          'Show their page with activate_document (page_id) first.'
+          'Switch to their page with switch_page first.'
       }
     figma.viewport.scrollAndZoomIntoView(nodes)
     const { center, zoom } = figma.viewport

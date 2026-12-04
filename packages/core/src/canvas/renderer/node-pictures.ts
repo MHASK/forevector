@@ -6,6 +6,11 @@ import { hasImageAdjustments } from '#core/canvas/images/adjustments'
 import { isRecordingPatternTile } from '#core/canvas/patterns/tiles'
 import { recordPicture } from '#core/canvas/renderer/picture'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
+import {
+  measureTextDetail,
+  noteTextDetail,
+  tileTextDetail
+} from '#core/canvas/text/draw/low-detail'
 import { localPaintBounds } from '#core/geometry/render-bounds'
 
 function imagePaints(node: SceneNode): Fill[] {
@@ -60,8 +65,15 @@ export function drawShapeThroughNodePicture(
     return
   }
   const cached = r.nodePictures.get(node.id)
-  if (cached && cached.fontGeneration === r.fontGeneration) {
+  // Forevector: a picture of text drawn unshaped holds only for tiles coarser than it says.
+  if (
+    cached &&
+    cached.fontGeneration === r.fontGeneration &&
+    (cached.textDetailUpTo === Number.POSITIVE_INFINITY ||
+      tileTextDetail(r) < cached.textDetailUpTo)
+  ) {
     canvas.drawPicture(cached.picture)
+    noteTextDetail(r, cached.textDetailUpTo)
     return
   }
   cached?.picture.delete()
@@ -75,7 +87,13 @@ export function drawShapeThroughNodePicture(
     maxY: 0
   }
   const bounds = r.ck.LTRBRect(drawn.minX, drawn.minY, drawn.maxX, drawn.maxY)
-  const picture = recordPicture(r, bounds, draw)
-  r.nodePictures.set(node.id, { picture, fontGeneration: r.fontGeneration })
+  const { recorded: picture, validUpTo } = measureTextDetail(r, () =>
+    recordPicture(r, bounds, draw)
+  )
+  r.nodePictures.set(node.id, {
+    picture,
+    fontGeneration: r.fontGeneration,
+    textDetailUpTo: validUpTo
+  })
   canvas.drawPicture(picture)
 }

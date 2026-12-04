@@ -19,6 +19,7 @@ import { fileBrowser } from './ui'
 /**
  * Forevector: the sidebar's Starred, as Figma's: a section that folds, listing the starred files
  * and projects newest star first, each opening where it lives; a star on its row takes it off.
+ * It folds as Aura's sidebar groups do, from its title row with the chevron at the row's end.
  */
 const open = useLocalStorage('forevector:home-starred-open', true)
 const ui = fileBrowser()
@@ -55,8 +56,8 @@ function openEntry(entry: StarredEntry) {
       data-test-id="home-starred-toggle"
       @click="open = !open"
     >
-      <icon-lucide-chevron-down :class="ui.starredCaret()" :data-open="open" aria-hidden="true" />
       <span :class="ui.label()">{{ files.starred }}</span>
+      <icon-lucide-chevron-down :class="ui.starredCaret()" :data-open="open" aria-hidden="true" />
     </button>
     <template v-if="open">
       <ul v-if="stars.entries.value.length" :class="ui.starredItems()">

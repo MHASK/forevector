@@ -223,13 +223,13 @@ describe('Tauri document IO helpers', () => {
       expect(args).toEqual({
         options: {
           defaultPath: 'Untitled.fig',
-          filters: [{ name: 'Figma file', extensions: ['fig'] }]
+          filters: [{ name: 'Design file (.fig)', extensions: ['fig'] }]
         }
       })
       return '/tmp/Untitled.fig'
     })
 
-    await expect(chooseTauriFigSavePath('design')).resolves.toBe('/tmp/Untitled.fig')
+    await expect(chooseTauriFigSavePath('design', 'Untitled')).resolves.toBe('/tmp/Untitled.fig')
   })
 
   test('saves slides as a Figma Slides .deck', async () => {
@@ -237,13 +237,13 @@ describe('Tauri document IO helpers', () => {
       expect(args).toEqual({
         options: {
           defaultPath: 'Untitled.deck',
-          filters: [{ name: 'Figma Slides deck', extensions: ['deck'] }]
+          filters: [{ name: 'Slides (.deck)', extensions: ['deck'] }]
         }
       })
       return '/tmp/Untitled.deck'
     })
 
-    expect(await chooseTauriFigSavePath('slides')).toBe('/tmp/Untitled.deck')
+    expect(await chooseTauriFigSavePath('slides', 'Untitled')).toBe('/tmp/Untitled.deck')
   })
 
   test('saves a board as a FigJam .jam', async () => {
@@ -252,12 +252,24 @@ describe('Tauri document IO helpers', () => {
       expect(args).toEqual({
         options: {
           defaultPath: 'Untitled.jam',
-          filters: [{ name: 'FigJam board', extensions: ['jam'] }]
+          filters: [{ name: 'Board (.jam)', extensions: ['jam'] }]
         }
       })
       return '/tmp/Untitled.jam'
     })
 
-    await expect(chooseTauriFigSavePath('board')).resolves.toBe('/tmp/Untitled.jam')
+    await expect(chooseTauriFigSavePath('board', 'Untitled')).resolves.toBe('/tmp/Untitled.jam')
+  })
+
+  // Forevector: Save As from a branch's tab offers the file's own name, not "Untitled".
+  test('offers the document’s own name', async () => {
+    await mockSaves((_cmd, args) => {
+      expect(args).toMatchObject({ options: { defaultPath: 'Coffee roaster.fig' } })
+      return '/tmp/Coffee roaster.fig'
+    })
+
+    await expect(chooseTauriFigSavePath('design', 'Coffee roaster')).resolves.toBe(
+      '/tmp/Coffee roaster.fig'
+    )
   })
 })

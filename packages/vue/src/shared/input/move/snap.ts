@@ -67,7 +67,10 @@ export function applyMoveSnap(
     selectionBounds,
     parentTargets(parentId, editor),
     editor,
-    explicitSnapTargets(parentId, editor)
+    explicitSnapTargets(parentId, editor),
+    [],
+    // Forevector: moving among siblings snaps to equal spacing, as in Figma.
+    { spacing: true }
   )
   editor.setSnapGuides(snap.guides)
   const localCorrection = worldDeltaToParentLocal(snap.correction, parentId, editor)

@@ -5,20 +5,41 @@ import { CATALOG_ONLY_MODEL, routeModelCatalog } from '#tests/helpers/chat/catal
 import { expect, test } from '#tests/helpers/chat/fixture'
 import { ChatHarness } from '#tests/helpers/chat/harness'
 
-test('Design profile selector exposes provider and capabilities', async ({
+test('the model picker lists the Design model with its provider, and searches', async ({
   configuredChat: chat
 }) => {
+  await expect(chat.profileTrigger).toContainText('Claude Sonnet')
   await chat.profileTrigger.click()
 
-  await expect(chat.page.getByText('Design agent', { exact: true })).toBeVisible()
-  await expect(chat.page.getByRole('option', { name: /Claude Sonnet/ })).toContainText('OpenRouter')
-  await expect(chat.page.getByLabel('Supports image input')).toBeVisible()
-  await expect(chat.page.getByRole('button', { name: 'Manage models and roles…' })).toBeVisible()
+  const menu = chat.modelMenu
+  const design = menu
+    .getByRole('menuitem')
+    .filter({ has: chat.page.getByText('Claude Sonnet', { exact: true }) })
+  await expect(design).toContainText('OpenRouter')
+  await expect(menu.getByTestId('composer-model-add')).toBeVisible()
+
+  await menu.getByTestId('composer-model-search').fill('no such model here')
+  await expect(design).toBeHidden()
+  await menu.getByTestId('composer-model-search').fill('')
+  await expect(design).toBeVisible()
+})
+
+test('Add models chooses the models the picker lists', async ({ configuredChat: chat }) => {
+  await chat.profileTrigger.click()
+  await chat.modelMenu.getByTestId('composer-model-add').click()
+
+  const manager = chat.page.getByTestId('composer-model-manager')
+  await expect(manager).toBeVisible()
+  // The model in use stays listed, so its box is checked and fixed.
+  const design = manager.getByRole('checkbox', { name: /^Claude Sonnet\s*OpenRouter$/ })
+  await expect(design).toBeChecked()
+  await expect(design).toBeDisabled()
 })
 
 test('OpenRouter accepts a custom model ID from Settings', async ({ configuredChat: chat }) => {
   const customModel = 'meta-llama/llama-3.3-70b-instruct'
   await chat.openModelSettings()
+  await chat.showModelList()
   await chat.page.locator('[data-model-id]').first().click()
   await chat.page.getByLabel('Model ID').click()
   // The catalog replaces the fallback list once it loads; pick only after it has settled.
@@ -34,6 +55,7 @@ test('OpenRouter accepts a custom model ID from Settings', async ({ configuredCh
 
 test('Get API key links to the provider key page', async ({ configuredChat: chat }) => {
   await chat.openModelSettings()
+  await chat.showModelList()
   await chat.page.locator('[data-model-id]').first().click()
 
   await expect(chat.page.getByRole('link', { name: 'Get API key' })).toHaveAttribute(
@@ -46,7 +68,9 @@ test('Get API key links to the provider key page', async ({ configuredChat: chat
 async function routeOpenRouterKey(page: Page, validKey: string): Promise<string[]> {
   const keys: string[] = []
   await page.route('https://openrouter.ai/api/v1/chat/completions', (route) => {
-    const key = route.request().headers().authorization?.replace('Bearer ', '') ?? ''
+    // A request without the header reads as an empty key, which OpenRouter refuses.
+    const { authorization = '' } = route.request().headers()
+    const key = authorization.replace('Bearer ', '')
     keys.push(key)
     if (key !== validKey) {
       return route.fulfill({
@@ -85,6 +109,7 @@ test('a key replaced in Settings is used when asking again', async ({ page }) =>
   await chat.submit('Say hello')
   const toast = page.locator('[data-slot="toast"]')
   await toast.getByRole('button', { name: 'Open settings' }).click()
+  await chat.showModelList()
   await page.locator('[data-model-id]').first().click()
   await chat.apiKeyInput.fill('sk-or-valid')
   await page.getByRole('button', { name: 'Save model' }).click()

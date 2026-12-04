@@ -1,0 +1,11 @@
+// Sways the layer across `axis` (its cosine and sine), up to `amplitude` px, once every
+// `wavelength` px along it.
+uniform float amplitude;
+uniform float wavelength;
+uniform float2 axis;
+
+half4 main(float2 p) {
+  float2 q = localOf(p);
+  float sway = amplitude * sin(6.28318531 * dot(q, axis) / wavelength);
+  return sampleLocal(q + float2(-axis.y, axis.x) * sway);
+}

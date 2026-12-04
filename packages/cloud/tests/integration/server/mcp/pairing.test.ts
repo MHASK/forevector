@@ -138,7 +138,8 @@ describe('MCP for an agent paired with an editor tab', () => {
     await withAgent(`opg_${'77'.repeat(32)}`, async (client) => {
       const result = await client.callTool({ name: 'get_page_tree', arguments: {} })
       expect(result.isError).toBe(true)
-      expect(v.parse(textSchema, result).content[0].text).toContain('OpenPencil is not open')
+      // Forevector: Tomadora's names.
+      expect(v.parse(textSchema, result).content[0].text).toContain('Tomadora is not open')
     })
   })
 })

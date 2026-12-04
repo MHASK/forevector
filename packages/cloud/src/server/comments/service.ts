@@ -242,8 +242,8 @@ export function createCommentService(
     },
 
     /**
-     * Access through a share link: everyone with it reads; people signed in also comment, and
-     * moderate when the link lets them edit. A guest on any link only reads.
+     * Access through a share link: everyone with it reads; people signed in also comment when the
+     * link lets them comment, and moderate when it lets them edit. A guest on any link only reads.
      */
     async forShare(
       shareId: string,
@@ -256,7 +256,8 @@ export function createCommentService(
       return {
         documentId: resolution.documentId,
         userId,
-        canComment: userId !== null,
+        // Forevector: a view-only link reads the comments and writes none.
+        canComment: userId !== null && resolution.permission !== 'view',
         canModerate: userId !== null && resolution.permission === 'edit'
       }
     },

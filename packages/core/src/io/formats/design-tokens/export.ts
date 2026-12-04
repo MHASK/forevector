@@ -255,7 +255,7 @@ function resolverDocument(collections: readonly CollectionFiles[], stylesPath: s
  * The document's variables and styles as W3C design tokens: one file per collection mode, which
  * Figma imports as a mode, a file of typography and shadow tokens from text and effect styles,
  * and a resolver document that combines them. OpenPencil's own fields ride in
- * `$extensions["dev.openpencil"]`, so reading the export back loses nothing.
+ * `$extensions["com.tomadora"]`, so reading the export back loses nothing.
  */
 export function exportDesignTokens(graph: SceneGraph): DesignTokenExport {
   const issues: DesignTokenIssue[] = []

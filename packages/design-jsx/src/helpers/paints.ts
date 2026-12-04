@@ -4,6 +4,7 @@ import type {
   BlendMode,
   Fill,
   FillType,
+  GradientInterpolation,
   GradientStop,
   GradientTransform
 } from '@open-pencil/scene-graph'
@@ -21,7 +22,7 @@ import {
   uniformMesh,
   type MeshPoint
 } from '@open-pencil/scene-graph/mesh'
-import { paintTransformSchema } from '@open-pencil/scene-graph/paints'
+import { GRADIENT_INTERPOLATIONS, paintTransformSchema } from '@open-pencil/scene-graph/paints'
 import type { Color } from '@open-pencil/scene-graph/primitives'
 import {
   createShaderPaint,
@@ -45,6 +46,11 @@ export interface SolidPaintOptions {
 export interface GradientPaintOptions extends SolidPaintOptions {
   /** Figma's `gradientTransform`, as its plugin API's rows or as the matrix fields. */
   transform?: GradientTransformRows | GradientTransform
+  /**
+   * Forevector: the space the stops blend in: `'OKLAB'` (average color), `'OKLCH'` (nearest
+   * hue) or the plain `'SRGB'`, the default.
+   */
+  interpolation?: GradientInterpolation
 }
 
 const colorSchema = v.union([
@@ -87,6 +93,20 @@ function parseTransform(type: GradientType, transform: unknown): GradientTransfo
   )
 }
 
+/** The paint field for a blend space; the plain sRGB blend is stored as none, as Figma has it. */
+function interpolationField(
+  type: GradientType,
+  interpolation: unknown
+): Pick<Fill, 'gradientInterpolation'> {
+  if (interpolation === undefined) return {}
+  const mode = parseScriptInput(
+    `${GRADIENT_HELPERS[type]}() expects interpolation as 'SRGB', 'OKLAB' or 'OKLCH'`,
+    v.picklist(GRADIENT_INTERPOLATIONS),
+    interpolation
+  )
+  return mode === 'SRGB' ? {} : { gradientInterpolation: mode }
+}
+
 function toColor(color: PaintColor): Color {
   return typeof color === 'string' ? parseColor(color) : color
 }
@@ -123,7 +143,8 @@ export function gradient(
     gradientTransform:
       options.transform === undefined
         ? { ...IDENTITY_GRADIENT_TRANSFORM }
-        : parseTransform(type, options.transform)
+        : parseTransform(type, options.transform),
+    ...interpolationField(type, options.interpolation)
   }
 }
 

@@ -1,6 +1,7 @@
 import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
 import { instanceMainComponent, keepUsedMainComponents } from '@open-pencil/scene-graph/instances'
 import type { Color } from '@open-pencil/scene-graph/primitives'
+import { SECOND_MS, sleep } from '@open-pencil/std/timing'
 
 import {
   getPageColor,
@@ -16,9 +17,10 @@ import {
   pendingReaderPageOfNode,
   recoverReaderPage
 } from '#core/kiwi/fig/session/document-state'
-import { computeAllLayouts } from '#core/layout'
+import { computeAllLayouts, layOutLoadedPageInSlices } from '#core/layout'
 import { prepareGraphFonts } from '#core/text/prepare'
 
+import { duplicatePageNodes } from './pages/duplicate'
 import { createPageLayouts } from './pages/layouts'
 import { createPageViewportStore } from './pages/viewports'
 import type { EditorContext } from './types'
@@ -52,6 +54,14 @@ function throwIfAborted(signal?: AbortSignal): void {
 }
 
 const MAX_CONCURRENT_FONT_LOADS = 4
+/**
+ * Forevector: the longest a page waits for its fonts before it shows. Installed, cached and bundled
+ * faces load well within it; a face still downloading then draws from its saved glyphs, or the
+ * substitute, and swaps in when it arrives, so a slow or unreachable provider never holds a page.
+ */
+const PAGE_FONT_WAIT_MS = 2 * SECOND_MS
+/** Forevector: how long a page's layout runs before it lets the main thread answer. */
+const PAGE_LAYOUT_SLICE_MS = 24
 /** What preparing a page needs drawn once it is laid out, such as its shaders' frames. */
 interface PageDrawing {
   drawPageShaderFrames(
@@ -145,6 +155,7 @@ export function createPageActions(ctx: EditorContext, drawing?: PageDrawing) {
     options: PreparePageOptions
   ): Promise<void> {
     const childIds = rootIds.flatMap((id) => ctx.graph.getChildren(id).map((node) => node.id))
+    const graph = ctx.graph
     try {
       await prepareGraphFonts(ctx.graph, childIds, {
         loadFont: ctx.loadFont,
@@ -152,7 +163,16 @@ export function createPageActions(ctx: EditorContext, drawing?: PageDrawing) {
         signal: options.signal,
         concurrency: MAX_CONCURRENT_FONT_LOADS,
         label: pageName,
-        onProgress: options.onProgress
+        onProgress: options.onProgress,
+        // Forevector: fonts later than this draw when they arrive, in pictures recorded anew.
+        waitMs: PAGE_FONT_WAIT_MS,
+        onLateFonts: (loading) =>
+          void loading.then(() => {
+            if (graph !== ctx.graph) return undefined
+            ctx.getRenderer()?.invalidateAllPictures()
+            ctx.requestRender()
+            return undefined
+          })
       })
     } finally {
       ctx.getRenderer()?.invalidateAllPictures()
@@ -171,6 +191,10 @@ export function createPageActions(ctx: EditorContext, drawing?: PageDrawing) {
     options.onProgress?.({ phase: 'populating-page', detail: page.name })
     const populated = await populatePage(pageId, generation, options.signal)
     if (populated === null || generation !== pageSwitchGeneration) return null
+    // Forevector: the last piece of a large page applied in the task that ends here; its fonts
+    // and layout follow in tasks of their own.
+    if (populated) await sleep(0, options.signal)
+    if (generation !== pageSwitchGeneration) return null
     // Switching a variant, in the panel or in preview, needs the rest of its set laid out with
     // its fonts. Reading the page brought each set it uses in whole; those on other pages are
     // laid out here, without the rest of their pages.
@@ -185,7 +209,13 @@ export function createPageActions(ctx: EditorContext, drawing?: PageDrawing) {
     // A page visited before keeps the layout it got then, unless something it depends on changed.
     if ((ctx.getRenderer() || populated) && !pageLayouts.isCurrent(pageId)) {
       options.onProgress?.({ phase: 'layout', detail: page.name })
-      ctx.graph.applyDerivedLayoutDuring(() => computeAllLayouts(ctx.graph, pageId))
+      // Forevector: in slices, so a large page does not hold the main thread for its whole layout.
+      await layOutLoadedPageInSlices(
+        ctx.graph,
+        pageId,
+        () => sleep(0, options.signal),
+        PAGE_LAYOUT_SLICE_MS
+      )
       pageLayouts.record(pageId)
     }
     throwIfAborted(options.signal)
@@ -330,6 +360,26 @@ export function createPageActions(ctx: EditorContext, drawing?: PageDrawing) {
     }
   }
 
+  /**
+   * Forevector: Duplicate page: copies the page below it, its layers loaded first, and opens the
+   * copy. `name` is the copy's, "Copy of" the page's when omitted. Returns the copy's id.
+   */
+  async function duplicatePage(pageId: string, name?: string): Promise<string | null> {
+    await loadPageNodes(pageId)
+    const copy = duplicatePageNodes(ctx, pageId, name)
+    if (!copy) return null
+    // Undo leaves the copy for the page it came from before the copy goes; redo opens it again.
+    ctx.undo.extendLastStep({
+      label: 'Duplicate page',
+      forward: () => void switchPage(copy.id),
+      inverse: () => {
+        if (ctx.state.currentPageId === copy.id) void switchPage(pageId)
+      }
+    })
+    await switchPage(copy.id)
+    return copy.id
+  }
+
   function movePage(pageId: string, index: number) {
     const pages = ctx.graph.getPages()
     const currentIndex = pages.findIndex((page) => page.id === pageId)
@@ -373,6 +423,7 @@ export function createPageActions(ctx: EditorContext, drawing?: PageDrawing) {
     switchToPreviousPage: () => switchToAdjacentPage(-1),
     addPage,
     deletePage,
+    duplicatePage,
     movePage,
     renamePage,
     setPageColor,

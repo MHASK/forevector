@@ -8,16 +8,17 @@ export type CloudInvitationState =
   | 'unavailable'
 
 /** What the invitation opens: one document, or a whole workspace. */
-export type CloudInvitationSummary = (
-  | { kind: 'document'; documentName: string; permission: 'edit' | 'view' }
-  | { kind: 'workspace'; workspaceName: string; role: 'admin' | 'editor' | 'viewer' }
-) & {
-  inviterName: string
-  /** How long until it expires, already worded, such as `6 days`. */
-  expiresIn: string
-  /** The invited address with most of it hidden, such as `g•••@studio.example`. */
-  recipientHint: string
-  host: string
-  /** A self-hosted server this editor has never connected to. */
-  unknownServer?: boolean
-}
+export type CloudInvitationSummary = // Forevector: `comment` too.
+  (
+    | { kind: 'document'; documentName: string; permission: 'edit' | 'comment' | 'view' }
+    | { kind: 'workspace'; workspaceName: string; role: 'admin' | 'editor' | 'viewer' }
+  ) & {
+    inviterName: string
+    /** How long until it expires, already worded, such as `6 days`. */
+    expiresIn: string
+    /** The invited address with most of it hidden, such as `g•••@studio.example`. */
+    recipientHint: string
+    host: string
+    /** A self-hosted server this editor has never connected to. */
+    unknownServer?: boolean
+  }

@@ -8,8 +8,6 @@ import { discussed, long, resolved } from './examples/threads'
 
 type Args = {
   thread: CommentThread
-  number: number
-  pageName: string
   active: boolean
   unread?: boolean
 }
@@ -18,7 +16,7 @@ const meta = {
   title: 'App/Editor/Comments/List Item',
   component: CommentListItem,
   tags: ['autodocs'],
-  args: { thread: discussed, number: 4, pageName: 'Checkout', active: false },
+  args: { thread: discussed, active: false },
   render: (args) => ({
     components: { CommentListItem },
     setup: () => ({ args }),
@@ -29,7 +27,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/** Who took part, where, and a plain preview of the Markdown. */
+/** Who started it, when, and a plain preview of the Markdown with its line breaks. */
 export const Discussed: Story = {}
 
 export const Active: Story = { args: { active: true } }
@@ -37,9 +35,9 @@ export const Active: Story = { args: { active: true } }
 /** Something in the thread the account has not read yet. */
 export const Unread: Story = { args: { unread: true } }
 
-export const Resolved: Story = { args: { thread: resolved, number: 2 } }
+export const Resolved: Story = { args: { thread: resolved } }
 
-export const LongText: Story = { args: { thread: long, number: 7 } }
+export const LongText: Story = { args: { thread: long } }
 
 /** Pins as they sit on the canvas: an author's avatar, open, resolved, unread, and one being written. */
 export const Pins: StoryObj = {

@@ -49,6 +49,8 @@ export type StorageDocument = StorageDocumentMetadata & {
   } | null
   /** Forevector: the Cloud project the document is filed under; null or absent for a draft. */
   projectId?: string | null
+  /** Forevector: who made it, by user id, when the provider says. */
+  createdBy?: string
 }
 
 /** Stored bytes and the revision they are, when the provider tracks revisions. */

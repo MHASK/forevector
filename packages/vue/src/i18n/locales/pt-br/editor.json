@@ -10,6 +10,7 @@
   "arcRatio": "Proporção",
   "stickyPlaceholder": "Digite qualquer coisa, @mencione qualquer pessoa",
   "connectorLabelPlaceholder": "Adicionar texto",
+  "emptyCanvasHint": "Pressione {shortcut} e arraste para desenhar um frame",
   "showUI": "Mostrar interface ({shortcut})",
   "openChat": "Abrir chat de IA",
   "closeChat": "Fechar chat de IA",

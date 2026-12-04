@@ -16,7 +16,7 @@ const STORYBOOK = [...STORYBOOK_EXPORT, '--framework', 'html']
 setDefaultTimeout(30_000)
 
 const io = new IORegistry(BUILTIN_IO_FORMATS)
-const MANIFEST = '.openpencil-stories.json'
+const MANIFEST = '.tomadora-stories.json'
 
 /** Entries a user sees in the output folder; the manifest is a dot file. */
 async function outputEntries(output: string): Promise<string[]> {
@@ -82,6 +82,55 @@ test('export CLI replaces stale generated stories and keeps hand-written ones', 
   expect(await Bun.file(join(output, 'New.stories.ts')).exists()).toBe(true)
   expect((await outputEntries(output)).some((entry) => entry.endsWith('.design'))).toBe(false)
   expect(await Bun.file(join(output, 'Mine.stories.ts')).text()).toBe('export default {}\n')
+})
+
+test('export CLI replaces what an export under the old names wrote and moves its manifest', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-storybook-cli-'))
+  const output = join(dir, 'stories')
+  const shared = 'openpencil/library/tokens.css'
+  await mkdir(join(output, 'openpencil/library'), { recursive: true })
+  await Bun.write(join(output, 'Old.stories.ts'), 'export default {}\n')
+  await Bun.write(join(output, shared), ':root {}\n')
+  const owner = { source: '../library.fig', page: 'Library' }
+  await Bun.write(
+    join(output, '.openpencil-stories.json'),
+    JSON.stringify({ version: 1, files: { 'Old.stories.ts': owner, [shared]: owner } })
+  )
+
+  const figPath = await writeComponentFixture(dir, ['New'])
+  const { exitCode } = await runCLI([
+    'export',
+    figPath,
+    ...STORYBOOK,
+    '--no-design-images',
+    '--output',
+    output
+  ])
+
+  expect(exitCode).toBe(0)
+  expect(await outputEntries(output)).toEqual(['New.stories.ts'])
+  expect(await Bun.file(join(output, '.openpencil-stories.json')).exists()).toBe(false)
+  const manifest: unknown = JSON.parse(await Bun.file(join(output, MANIFEST)).text())
+  expect(manifest).toEqual({ version: 1, files: { 'New.stories.ts': owner } })
+})
+
+test('export CLI reads rules under the old file name when the new one is missing', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-storybook-cli-'))
+  const figPath = await writeComponentFixture(dir, ['Badge'])
+  const args = ['export', figPath, ...STORYBOOK, '--no-design-images', '--output', 'stories']
+  const rules = (title: string) => JSON.stringify({ rules: [{ match: '**', title }] })
+  await Bun.write(join(dir, 'openpencil.stories.json'), rules('Old/{name}'))
+
+  expect((await runCLI(args, { cwd: dir })).exitCode).toBe(0)
+  expect(await Bun.file(join(dir, 'stories/Badge.stories.ts')).text()).toContain(
+    "title: 'Old/Badge'"
+  )
+
+  await Bun.write(join(dir, 'tomadora.stories.json'), rules('New/{name}'))
+  expect((await runCLI(args, { cwd: dir })).exitCode).toBe(0)
+  expect(await Bun.file(join(dir, 'stories/Badge.stories.ts')).text()).toContain(
+    "title: 'New/Badge'"
+  )
 })
 
 test('export CLI re-exports generated components into the folder it wrote them to', async () => {

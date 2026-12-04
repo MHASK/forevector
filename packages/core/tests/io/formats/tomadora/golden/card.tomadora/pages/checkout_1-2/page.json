@@ -1,0 +1,11 @@
+{
+  "id": "1:2",
+  "type": "CANVAS",
+  "name": "Checkout",
+  "width": 0,
+  "height": 0,
+  "children": [
+    { "$file": "card_1-7.json" },
+    { "$file": "flows_1-12/section.json" }
+  ]
+}

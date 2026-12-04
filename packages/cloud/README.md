@@ -1,6 +1,7 @@
 # @open-pencil/cloud
 
-Optional, self-hostable OpenPencil Cloud: accounts, workspaces, immutable document revisions in
+<!-- Forevector: Tomadora's names. -->
+Optional, self-hostable Tomadora Cloud: accounts, workspaces, immutable document revisions in
 S3-compatible storage, sharing, enrollment, quotas, and transactional email. The editor stays
 local-first and works without it.
 
@@ -15,22 +16,22 @@ local-first and works without it.
 
 ## Running
 
-The Node runtime reads one deployment TOML file named by `OPENPENCIL_CLOUD_CONFIG` and resolves
+The Node runtime reads one deployment TOML file named by `TOMADORA_CLOUD_CONFIG` and resolves
 secrets from the environment. Start from
-[`deploy/openpencil-cloud.example.toml`](./deploy/openpencil-cloud.example.toml), then build and run
+[`deploy/tomadora-cloud.example.toml`](./deploy/tomadora-cloud.example.toml), then build and run
 the server on Node 22 or later, installed from npm or built from a checkout:
 
 ```sh
-npx -p @open-pencil/cloud openpencil-cloud   # openpencil-services runs the services server
+npx -p @open-pencil/cloud tomadora-cloud   # tomadora-services runs the services server
 bun --filter @open-pencil/cloud build:standalone && bun --filter @open-pencil/cloud start
 ```
 
-The server migrates the database before it accepts requests. The
-[self-hosting guide](https://openpencil.dev/cloud/self-hosting/) covers building with the
+The server migrates the database before it accepts requests. The self-hosting guide in
+[`packages/docs/cloud/self-hosting/`](../docs/cloud/self-hosting/) covers building with the
 portal, configuration, the editor address, operator commands, and upgrades;
 [`deploy/README.md`](./deploy/README.md) covers local development and end-to-end tests, and
 [`deploy/security.md`](./deploy/security.md) covers hardening. The design is described in
-[Cloud Architecture](https://openpencil.dev/development/cloud).
+[Cloud Architecture](../docs/development/cloud.md).
 
 ## Tests
 

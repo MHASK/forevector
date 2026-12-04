@@ -1,0 +1,8 @@
+{
+  "onMembersDevices": "En los dispositivos de los miembros",
+  "alsoOnServer": "También guardado en el servidor del equipo",
+  "keptOnServer": "Guardado antes en el servidor del equipo, solo lectura",
+  "serverKeepsNoFiles": "Este servidor del equipo no guarda archivos. Guarda una copia en este dispositivo para conservar tus cambios.",
+  "startedOnDevice": "Creado en este dispositivo. Este equipo guarda sus archivos en los dispositivos de los miembros: compártelo en vivo para trabajar juntos.",
+  "historyKept": "El servidor del equipo conserva estas versiones de antes. Abre una para verla o guarda una copia en este dispositivo."
+}

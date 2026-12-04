@@ -3,6 +3,7 @@ import {
   CLOUD_PROTOCOL_VERSION,
   cloudDiscoverySchema,
   isEditorVersionAtLeast,
+  LEGACY_CLOUD_DISCOVERY_PATH,
   type CloudDiscovery
 } from '#cloud/contract'
 import * as v from 'valibot'
@@ -22,7 +23,7 @@ export type DiscoverCloudOptions = {
 
 /**
  * Why a server could not be used: the address is not a web address, nothing answered, something
- * answered but not as OpenPencil Cloud, the server is older than this editor supports, or this
+ * answered but not as Tomadora Cloud, the server is older than this editor supports, or this
  * editor is older than the server supports.
  */
 export type CloudDiscoveryFailure =
@@ -46,21 +47,27 @@ export class CloudClientError extends Error {
 const discoveryBodySchema = v.pipe(v.string(), v.parseJson(), v.looseObject({}))
 const protocolSchema = v.looseObject({ protocolVersion: v.string() })
 
-function discoveryURL(serverURL: string): URL {
+// Forevector: Tomadora's name in this file's messages.
+function serverURLOf(serverURL: string): URL {
   let url: URL
   try {
     url = new URL(serverURL)
   } catch (error) {
-    throw new CloudClientError('OpenPencil server URL is invalid', error, 'invalid-address')
+    throw new CloudClientError('Tomadora server URL is invalid', error, 'invalid-address')
   }
   if (url.protocol !== 'https:' && url.protocol !== 'http:') {
     throw new CloudClientError(
-      'OpenPencil server URL must use HTTP or HTTPS',
+      'Tomadora server URL must use HTTP or HTTPS',
       undefined,
       'invalid-address'
     )
   }
-  url.pathname = CLOUD_DISCOVERY_PATH
+  return url
+}
+
+function discoveryURL(server: URL, path: string): URL {
+  const url = new URL(server)
+  url.pathname = path
   url.search = ''
   url.hash = ''
   return url
@@ -75,14 +82,14 @@ function protocolMismatch(version: string): CloudDiscoveryFailure | null {
 function parseDiscoveryBody(text: string, editorVersion: string | undefined): CloudDiscovery {
   const body = v.safeParse(discoveryBodySchema, text)
   if (!body.success) {
-    throw new CloudClientError('OpenPencil server discovery is not JSON', body.issues, 'not-cloud')
+    throw new CloudClientError('Tomadora server discovery is not JSON', body.issues, 'not-cloud')
   }
   const discovery = v.safeParse(cloudDiscoverySchema, body.output)
   if (discovery.success) {
     const minimum = discovery.output.minimumEditorVersion
     if (minimum && editorVersion && !isEditorVersionAtLeast(editorVersion, minimum)) {
       throw new CloudClientError(
-        `OpenPencil server needs editor ${minimum} or later`,
+        `Tomadora server needs editor ${minimum} or later`,
         undefined,
         'editor-outdated'
       )
@@ -94,8 +101,8 @@ function parseDiscoveryBody(text: string, editorVersion: string | undefined): Cl
   const mismatch = version === null ? null : protocolMismatch(version)
   throw new CloudClientError(
     mismatch
-      ? `OpenPencil server speaks protocol ${version}`
-      : 'OpenPencil server discovery is invalid',
+      ? `Tomadora server speaks protocol ${version}`
+      : 'Tomadora server discovery is invalid',
     discovery.issues,
     mismatch ?? 'not-cloud'
   )
@@ -110,14 +117,27 @@ export async function discoverCloud(
   const signal = anySignal([options.signal, timeoutSignal])
 
   try {
-    const response = await fetchImplementation(discoveryURL(serverURL), {
-      headers: { Accept: 'application/json' },
-      redirect: 'follow',
-      signal
-    })
+    const server = serverURLOf(serverURL)
+    const request = (path: string) =>
+      fetchImplementation(discoveryURL(server, path), {
+        headers: { Accept: 'application/json' },
+        redirect: 'follow',
+        signal
+      })
+    let response: Response | null = null
+    try {
+      response = await request(CLOUD_DISCOVERY_PATH)
+    } catch (error) {
+      if (signal.aborted) throw error
+    }
+    // Forevector: a server from before the rename answers only at upstream's address. Its 404 for
+    // the new one carries no CORS header, so a browser reports it as a failed request instead.
+    if (!response || response.status === 404) {
+      response = await request(LEGACY_CLOUD_DISCOVERY_PATH)
+    }
     if (!response.ok) {
       throw new CloudClientError(
-        `OpenPencil server discovery failed with HTTP ${response.status}`,
+        `Tomadora server discovery failed with HTTP ${response.status}`,
         undefined,
         response.status >= 500 ? 'unreachable' : 'not-cloud'
       )
@@ -126,8 +146,8 @@ export async function discoverCloud(
   } catch (error) {
     if (error instanceof CloudClientError) throw error
     if (signal.aborted) {
-      throw new CloudClientError('OpenPencil server discovery was cancelled or timed out', error)
+      throw new CloudClientError('Tomadora server discovery was cancelled or timed out', error)
     }
-    throw new CloudClientError('OpenPencil server discovery failed', error)
+    throw new CloudClientError('Tomadora server discovery failed', error)
   }
 }

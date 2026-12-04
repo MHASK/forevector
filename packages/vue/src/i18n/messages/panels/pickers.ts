@@ -48,5 +48,50 @@ export const pickerPanelMessageDefaults = {
   brightness: 'Brightness',
   lightness: 'Lightness',
   chroma: 'Chroma',
-  alpha: 'Alpha'
+  alpha: 'Alpha',
+  /** Forevector: the picker's comparison swatch, the colour it opened with beside the new one. */
+  previousColor: 'Previous',
+  newColor: 'New',
+  /** Forevector: a colour model row's button that copies that model's value as CSS. */
+  copyColorAs: params('Copy {format} as CSS'),
+  colorFormat: 'Color format',
+  /** Forevector: the value field's format list names OkHCL by its CSS name, and adds Hex. */
+  formatOklch: 'OKLCH',
+  formatHex: 'Hex',
+  /** Forevector: the picker's options menu: what a hue change does to a colour out of gamut. */
+  pickerOptions: 'Picker options',
+  whenChangingHue: 'When changing hue…',
+  hueFindClosest: 'Find closest color',
+  hueMaintainChroma: 'Maintain chroma',
+  hueMaintainLightness: 'Maintain lightness',
+  /** Forevector: a fill row's paint type segments. */
+  fillType: 'Fill type',
+  /** Forevector: the gradient maker's options popover and its actions. */
+  gradientOptions: 'Gradient options',
+  distributeStops: 'Distribute colors',
+  flipGradient: 'Flip gradient',
+  editGradientOnCanvas: 'Edit gradient on canvas',
+  /**
+   * Forevector: the space a gradient blends in, and its choices: the plain sRGB blend, OKLab
+   * (keeps the middle as bright as the ends) and OKLCH (passes through the hues between).
+   */
+  gradientInterpolation: 'Interpolation',
+  interpolationStandard: 'Standard',
+  interpolationOklab: 'Average color',
+  interpolationOklch: 'Nearest hue',
+  /**
+   * Forevector: an image, video or shader fill row: its thumbnail opens the fill picker, showing
+   * Edit under the pointer; the image or clip is replaced or taken out from the row.
+   */
+  editFillShort: 'Edit',
+  replaceImage: 'Replace image',
+  removeImage: 'Remove image',
+  replaceVideo: 'Replace video',
+  removeVideo: 'Remove video',
+  /** Forevector: an image or video fill's framing, as the row's Fit segments name it. */
+  fit: 'Fit',
+  fitContain: 'Contain',
+  fitCover: 'Cover',
+  fitCrop: 'Crop',
+  fitTile: 'Tile'
 } as const

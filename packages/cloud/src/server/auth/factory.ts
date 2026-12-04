@@ -1,8 +1,10 @@
+/* eslint-disable max-lines -- Forevector: the rename's few lines take it past 600 */
 import { createEnrollmentService, type EnrollmentService } from '#cloud/admin/enrollment/service'
 import {
   CLOUD_ACCESS_TOKEN_MAX_DAYS,
   CLOUD_ACCESS_TOKEN_NAME_MAX_LENGTH,
-  CLOUD_ACCESS_TOKEN_PREFIX
+  CLOUD_ACCESS_TOKEN_PREFIX,
+  isCloudDesktopClient
 } from '#cloud/contract'
 import { createTermsService } from '#cloud/server/account/terms'
 import type { CloudServerConfig } from '#cloud/server/config'
@@ -83,9 +85,11 @@ export function createBetterAuthAdapter(
   // A new address is confirmed through a link sent to it, so changing one needs email delivery.
   const emailChangeAvailable = Boolean(config.emailPasswordEnabled && authenticationEmail)
   const providers = signInProviders(config)
+  // Forevector: authenticator apps and Better Auth call the server by its own name, else the product's.
+  const serverName = config.branding?.name ?? 'Tomadora'
   // The plugins are built first, so the options below name their endpoints by the paths they declare.
   const twoStep = twoFactor({
-    issuer: 'OpenPencil Cloud',
+    issuer: serverName,
     trustDeviceMaxAge: config.mfaTrustedDeviceDays * 24 * 60 * 60,
     allowPasswordless: true,
     totpOptions: { disable: !config.totpEnabled, allowPasswordless: true },
@@ -101,7 +105,7 @@ export function createBetterAuthAdapter(
   })
   const devices = deviceAuthorization({
     verificationUri: new URL('/auth/device', config.publicURL).href,
-    validateClient: (clientId) => clientId.startsWith('openpencil-desktop:')
+    validateClient: isCloudDesktopClient
   })
   const administration = admin()
   // Personal access tokens. Cloud reads them itself (`resolveAccessToken`), for the document API
@@ -127,7 +131,7 @@ export function createBetterAuthAdapter(
     emailChangeAvailable
   )
   const auth = betterAuth({
-    appName: 'OpenPencil Cloud',
+    appName: serverName,
     logger: betterAuthLogger,
     baseURL: config.publicURL,
     basePath: AUTH_BASE_PATH,

@@ -138,6 +138,18 @@ test('a multi-layer export stacks the layers as the page does, whatever order th
   expect(exportedRgba(graph, pageId, ids)(30, 20)).toEqual([255, 0, 0, 255])
 })
 
+test('a layer exported with the frame that holds it is drawn once, by the frame', () => {
+  const graph = new SceneGraph()
+  const page = graph.getPages()[0]
+  const frame = graph.createNode('FRAME', page.id, { width: 40, height: 40, fills: [] })
+  const half = graph.createNode('RECTANGLE', frame.id, {
+    width: 40,
+    height: 40,
+    fills: [{ ...solidFill(1, 0, 0)[0], opacity: 0.5 }]
+  })
+  expect(exportedRgba(graph, page.id, [half.id, frame.id])(20, 20)[3]).toBe(128)
+})
+
 test('a layer blends with the selected layers under it', () => {
   const multiply = overlappingPair('MULTIPLY')
   expect(exportedRgba(multiply.graph, multiply.pageId, multiply.ids)(30, 20)).toEqual([

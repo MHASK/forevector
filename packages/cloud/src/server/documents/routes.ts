@@ -8,6 +8,7 @@ import {
   DocumentPurgeFailedError,
   UploadInvalidError
 } from '#cloud/server/documents/errors'
+import { TeamFileStorageOffError } from '#cloud/server/documents/storage'
 import { StorageQuotaExceededError } from '#cloud/server/quota'
 import {
   CLOUD_RATE_LIMITS,
@@ -46,6 +47,10 @@ export function documentDomainError(context: Context, error: unknown): Response 
   }
   if (error instanceof UploadInvalidError) {
     return context.json({ error: { code: 'invalid_upload' as const } }, 422)
+  }
+  // Forevector: a content write to a server that doesn't store team files.
+  if (error instanceof TeamFileStorageOffError) {
+    return context.json({ error: { code: 'team_storage_off' as const } }, 409)
   }
   return null
 }

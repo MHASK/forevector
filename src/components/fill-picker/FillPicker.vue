@@ -1,9 +1,7 @@
 <script setup lang="ts">
-import { omit } from 'es-toolkit'
-import { PopoverContent, PopoverPortal, PopoverTrigger } from 'reka-ui'
+import { PopoverClose, PopoverContent, PopoverPortal, PopoverTrigger } from 'reka-ui'
 import { tv } from 'tailwind-variants'
-import { computed } from 'vue'
-import IconGrid from '~icons/lucide/grid-3x3'
+import { computed, type VNode } from 'vue'
 
 import type { Fill } from '@open-pencil/scene-graph'
 import {
@@ -21,31 +19,28 @@ import {
   usePickerGesture,
   type PickerKeepOpen
 } from '@open-pencil/vue/primitives/ColorPicker'
-import { FillRoot } from '@open-pencil/vue/primitives/Fill'
+import { FillRoot, type FillActions, type FillCategory } from '@open-pencil/vue/primitives/Fill'
 
-import { fvMessages } from '@/app/forevector/messages'
 import ColorPickerPanel from '@/components/color-picker-panel/ColorPickerPanel.vue'
 import { useEyedropperKeepOpen } from '@/components/color-picker-panel/eyedropper'
+import FillPickerTabs from '@/components/fill-picker/FillPickerTabs.vue'
 import GradientEditor from '@/components/fill-picker/GradientEditor.vue'
 import ImageFillPicker from '@/components/fill-picker/ImageFillPicker.vue'
 import MeshFillPicker from '@/components/fill-picker/mesh/MeshFillPicker.vue'
 import ShaderFillPicker from '@/components/fill-picker/shader/ShaderFillPicker.vue'
 import VideoFillPicker from '@/components/forevector/video/VideoFillPicker.vue'
+import IconButton from '@/components/ui/button/IconButton.vue'
 import { useInlineSide } from '@/components/ui/direction/inline-side'
 import AppPopoverRoot from '@/components/ui/overlay/AppPopoverRoot.vue'
 import { usePopoverUI } from '@/components/ui/overlay/popover'
-import Tip from '@/components/ui/overlay/Tip.vue'
 import FillSwatchTrigger from '@/components/ui/paint/FillSwatchTrigger.vue'
-import fillPickerTheme from '@/theme/fill-picker'
+import pickerTheme from '@/theme/forevector/paint/picker'
 
+import { activeFillKind, convertFillKind, withoutFrame, type FillPickerKind } from './kind'
 import { useImageFill } from './useImageFill'
 
 const startSide = useInlineSide('start')
-const fillPicker = tv(fillPickerTheme)
-
-function tabClass(active: boolean) {
-  return fillPicker({ active }).tab()
-}
+const picker = tv(pickerTheme)()
 
 const {
   fill,
@@ -80,6 +75,7 @@ const image = useImageFill(() =>
 const imageBackground = computed(() =>
   image.url.value ? `center / cover no-repeat url("${image.url.value}")` : undefined
 )
+defineSlots<{ trigger?(): VNode[] }>()
 const activeStop = defineModel<number>('activeStop')
 /** The mesh point selected here and on the canvas. */
 const meshPoint = defineModel<number | null>('meshPoint', { default: null })
@@ -120,14 +116,7 @@ const drawn = computed(() => shader !== null || mesh !== null)
  * it, and a later Image tab would find the shader or mesh again.
  */
 function update(next: Fill) {
-  const left = drawn.value ? omit(next, ['imageHash']) : next
-  gesture.change(() => emit('update', left))
-}
-
-/** From a shader or mesh, which is already an image paint, the Image tab starts an empty one. */
-function toImage(toImageFill: () => void) {
-  if (drawn.value) update(fill)
-  else toImageFill()
+  gesture.change(() => emit('update', withoutFrame(next, drawn.value)))
 }
 
 /** An image arrives once its file is read, a step of its own even if a press is held by then. */
@@ -153,9 +142,31 @@ const pickerOkhcl = computed<OkHCLControls | null>(() =>
     : null
 )
 const cls = usePopoverUI({
-  content: 'max-h-(--reka-popover-content-available-height) w-60 overflow-y-auto p-0'
+  content:
+    'max-h-(--reka-popover-content-available-height) w-auto overflow-x-hidden overflow-y-auto rounded-md bg-chrome p-0'
 })
 const panels = useMessages('panels')
+const common = useMessages('common')
+
+function activeKind(category: FillCategory): FillPickerKind {
+  return activeFillKind(category, shader !== null, mesh !== null)
+}
+
+function selectKind(kind: FillPickerKind, actions: FillActions) {
+  if (kind === 'SHADER') {
+    if (!shader) updateShader(DEFAULT_SHADER_PRESET)
+  } else if (kind === 'MESH') {
+    if (!mesh) updateMesh(defaultMeshGradient())
+  } else convertFillKind(kind, actions, drawn.value, () => update(fill))
+}
+
+function onOpenAutoFocus(event: Event) {
+  const scope = event.target instanceof HTMLElement ? event.target : null
+  const field = scope?.querySelector<HTMLElement>('[data-picker-autofocus]')
+  if (!field) return
+  event.preventDefault()
+  field.focus()
+}
 
 /** Dragging a gradient handle or sampling a color on the canvas leaves the picker open. */
 const keepPickerOpen = useEyedropperKeepOpen(() => keepOpen)
@@ -165,18 +176,24 @@ const outside = pickerOutsideHandlers(() => keepPickerOpen)
 <template>
   <FillRoot :fill="fill" @update="update" v-slot="root">
     <AppPopoverRoot v-model:open="popupOpen" overlay-kind="picker" @update:open="onOpenChange">
+      <!-- Forevector: a fill row may open the picker from its own trigger, such as an image
+      fill's thumbnail; the swatch is the default. -->
       <PopoverTrigger as-child>
-        <FillSwatchTrigger
-          :fill="fill"
-          :label="label ?? panels.fill"
-          :background="swatchBackground ?? imageBackground"
-          data-test-id="fill-picker-swatch"
-        />
+        <slot name="trigger">
+          <FillSwatchTrigger
+            :fill="fill"
+            :label="label ?? panels.fill"
+            :background="swatchBackground ?? imageBackground"
+            data-test-id="fill-picker-swatch"
+          />
+        </slot>
       </PopoverTrigger>
 
       <PopoverPortal v-if="portalActive">
         <!-- Top-aligned, so switching paint types changes only its bottom, as in Figma; the
-             collision shift moves it only to stay in the window. -->
+             collision shift moves it only to stay in the window. Forevector: a solid paint is
+             the measured 530 wide picker with the paint types as its strip tabs; the other types
+             keep the strip over a 280 wide body, the panel width, padded 12. -->
         <PopoverContent
           :class="cls.content"
           :side-offset="4"
@@ -185,124 +202,78 @@ const outside = pickerOutsideHandlers(() => keepPickerOpen)
           data-picker-content
           @pointer-down-outside="outside.onPointerDownOutside"
           @focus-outside="outside.onFocusOutside"
+          @open-auto-focus="onOpenAutoFocus"
         >
-          <!-- As in Figma: the paint types, a divider, then the type's controls inset 16 px. -->
-          <div class="flex items-center gap-0.5 border-b border-border p-2">
-            <Tip :label="panels.solid">
-              <button
-                :data-active="root.category === 'SOLID' || undefined"
-                :class="tabClass(root.category === 'SOLID')"
-                :aria-label="panels.solid"
-                data-test-id="fill-picker-tab-solid"
-                @click="root.actions.toSolid"
-              >
-                <icon-lucide-square class="size-3.5" />
-              </button>
-            </Tip>
-            <Tip :label="panels.gradient">
-              <button
-                :data-active="root.category === 'GRADIENT' || undefined"
-                :class="tabClass(root.category === 'GRADIENT')"
-                :aria-label="panels.gradient"
-                data-test-id="fill-picker-tab-gradient"
-                @click="root.actions.toGradient"
-              >
-                <icon-lucide-opacity class="size-3.5" />
-              </button>
-            </Tip>
-            <Tip :label="panels.image">
-              <button
-                :data-active="(root.category === 'IMAGE' && !drawn) || undefined"
-                :class="tabClass(root.category === 'IMAGE' && !drawn)"
-                :aria-label="panels.image"
-                data-test-id="fill-picker-tab-image"
-                @click="toImage(root.actions.toImage)"
-              >
-                <icon-lucide-image class="size-3.5" />
-              </button>
-            </Tip>
-            <!-- Forevector: Figma's Video tab, after Image. -->
-            <Tip :label="fvMessages.video.video">
-              <button
-                :data-active="root.category === 'VIDEO' || undefined"
-                :class="tabClass(root.category === 'VIDEO')"
-                :aria-label="fvMessages.video.video"
-                data-test-id="fill-picker-tab-video"
-                @click="root.actions.toVideo"
-              >
-                <icon-lucide-square-play class="size-3.5" />
-              </button>
-            </Tip>
-            <Tip :label="panels.shader">
-              <button
-                :data-active="shader !== null || undefined"
-                :class="tabClass(shader !== null)"
-                :aria-label="panels.shader"
-                data-test-id="fill-picker-tab-shader"
-                @click="shader || updateShader(DEFAULT_SHADER_PRESET)"
-              >
-                <icon-lucide-sparkles class="size-3.5" />
-              </button>
-            </Tip>
-            <Tip :label="panels.mesh">
-              <button
-                :data-active="mesh !== null || undefined"
-                :class="tabClass(mesh !== null)"
-                :aria-label="panels.mesh"
-                data-test-id="fill-picker-tab-mesh"
-                @click="mesh || updateMesh(defaultMeshGradient())"
-              >
-                <IconGrid class="size-3.5" />
-              </button>
-            </Tip>
-          </div>
+          <ColorPickerPanel
+            v-if="root.category === 'SOLID' && !drawn"
+            :color="root.fill.color"
+            :okhcl="pickerOkhcl"
+            eyedropper
+            @update="update(applySolidFillColor(root.fill, $event))"
+          >
+            <template #tabs>
+              <FillPickerTabs
+                :active="activeKind(root.category)"
+                @select="selectKind($event, root.actions)"
+              />
+            </template>
+          </ColorPickerPanel>
 
-          <div class="p-4">
-            <ColorPickerPanel
-              v-if="root.category === 'SOLID'"
-              :color="root.fill.color"
-              :okhcl="pickerOkhcl"
-              eyedropper
-              @update="update(applySolidFillColor(root.fill, $event))"
-            />
+          <div v-else class="flex w-[17.5rem] flex-col">
+            <div :class="picker.strip()">
+              <div :class="picker.tabs()">
+                <FillPickerTabs
+                  :active="activeKind(root.category)"
+                  @select="selectKind($event, root.actions)"
+                />
+              </div>
+              <div :class="picker.actions()">
+                <PopoverClose as-child>
+                  <IconButton :label="common.close" size="xs">
+                    <icon-lucide-x class="size-3" />
+                  </IconButton>
+                </PopoverClose>
+              </div>
+            </div>
+            <div class="p-3">
+              <GradientEditor
+                v-if="root.category === 'GRADIENT'"
+                v-model:active-stop="activeStop"
+                :fill="root.fill"
+                @update="update"
+              />
 
-            <GradientEditor
-              v-if="root.category === 'GRADIENT'"
-              v-model:active-stop="activeStop"
-              :fill="root.fill"
-              @update="update"
-            />
+              <MeshFillPicker
+                v-if="mesh"
+                v-model:point="meshPoint"
+                v-model:mirror="meshMirror"
+                :mesh="mesh.mesh"
+                @update="updateMesh"
+              />
 
-            <MeshFillPicker
-              v-if="mesh"
-              v-model:point="meshPoint"
-              v-model:mirror="meshMirror"
-              :mesh="mesh.mesh"
-              @update="updateMesh"
-            />
+              <ShaderFillPicker
+                v-else-if="shader"
+                :preset="shader.preset"
+                :preview="image.url.value"
+                @update="updateShader"
+              />
 
-            <ShaderFillPicker
-              v-else-if="shader"
-              :preset="shader.preset"
-              :preview="image.url.value"
-              @update="updateShader"
-            />
+              <ImageFillPicker
+                v-else-if="root.category === 'IMAGE'"
+                :fill="root.fill"
+                :layer-size="layerSize"
+                @update="update"
+                @image="updateImage"
+              />
 
-            <ImageFillPicker
-              v-else-if="root.category === 'IMAGE'"
-              :fill="root.fill"
-              :layer-size="layerSize"
-              @update="update"
-              @image="updateImage"
-            />
-
-            <VideoFillPicker
-              v-else-if="root.category === 'VIDEO'"
-              :fill="root.fill"
-              :layer-size="layerSize"
-              @update="update"
-              @image="updateImage"
-            />
+              <VideoFillPicker
+                v-else-if="root.category === 'VIDEO'"
+                :fill="root.fill"
+                :layer-size="layerSize"
+                @update="update"
+                @image="updateImage"
+              />
+            </div>
           </div>
         </PopoverContent>
       </PopoverPortal>

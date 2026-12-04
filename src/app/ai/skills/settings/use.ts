@@ -2,6 +2,8 @@ import { computed, ref, shallowRef, watch } from 'vue'
 
 import { IS_TAURI } from '@open-pencil/core/constants'
 
+import { useTeamSkillSharing } from '@/app/forevector/skills/settings'
+
 import {
   enabledSkills,
   foundSkills,
@@ -61,6 +63,11 @@ export function useSkillsSettings() {
   const selectedKey = ref<string | null>(null)
   /** The details stay on the skill they showed while they slide away. */
   const detailOpen = ref(false)
+  // Forevector: sharing with the open document's project (`forevector/skills/settings.ts`).
+  const teamSharing = useTeamSkillSharing((skill) => {
+    if (selectedKey.value === skillPreferenceKey(skill)) close()
+  })
+  const { team, shareResult } = teamSharing
 
   const groups = computed<SkillSourceGroup[]>(() => {
     const preferences = skillPreferences.value
@@ -92,8 +99,11 @@ export function useSkillsSettings() {
         (entry) => entry.source === id
       )
     // Uploads, the document's folders, then the user's: the order a repeated name resolves in.
+    // Forevector: the project's team skills after uploads, the app's own design skills last.
+    const teamSkills = team.value || skills.some((skill) => skill.source === 'team')
     return [
       source('openpencil', null),
+      ...(teamSkills ? [source('team', null)] : []),
       ...projectSkillsFolders.value.map(({ path, location }) =>
         group(
           {
@@ -106,7 +116,8 @@ export function useSkillsSettings() {
           (entry) => entry.skillsFolder === path
         )
       ),
-      ...HOME_SOURCES.map(({ source: id, folder }) => source(id, folder))
+      ...HOME_SOURCES.map(({ source: id, folder }) => source(id, folder)),
+      source('tomadora', null)
     ]
   })
 
@@ -169,6 +180,7 @@ export function useSkillsSettings() {
   }
 
   function open(skill: Skill) {
+    shareResult.value = null
     selectedKey.value = skillPreferenceKey(skill)
     detailOpen.value = true
   }
@@ -216,6 +228,11 @@ export function useSkillsSettings() {
     setFolderTrusted,
     setSkillEnabled,
     upload,
-    remove
+    remove,
+    team,
+    sharing: teamSharing.sharing,
+    shareResult,
+    share: teamSharing.share,
+    unshare: teamSharing.unshare
   }
 }

@@ -4,7 +4,7 @@ import { componentPropertyDefinitions } from '../components/properties'
 import type { SceneGraph } from '../graph'
 import { remapInstanceOverrideState } from '../instances/overrides'
 import { remapStyleRunReferences } from '../text/references'
-import type { ComponentPropertyDefinition, SceneNode } from '../types'
+import type { ComponentPropertyDefinition, PrototypeReaction, SceneNode } from '../types'
 
 /** How a layer's references to other layers are resolved anew. */
 export interface ReferenceResolvers {
@@ -31,6 +31,30 @@ export interface CopiedReferenceOptions {
    * for. References to them point there; the layers themselves are not copies and stay as they are.
    */
   aliases?: ReadonlyMap<string, string>
+}
+
+/**
+ * Forevector: `reactions` with each action that goes to a layer sent where `resolve` says, the
+ * same list when none moves. A copied interaction goes to the copy of its frame, as a connector's
+ * end follows its copied layer, and keeps going to a frame the copy leaves behind.
+ */
+export function remapReactionDestinations(
+  reactions: PrototypeReaction[],
+  resolve: (id: string) => string
+): PrototypeReaction[] {
+  const moves = (action: PrototypeReaction['actions'][number]) =>
+    action.type === 'NODE' &&
+    action.destinationId !== null &&
+    resolve(action.destinationId) !== action.destinationId
+  if (!reactions.some((reaction) => reaction.actions.some(moves))) return reactions
+  return reactions.map((reaction) => ({
+    ...reaction,
+    actions: reaction.actions.map((action) =>
+      action.type === 'NODE' && action.destinationId
+        ? { ...action, destinationId: resolve(action.destinationId) }
+        : action
+    )
+  }))
 }
 
 function swapPropertyIds(definitions: readonly ComponentPropertyDefinition[]): string[] {
@@ -98,6 +122,9 @@ export function resolvedReferences(
     const nodeId = endpoint?.nodeId ? resolve.endpoint(endpoint.nodeId) : null
     if (endpoint && nodeId && nodeId !== endpoint.nodeId) changes[field] = { ...endpoint, nodeId }
   }
+  // Forevector: so does a prototype interaction's destination.
+  const reactions = remapReactionDestinations(node.reactions, resolve.endpoint)
+  if (reactions !== node.reactions) changes.reactions = reactions
   if (resolve.link) {
     const styleRuns = remapStyleRunReferences(node.styleRuns, {
       variable: (id) => id,

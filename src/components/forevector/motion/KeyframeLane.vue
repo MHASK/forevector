@@ -140,7 +140,7 @@ function release() {
     >
       <span
         class="size-2 rotate-45 border border-accent"
-        :class="isSelected(keyframe.time) ? 'bg-accent' : 'bg-panel'"
+        :class="isSelected(keyframe.time) ? 'bg-accent' : 'bg-canvas'"
       />
     </button>
   </div>

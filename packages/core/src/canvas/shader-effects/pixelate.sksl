@@ -1,0 +1,14 @@
+// Each cell of `size` px takes the mean of nine samples across it, so a cell shows the colour it
+// covers rather than whichever pixel its centre lands on.
+uniform float size;
+
+half4 main(float2 p) {
+  float2 cell = floor(localOf(p) / size) * size;
+  half4 sum = half4(0);
+  for (int y = 0; y < 3; y++) {
+    for (int x = 0; x < 3; x++) {
+      sum += sampleLocal(cell + (float2(x, y) + 0.5) * (size / 3.0));
+    }
+  }
+  return sum / 9.0;
+}

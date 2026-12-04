@@ -1,4 +1,6 @@
 import { detectPlatform, matchesKeyboardEvent, type HotkeyChord } from '@tanstack/hotkeys'
+// Forevector: comment text renders its single line breaks (`commentLineBreaksPlugin`).
+import { defineComarkPlugin, type Node } from 'comark'
 import { findKey } from 'es-toolkit'
 
 /**
@@ -155,3 +157,33 @@ export function commentPreview(text: string): string {
     .replace(/\s*\n\s*/gu, ' ')
     .trim()
 }
+
+/** Forevector: elements whose text keeps its own lines: code. */
+const KEEPS_OWN_LINES = new Set(['pre', 'code'])
+
+function withLineBreaks(nodes: readonly Node[]): Node[] {
+  return nodes.flatMap((node): Node[] => {
+    if (typeof node === 'string') {
+      if (!node.includes('\n')) return [node]
+      return node.split('\n').flatMap((part, index): Node[] => {
+        const text = part === '' ? [] : [part]
+        return index === 0 ? text : [['br', {}], ...text]
+      })
+    }
+    if (node[0] === null || KEEPS_OWN_LINES.has(node[0])) return [node]
+    const [tag, attributes, ...children] = node
+    return [[tag, attributes, ...withLineBreaks(children)]]
+  })
+}
+
+/**
+ * Forevector: a single line break in a comment shows as one, as Shift+Enter wrote it, where
+ * Markdown would run the lines together as a soft break (user, 2026-12-04: "line breaks must
+ * survive posting"). Code keeps its own lines; bold, italic, links and lists stay as they are.
+ */
+export const commentLineBreaksPlugin = defineComarkPlugin(() => ({
+  name: 'comment-line-breaks',
+  post(state) {
+    state.tree.nodes = withLineBreaks(state.tree.nodes)
+  }
+}))

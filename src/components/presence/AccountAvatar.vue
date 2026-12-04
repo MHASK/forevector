@@ -9,13 +9,19 @@ import { avatar } from './ui'
 /**
  * An account's picture, such as one its sign-in provider gave it, or else its initials on a color
  * that stays the same for that account. A picture that fails to load falls back to the initials.
+ * Forevector: also at xs, the 22px face of a row in Share.
  */
 const {
   id,
   name,
   image = null,
   size = 'sm'
-} = defineProps<{ id: string; name: string; image?: string | null; size?: 'sm' | 'md' | 'lg' }>()
+} = defineProps<{
+  id: string
+  name: string
+  image?: string | null
+  size?: 'xs' | 'sm' | 'md' | 'lg'
+}>()
 
 const color = computed(() => {
   let hash = 0

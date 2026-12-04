@@ -19,7 +19,8 @@ test('model editing keeps the Settings shell stable and isolates the form', asyn
   await expect(dialog.getByText('Chat', { exact: true })).not.toBeVisible()
   await expect(dialog.getByRole('button', { name: 'Back', exact: true })).toHaveCount(0)
   await expect(page.getByTestId('settings-breadcrumb')).toHaveText(/Settings\s*Models\s*Add model/)
-  await expect(page.getByTestId('app-settings-done')).toHaveCount(0)
+  // Close stays in the top bar while editing; leaving an edited form still asks first.
+  await expect(page.getByTestId('app-settings-done')).toBeVisible()
   expect(await dialog.boundingBox()).toEqual(before)
 
   // An untouched form goes back through the breadcrumb without asking.

@@ -6,7 +6,8 @@ import { ServicesConfigError, parseServicesTOML } from '#cloud/services'
 
 const environment = {
   DATABASE_URL: 'postgresql://relay:secret@database/relay',
-  OPENPENCIL_SERVICES_UPSTREAM_KEY: 'upstream-key'
+  // Forevector: Tomadora's names.
+  TOMADORA_SERVICES_UPSTREAM_KEY: 'upstream-key'
 }
 
 const source = `schema_version = 1
@@ -110,13 +111,22 @@ vision = false
   })
 
   test('the example file parses', async () => {
-    const example = await readFile(cloudDeployPath('openpencil-services.example.toml'), 'utf8')
+    const example = await readFile(cloudDeployPath('tomadora-services.example.toml'), 'utf8')
     expect(parseServicesTOML(example, environment).catalog.models).not.toBeEmpty()
+  })
+
+  test('reads the upstream key by its name from before the rename too', () => {
+    expect(
+      parseServicesTOML(source, {
+        DATABASE_URL: environment.DATABASE_URL,
+        OPENPENCIL_SERVICES_UPSTREAM_KEY: 'legacy-key'
+      }).upstreamKey
+    ).toBe('legacy-key')
   })
 
   test('requires the upstream key and a default model from the catalog', () => {
     expect(() => parseServicesTOML(source, { DATABASE_URL: environment.DATABASE_URL })).toThrow(
-      'OPENPENCIL_SERVICES_UPSTREAM_KEY'
+      'TOMADORA_SERVICES_UPSTREAM_KEY'
     )
     expect(() =>
       parseServicesTOML(

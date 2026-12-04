@@ -1,8 +1,12 @@
 import { describe, expect, test } from 'bun:test'
 
 import { createCloudTestDatabase } from '#cloud-tests/helpers/database'
-import { createCollaborationTicketService, createDocumentSharingService } from '#cloud/server'
-import { decodeJwt } from 'jose'
+import {
+  createCollaborationTicketService,
+  createDocumentSharingService,
+  roomPassKey
+} from '#cloud/server'
+import { decodeJwt, decodeProtectedHeader, importJWK, jwtVerify } from 'jose'
 
 const authSecret = 'collaboration-test-secret-at-least-32-characters'
 
@@ -52,9 +56,10 @@ describe('collaboration tickets', () => {
         { userId: 'viewer', name: 'Viewer', email: 'viewer@example.com' },
         context.documentId
       )
+      // Forevector: a workspace viewer views and comments, as Figma's viewers do; never edits.
       expect(ticket).toMatchObject({
         documentId: context.documentId,
-        permission: 'view',
+        permission: 'comment',
         roomEpoch: 0,
         serverEnforcedWrites: false,
         principal: { kind: 'user', userId: 'viewer' }
@@ -63,8 +68,42 @@ describe('collaboration tickets', () => {
       expect(ticket.roomKey.length).toBeGreaterThanOrEqual(43)
       expect(decodeJwt(ticket.token)).toMatchObject({
         documentId: context.documentId,
-        permission: 'view',
+        permission: 'comment',
         serverEnforcedWrites: false
+      })
+      // Without a key of the peer's own, the ticket carries no room pass.
+      expect([ticket.pass, ticket.passKey]).toEqual([undefined, undefined])
+    } finally {
+      await context.runtime.close()
+    }
+  })
+
+  // Forevector: room passes, which the peers of a peer-to-peer room check each other's writes by.
+  test('signs a room pass of the ticket permission, bound to the key the peer asked with', async () => {
+    const context = await seed()
+    try {
+      const pair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, [
+        'sign',
+        'verify'
+      ])
+      const { x, y } = await crypto.subtle.exportKey('jwk', pair.publicKey)
+      const peerKey = { kty: 'EC' as const, crv: 'P-256' as const, x: x ?? '', y: y ?? '' }
+      const ticket = await context.tickets.issueUserTicket(
+        { userId: 'viewer', name: 'Viewer', email: 'viewer@example.com' },
+        context.documentId,
+        { peerKey }
+      )
+      expect(ticket.passKey).toEqual(await roomPassKey(authSecret))
+      const pass = ticket.pass ?? ''
+      expect(decodeProtectedHeader(pass)).toMatchObject({ alg: 'ES256', typ: 'room-pass+jwt' })
+      const issuer = await importJWK({ ...ticket.passKey, alg: 'ES256' }, 'ES256')
+      const { payload } = await jwtVerify(pass, issuer, { typ: 'room-pass+jwt' })
+      expect(payload).toMatchObject({
+        room: ticket.roomId,
+        role: 'comment',
+        name: 'Viewer',
+        sub: 'viewer',
+        cnf: { jwk: peerKey }
       })
     } finally {
       await context.runtime.close()

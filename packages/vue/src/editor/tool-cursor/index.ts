@@ -47,7 +47,8 @@ const TOOL_CURSORS: Record<Tool, string> = {
   HAND: HAND_CURSOR,
   COMMENT: COMMENT_CURSOR,
   EYEDROPPER: EYEDROPPER_CURSOR,
-  SCALE: SCALE_CURSOR
+  SCALE: SCALE_CURSOR,
+  SLICE: 'crosshair' // Forevector
 }
 
 export function toolCursor(tool: Tool, override?: string | null): string {

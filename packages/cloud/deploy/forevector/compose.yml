@@ -46,6 +46,8 @@ services:
       FOREVECTOR_EMAIL_PASSWORD: ${FOREVECTOR_EMAIL_PASSWORD:-true}
       FOREVECTOR_TURN_HOST: ${FOREVECTOR_TURN_HOST:-localhost}
       FOREVECTOR_TURN_PORT: ${FOREVECTOR_TURN_PORT:-3478}
+      # "on" stores team files on this server too; off (empty), they live on members' devices.
+      TEAM_FILE_STORAGE: ${TEAM_FILE_STORAGE:-}
       SMTP_HOST: ${SMTP_HOST:-mailpit}
       SMTP_PORT: ${SMTP_PORT:-1025}
       SMTP_SECURE: ${SMTP_SECURE:-false}
@@ -57,6 +59,9 @@ services:
       TURN_SECRET: ${TURN_SECRET:?Set TURN_SECRET in .env (openssl rand -hex 32)}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      # The server reads the TOMADORA_ names first; the OPENPENCIL_ ones serve older images.
+      TOMADORA_CLOUD_SMTP_USER: ${SMTP_USER:-}
+      TOMADORA_CLOUD_SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       OPENPENCIL_CLOUD_SMTP_USER: ${SMTP_USER:-}
       OPENPENCIL_CLOUD_SMTP_PASSWORD: ${SMTP_PASSWORD:-}
     volumes:

@@ -7,7 +7,9 @@ import { shownStatusState } from '@open-pencil/scene-graph/statuses'
 import type { RenderOverlays, SkiaRenderer } from '#core/canvas/renderer/skia'
 import { SECTION_TITLE_RADIUS } from '#core/constants'
 
+import { drawFrameEditors } from './editing'
 import { labelLayout, labelViewport, type LabelLayout } from './layout'
+import { drawFrameNote } from './note'
 import {
   drawSectionStatus,
   drawStatusDot,
@@ -259,6 +261,20 @@ export function drawFrameTitles(
       layout.fontWeight
     )
     drawTitleStatus(r, canvas, graph, node, layout, textWidth, transform.width * r.zoom, matrix)
+    // Forevector: the open task on a top-level frame, `#4` and its stage, after its name and status.
+    const noted = drawFrameNote(r, canvas, graph, node, {
+      layout,
+      after: textWidth + room,
+      screenWidth: transform.width * r.zoom,
+      color: () => frameTitleColor(r, graph, node, layout, highlighted, overlays?.rotationPreview)
+    })
+    // Forevector: who is editing inside the frame, after its name, status and task.
+    drawFrameEditors(r, canvas, graph, node, {
+      layout,
+      after: noted,
+      screenWidth: transform.width * r.zoom,
+      screenHeight: transform.height * r.zoom
+    })
     canvas.restore()
   }
 }

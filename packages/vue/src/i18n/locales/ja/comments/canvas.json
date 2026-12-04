@@ -1,0 +1,16 @@
+{
+  "leaveComment": "コメントを残す",
+  "markResolved": "解決済みにする",
+  "markUnresolved": "未解決にする",
+  "threadActions": "コメントの操作",
+  "closeComment": "コメントを閉じる",
+  "replies": {
+    "many": "返信 {count} 件"
+  },
+  "discardTitle": "変更を破棄しますか？",
+  "discardText": "このコメントには送信していない変更があります。破棄しますか？",
+  "keepEditing": "編集を続ける",
+  "discard": "破棄",
+  "commentsHidden": "コメントを非表示にしました",
+  "commentsShown": "コメントを表示しました"
+}

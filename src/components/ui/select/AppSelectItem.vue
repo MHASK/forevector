@@ -21,7 +21,7 @@ const styles = computed(() => useSelectUI(ui))
 <template>
   <SelectItem :value="value" :disabled="disabled" :text-value="textValue" :class="styles.item">
     <SelectItemIndicator :class="styles.indicator">
-      <icon-lucide-check class="size-3" />
+      <icon-lucide-check class="size-3.5" />
     </SelectItemIndicator>
     <SelectItemText><slot /></SelectItemText>
     <slot name="end" />

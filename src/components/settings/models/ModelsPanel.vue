@@ -3,12 +3,12 @@ import { ref, onUnmounted, useTemplateRef } from 'vue'
 
 import { useMessages } from '@open-pencil/vue/i18n'
 
-import { openAISetup } from '@/app/ai/models/settings/onboarding/dialog'
 import {
   useModelConnectionStates,
   type ModelConnectionState
 } from '@/app/ai/models/settings/status'
 import { useModelSettings } from '@/app/ai/models/settings/use'
+import SettingsAdvanced from '@/components/forevector/settings/SettingsAdvanced.vue'
 import SettingsPage from '@/components/settings/layout/SettingsPage.vue'
 import SettingsSection from '@/components/settings/layout/SettingsSection.vue'
 import ProfileEditor from '@/components/settings/models/ProfileEditor.vue'
@@ -16,6 +16,7 @@ import RoleAssignments from '@/components/settings/models/RoleAssignments.vue'
 import AppButton from '@/components/ui/button/AppButton.vue'
 import AppActionRow from '@/components/ui/list/AppActionRow.vue'
 import PanelDrillIn from '@/components/ui/panel/PanelDrillIn.vue'
+import { settingsActionRowUI } from '@/theme/forevector/settings-action-row'
 
 const ai = useMessages('ai')
 const collaboration = useMessages('collaboration')
@@ -67,15 +68,6 @@ function statusLabel(state: ModelConnectionState): string {
   }
 }
 
-/** Green when it works, amber when the person has something to fix, grey otherwise. */
-function statusTone(state: ModelConnectionState): 'ok' | 'attention' | 'neutral' {
-  if (state === 'connected') return 'ok'
-  if (state === 'signed-out' || state === 'tools-unreachable' || state === 'not-installed') {
-    return 'attention'
-  }
-  return 'neutral'
-}
-
 function closeEditor(): void {
   editing.value = false
   void refreshStatuses()
@@ -118,17 +110,13 @@ const { connectionState, refresh: refreshAgents } = useModelConnectionStates(sta
 
           <!-- A campaign's note, such as an offer of Cloud's AI to someone without a key. -->
           <slot name="campaign" />
-          <div class="flex flex-col gap-1.5" data-test-id="settings-model-list">
+          <!-- Forevector: each model an open row, as Aura's settings rows. -->
+          <div class="flex flex-col" data-test-id="settings-model-list">
             <AppActionRow
               v-for="profile in profiles"
               :key="profile.id"
               :data-model-id="profile.id"
-              :ui="{
-                root: 'py-3 max-sm:flex-wrap',
-                label: 'text-xs',
-                description: 'text-2xs leading-relaxed',
-                trailing: 'max-sm:w-full max-sm:justify-end'
-              }"
+              :ui="settingsActionRowUI"
               @click="editModel(profile.id)"
             >
               <template #leading>
@@ -143,28 +131,11 @@ const { connectionState, refresh: refreshAgents } = useModelConnectionStates(sta
               </template>
               <template #trailing>
                 <span
-                  class="me-1 flex items-center gap-1 text-2xs text-muted"
+                  class="flex items-center gap-1"
                   data-test-id="settings-model-status"
                   :data-state="connectionState(profile.connectionId, profile.providerID)"
                 >
-                  <span
-                    class="size-1.5 rounded-full bg-muted data-[tone=attention]:bg-warning data-[tone=ok]:bg-success"
-                    :data-tone="
-                      statusTone(connectionState(profile.connectionId, profile.providerID))
-                    "
-                  />
                   {{ statusLabel(connectionState(profile.connectionId, profile.providerID)) }}
-                </span>
-                <span
-                  v-for="capability in profile.capabilities"
-                  :key="capability"
-                  class="rounded bg-panel px-1.5 py-0.5 text-2xs text-muted"
-                >
-                  {{
-                    capability === 'tools'
-                      ? ai.modelCapabilityToolsShort
-                      : ai.modelCapabilityVisionShort
-                  }}
                 </span>
                 <icon-lucide-chevron-right
                   data-direction="reading"
@@ -173,25 +144,19 @@ const { connectionState, refresh: refreshAgents } = useModelConnectionStates(sta
               </template>
             </AppActionRow>
           </div>
-          <AppButton
-            color="primary"
-            variant="link"
-            size="xs"
-            class="self-start"
-            data-test-id="settings-run-ai-setup"
-            @click="openAISetup()"
-          >
-            <template #leading><icon-lucide-sparkles class="size-3" /></template>
-            {{ ai.aiSetupRun }}
-          </AppButton>
+          <!-- Forevector: no "Run guided setup"; this page is where AI is set up. -->
         </SettingsSection>
 
-        <SettingsSection>
-          <template #title>{{ ai.modelAssignments }}</template>
-          <template #description>{{ ai.modelAssignmentsDescription }}</template>
-          <RoleAssignments />
-        </SettingsSection>
-        <slot />
+        <!-- Forevector: which model does what, and how chat shows its work, in Advanced as Aura's;
+             each model's status reads in words, without dots or capability chips. -->
+        <SettingsAdvanced>
+          <SettingsSection>
+            <template #title>{{ ai.modelAssignments }}</template>
+            <template #description>{{ ai.modelAssignmentsDescription }}</template>
+            <RoleAssignments />
+          </SettingsSection>
+          <slot />
+        </SettingsAdvanced>
       </div>
     </SettingsPage>
   </PanelDrillIn>

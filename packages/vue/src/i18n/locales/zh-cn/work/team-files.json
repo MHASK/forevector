@@ -1,0 +1,8 @@
+{
+  "onMembersDevices": "在成员的设备上",
+  "alsoOnServer": "同时保存在团队服务器上",
+  "keptOnServer": "此前保存在团队服务器上，仅可查看",
+  "serverKeepsNoFiles": "此团队服务器不保存文件。请在此设备上保存副本以保留更改。",
+  "startedOnDevice": "已在此设备上创建。此团队将文件保存在成员的设备上：实时共享即可一起编辑。",
+  "historyKept": "团队服务器保留了这些以前的版本。打开一个查看，或在此设备上保存副本。"
+}

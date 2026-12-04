@@ -3,38 +3,15 @@ import { getCurrentWebviewWindow } from '@tauri-apps/api/webviewWindow'
 import * as v from 'valibot'
 import { onScopeDispose, shallowRef } from 'vue'
 
-import { toolCallSchema } from './schema'
+import { type permissionOptionSchema, permissionQuestionSchema } from './schema'
 
-const optionSchema = v.object({ optionId: v.string(), name: v.string(), kind: v.string() })
-
-/**
- * What an agent asks the person, as the desktop app holds it (`desktop/src/host/permission.rs`):
- * to run a tool, with ACP's `toolCall` and its options, to switch to a mode in which it runs
- * tools without asking, or for an OpenPencil tool to read or write a file it named.
- */
-const questionSchema = v.variant('kind', [
-  v.object({
-    id: v.number(),
-    kind: v.literal('tool'),
-    agent: v.string(),
-    params: v.object({ toolCall: toolCallSchema, options: v.array(optionSchema) })
-  }),
-  v.object({ id: v.number(), kind: v.literal('mode'), agent: v.string(), mode: v.string() }),
-  v.object({
-    id: v.number(),
-    kind: v.literal('file'),
-    /** The MCP client's own name; empty when it gave none. */
-    client: v.string(),
-    tool: v.string(),
-    write: v.boolean(),
-    path: v.string()
-  })
-])
+// Forevector: the questions' schema moved to `schema.ts`, which the chat's cards share.
+const questionSchema = permissionQuestionSchema
 
 export type PermissionQuestion = v.InferOutput<typeof questionSchema>
-export type PermissionOption = v.InferOutput<typeof optionSchema>
+export type PermissionOption = v.InferOutput<typeof permissionOptionSchema>
 
-/** The answer that confirms a mode or a file; none refuses it. */
+/** The answer that confirms a mode, a file, or a work step; none refuses it. */
 export const ALLOW_MODE = 'allow'
 
 /** What the desktop app tells this window when its questions change. */

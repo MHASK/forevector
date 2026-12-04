@@ -1,13 +1,13 @@
 <script setup lang="ts" generic="T extends string | number">
 import { Primitive } from 'reka-ui'
 import { tv } from 'tailwind-variants'
-import { normalizeClass, useSlots, useTemplateRef, type HTMLAttributes } from 'vue'
+import { inject, normalizeClass, useSlots, useTemplateRef, type HTMLAttributes } from 'vue'
 
 import { inputAdornment } from '@open-pencil/theme'
 
 import type { ControlSize } from '@/theme/control'
 
-import { figmaInputTheme } from './input'
+import { appInputSizeKey, auraInputTheme } from './input'
 
 interface AppInputProps {
   density?: 'compact' | 'comfortable'
@@ -43,9 +43,11 @@ const {
   max,
   step,
   tone = 'default',
-  size = 'sm',
+  size,
   state = 'idle'
 } = defineProps<AppInputProps>()
+/** Forevector: a field that names no size takes the size its dialog provides, else 28px. */
+const fallbackSize = inject(appInputSizeKey, 'sm')
 
 /** Numbers, addresses, and passwords read left to right in a mirrored interface too. */
 const LEFT_TO_RIGHT_TYPES = new Set<AppInputProps['type']>(['number', 'url', 'email', 'password'])
@@ -59,9 +61,9 @@ defineExpose({
 })
 const slots = useSlots()
 function inputClass() {
-  return tv(figmaInputTheme)({
+  return tv(auraInputTheme)({
     tone,
-    size,
+    size: size ?? fallbackSize,
     state,
     density,
     // An instance's own input classes come last, so they can override the adornment padding.

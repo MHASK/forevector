@@ -35,6 +35,7 @@ import { openExternalLink, toast } from '@/app/shell/ui'
 import { getLocalCanvasStore } from '@/app/storage/local-store'
 import { resumeStorageSync } from '@/app/storage/sync'
 import CloudConflictDialog from '@/components/cloud/conflict/CloudConflictDialog.vue'
+import { FOREVECTOR_BILLING } from '@/constants'
 
 import CloudDocumentStatus from './CloudDocumentStatus.vue'
 import CloudGuestStatus from './CloudGuestStatus.vue'
@@ -48,12 +49,19 @@ const { state, location, meta } = useCloudDocumentStatus(() => store.getStorageB
 
 const ago = (iso: string | null | undefined) => (iso ? dates.relative(iso) : '')
 const savedAgo = computed(() => ago(meta.value?.lastSyncedAt) || null)
-const viewOnly = computed(() => cloudRoomPermissions.value.get(store) === 'view')
+// Forevector: someone who may comment views the file too, and the status says they may comment.
+const viewOnly = computed(() => {
+  const permission = cloudRoomPermissions.value.get(store)
+  return permission === 'view' || permission === 'comment'
+})
+const commentOnly = computed(() => cloudRoomPermissions.value.get(store) === 'comment')
 const atStorageLimit = computed(() => cloudRoomsAtStorageLimit.value.has(store))
 /** The plan page of the server the document lives on, where a bigger plan is chosen. */
 const billingURL = computed(() => {
   const binding = store.getStorageBinding()
   const target = binding && cloudShareTarget(binding)
+  // Forevector: billing is off unless this build turns it on.
+  if (!FOREVECTOR_BILLING) return null
   return target?.discovery.billing ? joinURL(target.server.url, CLOUD_ACCOUNT_PLAN_PATH) : null
 })
 const notLive = computed(() => cloudRoomsRefused.value.has(store))
@@ -160,6 +168,7 @@ function retry() {
       :host="location.host"
       :saved-ago="savedAgo"
       :view-only="viewOnly"
+      :comment-only="commentOnly"
       :at-storage-limit="atStorageLimit"
       :can-manage-plan="billingURL !== null"
       :not-live="notLive"

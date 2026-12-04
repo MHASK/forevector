@@ -1,0 +1,32 @@
+{
+  "search": "検索",
+  "clearSearch": "検索をクリア",
+  "sort": "コメントを並べ替え",
+  "newestFirst": "新しい順",
+  "oldestFirst": "古い順",
+  "byPage": "ページ順",
+  "author": "投稿者",
+  "anyone": "全員",
+  "page": "ページ",
+  "anyPage": "すべてのページ",
+  "showResolved": "解決済みのコメントを表示",
+  "markResolved": "解決済みにする",
+  "markUnresolved": "未解決に戻す",
+  "threadActions": "コメントの操作",
+  "markUnread": "未読にする",
+  "copyLink": "リンクをコピー",
+  "deleteComment": "コメントを削除",
+  "askAgain": "再依頼",
+  "closeReview": "レビューを閉じる",
+  "linkUnavailable": "コメントへのリンクをコピーするには、このファイルをプロジェクトに保存してください。",
+  "empty": "キャンバスの任意の場所をクリックして新しいコメントを追加",
+  "noMatches": "フィルターに一致するコメントはありません",
+  "replies": {
+    "many": "{count} 件の返信"
+  },
+  "justNow": "たった今",
+  "commentResolved": "コメントを解決しました",
+  "reviewClosed": "レビューを閉じました",
+  "undo": "元に戻す",
+  "approved": "承認済み"
+}

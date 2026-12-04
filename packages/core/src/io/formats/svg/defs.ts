@@ -21,6 +21,7 @@ import {
   imageSize
 } from '@open-pencil/scene-graph/images'
 import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
+import { densifyGradientStops } from '@open-pencil/scene-graph/paints'
 import type { Color } from '@open-pencil/scene-graph/primitives'
 
 import type { SVGBooleanOutlines } from './boolean/outline'
@@ -50,7 +51,17 @@ export interface SVGExportContext {
    * given out so far, defs included, so no two elements share one.
    */
   layerIds?: { names: Map<string, number>; taken: Set<string> }
+  /**
+   * Forevector: each text layer's glyphs as path data in its box, for Figma's "Outline text";
+   * null keeps the text as `<text>`.
+   */
+  textOutline?: SVGTextOutline
+  /** Forevector: Figma's "Simplify stroke", a box's or ellipse's aligned stroke without a clip. */
+  simplifyStroke?: boolean
 }
+
+/** A text layer's glyphs as SVG path data in its box, or null to write it as `<text>`. */
+export type SVGTextOutline = (node: SceneNode) => string | null
 
 export function nextDefId(ctx: SVGExportContext, prefix: string): string {
   let id = `${ctx.idPrefix ?? ''}${prefix}${ctx.defIdCounter++}`
@@ -156,9 +167,14 @@ function createGradientDef(
   ctx: SVGExportContext,
   box: GradientBox
 ): { id: string; node: SVGNode } | null {
-  const stops = fill.gradientStops
   const t = fill.gradientTransform
-  if (!stops || !t) return null
+  if (!fill.gradientStops || !t) return null
+  // Forevector: SVG blends stops in sRGB only, so OKLab and OKLCH write their sampled stops.
+  const stops = densifyGradientStops(
+    fill.gradientStops,
+    fill.gradientInterpolation,
+    ctx.colors.from
+  )
 
   const stopNodes = stops.map((s) =>
     svg('stop', {

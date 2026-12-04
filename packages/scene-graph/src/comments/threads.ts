@@ -1,6 +1,12 @@
 import type { SceneGraph } from '../graph'
 import type { Color, Vector } from '../primitives'
-import type { CommentReply, CommentThread, SceneNode } from '../types'
+import type {
+  CommentImage,
+  CommentReaction,
+  CommentReply,
+  CommentThread,
+  SceneNode
+} from '../types'
 
 /** Who writes a comment: their name and, in a collaboration room, their color. */
 export interface CommentAuthor {
@@ -96,10 +102,12 @@ export function createCommentThread(
     author: CommentAuthor
     text: string
     now: string
+    /** Forevector: pictures attached to the comment, their bytes already among the images. */
+    images?: readonly CommentImage[]
   }
 ): CommentThread {
-  const { pageId, at, node, author, text, now } = options
-  return {
+  const { pageId, at, node, author, text, now, images } = options
+  return withImages(images, {
     id: newCommentId(),
     pageId,
     pageName: graph.getNode(pageId)?.name,
@@ -112,18 +120,59 @@ export function createCommentThread(
     updatedAt: now,
     resolved: false,
     replies: []
-  }
+  })
 }
 
-export function createCommentReply(author: CommentAuthor, text: string, now: string): CommentReply {
-  return {
+export function createCommentReply(
+  author: CommentAuthor,
+  text: string,
+  now: string,
+  /** Forevector: pictures attached to the reply, their bytes already among the images. */
+  images?: readonly CommentImage[]
+): CommentReply {
+  return withImages(images, {
     id: newCommentId(),
     author: author.name,
     authorColor: author.color,
     ...(author.agent ? { agent: author.agent } : {}),
     text,
     createdAt: now
+  })
+}
+
+/** Forevector: a comment or reply with the pictures attached to it; one without has no field. */
+function withImages<T extends CommentThread | CommentReply>(
+  images: readonly CommentImage[] | undefined,
+  entry: T
+): T {
+  if (!images?.length) return entry
+  return { ...entry, images: [...images] }
+}
+
+/** Forevector: how many pictures one comment or reply carries at most. */
+export const MAX_COMMENT_IMAGES = 4
+
+/**
+ * Forevector: the images the threads' comments and replies show, deleted ones left out, so the
+ * document keeps their bytes and a room carries them as it carries paint images.
+ */
+export function commentImageHashes(threads: readonly CommentThread[]): string[] {
+  const hashes = new Set<string>()
+  for (const thread of threads) {
+    if (thread.deleted) continue
+    for (const image of thread.images ?? []) hashes.add(image.hash)
+    for (const entry of liveReplies(thread)) {
+      for (const image of entry.images ?? []) hashes.add(image.hash)
+    }
   }
+  return [...hashes]
+}
+
+/** Forevector: the picture `hash` in the thread, on its first comment or a reply, if any. */
+export function findCommentImage(thread: CommentThread, hash: string): CommentImage | undefined {
+  return [thread.images ?? [], ...liveReplies(thread).map((entry) => entry.images ?? [])]
+    .flat()
+    .find((image) => image.hash === hash)
 }
 
 /** The threads with one changed and marked as edited at `now`, for merging with other copies. */
@@ -161,4 +210,97 @@ export function deleteCommentReply(thread: CommentThread, replyId: string): Comm
       entry.id === replyId ? { ...entry, deleted: true } : entry
     )
   }
+}
+
+/** Forevector: what may change in one message of a thread, its first comment or a reply. */
+type CommentMessageChange = Partial<Pick<CommentReply, 'text' | 'editedAt' | 'reactions'>>
+
+/**
+ * Forevector: one message of a thread: its first comment, by the thread's own id, or a reply;
+ * undefined when it is missing or deleted.
+ */
+export function findCommentMessage(
+  thread: CommentThread,
+  messageId: string
+): CommentThread | CommentReply | undefined {
+  if (messageId === thread.id) return thread.deleted ? undefined : thread
+  return thread.replies.find((entry) => entry.id === messageId && !entry.deleted)
+}
+
+/** Forevector: the thread with one live message changed; the same thread when there is none. */
+function changeCommentMessage(
+  thread: CommentThread,
+  messageId: string,
+  change: (entry: CommentThread | CommentReply) => CommentMessageChange
+): CommentThread {
+  if (messageId === thread.id) return thread.deleted ? thread : { ...thread, ...change(thread) }
+  const index = thread.replies.findIndex((entry) => entry.id === messageId && !entry.deleted)
+  if (index === -1) return thread
+  const replies = thread.replies.map((entry, at) =>
+    at === index ? { ...entry, ...change(entry) } : entry
+  )
+  return { ...thread, replies }
+}
+
+/**
+ * Forevector: the message's text as its author rewrote it at `now`. The edit is not marked in what
+ * people see; `editedAt` only lets the latest edit win when copies merge.
+ */
+export function editMessage(
+  thread: CommentThread,
+  messageId: string,
+  text: string,
+  now: string
+): CommentThread {
+  return changeCommentMessage(thread, messageId, () => ({ text, editedAt: now }))
+}
+
+/** Forevector: the reactions to show: each emoji someone still reacts with, in the order given. */
+export function shownReactions(
+  reactions: readonly CommentReaction[] | undefined
+): CommentReaction[] {
+  return (reactions ?? []).filter((reaction) => reaction.by.length > 0)
+}
+
+/**
+ * Forevector: a person's new mark on an emoji: `now`, or just after their last one when the clock
+ * says otherwise, so the change always wins over what this copy already knew.
+ */
+function nextMark(now: string, previous: string | undefined): string {
+  if (!previous || now > previous) return now
+  const after = Date.parse(previous)
+  return Number.isNaN(after) ? now : new Date(after + 1).toISOString()
+}
+
+function toggled(
+  reactions: readonly CommentReaction[],
+  emoji: string,
+  me: string,
+  now: string
+): CommentReaction[] {
+  const index = reactions.findIndex((reaction) => reaction.emoji === emoji)
+  if (index === -1) return [...reactions, { emoji, by: [me], at: { [me]: now } }]
+  const current = reactions[index]
+  const by = current.by.includes(me)
+    ? current.by.filter((name) => name !== me)
+    : [...current.by, me]
+  const next = { ...current, by, at: { ...current.at, [me]: nextMark(now, current.at?.[me]) } }
+  return reactions.map((reaction, at) => (at === index ? next : reaction))
+}
+
+/**
+ * Forevector: `me` reacts to a message with `emoji`, or takes the reaction back when they already
+ * had it. Each person's last change is timed, and one who took it back stays listed under `at`,
+ * so merging copies keeps both additions and removals.
+ */
+export function toggleReaction(
+  thread: CommentThread,
+  messageId: string,
+  emoji: string,
+  me: string,
+  now: string
+): CommentThread {
+  return changeCommentMessage(thread, messageId, (entry) => ({
+    reactions: toggled(entry.reactions ?? [], emoji, me, now)
+  }))
 }

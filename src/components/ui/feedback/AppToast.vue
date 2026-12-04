@@ -29,8 +29,13 @@ const emit = defineEmits<{ close: []; action: [] }>()
 
 const { copy, copied } = useClipboard({ copiedDuring: 1500 })
 const state = computed(() => toastProgressState(progress))
+// Forevector: an icon shows for work in progress and problems, and moves what follows it in.
+const lead = computed(() => {
+  if (state.value === 'none' && variant === 'default') return 'none'
+  return actionLabel ? 'action' : 'controls'
+})
 const styles = computed(() => {
-  const theme = toastTheme({ trailing: Boolean(actionLabel) || copyable, progress: state.value })
+  const theme = toastTheme({ lead: lead.value, progress: state.value })
   return {
     root: theme.root({ class: ui?.root }),
     icon: theme.icon({ class: ui?.icon }),
@@ -39,7 +44,8 @@ const styles = computed(() => {
     count: theme.count({ class: ui?.count }),
     progress: theme.progress({ class: ui?.progress }),
     action: theme.action({ class: ui?.action }),
-    controls: theme.controls({ class: ui?.controls })
+    controls: theme.controls({ class: ui?.controls }),
+    close: theme.close({ class: ui?.close })
   }
 })
 </script>
@@ -87,11 +93,10 @@ const styles = computed(() => {
         <icon-lucide-check v-if="copied" class="size-3.5" aria-hidden="true" />
         <icon-lucide-copy v-else class="size-3.5" aria-hidden="true" />
       </IconButton>
-      <ToastClose as-child>
-        <IconButton size="sm" :label="closeLabel">
-          <icon-lucide-x class="size-3.5" aria-hidden="true" />
-        </IconButton>
-      </ToastClose>
     </div>
+    <!-- Forevector: Aura's round close button on the toast's corner. -->
+    <ToastClose v-if="copyable" :class="styles.close" :aria-label="closeLabel">
+      <icon-lucide-x aria-hidden="true" />
+    </ToastClose>
   </ToastRoot>
 </template>

@@ -32,6 +32,7 @@ import {
   tokenGroups,
   type TokenGroup
 } from '@/app/editor/tokens/model'
+import type { TokenMove } from '@/app/forevector/variables/move'
 import AppButton from '@/components/ui/button/AppButton.vue'
 import IconButton from '@/components/ui/button/IconButton.vue'
 import AppPlaceholder from '@/components/ui/feedback/AppPlaceholder.vue'
@@ -312,6 +313,11 @@ function reorder(sourceId: string, targetIndex: number, visibleIds: string[]) {
     actions.reorder(collection.value.id, sourceId, targetIndex, visibleIds)
 }
 
+function moveTokens(ids: string[], where: TokenMove) {
+  if (collection.value && !collectionLocked.value)
+    actions.move(collection.value.id, ids, groups.value, where)
+}
+
 function setModeAttribute(name: string) {
   if (collection.value) editor.setModeAttribute(collection.value.id, name)
 }
@@ -396,7 +402,8 @@ const tableActions = {
   onMoveToGroup: moveToGroup,
   onNewGroup: startNewGroup,
   onRemove: removeTokens,
-  onReorder: reorder
+  onReorder: reorder,
+  onMove: moveTokens
 }
 const groupOptions = computed(() => groupEntries.value.map((entry) => entry.path))
 </script>
@@ -570,6 +577,7 @@ const groupOptions = computed(() => groupEntries.value.map((entry) => entry.path
           :total="collectionVariables.length"
           @add-collection="ctx.addCollection"
         />
+        <!-- Forevector: Move up, down, first and last from the row menu and its keys (onMove). -->
         <TokenTable
           ref="table"
           v-model:selected-ids="selectedIds"

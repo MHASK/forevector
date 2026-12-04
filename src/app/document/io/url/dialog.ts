@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { errorMessage, isAbortError } from '@open-pencil/std/errors'
 import { messageStores } from '@open-pencil/vue/i18n'
 
+import { webAddressProblem } from '@/app/forevector/import-url/address'
 import { notificationMessages } from '@/app/i18n/notifications'
 import { appPreferences } from '@/app/settings/preferences/store'
 import { toast } from '@/app/shell/ui'
@@ -27,6 +28,8 @@ export function showOpenURLDialog(): void {
 export async function submitOpenURL(text: string, signal: AbortSignal): Promise<string | null> {
   const url = parseWebAddress(text)
   if (!url) return null
+  // Forevector: only public addresses, and this computer only as typed here (`import-url/`).
+  if (webAddressProblem(url, { typed: true })) return messageStores.files.get().openURLPrivate
   let remote: OpenableRemoteFile
   try {
     remote = await fetchWebAddress(url, signal)

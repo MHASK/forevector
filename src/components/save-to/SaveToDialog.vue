@@ -37,6 +37,7 @@ const emit = defineEmits<{ save: [] }>()
 
 const ui = saveTo()
 const t = useMessages('cloud/editor')
+const git = useMessages('work/git')
 const saving = computed(() => state.kind === 'saving')
 const progress = computed(() =>
   state.kind === 'saving' && state.totalBytes > 0
@@ -95,6 +96,11 @@ const errors = computed(() => ({
                   v-else-if="entry.kind === 'workspace'"
                   :class="ui.choiceIcon()"
                 />
+                <!-- Forevector: a folder in a git repository (forevector/git/destinations.ts). -->
+                <icon-lucide-folder-git-2
+                  v-else-if="entry.kind === 'git'"
+                  :class="ui.choiceIcon()"
+                />
                 <icon-lucide-database v-else :class="ui.choiceIcon()" />
                 <span :class="ui.choiceLabel()">{{ entry.label }}</span>
                 <span v-if="entry.public" :class="ui.choiceRole()">{{ t.savePublicLabel }}</span>
@@ -139,6 +145,10 @@ const errors = computed(() => ({
         :heading="t.savePublicHeading"
         :description="t.savePublicDescription"
       />
+      <!-- Forevector: a git folder is chosen next, on this computer. -->
+      <p v-else-if="chosen?.kind === 'git'" :class="ui.note()">
+        {{ git.saveToNote }}
+      </p>
       <p v-else :class="ui.note()">
         {{ t.saveNote }}
       </p>

@@ -124,7 +124,7 @@ describe('viewport tools', () => {
     const result = await zoomToFit.execute(figma, { ids: [frame(400, 300), away] })
 
     expect(result).toEqual({
-      error: `Layers not on page "Page 1": ${away}. Show their page with activate_document (page_id) first.`
+      error: `Layers not on page "Page 1": ${away}. Switch to their page with switch_page first.`
     })
     expect(calls.fit).toEqual([])
   })

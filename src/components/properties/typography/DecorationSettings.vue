@@ -130,7 +130,7 @@ function solid(next: Color): Fill {
 </script>
 
 <template>
-  <div class="mb-3 grid gap-1.5" data-property="decoration-settings">
+  <div class="grid gap-2" data-property="decoration-settings">
     <template v-if="underline">
       <PanelFieldGroup :label="typography.decorationStyle">
         <AppSelect
@@ -158,7 +158,7 @@ function solid(next: Color): Fill {
             @cancel="emit('cancel', length.key)"
           >
             <template v-if="length.value === null" #display
-              ><span class="min-w-0 flex-1 truncate text-surface">{{ panels.auto }}</span></template
+              ><span class="min-w-0 flex-1 truncate text-gray-1">{{ panels.auto }}</span></template
             >
             <template #suffix>
               <AppSelectRoot
@@ -177,7 +177,7 @@ function solid(next: Color): Fill {
         </PanelFieldGroup>
       </PanelGrid>
 
-      <label class="flex items-center justify-between gap-1.5 text-2xs text-muted">
+      <label class="flex h-6 items-center justify-between gap-2 text-xs text-gray-1">
         <span>{{ typography.skipInk }}</span>
         <AppSwitch
           :model-value="skipInk === true"
@@ -210,7 +210,7 @@ function solid(next: Color): Fill {
         v-else
         :class="[
           panelFieldBase,
-          'flex min-w-0 flex-1 items-center truncate px-2 text-2xs text-muted'
+          'flex min-w-0 flex-1 items-center truncate px-1.5 text-xs text-gray-2'
         ]"
         >{{ typography.decorationTextColor }}</span
       >

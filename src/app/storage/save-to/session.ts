@@ -3,6 +3,8 @@ import { markRaw, reactive, ref, shallowRef, type Raw } from 'vue'
 
 import { CLOUD_INCLUDED, cloudUploadFailure, signInToSaveTo } from '@/app/cloud/integration'
 import type { EditorStore } from '@/app/editor/session'
+import { gitSaveDestinations } from '@/app/forevector/git/destinations'
+import { saveToGitFolder } from '@/app/forevector/git/open'
 import { openSettingsDialog } from '@/app/settings/dialog'
 import { getLocalCanvasStore } from '@/app/storage/local-store'
 import { followUpload } from '@/app/storage/sync'
@@ -79,7 +81,8 @@ export async function openSaveTo(
   const { chosen, ask } = initialSaveChoice(destinations, lastDestination.value)
   saveToSession.value = reactive<SaveToSession>({
     store: markRaw(store),
-    destinations,
+    // Forevector: and a git folder, offered whenever the dialog shows (forevector/git).
+    destinations: [...destinations, ...gitSaveDestinations()],
     name: store.state.documentName || 'Untitled',
     chosen,
     state: { kind: 'ready' },
@@ -99,6 +102,12 @@ export async function confirmSaveTo(): Promise<void> {
   const name = session?.name.trim()
   if (!session || !destination || !canSaveTo(destination) || !name) return
   if (session.state.kind === 'saving') return
+  // Forevector: a git folder is picked, written and committed on this computer (forevector/git).
+  if (destination.kind === 'git') {
+    saveToSession.value = null
+    await saveToGitFolder(session.store, name)
+    return
+  }
   if (!online.value) return fail(session, { reason: 'offline' })
 
   session.state = { kind: 'saving', sentBytes: 0, totalBytes: 0 }

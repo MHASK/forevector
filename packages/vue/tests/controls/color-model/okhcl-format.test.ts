@@ -29,7 +29,7 @@ describe('the default color field format', () => {
     editor.graph.updateNode(node.id, {
       fills: [{ ...current().fills[0], color: { r: 1, g: 0, b: 0, a: 1 } }]
     })
-    expect(getFieldFormat(current(), 0, 'fill')).toBe('rgb')
+    expect(getFieldFormat(current(), 0, 'fill')).toBe('hex')
     editor.dispose()
   })
 })

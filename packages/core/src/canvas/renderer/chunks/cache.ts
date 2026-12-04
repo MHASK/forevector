@@ -3,6 +3,7 @@ import type { SceneGraph } from '@open-pencil/scene-graph'
 import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
+import { measureTextDetail, tileTextDetail } from '#core/canvas/text/draw/low-detail'
 
 import { MAX_CHUNK_NODES, subtreeBounds } from './build'
 import type { RenderChunk } from './index'
@@ -13,6 +14,11 @@ interface CachedChunkPicture {
   fontGeneration: number
   /** The detail the picture's image previews were chosen for; none when it drew no preview. */
   previewDetail: number | null
+  /**
+   * Forevector: the detail from which the picture's text, drawn unshaped where too small to read,
+   * must be shaped; Infinity when it shaped all its text.
+   */
+  textDetailUpTo: number
 }
 
 /** Read after recording, through a call, so the flag reset before it is not taken as final. */
@@ -47,13 +53,16 @@ export class RenderChunkPictureCache {
   /**
    * A picture holds for the renderer's fonts, and, when it drew image previews, for a detail no
    * finer than it was recorded at: a tile two levels in asks for sharper previews than one
-   * recorded at a page's fit zoom, and gets them recorded again.
+   * recorded at a page's fit zoom, and gets them recorded again. Text too small to shape where it
+   * was recorded is shaped again in the same way.
    */
   private current(renderer: SkiaRenderer, cached: CachedChunkPicture | undefined): boolean {
     return (
       cached !== undefined &&
       cached.fontGeneration === renderer.fontGeneration &&
-      (cached.previewDetail === null || cached.previewDetail >= renderer.images.detailScale)
+      (cached.previewDetail === null || cached.previewDetail >= renderer.images.detailScale) &&
+      (cached.textDetailUpTo === Number.POSITIVE_INFINITY ||
+        tileTextDetail(renderer) < cached.textDetailUpTo)
     )
   }
 
@@ -63,7 +72,9 @@ export class RenderChunkPictureCache {
     cached?.picture.delete()
     this.entries.delete(chunk.id)
     renderer.images.previewsDrawn = false
-    const recorded = recordRenderChunk(renderer, graph, chunk)
+    const { recorded, validUpTo } = measureTextDetail(renderer, () =>
+      recordRenderChunk(renderer, graph, chunk)
+    )
     // A chunk is split past this many layers unless it draws as one, as under opacity or a mask;
     // recording every layer of a larger one would cost more than redrawing it whole.
     if (chunk.kind === 'subtree' && chunk.nodeCount <= MAX_CHUNK_NODES) {
@@ -74,7 +85,8 @@ export class RenderChunkPictureCache {
     this.entries.set(chunk.id, {
       picture: recorded.picture,
       fontGeneration: renderer.fontGeneration,
-      previewDetail: drewPreviews(renderer) ? renderer.images.detailScale : null
+      previewDetail: drewPreviews(renderer) ? renderer.images.detailScale : null,
+      textDetailUpTo: validUpTo
     })
     return recorded.picture
   }

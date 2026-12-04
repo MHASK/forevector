@@ -1,11 +1,11 @@
-//! Parsing `forevector://` links, and upstream's `openpencil://` ones that older pages and
-//! messages still carry, into what the app should open, join, or hand to sign-in.
+//! Parsing `tomadora://` links, and the older `forevector://` and upstream `openpencil://` ones
+//! that pages and messages still carry, into what the app should open, join, or hand to sign-in.
 
 use url::Url;
 
-/// Forevector: the schemes the app answers to, its own first. The `openpencil` scheme stays so
-/// links made before the rename keep working.
-pub const SCHEMES: [&str; 2] = ["forevector", "openpencil"];
+/// Forevector: the schemes the app answers to, its own first. The `forevector` and `openpencil`
+/// schemes stay so links made before the renames keep working.
+pub const SCHEMES: [&str; 3] = ["tomadora", "forevector", "openpencil"];
 
 /// Whether a link is one of the app's.
 pub fn is_app_scheme(scheme: &str) -> bool {
@@ -18,18 +18,18 @@ pub struct DeepLinkOpen {
     pub node: Option<String>,
 }
 
-/// A collaboration room to open, from `openpencil://join?room=<id>`.
+/// A collaboration room to open, from `tomadora://join?room=<id>`.
 #[derive(Debug, PartialEq, Eq)]
 pub struct DeepLinkJoin {
     pub room: String,
 }
 
 /// A Cloud invitation or a document shared by link, from
-/// `forevector://cloud?url=<link>#<secret>`: the web link on its server, `/<invitations|share>/<id>`,
+/// `tomadora://cloud?url=<link>#<secret>`: the web link on its server, `/<invitations|share>/<id>`,
 /// with its secret in the deep link's fragment. A community gallery document comes as
-/// `forevector://cloud?url=<server>/community/<id>/open`, with no secret and, for one of its named
+/// `tomadora://cloud?url=<server>/community/<id>/open`, with no secret and, for one of its named
 /// versions, `?version=<id>` on the web link. A team's server itself comes as
-/// `forevector://cloud?url=<server>`, its bare address, with an empty `id`, which adds it. The
+/// `tomadora://cloud?url=<server>`, its bare address, with an empty `id`, which adds it. The
 /// server is the web link's origin.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
 pub struct CloudLink {
@@ -82,7 +82,7 @@ fn is_room_id(room: &str) -> bool {
 }
 
 pub fn parse_deep_link(url: &Url) -> Result<DeepLink, DeepLinkError> {
-    // forevector://<action>?…  → host is the action.
+    // tomadora://<action>?…  → host is the action.
     match url.host_str().unwrap_or("") {
         "open" => parse_open_url(url).map(DeepLink::Open),
         "join" => parse_join_url(url).map(DeepLink::Join),
@@ -205,7 +205,7 @@ fn is_secret(value: &str) -> bool {
     (32..=128).contains(&value.len()) && value.bytes().all(|byte| byte.is_ascii_hexdigit())
 }
 
-/// An OAuth redirect relayed by the web app's callback page: `forevector://oauth/<provider>?…`.
+/// An OAuth redirect relayed by the web app's callback page: `tomadora://oauth/<provider>?…`.
 /// The query goes to the webview untouched; the attempt that started sign-in checks its state.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
 pub struct OAuthCallback {
@@ -330,12 +330,45 @@ mod tests {
     }
 
     #[test]
-    fn answers_to_its_own_scheme_and_the_old_one_alone() {
+    fn answers_to_its_own_scheme_and_the_old_ones_alone() {
+        assert!(is_app_scheme("tomadora"));
         assert!(is_app_scheme("forevector"));
         assert!(is_app_scheme("openpencil"));
         assert!(!is_app_scheme("file"));
         assert!(!is_app_scheme("https"));
+        assert!(!is_app_scheme("Tomadora"));
         assert!(!is_app_scheme("Forevector"));
+    }
+
+    #[test]
+    fn tomadora_links_parse_as_the_old_ones_do() {
+        assert_eq!(
+            cloud(&format!(
+                "tomadora://cloud?url=https%3A%2F%2Fcloud.example.com%2Fshare%2F{CLOUD_ID}#{CLOUD_SECRET}"
+            )),
+            Ok(DeepLink::Cloud(CloudLink {
+                kind: CloudLinkKind::Share,
+                id: CLOUD_ID.into(),
+                server: "https://cloud.example.com".into(),
+                secret: Some(CLOUD_SECRET.into()),
+                version: None,
+            }))
+        );
+        assert_eq!(
+            parse_deep_link(&Url::parse(&format!("tomadora://join?room={ROOM}")).unwrap()),
+            Ok(DeepLink::Join(DeepLinkJoin { room: ROOM.into() }))
+        );
+        assert!(matches!(
+            parse_deep_link(&Url::parse("tomadora://open?file=a.pen").unwrap()),
+            Ok(DeepLink::Open(_))
+        ));
+        assert_eq!(
+            oauth("tomadora://oauth/openrouter?code=abc&state=xyz"),
+            Some(OAuthCallback {
+                provider: "openrouter".to_owned(),
+                query: "?code=abc&state=xyz".to_owned(),
+            })
+        );
     }
 
     #[test]
@@ -375,6 +408,10 @@ mod tests {
     #[test]
     fn a_server_link_adds_the_server_at_its_origin() {
         for (link, origin) in [
+            (
+                "tomadora://cloud?url=https%3A%2F%2Ftomadora.example.com",
+                "https://tomadora.example.com",
+            ),
             (
                 "forevector://cloud?url=https%3A%2F%2Fforevector.example.com",
                 "https://forevector.example.com",

@@ -2,6 +2,23 @@
   "selectAffectedLayers": "Seleccionar capas",
   "affectedLayer": "1 capa afectada",
   "affectedLayerCount": "{count} capas afectadas",
+  "replaceFonts": "Reemplazar fuentes",
+  "missingFonts": "Fuentes que faltan",
+  "missingFontsDescription": "Cada fuente se reemplaza en todo el archivo, en las capas y estilos de texto que la usan.",
+  "missingFont": "Fuente que falta",
+  "replacement": "Reemplazo",
+  "missingFontLayers": {
+    "one": "{count} capa",
+    "many": "{count} capas"
+  },
+  "missingFontStyles": {
+    "one": "{count} estilo de texto",
+    "many": "{count} estilos de texto"
+  },
+  "checkingFonts": "Comprobando las fuentes del archivo…",
+  "noMissingFonts": "Todas las fuentes de este archivo están disponibles.",
+  "replacementFamilyLabel": "Fuente que reemplaza a {font}",
+  "replacementStyleLabel": "Estilo que reemplaza a {font}",
   "localFonts": "Fuentes locales",
   "onlineFonts": "Fuentes en línea",
   "downloadedCache": "Caché descargada",
@@ -26,6 +43,8 @@
   "settingsTitle": "Ajustes de fuentes",
   "issueFound": "Un estilo de fuente no está disponible o se ha sustituido",
   "issuesFound": "{count} estilos de fuente no están disponibles o se han sustituido",
+  "loadingFont": "Cargando 1 fuente…",
+  "loadingFonts": "Cargando {count} fuentes…",
   "retry": "Reintentar fuentes",
   "retrying": "Reintentando…",
   "expandIssues": "Mostrar problemas de fuentes",

@@ -91,7 +91,13 @@ export async function verifyRuntimeScenarios(
 
 export async function verifyPackageBinaries(consumerDirectory: string): Promise<void> {
   const binaryDirectory = join(consumerDirectory, 'node_modules', '.bin')
+  // Forevector: Tomadora's command names, and upstream's, which stay installed as aliases.
   const binaries = [
+    'tomadora',
+    'tomadora-mcp',
+    'tomadora-mcp-http',
+    'tomadora-cloud',
+    'tomadora-services',
     'openpencil',
     'openpencil-mcp',
     'openpencil-mcp-http',

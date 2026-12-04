@@ -2,10 +2,12 @@ import { commentsContract, sharedCommentsContract } from './comments'
 import { communityContract } from './community'
 import { documentsContract } from './documents'
 import { librariesContract } from './libraries'
+import { roomPassesContract } from './room-passes'
 import { publicSharingContract, sharingContract } from './sharing'
 import { teamsContract } from './teams'
 import { documentToolsContract } from './tools'
 import { versionsContract } from './versions'
+import { workContract } from './work'
 import { sessionContract, workspacesContract } from './workspaces'
 
 export {
@@ -36,6 +38,10 @@ export { versionsContract } from './versions'
 export { sessionContract, workspacesContract } from './workspaces'
 // Forevector: teams, projects, groups, and workspace access.
 export { TEAM_ERRORS, teamsContract } from './teams'
+// Forevector: the server's copy of each project's work space.
+export { WORK_ERRORS, workContract } from './work'
+// Forevector: passes to the peer-to-peer rooms of a project's files.
+export { ROOM_PASS_ERRORS, roomPassesContract } from './room-passes'
 export {
   CLOUD_API_ERROR_STATUS,
   DOCUMENT_ERRORS,
@@ -62,7 +68,11 @@ export const cloudAPIContract = {
   workspaces: workspacesContract,
   session: sessionContract,
   // Forevector: teams, projects, groups, and workspace access.
-  teams: teamsContract
+  teams: teamsContract,
+  // Forevector: the server's copy of each project's work space.
+  work: workContract,
+  // Forevector: passes to the peer-to-peer rooms of a project's files.
+  roomPasses: roomPassesContract
 }
 
 /** The Cloud API that anyone may call, through a share link or the community gallery. */

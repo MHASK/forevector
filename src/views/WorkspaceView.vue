@@ -2,7 +2,6 @@
 import { invoke } from '@tauri-apps/api/core'
 import { listen } from '@tauri-apps/api/event'
 import { useHead } from '@unhead/vue'
-import { whenever } from '@vueuse/core'
 import { computed, defineAsyncComponent, onMounted, onUnmounted, provide, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
@@ -10,16 +9,16 @@ import { readEmbedderOrigin } from '@open-pencil/embed'
 import { errorMessage } from '@open-pencil/std/errors'
 import { useMessages } from '@open-pencil/vue/i18n'
 
-import {
-  aiSetupDialogOpen,
-  offerAISetupOnFirstRun
-} from '@/app/ai/models/settings/onboarding/dialog'
 import { exposeAutomationTestRequests } from '@/app/automation/bridge/test-hooks'
 import { startMCPRuntime, stopMCPRuntime } from '@/app/automation/mcp/runtime'
 import { startWebMCP } from '@/app/automation/webmcp/runtime'
 import { exposeCollaborationActions } from '@/app/browser-bridge'
-import { offerCampaignPrompt, startCampaignClock } from '@/app/campaigns'
-import { openingCloudLink, shownEditorStore, versionPreviewKey } from '@/app/cloud/integration'
+import {
+  openingCloudLink,
+  pairedWithAgent,
+  shownEditorStore,
+  versionPreviewKey
+} from '@/app/cloud/integration'
 import { useJoinRoom } from '@/app/collab/join'
 import { bindDesktopRoomLinks } from '@/app/collab/room/links'
 import { COLLAB_KEY, useCollab } from '@/app/collab/use'
@@ -29,9 +28,18 @@ import type { PendingOpenFile } from '@/app/document/io/pending-open'
 import { openPendingFiles } from '@/app/document/io/pending-open'
 import { openWebLinkFromLocation, withoutWebLinkParams } from '@/app/document/io/web-link'
 import { setActiveEditorStore } from '@/app/editor/active-store'
-import { focusNodesByName } from '@/app/editor/selection/focus'
 // Forevector: canvas projects open in tabs on the desktop (`app/forevector/canvas/tabs`).
 import { SHOWS_TABS } from '@/app/forevector/canvas/tabs'
+import { showLostLink } from '@/app/forevector/character/lost'
+import { focusLinkedName } from '@/app/forevector/editing/link-target'
+import {
+  deferOnboarding,
+  offerOnboardingOnLaunch,
+  onboardingOpen
+} from '@/app/forevector/onboarding/state'
+import { prototypeLinkFromRoute } from '@/app/forevector/prototype/link'
+import { openPrototypeLink } from '@/app/forevector/prototype/viewer'
+import { historyPreviewKey, shownHistoryStore } from '@/app/forevector/versions/history/state'
 import { notificationMessages } from '@/app/i18n/notifications'
 import { appRuntimeConfig } from '@/app/runtime/config'
 import { useDocumentDrop } from '@/app/shell/document-drop'
@@ -55,19 +63,20 @@ import {
 } from '@/app/tabs'
 import { syncTabAddress } from '@/app/tabs/address'
 import { isTauri } from '@/app/tauri/env'
-import { offerUsageStatsPrompt, startSharing, usageStatsPrompt } from '@/app/telemetry'
+import { startSharing } from '@/app/telemetry'
 import ColorSpaceBanner from '@/components/canvas/ColorSpaceBanner.vue'
 import {
-  CloudCreditsBanner,
   CloudCommunityBanner,
   CloudEditorUpdateBanner,
-  CloudMovingBanner,
   CloudVersionDialog
 } from '@/components/cloud/integration'
 import CommandPalette from '@/components/commands/CommandPalette.vue'
 import EditorWorkspace from '@/components/editor/EditorWorkspace.vue'
 import FileApiBanner from '@/components/FileApiBanner.vue'
 import FontStatusBanner from '@/components/font-status/FontStatusBanner.vue'
+import OnboardingFlow from '@/components/forevector/onboarding/OnboardingFlow.vue'
+import PrototypeLinkHost from '@/components/forevector/prototype/PrototypeLinkHost.vue'
+import ShortcutSheet from '@/components/forevector/shortcuts/ShortcutSheet.vue'
 import HomeWorkspace from '@/components/home/HomeWorkspace.vue'
 import RenameSelectionDialog from '@/components/selection/RenameSelectionDialog.vue'
 import LoadingScreen from '@/components/shell/LoadingScreen.vue'
@@ -89,8 +98,9 @@ const shown = computed(() => {
   const tab = activeTab.value
   if (!tab) return null
   return {
-    tab: { ...tab, store: shownEditorStore(tab.store) },
-    key: tab.id + versionPreviewKey(tab.store)
+    // Forevector: every file's version history shows its picked entry the same way.
+    tab: { ...tab, store: shownHistoryStore(shownEditorStore(tab.store)) },
+    key: tab.id + versionPreviewKey(tab.store) + historyPreviewKey(tab.store)
   }
 })
 // Shortcuts, menus, and the clipboard act on what the tab shows.
@@ -131,10 +141,23 @@ function openFirstTab(): Tab {
   const roomId = typeof route.params.roomId === 'string' ? route.params.roomId : null
   if (pinHome) createHomeTab()
   if (roomId) {
-    if (joinRoomFromInput(roomId) && activeTab.value) return activeTab.value
+    // Forevector: a prototype link joins its room read-only and plays the prototype, over the
+    // whole window on the web (`prototype/viewer.ts`).
+    const prototypeLink = route.meta.prototype ? prototypeLinkFromRoute(roomId, route.query) : null
+    const joined = prototypeLink
+      ? openPrototypeLink(prototypeLink, {
+          tabName: collaboration.value.sharedFile,
+          standalone: !SHOWS_TABS
+        }) !== null
+      : joinRoomFromInput(roomId)
+    if (joined && activeTab.value) return activeTab.value
+    // A link that fails leaves the person on Home, not in an empty design. Forevector: on its
+    // lost page, which says why in place of a toast.
+    if (pinHome) {
+      showLostLink(collaboration.value.invalidRoomLink)
+      return createHomeTab()
+    }
     toast.error(collaboration.value.invalidRoomLink)
-    // A link that fails leaves the person on Home, not in an empty design.
-    if (pinHome) return createHomeTab()
   }
   return showHomeFirst || opensCloudLink ? createHomeTab() : createTab()
 }
@@ -155,39 +178,24 @@ function openFirstTab(): Tab {
   }
 }
 
-// A first visit to the demo link is a first run too; the welcome there skips the tour offer.
-const welcomeShown =
-  createdInitialTab && (route.path === '/' || route.meta.demo) && !appRuntimeConfig.test
-    ? offerAISetupOnFirstRun({ inTour: route.meta.demo === true })
-    : false
-const sharingStarted = startSharing()
-// Release builds show campaigns, such as the donation ask; development and test runs would only
-// be interrupted.
-const showsCampaigns = import.meta.env.PROD && !appRuntimeConfig.test
-// One question per launch: a first run is asked about usage stats once the welcome closes, and
-// a later launch about usage stats if still unanswered, otherwise shows a campaign that is due.
-if (welcomeShown) {
-  startCampaignClock()
-  whenever(
-    () => !aiSetupDialogOpen.value,
-    async () => {
-      await sharingStarted
-      offerUsageStatsPrompt('welcome')
-    },
-    { once: true }
-  )
-} else {
-  // Asked once the window shows what it opened, not over the loading screen.
-  whenever(
-    () => !openingCloudLink.value,
-    async () => {
-      await sharingStarted
-      offerUsageStatsPrompt('prompt')
-      if (showsCampaigns && !usageStatsPrompt.value) void offerCampaignPrompt()
-    },
-    { once: true, immediate: true }
-  )
-}
+// Forevector: a launch asks nothing over a file. The first-run screens open once, on a launch that
+// lands on Home; a link, a room, the demo, or a file the launch opens leaves them for the next one.
+// No usage-stats question or campaign is offered: stats are opt-in, and no campaigns ship.
+offerOnboardingOnLaunch({
+  home: createdInitialTab && route.path === '/',
+  opensFile: route.query.file !== undefined,
+  test: appRuntimeConfig.test,
+  throughAgent: pairedWithAgent()
+})
+// A file the launch opens after the window shows, as one the desktop app was asked to open, puts
+// them away again, until the launch's own opens are done (`onMounted` below).
+const stopLaunchDeferral = watch(
+  () => activeTab.value?.kind,
+  (kind) => {
+    if (kind === 'document' || kind === 'canvas') deferOnboarding()
+  }
+)
+void startSharing()
 
 useHead({ title: route.meta.demo ? 'Demo' : undefined })
 useKeyboard()
@@ -243,7 +251,7 @@ function stripWebLinkParams(): void {
 /** The action both link handlers take; see `focusNodesByName`. */
 async function selectNodeByName(name: string): Promise<boolean> {
   // A search the user overtook by switching pages is not a missing layer.
-  return (await focusNodesByName(getActiveStore(), name)) !== 'missing'
+  return (await focusLinkedName(getActiveStore(), name)) !== 'missing'
 }
 
 async function openPendingAssociatedFiles(): Promise<void> {
@@ -313,10 +321,13 @@ onMounted(async () => {
       })
     }
   }
+  // Forevector: the launch's own opens are done; from here the first run's screens end themselves.
+  stopLaunchDeferral()
 })
 
 onUnmounted(() => {
   unmounted = true
+  stopLaunchDeferral()
   stopEmbedderBridge?.()
   stopWebMCP?.()
   void stopMCPRuntime()
@@ -331,15 +342,18 @@ onUnmounted(() => {
     <!-- Forevector: tabs belong to the desktop app; the web app is one file at a time, as Figma's. -->
     <!-- Forevector: `SHOWS_TABS` is the desktop app, or a development build with `?tabs`. -->
     <TabBar v-if="SHOWS_TABS" />
-    <CloudMovingBanner />
+    <!-- Forevector: no CloudMovingBanner or CloudCreditsBanner; they are upstream's cloud only. -->
+    <!-- Forevector: a link's name opens a page of that name when no layer has it, as the Pages
+         list's Copy link makes (`app/forevector/editing/link-target`). -->
     <FileApiBanner />
     <ColorSpaceBanner />
     <FontStatusBanner />
-    <CloudCreditsBanner />
     <CloudEditorUpdateBanner />
     <CloudCommunityBanner />
     <RenameSelectionDialog />
     <CommandPalette />
+    <!-- Forevector: Help › Keyboard shortcuts and ⌃⇧?, the sheet of every key. -->
+    <ShortcutSheet />
     <!-- Forevector: a canvas tab shows the canvas, kept mounted behind the other tabs. -->
     <HomeWorkspace
       v-show="activeTab && (activeTab.kind === 'home' || activeTab.kind === 'new-file')"
@@ -358,5 +372,9 @@ onUnmounted(() => {
       class="min-h-0 flex-1"
     />
     <LoadingScreen v-if="openingCloudLink" />
+    <!-- Forevector: the first run's screens, over Home and the tabs. -->
+    <OnboardingFlow v-if="onboardingOpen" />
+    <!-- Forevector: the prototype a prototype link plays, over the whole window. -->
+    <PrototypeLinkHost />
   </div>
 </template>

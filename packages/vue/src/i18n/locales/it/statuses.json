@@ -32,5 +32,18 @@
   "chooseWhere": "Scegli dove vanno i livelli di ogni stato eliminato",
   "discardTitle": "Annullare le modifiche agli stati?",
   "discardDescription": "Le modifiche fatte qui non sono state applicate.",
-  "discard": "Annulla modifiche"
+  "discard": "Annulla modifiche",
+  "changedSinceReady": "Modificato dopo l’approvazione",
+  "approvedBy": "Approvato da {name} · {time}",
+  "someone": "Qualcuno",
+  "reviewChanges": "Rivedi modifiche",
+  "changesSinceReady": "Modifiche a {name} dall’approvazione",
+  "changedLayers": {
+    "one": "{count} livello modificato",
+    "many": "{count} livelli modificati"
+  },
+  "noCopyKept": "All’approvazione non è stata conservata una copia di questo livello perché era troppo grande, quindi non si può mostrare com’era.",
+  "nothingChanged": "Dentro non è cambiato nulla dall’approvazione.",
+  "openBranchReview": "Apri la revisione del ramo",
+  "markReadyAgain": "Segna di nuovo come pronto"
 }

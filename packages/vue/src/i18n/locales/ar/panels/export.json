@@ -1,0 +1,33 @@
+{
+  "exportSettings": "إعدادات التصدير",
+  "suffix": "اللاحقة",
+  "suffixPlaceholder": "لا شيء",
+  "outlineText": "تحويل النص إلى مخططات",
+  "includeId": "تضمين سمة id",
+  "simplifyStroke": "تبسيط الحد",
+  "includeBounds": "تضمين المربع المحيط",
+  "dialogTitle": "تصدير",
+  "dialogDescription": "الطبقات التي لها إعدادات تصدير في كل الصفحات.",
+  "selectAll": "تحديد الكل",
+  "layers": "الطبقات المراد تصديرها",
+  "noLayers": "لا شيء مُعد للتصدير",
+  "noLayersHint": "أضف تصديرًا إلى طبقة في لوحة التصميم وستظهر هنا.",
+  "fileCount": {
+    "zero": "لا ملفات",
+    "one": "ملف واحد",
+    "two": "ملفان",
+    "few": "{count} ملفات",
+    "many": "{count} ملفًا",
+    "other": "{count} ملف"
+  },
+  "exportFiles": {
+    "zero": "لا ملفات للتصدير",
+    "one": "تصدير ملف واحد",
+    "two": "تصدير ملفين",
+    "few": "تصدير {count} ملفات",
+    "many": "تصدير {count} ملفًا",
+    "other": "تصدير {count} ملف"
+  },
+  "exporting": "جارٍ التصدير…",
+  "exportFailed": "لم يكتمل التصدير. {message}"
+}

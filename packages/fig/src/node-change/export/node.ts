@@ -39,11 +39,16 @@ import { serializeKeyframeTracks, serializeMotionTimeline } from '../motion/writ
 import { modeledEffectIndexes } from '../paint'
 import {
   applyExportSettingsPluginData,
+  applyGradientInterpolationPluginData,
+  applyLayerFiltersPluginData,
   applyLibrarySourcePluginData,
   applyTextPathBoxPluginData,
   mergePluginData,
   serializePluginRelaunchData
 } from '../plugin-data'
+// Forevector: a layer's prototype.
+import { serializePrototype } from '../prototype/write'
+import { applyShaderEffectsPluginData } from '../shader-effects'
 import { serializeSlide } from '../slides'
 import { serializeNodeStatus } from '../status'
 import {
@@ -1154,7 +1159,14 @@ export function sceneNodeToKiwiWithContext(
   applyLibrarySourcePluginData(node)
   serializeNodeStatus(node, nc)
   serializeSlide(context, node, nc, localIdCounter)
+  serializePrototype(context, node, nc, localIdCounter)
   applyTextPathBoxPluginData(node, savedInFigmaBox(node))
+  // Forevector: the author's stops of OKLab and OKLCH gradients, written with sampled ones.
+  applyGradientInterpolationPluginData(node, context.graph.documentColorSpace)
+  // Forevector: CSS-style filters, and their blur as a layer blur Figma shows.
+  applyLayerFiltersPluginData(node, nc)
+  // Forevector: shader effects, which the record's effects leave out (`../shader-effects`).
+  applyShaderEffectsPluginData(node)
   const pluginData = mergePluginData(node.pluginData)
   if (pluginData.length > 0) nc.pluginData = pluginData
   if (node.pluginRelaunchData.length > 0) {

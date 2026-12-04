@@ -8,6 +8,7 @@ import { messageStores } from '@open-pencil/vue/i18n'
 import { recoverySessionId } from '@/app/document/recovery/session'
 import { getRecoveryStore, isRecoveryStoreMemoryFallback } from '@/app/document/recovery/store'
 import type { EditorStore } from '@/app/editor/session'
+import { savePlacing } from '@/app/forevector/versions/app/placed'
 import { toast } from '@/app/shell/ui'
 import { createCanvasId } from '@/app/storage/id'
 import { getActiveStore, restoreRecoverySnapshot } from '@/app/tabs'
@@ -112,7 +113,8 @@ export async function saveDraftOnDevice(): Promise<void> {
   cloudDraftSave.value = null
   if (!draft) return
   const id = draft.store.getRecoveryId()
-  if (await draft.store.saveFigFileAs()) savedOnDevice.add(id)
+  // Forevector: the file saved to branches from its next edit (versions/app/placed.ts).
+  if (await savePlacing(draft.store, () => draft.store.saveFigFileAs())) savedOnDevice.add(id)
 }
 
 /**

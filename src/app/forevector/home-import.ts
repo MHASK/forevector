@@ -8,12 +8,18 @@
 import { uniq } from 'es-toolkit/array'
 import { basename } from 'pathe'
 
-import { BUILTIN_IO_FORMATS, documentKindOfFile, IORegistry } from '@open-pencil/core/io'
+import {
+  BUILTIN_IO_FORMATS,
+  documentKindOfFile,
+  IORegistry,
+  TOMADORA_EXTENSION
+} from '@open-pencil/core/io'
 import { errorMessage, isAbortError } from '@open-pencil/std/errors'
 import { messageStores } from '@open-pencil/vue/i18n'
 
-import { fileInHomeProject } from '@/app/cloud/integration'
+import { fileInHomeProject, isCoordinationOnlyPlace } from '@/app/cloud/integration'
 import type { EditorStore } from '@/app/editor/session'
+import { savePlacing } from '@/app/forevector/versions/app/placed'
 import type { StorageLocation } from '@/app/integrations/storage'
 import { rememberRecentStorageDocument } from '@/app/recent-files'
 import {
@@ -31,7 +37,10 @@ import { rememberFileHandle } from './file-recents'
 import { runImport, UnreadableImportError, type ImportSource } from './import-run'
 import { offersKind } from './kinds'
 
-const io = new IORegistry(BUILTIN_IO_FORMATS)
+// A `.tomadora` folder is a git folder's file, opened from there (`git/`), not imported.
+const io = new IORegistry(
+  BUILTIN_IO_FORMATS.filter((format) => !format.extensions.includes(TOMADORA_EXTENSION))
+)
 
 /**
  * What the picker offers: every format read as a file of a kind Forevector makes, `.fig` and
@@ -152,7 +161,8 @@ async function importBatch(sources: ImportSource[], target: StorageLocation | nu
       return openSource(source, keepSource)
     },
     async upload(store) {
-      if (!target || !(await store.saveFigFileToStorage(target)))
+      // The stored copy branches from its next edit (versions/app/placed.ts).
+      if (!target || !(await savePlacing(store, () => store.saveFigFileToStorage(target))))
         throw new Error(files.importUploadFailed)
       const binding = store.getStorageBinding()
       if (!binding) return
@@ -202,7 +212,9 @@ export function importIntoHome(
   target: StorageLocation | null
 ): Promise<void> {
   if (sources.length === 0) return Promise.resolve()
-  const run = queue.then(() => importBatch(sources, target))
+  // A team server that stores no team files keeps none: imports open as files on this device.
+  const place = isCoordinationOnlyPlace(target) ? null : target
+  const run = queue.then(() => importBatch(sources, place))
   queue = run.catch(() => undefined)
   return run
 }

@@ -9,6 +9,7 @@ import { endAgentSession, noteToolCall, restAgents } from '@/app/automation/agen
 import { makeFigmaFromStore } from '@/app/automation/bridge/figma-factory'
 import { createAutomationCommandHandlers } from '@/app/automation/bridge/handlers'
 import type { AutomationTarget } from '@/app/automation/bridge/target'
+import { isAutomationUndoLabel } from '@/app/automation/execution/editor'
 import { createEditorStore, type EditorStore } from '@/app/editor/session/create'
 import { presenceOf } from '@/app/presence/registry'
 
@@ -110,7 +111,11 @@ describe("an ACP chat's edits during its reply", () => {
       null,
       null
     ])
-    expect(store.undo.peekUndo()?.label).toStartWith('Agent')
+    // Forevector: an agent's own step carries its name, "Dune: create_shape", and counts as an
+    // automation step (`forevector/teammates/undo.ts`).
+    const agent = presenceOf(store).agents.value.at(-1)
+    expect(store.undo.peekUndo()?.label).toStartWith(`${agent?.name}: `)
+    expect(isAutomationUndoLabel(store.undo.peekUndo()?.label ?? null)).toBe(true)
   })
 })
 

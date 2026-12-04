@@ -1,0 +1,8 @@
+{
+  "onMembersDevices": "Na urządzeniach członków",
+  "alsoOnServer": "Zapisany też na serwerze zespołu",
+  "keptOnServer": "Zachowany na serwerze zespołu, tylko do wglądu",
+  "serverKeepsNoFiles": "Ten serwer zespołu nie przechowuje plików. Zapisz kopię na tym urządzeniu, aby zachować zmiany.",
+  "startedOnDevice": "Utworzono na tym urządzeniu. Ten zespół trzyma pliki na urządzeniach członków: udostępnij go na żywo, aby pracować razem.",
+  "historyKept": "Serwer zespołu przechowuje te wcześniejsze wersje. Otwórz jedną, aby ją obejrzeć, lub zapisz kopię na tym urządzeniu."
+}

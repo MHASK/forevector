@@ -20,7 +20,8 @@ test('email-only desktop authorization stays on its issuing instance', async () 
     }
   })
   try {
-    const clientId = 'openpencil-desktop:test-connection'
+    // Forevector: Tomadora's names.
+    const clientId = 'tomadora-desktop:test-connection'
     const issued = await fixture.app.fetch(
       accountAuthenticationRequest('/api/auth/device/code', {
         client_id: clientId,
@@ -84,7 +85,7 @@ test('email-only desktop authorization stays on its issuing instance', async () 
       .executeTakeFirst()
     expect(stored?.userId).toBe(user.userId)
     expect(new Date(stored?.expiresAt ?? 0).getTime()).toBeGreaterThan(Date.now())
-    const discoveryResponse = await fixture.client['.well-known'].openpencil.$get()
+    const discoveryResponse = await fixture.client['.well-known'].tomadora.$get()
     const discovery = parseCloudDiscovery(await discoveryResponse.json())
     const session = (token: string) =>
       outcome(contractClient(fixture.app, { Authorization: `Bearer ${token}` }).session.session())
@@ -105,7 +106,7 @@ test('reopening the desktop sign-in page keeps looking its code up', async () =>
   try {
     const issued = await fixture.app.fetch(
       accountAuthenticationRequest('/api/auth/device/code', {
-        client_id: 'openpencil-desktop:test-connection'
+        client_id: 'tomadora-desktop:test-connection'
       })
     )
     const { user_code: userCode } = await responseJSON(issued, v.object({ user_code: v.string() }))
@@ -117,6 +118,23 @@ test('reopening the desktop sign-in page keeps looking its code up', async () =>
       statuses.push(lookup.status)
     }
     expect(statuses).toEqual(Array.from({ length: 10 }, () => 200))
+  } finally {
+    await fixture.close()
+  }
+})
+
+test('device codes go to desktop apps, named as Tomadora or as before the rename', async () => {
+  const fixture = await createAccountAuthenticationFixture()
+  try {
+    const ask = async (clientId: string) =>
+      (
+        await fixture.app.fetch(
+          accountAuthenticationRequest('/api/auth/device/code', { client_id: clientId })
+        )
+      ).status
+    expect(await ask('tomadora-desktop:connection')).toBe(200)
+    expect(await ask('openpencil-desktop:connection')).toBe(200)
+    expect(await ask('another-app:connection')).toBe(400)
   } finally {
     await fixture.close()
   }

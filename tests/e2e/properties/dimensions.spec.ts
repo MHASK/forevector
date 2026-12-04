@@ -50,9 +50,8 @@ for (const theme of ['light', 'dark']) {
       await page.getByRole('button', { name: 'Create', exact: true }).click()
       await expect(width).toHaveAttribute('data-bound')
       if (theme === 'light') await expect(section).toHaveScreenshot('dimensions-bound-light.png')
-      await width.getByRole('combobox', { name: 'Width', exact: true }).click()
-      await expect(page.getByRole('option', { name: 'Fixed', exact: true })).toBeVisible()
-      await page.keyboard.press('Escape')
+      // A frame without auto layout can only be Fixed, so its W field has no sizing menu.
+      await expect(width.getByRole('combobox', { name: 'Width', exact: true })).toHaveCount(0)
       await expect(width).toHaveAttribute('data-bound')
     })
   })

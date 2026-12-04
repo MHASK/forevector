@@ -7,6 +7,8 @@ import { referencedStyleIds } from '../shared-styles'
 import { mapSlideVariables, slideVariableIds } from '../slides/motion'
 import { styleRunReferences } from '../text/references'
 import type { ComponentPropertyType, SceneNode } from '../types'
+// Forevector: a transferred interaction goes to the transferred frame.
+import { remapReactionDestinations } from './copied'
 import { requireTransferReference as required } from './references'
 import { remappedResourceReferences } from './resources'
 import type { VariableTransferReferences } from './variables'
@@ -95,6 +97,11 @@ export function prepareNodeTransfer(
     const endpoint = result[field]
     if (endpoint?.nodeId) endpoint.nodeId = refs.nodes.get(endpoint.nodeId) ?? endpoint.nodeId
   }
+  // Forevector: so does an interaction's destination, as the connector's end does.
+  result.reactions = remapReactionDestinations(
+    result.reactions ?? [],
+    (id) => refs.nodes.get(id) ?? id
+  )
   result.componentPropertyDefinitions = source.componentPropertyDefinitions.map((definition) => ({
     ...structuredClone(definition),
     id: property(definition.id),

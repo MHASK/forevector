@@ -14,22 +14,23 @@ import {
   type ShaderPropControl
 } from '@open-pencil/vue/controls/shader'
 import { useMessages } from '@open-pencil/vue/i18n'
-import { inputChecked } from '@open-pencil/vue/shared/dom-events'
 
 import ColorInput from '@/components/ColorPicker/ColorInput.vue'
 import GradientEditor from '@/components/fill-picker/GradientEditor.vue'
+import ValueSlider from '@/components/forevector/design/ValueSlider.vue'
 import NumberField from '@/components/inputs/NumberField.vue'
 import IconButton from '@/components/ui/button/IconButton.vue'
 import Tip from '@/components/ui/overlay/Tip.vue'
 import PanelFieldGroup from '@/components/ui/panel/PanelFieldGroup.vue'
-import PanelGrid from '@/components/ui/panel/PanelGrid.vue'
 import AppSelect from '@/components/ui/select/AppSelect.vue'
+import SegmentedControl from '@/components/ui/select/SegmentedControl.vue'
+import AppCheckbox from '@/components/ui/toggle/AppCheckbox.vue'
 
 /**
- * The settings of one effect of a shader, laid out as the properties panel lays out an effect's:
- * numbers two to a row, colors as color inputs, choices as selects, generated from the props the
- * `shaders` library describes, color stops as a gradient fill's. Props it has no control for are
- * edited in the preset's JSON.
+ * The settings of one effect of a shader, generated from the props the `shaders` library
+ * describes, color stops as a gradient fill's. Props it has no control for are edited in the
+ * preset's JSON. Forevector: laid out as the measured panel's shader parameters: each number its
+ * label over a slider and a 56px field, a choice of up to three as segments, colors as colour rows.
  */
 const { effect, component } = defineProps<{
   effect: ShaderEffect
@@ -39,9 +40,6 @@ const emit = defineEmits<{ set: [key: string, value: unknown] }>()
 const panels = useMessages('panels')
 // A shader's colors are sRGB hex, drawn into an sRGB frame, whatever the document's profile.
 provideColorSpace('srgb')
-
-/** A run of numbers, which pair up in a grid, or one other prop. */
-type Block = { key: string; numbers: ShaderPropControl[] } | ShaderPropControl
 
 /**
  * Groups whose colors the effect's stops replace while it has them, as the library draws a
@@ -56,16 +54,9 @@ const replacedGroups = computed(
     )
 )
 
-/** The props in the library's order, with runs of numbers together; replaced colors left out. */
+/** The props in the library's order, replaced colors left out. */
 const blocks = computed(() =>
-  effect.props.reduce<Block[]>((list, prop) => {
-    if (prop.kind === 'color' && replacedGroups.value.has(prop.group)) return list
-    const last = list.at(-1)
-    if (prop.kind !== 'range') list.push(prop)
-    else if (last && 'numbers' in last) last.numbers.push(prop)
-    else list.push({ key: prop.key, numbers: [prop] })
-    return list
-  }, [])
+  effect.props.filter((prop) => !(prop.kind === 'color' && replacedGroups.value.has(prop.group)))
 )
 
 function value(prop: ShaderPropControl): unknown {
@@ -109,25 +100,44 @@ function selectValue(prop: ShaderPropControl): string | number {
   const current = value(prop)
   return typeof current === 'string' || typeof current === 'number' ? current : ''
 }
+
+/** Forevector: a choice of up to three shows as segments, as the measured panel's Type does. */
+function segmentOptions(prop: ShaderPropControl) {
+  if (prop.kind !== 'select' || prop.options.length > 3) return null
+  return prop.options.map((option) => ({ value: String(option.value), label: option.label }))
+}
+
+function setSegment(prop: ShaderPropControl, chosen: string) {
+  if (prop.kind !== 'select') return
+  const option = prop.options.find((candidate) => String(candidate.value) === chosen)
+  if (option) emit('set', prop.key, option.value)
+}
 </script>
 
 <template>
-  <div class="flex flex-col gap-1.5" data-slot="shader-effect-settings">
+  <div class="flex flex-col gap-2" data-slot="shader-effect-settings">
     <template v-for="block in blocks" :key="block.key">
-      <PanelGrid v-if="'numbers' in block" :columns="2">
-        <PanelFieldGroup v-for="prop in block.numbers" :key="prop.key" :label="prop.label">
-          <NumberField
-            v-if="prop.kind === 'range'"
-            :model-value="numberValue(prop)"
-            :min="prop.min"
-            :max="prop.max"
-            :step="prop.step"
-            :aria-label="prop.label"
-            :data-property="`shader-${prop.key}`"
-            @commit="emit('set', prop.key, $event)"
+      <PanelFieldGroup v-if="block.kind === 'range'" :label="block.label">
+        <div class="grid grid-cols-[minmax(0,1fr)_3.5rem] items-center gap-2">
+          <ValueSlider
+            :value="numberValue(block)"
+            :min="block.min"
+            :max="block.max"
+            :step="block.step"
+            :label="block.label"
+            @update="emit('set', block.key, $event)"
           />
-        </PanelFieldGroup>
-      </PanelGrid>
+          <NumberField
+            :model-value="numberValue(block)"
+            :min="block.min"
+            :max="block.max"
+            :step="block.step"
+            :aria-label="block.label"
+            :data-property="`shader-${block.key}`"
+            @commit="emit('set', block.key, $event)"
+          />
+        </div>
+      </PanelFieldGroup>
       <PanelFieldGroup v-else-if="block.kind === 'color'" :label="block.label">
         <ColorInput
           :color="colorValue(block)"
@@ -156,7 +166,7 @@ function selectValue(prop: ShaderPropControl): string | number {
         </GradientEditor>
         <!-- Until it has stops, the effect draws its gradient from its own colors. -->
         <div v-else class="flex items-center justify-between">
-          <span class="text-2xs text-muted">{{ panels.stops }}</span>
+          <span class="text-2xs font-caption text-gray-2">{{ panels.stops }}</span>
           <IconButton
             :label="panels.addShaderStops"
             data-test-id="shader-stops-add"
@@ -166,6 +176,16 @@ function selectValue(prop: ShaderPropControl): string | number {
           </IconButton>
         </div>
       </div>
+      <PanelFieldGroup v-else-if="segmentOptions(block)" :label="block.label">
+        <SegmentedControl
+          :model-value="String(selectValue(block))"
+          :options="segmentOptions(block) ?? []"
+          :label="block.label"
+          :ui="{ root: 'flex w-full' }"
+          :data-property="`shader-${block.key}`"
+          @change="setSegment(block, $event)"
+        />
+      </PanelFieldGroup>
       <PanelFieldGroup v-else-if="block.kind === 'select'" :label="block.label">
         <AppSelect
           :model-value="selectValue(block)"
@@ -177,19 +197,18 @@ function selectValue(prop: ShaderPropControl): string | number {
       </PanelFieldGroup>
       <label
         v-else-if="block.kind === 'checkbox'"
-        class="flex cursor-pointer items-center gap-2 text-xs text-surface"
+        class="flex h-6 cursor-pointer items-center gap-2 text-xs text-gray-1"
       >
-        <input
-          type="checkbox"
-          class="accent-accent"
-          :checked="value(block) === true"
+        <AppCheckbox
+          :model-value="value(block) === true"
+          :ariaLabel="block.label"
           :data-property="`shader-${block.key}`"
-          @change="emit('set', block.key, inputChecked($event))"
+          @update:model-value="emit('set', block.key, $event)"
         />
         {{ block.label }}
       </label>
       <PanelFieldGroup v-else-if="block.kind === 'position'" :label="block.label">
-        <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-2">
           <Tip :label="panels.xAxis">
             <NumberField
               icon="X"

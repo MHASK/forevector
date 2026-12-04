@@ -1,5 +1,6 @@
 import { watch } from 'vue'
 
+import type { DocumentPermission } from '@open-pencil/cloud/contract'
 import { messageStores } from '@open-pencil/vue/i18n'
 
 import type { EditorStore } from '@/app/editor/session'
@@ -12,8 +13,11 @@ import { cloudRoomPermissions, cloudRoomsAtStorageLimit } from '../rooms/live'
 import { requestConflictChoice } from './conflict'
 import { isCloudBinding } from './status'
 
-/** Where a tab's room access leaves it: editing, viewing, or viewing because storage is full. */
-type RoomAccess = 'edit' | 'view' | 'storage-limit'
+/**
+ * Where a tab's room access leaves it: editing, commenting, viewing, or viewing because storage
+ * is full. Forevector: commenting too.
+ */
+type RoomAccess = DocumentPermission | 'storage-limit'
 
 /**
  * Whether a Cloud tab's access means its edits stopped: it could edit, and now views because its

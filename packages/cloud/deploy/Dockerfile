@@ -1,9 +1,9 @@
 # syntax=docker/dockerfile:1
-# OpenPencil Cloud: the server and the editor and pages it serves. Build from the repository root,
+# Tomadora Cloud: the server and the editor and pages it serves. Build from the repository root,
 # with the HTML engine's WebAssembly module built first, which needs Rust (the image has none):
 #   bun run --filter @open-pencil/html-engine build:wasm
-#   docker build -f packages/cloud/deploy/Dockerfile -t openpencil-cloud .
-# The image also runs the services server: `docker run … openpencil-cloud node services.mjs`.
+#   docker build -f packages/cloud/deploy/Dockerfile -t tomadora-cloud .
+# The image also runs the services server: `docker run … tomadora-cloud node services.mjs`.
 
 # The build's output is JavaScript and static files, so it runs on the builder's own platform
 # once, whichever platforms the image is for, with Bun for that platform too. Playwright's
@@ -24,8 +24,9 @@ RUN bun run build:cloud
 RUN bun --filter @open-pencil/cloud build:standalone
 
 FROM node:26-trixie-slim@sha256:e6bedef217677b276c591795e169840edd9096dbf13f29df8ef8d1856b8820bc
+# Forevector: the server reads TOMADORA_CLOUD_SITE_DIR, and upstream's OPENPENCIL_CLOUD_SITE_DIR.
 ENV NODE_ENV=production \
-    OPENPENCIL_CLOUD_SITE_DIR=/app/site \
+    TOMADORA_CLOUD_SITE_DIR=/app/site \
     HOST=0.0.0.0 \
     PORT=8787
 WORKDIR /app

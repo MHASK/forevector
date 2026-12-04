@@ -20,7 +20,7 @@ const {
 } = defineProps<{
   people: PresencePersonRow[]
   max?: number
-  size?: 'sm' | 'md'
+  size?: 'xs' | 'sm' | 'md'
   /** The stack's accessible name, when it is a picture rather than a set of controls. */
   label?: string
 }>()

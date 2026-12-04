@@ -63,7 +63,7 @@ function toPosix(path: string): string {
   return path.split(sep).join(posix.sep)
 }
 
-/** Repository-relative path for `openpencil://` links, when the file sits under the cwd. */
+/** Repository-relative path for `tomadora://` links, when the file sits under the cwd. */
 function linkPath(file: string): string | undefined {
   const path = toPosix(relative(process.cwd(), resolve(file)))
   return path.startsWith('../') || isAbsolute(path) ? undefined : path
@@ -111,6 +111,14 @@ async function refuseLinkedFolder(outputDir: string, path: string): Promise<void
     throw new Error(`${join(outputDir, folder)} is not a folder; remove it and export again.`)
 }
 
+/** The folders a generated file sits in inside the output folder, innermost first. */
+function foldersAbove(path: string): string[] {
+  const folders: string[] = []
+  for (let folder = posix.dirname(path); folder !== '.'; folder = posix.dirname(folder))
+    folders.push(folder)
+  return folders
+}
+
 /**
  * Removes the files the manifest says a previous export of this scope generated, so a
  * component deleted or renamed in the document does not linger, and returns the manifest
@@ -136,11 +144,13 @@ async function replaceGeneratedFiles(
     throw conflict(outputDir, path, manifest, scope)
   }
   for (const path of owned) await rm(join(outputDir, path), { force: true })
-  for (const folder of new Set([...owned].map(dirname))) {
-    if (folder === '.') continue
+  // Forevector: deepest first and with the folders above, so a shared folder under upstream's
+  // `openpencil/` goes entirely once a re-export moves it to `tomadora/`.
+  const folders = uniq([...owned].flatMap(foldersAbove)).sort((a, b) => b.length - a.length)
+  for (const folder of folders) {
     // Only a folder the removal emptied goes; anything else someone put there stays.
     await rmdir(join(outputDir, folder)).catch((error: unknown) => {
-      if (!isErrorCode(error, 'ENOTEMPTY', 'ENOENT', 'EEXIST')) throw error
+      if (!isErrorCode(error, 'ENOTEMPTY', 'ENOENT', 'EEXIST', 'ENOTDIR')) throw error
     })
   }
 
@@ -199,7 +209,8 @@ async function writeStories(
   await mkdir(outputDir, { recursive: true })
   // Staged next to the output so a failed write leaves the previous export in place,
   // and in a dot folder, which Storybook's story globs skip.
-  const staging = await mkdtemp(join(outputDir, '.openpencil-export-'))
+  // Forevector: staged under the rebranded name.
+  const staging = await mkdtemp(join(outputDir, '.tomadora-export-'))
   try {
     for (const story of files) {
       await mkdir(dirname(join(staging, story.path)), { recursive: true })

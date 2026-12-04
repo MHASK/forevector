@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PopoverContent, PopoverPortal, PopoverTrigger } from 'reka-ui'
+import { PopoverClose, PopoverContent, PopoverPortal, PopoverTrigger } from 'reka-ui'
 import { computed } from 'vue'
 
 import { showsRoomDocument } from '@open-pencil/collab'
@@ -8,13 +8,14 @@ import CampaignNoteHost from '@/components/campaigns/CampaignNoteHost.vue'
 import ConnectedRoom from '@/components/collab-panel/ConnectedRoom.vue'
 import { useCollabPanelContext } from '@/components/collab-panel/context'
 import ShareOrJoinRoom from '@/components/collab-panel/ShareOrJoinRoom.vue'
+import LinkCopiedNotice from '@/components/forevector/share/LinkCopiedNotice.vue'
 import AppPopoverRoot from '@/components/ui/overlay/AppPopoverRoot.vue'
 import { usePopoverUI } from '@/components/ui/overlay/popover'
 
 import { shareButton } from './ui'
 
 const collab = useCollabPanelContext()
-const cls = usePopoverUI({ content: 'z-50 w-72 p-3' })
+const cls = usePopoverUI({ content: 'z-50 w-[18.75rem] p-3 text-xs leading-4' })
 const connection = computed(() => {
   const status = collab.state.status
   if (!status) return 'idle'
@@ -35,15 +36,19 @@ const connection = computed(() => {
       </button>
     </PopoverTrigger>
 
+    <!-- Forevector: the measured Share popover, 300 wide and padded 12 on the floating surface,
+         6 below Share, its end 7 past Share's, with a Close button for screen readers only. -->
     <PopoverPortal>
       <PopoverContent
         data-test-id="collab-popover"
         :class="cls.content"
-        :side-offset="8"
+        :side-offset="6"
+        :align-offset="-7"
         side="bottom"
         align="end"
         @open-auto-focus.prevent
       >
+        <PopoverClose class="sr-only">{{ collab.common.close }}</PopoverClose>
         <ConnectedRoom v-if="collab.state.inRoom" />
         <template v-else>
           <CampaignNoteHost placement="share" class="mb-3" />
@@ -51,5 +56,6 @@ const connection = computed(() => {
         </template>
       </PopoverContent>
     </PopoverPortal>
+    <LinkCopiedNotice />
   </AppPopoverRoot>
 </template>

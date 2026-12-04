@@ -20,7 +20,7 @@ const {
   }[]
   label: string
   class?: HTMLAttributes['class']
-  ui?: { grid?: string; cell?: string; dot?: string }
+  ui?: { grid?: string; cell?: string; dot?: string; glyph?: string }
 }>()
 const emit = defineEmits<{ select: [primary: LayoutAlign, counter: LayoutCounterAlign] }>()
 const theme = tv(layoutAlignmentTheme)
@@ -91,7 +91,9 @@ function navigate(event: KeyboardEvent, index: number) {
       @keydown="navigate($event, index)"
       @click="emit('select', cell.primary, cell.counter)"
     >
-      <span :class="styles.dot({ class: ui?.dot })" />
+      <!-- Forevector: the chosen cell shows the alignment glyph, the rest a dot. -->
+      <icon-lucide-align-left v-if="cell.active" :class="styles.glyph({ class: ui?.glyph })" />
+      <span v-else :class="styles.dot({ class: ui?.dot })" />
     </button>
   </div>
 </template>

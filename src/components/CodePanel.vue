@@ -38,6 +38,9 @@ import {
 import { codeStyling } from '@/app/code/styling'
 import { starterSourceFor, type CodeSource } from '@/app/code/templates'
 import { useEditorStore } from '@/app/editor/active-store'
+import { useSelectedScriptLayer } from '@/app/forevector/script/use'
+import KeepScriptButton from '@/components/forevector/script/KeepScriptButton.vue'
+import ScriptLayerPanel from '@/components/forevector/script/ScriptLayerPanel.vue'
 import AppButton from '@/components/ui/button/AppButton.vue'
 import AppCopyButton from '@/components/ui/button/AppCopyButton.vue'
 import AppPlaceholder from '@/components/ui/feedback/AppPlaceholder.vue'
@@ -106,14 +109,17 @@ const composing = ref(false)
 /**
  * Generated code needs a selection; without one the panel says so instead of showing a
  * template that looks like a real layer. Writing new Design JSX is an explicit action.
+ * Forevector: a hidden tab keeps what it showed, so a selection made meanwhile builds no code
+ * editor nobody sees; it catches up as the tab opens.
  */
-const showEmptyState = computed(
-  () =>
-    source.value !== 'html-css' &&
-    store.state.selectedIds.size === 0 &&
-    !composing.value &&
-    !designSession.value &&
-    !edited.value
+const showEmptyState = computed((shown?: boolean) =>
+  !editorActive.value && shown !== undefined
+    ? shown
+    : source.value !== 'html-css' &&
+      store.state.selectedIds.size === 0 &&
+      !composing.value &&
+      !designSession.value &&
+      !edited.value
 )
 
 watch(
@@ -127,6 +133,15 @@ function writeJSX() {
   composing.value = true
 }
 const codeLayers = useCodeLayers(source)
+const scriptFrameId = useSelectedScriptLayer(store)
+const showScriptLayer = computed(
+  () => source.value === 'design-jsx' && scriptFrameId.value !== null
+)
+
+function showKeepError(message: string) {
+  status.value = 'error'
+  error.value = message
+}
 
 const sourceOptions = computed(() => [
   { value: 'design-jsx' as const, label: code.value.sourceDesignJSX },
@@ -395,7 +410,9 @@ watch(
 
 <template>
   <div data-test-id="code-panel-root" class="flex min-h-0 flex-1 flex-col">
-    <header class="flex shrink-0 items-center gap-2 border-b border-border px-3 py-2">
+    <!-- Forevector: the row over the code as Aura's scope row over a change list
+    (`.ui-details-change-scope`): 8 all round, its controls 8 apart. -->
+    <header class="flex shrink-0 items-center justify-between gap-2 p-2">
       <AppSelect
         :model-value="source"
         :options="sourceOptions"
@@ -444,6 +461,13 @@ watch(
       </template>
     </AppPlaceholder>
 
+    <!-- Forevector: a selected script layer shows its script, its values and Run again. -->
+    <ScriptLayerPanel
+      v-else-if="showScriptLayer && scriptFrameId"
+      :key="scriptFrameId"
+      :frame-id="scriptFrameId"
+    />
+
     <div v-else class="flex min-h-0 flex-1 flex-col overflow-hidden">
       <CodeEditor
         ref="codeEditor"
@@ -462,7 +486,7 @@ watch(
     </div>
 
     <div
-      v-if="error"
+      v-if="error && !showScriptLayer"
       role="alert"
       data-test-id="code-panel-error"
       class="shrink-0 border-t border-error-border bg-error-bg px-3 py-2 text-2xs leading-snug text-error"
@@ -470,9 +494,10 @@ watch(
       {{ error }}
     </div>
 
+    <!-- Forevector: Aura's pinned foot of a details tab (`.ui-details-foot`): 8 all round under a line. -->
     <footer
-      v-if="!showEmptyState"
-      class="flex shrink-0 items-center justify-between gap-2 border-t border-border px-3 py-2"
+      v-if="!showEmptyState && !showScriptLayer"
+      class="flex shrink-0 items-center justify-between gap-2 border-t border-border p-2"
     >
       <span
         data-test-id="code-panel-status"
@@ -494,6 +519,13 @@ watch(
           <icon-lucide-rotate-ccw class="size-3" />
           {{ code.reset }}
         </AppButton>
+        <!-- Forevector: Keep as script layer (`src/components/forevector/script`). -->
+        <KeepScriptButton
+          v-if="source === 'design-jsx' && !codeReadOnly"
+          :source="draft"
+          :before="commitCurrentSession"
+          @failed="showKeepError"
+        />
         <AppCopyButton
           :value="draft"
           :label="common.copy"

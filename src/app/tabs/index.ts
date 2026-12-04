@@ -58,7 +58,9 @@ export {
   tabCount,
   withHomePinned,
   type Tab,
-  type TabKind
+  type TabKind,
+  // Forevector: tabs an agent opens behind the one in front.
+  type TabOpenOptions
 } from '@/app/tabs/state'
 
 export function useTabsStore() {

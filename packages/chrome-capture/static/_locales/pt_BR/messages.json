@@ -1,0 +1,47 @@
+{
+  "extName": {
+    "message": "Tomadora Capture"
+  },
+  "extDescription": {
+    "message": "Copie uma página da web, ou parte dela, e cole no Tomadora como camadas editáveis. Nada sai do seu computador."
+  },
+  "actionTitle": {
+    "message": "Copiar esta página para o Tomadora"
+  },
+  "commandCapturePage": {
+    "message": "Copiar a página inteira"
+  },
+  "commandPickElement": {
+    "message": "Escolher uma parte da página para copiar"
+  },
+  "popupCopyPage": {
+    "message": "Copiar a página inteira"
+  },
+  "popupPickElement": {
+    "message": "Escolher um elemento"
+  },
+  "popupHint": {
+    "message": "Depois, cole em um arquivo do Tomadora."
+  },
+  "popupPrivacy": {
+    "message": "Nada sai do seu computador."
+  },
+  "statusCopying": {
+    "message": "Copiando…"
+  },
+  "statusCopied": {
+    "message": "Copiado. Cole em um arquivo do Tomadora."
+  },
+  "statusTooLarge": {
+    "message": "Esta página é grande demais para copiar (mais de 15 MB). Escolha uma parte dela."
+  },
+  "statusRestricted": {
+    "message": "Esta página não pode ser copiada. Páginas do navegador e a loja de extensões ficam de fora."
+  },
+  "statusFailed": {
+    "message": "Não foi possível copiar esta página."
+  },
+  "pickerHint": {
+    "message": "Clique em uma parte da página para copiá-la. Pressione Esc para parar."
+  }
+}

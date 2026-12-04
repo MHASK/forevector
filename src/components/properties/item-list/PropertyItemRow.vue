@@ -56,6 +56,7 @@ defineSlots<{
       <template v-if="$slots.details" #details>
         <slot name="details" v-bind="item" />
       </template>
+      <!-- Forevector: the rail buttons are the measured 24px ghost squares, radius 6. -->
       <template #rail="{ removeClass }">
         <slot name="rail" v-bind="item" />
         <Tip v-if="showVisibility" :label="visibilityLabel">
@@ -63,7 +64,7 @@ defineSlots<{
             :prop-key="propKey"
             :index="index"
             :aria-label="visibilityLabel"
-            class="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded border-none bg-transparent p-0 text-muted hover:bg-hover hover:text-surface"
+            class="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md border-none bg-transparent p-0 text-gray-2 hover:bg-ghost-hover hover:text-gray-1 active:bg-ghost-pressed"
             @toggle="emit('toggleVisibility', $event)"
           >
             <icon-lucide-eye v-if="!item.hidden" class="size-3.5" />
@@ -77,7 +78,7 @@ defineSlots<{
             :aria-label="removeLabel"
             :class="[
               removeClass,
-              'flex size-6 shrink-0 cursor-pointer items-center justify-center rounded border-none bg-transparent p-0 text-muted hover:bg-hover hover:text-surface'
+              'flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md border-none bg-transparent p-0 text-gray-2 hover:bg-ghost-hover hover:text-gray-1 active:bg-ghost-pressed'
             ]"
             @remove="emit('remove', $event)"
           >

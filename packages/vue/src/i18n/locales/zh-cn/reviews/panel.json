@@ -1,0 +1,80 @@
+{
+  "checking": "正在检查状态",
+  "working": "{agent} 正在工作",
+  "clashes": {
+    "many": "{count} 个图层冲突"
+  },
+  "reopened": "已重新打开",
+  "layers": {
+    "many": "{count} 个图层"
+  },
+  "changedAfterApprovalBy": "批准后有改动：{layers}，由 {by}",
+  "newChanges": "新的改动",
+  "newChangesHint": "发起后有改动：{layers}",
+  "changesAsked": "{name} 要求修改",
+  "inReview": "评审中",
+  "waitingFor": "等待 {name}",
+  "waitingForReviewers": {
+    "many": "等待 {count} 位评审人"
+  },
+  "waitingForYou": "等待你处理",
+  "approved": "已批准",
+  "branchEdits": "你的分支上有编辑",
+  "deviceOnly": "仅在此设备上",
+  "deviceOnlyHint": "其他人还看不到",
+  "changesToReview": {
+    "many": "{count} 处改动待评审"
+  },
+  "upToDate": "已是最新",
+  "reviewsOnPage": {
+    "many": "{count} 个评审"
+  },
+  "pickReview": "选择评审",
+  "resolve": "解决",
+  "askAgain": "再次请求",
+  "approve": "批准",
+  "merge": "合并",
+  "mergeIntoMain": "合并到主线",
+  "share": "共享",
+  "requestReview": "请求评审",
+  "openReview": "打开评审 #{number}",
+  "openInHome": "在主页的评审中打开 #{number}",
+  "tabsLabel": "面板",
+  "changes": "改动",
+  "reviews": "评审",
+  "checks": "检查",
+  "askedBy": "发起人",
+  "reviewers": "评审人",
+  "frames": "框架",
+  "page": "页面",
+  "status": "状态",
+  "changedAfterApproval": "批准后有改动",
+  "seeChanges": "查看改动",
+  "toAskAgain": {
+    "many": "需再次请求的评审人 {count} 位"
+  },
+  "moreReviews": {
+    "many": "此页面另有 {count} 个评审"
+  },
+  "open": "打开",
+  "notShared": "尚未与房间共享",
+  "clashesWithMain": "与主线冲突",
+  "sharedWithRoom": "已与房间共享",
+  "reviewsOnThisPage": "此页面的评审",
+  "needsYou": "等待你处理",
+  "noReviews": "此页面还没有评审。",
+  "askedByLine": "发起人 {name} · {age} · {page}",
+  "showChangesSince": "显示改动的起点",
+  "sinceReviewOpened": "自评审发起以来",
+  "sinceApproval": "自批准以来",
+  "sinceBranchStarted": "自分支创建以来",
+  "afterApproval": "批准之后",
+  "changedLayers": "有改动的图层",
+  "countsLabel": "新增 {added}，改动 {changed}，删除 {removed}",
+  "added": "新增",
+  "changed": "改动",
+  "removed": "删除",
+  "restore": "还原",
+  "showLayers": "显示 {name} 中的图层",
+  "noChanges": "这里还没有任何改动。"
+}

@@ -30,6 +30,17 @@ const COMPLETED: StatusState = {
 }
 
 /**
+ * Forevector: what a Ready for dev layer shows once someone edits it after it was approved
+ * (`src/app/forevector/handoff/`). No workflow lists it, so no menu offers it, yet it reads back in
+ * every document, as Figma's own states do.
+ */
+export const CHANGED_SINCE_READY: StatusState = {
+  id: 'changed-since-ready',
+  name: 'Changed since ready',
+  color: parseColor('#ff8c1a')
+}
+
+/**
  * Workflows to start from. Their states keep fixed ids, so a document using a preset, or no
  * workflow of its own, reads the same states back.
  */
@@ -88,7 +99,9 @@ export function findStatusState(
 ): StatusState | undefined {
   return (
     workflow.states.find((state) => state.id === stateId) ??
-    STATUS_WORKFLOW_PRESETS.handoff.states.find((state) => state.id === stateId)
+    STATUS_WORKFLOW_PRESETS.handoff.states.find((state) => state.id === stateId) ??
+    // Forevector: Changed since ready, which no workflow lists.
+    (stateId === CHANGED_SINCE_READY.id ? CHANGED_SINCE_READY : undefined)
   )
 }
 

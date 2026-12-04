@@ -13,6 +13,7 @@ import { createStdioRPCBridge } from '#mcp/stdio/bridge'
 import type { ToolPolicy } from '#mcp/tool/metadata'
 import { parseDisabledTools } from '#mcp/tool/policy'
 import { narrowestScope, parseToolScope } from '#mcp/tool/scope'
+import { CHANNEL_CAPABILITY, CHANNEL_POLL_MS, roomMessagePusher } from '#mcp/tool/teammates/channel'
 import { readDiscoveryFile } from '#mcp/transport/discovery'
 
 if (process.argv.includes('--version')) {
@@ -22,7 +23,7 @@ if (process.argv.includes('--version')) {
 
 if (process.argv.includes('--help') || process.argv.includes('-h')) {
   process.stdout.write(
-    `openpencil-mcp\n\n` +
+    `tomadora-mcp\n\n` +
       `Start the Tomadora MCP stdio bridge.\n\n` +
       `Connects to the MCP server via Unix domain socket on macOS/Linux ` +
       `(with TCP fallback) or via TCP on Windows.\n` +
@@ -94,17 +95,50 @@ const bridge = createStdioRPCBridge({
   }
 })
 
+// Forevector: the name clients show for the server is the product's.
+// Forevector: Claude Code hears prompts from a room's shared session over its channel (`#mcp/tool/teammates/channel`).
 const mcpServer = new McpServer(
-  { name: 'open-pencil', version: MCP_VERSION },
-  { instructions: MCP_SERVER_INSTRUCTIONS }
+  { name: 'tomadora', version: MCP_VERSION },
+  { instructions: MCP_SERVER_INSTRUCTIONS, capabilities: { experimental: CHANNEL_CAPABILITY } }
 )
+const agentSession = { id: randomUUID(), kind: 'mcp' } as const
 // One client per process: its tool calls show as one agent in the app.
 registerTools(mcpServer, {
   policy: toolPolicy,
   mcpRoot,
   sendRPC: bridge.sendRPC,
-  agentSession: { id: randomUUID(), kind: 'mcp' }
+  agentSession
 })
+const pushRoomMessages = roomMessagePusher(mcpServer, bridge.sendRPC, () => ({
+  session: agentSession.id,
+  kind: agentSession.kind,
+  client: mcpServer.server.getClientVersion()?.name
+}))
+setInterval(pushRoomMessages, CHANNEL_POLL_MS).unref()
+
+// Forevector: the client going away ends this session's agents in the app at once, their frames
+// let go, as the HTTP server does for its sessions; a dropped connection to the app only starts
+// their grace period there.
+/** The longest the bridge waits to tell the app its session ended before it exits anyway. */
+const SESSION_GOODBYE_MS = 1_000
+let ending = false
+async function endSession(): Promise<void> {
+  if (ending) return
+  ending = true
+  const closed = bridge
+    .sendRPC({ command: 'agent_session_closed', args: { session: agentSession.id } })
+    .catch(() => undefined)
+  await Promise.race([
+    closed,
+    new Promise<void>((resolve) => {
+      setTimeout(resolve, SESSION_GOODBYE_MS)
+    })
+  ])
+  process.exit(0)
+}
+process.stdin.on('end', () => void endSession())
+process.on('SIGTERM', () => void endSession())
+process.on('SIGINT', () => void endSession())
 
 const transport = new StdioServerTransport()
 mcpServer.connect(transport).catch((err) => {

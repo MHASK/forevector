@@ -193,9 +193,7 @@ test('a comment is signed by who the tab is in its room, and “Only mine” fol
     const mine = listCommentThreads(useComments().threads.value, {
       query: '',
       showResolved: true,
-      onlyPage: false,
-      pageId: store.state.currentPageId,
-      onlyMine: true,
+      pageId: null,
       author: useComments().author.value,
       sort: COMMENT_SORTS[0]
     })

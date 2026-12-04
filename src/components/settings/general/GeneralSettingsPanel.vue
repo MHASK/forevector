@@ -5,6 +5,16 @@ import { computed } from 'vue'
 import { type Locale, useMessages, useLocale } from '@open-pencil/vue/i18n'
 
 import { recoveryEnabled, setRecoveryEnabled } from '@/app/document/recovery/preferences'
+import {
+  desktopInterfaceScale,
+  formatInterfaceScale,
+  resetInterfaceScale,
+  setDesktopInterfaceScale
+} from '@/app/forevector/interface-scale/state'
+import {
+  DEFAULT_INTERFACE_SCALE,
+  INTERFACE_SCALE_STEPS
+} from '@/app/forevector/interface-scale/steps'
 import { isRightToLeftLocale, mirrorInterfacePreference } from '@/app/i18n/direction'
 import { DEFAULT_RECENT_FILES_LIMIT } from '@/app/recent-files/limit'
 import { recentFilesAvailable, recentFilesLimit } from '@/app/recent-files/preferences'
@@ -22,6 +32,8 @@ import { animationPreference } from '@/app/shell/motion'
 import { useAppTheme } from '@/app/shell/theme'
 import { WINDOW_FRAME_CHOOSABLE, windowFramePreference } from '@/app/shell/title-bar'
 import LiveSharingServersSection from '@/components/forevector/LiveSharingServersSection.vue'
+import NudgeSettingsSection from '@/components/forevector/settings/NudgeSettingsSection.vue'
+import SettingsAdvanced from '@/components/forevector/settings/SettingsAdvanced.vue'
 import CredentialSettingsSection from '@/components/settings/credentials/CredentialSettingsSection.vue'
 import AccentColorPicker from '@/components/settings/general/AccentColorPicker.vue'
 import CollaborationNameSection from '@/components/settings/general/CollaborationNameSection.vue'
@@ -33,6 +45,7 @@ import SettingsSection from '@/components/settings/layout/SettingsSection.vue'
 import PresetNumberField from '@/components/ui/input/PresetNumberField.vue'
 import AppSelect from '@/components/ui/select/AppSelect.vue'
 import AppSwitch from '@/components/ui/toggle/AppSwitch.vue'
+import { IS_TAURI } from '@/constants'
 import { settingsSelectUI } from '@/theme/settings/controls'
 
 const menu = useMessages('menu')
@@ -75,44 +88,70 @@ const interfaceScaleOptions = computed(() => {
   const format = new Intl.NumberFormat(locale.value, { style: 'percent' })
   return INTERFACE_SCALES.map((value) => ({ value, label: format.format(value / 100) }))
 })
+const desktopScale = computed({
+  get: () => desktopInterfaceScale.value,
+  set: setDesktopInterfaceScale
+})
+const desktopScaleOptions = computed(() =>
+  INTERFACE_SCALE_STEPS.map((value) => ({
+    value,
+    label: formatInterfaceScale(value, locale.value)
+  }))
+)
 </script>
 
 <template>
   <section class="flex flex-col gap-6" data-test-id="settings-general-panel">
-    <SettingsSection>
-      <template #title>{{ menu.language }}</template>
-      <template #description>{{ settings.languageDescription }}</template>
-      <SettingsGroup>
-        <SettingsRow as="label" :label="menu.language">
-          <AppSelect
-            v-model="language"
-            :label="menu.language"
-            :options="languageOptions"
-            :ui="settingsSelectUI"
-            data-test-id="settings-language"
-          />
-        </SettingsRow>
-        <SettingsRow
-          v-if="isRightToLeftLocale(locale)"
-          as="label"
+    <!-- Forevector: the page opens on its own rows, untitled, as Aura's General does. -->
+    <SettingsGroup>
+      <SettingsRow as="label" :label="menu.language" :description="settings.languageDescription">
+        <AppSelect
+          v-model="language"
+          :label="menu.language"
+          :options="languageOptions"
+          :ui="settingsSelectUI"
+          data-test-id="settings-language"
+        />
+      </SettingsRow>
+      <SettingsRow
+        v-if="isRightToLeftLocale(locale)"
+        as="label"
+        :label="settings.mirrorInterface"
+        :description="settings.mirrorInterfaceDescription"
+        :modified="mirrorInterfacePreference !== defaultMirror"
+        @reset="mirrorInterfacePreference = defaultMirror"
+      >
+        <AppSwitch
+          v-model="mirrorInterfacePreference"
           :label="settings.mirrorInterface"
-          :description="settings.mirrorInterfaceDescription"
-          :modified="mirrorInterfacePreference !== defaultMirror"
-          @reset="mirrorInterfacePreference = defaultMirror"
-        >
-          <AppSwitch
-            v-model="mirrorInterfacePreference"
-            :label="settings.mirrorInterface"
-            data-test-id="settings-mirror-interface"
-          />
-        </SettingsRow>
-      </SettingsGroup>
-    </SettingsSection>
+          data-test-id="settings-mirror-interface"
+        />
+      </SettingsRow>
+      <CollaborationNameSection />
+    </SettingsGroup>
 
     <SettingsSection>
       <template #title>{{ settings.appearance }}</template>
       <SettingsGroup>
+        <!-- Forevector: the desktop app zooms its whole window, as View › Interface scale does. -->
         <SettingsRow
+          v-if="IS_TAURI"
+          :label="menu.interfaceScale"
+          :description="settings.desktopInterfaceScaleDescription"
+          :modified="desktopScale !== DEFAULT_INTERFACE_SCALE"
+          class="flex-wrap"
+          @reset="resetInterfaceScale()"
+        >
+          <AppSelect
+            v-model="desktopScale"
+            :label="menu.interfaceScale"
+            :options="desktopScaleOptions"
+            :ui="settingsSelectUI"
+            data-test-id="settings-desktop-interface-scale"
+          />
+        </SettingsRow>
+        <SettingsRow
+          v-else
           :label="settings.interfaceScale"
           :description="settings.interfaceScaleDescription"
           :modified="interfaceScalePreference !== defaultInterfaceScale"
@@ -190,57 +229,62 @@ const interfaceScaleOptions = computed(() => {
       </SettingsGroup>
     </SettingsSection>
 
-    <CollaborationNameSection />
-    <!-- Forevector: where live-sharing rooms meet and relay. -->
-    <LiveSharingServersSection />
-
-    <SettingsSection>
-      <template #title>{{ recovery.settingsTitle }}</template>
-
-      <SettingsGroup>
-        <SettingsRow
-          as="label"
-          :label="recovery.preserveUnsavedWork"
-          :description="recovery.preserveUnsavedWorkDescription"
-          :modified="preserveUnsavedWork !== defaultRecovery"
-          @reset="preserveUnsavedWork = defaultRecovery"
-        >
-          <AppSwitch
-            v-model="preserveUnsavedWork"
-            :label="recovery.preserveUnsavedWork"
-            data-test-id="settings-recovery-enabled"
-          />
-        </SettingsRow>
-      </SettingsGroup>
-    </SettingsSection>
-
-    <SettingsSection v-if="showRecentFiles">
-      <template #title>{{ settings.recentFiles }}</template>
-      <template #description>{{ settings.recentFilesDescription }}</template>
-      <SettingsGroup>
-        <SettingsRow
-          :label="settings.recentFilesLimit"
-          class="max-sm:flex-col max-sm:items-stretch"
-          :modified="recentFilesLimit !== DEFAULT_RECENT_FILES_LIMIT"
-          @reset="recentFilesLimit = DEFAULT_RECENT_FILES_LIMIT"
-        >
-          <PresetNumberField
-            v-model:number="recentFilesLimit"
-            :presets="recentFilesPresets"
-            :min="RECENT_FILES_LIMIT_MIN"
-            :max="RECENT_FILES_LIMIT_MAX"
-            :label="settings.recentFilesLimit"
-            :custom-label="settings.recentFilesLimitCustom"
-            :range-message="recentFilesRangeMessage"
-          />
-        </SettingsRow>
-      </SettingsGroup>
-    </SettingsSection>
-
     <UpdatesSettingsSection />
 
-    <CredentialSettingsSection />
+    <!-- Forevector: the rarer parts in one collapsed Advanced at the page's foot, as Aura's. -->
+    <SettingsAdvanced>
+      <!-- Forevector: where live-sharing rooms meet and relay. -->
+      <LiveSharingServersSection />
 
-    <SupportSettingsSection />
+      <SettingsSection>
+        <template #title>{{ recovery.settingsTitle }}</template>
+
+        <SettingsGroup>
+          <SettingsRow
+            as="label"
+            :label="recovery.preserveUnsavedWork"
+            :description="recovery.preserveUnsavedWorkDescription"
+            :modified="preserveUnsavedWork !== defaultRecovery"
+            @reset="preserveUnsavedWork = defaultRecovery"
+          >
+            <AppSwitch
+              v-model="preserveUnsavedWork"
+              :label="recovery.preserveUnsavedWork"
+              data-test-id="settings-recovery-enabled"
+            />
+          </SettingsRow>
+        </SettingsGroup>
+      </SettingsSection>
+
+      <SettingsSection v-if="showRecentFiles">
+        <template #title>{{ settings.recentFiles }}</template>
+        <template #description>{{ settings.recentFilesDescription }}</template>
+        <SettingsGroup>
+          <SettingsRow
+            :label="settings.recentFilesLimit"
+            class="max-sm:flex-col max-sm:items-stretch"
+            :modified="recentFilesLimit !== DEFAULT_RECENT_FILES_LIMIT"
+            @reset="recentFilesLimit = DEFAULT_RECENT_FILES_LIMIT"
+          >
+            <PresetNumberField
+              v-model:number="recentFilesLimit"
+              :presets="recentFilesPresets"
+              :min="RECENT_FILES_LIMIT_MIN"
+              :max="RECENT_FILES_LIMIT_MAX"
+              :label="settings.recentFilesLimit"
+              :custom-label="settings.recentFilesLimitCustom"
+              :range-message="recentFilesRangeMessage"
+            />
+          </SettingsRow>
+        </SettingsGroup>
+      </SettingsSection>
+
+      <!-- Forevector: Figma's Nudge amount, out of sight under Advanced. -->
+      <NudgeSettingsSection />
+
+      <CredentialSettingsSection />
+
+      <SupportSettingsSection />
+    </SettingsAdvanced>
   </section>
 </template>

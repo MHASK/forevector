@@ -4,17 +4,30 @@ import { computed, ref } from 'vue'
 import { useMessages } from '@open-pencil/vue/i18n'
 
 import { useDocumentFontStatus } from '@/app/editor/fonts/status'
+import { openReplaceFontsDialog } from '@/app/forevector/fonts/dialog'
+import ReplaceFontsDialog from '@/components/forevector/fonts/ReplaceFontsDialog.vue'
 import Tip from '@/components/ui/overlay/Tip.vue'
 
 const fonts = useMessages('fonts')
 const expanded = ref(false)
 const { status, retrying, retry, selectAffectedNodes } = useDocumentFontStatus()
-const issues = computed(() => status.value.issues)
+// Forevector: faces still loading read as loading, and as unavailable only once their load fails.
+const issues = computed(() => status.value.issues.filter((issue) => !issue.loading))
+const loading = computed(() => status.value.issues.filter((issue) => issue.loading).length)
 </script>
 
 <template>
   <div
-    v-if="issues.length > 0"
+    v-if="issues.length === 0 && loading > 0"
+    data-test-id="font-status-loading"
+    role="status"
+    class="flex items-center gap-2 border-b border-border px-3 py-1.5 text-xs text-muted"
+  >
+    <icon-lucide-loader-2 class="size-3.5 shrink-0 motion-safe:animate-spin" aria-hidden="true" />
+    {{ loading === 1 ? fonts.loadingFont : fonts.loadingFonts({ count: loading }) }}
+  </div>
+  <div
+    v-else-if="issues.length > 0"
     data-test-id="font-status-banner"
     class="border-b border-warning-border bg-warning-bg text-xs text-warning"
   >
@@ -27,6 +40,15 @@ const issues = computed(() => status.value.issues)
         @click="expanded = !expanded"
       >
         {{ issues.length === 1 ? fonts.issueFound : fonts.issuesFound({ count: issues.length }) }}
+      </button>
+      <!-- Forevector: Replace fonts, as Figma's Missing fonts alert offers it. -->
+      <button
+        type="button"
+        data-test-id="font-status-replace"
+        class="shrink-0 rounded px-1.5 py-0.5 font-medium text-warning-action transition-colors hover:bg-warning/20"
+        @click="openReplaceFontsDialog"
+      >
+        {{ fonts.replaceFonts }}
       </button>
       <button
         type="button"
@@ -81,4 +103,6 @@ const issues = computed(() => status.value.issues)
       </div>
     </div>
   </div>
+  <!-- Forevector: the Missing fonts dialog, opened here or from Text > Replace fonts… -->
+  <ReplaceFontsDialog />
 </template>

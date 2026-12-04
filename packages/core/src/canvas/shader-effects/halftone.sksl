@@ -1,0 +1,28 @@
+// A one-ink halftone: a screen of `size` px cells turned by `screen` (its cosine and sine), each
+// a dot of `ink` on `paper` whose area follows how dark the cell is, the paper as covered as the
+// cell. Edges fade over `edge` px of the layer.
+uniform float size;
+uniform float2 screen;
+uniform float4 ink;
+uniform float4 paper;
+uniform float edge;
+
+half4 main(float2 p) {
+  float2 q = localOf(p);
+  float2x2 toScreen = float2x2(screen.x, -screen.y, screen.y, screen.x);
+  float2x2 fromScreen = float2x2(screen.x, screen.y, -screen.y, screen.x);
+  float2 s = toScreen * q;
+  float2 center = (floor(s / size) + 0.5) * size;
+  float quarter = size * 0.25;
+  half4 color = (sampleLocal(fromScreen * (center + float2(-quarter, -quarter))) +
+                 sampleLocal(fromScreen * (center + float2(quarter, -quarter))) +
+                 sampleLocal(fromScreen * (center + float2(-quarter, quarter))) +
+                 sampleLocal(fromScreen * (center + float2(quarter, quarter)))) * 0.25;
+  half darkness = (1 - luminance(unpremultiplied(color))) * color.a;
+  // A dot of radius size/sqrt(2) covers its whole cell, so area follows darkness.
+  float radius = sqrt(darkness) * size * 0.70710678;
+  half coverage = half(1 - smoothstep(radius - edge, radius + edge, length(s - center)));
+  half dot = half(ink.a) * coverage * step(0.0001, darkness);
+  half4 sheet = half4(half3(paper.rgb) * half(paper.a), half(paper.a)) * color.a;
+  return half4(half3(ink.rgb) * dot, dot) + sheet * (1 - dot);
+}

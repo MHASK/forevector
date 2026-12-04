@@ -373,7 +373,8 @@ describe('createCloudApp', () => {
   })
 
   test('derives discovery from validated server capabilities', async () => {
-    const response = await testClient(createCloudApp(services()))['.well-known'].openpencil.$get()
+    // Forevector: Tomadora's names.
+    const response = await testClient(createCloudApp(services()))['.well-known'].tomadora.$get()
 
     expect(response.status).toBe(200)
     expect(await response.json()).toEqual({
@@ -393,19 +394,31 @@ describe('createCloudApp', () => {
         collaboration: true,
         embedding: false,
         apps: false,
-        agents: false
+        agents: false,
+        teamFileStorage: true
       }
     })
   })
 
+  test('serves discovery at upstream’s address too, for desktop apps from before the rename', async () => {
+    const cloud = testClient(createCloudApp(services()))
+    const current = await cloud['.well-known'].tomadora.$get()
+    const legacy = await cloud['.well-known'].openpencil.$get()
+    expect(legacy.status).toBe(200)
+    expect(await legacy.json()).toEqual(await current.json())
+  })
+
   test('lets any editor read discovery, without credentials', async () => {
     const cloud = testClient(createCloudApp(services()))
-    const discovery = await cloud['.well-known'].openpencil.$get(undefined, {
-      headers: { Origin: 'https://editor.example.org' }
-    })
-    expect(discovery.status).toBe(200)
-    expect(discovery.headers.get('access-control-allow-origin')).toBe('*')
-    expect(discovery.headers.get('access-control-allow-credentials')).toBeNull()
+    const options = { headers: { Origin: 'https://editor.example.org' } }
+    for (const discovery of [
+      await cloud['.well-known'].tomadora.$get(undefined, options),
+      await cloud['.well-known'].openpencil.$get(undefined, options)
+    ]) {
+      expect(discovery.status).toBe(200)
+      expect(discovery.headers.get('access-control-allow-origin')).toBe('*')
+      expect(discovery.headers.get('access-control-allow-credentials')).toBeNull()
+    }
   })
 
   test('allows credentialed CORS for trusted origins only', async () => {

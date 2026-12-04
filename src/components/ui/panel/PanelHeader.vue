@@ -20,15 +20,18 @@ export interface PanelHeaderSlots {
 
 <script setup lang="ts">
 import { tv } from 'tailwind-variants'
+import { computed } from 'vue'
 
 import theme from '@/theme/panel/header'
 
 const { component = false, class: className, ui } = defineProps<PanelHeaderProps>()
 const slots = defineSlots<PanelHeaderSlots>()
-const styles = tv(theme)({ component })
+const styles = computed(() => tv(theme)({ component }))
 </script>
 
 <template>
+  <!-- Forevector: the slots follow the component flag, so a retained header that next shows a
+  plain layer drops the component colour. -->
   <header
     data-slot="root"
     :data-component="component ? '' : undefined"

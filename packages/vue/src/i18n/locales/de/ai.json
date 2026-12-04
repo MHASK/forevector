@@ -54,6 +54,8 @@
   "chatAgentWorkingOn": "{agent} arbeitet an „{page}“",
   "chatGoToPage": "Zur Seite",
   "connectProvider": "Verbinde einen KI-Anbieter, um den Chat zu starten.",
+  "connectModel": "Verbinde ein KI-Modell",
+  "connectModelHelp": "Agenten zeichnen, prüfen und ordnen deine Dateien.",
   "connectionTestSuccess": "Verbindung erfolgreich. Das Modell ist erreichbar.",
   "connectionTestMissingAPIKey": "Gib vor dem Testen einen API-Schlüssel ein.",
   "connectionTestMissingSignIn": "Melde dich vor dem Testen an.",

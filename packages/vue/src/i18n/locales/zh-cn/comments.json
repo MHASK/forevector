@@ -23,6 +23,8 @@
   "oldestFirst": "最早优先",
   "empty": "还没有评论。点击画布即可留下评论。",
   "noMatches": "没有匹配的评论。",
+  "emptyTitle": "还没有评论",
+  "emptyHint": "按 {shortcut} 并点击任意位置即可留下评论。",
   "replyCount": "回复：{count}",
   "clusterCount": "评论：{count}",
   "commentDeleted": "评论已删除",
@@ -32,5 +34,14 @@
   "notifyMention": "评论中的提及",
   "notifyReply": "对你评论的回复",
   "notifyReplyHint": "有人在你参与过的评论串中回复。",
-  "notifyTitle": "{author} · {document}"
+  "notifyTitle": "{author} · {document}",
+  "fixWithAgent": "交给智能体修复",
+  "fixRequest": "修复这条评论：{text}",
+  "attachImage": "附加图片",
+  "removeImage": "移除 {name}",
+  "viewImage": "查看 {name}",
+  "imageNumber": "图片 {number}",
+  "imageLimit": "一条评论最多可附加 {count} 张图片。",
+  "imageTooLarge": "此图片太大，无法附加。",
+  "imageFailed": "无法附加此图片。"
 }

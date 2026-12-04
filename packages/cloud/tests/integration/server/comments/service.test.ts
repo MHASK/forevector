@@ -116,10 +116,22 @@ describe('comment service', () => {
     expect(moved).toMatchObject({ nodeId: null, x: 1, y: 208 })
   })
 
+  // Forevector: a link to comment on; a view-only link lets nobody comment.
   test('lets guests on a link read, and people signed in comment', async () => {
     const { comments, sharing, as, documentId } = await seedComments()
     await comments.createThread(await as('owner'), pin)
-    const link = await sharing.createShare('owner', documentId, { permission: 'view' })
+    const viewLink = await sharing.createShare('owner', documentId, { permission: 'view' })
+    const reader = await comments.forShare(viewLink.share.id, viewLink.secret, {
+      userId: 'reader',
+      name: 'Reader',
+      email: 'reader@example.com'
+    })
+    expect(reader).toMatchObject({ userId: 'reader', canComment: false, canModerate: false })
+    expect((await comments.list(reader)).threads).toHaveLength(1)
+    await expect(comments.createThread(reader, pin)).rejects.toThrow(DocumentForbiddenError)
+    await sharing.revokeShare('owner', documentId, viewLink.share.id)
+
+    const link = await sharing.createShare('owner', documentId, { permission: 'comment' })
     const shareId = link.share.id
 
     const guest = await comments.forShare(shareId, link.secret, undefined)

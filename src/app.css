@@ -4,6 +4,17 @@
 
 @import '../packages/theme/src/tokens.css';
 @import './theme/figma-ui3.css';
+/* Forevector: Aura's colours, type and elevations over the editor's measured structure. */
+@import './theme/aura.css';
+/*
+ * Forevector: the compact panel's measured tokens (generated, see its header) and the editor
+ * chrome and elevated controls drawn with them, over Aura's.
+ */
+@import './theme/forevector/controls.css';
+@import './theme/forevector/chrome.css';
+@import './theme/forevector/left-chrome.css';
+/* Forevector: the desktop tab strip's own tokens, after Figma desktop's. */
+@import './theme/forevector/tab-bar.css';
 
 /*
  * Every scroll container in the app takes the thin scrollbar; `scrollbar-none` still hides one,

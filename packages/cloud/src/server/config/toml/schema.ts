@@ -4,13 +4,14 @@ import { staticEntitlementsTOMLSchema } from '#cloud/server/policy/schema'
 import * as v from 'valibot'
 
 /*
- * The deployment file, `openpencil-cloud.toml`: what an operator writes, with secrets named by the
+ * The deployment file, `tomadora-cloud.toml`: what an operator writes, with secrets named by the
  * environment variables that hold them. `../deployment.ts` reads it into the server's configuration.
  */
 
 /** PostHog's EU Cloud ingestion host, where OpenPencil's own project is. */
 const POSTHOG_DEFAULT_HOST = 'https://eu.i.posthog.com'
 
+// Forevector: `TOMADORA_CLOUD_*`, which also reads upstream's `OPENPENCIL_CLOUD_*` (`../environment.ts`).
 const DEFAULT_SECRET_NAMES = {
   databaseURL: 'DATABASE_URL',
   authSecret: 'BETTER_AUTH_SECRET',
@@ -21,12 +22,12 @@ const DEFAULT_SECRET_NAMES = {
   s3AccessKeyId: 'S3_ACCESS_KEY_ID',
   s3SecretAccessKey: 'S3_SECRET_ACCESS_KEY',
   s3SessionToken: 'S3_SESSION_TOKEN',
-  smtpUser: 'OPENPENCIL_CLOUD_SMTP_USER',
-  smtpPassword: 'OPENPENCIL_CLOUD_SMTP_PASSWORD',
+  smtpUser: 'TOMADORA_CLOUD_SMTP_USER',
+  smtpPassword: 'TOMADORA_CLOUD_SMTP_PASSWORD',
   turnstileSecretKey: 'TURNSTILE_SECRET_KEY',
-  servicesSigningKey: 'OPENPENCIL_CLOUD_SERVICES_SIGNING_KEY',
-  internalServiceToken: 'OPENPENCIL_CLOUD_SERVICE_TOKEN',
-  usageReportToken: 'OPENPENCIL_CLOUD_USAGE_TOKEN',
+  servicesSigningKey: 'TOMADORA_CLOUD_SERVICES_SIGNING_KEY',
+  internalServiceToken: 'TOMADORA_CLOUD_SERVICE_TOKEN',
+  usageReportToken: 'TOMADORA_CLOUD_USAGE_TOKEN',
   posthogProjectAPIKey: 'POSTHOG_PROJECT_API_KEY'
 } as const
 
@@ -203,13 +204,13 @@ export const cloudDeploymentConfigSchema = v.strictObject({
         trusted_device_lifetime_days: 14
       }
     ),
-    // Passkeys belong to public_url's host and origin.
+    // Passkeys belong to public_url's host and origin. Forevector: named for the product by default.
     passkeys: v.optional(
       v.strictObject({
         enabled: v.optional(v.boolean(), false),
-        rp_name: v.optional(textSchema, 'OpenPencil Cloud')
+        rp_name: v.optional(textSchema, 'Tomadora')
       }),
-      { enabled: false, rp_name: 'OpenPencil Cloud' }
+      { enabled: false, rp_name: 'Tomadora' }
     ),
     captcha: v.optional(
       v.strictObject({
@@ -269,9 +270,15 @@ export const cloudDeploymentConfigSchema = v.strictObject({
   documents: v.optional(
     v.strictObject({
       retention_days: v.optional(v.pipe(v.number(), v.integer(), v.minValue(0)), 30),
-      purge_grace_days: v.optional(v.pipe(v.number(), v.integer(), v.minValue(0)), 7)
+      purge_grace_days: v.optional(v.pipe(v.number(), v.integer(), v.minValue(0)), 7),
+      /**
+       * Forevector: "on" stores team files on this server (documents, versions, thumbnails,
+       * images, live rooms' state); "off", the default, only coordinates: team files live on
+       * members' devices and sync peer to peer, and files stored before stay readable, unchanged.
+       */
+      team_file_storage: v.optional(v.picklist(['off', 'on']), 'off')
     }),
-    { retention_days: 30, purge_grace_days: 7 }
+    { retention_days: 30, purge_grace_days: 7, team_file_storage: 'off' }
   ),
   email: emailSchema,
   workers: v.optional(

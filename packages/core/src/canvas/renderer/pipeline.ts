@@ -3,6 +3,7 @@ import type { SceneGraph } from '@open-pencil/scene-graph'
 import { getAxisAlignedWorldBounds } from '@open-pencil/scene-graph/coordinate'
 
 import { needsImagePreviews } from '#core/canvas/images/previews'
+import { setLayoutGuidesShown } from '#core/canvas/layout-grids'
 import { paintPageBackground } from '#core/canvas/page/background'
 import type { RenderOverlays, SkiaRenderer } from '#core/canvas/renderer/skia'
 import { warmUpEffectPrograms } from '#core/canvas/warm-up'
@@ -151,11 +152,15 @@ export function renderFromEditorState(
   const { editChrome, live, edits } = profile
   r.pageDotGrid = profile.dotGrid
   r.sectionTitles = profile.sectionTitles
+  // Forevector: View › Layout guides (⌃G).
+  setLayoutGuidesShown(r, state.showLayoutGuides !== false)
   r.editHandles = edits && profile.layerEdits === 'all'
   render(
     r,
     graph,
-    editChrome ? state.selectedIds : new Set<string>(),
+    // Forevector: comment mode hides the selection's outline, handles and size label; the Layers
+    // panel keeps showing it and it comes back on leaving (forevector/comments).
+    editChrome && state.activeTool !== 'COMMENT' ? state.selectedIds : new Set<string>(),
     {
       playing: !editChrome,
       playIslands: live ? new Set(playIslandRoots(graph, state.currentPageId)) : undefined,
@@ -166,6 +171,8 @@ export function renderFromEditorState(
       hoveredNodeId: editChrome ? state.hoveredNodeId : null,
       showPixelGrid: showsPixelGrid(profile, state),
       showSizeLabels: state.showSizeLabels,
+      // Forevector: the size label names a hugging or filling side.
+      sizingWords: state.sizingWords,
       gradientEdit: state.gradientEdit,
       blurRampEdit: state.blurRampEdit,
       meshEdit: state.meshEdit,

@@ -44,13 +44,20 @@ export function useCommandPalette(options: MaybeRefOrGetter<UseCommandPaletteOpt
     const current = navigation.value.at(-1)
     return current ? [current] : groups.value
   })
-  const items = computed(() => currentGroups.value.flatMap((group) => group.items))
+  const items = computed(() =>
+    currentGroups.value.filter((group) => !group.searched).flatMap((group) => group.items)
+  )
+  // Forevector: a searched group's items already match what is typed.
+  const searchedItems = computed(() =>
+    currentGroups.value.filter((group) => group.searched).flatMap((group) => group.items)
+  )
   const isNested = computed(() => navigation.value.length > 0)
   const filteredGroups = computed(() => {
     const query = searchTerm.value.trim()
     // A step the user opened, like a page list, shows all of its items until they search.
     const limit = isNested.value && !query ? Number.POSITIVE_INFINITY : resultLimit.value
-    return filterGroups(currentGroups.value, searchItems(items.value, query, limit))
+    const results = searchItems(items.value, query, limit)
+    return filterGroups(currentGroups.value, query ? [...results, ...searchedItems.value] : results)
   })
 
   function resetNavigation() {

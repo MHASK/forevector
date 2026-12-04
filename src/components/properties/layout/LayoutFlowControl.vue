@@ -8,7 +8,6 @@ import { useSelectionLayout } from '@open-pencil/vue/controls/selection-layout'
 import { useMessages } from '@open-pencil/vue/i18n'
 
 import Tip from '@/components/ui/overlay/Tip.vue'
-import PanelFieldGroup from '@/components/ui/panel/PanelFieldGroup.vue'
 import PanelGrid from '@/components/ui/panel/PanelGrid.vue'
 import SegmentedControl from '@/components/ui/select/SegmentedControl.vue'
 
@@ -32,30 +31,29 @@ const mode = computed(() => {
 </script>
 
 <template>
-  <!-- Forevector: Figma UI3's labelled row, the four flows across the fields' width. -->
-  <PanelFieldGroup :label="panels.flow">
-    <PanelGrid>
-      <SegmentedControl
-        :model-value="mode"
-        :options="layoutModes"
-        :label="panels.flow"
-        :ui="{ root: 'flex min-w-0 flex-1' }"
-        @change="layout.setLayoutMode($event as LayoutMode)"
-      >
-        <template #option="{ option }">
-          <Tip :label="option.label">
-            <span class="flex items-center justify-center">
-              <icon-lucide-move v-if="option.value === 'NONE'" class="size-3.5" />
-              <icon-lucide-rows-2 v-else-if="option.value === 'VERTICAL'" class="size-3.5" />
-              <icon-lucide-columns-2 v-else-if="option.value === 'HORIZONTAL'" class="size-3.5" />
-              <icon-lucide-layout-grid v-else class="size-3.5" />
-            </span>
-          </Tip>
-        </template>
-      </SegmentedControl>
-      <template v-if="slots.default" #actions>
-        <slot />
+  <!-- Forevector: the four flows as one measured segmented row across the fields, unlabelled (each
+  segment names itself in its tip and to assistive tech). -->
+  <PanelGrid>
+    <SegmentedControl
+      :model-value="mode"
+      :options="layoutModes"
+      :label="panels.flow"
+      :ui="{ root: 'flex min-w-0 flex-1' }"
+      @change="layout.setLayoutMode($event as LayoutMode)"
+    >
+      <template #option="{ option }">
+        <Tip :label="option.label">
+          <span class="flex items-center justify-center">
+            <icon-lucide-move v-if="option.value === 'NONE'" class="size-3.5" />
+            <icon-lucide-rows-2 v-else-if="option.value === 'VERTICAL'" class="size-3.5" />
+            <icon-lucide-columns-2 v-else-if="option.value === 'HORIZONTAL'" class="size-3.5" />
+            <icon-lucide-layout-grid v-else class="size-3.5" />
+          </span>
+        </Tip>
       </template>
-    </PanelGrid>
-  </PanelFieldGroup>
+    </SegmentedControl>
+    <template v-if="slots.default" #actions>
+      <slot />
+    </template>
+  </PanelGrid>
 </template>

@@ -61,7 +61,7 @@ describe('@open-pencil/dom-css conversion', () => {
     expect(card.inlineStyle).toMatchObject({ width: '368px', 'box-sizing': 'border-box' })
     expect(card.inlineStyle?.display).toBe('flex')
     expect(card.inlineStyle?.['flex-direction']).toBe('column')
-    expect(card.attrs['data-open-pencil-node-id']).toBeTruthy()
+    expect(card.attrs['data-tomadora-node-id']).toBeTruthy()
 
     const title = expectElement(card.children[0])
     expect(title.tagName).toBe('span')

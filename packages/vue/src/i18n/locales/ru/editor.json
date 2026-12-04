@@ -10,6 +10,7 @@
   "arcRatio": "Соотношение",
   "stickyPlaceholder": "Пишите что угодно, @упоминайте кого угодно",
   "connectorLabelPlaceholder": "Добавить текст",
+  "emptyCanvasHint": "Нажмите {shortcut} и потяните, чтобы нарисовать фрейм",
   "showUI": "Показать интерфейс ({shortcut})",
   "openChat": "Открыть чат с ИИ",
   "closeChat": "Закрыть чат с ИИ",

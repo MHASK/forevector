@@ -30,12 +30,13 @@ describe('parseAppPreferences', () => {
     }
   })
 
-  test('pings by default and treats an unreadable usage stats answer as never asked', () => {
-    expect(DEFAULT_APP_PREFERENCES.sharing).toEqual({ dailyPing: true, usageStats: 'unset' })
+  // Forevector: nothing is shared until the person says yes, the ping included.
+  test('shares nothing by default and treats an unreadable usage stats answer as never asked', () => {
+    expect(DEFAULT_APP_PREFERENCES.sharing).toEqual({ dailyPing: false, usageStats: 'unset' })
     expect(
-      parseAppPreferences({ sharing: { dailyPing: false, usageStats: 'maybe' } }).sharing
+      parseAppPreferences({ sharing: { dailyPing: true, usageStats: 'maybe' } }).sharing
     ).toEqual({
-      dailyPing: false,
+      dailyPing: true,
       usageStats: 'unset'
     })
   })

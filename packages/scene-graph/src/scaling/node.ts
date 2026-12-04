@@ -1,6 +1,7 @@
 import { pick } from 'es-toolkit/object'
 
 import { cloneVectorNetwork, copyDerivedGlyphs, scaleGeometryPaths } from '../copy'
+import { scaledShaderEffect } from '../shaders/effects'
 import { scaledTextLength } from '../text/lengths'
 import { TEXT_PARAGRAPH_SPACING_FIELDS } from '../text/paragraphs'
 import { followsPath } from '../text/path'
@@ -29,20 +30,28 @@ function scaledStrokes(strokes: readonly Stroke[], scale: number): Stroke[] {
 }
 
 function scaledEffects(effects: readonly Effect[], scale: number): Effect[] {
-  return effects.map((effect) => ({
-    ...structuredClone(effect),
-    offset: { x: effect.offset.x * scale, y: effect.offset.y * scale },
-    radius: effect.radius * scale,
-    spread: effect.spread * scale,
-    ...(effect.progressive
-      ? {
-          progressive: {
-            ...structuredClone(effect.progressive),
-            startRadius: effect.progressive.startRadius * scale
+  return effects
+    .map((effect) => withScaledShader(effect, scale))
+    .map((effect) => ({
+      ...structuredClone(effect),
+      offset: { x: effect.offset.x * scale, y: effect.offset.y * scale },
+      radius: effect.radius * scale,
+      spread: effect.spread * scale,
+      ...(effect.progressive
+        ? {
+            progressive: {
+              ...structuredClone(effect.progressive),
+              startRadius: effect.progressive.startRadius * scale
+            }
           }
-        }
-      : {})
-  }))
+        : {})
+    }))
+}
+
+/** Forevector: a shader effect's sizes and distances are lengths too. */
+function withScaledShader(effect: Effect, scale: number): Effect {
+  if (!effect.shader) return effect
+  return { ...effect, shader: scaledShaderEffect(effect.shader, scale) }
 }
 
 function scaledFills(fills: readonly Fill[], scale: number): Fill[] {
@@ -229,6 +238,10 @@ export function scaleNodeChanges(
     borderLeftWeight: node.borderLeftWeight * scale,
     strokeMiterLimit: node.strokeMiterLimit,
     effects: scaledEffects(node.effects, scale),
+    // Forevector: a blur filter's deviation is a length; the other filters are factors.
+    filters: node.filters.map((filter) =>
+      filter.type === 'BLUR' ? { ...filter, amount: filter.amount * scale } : { ...filter }
+    ),
     fills: scaledFills(node.fills, scale),
     layoutGrids: scaledLayoutGrids(node.layoutGrids, scale),
     vectorNetwork: scaledVectorNetwork(node, scale),

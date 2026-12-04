@@ -10,6 +10,7 @@ import {
 import { getNodeLocalMatrix } from '@open-pencil/scene-graph/coordinate'
 import { enforcedAspectRatio, hasLayoutGridAlignment } from '@open-pencil/scene-graph/layout'
 import { createDefaultSourceMetadata } from '@open-pencil/scene-graph/node-defaults'
+import { restoreGradientInterpolation, restoreLayerFilters } from '@open-pencil/scene-graph/paints'
 import { OPEN_PENCIL_PLUGIN_DATA } from '@open-pencil/scene-graph/plugin-data'
 import { POINT_COUNT_RANGE } from '@open-pencil/scene-graph/polygon'
 import { isShapeWithTextType } from '@open-pencil/scene-graph/shape-with-text'
@@ -28,6 +29,8 @@ import { expandPathTextLayoutBox } from './path/text-layout'
 import {
   extractBoundVariables,
   extractExportSettings,
+  extractGradientInterpolation,
+  extractLayerFilters,
   extractLibraryLayerId,
   extractLibrarySource,
   extractTextPathBox,
@@ -35,6 +38,9 @@ import {
   extractPluginRelaunchData,
   readNodeChangePluginData
 } from './plugin-data'
+// Forevector: prototype interactions, scrolling, flows, overlays and devices.
+import { extractPrototypeProps } from './prototype/read'
+import { withShaderEffects } from './shader-effects'
 import { extractSlideSettings } from './slides'
 import { extractNodeStatus } from './status'
 import { styleRefId } from './style/refs'
@@ -141,6 +147,7 @@ const NODE_TYPE_MAP: Record<string, NodeType | 'DOCUMENT' | 'VARIABLE'> = {
   SLIDE_ROW: 'SLIDE_ROW',
   SLIDE_GRID: 'SLIDE_GRID',
   CODE_COMPONENT: 'CODE_COMPONENT',
+  SLICE: 'SLICE', // Forevector: slices stay slices, not empty rectangles
   // Map to TEXT while retaining a format-neutral text path for rendering/editing.
   TEXT_PATH: 'TEXT'
 }
@@ -827,6 +834,13 @@ export function nodeChangeToProps(
 
   const vectorAndStrokeProps = convertVectorAndStrokeProps(nc, blobs)
   const textPathData = convertTextPathData(nc, blobs)
+  // Forevector: OKLab and OKLCH gradients were written with sampled stops; this restores the
+  // author's stops and blend space when the paint is still as written.
+  const interpolation = extractGradientInterpolation(nc)
+  // Forevector: CSS-style filters, with the layer blur written in place of their blur taken back.
+  const filtered = restoreLayerFilters(convertEffects(nc.effects), extractLayerFilters(nc))
+  // Forevector: shader effects, back at their places, with the effect bindings after them moved.
+  const shaded = withShaderEffects(nc, filtered.effects, extractBoundVariables(nc))
 
   const props: NodeChangeProps = {
     nodeType,
@@ -841,18 +855,23 @@ export function nodeChangeToProps(
     deletedFrom: deletedFrom(nc),
     blendMode: (nc.blendMode as Fill['blendMode']) ?? 'PASS_THROUGH',
     booleanOperation: mapBooleanOperation(nc),
-    fills: convertFills(nc.fillPaints),
-    strokes: convertStrokes(
-      nc.strokePaints,
-      nc.strokeWeight,
-      nc.strokeAlign,
-      vectorAndStrokeProps.strokeCap,
-      vectorAndStrokeProps.strokeJoin,
-      nc.dashPattern ?? []
+    fills: restoreGradientInterpolation(convertFills(nc.fillPaints), 'fills', interpolation),
+    strokes: restoreGradientInterpolation(
+      convertStrokes(
+        nc.strokePaints,
+        nc.strokeWeight,
+        nc.strokeAlign,
+        vectorAndStrokeProps.strokeCap,
+        vectorAndStrokeProps.strokeJoin,
+        nc.dashPattern ?? []
+      ),
+      'strokes',
+      interpolation
     ),
     strokeWeight: nc.strokeWeight ?? DEFAULT_STROKE_WEIGHT,
     strokeAlign: convertStrokeAlign(nc.strokeAlign),
-    effects: convertEffects(nc.effects),
+    effects: shaded.effects,
+    ...(filtered.filters ? { filters: filtered.filters } : {}),
     layoutGrids: convertLayoutGrids(nc.layoutGrids),
     guides: importCanvasGuides(nc.guides),
     fillStyleId: styleRefId(nc.styleIdForFill),
@@ -883,13 +902,14 @@ export function nodeChangeToProps(
     maskIsOutline: nc.maskIsOutline ?? false,
     expanded: true,
     autoRename: (nc.autoRename ?? true) as boolean,
-    boundVariables: extractBoundVariables(nc),
+    boundVariables: shaded.boundVariables,
     variableAssignmentScales: numericVariableAssignmentScales(),
     variableBindingScales: sourceVariableBindingScales(nc),
     variableModes: extractVariableModes(nc),
     exportSettings: extractExportSettings(nc),
     status: extractNodeStatus(nc),
     slide: extractSlideSettings(nc),
+    ...extractPrototypeProps(nc),
     timeline: motionTimelineOf(nc),
     pluginData: extractPluginData(nc),
     librarySource: extractLibrarySource(nc),
@@ -1382,6 +1402,15 @@ export const FIGMA_RAW_NODE_FIELD_KEYS = [
   'prototypeStartNodeID',
   'prototypeInteractions',
   'transitionInfo',
+  // Forevector: kept so a file saved again writes them as it had them (`prototype/write.ts`).
+  'prototypeStartingPoint',
+  'scrollDirection',
+  'scrollBehavior',
+  'overlayPositionType',
+  'overlayBackgroundInteraction',
+  'overlayBackgroundAppearance',
+  'prototypeDevice',
+  'prototypeBackgroundColor',
   'codeSyntax',
   'lockMode',
   'slideThemeMap',

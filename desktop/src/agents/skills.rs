@@ -1,8 +1,9 @@
 //! Agent Skills folders the chat reads from the user's other agents (`~/.agents/skills`,
-//! `~/.claude/skills`). Skills there are often symlinks into a checkout elsewhere, which the
-//! fs plugin's scope judges by their real path, so reading goes through these commands instead:
-//! they read only `.agents/skills` and `.claude/skills` folders, only the folders in them that
-//! hold a SKILL.md, and only files inside those.
+//! `~/.claude/skills`; Forevector: also Codex's `~/.codex/skills` and Cursor's `~/.cursor/skills`).
+//! Skills there are often symlinks into a checkout elsewhere, which the fs plugin's scope judges
+//! by their real path, so reading goes through these commands instead: they read only `skills`
+//! folders inside those agents' folders (`AGENT_FOLDERS`), only the folders in them that hold a
+//! SKILL.md, and only files inside those.
 
 use std::fs;
 use std::io::Read;
@@ -17,6 +18,9 @@ const MAX_FILE_BYTES: u64 = 1024 * 1024;
 /// Bounds the listing of a skill that is a whole repository checkout.
 const MAX_LISTED_FILES: usize = 200;
 const MAX_DEPTH: usize = 4;
+/// Forevector: the agents' folders whose `skills` folder is read, in the order a repeated name
+/// resolves: the shared Agent Skills folder, then Claude Code's, Codex's and Cursor's.
+const AGENT_FOLDERS: [&str; 4] = [".agents", ".claude", ".codex", ".cursor"];
 
 /// Why a skill folder or file could not be read, as the chat shows it.
 #[derive(Debug, PartialEq, Eq, thiserror::Error, SerializeDisplay)]
@@ -53,13 +57,13 @@ pub struct SkillFolder {
     files: Vec<String>,
 }
 
-/// A folder agents install skills into: `skills` inside `.agents` or `.claude`.
+/// A folder agents install skills into: `skills` inside one of `AGENT_FOLDERS`.
 fn is_skills_root(root: &Path) -> bool {
     let mut names = root.components().rev().map(std::path::Component::as_os_str);
     names.next().is_some_and(|name| name == "skills")
         && names
             .next()
-            .is_some_and(|name| name == ".agents" || name == ".claude")
+            .is_some_and(|name| AGENT_FOLDERS.iter().any(|agent| name == *agent))
 }
 
 fn is_listed_name(name: &str) -> bool {
@@ -182,10 +186,10 @@ pub fn read_skill_folder_file(dir: &Path, path: &str) -> Result<String, SkillErr
     read_bounded(&target, MAX_FILE_BYTES)
 }
 
-/// The skills folders a document's folder sees, nearest first: `.agents/skills` and
-/// `.claude/skills` in it and each folder above, up to the repository root (the folder with
-/// `.git`). The walk stops below `home`, whose own folders are read as the user's skills, and
-/// at the file system's root.
+/// The skills folders a document's folder sees, nearest first: `.agents/skills`,
+/// `.claude/skills`, `.codex/skills` and `.cursor/skills` in it and each folder above, up to the
+/// repository root (the folder with `.git`). The walk stops below `home`, whose own folders are
+/// read as the user's skills, and at the file system's root.
 pub fn project_skill_roots(dir: &Path, home: Option<&Path>) -> Vec<PathBuf> {
     let mut roots = Vec::new();
     if !dir.is_absolute() {
@@ -195,7 +199,7 @@ pub fn project_skill_roots(dir: &Path, home: Option<&Path>) -> Vec<PathBuf> {
         if home.is_some_and(|home| folder == home) || folder.parent().is_none() {
             break;
         }
-        for agent in [".agents", ".claude"] {
+        for agent in AGENT_FOLDERS {
             let root = folder.join(agent).join("skills");
             if root.is_dir() {
                 roots.push(root);
@@ -295,6 +299,44 @@ mod tests {
         assert!(read_skill_folders(&other).is_empty());
         assert!(read_skill_folder_file(&other.join("grid"), "notes.md").is_err());
         assert_eq!(read_skill_folders(&root.0).len(), 1);
+    }
+
+    #[test]
+    fn reads_codex_and_cursor_skills_folders_but_no_other_agent_folder() {
+        let scratch = Scratch::new();
+        let base = scratch.0.parent().unwrap().parent().unwrap().to_path_buf();
+        for agent in [".codex", ".cursor", ".vscode"] {
+            let skill = base.join(agent).join("skills").join("grid");
+            fs::create_dir_all(&skill).unwrap();
+            fs::write(skill.join("SKILL.md"), "---\nname: grid\n---\n").unwrap();
+            fs::write(skill.join("notes.md"), "8").unwrap();
+        }
+        for agent in [".codex", ".cursor"] {
+            let root = base.join(agent).join("skills");
+            assert_eq!(read_skill_folders(&root).len(), 1, "{agent}");
+            assert_eq!(
+                read_skill_folder_file(&root.join("grid"), "notes.md").as_deref(),
+                Ok("8")
+            );
+        }
+        let other = base.join(".vscode").join("skills");
+        assert!(read_skill_folders(&other).is_empty());
+        assert!(read_skill_folder_file(&other.join("grid"), "notes.md").is_err());
+    }
+
+    #[test]
+    fn finds_codex_and_cursor_skills_folders_in_a_project() {
+        let scratch = Scratch::new();
+        let base = scratch.0.parent().unwrap().parent().unwrap().to_path_buf();
+        let repo = base.join("repo");
+        fs::create_dir_all(repo.join(".git")).unwrap();
+        fs::create_dir_all(repo.join(".codex/skills")).unwrap();
+        fs::create_dir_all(repo.join(".cursor/skills")).unwrap();
+        fs::create_dir_all(repo.join(".vscode/skills")).unwrap();
+        assert_eq!(
+            project_skill_roots(&repo, None),
+            vec![repo.join(".codex/skills"), repo.join(".cursor/skills")]
+        );
     }
 
     #[cfg(unix)]

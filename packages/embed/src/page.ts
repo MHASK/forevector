@@ -138,7 +138,8 @@ export async function embedOpenPencil(
   const address = withQuery(String(url), { embedder: location.origin })
   const iframe = document.createElement('iframe')
   if (element.id) iframe.id = element.id
-  iframe.title = 'OpenPencil'
+  // Forevector: the frame's accessible name is the rebranded app's.
+  iframe.title = 'Tomadora'
   element.replaceWith(iframe)
   const { contentWindow } = iframe
   if (!contentWindow) throw new Error('The frame is not in a document')

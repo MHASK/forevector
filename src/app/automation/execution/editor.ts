@@ -4,6 +4,8 @@ import { graphOf } from '@open-pencil/core/figma-api'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import { ensureGraphFonts } from '@/app/editor/fonts'
+import { isAgentUndoLabel } from '@/app/forevector/teammates/undo'
+import { isLiveRunLabel } from '@/app/forevector/versions/agents/live/session'
 
 import { acquireDocumentEdit } from './lock'
 
@@ -15,7 +17,13 @@ export function automationUndoLabel(operation: string): string {
 }
 
 export function isAutomationUndoLabel(label: string | null): boolean {
-  return label?.startsWith(`${AUTOMATION_UNDO_LABEL}: `) === true
+  // Forevector: a Live run renames its steps after itself ("Claude · Make onboarding dark"), and
+  // an outside agent's steps carry its name ("Claude Code: render", `forevector/teammates/undo`).
+  return (
+    label?.startsWith(`${AUTOMATION_UNDO_LABEL}: `) === true ||
+    isLiveRunLabel(label) ||
+    isAgentUndoLabel(label)
+  )
 }
 
 /**
@@ -109,13 +117,16 @@ export async function recordAgentEdit<T>(
  * for the document's other agent edits, as tool calls do, so neither records the other's changes;
  * cancelled while it waits, it never runs, and cancelled while it runs, it is rolled back. The
  * next edit's turn comes once the step is recorded, not after its fonts load.
+ * Forevector: `restoresSelection` lets undo and redo bring back the selection, as a script layer's
+ * run needs (`forevector/script/run.ts`).
  */
 export async function executeWithDocumentUndo<T>(
   store: EditorStore,
   pageId: string,
   label: string,
   run: () => Promise<T>,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  { restoresSelection }: Pick<RecordEditOptions, 'restoresSelection'> = {}
 ): Promise<T> {
   const graph = store.graph
   const release = await acquireDocumentEdit(store, signal)
@@ -123,7 +134,10 @@ export async function executeWithDocumentUndo<T>(
     signal?.throwIfAborted()
     // The script's API edits the document it was given; one reloaded meanwhile is another.
     if (store.graph !== graph) throw new Error('The document was replaced before the script ran')
-    return await recordAgentEdit(store, { label, pageId }, run, { signal, afterStep: release })
+    return await recordAgentEdit(store, { label, pageId, restoresSelection }, run, {
+      signal,
+      afterStep: release
+    })
   } finally {
     release()
   }

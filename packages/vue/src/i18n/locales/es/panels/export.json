@@ -1,0 +1,25 @@
+{
+  "exportSettings": "Ajustes de exportación",
+  "suffix": "Sufijo",
+  "suffixPlaceholder": "Ninguno",
+  "outlineText": "Contornear texto",
+  "includeId": "Incluir el atributo id",
+  "simplifyStroke": "Simplificar trazo",
+  "includeBounds": "Incluir el cuadro delimitador",
+  "dialogTitle": "Exportar",
+  "dialogDescription": "Capas con ajustes de exportación en todas las páginas.",
+  "selectAll": "Seleccionar todo",
+  "layers": "Capas para exportar",
+  "noLayers": "No hay nada configurado para exportar",
+  "noLayersHint": "Añade una exportación a una capa en el panel Diseño y aparecerá aquí.",
+  "fileCount": {
+    "one": "{count} archivo",
+    "many": "{count} archivos"
+  },
+  "exportFiles": {
+    "one": "Exportar {count} archivo",
+    "many": "Exportar {count} archivos"
+  },
+  "exporting": "Exportando…",
+  "exportFailed": "La exportación no terminó. {message}"
+}

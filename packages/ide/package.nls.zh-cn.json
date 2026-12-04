@@ -1,0 +1,7 @@
+{
+  "displayName": "Tomadora",
+  "description": "使用你运行的 Tomadora 应用，在编辑器中打开和编辑 Tomadora 设计文件（.fig、.jam、.deck）。",
+  "customEditor.displayName": "Tomadora",
+  "configuration.title": "Tomadora",
+  "configuration.appUrl": "用来打开设计文件的 Tomadora 网页应用地址，例如在这台电脑上运行的应用为 `http://localhost:1440`。其他电脑上的应用请使用 https。设置之后才能打开文件。"
+}

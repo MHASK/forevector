@@ -22,6 +22,15 @@ export interface SelectionTheme {
   foreground: Color
 }
 
+/**
+ * Forevector: the words the size label puts before a side that hugs its content or fills its
+ * parent ("Hug 160"), in the interface language; a side with no word shows its number alone.
+ */
+export interface SizingWords {
+  hug: string
+  fill: string
+}
+
 export interface RulerTheme {
   background: Color
   tick: Color
@@ -43,6 +52,32 @@ export interface PresenceCursor {
   selection?: string[]
   /** Outlines in world coordinates of what is not a layer yet, such as streamed JSX. */
   outline?: Rect[]
+  /** Forevector: how present the cursor is, 0 to 1, as it fades in on joining and out on leaving. */
+  opacity?: number
+  /** Forevector: how much of the name label shows, 0 to 1; it folds away while they idle. */
+  label?: number
+  /** Forevector: what an agent works on, in muted text after its name. */
+  detail?: string
+  /**
+   * Forevector: the logo of the AI system an agent is, as registered with `registerAgentLogo`
+   * (such as `claudecode`), shown before its name; without one it shows the agent glyph.
+   */
+  logo?: string
+  /** Forevector: a cursor chat message beside the pointer, still being typed or sent. */
+  chat?: PresenceChat
+  /** Forevector: how far the pointer leans as it moves, in degrees clockwise about its tip. */
+  tilt?: number
+  /** Forevector: how far its label and chat bubble trail behind their place, in screen pixels. */
+  trail?: Vector
+}
+
+/** Forevector: a cursor chat message as the canvas draws it (`canvas/presence/`). */
+export interface PresenceChat {
+  text: string
+  /** Still being typed: the bubble shows a caret after the text. */
+  typing: boolean
+  /** 0 to 1, as the bubble fades in and out. */
+  opacity: number
 }
 
 /** Where a presentation draws an animating layer, relative to where it is. */
@@ -73,6 +108,8 @@ export interface RenderOverlays {
   showPixelGrid?: boolean
   /** Draw the selection's size under it; drawn unless false. */
   showSizeLabels?: boolean
+  /** Forevector: the size label's Hug and Fill words; numbers alone when unset. */
+  sizingWords?: SizingWords
   /** The gradient whose handles to draw in place of the selection. */
   gradientEdit?: GradientEdit | null
   /** The progressive blur whose start and end handles to draw in place of the selection. */

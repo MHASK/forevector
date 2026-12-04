@@ -17,6 +17,7 @@ import {
   type CloudDiscovery,
   type WorkspaceSummary
 } from '@open-pencil/cloud/contract'
+import { toError } from '@open-pencil/std/errors'
 
 import { APP_VERSION } from '@/app/runtime/version'
 import { tauriFetch } from '@/app/tauri/http'
@@ -67,6 +68,18 @@ const INITIAL: CloudConnection = {
 /** Each server's connection, replaced whole on every change. */
 export const cloudConnections = shallowRef<Readonly<Record<string, CloudConnection>>>({})
 const discoveries = new Map<string, Promise<CloudDiscovery>>()
+/**
+ * Forevector: addresses whose discovery failed, with how often in a row and why. They are not
+ * asked again until `retryAt`, which doubles with each failure from `DISCOVERY_RETRY_MS.first`
+ * up to `.longest`, so a server that is down or refuses this page is not asked in a loop.
+ */
+const discoveryMisses = new Map<string, { failures: number; retryAt: number; error: Error }>()
+export const DISCOVERY_RETRY_MS = { first: 5_000, longest: 5 * 60_000 } as const
+
+/** Forevector: forgets every failed discovery, so tests start from a clean slate. */
+export function forgetCloudDiscoveryMisses(): void {
+  discoveryMisses.clear()
+}
 const generations = new Map<string, number>()
 /** Each server's latest check while it runs. */
 const checks = new Map<string, Promise<CloudConnection>>()
@@ -126,13 +139,36 @@ export function cloudServerFetch(serverId: string): CloudFetch {
   }
 }
 
-/** The server's discovery, fetched once per address while the app runs. */
-export function discoverCloudServer(url: string): Promise<CloudDiscovery> {
+/**
+ * The server's discovery, fetched once per address while the app runs. Forevector: a failure is
+ * answered again, without asking, until its wait runs out (`discoveryMisses`); `now` asks anyway,
+ * for a check the person started, such as Connect or Try again.
+ */
+export function discoverCloudServer(
+  url: string,
+  { now = false }: { now?: boolean } = {}
+): Promise<CloudDiscovery> {
   const cached = discoveries.get(url)
   if (cached) return cached
+  const miss = discoveryMisses.get(url)
+  if (miss && !now && Date.now() < miss.retryAt) return Promise.reject(miss.error)
   const request = discoverCloud(url, { fetch: cloudFetch, editorVersion: APP_VERSION })
   discoveries.set(url, request)
-  request.catch(() => discoveries.delete(url))
+  request
+    .then(() => discoveryMisses.delete(url))
+    .catch((error: unknown) => {
+      discoveries.delete(url)
+      const failures = (discoveryMisses.get(url)?.failures ?? 0) + 1
+      const wait = Math.min(
+        DISCOVERY_RETRY_MS.first * 2 ** (failures - 1),
+        DISCOVERY_RETRY_MS.longest
+      )
+      discoveryMisses.set(url, {
+        failures,
+        retryAt: Date.now() + wait,
+        error: toError(error)
+      })
+    })
   return request
 }
 
@@ -246,6 +282,8 @@ export function refreshCloudConnection(
   server: CloudServer,
   options: CloudConnectionRefresh = {}
 ): Promise<CloudConnection> {
+  // Forevector: a refresh the person asks for asks the server, whatever an earlier failure said.
+  if (options.fresh) discoveryMisses.delete(server.url)
   if (options.background) {
     const running = checks.get(server.id)
     if (running && options.fresh) {

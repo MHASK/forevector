@@ -1,7 +1,7 @@
 {
   "name": "@open-pencil/cloud",
   "version": "0.18.0-beta.1",
-  "description": "Self-hostable OpenPencil Cloud: accounts, workspaces, document revisions, sharing, collaboration, and the services server, for Node and Cloudflare Workers.",
+  "description": "Self-hostable Tomadora Cloud: accounts, workspaces, document revisions, sharing, collaboration, and the services server, for Node and Cloudflare Workers.",
   "license": "Apache-2.0 AND MIT",
   "repository": {
     "type": "git",
@@ -10,6 +10,8 @@
   },
   "funding": "https://ko-fi.com/dannote",
   "bin": {
+    "tomadora-services": "./dist/bin/services.mjs",
+    "tomadora-cloud": "./dist/bin/server.mjs",
     "openpencil-services": "./dist/bin/services.mjs",
     "openpencil-cloud": "./dist/bin/server.mjs"
   },

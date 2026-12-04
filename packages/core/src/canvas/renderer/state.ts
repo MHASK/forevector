@@ -25,6 +25,11 @@ export function createFeedbackMarks(): FeedbackMarks {
 export interface NodePictureEntry {
   picture: SkPicture
   fontGeneration: number
+  /**
+   * Forevector: the finest tile detail the picture holds for; finite when it drew text unshaped
+   * (`measureTextDetail`), so a finer tile, or any drawing outside one, records it again.
+   */
+  textDetailUpTo: number
 }
 
 /** The whole page in one picture, with what it was recorded for; stale when any of those moved. */

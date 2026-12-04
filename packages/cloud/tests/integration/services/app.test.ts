@@ -99,7 +99,8 @@ async function relay(
       },
       {
         DATABASE_URL: 'postgresql://unused',
-        OPENPENCIL_SERVICES_UPSTREAM_KEY: 'upstream-key'
+        // Forevector: Tomadora's names.
+        TOMADORA_SERVICES_UPSTREAM_KEY: 'upstream-key'
       }
     ),
     database: options.chargeGate ? database.withPlugin(holdInserts(options.chargeGate)) : database,

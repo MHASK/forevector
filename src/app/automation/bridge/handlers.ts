@@ -4,8 +4,15 @@ import type { FigmaAPI } from '@open-pencil/core/figma-api'
 import { isRecord, type UnknownRecord } from '@open-pencil/std/records'
 
 import { agentChatStore } from '@/app/ai/reply/run'
-import { agentSessionOpened, endAgentSession, readAgentSession } from '@/app/automation/agents'
 import {
+  agentChosenPage,
+  agentSessionOpened,
+  endAgentSession,
+  readAgentSession,
+  withSubagent
+} from '@/app/automation/agents'
+import {
+  agentTabOpening,
   handleActivateDocument,
   handleGetSettings,
   handleListRecentFiles,
@@ -30,9 +37,37 @@ import {
   withSessionDocument
 } from '@/app/automation/bridge/target'
 import { createAutomationToolHandler } from '@/app/automation/bridge/tool-handlers'
+import { createWorkHandler } from '@/app/automation/bridge/work-handlers'
 import type { EditorStore } from '@/app/editor/active-store'
+import { handleImportHTML } from '@/app/forevector/automation/html'
+import { handleGetDesignMemory, handleSuggestDesignRule } from '@/app/forevector/memory/agents'
+import { createScriptHandlers } from '@/app/forevector/script/agents'
+import { createSkillHandlers } from '@/app/forevector/skills/agents'
+import {
+  handleClaimFrames,
+  handleGetCollaborators,
+  handleGetMentions,
+  handleGetRoomMessages,
+  handlePeekRoomMessages,
+  handleReleaseFrames,
+  handleReplyRoomMessage
+} from '@/app/forevector/teammates/commands'
+import { roleRefusal } from '@/app/forevector/teammates/role'
+import {
+  branchOfTab,
+  describeBranchOf,
+  listBranchesOf
+} from '@/app/forevector/versions/agents/branch-target'
+import { refuseOffBranch } from '@/app/forevector/versions/agents/pin'
+import { readTabLinesWith } from '@/app/forevector/versions/agents/tab-line'
+import type { AgentView } from '@/app/presence/agent-view'
 
-type FigmaFactory = (store: EditorStore, pageId?: string, signal?: AbortSignal) => FigmaAPI
+type FigmaFactory = (
+  store: EditorStore,
+  pageId?: string,
+  signal?: AbortSignal,
+  view?: AgentView
+) => FigmaAPI
 
 /** Runs a command; `signal` aborts once the caller stops waiting, as an MCP timeout does. */
 type CommandHandler = (
@@ -46,6 +81,10 @@ export function createAutomationCommandHandlers(makeFigma: FigmaFactory, files?:
   const handleTool = createAutomationToolHandler(makeFigma)
   const { handleSaveFile, handleCloseFile, handleNewDocument, handleOpenFile } =
     createFileHandlers(files)
+  // Forevector: Home's work tools, which act on no document (`work-handlers.ts`).
+  const handleWork = createWorkHandler()
+  // Forevector: every result names the line its tab is on, main or a branch (`tab-line.ts`).
+  readTabLinesWith(branchOfTab)
 
   const commandHandlers: Partial<Record<string, CommandHandler>> = {
     eval: handleEval,
@@ -57,7 +96,29 @@ export function createAutomationCommandHandlers(makeFigma: FigmaFactory, files?:
     close_document: handleCloseFile,
     activate_document: handleActivateDocument,
     undo: handleUndo,
-    redo: handleRedo
+    redo: handleRedo,
+    // Forevector: an agent's HTML as editable layers (`src/app/forevector/automation/html.ts`).
+    import_html: handleImportHTML,
+    // Forevector: which line the document is on, read only; agents never merge (`branch-target.ts`).
+    get_branch: (target) => Promise.resolve({ ok: true, result: describeBranchOf(target.store) }),
+    list_branches: (target) => Promise.resolve({ ok: true, result: listBranchesOf(target.store) }),
+    // Forevector: the design memory, read, and rules agents suggest to it (`memory/agents.ts`).
+    get_design_memory: handleGetDesignMemory,
+    suggest_design_rule: handleSuggestDesignRule,
+    // Forevector: who else is in the room, frames agents hold, and comments addressed to an agent
+    // (`src/app/forevector/teammates/commands.ts`).
+    get_collaborators: handleGetCollaborators,
+    claim_frames: handleClaimFrames,
+    release_frames: handleReleaseFrames,
+    get_mentions: handleGetMentions,
+    // Forevector: prompts from the room's shared agent session, and its answers (`room-agent/`).
+    get_room_messages: handleGetRoomMessages,
+    reply_room_message: handleReplyRoomMessage,
+    peek_room_messages: handlePeekRoomMessages,
+    // Forevector: script layers, read, written and run again (`src/app/forevector/script/agents.ts`).
+    ...createScriptHandlers(),
+    // Forevector: skills for outside agents' prompts (`src/app/forevector/skills/agents.ts`).
+    ...createSkillHandlers()
   }
 
   /** Runs a command on a resolved document page, loading the page first if it was never shown. */
@@ -68,6 +129,9 @@ export function createAutomationCommandHandlers(makeFigma: FigmaFactory, files?:
     signal?: AbortSignal
   ): Promise<unknown> {
     await prepareAutomationTarget(target, signal)
+    // Forevector: an agent acts with its owner's role in the room (`forevector/teammates/role.ts`).
+    const refusal = roleRefusal(target.store, command, args)
+    if (refusal) throw new Error(refusal)
     const handler = commandHandlers[command]
     const result = handler
       ? await handler(target, args, signal)
@@ -85,6 +149,7 @@ export function createAutomationCommandHandlers(makeFigma: FigmaFactory, files?:
       return { ok: true, result: { documents: listAutomationDocuments(store) } }
     }
     if (command === 'list_recent_documents') return handleListRecentFiles()
+    if (command === 'work') return handleWork(args)
     if (command === 'agent_session_opened') {
       agentSessionOpened(args)
       return { ok: true, result: null }
@@ -105,10 +170,12 @@ export function createAutomationCommandHandlers(makeFigma: FigmaFactory, files?:
     const rawArgs = isRecord(args) ? args : {}
     const session = sessionOf(rawArgs)
     if (command === 'open_document' || command === 'create_document') {
+      // Forevector: an agent's document opens behind the one the person is in (`app-handlers.ts`).
+      const open = agentTabOpening(rawArgs)
       const response =
         command === 'open_document'
-          ? await handleOpenFile(rawArgs)
-          : await handleNewDocument(rawArgs)
+          ? await handleOpenFile(rawArgs, open)
+          : await handleNewDocument(rawArgs, open)
       rememberSessionDocument(session, response.target)
       return response
     }
@@ -118,6 +185,10 @@ export function createAutomationCommandHandlers(makeFigma: FigmaFactory, files?:
     const commandArgs = commandHandlers[command]
       ? stripAutomationTargetArgs(rawArgs)
       : omit(rawArgs, ['document_id'])
+    // Forevector: activate_document needs to know whether a page was named (`app-handlers.ts`).
+    if (command === 'activate_document' && rawArgs.page_id !== undefined) {
+      commandArgs.page_id = rawArgs.page_id
+    }
     return handleTargetCommand(target, command, commandArgs, signal)
   }
 
@@ -150,7 +221,26 @@ function resolveAgentTarget(store: EditorStore, args: UnknownRecord): Automation
     )
   }
   const session = sessionOf(args)
-  const target = resolveAutomationTarget(chatStore ?? store, withSessionDocument(session, args))
+  const target = onAgentPage(
+    resolveAutomationTarget(chatStore ?? store, withSessionDocument(session, args)),
+    args
+  )
+  // Forevector: an agent on a task's branch reaches that branch's document only.
+  const offBranch = refuseOffBranch({ chatStore, session }, target.store)
+  if (offBranch) throw new Error(offBranch)
   rememberSessionDocument(session, target)
   return target
+}
+
+/**
+ * Forevector: a call that names no page goes to the page its agent switched to there, rather than
+ * the person's, which the agent never moves; until it switches, it works where the person looks.
+ */
+function onAgentPage(target: AutomationTarget, args: UnknownRecord): AutomationTarget {
+  const agent = readAgentSession(args.agent)
+  const named = typeof args.page_id === 'string' && args.page_id.length > 0
+  if (named || !agent) return target
+  const pageId = agentChosenPage(target.store, withSubagent(agent))
+  const page = pageId ? target.store.graph.getNode(pageId) : undefined
+  return page ? { ...target, pageId: page.id, pageName: page.name } : target
 }

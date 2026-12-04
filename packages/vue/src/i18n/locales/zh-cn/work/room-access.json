@@ -1,0 +1,7 @@
+{
+  "linkAccess": "链接允许的操作",
+  "linkCanEdit": "任何获得链接的人都可以编辑",
+  "linkCanComment": "任何获得链接的人都可以评论",
+  "linkCanView": "任何获得链接的人都可以查看",
+  "linkProject": "项目成员，按各自角色的权限"
+}

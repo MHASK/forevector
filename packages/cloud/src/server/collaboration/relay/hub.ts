@@ -258,7 +258,7 @@ export function createCollaborationRelay(options: CollaborationRelayOptions) {
     target: string | null,
     payload: Uint8Array
   ) {
-    const readOnly = peer.authorization.permission === 'view'
+    const readOnly = peer.authorization.permission !== 'edit' // Forevector: commenters too.
     if (readOnly && !VIEWER_ACTIONS.has(namespace)) return
     // Only the server says the history or the comments changed.
     if (namespace === COLLAB_ACTIONS.versions || namespace === COLLAB_ACTIONS.comments) return

@@ -1,0 +1,47 @@
+{
+  "extName": {
+    "message": "Tomadora Capture"
+  },
+  "extDescription": {
+    "message": "Скопируйте веб-страницу или её часть и вставьте в Tomadora как редактируемые слои. Ничего не покидает ваш компьютер."
+  },
+  "actionTitle": {
+    "message": "Скопировать эту страницу для Tomadora"
+  },
+  "commandCapturePage": {
+    "message": "Скопировать всю страницу"
+  },
+  "commandPickElement": {
+    "message": "Выбрать часть страницы для копирования"
+  },
+  "popupCopyPage": {
+    "message": "Скопировать всю страницу"
+  },
+  "popupPickElement": {
+    "message": "Выбрать элемент"
+  },
+  "popupHint": {
+    "message": "Затем вставьте её в файл Tomadora."
+  },
+  "popupPrivacy": {
+    "message": "Ничего не покидает ваш компьютер."
+  },
+  "statusCopying": {
+    "message": "Копирование…"
+  },
+  "statusCopied": {
+    "message": "Скопировано. Вставьте это в файл Tomadora."
+  },
+  "statusTooLarge": {
+    "message": "Эта страница слишком большая для копирования (более 15 МБ). Выберите её часть."
+  },
+  "statusRestricted": {
+    "message": "Эту страницу нельзя скопировать. Страницы браузера и магазин расширений недоступны."
+  },
+  "statusFailed": {
+    "message": "Не удалось скопировать эту страницу."
+  },
+  "pickerHint": {
+    "message": "Нажмите на часть страницы, чтобы скопировать её. Esc — остановить."
+  }
+}

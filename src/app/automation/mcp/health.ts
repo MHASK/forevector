@@ -156,9 +156,42 @@ export async function probeAutomationHealth(
     healthFailure = null
     return health
   } catch {
-    healthFailure = mcpFailure('unreachable', automationHTTPURL())
+    healthFailure = (await answersOtherOrigins())
+      ? mcpFailure('rejected', `${automationHTTPURL()} answered, but not to ${pageOrigin()} (CORS)`)
+      : mcpFailure('unreachable', automationHTTPURL())
     return null
   }
+}
+
+/** The origin the app's page runs at, which the server's CORS policy must allow. */
+function pageOrigin(): string {
+  return 'location' in globalThis ? globalThis.location.origin : 'this page'
+}
+
+/**
+ * Forevector: whether the server answers a request the page may not read: a health probe that
+ * failed although this succeeds was refused by the server's CORS policy, not unanswered.
+ */
+async function answersOtherOrigins(): Promise<boolean> {
+  try {
+    await fetch(`${automationHTTPURL()}/health`, {
+      mode: 'no-cors',
+      signal: AbortSignal.timeout(DEADLINE_MS.probe)
+    })
+    return true
+  } catch {
+    return false
+  }
+}
+
+/**
+ * Forevector: why waiting for a server's health failed: what the last probe heard when the server
+ * answered, as a refused token or origin, rather than a timeout; a timeout when nothing answered.
+ */
+export function healthWaitFailure(detail?: string): MCPFailure {
+  return healthFailure && healthFailure.code !== 'unreachable'
+    ? healthFailure
+    : mcpFailure('timeout', detail)
 }
 
 /**

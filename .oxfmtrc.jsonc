@@ -13,6 +13,8 @@
     "packages/feedback/worker-configuration.d.ts",
     "packages/demos/.webreel/",
     "packages/scene-graph/tests/connectors/*.json",
+    // Forevector: `.tomadora` golden folders hold the format's own canonical JSON, byte for byte.
+    "packages/core/tests/io/formats/tomadora/golden/",
     "packages/mermaid/src/upstream/",
     "tools/release/release-packages/src/notices/rust.hbs"
   ],

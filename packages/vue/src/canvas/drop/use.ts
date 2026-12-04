@@ -4,6 +4,7 @@ import { ref, type Ref } from 'vue'
 import type { Editor } from '@open-pencil/core'
 import { IMPORTABLE_RASTER_TYPES, isSVGFile, isVideoFile } from '@open-pencil/scene-graph/images'
 
+import { showSwapTarget, swapDropTarget } from '#vue/canvas/drop/swap'
 import { cycleSafeTarget, findMoveDropTarget } from '#vue/shared/input/drop-target'
 
 const COMPONENT_MIME = 'application/x-openpencil-component'
@@ -48,6 +49,12 @@ export function useCanvasDrop(
     e.preventDefault()
     if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy'
     isDraggingOver.value = true
+    // Forevector: ⌥ over an instance outlines the one the drop swaps.
+    const canvas = canvasRef.value
+    if (canvas && hasComponentData(e)) {
+      const point = dropPoint(e, canvas, editor)
+      showSwapTarget(editor, e.altKey ? swapDropTarget(editor, point.x, point.y, e.metaKey) : null)
+    }
   })
 
   useEventListener(canvasRef, 'dragenter', (e: DragEvent) => {
@@ -59,6 +66,7 @@ export function useCanvasDrop(
 
   useEventListener(canvasRef, 'dragleave', () => {
     isDraggingOver.value = false
+    showSwapTarget(editor, null)
   })
 
   useEventListener(canvasRef, 'drop', (e: DragEvent) => {
@@ -71,6 +79,13 @@ export function useCanvasDrop(
     const point = dropPoint(e, canvas, editor)
 
     const componentId = e.dataTransfer?.getData(COMPONENT_MIME)
+    // Forevector: an ⌥-drop on an instance swaps it, as Figma's does (`./swap.ts`).
+    const swapped = componentId && e.altKey && swapDropTarget(editor, point.x, point.y, e.metaKey)
+    showSwapTarget(editor, null)
+    if (componentId && swapped) {
+      editor.swapInstances([swapped.id], componentId)
+      return
+    }
     if (componentId) {
       const placement = componentDropPlacement(componentId, point.x, point.y, editor)
       if (!placement) return

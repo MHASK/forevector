@@ -3,7 +3,12 @@ import { uniq } from 'es-toolkit'
 import * as v from 'valibot'
 import { toRaw } from 'vue'
 
-import { DEFAULT_SNAPPING_PREFERENCES, type SnappingPreferences } from '@open-pencil/core'
+import {
+  DEFAULT_NUDGE_PREFERENCES,
+  DEFAULT_SNAPPING_PREFERENCES,
+  type NudgePreferences,
+  type SnappingPreferences
+} from '@open-pencil/core'
 import { COMMENT_SORTS, type CommentSort } from '@open-pencil/scene-graph/comments'
 import { TOOLBAR_ALIGNS, TOOLBAR_SIDES } from '@open-pencil/vue/primitives/Toolbar'
 
@@ -15,6 +20,10 @@ import {
   normalizeToolbarLayout,
   type ToolbarLayout
 } from '@/app/editor/toolbar/layout'
+import {
+  INTERFACE_SCALE_STEPS,
+  type InterfaceScaleStep
+} from '@/app/forevector/interface-scale/steps'
 import { DEFAULT_RECENT_FILES_LIMIT } from '@/app/recent-files/limit'
 import { recentFilesLimitSchema } from '@/app/recent-files/schema'
 import { DEFAULT_ACCENT } from '@/app/shell/accent/palette'
@@ -67,10 +76,10 @@ export interface CommentPreferences {
   showOnCanvas: boolean
   /** The comments list and the canvas also show resolved threads. */
   showResolved: boolean
-  /** The comments list shows only the current page's threads. */
-  onlyPage: boolean
-  /** The comments list shows only threads you started or replied to. */
-  onlyMine: boolean
+  /** Forevector: Paper's author select: threads this person started or replied to; '' anyone. */
+  author: string
+  /** Forevector: Paper's page select: only this page's threads; '' for any page. */
+  page: string
   sort: CommentSort
 }
 
@@ -79,7 +88,7 @@ export const USAGE_STATS_CONSENTS = ['unset', 'granted', 'denied'] as const
 export type UsageStatsConsent = (typeof USAGE_STATS_CONSENTS)[number]
 
 export interface SharingPreferences {
-  /** The daily anonymous ping, on unless turned off. */
+  /** The daily anonymous ping. Forevector: off unless turned on. */
   dailyPing: boolean
   /** Opt-in usage stats; nothing is sent until this is `granted`. */
   usageStats: UsageStatsConsent
@@ -161,6 +170,8 @@ export interface AppPreferences {
     animations: AnimationPreference
     accent: AccentPreference
     interfaceScale: InterfaceScale
+    /** Forevector: the desktop window's zoom, null until picked (`forevector/interface-scale`). */
+    desktopInterfaceScale: InterfaceScaleStep | null
     /** Whether a right-to-left language mirrors the interface; left-to-right languages ignore it. */
     mirrorInterface: boolean
     /** Read only on Linux: macOS and Windows always use the tab bar as the title bar. */
@@ -191,6 +202,8 @@ export interface AppPreferences {
   }
   editing: {
     snapping: SnappingPreferences
+    /** Forevector: how far the arrow keys move the selection (Settings › Advanced). */
+    nudge: NudgePreferences
   }
   navigation: {
     zoomSpeed: ZoomSpeed
@@ -218,6 +231,7 @@ export const DEFAULT_APP_PREFERENCES: Readonly<AppPreferences> = {
     animations: 'system',
     accent: { ...DEFAULT_ACCENT },
     interfaceScale: 100,
+    desktopInterfaceScale: null,
     mirrorInterface: true,
     windowFrame: 'system'
   },
@@ -225,7 +239,9 @@ export const DEFAULT_APP_PREFERENCES: Readonly<AppPreferences> = {
     reasoningDisplay: 'collapsed',
     maxAgentSteps: DEFAULT_AGENT_STEPS,
     changePreviewSize: 'medium',
-    followAgents: true,
+    // Forevector: nothing an agent does moves your view unless you follow it, so following
+    // agents as they work is yours to turn on (the chat header's Follow agents).
+    followAgents: false,
     compactAutomatically: true,
     tokenUsage: 'hover'
   },
@@ -234,21 +250,23 @@ export const DEFAULT_APP_PREFERENCES: Readonly<AppPreferences> = {
   version: 1,
   recovery: { enabled: true },
   editing: {
-    snapping: { ...DEFAULT_SNAPPING_PREFERENCES }
+    snapping: { ...DEFAULT_SNAPPING_PREFERENCES },
+    nudge: { ...DEFAULT_NUDGE_PREFERENCES }
   },
   navigation: { zoomSpeed: 1, showMinimap: true },
   designCheck: { showOnCanvas: false, preset: 'recommended', disabledRules: [] },
   comments: {
     showOnCanvas: true,
     showResolved: false,
-    onlyPage: false,
-    onlyMine: false,
+    author: '',
+    page: '',
     sort: 'newest'
   },
   toolbar: structuredClone(DEFAULT_TOOLBAR_LAYOUT),
   toolbarDock: { ...DEFAULT_TOOLBAR_DOCK },
   onboarding: { aiSetup: 'pending' },
-  sharing: { dailyPing: true, usageStats: 'unset' },
+  // Forevector: no ping without a yes; sharing is opt-in, like the usage stats.
+  sharing: { dailyPing: false, usageStats: 'unset' },
   donation: { promptAfter: null },
   campaigns: { installedAt: null, lastPromptAt: null, records: {} },
   notifications: {
@@ -277,11 +295,14 @@ const defaults = DEFAULT_APP_PREFERENCES
 /** A moment as milliseconds since the epoch. */
 const timeSchema = v.pipe(v.number(), v.integer(), v.minValue(0))
 const snapping = defaults.editing.snapping
+/** Forevector: a nudge amount, a positive distance in canvas units. */
+const nudgeAmountSchema = v.pipe(v.number(), v.finite(), v.minValue(0.01), v.maxValue(10000))
 
 /** Stored preferences, read field by field so one bad value keeps the rest. */
 const appPreferencesSchema = section({
   appearance: section({
     interfaceScale: v.fallback(v.picklist(INTERFACE_SCALES), defaults.appearance.interfaceScale),
+    desktopInterfaceScale: v.fallback(v.nullable(v.picklist(INTERFACE_SCALE_STEPS)), null),
     mirrorInterface: v.fallback(v.boolean(), defaults.appearance.mirrorInterface),
     animations: v.fallback(v.picklist(ANIMATION_PREFERENCES), defaults.appearance.animations),
     windowFrame: v.fallback(v.picklist(WINDOW_FRAMES), defaults.appearance.windowFrame),
@@ -316,6 +337,10 @@ const appPreferencesSchema = section({
       geometry: v.fallback(v.boolean(), snapping.geometry),
       objects: v.fallback(v.boolean(), snapping.objects),
       pixelGrid: v.fallback(v.boolean(), snapping.pixelGrid)
+    }),
+    nudge: section({
+      small: v.fallback(nudgeAmountSchema, defaults.editing.nudge.small),
+      big: v.fallback(nudgeAmountSchema, defaults.editing.nudge.big)
     })
   }),
   navigation: section({
@@ -336,8 +361,8 @@ const appPreferencesSchema = section({
   comments: section({
     showOnCanvas: v.fallback(v.boolean(), defaults.comments.showOnCanvas),
     showResolved: v.fallback(v.boolean(), defaults.comments.showResolved),
-    onlyPage: v.fallback(v.boolean(), defaults.comments.onlyPage),
-    onlyMine: v.fallback(v.boolean(), defaults.comments.onlyMine),
+    author: v.fallback(v.string(), defaults.comments.author),
+    page: v.fallback(v.string(), defaults.comments.page),
     sort: v.fallback(v.picklist(COMMENT_SORTS), defaults.comments.sort)
   }),
   toolbar: v.fallback(
@@ -502,6 +527,14 @@ export function updateSnappingPreferences(changes: Partial<SnappingPreferences>)
         ...changes
       }
     }
+  }
+}
+
+/** Forevector: stores new nudge amounts; `applyNudgePreferences` also hands them to open files. */
+export function updateNudgePreferences(changes: Partial<NudgePreferences>): void {
+  appPreferences.value = {
+    ...stored(),
+    editing: { ...stored().editing, nudge: { ...stored().editing.nudge, ...changes } }
   }
 }
 

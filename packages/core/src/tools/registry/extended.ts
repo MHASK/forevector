@@ -10,7 +10,13 @@ import {
   lintFix
 } from '#core/tools/analyze'
 import { designToComponentMap, designToTokens, importDesignTokens } from '#core/tools/codegen'
-import { addComment, getComments, replyToComment, resolveComment } from '#core/tools/comments'
+import {
+  addComment,
+  getCommentImage,
+  getComments,
+  replyToComment,
+  resolveComment
+} from '#core/tools/comments'
 import {
   createInstance,
   createPage,
@@ -26,9 +32,13 @@ import {
   importMermaid,
   importSVG,
   insertIcon,
+  resetInstanceOverrides,
   searchIconsTool,
-  setBehaviour
+  setBehaviour,
+  swapInstance
 } from '#core/tools/create'
+// Forevector: pictures from the image service the person chose (`#core/tools/generate-image`).
+import { generateImage } from '#core/tools/generate-image'
 import {
   setBlend,
   setConstraints,
@@ -39,6 +49,8 @@ import {
   setMinMax,
   setVideoFill
 } from '#core/tools/modify'
+// Forevector: a layer's prototype (Prototype tab) for agents.
+import { getPrototype, setPrototype } from '#core/tools/prototype'
 import {
   diffJSX,
   getComponents,
@@ -54,6 +66,8 @@ import {
   selectNodes,
   switchPage
 } from '#core/tools/read'
+// Forevector: reviews, which agents ask for and decide (`#core/tools/reviews`).
+import { decideReviewTool, getReview, listReviews, requestReview } from '#core/tools/reviews'
 import type { ToolDef } from '#core/tools/schema'
 import { createSlides, getDeck, moveSlides, setAnimations, setSlides } from '#core/tools/slides'
 import { createSpec, editSpec, getSpec, setSpec } from '#core/tools/specs'
@@ -69,6 +83,8 @@ import {
   nodeToComponent,
   ungroupNodes
 } from '#core/tools/structure'
+// Forevector: shared styles for agents (`#core/tools/styles`).
+import { applyStyle, listStyles } from '#core/tools/styles'
 import {
   bindVariable,
   createCollection,
@@ -112,9 +128,16 @@ export const EXTENDED_TOOLS: ToolDef[] = [
   switchPage,
   getBounds,
   getComments,
+  // Forevector: an image a comment carries, for agents to see.
+  getCommentImage,
   addComment,
   replyToComment,
   resolveComment,
+  // Forevector: reviews.
+  requestReview,
+  listReviews,
+  getReview,
+  decideReviewTool,
   // Specs
   createSpec,
   getSpec,
@@ -128,6 +151,9 @@ export const EXTENDED_TOOLS: ToolDef[] = [
   moveSlides,
   setSlides,
   setAnimations,
+  // Forevector: prototype.
+  getPrototype,
+  setPrototype,
   getFontStatus,
   listAvailableFonts,
   // Create (advanced)
@@ -138,6 +164,9 @@ export const EXTENDED_TOOLS: ToolDef[] = [
   combineAsVariants,
   createInstance,
   exposeInstanceSwap,
+  // Forevector: instance essentials.
+  swapInstance,
+  resetInstanceOverrides,
   createSlot,
   getBehaviour,
   setBehaviour,
@@ -157,6 +186,8 @@ export const EXTENDED_TOOLS: ToolDef[] = [
   setImageFill,
   // Forevector: video fills.
   setVideoFill,
+  // Forevector: generated pictures.
+  generateImage,
   // Structure (advanced)
   cloneNodes,
   groupNodes,
@@ -180,6 +211,9 @@ export const EXTENDED_TOOLS: ToolDef[] = [
   getCollection,
   createCollection,
   deleteCollection,
+  // Forevector: shared styles.
+  listStyles,
+  applyStyle,
   // Vector & export
   booleanOperation,
   pathGet,

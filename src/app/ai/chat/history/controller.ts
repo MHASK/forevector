@@ -4,13 +4,16 @@ import { computed, ref, shallowRef } from 'vue'
 
 import { createMutex } from '@open-pencil/std/async'
 
-import { chatDocumentId, resolveChatDocumentId, type ChatDocumentEditor } from './document'
+// Forevector: the document identity lives in app/document, shared with Home's work.
+import { documentIdentity, resolveDocumentIdentity } from '@/app/document/identity'
+
 import { createConversationStore } from './idb'
 import { restoreMessages } from './messages'
 import { createHistoryPersistence } from './persistence'
 import { createHistorySession } from './session'
 import type {
   AgentSessionRef,
+  ChatDocumentEditor,
   Conversation,
   ConversationMeta,
   ConversationStore,
@@ -60,6 +63,20 @@ export function createConversationHistory<TChat extends HistoryChat>(
     })
   }
 
+  /**
+   * Forevector: the conversation key the chat's conversations go by: the document's identity, or
+   * the key a chat instance fixed, as Home's and an agent run's.
+   */
+  function identityOf(editor: ChatDocumentEditor): string {
+    return runtime.identity?.().id ?? documentIdentity(editor)
+  }
+  async function resolveIdentity(editor: ChatDocumentEditor): Promise<string> {
+    return runtime.identity?.().id ?? (await resolveDocumentIdentity(editor, store))
+  }
+  function nameOf(editor: ChatDocumentEditor): string {
+    return runtime.identity?.().name ?? editor.state.documentName
+  }
+
   async function refresh() {
     conversations.value = await store.list()
   }
@@ -73,7 +90,7 @@ export function createConversationHistory<TChat extends HistoryChat>(
     owner = new WeakRef(editor)
     ownerRecoveryId = editor.getRecoveryId()
     session.restoreInterrupted(conversation.interrupted)
-    readOnly.value = conversation.documentId !== chatDocumentId(editor)
+    readOnly.value = conversation.documentId !== identityOf(editor)
     current.value = conversation
     messages.value = restoreMessages(conversation.messages)
     if (conversation.messages.length || conversation.titleSource !== 'fallback') {
@@ -86,8 +103,8 @@ export function createConversationHistory<TChat extends HistoryChat>(
     const now = new Date().toISOString()
     await activate({
       id: crypto.randomUUID(),
-      documentId: await resolveChatDocumentId(editor, store),
-      documentName: editor.state.documentName,
+      documentId: await resolveIdentity(editor),
+      documentName: nameOf(editor),
       title: '',
       titleSource: 'fallback',
       createdAt: now,
@@ -113,14 +130,14 @@ export function createConversationHistory<TChat extends HistoryChat>(
   async function reassignDocument(editor: ChatDocumentEditor, documentId: string) {
     if (!current.value) return
     await flush()
-    await store.reassignDocument(current.value.documentId, documentId, editor.state.documentName)
-    current.value = { ...current.value, documentId, documentName: editor.state.documentName }
+    await store.reassignDocument(current.value.documentId, documentId, nameOf(editor))
+    current.value = { ...current.value, documentId, documentName: nameOf(editor) }
     await refresh()
   }
 
   async function loadDocument() {
     const editor = runtime.getEditor()
-    const documentId = await resolveChatDocumentId(editor, store)
+    const documentId = await resolveIdentity(editor)
     if (isIdentityChange(editor, documentId)) await reassignDocument(editor, documentId)
     if (current.value?.documentId === documentId) {
       readOnly.value = false

@@ -66,7 +66,10 @@ async function editDocument(page: Page) {
     if (!store) throw new Error('Editor unavailable')
     store.createShape('RECTANGLE', 100, 100, 100, 100)
   })
-  await expect(page.getByRole('img', { name: 'Unsaved changes' })).toBeVisible()
+  // Forevector: no tab bar shows a dot, and the chat covers the file header that says so.
+  await expect
+    .poll(() => page.evaluate(() => window.openPencil?.getStore?.().hasUnsavedChanges()))
+    .toBe(true)
 }
 
 for (const reason of ['update', 'restart'] as const) {

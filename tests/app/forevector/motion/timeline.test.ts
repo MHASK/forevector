@@ -64,7 +64,7 @@ describe('motion timeline rows', () => {
       'height',
       'rotation',
       'opacity',
-      ...(title.fills.length > 0 ? ['fill'] : [])
+      ...(title.fills.length > 0 ? (['fill'] as const) : [])
     ])
   })
 })

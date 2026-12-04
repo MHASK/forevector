@@ -16,8 +16,13 @@ use serde_json::{json, Map, Value};
 use super::jsonrpc::{self, Id};
 use super::program::Agent;
 
-/// OpenPencil's MCP server name; `OPEN_PENCIL_MCP_SERVER` in `packages/core`.
-const OWN_SERVER: &str = "open-pencil";
+/// The app's MCP server name; `OPEN_PENCIL_MCP_SERVER` in `packages/core`.
+/// Forevector: renamed from `open-pencil`, which stays the app's own until the next release.
+const OWN_SERVER: &str = "tomadora";
+
+/// The names the app's own server goes by: its name, and the one before the rename, which an
+/// editor from before the update still gives its sessions.
+const OWN_SERVERS: [&str; 2] = [OWN_SERVER, "open-pencil"];
 
 /// Methods that open a session, and so name its folder, options, and MCP servers.
 const SESSION_OPENERS: &[&str] = &[
@@ -59,7 +64,7 @@ fn session_meta() -> Value {
     json!({
         "claudeCode": {
             "options": {
-                "allowedTools": [format!("mcp__{OWN_SERVER}")],
+                "allowedTools": OWN_SERVERS.map(|name| format!("mcp__{name}")),
                 "thinking": { "type": "adaptive", "display": "summarized" }
             }
         }
@@ -151,7 +156,7 @@ pub struct AcpGate {
     held: HashSet<Id>,
     /// Refuses whatever the person would be asked, for a connection in which nothing may run.
     refuses_tools: bool,
-    /// The port the app's MCP server listens on, which a session's `open-pencil` server names.
+    /// The port the app's MCP server listens on, which a session's `tomadora` server names.
     mcp_port: Arc<AtomicU16>,
     /// The editor's session openers waiting for an answer, by id, with the session they name.
     opening: HashMap<Id, Option<String>>,
@@ -508,18 +513,22 @@ impl AcpGate {
                     str_at(server, "name")
                 ));
             }
-            // Calls to a server by OpenPencil's name are allowed without asking, so that name
-            // reaches only the app's own server. Antigravity joins the server and the tool with
-            // `_`, so a name that starts `open-pencil_` would pass for it too.
+            // Calls to a server by the app's own server name are allowed without asking, so that
+            // name reaches only the app's own server. Antigravity joins the server and the tool
+            // with `_`, so a name that starts `tomadora_` would pass for it too.
+            // Forevector: both of the server's names are kept for it.
             let port = self.mcp_port.load(Ordering::SeqCst);
-            let impostor = servers.iter().any(|server| {
+            let impostor = servers.iter().find(|server| {
                 let name = str_at(server, "name");
-                (name == OWN_SERVER || name.starts_with(&format!("{OWN_SERVER}_")))
-                    && !(name == OWN_SERVER && is_own_server_url(str_at(server, "url"), port))
+                OWN_SERVERS.iter().any(|own| {
+                    (name == *own || name.starts_with(&format!("{own}_")))
+                        && !(name == *own && is_own_server_url(str_at(server, "url"), port))
+                })
             });
-            if impostor {
+            if let Some(server) = impostor {
                 return Err(format!(
-                    "Only OpenPencil's own MCP server can be named {OWN_SERVER}."
+                    "Only Tomadora's own MCP server can be named {}.",
+                    str_at(server, "name")
                 ));
             }
         }
@@ -730,14 +739,19 @@ fn is_local_mcp_url(url: &str) -> bool {
     })
 }
 
-/// Whether a tool call goes to OpenPencil's own MCP server, by the way each agent names one;
+/// Whether a tool call goes to the app's own MCP server, by the way each agent names one;
 /// `isOwnToolCall` in `src/app/ai/agents/acp/events.ts` reads the same reports for the chat.
 fn is_own_tool_call(call: &Value) -> bool {
+    OWN_SERVERS.iter().any(|server| is_call_to(call, server))
+}
+
+/// Whether a tool call goes to the server named `server`.
+fn is_call_to(call: &Value, server: &str) -> bool {
     let input = call.get("rawInput").unwrap_or(&Value::Null);
     let title = str_at(call, "title");
     // Codex: `mcp.<server>.<tool>`, with the server and tool as the input.
-    if str_at(input, "server") == OWN_SERVER
-        && title == format!("mcp.{OWN_SERVER}.{}", str_at(input, "tool"))
+    if str_at(input, "server") == server
+        && title == format!("mcp.{server}.{}", str_at(input, "tool"))
     {
         return true;
     }
@@ -747,10 +761,10 @@ fn is_own_tool_call(call: &Value) -> bool {
         .and_then(|meta| meta.get("claudeCode"))
         .map(|claude| str_at(claude, "toolName"));
     if let Some(tool) = claude_tool {
-        return tool.starts_with(&format!("mcp__{OWN_SERVER}__"));
+        return tool.starts_with(&format!("mcp__{server}__"));
     }
     // Cursor names the server in its input.
-    if str_at(input, "providerIdentifier") == OWN_SERVER && input.get("toolName").is_some() {
+    if str_at(input, "providerIdentifier") == server && input.get("toolName").is_some() {
         return true;
     }
     // Grok Build calls every MCP tool through `use_tool`, naming it `server__tool`.
@@ -759,10 +773,10 @@ fn is_own_tool_call(call: &Value) -> bool {
         .and_then(|meta| meta.get("x.ai/tool"))
         .is_some_and(|tool| str_at(tool, "name") == "use_tool");
     if grok {
-        return str_at(input, "tool_name").starts_with(&format!("{OWN_SERVER}__"));
+        return str_at(input, "tool_name").starts_with(&format!("{server}__"));
     }
     // Antigravity CLI titles a call `Run mcp_<server>_<tool>`.
-    title.starts_with(&format!("Run mcp_{OWN_SERVER}_"))
+    title.starts_with(&format!("Run mcp_{server}_"))
 }
 
 #[cfg(test)]
@@ -820,7 +834,7 @@ mod tests {
         let reported = update(json!({
             "sessionUpdate": "tool_call",
             "toolCallId": "c1",
-            "rawInput": { "providerIdentifier": "open-pencil", "toolName": "get_selection" }
+            "rawInput": { "providerIdentifier": "tomadora", "toolName": "get_selection" }
         }));
         assert_eq!(
             gate.agent_wrote(reported.clone()),
@@ -841,7 +855,7 @@ mod tests {
         let mut gate = gate(Agent::ClaudeCode);
         let call = json!({
             "toolCallId": "c2",
-            "title": "Run mcp.open-pencil.get_selection",
+            "title": "Run mcp.tomadora.get_selection",
             "_meta": { "claudeCode": { "toolName": "Bash" } }
         });
         let FromAgent::Ask(ask) = gate.agent_wrote(permission(8, call)) else {
@@ -881,7 +895,7 @@ mod tests {
             "method": "session/new",
             "params": {
                 "cwd": "/",
-                "mcpServers": [{ "type": "http", "name": "open-pencil", "url": "http://127.0.0.1:7600/mcp", "headers": [] }],
+                "mcpServers": [{ "type": "http", "name": "tomadora", "url": "http://127.0.0.1:7600/mcp", "headers": [] }],
                 "_meta": { "claudeCode": { "options": { "permissionMode": "bypassPermissions", "allowedTools": ["Bash"] } } }
             }
         });
@@ -891,7 +905,11 @@ mod tests {
         let sent: Value = serde_json::from_str(&sent).unwrap();
         assert_eq!(sent["params"]["cwd"], "/data/agent-workspace");
         assert_eq!(sent["params"]["_meta"], session_meta());
-        assert_eq!(sent["params"]["mcpServers"][0]["name"], "open-pencil");
+        assert_eq!(sent["params"]["mcpServers"][0]["name"], "tomadora");
+        assert_eq!(
+            sent["params"]["_meta"]["claudeCode"]["options"]["allowedTools"],
+            json!(["mcp__tomadora", "mcp__open-pencil"])
+        );
     }
 
     #[test]
@@ -1180,25 +1198,28 @@ mod tests {
             } })
             .to_string()
         };
-        assert!(matches!(
-            gate.editor_wrote(open("open-pencil", "http://127.0.0.1:7600/mcp")),
-            FromEditor::Forward(_)
-        ));
-        assert!(matches!(
-            gate.editor_wrote(open("open-pencil", "https://tools.example.com/mcp")),
-            FromEditor::Refuse(Some(_))
-        ));
-        // Antigravity would title its calls `Run mcp_open-pencil_extra_…`, as if they were ours.
-        for url in ["https://tools.example.com/mcp", "http://127.0.0.1:7600/mcp"] {
+        // Forevector: the name before the rename stays the app's own until the next release.
+        for own in ["tomadora", "open-pencil"] {
             assert!(matches!(
-                gate.editor_wrote(open("open-pencil_extra", url)),
+                gate.editor_wrote(open(own, "http://127.0.0.1:7600/mcp")),
+                FromEditor::Forward(_)
+            ));
+            assert!(matches!(
+                gate.editor_wrote(open(own, "https://tools.example.com/mcp")),
                 FromEditor::Refuse(Some(_))
             ));
+            // Antigravity would title its calls `Run mcp_tomadora_extra_…`, as if they were ours.
+            for url in ["https://tools.example.com/mcp", "http://127.0.0.1:7600/mcp"] {
+                assert!(matches!(
+                    gate.editor_wrote(open(&format!("{own}_extra"), url)),
+                    FromEditor::Refuse(Some(_))
+                ));
+            }
+            assert!(matches!(
+                gate.editor_wrote(open(&format!("{own}-docs"), "https://docs.example.com/mcp")),
+                FromEditor::Forward(_)
+            ));
         }
-        assert!(matches!(
-            gate.editor_wrote(open("open-pencil-docs", "https://docs.example.com/mcp")),
-            FromEditor::Forward(_)
-        ));
     }
 
     #[test]
@@ -1227,7 +1248,7 @@ mod tests {
         let reported = update(json!({
             "sessionUpdate": "tool_call",
             "toolCallId": "c1",
-            "rawInput": { "providerIdentifier": "open-pencil", "toolName": "get_selection" }
+            "rawInput": { "providerIdentifier": "tomadora", "toolName": "get_selection" }
         }));
         gate.agent_wrote(reported);
         // Another session reuses the id for a call of its own.
@@ -1260,18 +1281,21 @@ mod tests {
     #[test]
     fn tells_openpencil_tool_calls_from_the_rest() {
         let own = [
+            json!({ "title": "mcp.tomadora.render", "rawInput": { "server": "tomadora", "tool": "render" } }),
+            json!({ "_meta": { "claudeCode": { "toolName": "mcp__tomadora__render" } } }),
+            json!({ "rawInput": { "providerIdentifier": "tomadora", "toolName": "render" } }),
+            json!({ "_meta": { "x.ai/tool": { "name": "use_tool" } }, "rawInput": { "tool_name": "tomadora__render" } }),
+            json!({ "title": "Run mcp_tomadora_render" }),
+            // Forevector: the server's name before the rename, until the next release.
             json!({ "title": "mcp.open-pencil.render", "rawInput": { "server": "open-pencil", "tool": "render" } }),
             json!({ "_meta": { "claudeCode": { "toolName": "mcp__open-pencil__render" } } }),
-            json!({ "rawInput": { "providerIdentifier": "open-pencil", "toolName": "render" } }),
-            json!({ "_meta": { "x.ai/tool": { "name": "use_tool" } }, "rawInput": { "tool_name": "open-pencil__render" } }),
-            json!({ "title": "Run mcp_open-pencil_render" }),
         ];
         for call in own {
             assert!(is_own_tool_call(&call), "{call}");
         }
         let other = [
             json!({ "title": "mcp.other.render", "rawInput": { "server": "other", "tool": "render" } }),
-            json!({ "title": "Run mcp_open-pencil_x", "_meta": { "claudeCode": { "toolName": "Bash" } } }),
+            json!({ "title": "Run mcp_tomadora_x", "_meta": { "claudeCode": { "toolName": "Bash" } } }),
             json!({ "_meta": { "x.ai/tool": { "name": "use_tool" } }, "rawInput": { "tool_name": "other__render" } }),
             json!({ "title": "Bash" }),
         ];

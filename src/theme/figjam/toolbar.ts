@@ -2,8 +2,11 @@ import { focusStyles } from '@open-pencil/theme'
 
 const figJamToolbarTheme = {
   slots: {
-    bar: 'flex h-10 max-w-[calc(100vw-1rem)] items-center gap-0.5 overflow-x-auto px-1',
-    divider: 'mx-1 h-6 w-px shrink-0 bg-border',
+    // Forevector: spaced as Aura's floating selection bar (aura-shell
+    // `components/ui/tasks-selection-bar.css`): padded 6, controls 4 apart, and a divider 1px by 16
+    // with 4 either side in the line colour. Its 32px controls keep the editor's size.
+    bar: 'flex max-w-[calc(100vw-1rem)] items-center gap-1 overflow-x-auto p-1.5',
+    divider: 'mx-1 h-4 w-px shrink-0 bg-border',
     trigger: [
       'flex h-8 shrink-0 cursor-pointer items-center gap-0.5 rounded-md px-1.5 text-muted hover:bg-hover hover:text-surface data-[state=open]:bg-hover data-[state=open]:text-surface',
       focusStyles.ring

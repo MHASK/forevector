@@ -69,7 +69,8 @@ beforeEach(() => {
         )
         return Response.json({ ok: true })
       }
-      if (url.pathname === '/.well-known/openpencil')
+      // Forevector: Tomadora's names.
+      if (url.pathname === '/.well-known/tomadora')
         return Response.json(cloudDiscoveryFixture(ORIGIN))
       const answer = answers[url.pathname]
       if (!answer) return new Response(null, { status: 404 })

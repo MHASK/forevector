@@ -26,7 +26,8 @@ const { dailyPing, usageStats, unofficialBuild, disabledByEnvironment } = useSha
       v-else-if="disabledByEnvironment"
       :heading="diagnostics.sharingDisabledByEnvironment"
     />
-    <SettingsGroup>
+    <!-- Forevector: nothing is sent until our own server takes stats, so nothing asks yet. -->
+    <SettingsGroup v-if="!unofficialBuild">
       <SettingsRow
         :label="diagnostics.sharingPing"
         :description="diagnostics.sharingPingDescription"
@@ -40,6 +41,7 @@ const { dailyPing, usageStats, unofficialBuild, disabledByEnvironment } = useSha
         <AppSwitch v-model="usageStats" :label="diagnostics.sharingUsageStats" />
       </SettingsRow>
     </SettingsGroup>
-    <p class="text-2xs text-muted">{{ diagnostics.sharingLocalData }}</p>
+    <!-- Forevector: a help line under the rows, as Aura's (12px on 18px, 16px clear). -->
+    <p class="mt-4 text-xs leading-4.5 text-muted">{{ diagnostics.sharingLocalData }}</p>
   </SettingsSection>
 </template>

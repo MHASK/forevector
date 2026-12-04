@@ -22,6 +22,7 @@ import {
   wrapEachParent,
   wrapSelectionInContainer as wrapSelectionInContainerImpl
 } from './structure/container-wrap'
+import { resizeToFit, resizesToFit } from './structure/fit'
 import { flattenSelected as flattenSelectedImpl } from './structure/flatten'
 import { canUngroupNode, ungroupSelected as ungroupImpl } from './structure/group/ungroup'
 import { createLayerTypeActions } from './structure/layer-type'
@@ -244,6 +245,9 @@ export function createStructureActions(ctx: EditorContext) {
     canUngroup,
     flattenSelected,
     outlineStrokeSelected,
+    // Forevector: Resize to fit for frames and groups.
+    resizeToFit: (nodes: readonly SceneNode[]) => resizeToFit(ctx, nodes),
+    canResizeToFit: (nodes: readonly SceneNode[]) => nodes.some((node) => resizesToFit(ctx, node)),
     ...stateActions,
     moveToPage,
     previewRenameSelected,

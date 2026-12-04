@@ -57,6 +57,7 @@ export function provideToolbar(ctx: ToolbarContext) {
 
 export function useToolbar(): ToolbarContext {
   const ctx = inject(TOOLBAR_KEY)
-  if (!ctx) throw new Error('[open-pencil] useToolbar() called outside <ToolbarRoot>')
+  // Forevector: messages carry the rebranded prefix.
+  if (!ctx) throw new Error('[tomadora] useToolbar() called outside <ToolbarRoot>')
   return ctx
 }

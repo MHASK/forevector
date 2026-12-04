@@ -4,6 +4,7 @@ import { createComponentAuthoringActions } from './components/authoring'
 import { createBehaviourActions } from './components/behaviours'
 import { becomesComponent, componentWrapProps } from './components/create'
 import { createComponentFocusActions } from './components/focus'
+import { createInstanceEditActions } from './components/instance-edits'
 import { createComponentInstanceActions } from './components/instances'
 import { createComponentPropertyActions } from './components/properties'
 import { createSlotActions } from './components/slots'
@@ -90,6 +91,8 @@ export function createComponentActions(ctx: EditorContext) {
     ...createSlotActions(ctx),
     ...createComponentAuthoringActions(ctx),
     ...createSlotAuthoringActions(ctx),
-    ...createBehaviourActions(ctx, variantActions)
+    ...createBehaviourActions(ctx, variantActions),
+    // Forevector: Reset, Push changes, Swap instance, Create multiple components, descriptions.
+    ...createInstanceEditActions(ctx)
   }
 }

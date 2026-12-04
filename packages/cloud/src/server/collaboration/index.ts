@@ -14,6 +14,8 @@ export {
   type PeerSignalingHubOptions,
   type SignalingCredentialCheck
 } from './signal/hub'
+// Forevector: room passes, which show a peer's role in a peer-to-peer room.
+export { roomPassKey, signRoomPass, ROOM_PASS_ALGORITHM, ROOM_PASS_TYPE } from './pass'
 export {
   createCollaborationTicketService,
   signCollaborationTicket,

@@ -61,7 +61,8 @@ function setJoin(value: string) {
         </template>
       </SegmentedControl>
     </PanelFieldGroup>
-    <PanelFieldGroup :label="panels.strokeMiterLimit">
+    <!-- Forevector: the miter limit only for a miter join, the one join it shapes. -->
+    <PanelFieldGroup v-if="join === 'MITER'" :label="panels.strokeMiterLimit">
       <NumberField
         :model-value="miterLimit"
         :min="1"

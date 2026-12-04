@@ -18,7 +18,7 @@ export const PHOTO_SERVICES: readonly {
     id: 'unsplash',
     name: 'Unsplash',
     keyURL: 'https://unsplash.com/oauth/applications',
-    siteURL: 'https://unsplash.com/?utm_source=openpencil&utm_medium=referral'
+    siteURL: 'https://unsplash.com/?utm_source=tomadora&utm_medium=referral'
   },
   {
     id: 'pexels',

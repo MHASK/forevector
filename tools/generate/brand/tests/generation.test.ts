@@ -26,12 +26,17 @@ describe('brand generation', () => {
     expect(icoSizes(file('favicon.ico')).sort((a, b) => a - b)).toEqual([16, 32, 48])
   })
 
-  // Forevector: the mark is the Tomadora dino on a cream badge (assets/brand/mark.svg), whose hat
-  // breaks out above the badge; monochrome keeps only the badge.
+  // Forevector: the mark is the Tomadora dino rising from the bottom of a cream squircle
+  // (assets/brand/mark.svg); monochrome keeps only the squircle.
   test('keeps monochrome to the badge and renders the micro master at 16px', async () => {
-    const mono = await sharp(file('brand/mark-mono.svg')).resize(256, 256).ensureAlpha().raw().toBuffer()
+    const mono = await sharp(file('brand/mark-mono.svg'))
+      .resize(256, 256)
+      .ensureAlpha()
+      .raw()
+      .toBuffer()
     expect(mono[(150 * 256 + 128) * 4 + 3]).toBe(255)
-    expect(mono[(40 * 256 + 60) * 4 + 3]).toBe(0)
+    expect(mono[(40 * 256 + 60) * 4 + 3]).toBe(255)
+    expect(mono[(2 * 256 + 2) * 4 + 3]).toBe(0)
     const micro = await sharp(file('brand/mark-micro.svg')).ensureAlpha().raw().toBuffer()
     expect(micro[(9 * 16 + 8) * 4 + 3]).toBe(255)
     expect(micro[0 * 4 + 3]).toBe(0)
@@ -39,21 +44,30 @@ describe('brand generation', () => {
   })
 
   test('draws the dino over the badge in both themes and sizes', async () => {
-    for (const name of ['mark', 'mark-micro']) {
+    // A point on the snout and one on the hat, in each master's own crop.
+    const art = {
+      mark: { snout: [183, 163], hat: [53, 63] },
+      'mark-micro': { snout: [190, 169], hat: [42, 54] }
+    } as const
+    for (const name of ['mark', 'mark-micro'] as const) {
       for (const suffix of ['', '-dark']) {
         const pixels = await sharp(file(`brand/${name}${suffix}.svg`), { density: 1152 })
           .resize(256, 256)
           .ensureAlpha()
           .raw()
           .toBuffer()
-        const badge = suffix ? [243, 214, 180, 255] : [252, 233, 208, 255]
-        const at = (x: number, y: number) => [...pixels.subarray((y * 256 + x) * 4, (y * 256 + x) * 4 + 4)]
-        expect(at(160, 76)).toEqual(badge)
-        expect(at(192, 98)).toEqual(badge)
-        // The face, and the hat above the badge.
-        expect(at(150, 140)).toEqual([242, 90, 60, 255])
-        expect(at(60, 40)[3]).toBeGreaterThan(240)
-        expect(at(250, 5)[3]).toBe(0)
+        const badge = suffix ? [245, 223, 195, 255] : [255, 241, 222, 255]
+        const at = (x: number, y: number) => [
+          ...pixels.subarray((y * 256 + x) * 4, (y * 256 + x) * 4 + 4)
+        ]
+        expect(at(220, 30)).toEqual(badge)
+        const [sx, sy] = art[name].snout
+        const [hx, hy] = art[name].hat
+        expect(at(sx, sy)).toEqual([242, 90, 60, 255])
+        expect(at(hx, hy).slice(0, 3)).toEqual([242, expect.any(Number), 60])
+        // The squircle's corner stays clear, and the dino runs off its bottom edge.
+        expect(at(2, 2)[3]).toBe(0)
+        expect(at(128, 255)).not.toEqual(badge)
       }
     }
   })
@@ -86,7 +100,7 @@ describe('brand generation', () => {
     }
   })
 
-  test('shares the red-orange rounded tile across profile and any-purpose PWA assets', async () => {
+  test('shares the cream badge across profile and any-purpose PWA assets', async () => {
     for (const [name, size] of [
       ['brand/app-icon-1024.png', 1024],
       ['brand/favicon-96x96.png', 96],
@@ -99,18 +113,20 @@ describe('brand generation', () => {
         .toBuffer({ resolveWithObject: true })
       expect([info.width, info.height]).toEqual([size, size])
       expect(data[3]).toBe(0)
-      // No desktop-style inset: the tile reaches the midpoint of each edge.
+      // No desktop-style inset: the badge reaches the midpoint of each side edge and the top; the
+      // dino stands on the bottom one.
       for (const [x, y] of [
         [size / 2, 0],
         [0, size / 2],
-        [size - 1, size / 2],
-        [size / 2, size - 1]
+        [size - 1, size / 2]
       ]) {
         const edge = (y * size + x) * 4
-        expect([...data.subarray(edge, edge + 4)]).toEqual([241, 90, 59, 255])
+        expect([...data.subarray(edge, edge + 4)]).toEqual([255, 241, 222, 255])
       }
+      const bottom = ((size - 1) * size + size / 2) * 4
+      expect([...data.subarray(bottom, bottom + 4)]).not.toEqual([255, 241, 222, 255])
       const offset = (Math.round((size * 80) / 1024) * size + size / 2) * 4
-      expect([...data.subarray(offset, offset + 4)]).toEqual([241, 90, 59, 255])
+      expect([...data.subarray(offset, offset + 4)]).toEqual([255, 241, 222, 255])
     }
     const svg = await sharp(file('brand/app-icon.svg')).ensureAlpha().raw().toBuffer()
     const png = await sharp(file('brand/app-icon-1024.png')).ensureAlpha().raw().toBuffer()

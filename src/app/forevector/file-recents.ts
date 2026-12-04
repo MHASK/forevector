@@ -5,17 +5,18 @@
  * browser asks again for access when the file is opened from the list.
  */
 import { useLocalStorage } from '@vueuse/core'
-import type { DBSchema } from 'idb'
 import { computed, watch } from 'vue'
 
 import type { DocumentKind } from '@open-pencil/scene-graph'
 
+import { rememberFileIdentity } from '@/app/document/identity'
+import { fileHandleDatabase, fileHandleKey, fileHandleOf } from '@/app/forevector/file-handle-ids'
 import { handleAccess } from '@/app/forevector/handle-access'
 import { openDesignFile } from '@/app/shell/menu/files'
-import { connectAppDatabase, defineAppDatabase } from '@/app/storage/idb'
 import { activeTab } from '@/app/tabs'
 
 export interface RecentFileHandle {
+  /** The file's key everywhere, `file:<uuid>` (`file-handle-ids.ts`). */
   id: string
   /** The document's name, as its tab shows it. */
   name: string
@@ -32,33 +33,9 @@ export const recentFileHandles = useLocalStorage<RecentFileHandle[]>(
   []
 )
 
-interface HandleDatabase extends DBSchema {
-  handles: { key: string; value: FileSystemFileHandle }
-}
-
-const handles = connectAppDatabase(
-  defineAppDatabase<HandleDatabase>({
-    name: 'forevector-file-handles',
-    version: 1,
-    callbacks: {
-      upgrade(database) {
-        if (!database.objectStoreNames.contains('handles')) database.createObjectStore('handles')
-      }
-    }
-  })
-)
-
-/** The id a file is kept under: the one it had before, or a new one. */
-async function handleId(file: FileSystemFileHandle): Promise<string> {
-  const database = await handles.open()
-  for (const key of await database.getAllKeys('handles')) {
-    const kept = await database.get('handles', key)
-    if (kept && (await kept.isSameEntry(file))) return key
-  }
-  const id = `file:${crypto.randomUUID()}`
-  await database.put('handles', file, id)
-  return id
-}
+// Forevector: the handles and their keys moved to `file-handle-ids.ts`, which the editor's
+// document identity shares, so a task or branch made in the editor names the file as Home does.
+const handles = fileHandleDatabase
 
 /** Lists one at a time, so a file listed twice at once is found the second time. */
 let listing: Promise<unknown> = Promise.resolve()
@@ -77,7 +54,8 @@ async function listFile(
   file: FileSystemFileHandle,
   document: { name: string; kind?: DocumentKind }
 ): Promise<void> {
-  const id = await handleId(file)
+  const id = await fileHandleKey(file)
+  rememberFileIdentity(file, id)
   const entry: RecentFileHandle = { id, viewedAt: new Date().toISOString(), ...document }
   const listed = [entry, ...recentFileHandles.value.filter((kept) => kept.id !== id)]
   recentFileHandles.value = listed.slice(0, LIMIT)
@@ -96,10 +74,12 @@ export async function forgetFileHandle(id: string): Promise<void> {
  * wants it; run it from the click, as the browser asks only then.
  */
 export async function openRecentFileHandle(entry: RecentFileHandle): Promise<void> {
-  const file = await (await handles.open()).get('handles', entry.id)
+  // A file in private storage is found again by its path there (`file-handle-ids.ts`).
+  const file = await fileHandleOf(entry.id)
   if (!file) throw new Error('This file is no longer known here. Open it again.')
-  if (!(await handleAccess(file)))
-    throw new Error('Tomadora needs access to this file to open it.')
+  // Its tab goes by the key Home lists it under from the start, as tasks name it.
+  rememberFileIdentity(file, entry.id)
+  if (!(await handleAccess(file))) throw new Error('Tomadora needs access to this file to open it.')
   await openDesignFile(await file.getFile(), file)
 }
 

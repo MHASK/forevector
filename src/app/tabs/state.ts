@@ -83,11 +83,25 @@ export function getTabsSnapshot(): Tab[] {
   return [...tabsRef.value]
 }
 
-export function createTab(store?: EditorStore, initialGraph?: SceneGraph): Tab {
+/**
+ * Forevector: how a tab opens. An agent opens files behind the tab in front (`activate: false`),
+ * so the person keeps working where they are; such a tab has no canvas until it is shown.
+ */
+export interface TabOpenOptions {
+  /** Brings the tab to the front, as by default; false opens it behind the tab in front. */
+  activate?: boolean
+}
+
+export function createTab(
+  store?: EditorStore,
+  initialGraph?: SceneGraph,
+  { activate = true }: TabOpenOptions = {}
+): Tab {
   const s = store ?? createEditorStore(initialGraph)
   const tab: Tab = { id: generateTabId(), store: s, kind: 'document' }
   tabsRef.value = [...tabsRef.value, tab]
-  activateTab(tab)
+  // Forevector: a tab opened behind leaves the tab in front, and the active editor, as they are.
+  if (activate) activateTab(tab)
   return tab
 }
 
@@ -115,10 +129,12 @@ export function createDocumentTab(kind: DocumentKind): Tab {
  */
 export async function createDocumentTabWith(
   kind: DocumentKind,
-  prepare: (tab: Tab) => Promise<void>
+  prepare: (tab: Tab) => Promise<void>,
+  options: TabOpenOptions = {}
 ): Promise<Tab> {
-  const picker = newFileTabInFront()
-  const tab = openEmptyDocumentTab(kind)
+  // Forevector: a document opened behind is not the one picked in the New file tab in front.
+  const picker = options.activate === false ? undefined : newFileTabInFront()
+  const tab = openEmptyDocumentTab(kind, options)
   try {
     await prepare(tab)
   } catch (error) {
@@ -138,8 +154,8 @@ function newFileTabInFront(): Tab | undefined {
   return activeTab.value?.kind === 'new-file' ? activeTab.value : undefined
 }
 
-function openEmptyDocumentTab(kind: DocumentKind): Tab {
-  const tab = createTab(undefined, emptyDocumentGraph(kind))
+function openEmptyDocumentTab(kind: DocumentKind, options: TabOpenOptions = {}): Tab {
+  const tab = createTab(undefined, emptyDocumentGraph(kind), options)
   // A deck opens on its first slide, fitted as an opened file is once its canvas has a size.
   if (tab.store.state.focusedSlideId !== null) {
     void tab.store.canvasReady.then(() => fitPageToViewport(tab.store))

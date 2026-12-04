@@ -10,7 +10,8 @@ import { repoPath } from '@open-pencil/test-support/paths'
 // deploy/cloudflare template in deploy/generated, with a TOML for these services, as a
 // self-hosted deployment would be.
 const deployDirectory = cloudDeployPath()
-const compose = composeCommand(`openpencil-cloud-workers-e2e-${process.pid}`, 'compose.yml')
+// Forevector: Tomadora's names.
+const compose = composeCommand(`tomadora-cloud-workers-e2e-${process.pid}`, 'compose.yml')
 const portOffset = process.pid % 1_000
 const workerPort = 23_000 + portOffset
 const databaseURL = `postgresql://openpencil:openpencil-development-password@127.0.0.1:${20_000 + portOffset}/openpencil`
@@ -29,7 +30,7 @@ const environment = {
   ...secrets,
   DATABASE_URL: databaseURL,
   CLOUD_WORKER_URL: `http://127.0.0.1:${workerPort}`,
-  OPENPENCIL_CLOUD_CONFIG: cloudDeployPath('generated/openpencil-cloud.toml'),
+  TOMADORA_CLOUD_CONFIG: cloudDeployPath('generated/tomadora-cloud.toml'),
   CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE: databaseURL
 }
 
@@ -89,7 +90,7 @@ try {
   for (const file of ['wrangler.jsonc', 'worker.ts']) {
     await copyFile(cloudDeployPath('cloudflare', file), cloudDeployPath('generated', file))
   }
-  await writeFile(environment.OPENPENCIL_CLOUD_CONFIG, config)
+  await writeFile(environment.TOMADORA_CLOUD_CONFIG, config)
   await run([...compose, 'up', '-d', '--wait', 'postgres', 'seaweedfs'])
   await run([...compose, 'run', '--rm', 'seaweedfs-init'])
   await run(['bun', cloudPackagePath('src/runtime/node/migrate.ts')], cloudPackagePath())

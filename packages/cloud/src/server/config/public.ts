@@ -66,7 +66,9 @@ export function cloudDiscoveryFromConfig(config: CloudServerConfig): CloudDiscov
       collaboration: true,
       embedding: config.embeddingEnabled,
       apps: config.oauthEnabled,
-      agents: config.agentPairing
+      agents: config.agentPairing,
+      // Forevector: whether team files are stored here or only on members' devices.
+      teamFileStorage: config.teamFileStorage
     },
     listing: config.listingMinimumEditorVersion
       ? { minimumEditorVersion: config.listingMinimumEditorVersion }

@@ -4,6 +4,7 @@ import type { CollabRoomConnection } from '@open-pencil/collab'
 
 import { createCanvasJSXPreview } from '@/app/ai/preview/canvas'
 import type { EditorStore } from '@/app/editor/active-store'
+import { receiveRoomAgentData } from '@/app/forevector/teammates/room-agent/link'
 import { onAgentPreview, type AgentPreviewEvent } from '@/app/presence/preview-stream'
 
 /** Bounds on what a peer can send, so a broken or hostile one cannot flood the preview. */
@@ -135,6 +136,8 @@ export function shareAgentPreviews(
   let disposed = false
   receive((data, peerId) => {
     if (disposed) return
+    // Forevector: shared agent sessions travel on this channel too (`forevector/teammates/room-agent`).
+    if (receiveRoomAgentData(store, data, peerId)) return
     const event = decodeAgentPreview(data)
     if (event) router.receive(event, peerId)
   })

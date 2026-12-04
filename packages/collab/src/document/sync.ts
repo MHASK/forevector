@@ -190,8 +190,10 @@ export function bindDocumentSync({
 
   function send() {
     // A joining tab's own document is not the room's until it follows the room.
-    if (receiving || editor.isReadOnly() || !holdsRoomRoot()) return
-    write()
+    if (receiving || !holdsRoomRoot()) return
+    if (!editor.isReadOnly()) write()
+    // Forevector: a peer who may comment but not edit sends its comment threads alone.
+    else if (syncsComments && editor.canComment?.()) writeComments()
   }
 
   function write() {
@@ -206,6 +208,15 @@ export function bindDocumentSync({
       if (next.kind !== sent.kind) data.settings.set(KIND_KEY, next.kind)
     })
     sent = structuredClone(next)
+  }
+
+  /** Forevector: writes the comment threads that changed, and counts nothing else as sent. */
+  function writeComments() {
+    const next = readDocumentData(editor)
+    ydoc.transact(() => {
+      writeChanges(data.threads, next.threads, sent.threads, { nested: BY_REPLY })
+    })
+    sent = { ...sent, threads: structuredClone(next.threads) }
   }
 
   /** Whether this tab shows the room's document, so its document node is the room's. */

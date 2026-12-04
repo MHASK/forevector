@@ -80,6 +80,9 @@ export function newLayerDefaults(
         height: SHAPE_WITH_TEXT_SIZE,
         shapeWithTextType: 'SQUARE'
       }
+    // Forevector: a slice draws nothing and exports, as Figma's PNG at 1x.
+    case 'SLICE':
+      return { fills: [], exportSettings: [{ scale: 1, format: 'png' }] }
     default:
       return {}
   }

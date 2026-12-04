@@ -58,6 +58,10 @@ const description = computed(() => {
   if (invitation.kind === 'workspace') {
     return t.value.invitationWorkspaceDescription({ host: invitation.host })
   }
+  // Forevector: an invitation to comment says so.
+  if (invitation.permission === 'comment') {
+    return t.value.invitationCommentDescription({ host: invitation.host })
+  }
   return invitation.permission === 'edit'
     ? t.value.invitationEditDescription({ host: invitation.host })
     : t.value.invitationViewDescription({ host: invitation.host })
@@ -74,7 +78,11 @@ const target = computed(() => {
     ? { name: invitation.workspaceName, access: roles.value[invitation.role] }
     : {
         name: invitation.documentName,
-        access: invitation.permission === 'edit' ? t.value.canEdit : t.value.canView
+        access: {
+          edit: t.value.canEdit,
+          comment: t.value.commentOnly,
+          view: t.value.canView
+        }[invitation.permission]
       }
 })
 </script>

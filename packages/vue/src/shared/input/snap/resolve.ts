@@ -6,7 +6,7 @@ import type { SceneNode } from '@open-pencil/scene-graph'
 import { getAxisAlignedWorldBounds, getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
 import Matrix from '@open-pencil/scene-graph/matrix'
 import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
-import { computeSnap, type SnapGuide } from '@open-pencil/scene-graph/snap'
+import { computeSnap, type SnapGuide, type SnapOptions } from '@open-pencil/scene-graph/snap'
 import { maxOf, minOf } from '@open-pencil/std/arrays'
 
 export interface PixelSnapResult {
@@ -55,7 +55,8 @@ export interface ObjectPixelSnapResult {
 function deduplicateGuides(guides: SnapGuide[]): SnapGuide[] {
   const merged = new Map<string, SnapGuide>()
   for (const guide of guides) {
-    const key = `${guide.axis}:${guide.position}`
+    // Forevector: equal-spacing markers are their own guide, one per axis, never merged with a line.
+    const key = guide.spacing ? `spacing:${guide.axis}` : `${guide.axis}:${guide.position}`
     const current = merged.get(key)
     if (!current) merged.set(key, { ...guide })
     else {
@@ -116,7 +117,9 @@ export function resolveObjectPixelSnap(
   targets: SceneNode[],
   editor: Editor,
   explicitTargets: ExplicitSnapTarget[] = [],
-  geometryTargets: GeometrySnapTarget[] = []
+  geometryTargets: GeometrySnapTarget[] = [],
+  // Forevector: a move also snaps to equal spacing (`computeSnap`'s `spacing`).
+  options: SnapOptions = {}
 ): ObjectPixelSnapResult {
   const threshold = snappingThreshold(editor)
   const xAnchors = [
@@ -142,7 +145,7 @@ export function resolveObjectPixelSnap(
     threshold
   )
   const objectSnap = editor.state.snappingPreferences.objects
-    ? computeSnap(movingIds, movingBounds, targets, threshold)
+    ? computeSnap(movingIds, movingBounds, targets, threshold, options)
     : { dx: 0, dy: 0, guides: [] }
   const pixelSnap = editor.state.snappingPreferences.pixelGrid
     ? computePixelGridSnap(movingBounds, resolveEditorProfile(editor.state).snapGrid)

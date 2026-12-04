@@ -7,7 +7,7 @@ import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
 import { clipsChildren, isLayerContainer } from '@open-pencil/scene-graph/node-defaults'
 
 import { nodeOrientationMatrix, projectedNode } from '#core/geometry'
-import { drawnLayerBlurReach, mapVisualBounds } from '#core/geometry/render-bounds'
+import { drawnLayerReadReach, mapVisualBounds } from '#core/geometry/render-bounds'
 import { fontManager } from '#core/text/font/manager'
 
 import { needsIsolatedBlendLayer } from './blend/modes'
@@ -16,6 +16,7 @@ import { beginLayerBlur, blurredContent, endLayerBlur, layerBlurFilter } from '.
 import { renderBooleanOperation } from './boolean'
 import { renderLeafWithEffects } from './effects'
 import { drawVectorMultiStyleFills, paintFills } from './fills/paint'
+import { beginLayerEffects, endLayerEffects, hasLayerEffects } from './layer-effects'
 import {
   animatedNode,
   applyLayerMotion,
@@ -149,6 +150,10 @@ function isCulled(
           maxX: absX + own.maxX,
           maxY: absY + own.maxY
         }
+  // Forevector: a layer too small to show, every layer inside it with it.
+  const smallest = r.minDrawnExtent
+  if (smallest > 0 && bounds.maxX - bounds.minX < smallest && bounds.maxY - bounds.minY < smallest)
+    return true
   const vp = r.worldViewport
   return (
     bounds.minX > vp.x + vp.w ||
@@ -373,7 +378,7 @@ function nodeLayerBounds(
   if (!r.boundEffectLayersToViewport) {
     return r.ck.LTRBRect(subtree.minX, subtree.minY, subtree.maxX, subtree.maxY)
   }
-  const viewport = viewportLayerBounds(r, world(), orientation, drawnLayerBlurReach(node))
+  const viewport = viewportLayerBounds(r, world(), orientation, drawnLayerReadReach(node))
   const bounds = viewport ? (intersectVisualBounds(viewport, subtree) ?? NOTHING) : subtree
   return r.ck.LTRBRect(bounds.minX, bounds.minY, bounds.maxX, bounds.maxY)
 }
@@ -441,7 +446,7 @@ export function renderNode(
     const needsNodeLayer = opacity < 1 || needsIsolatedBlendLayer(node.blendMode)
     const layerBlur = visibleLayerBlur(node)
     const layerBounds =
-      needsNodeLayer || layerBlur
+      needsNodeLayer || layerBlur || hasLayerEffects(node)
         ? nodeLayerBounds(
             r,
             graph,
@@ -451,6 +456,8 @@ export function renderNode(
           )
         : null
     const drawLayer = () => {
+      // Forevector: CSS-style filters and shader effects run on everything the layer draws.
+      const layerEffects = beginLayerEffects(r, canvas, node, overlays, layerBounds)
       if (layerBlur) {
         beginLayerBlur(r, canvas, graph, node, overlays, layerBlur, layerBounds)
       }
@@ -495,6 +502,7 @@ export function renderNode(
         if (layerBlur) {
           endLayerBlur(r, canvas)
         }
+        endLayerEffects(r, canvas, layerEffects)
       }
     }
     if (needsNodeLayer) {

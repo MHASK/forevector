@@ -4,6 +4,7 @@ import { computed, watch } from 'vue'
 import type { RulerTheme } from '@open-pencil/core/canvas'
 import { IS_BROWSER } from '@open-pencil/core/constants'
 import { parseColor } from '@open-pencil/scene-graph/color'
+import { useMessages } from '@open-pencil/vue/i18n'
 
 import { getActiveEditorStoreOrNull, useActiveEditorStoreRef } from '@/app/editor/active-store'
 import {
@@ -20,6 +21,8 @@ const prefersDark = usePreferredDark()
 /** The theme in effect. */
 export const resolvedAppTheme = computed(() => resolveAppTheme(theme.value, prefersDark.value))
 const accentPalette = useAccentPalette(() => resolvedAppTheme.value)
+/** Forevector: the canvas size label's Hug and Fill words follow the interface language. */
+const panels = useMessages('panels')
 
 function readRulerTheme(): RulerTheme | null {
   if (!IS_BROWSER || !('document' in globalThis)) return null
@@ -38,6 +41,10 @@ function updateCanvasTheme(): void {
   store.state.rulerTheme = readRulerTheme() ?? undefined
   store.state.theme = resolvedAppTheme.value
   store.state.selectionTheme = accentPalette.value.selection
+  store.state.sizingWords = {
+    hug: panels.value.sizingHugShort,
+    fill: panels.value.sizingFillShort
+  }
   store.requestRepaint()
 }
 
@@ -73,7 +80,7 @@ export function useAppTheme() {
   // Editors may mount after the theme was applied; push the canvas (ruler)
   // theme whenever the active editor changes so rulers always match.
   const activeStoreRef = useActiveEditorStoreRef()
-  watch([activeStoreRef, resolvedAppTheme, accentPalette], () => updateCanvasTheme(), {
+  watch([activeStoreRef, resolvedAppTheme, accentPalette, panels], () => updateCanvasTheme(), {
     flush: 'post'
   })
 

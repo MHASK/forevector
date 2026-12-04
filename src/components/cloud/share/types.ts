@@ -1,4 +1,5 @@
-export type SharePermission = 'edit' | 'view'
+/** Forevector: commenting too, between viewing and editing. */
+export type SharePermission = 'edit' | 'comment' | 'view'
 
 export type ShareMember = {
   id: string

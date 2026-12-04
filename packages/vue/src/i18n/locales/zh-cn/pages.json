@@ -7,5 +7,8 @@
   "goToPage": "转到页面…",
   "recentPage": "最近",
   "currentPage": "当前页面",
-  "pageNameLabel": "页面名称"
+  "pageNameLabel": "页面名称",
+  "duplicatePage": "创建副本",
+  "addDivider": "添加分隔线",
+  "copyOfPage": "{name} 副本"
 }

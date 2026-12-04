@@ -8,9 +8,12 @@
  *
  * --universal builds one app for Apple silicon and Intel; --skip-notarize and --allow-dirty are for
  * trying the build, and a published release takes neither.
+ *
+ * The app carries its MCP server, compiled for its architectures after the packages build
+ * (`mcp-server.ts`), so it starts one with nothing installed.
  */
 import { createHash } from 'node:crypto'
-import { createReadStream } from 'node:fs'
+import { createReadStream, existsSync } from 'node:fs'
 import { access, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { homedir, tmpdir } from 'node:os'
 import { basename, join } from 'node:path'
@@ -43,6 +46,13 @@ import {
   updaterFeed,
   type MacTarget
 } from './feed.ts'
+import { NOTICES_FILE } from './mcp-notices.ts'
+import {
+  MCP_SERVER_NAME,
+  mcpServerBuildCommand,
+  mcpServerBundleConfig,
+  serverArchitectures
+} from './mcp-server.ts'
 
 const { values: options } = parseArgs({
   options: {
@@ -59,10 +69,18 @@ if (options.publish && (options['skip-notarize'] || options['allow-dirty'])) {
 const NOTARY_TIMEOUT_MS = 60 * 60_000
 /**
  * The frontend as `bun run build` makes it, without its lint pass: lint is CI's check on changes,
- * not a step of making the app, and a release must not wait on it.
+ * not a step of making the app, and a release must not wait on it. The MCP server the app carries
+ * builds after the packages it bundles, and before Cargo copies it in (`mcp-server.ts`).
  */
-const FRONTEND_BUILD =
-  'bun run generate:icons --target desktop && bun run generate:tauri-menu && bun run build:packages && bunx vite build'
+function frontendBuild(mcpServer: string): string {
+  return [
+    'bun run generate:icons --target desktop',
+    'bun run generate:tauri-menu',
+    'bun run build:packages',
+    mcpServer,
+    'bunx vite build'
+  ].join(' && ')
+}
 const BUILD_TIMEOUT_MS = 90 * 60_000
 const UPLOAD_TIMEOUT_MS = 30 * 60_000
 
@@ -229,6 +247,7 @@ if (options.publish) {
 // Build ------------------------------------------------------------------------------------------
 
 const targetDir = process.env.CARGO_TARGET_DIR ?? join(root, 'target')
+const mcpServerDir = join(targetDir, 'tomadora-mcp', target)
 const bundleDir = join(targetDir, target, 'release', 'bundle')
 const app = join(bundleDir, 'macos', `${productName}.app`)
 const out = join(targetDir, 'forevector-release', version)
@@ -247,7 +266,10 @@ await run(
     '--bundles',
     'app,dmg',
     '--config',
-    JSON.stringify({ build: { beforeBuildCommand: FRONTEND_BUILD } })
+    JSON.stringify({
+      build: { beforeBuildCommand: frontendBuild(mcpServerBuildCommand(target, mcpServerDir)) },
+      ...mcpServerBundleConfig(mcpServerDir)
+    })
   ],
   {
     output: 'inherit',
@@ -264,6 +286,21 @@ await run('codesign', ['--verify', '--deep', '--strict', app])
 // A build without its feed would never update again, whatever later releases fix.
 const binary = await readFile(join(app, 'Contents', 'MacOS', productName))
 if (!binary.includes(feed)) throw new Error(`${productName}.app was built without ${feed}`)
+// The MCP server the app starts, signed as the app is, for every architecture the app runs on,
+// with the notices its licenses ask the app to carry (`mcp-notices.ts`).
+if (!existsSync(join(app, 'Contents', 'Resources', 'notices', NOTICES_FILE))) {
+  throw new Error(`${productName}.app was built without the MCP server's notices`)
+}
+const mcpServer = join(app, 'Contents', 'MacOS', MCP_SERVER_NAME)
+const architectures = (await run('lipo', ['-archs', mcpServer])).stdout.trim().split(/\s+/)
+for (const architecture of serverArchitectures(target)) {
+  if (!architectures.includes(architecture.startsWith('aarch64') ? 'arm64' : 'x86_64')) {
+    throw new Error(`${productName}.app carries no MCP server for ${architecture}`)
+  }
+}
+console.log(
+  `MCP server ${(await run(mcpServer, ['--version'])).stdout.trim()} (${architectures.join(', ')})`
+)
 
 // Notarize ---------------------------------------------------------------------------------------
 

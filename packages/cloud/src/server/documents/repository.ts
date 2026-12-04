@@ -55,18 +55,15 @@ export async function listDocuments(
   if (!access) return undefined
   const rows = await database
     .selectFrom('document')
-    .select([...SUMMARY_COLUMNS, 'createdBy'])
+    // Forevector: the summary names who made each file, which access also reads.
+    .select(SUMMARY_COLUMNS)
     .where('workspaceId', '=', workspaceId)
     .where('deletedAt', 'is', null)
     .where('disabledAt', 'is', null)
     .orderBy('updatedAt', 'desc')
     .execute()
-  const visible = rows.flatMap(({ createdBy, ...row }) =>
-    grantsAllow(documentGrantsFrom(factsFor(access, { ...row, createdBy })), {
-      document: ['read']
-    })
-      ? [row]
-      : []
+  const visible = rows.filter((row) =>
+    grantsAllow(documentGrantsFrom(factsFor(access, row)), { document: ['read'] })
   )
   const libraries = await newestLibraries(
     database,
@@ -126,6 +123,7 @@ export async function listSharedDocuments(
       // Forevector: as every document summary has them.
       'document.projectId',
       'document.libraryWorkspaceWide',
+      'document.createdBy as documentCreatedBy',
       'workspace.name as workspaceName',
       'documentGrant.permission',
       'documentGrant.createdAt as sharedAt',
@@ -161,16 +159,18 @@ export async function listSharedDocuments(
             .execute()
         ).map((user) => [user.id, user.name] as const)
   )
-  return rows.map(({ workspaceName, permission, sharedAt, createdBy, ...row }) => {
-    const sharedByName = names.get(createdBy)
-    return {
-      ...documentSummary(row),
-      workspaceName,
-      permission,
-      sharedBy: sharedByName === undefined ? null : { name: sharedByName },
-      sharedAt: sharedAt instanceof Date ? sharedAt.toISOString() : sharedAt
+  return rows.map(
+    ({ workspaceName, permission, sharedAt, createdBy, documentCreatedBy, ...row }) => {
+      const sharedByName = names.get(createdBy)
+      return {
+        ...documentSummary({ ...row, createdBy: documentCreatedBy }),
+        workspaceName,
+        permission,
+        sharedBy: sharedByName === undefined ? null : { name: sharedByName },
+        sharedAt: sharedAt instanceof Date ? sharedAt.toISOString() : sharedAt
+      }
     }
-  })
+  )
 }
 
 export async function findDocument(

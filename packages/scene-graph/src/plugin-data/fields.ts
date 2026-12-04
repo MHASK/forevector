@@ -9,8 +9,9 @@ import { clampExportScale } from '../export-scale'
 import { FIG_COMPRESSIONS } from '../fig-compression'
 import { iconSchema, iconTintSchema } from '../icons/schema'
 import { meshPaintSchema } from '../mesh/schema'
+import { gradientInterpolationRecordsSchema, layerFiltersRecordSchema } from '../paints/schema'
 import type { Rect } from '../primitives'
-import { shaderPaintSchema } from '../shaders/schema'
+import { shaderEffectsRecordSchema, shaderPaintSchema } from '../shaders/schema'
 import { specBlockSchema } from '../specs/schema'
 import { nodeStatusSchema, statusWorkflowSchema } from '../statuses/schema'
 import {
@@ -170,6 +171,22 @@ export const OPEN_PENCIL_PLUGIN_DATA = {
   /** Variable bindings by field path, including those Figma cannot store natively. */
   boundVariables: jsonPluginDataField('boundVariables', 'format', boundVariablesSchema),
   exportSettings: jsonPluginDataField('exportSettings', 'format', exportSettingsSchema),
+  /**
+   * Forevector: the author's stops and blend space of each fill or stroke gradient that blends in
+   * OKLab or OKLCH, whose Kiwi paint holds the sampled stops it draws with.
+   */
+  gradientInterpolation: jsonPluginDataField(
+    'gradientInterpolation',
+    'format',
+    gradientInterpolationRecordsSchema
+  ),
+  /**
+   * Forevector: a layer's CSS-style filters, which Kiwi has no field for, and the layer blur the
+   * record was written with in their place.
+   */
+  layerFilters: jsonPluginDataField('layerFilters', 'format', layerFiltersRecordSchema),
+  /** Forevector: a layer's shader effects, which Kiwi has no effect type for, at their places. */
+  shaderEffects: jsonPluginDataField('shaderEffects', 'format', shaderEffectsRecordSchema),
   /** The node-local rect a TEXT_PATH layout maps onto, which Kiwi has no field for. */
   textPathBox: jsonPluginDataField('textPathBox', 'format', textPathBoxSchema),
   /** The library asset a node was inserted from. */

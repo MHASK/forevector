@@ -34,6 +34,9 @@ export const NO_HOST_RESTRICTIONS: EditorRestrictions = {
 /** The tools a read-only document keeps, as Figma's toolbar shows while a version is viewed. */
 export const READ_ONLY_TOOLS: ReadonlySet<Tool> = new Set<Tool>(['SELECT', 'HAND'])
 
+/** Forevector: the tools a read-only document that may be commented on keeps. */
+export const COMMENT_ONLY_TOOLS: ReadonlySet<Tool> = new Set<Tool>(['SELECT', 'HAND', 'COMMENT'])
+
 /** What the document's kind decides: its tools and keys, its grids, and how deep a click goes. */
 type DocumentBehaviour = Pick<
   EditorProfile,
@@ -152,7 +155,8 @@ function commonTools(
 /** Narrows a profile by the host's restrictions; a restriction only ever takes away. */
 function restrict(profile: EditorProfile, restrictions: EditorRestrictions): EditorProfile {
   let tools = commonTools(profile.tools, restrictions.tools)
-  if (restrictions.readOnly) tools = commonTools(tools, READ_ONLY_TOOLS)
+  if (restrictions.readOnly)
+    tools = commonTools(tools, restrictions.comments ? COMMENT_ONLY_TOOLS : READ_ONLY_TOOLS)
   return {
     ...profile,
     edits: profile.edits && !restrictions.readOnly,

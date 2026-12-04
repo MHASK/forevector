@@ -12,6 +12,10 @@ const CLOUD_PLACES: ReadonlySet<HomeLocation['kind']> = new Set(['workspace', 's
 /** A Home location as the sidebar and the phone menu name it. */
 export type HomeLocationView =
   | { kind: 'recent'; id: 'recent' }
+  // Forevector: the Board, beside Home.
+  | { kind: 'board'; id: 'board' }
+  // Forevector: Home › Reviews.
+  | { kind: 'reviews'; id: 'reviews' }
   | { kind: 'drafts'; id: 'drafts' }
   | { kind: 'community'; id: 'community' }
   | { kind: 'resources'; id: 'resources' }
@@ -22,6 +26,8 @@ export type HomeLocationView =
 
 const VIEWS = {
   recent: { kind: 'recent', id: 'recent' },
+  board: { kind: 'board', id: 'board' },
+  reviews: { kind: 'reviews', id: 'reviews' },
   drafts: { kind: 'drafts', id: 'drafts' },
   community: { kind: 'community', id: 'community' },
   resources: { kind: 'resources', id: 'resources' },
@@ -61,6 +67,8 @@ export function useHomeLocations() {
     const first = workspaces.value.at(0)
     if (defaultsToWorkspace.value && first) return { kind: 'workspace', id: first.id }
     const chosen = homeLocation.value
+    // Forevector: the Board is gone from Home (user, 2026-12-04: "Reviews"); it opens Recent.
+    if (chosen.kind === 'board') return { kind: 'recent' }
     if (waitsForCloud.value) return chosen
     if ((chosen.kind === 'shared' || chosen.kind === 'trash') && !cloud.signedIn.value) {
       return { kind: 'recent' }

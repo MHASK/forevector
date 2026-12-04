@@ -55,3 +55,11 @@ path = [
 precedence = "override"
 SPDX-FileCopyrightText = "2014 - 2022 Knut Sveidqvist"
 SPDX-License-Identifier = "MIT"
+
+# Bun's own license notice, kept as Bun's release ships it, which the desktop app carries with the
+# MCP server it compiles with Bun (tools/release/release-packages/src/forevector/mcp-notices.ts).
+[[annotations]]
+path = "tools/release/release-packages/src/forevector/notices/**"
+precedence = "override"
+SPDX-FileCopyrightText = "Bun contributors <https://github.com/oven-sh/bun>"
+SPDX-License-Identifier = "MIT"

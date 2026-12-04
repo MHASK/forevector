@@ -6,7 +6,9 @@ import { agentReplyRun } from '@/app/ai/reply/run'
 import { runEditorTool, type ReplyCall } from '@/app/ai/tools/runner'
 import {
   agentFinished,
+  agentHandleOf,
   agentStarted,
+  agentViewOf,
   readAgentSession,
   touchedNodeIds,
   withSubagent,
@@ -14,12 +16,15 @@ import {
 } from '@/app/automation/agents'
 import { limitToSelection } from '@/app/automation/bridge/selection-scope'
 import type { AutomationTarget } from '@/app/automation/bridge/target'
+import { openAgentCall } from '@/app/forevector/teammates/agent-calls'
 import { useLibraryService } from '@/app/libraries'
+import type { AgentView } from '@/app/presence/agent-view'
 
 type FigmaFactory = (
   store: AutomationTarget['store'],
   pageId?: string,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  view?: AgentView
 ) => FigmaAPI
 
 export function createAutomationToolHandler(makeFigma: FigmaFactory) {
@@ -42,12 +47,28 @@ export function createAutomationToolHandler(makeFigma: FigmaFactory) {
     const read = readAgentSession((args as { agent?: unknown }).agent)
     const session = read && withSubagent(read)
     const reply = session ? agentStarted(target.store, session, target.pageId) : 0
-    const response = await runTool(target, toolName, toolArgs, session, signal)
+    // Forevector: the session's agent pages, selects, and scrolls in a view of its own.
+    const view = session ? (agentViewOf(target.store, session) ?? undefined) : undefined
+    // Forevector: frames other agents hold stay theirs, its edits carry its name, and what it
+    // edits it holds (`forevector/teammates/agent-calls.ts`).
+    const handle = session ? agentHandleOf(target.store, session) : null
+    const call = openAgentCall(target.store, handle, toolName, toolArgs)
+    let response: { result: unknown; edited: boolean }
+    try {
+      response = call.asComment
+        ? await runComment(target, toolName, call.args, signal, view)
+        : await runTool(target, toolName, call.args, session, signal, view, call.source)
+    } catch (error) {
+      call.finish({ edited: false, nodeIds: [] })
+      throw error
+    }
+    const nodeIds = touchedNodeIds(target.store, call.args, response.result)
+    call.finish({ edited: response.edited, nodeIds })
     if (session) {
       agentFinished(target.store, session, {
         reply,
-        pageId: target.pageId,
-        nodeIds: touchedNodeIds(target.store, toolArgs, response.result),
+        pageId: view?.pageId ?? target.pageId,
+        nodeIds,
         edited: response.edited
       })
     }
@@ -64,12 +85,32 @@ export function createAutomationToolHandler(makeFigma: FigmaFactory) {
     return run ? { run, toolCallId: session.call } : null
   }
 
+  /**
+   * Forevector: a comment by the agent of someone who may only comment, written into the
+   * document's comments as the Comment tool writes that person's, past the edit history a
+   * read-only tab refuses (`forevector/teammates/agent-calls.ts`).
+   */
+  async function runComment(
+    target: AutomationTarget,
+    toolName: string,
+    toolArgs: Record<string, unknown>,
+    signal?: AbortSignal,
+    view?: AgentView
+  ): Promise<{ result: unknown; edited: boolean }> {
+    const def = ALL_TOOLS.find((t) => t.name === toolName && isToolExposed(t, 'mcp'))
+    if (!def) throw new Error(`Unknown tool: ${toolName}`)
+    const figma = makeFigma(target.store, target.pageId, signal, view)
+    return { result: await def.execute(figma, toolArgs), edited: false }
+  }
+
   async function runTool(
     target: AutomationTarget,
     toolName: string,
     toolArgs: Record<string, unknown>,
     session: AgentSession | null,
-    signal?: AbortSignal
+    signal?: AbortSignal,
+    view?: AgentView,
+    source?: string
   ): Promise<{ result: unknown; edited: boolean }> {
     const def = ALL_TOOLS.find((t) => t.name === toolName && isToolExposed(t, 'mcp'))
     if (!def) throw new Error(`Unknown tool: ${toolName}`)
@@ -77,14 +118,17 @@ export function createAutomationToolHandler(makeFigma: FigmaFactory) {
     const libraryService = useLibraryService()
     libraryService.bindEditor(store)
     registerComponentCatalog(store.graph, libraryService)
-    const figma = makeFigma(store, target.pageId, signal)
+    const figma = makeFigma(store, target.pageId, signal, view)
     const result = await runEditorTool({
       store,
       figma,
       def,
       args: toolArgs,
       reply: replyOf(target, session),
-      signal
+      signal,
+      view,
+      // Forevector: its undo step carries its name, "Claude Code: render".
+      source
     })
     if (def.mutates) {
       store.requestRender()

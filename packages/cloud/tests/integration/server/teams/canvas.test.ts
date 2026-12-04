@@ -176,10 +176,11 @@ describe('canvas projects', () => {
       const { ticket } = await as(vic).sharing.collaborationTicket({
         params: { documentId: canvas.id }
       })
+      // Forevector: a workspace viewer views and comments, and never edits.
       expect(ticket).toMatchObject({
         documentId: canvas.id,
         roomId: expect.stringContaining(canvas.id),
-        permission: 'view'
+        permission: 'comment'
       })
       expect(await outcome(saveCanvas(context, vic, canvas.id, revision, 'vandal'))).toEqual(
         FORBIDDEN

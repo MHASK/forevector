@@ -10,6 +10,8 @@ export const COMMENTS_MENU_ID = 'view-comments'
 export const MINIMAP_MENU_ID = 'view-minimap'
 export const RULERS_MENU_ID = 'view-rulers'
 export const PIXEL_GRID_MENU_ID = 'view-pixel-grid'
+// Forevector: View → Layout guides.
+export const LAYOUT_GUIDES_MENU_ID = 'view-layout-guides'
 
 const SNAPPING_MENU_IDS = {
   geometry: 'snap-geometry',
@@ -41,17 +43,20 @@ export async function syncNativeDesignIssuesMenu(showOnCanvas: boolean): Promise
 export async function syncNativeCanvasViewMenu(view: {
   rulers: boolean
   pixelGrid: boolean
+  layoutGuides: boolean
 }): Promise<void> {
   if (!isTauri()) return
   await Promise.all([
     invoke('set_native_menu_checked', { id: RULERS_MENU_ID, checked: view.rulers }),
-    invoke('set_native_menu_checked', { id: PIXEL_GRID_MENU_ID, checked: view.pixelGrid })
+    invoke('set_native_menu_checked', { id: PIXEL_GRID_MENU_ID, checked: view.pixelGrid }),
+    // Forevector: Layout guides, which ⌃G and the zoom menu also toggle.
+    invoke('set_native_menu_checked', { id: LAYOUT_GUIDES_MENU_ID, checked: view.layoutGuides })
   ])
 }
 
 /** What {@link followNativeCanvasViewMenu} reads of a document. */
 interface CanvasViewSource {
-  state: { showRulers: boolean; showPixelGrid?: boolean }
+  state: { showRulers: boolean; showPixelGrid?: boolean; showLayoutGuides?: boolean }
 }
 
 /**
@@ -64,7 +69,13 @@ export function followNativeCanvasViewMenu(store: Ref<CanvasViewSource | undefin
   return watch(
     () => {
       const state = store.value?.state
-      return state ? { rulers: state.showRulers, pixelGrid: state.showPixelGrid !== false } : null
+      return state
+        ? {
+            rulers: state.showRulers,
+            pixelGrid: state.showPixelGrid !== false,
+            layoutGuides: state.showLayoutGuides !== false
+          }
+        : null
     },
     (view) => {
       if (!view) return

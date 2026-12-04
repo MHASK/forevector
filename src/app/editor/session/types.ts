@@ -15,6 +15,8 @@ export function createInitialAppEditorState(pageId: string): AppEditorState {
     // New pages and sections take their colors from the interface theme, as in Figma.
     theme: resolvedAppTheme.value,
     snappingPreferences: { ...appPreferences.value.editing.snapping },
+    // Forevector: the nudge amounts from Settings › Advanced.
+    nudgePreferences: { ...appPreferences.value.editing.nudge },
     showUI: true,
     // Forevector: rulers start hidden, as in Figma (Shift+R shows them).
     showRulers: false,

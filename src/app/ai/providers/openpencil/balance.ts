@@ -5,6 +5,7 @@ import type { CloudServicesClient } from '@open-pencil/cloud/client'
 import type { CreditWallet } from '@open-pencil/cloud/contract'
 
 import { cloudAIClient, cloudAIIdentity } from '@/app/cloud/integration'
+import { FOREVECTOR_BILLING } from '@/constants'
 
 /** The Home server's AI service as the balance reads it. */
 export interface CloudBalanceSource {
@@ -12,7 +13,11 @@ export interface CloudBalanceSource {
   client: (workspaceId: string) => Pick<CloudServicesClient, 'wallet'> | null
 }
 
-const HOME_CLOUD: CloudBalanceSource = { identity: cloudAIIdentity, client: cloudAIClient }
+// Forevector: credits are billing's, so no wallet is read unless this build turns billing on.
+const HOME_CLOUD: CloudBalanceSource = {
+  identity: cloudAIIdentity,
+  client: (workspaceId) => (FOREVECTOR_BILLING ? cloudAIClient(workspaceId) : null)
+}
 
 interface CloudBalanceOptions {
   /** The workspace whose credits are shown, or `null` when the chat does not use Cloud. */

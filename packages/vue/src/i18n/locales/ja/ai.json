@@ -54,6 +54,8 @@
   "chatAgentWorkingOn": "{agent}が「{page}」で作業中",
   "chatGoToPage": "ページへ移動",
   "connectProvider": "チャットを始めるには、AIプロバイダーを接続してください。",
+  "connectModel": "AIモデルを接続",
+  "connectModelHelp": "エージェントがファイルを描き、確認し、整えます。",
   "connectionTestSuccess": "接続しました。モデルにアクセスできます。",
   "connectionTestMissingAPIKey": "テストする前にAPIキーを入力してください。",
   "connectionTestMissingSignIn": "テストする前にサインインしてください。",

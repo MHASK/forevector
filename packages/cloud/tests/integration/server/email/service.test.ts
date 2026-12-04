@@ -18,7 +18,8 @@ describe('transactional email outbox', () => {
     try {
       const email = createTransactionalEmailService(runtime.database, {
         encryptionSecret: secret,
-        from: 'OpenPencil <cloud@example.com>'
+        // Forevector: Tomadora's names.
+        from: 'Tomadora <cloud@example.com>'
       })
       const input = {
         idempotencyKey: 'document-invitation/invitation-id',
@@ -46,7 +47,7 @@ describe('transactional email outbox', () => {
     try {
       const email = createTransactionalEmailService(runtime.database, {
         encryptionSecret: secret,
-        from: 'OpenPencil <cloud@example.com>',
+        from: 'Tomadora <cloud@example.com>',
         replyTo: 'hello@example.com',
         transport: {
           id: 'memory',
@@ -70,10 +71,16 @@ describe('transactional email outbox', () => {
         suppressed: 0
       })
       expect(sent).toHaveLength(1)
+      const delivery = await runtime.database
+        .selectFrom('transactionalEmail')
+        .select('id')
+        .executeTakeFirstOrThrow()
       expect(sent[0]).toMatchObject({
         to: 'person@example.com',
         replyTo: 'hello@example.com',
-        subject: 'Alice invited you to view “Homepage”'
+        subject: 'Alice invited you to view “Homepage”',
+        deliveryId: delivery.id,
+        headers: { 'X-Tomadora-Delivery-ID': delivery.id }
       })
       expect(
         await runtime.database
@@ -109,7 +116,7 @@ describe('transactional email outbox', () => {
         .execute()
       const email = createTransactionalEmailService(runtime.database, {
         encryptionSecret: secret,
-        from: 'OpenPencil <cloud@example.com>',
+        from: 'Tomadora <cloud@example.com>',
         transport: {
           id: 'memory',
           async send(message) {
@@ -159,7 +166,7 @@ describe('transactional email outbox', () => {
     try {
       const email = createTransactionalEmailService(runtime.database, {
         encryptionSecret: secret,
-        from: 'OpenPencil <cloud@example.com>',
+        from: 'Tomadora <cloud@example.com>',
         transport: {
           id: 'memory',
           async send(message) {
@@ -208,7 +215,7 @@ describe('transactional email outbox', () => {
     try {
       const email = createTransactionalEmailService(runtime.database, {
         encryptionSecret: secret,
-        from: 'OpenPencil <cloud@example.com>',
+        from: 'Tomadora <cloud@example.com>',
         transport: {
           id: 'memory',
           async send() {

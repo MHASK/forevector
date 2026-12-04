@@ -7,11 +7,16 @@ import { randomHex } from '@open-pencil/std/random'
 
 import type { RemotePeer } from '@/app/collab/types'
 import type { EditorStore } from '@/app/editor/active-store'
+// Forevector: an agent's cursor shows the logo of the AI system it is.
+import { agentLogo } from '@/app/forevector/ai/agent-logo'
+// Forevector: cursors follow on springs, fade in and out, fold away idle, and carry cursor chat.
+import { showCursors, type CursorTarget } from '@/app/forevector/presence/cursors'
+import { agentDisplayName } from '@/app/forevector/teammates/label'
 import { appPreferences } from '@/app/settings/preferences/store'
 import { PEER_COLORS } from '@/constants'
 
 import { pickCallsign } from './callsigns'
-import { glideViewTo, showCursors, stopViewGlide, type TrackedCursor } from './motion/cursor'
+import { glideViewTo, stopViewGlide } from './motion/cursor'
 import { MAX_NAME_LENGTH } from './schema'
 import type { AgentKind, AgentPresence, FollowTarget, PersonPoint } from './types'
 
@@ -42,6 +47,8 @@ interface Presence {
   peers: ShallowRef<readonly RemotePeer[]>
   /** The local collaborator's color while in a room. */
   ownerColor: ShallowRef<Color | null>
+  /** Forevector: the local collaborator's name while in a room, which our agents carry. */
+  ownerName: ShallowRef<string | null>
   /** Who the viewport follows, if anyone. */
   following: ShallowRef<FollowTarget | null>
   /** The page following put the view on; landing anywhere else means you left. */
@@ -67,6 +74,7 @@ export function presenceOf(store: EditorStore): Presence {
     agents: shallowRef([]),
     peers: shallowRef([]),
     ownerColor: shallowRef(null),
+    ownerName: shallowRef(null),
     following: shallowRef(null),
     followPage: null,
     switching: null,
@@ -146,28 +154,33 @@ export function presenceByPage(store: EditorStore): Map<string, PagePresenceEntr
     add(agentPage(agent), {
       id: `agent:${agent.id}`,
       kind: 'agent',
-      name: agent.name,
+      // Forevector: "Claude Code · Mo" in a room, as everyone else sees it.
+      name: agentDisplayName(agent, presenceOf(store).ownerName.value),
       color: localAgentColor(store, agent.id)
     })
   }
   return byPage
 }
 
-function agentCursor(agent: AgentPresence, color: Color, pageId: string): TrackedCursor[] {
+function agentCursor(agent: AgentPresence, color: Color, pageId: string): CursorTarget[] {
   if (agent.status === 'idle' || agent.cursor?.pageId !== pageId) return []
   const { x, y } = agent.cursor
-  return [
-    {
-      id: `agent:${agent.id}`,
-      kind: 'agent',
-      name: agent.name,
-      color,
-      x,
-      y,
-      selection: agent.selection,
-      outline: agent.outline
-    }
-  ]
+  const target: CursorTarget = {
+    id: `agent:${agent.id}`,
+    kind: 'agent',
+    name: agent.name,
+    color,
+    x,
+    y,
+    selection: agent.selection,
+    outline: agent.outline
+  }
+  // Forevector: the task it works on, muted after its name.
+  if (agent.task) target.detail = agent.task
+  // Forevector: and the logo of the AI system it is, before its name.
+  const logo = agentLogo(agent)
+  if (logo) target.logo = logo
+  return [target]
 }
 
 /** Draw everyone working on the page on screen: people, their agents, and ours. */
@@ -175,7 +188,7 @@ export function refreshCursors(store: EditorStore): void {
   const { agents, peers } = presenceOf(store)
   const pageId = store.state.currentPageId
   showCursors(store, [
-    ...peers.value.flatMap((peer): TrackedCursor[] => [
+    ...peers.value.flatMap((peer): CursorTarget[] => [
       ...(peer.cursor?.pageId === pageId
         ? [
             {
@@ -184,13 +197,22 @@ export function refreshCursors(store: EditorStore): void {
               name: peer.name,
               color: peer.color,
               ...peer.cursor,
-              selection: peer.selection
+              selection: peer.selection,
+              // Forevector: their cursor chat, beside their pointer.
+              message: peer.chat
             }
           ]
         : []),
       ...peer.agents.flatMap((agent) => agentCursor(agent, peer.color, pageId))
     ]),
-    ...agents.value.flatMap((agent) => agentCursor(agent, localAgentColor(store, agent.id), pageId))
+    ...agents.value.flatMap((agent) =>
+      agentCursor(
+        // Forevector: ours read "Claude Code · Mo" in a room, as everyone else sees them.
+        { ...agent, name: agentDisplayName(agent, presenceOf(store).ownerName.value) },
+        localAgentColor(store, agent.id),
+        pageId
+      )
+    )
   ])
   autoFollow(store)
   keepFollowing(store)
@@ -384,6 +406,12 @@ export function setPeers(store: EditorStore, peers: readonly RemotePeer[]): void
 
 export function setOwnerColor(store: EditorStore, color: Color | null): void {
   presenceOf(store).ownerColor.value = color
+  refreshCursors(store)
+}
+
+/** Forevector: our name in the room, which our agents carry; null outside a room. */
+export function setOwnerName(store: EditorStore, name: string | null): void {
+  presenceOf(store).ownerName.value = name
   refreshCursors(store)
 }
 

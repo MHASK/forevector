@@ -4,6 +4,7 @@ import { canvasRootId } from '@open-pencil/core'
 import type { Editor } from '@open-pencil/core'
 import type { SceneNode } from '@open-pencil/scene-graph'
 
+import { onCollapseAllLayers } from '#vue/editor/events/layers'
 import { LAYER_OUTLINE_FIELDS } from '#vue/primitives/LayerTree/context'
 import type { LayerNode } from '#vue/primitives/LayerTree/context'
 import {
@@ -191,7 +192,11 @@ export function useLayerTreeRows(editor: Editor) {
     editor.onEditorEvent('node:deleted', onNodeDeleted),
     editor.onEditorEvent('node:reparented', onNodeReparented),
     editor.onEditorEvent('node:reordered', onNodeReordered),
-    editor.onEditorEvent('node:updated', patchTreeNode)
+    editor.onEditorEvent('node:updated', patchTreeNode),
+    // Forevector: Collapse layers (⌥L) closes every open row.
+    onCollapseAllLayers(editor, () => {
+      expanded.value = []
+    })
   ]
 
   onScopeDispose(() => {

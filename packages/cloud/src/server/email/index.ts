@@ -1,5 +1,7 @@
 export {
   createTransactionalEmailService,
+  // Forevector: the delivery header's name, for runtimes that send email.
+  EMAIL_DELIVERY_ID_HEADER,
   TransactionalEmailTransportError,
   type TransactionalEmailTransportErrorKind
 } from './service'

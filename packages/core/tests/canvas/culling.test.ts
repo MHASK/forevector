@@ -93,6 +93,28 @@ describe('canvas culling', () => {
     expect(renderer.drawCounts.culled).toBe(0)
   })
 
+  test('leaves out a layer drawn smaller than the renderer asks, with what it holds', () => {
+    const graph = new SceneGraph()
+    const frame = graph.createNode('FRAME', pageId(graph), {
+      x: 1000,
+      y: 1000,
+      width: 200,
+      height: 200
+    })
+    const icon = graph.createNode('FRAME', frame.id, { x: 10, y: 10, width: 4, height: 4 })
+    const dot = graph.createNode('RECTANGLE', icon.id, { width: 2, height: 2 })
+    const rule = graph.createNode('RECTANGLE', frame.id, { y: 100, width: 200, height: 1 })
+    const { renderer, rendered } = createRenderer()
+    renderer.minDrawnExtent = 8
+
+    renderNode(renderer, asCanvas(createCanvas()), graph, frame.id, {})
+
+    expect(rendered).toContain(frame.id)
+    expect(rendered).toContain(rule.id)
+    expect(rendered).not.toContain(icon.id)
+    expect(rendered).not.toContain(dot.id)
+  })
+
   // Figma 126 lets a bottom-aligned text's lines run up past its box: a 20 px line in a 12 px box.
   test('keeps a text whose lines reach up into the viewport from a box below it', () => {
     const graph = new SceneGraph()

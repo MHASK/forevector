@@ -8,6 +8,7 @@ import { mcpConnectionSettings } from '@/app/integrations/mcp'
 import { useMCPConnectionForm } from '@/app/integrations/mcp/settings/form'
 import { useMCPConnectionSettings } from '@/app/integrations/mcp/settings/use'
 import { useSettingsFormGuard } from '@/app/settings/navigation/use'
+import { isTauri } from '@/app/tauri/env'
 import SettingsLink from '@/components/settings/layout/SettingsLink.vue'
 import SettingsPage from '@/components/settings/layout/SettingsPage.vue'
 import SettingsSection from '@/components/settings/layout/SettingsSection.vue'
@@ -17,8 +18,10 @@ import AppPlaceholder from '@/components/ui/feedback/AppPlaceholder.vue'
 import AppActionRow from '@/components/ui/list/AppActionRow.vue'
 import PanelDrillIn from '@/components/ui/panel/PanelDrillIn.vue'
 import { MCP_CONNECTIONS_DOCS_URL } from '@/constants'
+import { settingsActionRowUI } from '@/theme/forevector/settings-action-row'
 
 import MCPConnectionEditor from './MCPConnectionEditor.vue'
+import MCPStdioSection from './MCPStdioSection.vue'
 
 const automation = useMessages('automation')
 const common = useMessages('common')
@@ -121,24 +124,28 @@ async function remove() {
               {{ automation.addConnection }}
             </AppButton>
           </template>
-          <div v-if="mcpConnectionSettings.connections.length" class="flex flex-col gap-1.5">
+          <!-- Forevector: open rows, as Aura's settings rows. -->
+          <div v-if="mcpConnectionSettings.connections.length" class="flex flex-col">
             <AppActionRow
               v-for="item in mcpConnectionSettings.connections"
               :key="item.id"
               :disabled="busy"
+              :ui="settingsActionRowUI"
               @click="startEdit(item.id)"
             >
               <template #leading><icon-lucide-plug class="size-3.5" /></template>
               {{ item.name }}
               <template #description>{{ item.transport.url }}</template>
               <template #trailing>
-                <span class="text-xs">{{ item.enabled ? common.enabled : common.disabled }}</span>
+                <span>{{ item.enabled ? common.enabled : common.disabled }}</span>
                 <icon-lucide-chevron-right data-direction="reading" class="size-3.5" />
               </template>
             </AppActionRow>
           </div>
           <AppPlaceholder v-else size="compact" :fill="false" :label="automation.noConnections" />
         </SettingsSection>
+        <!-- Forevector: servers that run on this computer, which only the desktop app starts. -->
+        <MCPStdioSection v-if="isTauri()" />
       </div>
     </SettingsPage>
   </PanelDrillIn>

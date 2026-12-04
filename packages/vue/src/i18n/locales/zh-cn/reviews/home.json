@@ -1,0 +1,11 @@
+{
+  "reviews": "评审",
+  "searchReviews": "搜索评审",
+  "waitingForYou": "等待你处理",
+  "youAsked": "你发起的",
+  "reopened": "已重新打开",
+  "you": "你",
+  "noReviews": "没有等待你的评审，你发起的评审也都没有处于打开状态。",
+  "noMatchingReviews": "没有匹配的评审",
+  "fileNotHere": "{name} 不在此设备上，因此无法在这里打开它的评审。"
+}

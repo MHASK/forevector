@@ -7,6 +7,7 @@ import { useMessages } from '@open-pencil/vue/i18n'
 
 import { teamsRevision } from '@/app/cloud/teams/browser'
 import { teamClient } from '@/app/cloud/teams/client'
+import FileBrowserNoTeam from '@/components/forevector/home/FileBrowserNoTeam.vue'
 import { fileBrowser } from '@/components/forevector/home/ui'
 import AccountAvatar from '@/components/presence/AccountAvatar.vue'
 
@@ -15,6 +16,7 @@ import AccountAvatar from '@/components/presence/AccountAvatar.vue'
  * group with their role in the team. Roles change in the members dialog Invite opens.
  */
 const { serverId, team } = defineProps<{ serverId: string; team: TeamSummary }>()
+const emit = defineEmits<{ invite: [] }>()
 
 const t = useMessages('cloud/editor')
 const teams = useMessages('cloud/teams')
@@ -41,6 +43,10 @@ const roles = computed(() => ({
 }))
 const empty = computed(
   () => !isLoading.value && !holders.value.members.length && !holders.value.groups.length
+)
+// Forevector: a team of one, which the drawing of a seat waiting for the next person answers.
+const alone = computed(
+  () => !isLoading.value && holders.value.members.length === 1 && !holders.value.groups.length
 )
 </script>
 
@@ -80,4 +86,10 @@ const empty = computed(
     </template>
     <p v-if="empty" class="px-4 py-6 text-muted">{{ teams.noPeople }}</p>
   </div>
+  <FileBrowserNoTeam
+    v-if="!error && alone"
+    :team="team.name"
+    :can-invite="team.canManage"
+    @invite="emit('invite')"
+  />
 </template>

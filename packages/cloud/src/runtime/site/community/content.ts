@@ -13,7 +13,8 @@ export function communityDocumentDescription(document: CommunityDocument): strin
   return (
     document.description ??
     document.versions.at(0)?.description ??
-    `${document.name}, a file to open in OpenPencil and copy into your own workspace.`
+    // Forevector: the product's name.
+    `${document.name}, a file to open in Tomadora and copy into your own workspace.`
   )
 }
 

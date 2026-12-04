@@ -1,0 +1,33 @@
+{
+  "search": "Cerca",
+  "clearSearch": "Cancella ricerca",
+  "sort": "Ordina i commenti",
+  "newestFirst": "Prima i più recenti",
+  "oldestFirst": "Prima i meno recenti",
+  "byPage": "Per pagina",
+  "author": "Autore",
+  "anyone": "Chiunque",
+  "page": "Pagina",
+  "anyPage": "Qualsiasi pagina",
+  "showResolved": "Mostra commenti risolti",
+  "markResolved": "Segna come risolto",
+  "markUnresolved": "Segna come non risolto",
+  "threadActions": "Azioni del commento",
+  "markUnread": "Segna come non letto",
+  "copyLink": "Copia link",
+  "deleteComment": "Elimina commento",
+  "askAgain": "Chiedi di nuovo",
+  "closeReview": "Chiudi revisione",
+  "linkUnavailable": "Salva questo file in un progetto per copiare un link ai suoi commenti.",
+  "empty": "Fai clic in un punto qualsiasi della tela per aggiungere un nuovo commento",
+  "noMatches": "Nessun commento corrisponde ai filtri",
+  "replies": {
+    "one": "{count} risposta",
+    "many": "{count} risposte"
+  },
+  "justNow": "proprio ora",
+  "commentResolved": "Commento risolto",
+  "reviewClosed": "Revisione chiusa",
+  "undo": "Annulla",
+  "approved": "Approvata"
+}

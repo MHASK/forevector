@@ -1,0 +1,9 @@
+{
+  "addContext": "Añadir contexto",
+  "addImages": "Añadir imágenes",
+  "queueMessage": "Poner mensaje en cola",
+  "stopResponse": "Detener respuesta",
+  "cancel": "Cancelar",
+  "mentionSuggestions": "Sugerencias de menciones",
+  "commandSuggestions": "Sugerencias de comandos"
+}

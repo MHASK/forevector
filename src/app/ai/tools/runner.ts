@@ -11,7 +11,6 @@ import {
 import {
   AI_UNDO_PREFIX,
   markRunChange,
-  moveRunToPage,
   recordRunBaseline,
   recordRunUndoEntry,
   type Run
@@ -23,6 +22,8 @@ import {
 } from '@/app/automation/execution/editor'
 import { acquireDocumentEdit } from '@/app/automation/execution/lock'
 import type { EditorStore } from '@/app/editor/active-store'
+import { noteAgentEdit } from '@/app/forevector/versions/agents/live/session'
+import { callViewStart, settleAgentView, type AgentView } from '@/app/presence/agent-view'
 
 import { recordToolChange } from './changes/capture'
 
@@ -58,6 +59,11 @@ export interface EditorToolCall {
   signal?: AbortSignal
   /** False once the call's document closed, so a late edit is not drawn. */
   isLive?: () => boolean
+  /**
+   * Forevector: the view of the agent making the call, which its page switches and selections
+   * move instead of the person's; a reply's run's own when left out.
+   */
+  view?: AgentView
 }
 
 export const STOPPED_BEFORE_CALL = 'Stopped before this call ran; nothing was changed.'
@@ -81,10 +87,9 @@ async function recordReplyCall(
   call: EditorToolCall,
   reply: ReplyCall,
   change: DocumentChange,
-  undoBefore: ReturnType<EditorStore['undo']['peekUndo']>,
-  viewPageId: string
+  undoBefore: ReturnType<EditorStore['undo']['peekUndo']>
 ): Promise<void> {
-  const { store, figma, def } = call
+  const { store, def } = call
   const { run, toolCallId } = reply
   if (!isEmptyDocumentChange(change)) run.changedCalls.add(toolCallId)
   recordRunUndoEntry(store, run, { tool: def.name, toolCallId }, undoBefore)
@@ -98,10 +103,8 @@ async function recordReplyCall(
     }
     // The agent shows where it edited, even on another page; layers the result names refine
     // this once the call returns.
-    markRunChange(store, change)
+    markRunChange(store, change, run.lane)
   }
-  // `switch_page` moves the run, and the user's view with it.
-  if (figma.currentPageId !== viewPageId) await moveRunToPage(store, run, figma.currentPageId)
 }
 
 /**
@@ -114,7 +117,7 @@ async function editAndRecord(
   release: () => void
 ): Promise<unknown> {
   const { store, figma, def, args } = call
-  const viewPageId = figma.currentPageId
+  const viewStart = callViewStart(figma)
   const pageId = writtenPageId(figma, args)
   // A reply's first edit to a page keeps the whole page, which `changeBaseline` diffs.
   if (reply && toolChangesDocument(def) && !reply.run.baselines.has(pageId)) {
@@ -135,9 +138,17 @@ async function editAndRecord(
     if (settled) return
     settled = true
     try {
+      // Forevector: the page the call switched to and what it selected are its agent's own; the
+      // person's view stays put. A stopped reply's late call moves its agent no more.
+      const view = call.view ?? reply?.run.view
+      if (view && (!reply || reply.run.active)) settleAgentView(view, figma, viewStart)
       if (reply && recorded.change) {
-        await recordReplyCall(call, reply, recorded.change, undoBefore, viewPageId)
+        await recordReplyCall(call, reply, recorded.change, undoBefore)
       }
+      // Forevector: a Live agent run logs its calls' changes and names their undo steps; each
+      // run's own, by the lane its reply is in, as several runs edit one document at once.
+      if (recorded.change)
+        noteAgentEdit(store, recorded.change, undoBefore, Date.now(), reply?.run.lane)
     } finally {
       release()
     }

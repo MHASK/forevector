@@ -54,6 +54,11 @@ export interface OpenInTabOptions {
   webPage?: OpenedWebPage
   /** Cancels the open, as the user cancelling it does: the tab it was opening closes. */
   signal?: AbortSignal
+  /**
+   * Forevector: false opens the file behind the tab in front, as an agent does, and leaves a tab
+   * that already has it where it is; the open then resolves without waiting for a canvas.
+   */
+  activate?: boolean
 }
 
 /**
@@ -62,7 +67,7 @@ export interface OpenInTabOptions {
  */
 export async function openFileInNewTab(
   file: File,
-  { handle, path, webPage, signal }: OpenInTabOptions = {}
+  { handle, path, webPage, signal, activate = true }: OpenInTabOptions = {}
 ): Promise<EditorStore> {
   const domImport = webPage !== undefined || isDOMImportFile(file)
   const identity: DocumentSourceIdentity = {
@@ -73,13 +78,14 @@ export async function openFileInNewTab(
     const pending = await fileOpenCoordinator.findPending(identity)
     if (pending) {
       const tab = getTabForStore(pending.store)
-      if (tab) switchTab(tab.id)
+      // Forevector: an open behind the tab in front brings no tab forward.
+      if (tab && activate) switchTab(tab.id)
       return { kind: 'pending' as const, completion: pending.completion, store: pending.store }
     }
 
     const existing = await findTabByFileIdentity(getTabsSnapshot(), identity)
     if (existing) {
-      switchTab(existing.id)
+      if (activate) switchTab(existing.id)
       if (path && isFigArchiveName(path)) {
         watchOpenedFigCover(path, existing.store)
         refreshOpenedFigCover(path, existing.store)
@@ -87,7 +93,7 @@ export async function openFileInNewTab(
       return { kind: 'existing' as const, store: existing.store }
     }
 
-    const opening = reusableTabStore()
+    const opening = reusableTabStore({ activate })
     const { store } = opening
     store.state.documentName = webPage?.title ?? filename(file.name) ?? file.name
     const load = store.preparationController.begin({
@@ -152,7 +158,8 @@ export async function openFileInNewTab(
         store.setDocumentSource(file.name, sourceFormat, handle, path)
         if (isFig && path) watchOpenedFigCover(path, store)
       },
-      load
+      load,
+      { activate }
     )
     if (isFig && path) refreshOpenedFigCover(path, store)
     completion.resolve(undefined)

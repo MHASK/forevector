@@ -77,11 +77,11 @@ function reviewer(
 describe('a design review', () => {
   test('shows the Review model the selection rendered, with its structure and lint', async () => {
     const { card, store, rendered } = design()
-    const model = reviewer([{ findings: '- Pad the [Card](openpencil://node/x).', zoomInto: [] }])
+    const model = reviewer([{ findings: '- Pad the [Card](tomadora://node/x).', zoomInto: [] }])
     const review = await reviewDesign(store, { focus: 'spacing' }, model.dependencies)
 
     expect(review).toEqual({
-      findings: '- Pad the [Card](openpencil://node/x).',
+      findings: '- Pad the [Card](tomadora://node/x).',
       nodeIds: [card.id],
       focus: 'spacing'
     })

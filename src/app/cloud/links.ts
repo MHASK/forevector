@@ -11,6 +11,7 @@ import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
 import { messageStores } from '@open-pencil/vue/i18n'
 
 import type { EditorStore } from '@/app/editor/session'
+import { showLostLink } from '@/app/forevector/character/lost'
 import { toast } from '@/app/shell/ui'
 import { isTauri } from '@/app/tauri/env'
 import { bindDesktopLinkQueue } from '@/app/tauri/link-queue'
@@ -164,7 +165,8 @@ export async function openCloudLink(link: CloudLink): Promise<void> {
       secret: link.secret
     })
   } catch {
-    toast.error(messages.shareLinkFailed)
+    // Forevector: a broken or expired link lands on Home's lost page, which says why.
+    showLostLink(messages.shareLinkFailed)
     return
   }
   if (outcome === 'sign-in') {

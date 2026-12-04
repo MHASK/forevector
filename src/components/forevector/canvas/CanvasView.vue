@@ -73,12 +73,13 @@ import {
   zoomToSelection,
   tool
 } from '@/app/forevector/canvas/state'
-import { canvasInFront, projectKey } from '@/app/forevector/canvas/tabs'
+import { canvasAskFront, canvasInFront, projectKey } from '@/app/forevector/canvas/tabs'
 import { fvMessages } from '@/app/forevector/messages'
 import AppToaster from '@/components/shell/AppToaster.vue'
 import IconButton from '@/components/ui/button/IconButton.vue'
 import Tip from '@/components/ui/overlay/Tip.vue'
 
+import AgentAsks from '../asks/AgentAsks.vue'
 import CanvasAgentColumn from './CanvasAgentColumn.vue'
 import CanvasFileHeader from './CanvasFileHeader.vue'
 import CanvasLayersPanel from './CanvasLayersPanel.vue'
@@ -509,6 +510,13 @@ const ZOOM_ACTIONS = [
             </button>
           </div>
           <p v-if="projectError" class="text-[0.78125rem] text-[#f87171]">{{ projectError }}</p>
+          <!-- With no project there is no rail or chat yet: agents' questions wait here, set as
+               the chat sets them rather than balanced as the centered text around them. -->
+          <AgentAsks
+            place="canvas"
+            :front="canvasAskFront"
+            class="mt-2 w-full max-w-md text-start **:text-pretty"
+          />
         </div>
 
         <CanvasPanel v-if="project && panelShown" />

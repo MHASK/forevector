@@ -1,0 +1,25 @@
+{
+  "exportSettings": "Export-Einstellungen",
+  "suffix": "Namenszusatz",
+  "suffixPlaceholder": "Keines",
+  "outlineText": "Text in Pfade umwandeln",
+  "includeId": "ID-Attribut einfügen",
+  "simplifyStroke": "Kontur vereinfachen",
+  "includeBounds": "Begrenzungsrahmen einbeziehen",
+  "dialogTitle": "Exportieren",
+  "dialogDescription": "Ebenen mit Export-Einstellungen auf allen Seiten.",
+  "selectAll": "Alle auswählen",
+  "layers": "Zu exportierende Ebenen",
+  "noLayers": "Nichts ist zum Export eingestellt",
+  "noLayersHint": "Füge einer Ebene im Design-Bereich einen Export hinzu, dann erscheint sie hier.",
+  "fileCount": {
+    "one": "{count} Datei",
+    "many": "{count} Dateien"
+  },
+  "exportFiles": {
+    "one": "{count} Datei exportieren",
+    "many": "{count} Dateien exportieren"
+  },
+  "exporting": "Wird exportiert…",
+  "exportFailed": "Der Export wurde nicht abgeschlossen. {message}"
+}

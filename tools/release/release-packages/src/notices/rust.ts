@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path'
 
 import * as v from 'valibot'
 
-import type { NoticedArtifact } from './artifacts'
+import type { CrateClarification, NoticedArtifact } from './artifacts'
 
 const TEMPLATE = join(import.meta.dir, 'rust.hbs')
 
@@ -27,6 +27,37 @@ function tomlStrings(values: readonly string[]): string {
   return `[${values.map((value) => JSON.stringify(value)).join(', ')}]`
 }
 
+/** Forevector: a crate's `clarify` and its own accepted licenses, as cargo-about's config. */
+function clarificationToml(clarification: CrateClarification): string[] {
+  const crate = JSON.stringify(clarification.crate)
+  return [
+    '',
+    `[${crate}]`,
+    `accepted = ${tomlStrings(clarification.accepted)}`,
+    '',
+    `[${crate}.clarify]`,
+    `license = ${JSON.stringify(clarification.license)}`,
+    ...clarification.files.flatMap((file) => [
+      '',
+      `[[${crate}.clarify.files]]`,
+      `path = ${JSON.stringify(file.path)}`,
+      `license = ${JSON.stringify(file.license)}`,
+      `checksum = ${JSON.stringify(file.checksum)}`
+    ])
+  ]
+}
+
+/** cargo-about's config for an artifact whose crates may use `accepted` licenses. */
+export function aboutConfig(accepted: readonly string[], artifact: NoticedArtifact): string {
+  return [
+    `accepted = ${tomlStrings(accepted)}`,
+    `targets = ${tomlStrings(artifact.targets)}`,
+    'ignore-build-dependencies = true',
+    'ignore-dev-dependencies = true',
+    ...(artifact.clarify ?? []).flatMap(clarificationToml)
+  ].join('\n')
+}
+
 /**
  * The third-party notices of an artifact's crates, generated with cargo-about from the crates the
  * artifact's targets compile, without those only its build runs.
@@ -35,15 +66,7 @@ export async function rustNotices(root: string, artifact: NoticedArtifact): Prom
   const directory = await mkdtemp(join(tmpdir(), 'open-pencil-notices-'))
   try {
     const config = join(directory, 'about.toml')
-    await writeFile(
-      config,
-      [
-        `accepted = ${tomlStrings(await allowedLicenses(root, artifact))}`,
-        `targets = ${tomlStrings(artifact.targets)}`,
-        'ignore-build-dependencies = true',
-        'ignore-dev-dependencies = true'
-      ].join('\n')
-    )
+    await writeFile(config, aboutConfig(await allowedLicenses(root, artifact), artifact))
     const child = Bun.spawn(
       [
         'cargo',

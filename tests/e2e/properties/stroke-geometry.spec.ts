@@ -64,6 +64,12 @@ test('updates cap, join, and miter state from compact controls', async () => {
   const section = page.getByRole('dialog', { name: 'Stroke settings' })
   await section.getByRole('button', { name: 'Round cap' }).click()
   await section.getByRole('button', { name: 'Bevel join' }).click()
+  // The miter limit shapes only a miter join, so it shows only for one.
+  await expect(section.getByRole('spinbutton', { name: 'Miter limit' })).toHaveCount(0)
+  await canvas.waitForRender()
+  expect((await selectedStrokeGeometry())[0]?.join).toBe('BEVEL')
+
+  await section.getByRole('button', { name: 'Miter join' }).click()
   await section.getByRole('spinbutton', { name: 'Miter limit' }).focus()
   const miter = section.getByRole('spinbutton', { name: 'Miter limit' })
   await miter.fill('12')
@@ -73,10 +79,10 @@ test('updates cap, join, and miter state from compact controls', async () => {
   expect(await selectedStrokeGeometry()).toEqual([
     {
       cap: 'ROUND',
-      join: 'BEVEL',
+      join: 'MITER',
       miterLimit: 12,
       paintCaps: ['ROUND'],
-      paintJoins: ['BEVEL']
+      paintJoins: ['MITER']
     }
   ])
 

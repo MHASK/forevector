@@ -7,12 +7,14 @@ import type {
 import type { DocumentKind } from '@open-pencil/scene-graph'
 import { messageStores } from '@open-pencil/vue/i18n'
 
+import { savePlacing } from '@/app/forevector/versions/app/placed'
 import type { StorageLocation } from '@/app/integrations/storage'
 import { rememberRecentStorageDocument } from '@/app/recent-files'
 import { toast } from '@/app/shell/ui'
 import { createStoredDocument } from '@/app/storage/workspace/create'
 import { createDocumentTab } from '@/app/tabs'
 
+import { cloudStoresTeamFiles } from '../documents/team-storage'
 import { onceOnServer } from '../rooms/upload'
 import { CLOUD_STORAGE_PROVIDER_ID } from '../sessions/token'
 import {
@@ -176,12 +178,20 @@ export async function createInHomeScope(
     await createStoredDocument(location, kind)
     return
   }
+  // Forevector: a server that stores no team files keeps none: the design starts on this device,
+  // and teammates work on it once it is shared live.
+  if (!cloudStoresTeamFiles(serverId)) {
+    createDocumentTab(kind)
+    toast.info(messageStores['work/team-files'].get().startedOnDevice)
+    return
+  }
   if (scope?.kind !== 'project') {
     await createStoredDocument(location, kind)
     return
   }
   const { store } = createDocumentTab(kind)
-  if (!(await store.saveFigFileToStorage(location))) return
+  // Forevector: it branches from its first edit, as one opened from Cloud (versions/app/placed.ts).
+  if (!(await savePlacing(store, () => store.saveFigFileToStorage(location)))) return
   const binding = store.getStorageBinding()
   if (!binding) return
   rememberRecentStorageDocument(binding, store.state.documentName, kind)

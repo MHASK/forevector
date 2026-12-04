@@ -50,11 +50,13 @@ const ARGS: Partial<Record<string, ArgsFor>> = {
     library_id: 'library',
     asset_key: 'asset',
     parent_id: parent
-  })
+  }),
+  // Forevector: generate_image refuses the parent before it asks an image service for a picture.
+  generate_image: (parent) => ({ prompt: 'a lighthouse at dusk', parent_id: parent })
 }
 
 /** Tools that need more than the document to succeed, such as a library catalog. */
-const NEEDS_SERVICES = new Set(['insert_library_component'])
+const NEEDS_SERVICES = new Set(['insert_library_component', 'generate_image'])
 
 const cases = parentTools.flatMap((def) => {
   const args = ARGS[def.name]

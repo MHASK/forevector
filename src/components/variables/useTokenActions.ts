@@ -1,6 +1,7 @@
 import type { Editor } from '@open-pencil/core'
 
-import { nameInGroup, reorderedVariableIds } from '@/app/editor/tokens/model'
+import { nameInGroup, reorderedVariableIds, type TokenGroup } from '@/app/editor/tokens/model'
+import { movedTokenOrder, type TokenMove } from '@/app/forevector/variables/move'
 
 /**
  * What the token list does to several tokens at once. Each action is one undo step, however
@@ -53,6 +54,21 @@ export function useTokenActions(editor: Editor, copyName: (name: string) => stri
     )
   }
 
+  /**
+   * Forevector: Move up, down, first or last, for the selected tokens among the rows on screen
+   * (`app/forevector/variables/move`). One undo step; nothing when they are already there.
+   */
+  function move(
+    collectionId: string,
+    ids: readonly string[],
+    groups: readonly TokenGroup[],
+    where: TokenMove
+  ) {
+    const order = editor.graph.variableCollections.get(collectionId)?.variableIds ?? []
+    const next = movedTokenOrder(order, groups, ids, where)
+    if (next) editor.setVariableOrder(collectionId, next)
+  }
+
   function alias(id: string, modeId: string, aliasId: string) {
     editor.updateVariableValue(id, modeId, { aliasId })
   }
@@ -66,5 +82,5 @@ export function useTokenActions(editor: Editor, copyName: (name: string) => stri
     if (resolved !== undefined) editor.updateVariableValue(id, modeId, structuredClone(resolved))
   }
 
-  return { duplicate, moveToGroup, remove, reorder, alias, detach }
+  return { duplicate, moveToGroup, remove, reorder, move, alias, detach }
 }

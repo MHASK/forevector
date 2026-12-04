@@ -13,6 +13,10 @@ import { installNativeFigArchives } from '@/app/document/io/native-fig'
 import { preloadCanvasKit } from '@/app/editor/canvas/canvaskit'
 import { preloadFonts } from '@/app/editor/fonts'
 import { registerInterfaceFont } from '@/app/editor/fonts/interface'
+// Forevector: agents' `generate_image` (forevector/images/generate).
+import { installImageGeneration } from '@/app/forevector/images/generate/install'
+// Forevector: the desktop window's interface scale (forevector/interface-scale).
+import { startInterfaceScale } from '@/app/forevector/interface-scale/state'
 import { reportErrorAction } from '@/app/reports/state'
 import { announceViteReloads } from '@/app/shell/reload/vite'
 import { observeBootErrors } from '@/app/shell/support/boot'
@@ -32,8 +36,11 @@ export async function boot(): Promise<void> {
   registerInterfaceFont()
   if (IS_TAURI) {
     installNativeFigArchives()
+    // Forevector: before the app mounts, so its first frame is drawn at the scale.
+    startInterfaceScale()
   }
   announceViteReloads()
+  installImageGeneration()
   preloadCanvasKit()
   preloadFonts()
   const head = createHead()

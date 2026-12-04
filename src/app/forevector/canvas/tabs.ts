@@ -18,7 +18,8 @@ import {
   allTabs,
   createCanvasTab,
   createHomeTab,
-  getTabById
+  getTabById,
+  type TabKind
 } from '@/app/tabs'
 import { IS_BROWSER, IS_TAURI } from '@/constants'
 
@@ -63,6 +64,14 @@ export const SHOWS_TABS =
 
 /** Whether the canvas is what the window shows: always on the web, its tabs on the desktop. */
 export const canvasInFront = computed(() => !SHOWS_TABS || activeTab.value?.kind === 'canvas')
+
+/**
+ * What is in front, for where agents' questions show (`asks/placement.ts`): the canvas while it
+ * is, else the active tab; the web's canvas page has no tab of its own.
+ */
+export const canvasAskFront = computed<TabKind | undefined>(() =>
+  canvasInFront.value ? 'canvas' : activeTab.value?.kind
+)
 
 interface CanvasSession {
   project: CanvasProject | null

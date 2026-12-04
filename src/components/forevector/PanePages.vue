@@ -1,22 +1,30 @@
 <script setup lang="ts">
 /**
- * The file's pages above its layers, as Figma UI3 lists them, for /canvas and the Design editor
- * alike: search and add in the header, the page shown on a lighter fill, a new page named in
- * place, double click or the context menu to rename, drag to reorder, and the line under the list
- * dragged to make it taller. The header folds the list away and then names the page shown. A page
- * named like a divider draws as a line. Each editor keeps its own pages; this draws them and says
- * what was asked (theme/forevector/left-pane.ts holds the look).
+ * The file's pages above its layers, where Figma UI3 lists them, for /canvas and the Design editor
+ * alike: search and add in the header, a new page named in place, double click or the context
+ * menu to rename, drag to reorder, and the line under the list dragged to make it taller. The
+ * header folds the list away and then names the page shown. A page named like a divider draws as
+ * a line. It is drawn as an Aura sidebar group: the header a group caption, the pages its rows,
+ * the one shown lifted (theme/forevector/left-pane.ts holds the look). Each editor keeps its own
+ * pages; this draws them and says what was asked.
  */
 import { useEventListener } from '@vueuse/core'
-import { ContextMenuContent, ContextMenuItem, ContextMenuPortal } from 'reka-ui'
+import {
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuPortal,
+  ContextMenuSeparator
+} from 'reka-ui'
 import { computed, nextTick, shallowRef, useTemplateRef } from 'vue'
+
+import { useMessages } from '@open-pencil/vue/i18n'
 
 import { fvMessages } from '@/app/forevector/messages'
 import IconButton from '@/components/ui/button/IconButton.vue'
 import AppContextMenuRoot from '@/components/ui/menu/AppContextMenuRoot.vue'
 import AppContextMenuTrigger from '@/components/ui/menu/AppContextMenuTrigger.vue'
 import { useMenuUI } from '@/components/ui/menu/menu'
-import { pane } from '@/theme/forevector/left-pane'
+import { sidebar } from '@/theme/forevector/left-pane'
 
 export interface PanePage {
   id: string
@@ -28,12 +36,21 @@ export interface PanePage {
 const {
   pages,
   currentId,
-  minHeight = 64
+  minHeight = 64,
+  duplicable = false,
+  linkable = false,
+  dividable = false
 } = defineProps<{
   pages: readonly PanePage[]
   currentId: string | null
   /** The list's least height while the line under it drags. */
   minHeight?: number
+  /** Whether the context menu offers Duplicate, which `duplicate` then asks for. */
+  duplicable?: boolean
+  /** Whether it offers Copy link first, as the reference's page menu, which `copyLink` asks for. */
+  linkable?: boolean
+  /** Whether it offers Add divider, a divider page under the row, which `addDivider` asks for. */
+  dividable?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -43,6 +60,12 @@ const emit = defineEmits<{
   remove: [id: string]
   /** `index` is where the page goes among the pages as they were, 0 to their count. */
   move: [id: string, index: number]
+  /** Duplicate page, as in Figma: a copy below it. */
+  duplicate: [id: string]
+  /** Copy link to the page. */
+  copyLink: [id: string]
+  /** A divider page under this one. */
+  addDivider: [id: string]
 }>()
 
 /** How tall the list may grow before it scrolls. */
@@ -51,6 +74,8 @@ const height = defineModel<number>('height', { required: true })
 const collapsed = defineModel<boolean>('collapsed', { default: false })
 
 const t = fvMessages.canvas
+const pageMessages = useMessages('pages')
+const menuMessages = useMessages('menu')
 const menuCls = useMenuUI({ content: 'min-w-40' })
 const currentPage = computed(() => pages.find((page) => page.id === currentId) ?? null)
 
@@ -169,24 +194,21 @@ function resizeKey(event: KeyboardEvent) {
   height.value = listHeight((list.value?.offsetHeight ?? height.value) + step)
 }
 
-function rowClass(id: string): string[] {
+function rowClass(id: string) {
   return [
-    pane.row,
-    id === currentId ? pane.pageShown : pane.page,
+    sidebar.item,
+    id === currentId ? sidebar.itemShown : sidebar.itemIdle,
     dragging.value === id ? 'opacity-60' : ''
   ]
 }
 </script>
 
 <template>
-  <section data-test-id="pages-panel" class="flex shrink-0 flex-col" :aria-label="t.pages">
-    <div :class="[pane.header, 'group/pages gap-0.5 px-2']">
+  <section data-test-id="pages-panel" class="flex shrink-0 flex-col pt-1.5" :aria-label="t.pages">
+    <div :class="[sidebar.groupHeader, sidebar.groupHeaderHover]">
       <button
         type="button"
-        :class="[
-          pane.title,
-          'me-auto flex h-6 min-w-0 items-center gap-1 rounded-[0.3125rem] px-2 hover:bg-(--fv-pane-hover)'
-        ]"
+        :class="sidebar.groupTitle"
         :aria-expanded="!collapsed"
         @click="collapsed = !collapsed"
       >
@@ -194,25 +216,38 @@ function rowClass(id: string): string[] {
           collapsed ? (currentPage?.title ?? t.pages) : t.pages
         }}</span>
         <icon-lucide-chevron-down
-          class="size-3 shrink-0 text-(--fv-pane-glyph) transition-transform"
-          :class="collapsed ? '-rotate-90' : 'opacity-0 group-hover/pages:opacity-100'"
+          :class="[
+            sidebar.groupChevron,
+            collapsed ? sidebar.groupChevronFolded : sidebar.groupChevronOpen
+          ]"
         />
       </button>
       <template v-if="!collapsed">
-        <IconButton :label="t.searchPages" :active="searching" toggle @click="toggleSearch">
-          <icon-lucide-search class="size-3.5" />
+        <IconButton
+          :label="t.searchPages"
+          :active="searching"
+          toggle
+          :class="sidebar.groupAction"
+          @click="toggleSearch"
+        >
+          <icon-lucide-search :class="sidebar.groupActionIcon" />
         </IconButton>
-        <IconButton :label="t.addPage" data-test-id="pages-add" @click="emit('add')">
-          <icon-lucide-plus class="size-4" />
+        <IconButton
+          :label="t.addPage"
+          data-test-id="pages-add"
+          :class="sidebar.groupAction"
+          @click="emit('add')"
+        >
+          <icon-lucide-plus :class="sidebar.groupActionIcon" />
         </IconButton>
       </template>
     </div>
-    <div v-if="searching && !collapsed" class="shrink-0 px-2 pb-1">
+    <div v-if="searching && !collapsed" :class="sidebar.search">
       <input
         ref="searchInput"
         v-model="query"
         type="search"
-        :class="pane.search"
+        :class="sidebar.searchField"
         :placeholder="t.searchPages"
         :aria-label="t.searchPages"
         @keydown.stop
@@ -223,7 +258,7 @@ function rowClass(id: string): string[] {
       v-show="!collapsed"
       ref="list"
       data-test-id="pages-scroll"
-      :class="[pane.list, 'shrink-0 overflow-y-auto pb-1']"
+      :class="[sidebar.list, 'shrink-0 overflow-y-auto pb-1.5']"
       :style="{ maxHeight: `${height}px` }"
     >
       <li
@@ -237,13 +272,13 @@ function rowClass(id: string): string[] {
         <div
           v-if="dropIndex === index"
           data-test-id="pages-drop-indicator"
-          :class="[pane.dropLine, '-top-[0.1875rem]']"
+          :class="[sidebar.dropLine, '-top-0.5']"
         />
         <input
           v-if="renaming === page.id"
           ref="renameInput"
           data-test-id="pages-item-input"
-          :class="[pane.input, 'mx-1.5 block h-6 w-[calc(100%-0.75rem)] px-2.5']"
+          :class="sidebar.itemInput"
           :value="page.title"
           :aria-label="t.pageName"
           @keydown.stop
@@ -256,11 +291,11 @@ function rowClass(id: string): string[] {
             <div
               v-if="page.divider"
               data-test-id="pages-divider"
-              :class="[pane.row, 'px-2.5']"
+              :class="sidebar.item"
               @pointerdown="pressRow($event, page.id)"
               @dblclick="startRename(page.id)"
             >
-              <span class="h-px flex-1 bg-border" />
+              <span :class="sidebar.divider" />
             </div>
             <button
               v-else
@@ -272,11 +307,29 @@ function rowClass(id: string): string[] {
               @click="openPage(page.id)"
               @dblclick="startRename(page.id)"
             >
+              <!-- Forevector: the measured page row: a page glyph, the name, a check on the current page. -->
+              <icon-lucide-file :class="sidebar.itemIcon" aria-hidden="true" />
               <span class="truncate">{{ page.title }}</span>
+              <icon-lucide-check
+                v-if="page.id === currentId"
+                data-test-id="pages-item-current"
+                :class="sidebar.itemCheck"
+                aria-hidden="true"
+              />
             </button>
           </AppContextMenuTrigger>
           <ContextMenuPortal>
+            <!-- The reference's page menu: Copy link and Rename, then Add divider, then Delete;
+                 Duplicate is Figma's, kept by Rename. -->
             <ContextMenuContent :class="menuCls.content" :side-offset="2" align="start">
+              <ContextMenuItem
+                v-if="linkable"
+                data-test-id="pages-context-copy-link"
+                :class="menuCls.item"
+                @select="emit('copyLink', page.id)"
+              >
+                {{ menuMessages.copyLink }}
+              </ContextMenuItem>
               <ContextMenuItem
                 data-test-id="pages-context-rename"
                 :class="menuCls.item"
@@ -284,6 +337,25 @@ function rowClass(id: string): string[] {
               >
                 {{ t.renamePage }}
               </ContextMenuItem>
+              <ContextMenuItem
+                v-if="duplicable"
+                data-test-id="pages-context-duplicate"
+                :class="menuCls.item"
+                @select="emit('duplicate', page.id)"
+              >
+                {{ pageMessages.duplicatePage }}
+              </ContextMenuItem>
+              <template v-if="dividable">
+                <ContextMenuSeparator :class="menuCls.separator" />
+                <ContextMenuItem
+                  data-test-id="pages-context-add-divider"
+                  :class="menuCls.item"
+                  @select="emit('addDivider', page.id)"
+                >
+                  {{ pageMessages.addDivider }}
+                </ContextMenuItem>
+              </template>
+              <ContextMenuSeparator v-if="linkable || dividable" :class="menuCls.separator" />
               <ContextMenuItem
                 data-test-id="pages-context-delete"
                 :class="menuCls.item"
@@ -298,10 +370,10 @@ function rowClass(id: string): string[] {
         <div
           v-if="dropIndex === shown.length && index === shown.length - 1"
           data-test-id="pages-drop-indicator"
-          :class="[pane.dropLine, '-bottom-[0.1875rem]']"
+          :class="[sidebar.dropLine, '-bottom-0.5']"
         />
       </li>
-      <li v-if="shown.length === 0" class="px-4 py-2 text-[0.6875rem] text-(--fv-pane-detail)">
+      <li v-if="shown.length === 0" :class="sidebar.empty">
         {{ t.noPages }}
       </li>
     </ul>
@@ -311,10 +383,7 @@ function rowClass(id: string): string[] {
       aria-orientation="horizontal"
       tabindex="0"
       :aria-label="t.resizePages"
-      :class="[
-        pane.line,
-        'relative h-px shrink-0 outline-none after:absolute after:inset-x-0 after:-top-1 after:h-2 after:cursor-row-resize focus-visible:bg-(--fv-pane-focus)'
-      ]"
+      :class="sidebar.resizeRule"
       @pointerdown="startResize"
       @pointermove="resize"
       @pointerup="resizeFrom = null"

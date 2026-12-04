@@ -51,5 +51,10 @@
   "stylisticSet": "风格集 {number}",
   "characterVariants": "字符变体",
   "characterVariant": "字符变体 {number}",
-  "otherFeatures": "其他功能"
+  "otherFeatures": "其他功能",
+  "textSettings": "文本设置",
+  "fontSizePresets": "字号预设",
+  "letterSpacingPresets": "字间距预设",
+  "addUnderline": "添加下划线",
+  "removeDecoration": "移除装饰"
 }

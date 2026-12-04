@@ -12,6 +12,7 @@ import {
   shapeWithTextOutlinePath
 } from './paths'
 import { outlineClips } from './regions'
+import { simplifiedStrokeElement } from './simplified-stroke'
 
 type Attrs = Record<string, string | number | undefined>
 
@@ -63,6 +64,9 @@ export function alignedStrokeElement(
   strokeAttrs: Attrs,
   ctx: SVGExportContext
 ): SVGNode[] {
+  // Forevector: Figma's "Simplify stroke" writes a box's or ellipse's stroke without a clip.
+  const simplified = ctx.simplifyStroke ? simplifiedStrokeElement(node, stroke, strokeAttrs) : null
+  if (simplified) return [simplified]
   const outline = closedOutlinePath(node, ctx)
   if (!outline) return []
   const clipId = nextDefId(ctx, 'clip')

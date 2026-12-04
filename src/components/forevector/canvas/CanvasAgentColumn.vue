@@ -13,9 +13,11 @@ import { ask, askKind } from '@/app/forevector/canvas/brand/ask'
 import { chats, currentChat, newChat, runs } from '@/app/forevector/canvas/brand/runs'
 import type { TaskKind } from '@/app/forevector/canvas/brand/schema'
 import { CHAT_COLUMN, chatWidth, leftOpen } from '@/app/forevector/canvas/layout'
+import { canvasAskFront as askFront } from '@/app/forevector/canvas/tabs'
 import { fvMessages } from '@/app/forevector/messages'
 import Tip from '@/components/ui/overlay/Tip.vue'
 
+import AgentAsks from '../asks/AgentAsks.vue'
 import { AGENT_ICON_BUTTON, AGENT_META } from './agent/agent-ui'
 import AgentChats from './agent/AgentChats.vue'
 import AgentComposer from './agent/AgentComposer.vue'
@@ -77,7 +79,11 @@ defineExpose({ focus: () => composer.value?.focus() })
     :style="{ width: `${Math.min(chatWidth, maxWidth)}px` }"
     :aria-label="t.chat"
   >
-    <AgentChats v-if="listShown" @close="closeList" />
+    <!-- Agents' questions stand over the prompt box, the chats' list too (asks/placement.ts). -->
+    <template v-if="listShown">
+      <AgentChats @close="closeList" />
+      <AgentAsks place="canvas" :front="askFront" />
+    </template>
     <template v-else>
       <header class="flex h-10 shrink-0 items-center gap-1 px-2">
         <Tip v-if="chats.length > 0" as-child :label="t.backToChats">
@@ -134,6 +140,7 @@ defineExpose({ focus: () => composer.value?.focus() })
           </div>
         </template>
       </div>
+      <AgentAsks place="canvas" :front="askFront" />
       <div class="relative px-4 pb-4">
         <Tip v-if="currentChat && !arrivedState.bottom" as-child :label="t.scrollDown">
           <button

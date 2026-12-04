@@ -22,6 +22,11 @@
         "label": "Open from URL…"
       },
       {
+        "id": "open-git",
+        "label": "Open a Git Folder…",
+        "feature": "desktop"
+      },
+      {
         "id": "open-recent",
         "label": "Open Recent"
       },
@@ -52,6 +57,11 @@
         "feature": "document"
       },
       {
+        "id": "save-to-git",
+        "label": "Save to a Git Folder…",
+        "feature": "git-folder"
+      },
+      {
         "id": "save-version",
         "label": "Save to Version History…",
         "accelerator": "CmdOrCtrl+Alt+S",
@@ -66,9 +76,14 @@
         "type": "separator"
       },
       {
+        "id": "export-all",
+        "label": "Export…",
+        "accelerator": "CmdOrCtrl+Shift+E",
+        "feature": "document"
+      },
+      {
         "id": "export-selection",
         "label": "Export Selection",
-        "accelerator": "CmdOrCtrl+Shift+E",
         "feature": "document",
         "sub": [
           {
@@ -76,8 +91,20 @@
             "label": "PNG"
           },
           {
+            "id": "export-jpg",
+            "label": "JPG"
+          },
+          {
+            "id": "export-webp",
+            "label": "WebP"
+          },
+          {
             "id": "export-svg",
             "label": "SVG"
+          },
+          {
+            "id": "export-pdf",
+            "label": "PDF"
           },
           {
             "id": "export-pptx",
@@ -90,6 +117,10 @@
           {
             "id": "export-fig",
             "label": ".fig"
+          },
+          {
+            "id": "export-html-project",
+            "label": "HTML project"
           }
         ]
       },
@@ -173,6 +204,29 @@
         "feature": "document"
       },
       {
+        "id": "copy-as",
+        "label": "Copy as",
+        "feature": "document",
+        "sub": [
+          {
+            "id": "copy-as-text",
+            "label": "Copy as text"
+          },
+          {
+            "id": "copy-as-svg",
+            "label": "Copy as SVG"
+          },
+          {
+            "id": "copy-as-png",
+            "label": "Copy as PNG"
+          },
+          {
+            "id": "copy-as-css",
+            "label": "Copy as CSS"
+          }
+        ]
+      },
+      {
         "id": "copy-properties",
         "label": "Copy Properties",
         "accelerator": "CmdOrCtrl+Alt+C",
@@ -215,6 +269,15 @@
         "id": "selection.selectInverse",
         "label": "Select Inverse",
         "accelerator": "CmdOrCtrl+Shift+A",
+        "feature": "document"
+      },
+      {
+        "type": "separator"
+      },
+      {
+        "id": "find",
+        "label": "Find…",
+        "accelerator": "CmdOrCtrl+F",
         "feature": "document"
       }
     ]
@@ -325,6 +388,14 @@
         "feature": "document"
       },
       {
+        "id": "view-layout-guides",
+        "label": "Layout Guides",
+        "accelerator": "Ctrl+Shift+4",
+        "macAccelerator": "Ctrl+G",
+        "checkbox": true,
+        "feature": "document"
+      },
+      {
         "id": "view-multiplayer-cursors",
         "label": "Multiplayer Cursors",
         "accelerator": "CmdOrCtrl+Alt+\\",
@@ -369,6 +440,33 @@
         ]
       },
       {
+        "id": "interface-scale",
+        "label": "Interface Scale",
+        "feature": "desktop",
+        "sub": [
+          {
+            "id": "interface-scale-current",
+            "label": "100%",
+            "disabled": true
+          },
+          {
+            "id": "interface-scale-reset",
+            "label": "Reset to Default",
+            "accelerator": "CmdOrCtrl+Alt+Shift+0"
+          },
+          {
+            "id": "interface-scale-larger",
+            "label": "Make Larger",
+            "accelerator": "CmdOrCtrl+Alt+Shift+="
+          },
+          {
+            "id": "interface-scale-smaller",
+            "label": "Make Smaller",
+            "accelerator": "CmdOrCtrl+Alt+Shift+-"
+          }
+        ]
+      },
+      {
         "type": "separator"
       },
       {
@@ -390,6 +488,15 @@
             "label": "Snap to Pixel Grid",
             "accelerator": "CmdOrCtrl+Shift+'",
             "checkbox": true
+          },
+          {
+            "id": "zoom-into-selection",
+            "label": "Zoom into Selection",
+            "checkbox": true
+          },
+          {
+            "id": "nudge-amount",
+            "label": "Nudge Amount…"
           }
         ]
       },
@@ -473,6 +580,11 @@
         "accelerator": "CmdOrCtrl+Shift+L"
       },
       {
+        "id": "object.unlock-all",
+        "label": "Unlock all",
+        "accelerator": "CmdOrCtrl+Alt+Shift+L"
+      },
+      {
         "type": "separator"
       },
       {
@@ -516,6 +628,16 @@
       {
         "id": "selection.outlineStroke",
         "label": "Outline stroke"
+      },
+      {
+        "id": "object.swap-fill-stroke",
+        "label": "Swap fill and stroke",
+        "accelerator": "Shift+X"
+      },
+      {
+        "id": "object.remove-auto-layout",
+        "label": "Remove auto layout",
+        "accelerator": "Alt+Shift+A"
       },
       {
         "type": "separator"
@@ -595,8 +717,104 @@
         "accelerator": "CmdOrCtrl+U"
       },
       {
+        "id": "text.strikethrough",
+        "label": "Strikethrough",
+        "accelerator": "CmdOrCtrl+Shift+X"
+      },
+      {
         "id": "text.link",
         "label": "Add link"
+      },
+      {
+        "type": "separator"
+      },
+      {
+        "id": "text.alignment",
+        "label": "Alignment",
+        "sub": [
+          {
+            "id": "text.align-left",
+            "label": "Align text left",
+            "accelerator": "CmdOrCtrl+Alt+L"
+          },
+          {
+            "id": "text.align-center",
+            "label": "Align text center",
+            "accelerator": "CmdOrCtrl+Alt+T"
+          },
+          {
+            "id": "text.align-right",
+            "label": "Align text right",
+            "accelerator": "CmdOrCtrl+Alt+R"
+          },
+          {
+            "id": "text.align-justify",
+            "label": "Justify text",
+            "accelerator": "CmdOrCtrl+Alt+J"
+          }
+        ]
+      },
+      {
+        "id": "text.adjust",
+        "label": "Adjust",
+        "sub": [
+          {
+            "id": "text.adjust-fontSize-up",
+            "label": "Increase font size",
+            "accelerator": "CmdOrCtrl+Shift+."
+          },
+          {
+            "id": "text.adjust-fontSize-down",
+            "label": "Decrease font size",
+            "accelerator": "CmdOrCtrl+Shift+,"
+          },
+          {
+            "type": "separator"
+          },
+          {
+            "id": "text.adjust-fontWeight-up",
+            "label": "Increase font weight",
+            "accelerator": "CmdOrCtrl+Alt+."
+          },
+          {
+            "id": "text.adjust-fontWeight-down",
+            "label": "Decrease font weight",
+            "accelerator": "CmdOrCtrl+Alt+,"
+          },
+          {
+            "type": "separator"
+          },
+          {
+            "id": "text.adjust-lineHeight-up",
+            "label": "Increase line height",
+            "accelerator": "Alt+Shift+."
+          },
+          {
+            "id": "text.adjust-lineHeight-down",
+            "label": "Decrease line height",
+            "accelerator": "Alt+Shift+,"
+          },
+          {
+            "type": "separator"
+          },
+          {
+            "id": "text.adjust-letterSpacing-up",
+            "label": "Increase letter spacing",
+            "accelerator": "Alt+."
+          },
+          {
+            "id": "text.adjust-letterSpacing-down",
+            "label": "Decrease letter spacing",
+            "accelerator": "Alt+,"
+          }
+        ]
+      },
+      {
+        "type": "separator"
+      },
+      {
+        "id": "text.replace-fonts",
+        "label": "Replace fonts…"
       }
     ]
   },
@@ -735,7 +953,7 @@
       {
         "id": "help-shortcuts",
         "label": "Keyboard Shortcuts",
-        "feature": "docs"
+        "accelerator": "Ctrl+Shift+/"
       },
       {
         "id": "help-whats-new",
@@ -743,7 +961,7 @@
       },
       {
         "id": "open-tour",
-        "label": "Open the Tour"
+        "label": "Open Welcome File"
       },
       {
         "id": "check-updates",
@@ -766,7 +984,8 @@
       },
       {
         "id": "help-community",
-        "label": "Community on Discord"
+        "label": "Community on Discord",
+        "feature": "community"
       },
       {
         "id": "help-github",

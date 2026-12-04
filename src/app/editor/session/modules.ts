@@ -4,6 +4,7 @@ import { resolveEditorProfile, type Editor } from '@open-pencil/core'
 import type { IORegistry } from '@open-pencil/core/io'
 import { createSelectedNodeState } from '@open-pencil/vue/editor/selection-state'
 
+import { keepOwnView } from '@/app/collab/own-view'
 import { createDocumentExportActions } from '@/app/document/export'
 import { createDocumentIOActions } from '@/app/document/io'
 import { createDesignCheck } from '@/app/editor/design-check/session'
@@ -61,6 +62,9 @@ export function createEditorStoreModules(
   const mobileClipboard = createMobileClipboardActions(editor)
   const profiler = createProfilerActions(editor)
   const designCheck = createDesignCheck(editor, state)
+  // Forevector: what others do never moves the person's view, past what they delete. A deleted
+  // page on screen gives way to the one beside it, as the editor's own page deletion does.
+  const stopOwnView = keepOwnView(editor, (pageId) => editor.switchPage(pageId))
   // A document opens with the panels its kind starts with: a board on the canvas alone.
   watch(
     () => state.documentKind,
@@ -109,6 +113,7 @@ export function createEditorStoreModules(
     startWatchingCurrentFile: documentIO.startWatchingCurrentFile,
     designCheck,
     dispose: () => {
+      stopOwnView()
       designCheck.dispose()
       editor.releaseGraphResources()
       editor.dispose()

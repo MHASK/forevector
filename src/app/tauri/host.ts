@@ -32,6 +32,10 @@ export type HostProgram =
       scope: 'document' | 'selection'
     }
   | { kind: 'harness'; apiKey?: string; agentDir?: string }
+  /** Forevector: Claude Code's `claude mcp add` for the app's own launcher (Settings › AI). */
+  | { kind: 'addToClaudeCode'; port: number | null }
+  /** Forevector: a person's MCP server, by id, run as they approved it (Settings › MCP). */
+  | { kind: 'mcpStdio'; server: string }
 
 const hostEventSchema = v.variant('type', [
   v.object({ type: v.literal('stdout'), data: v.string() }),

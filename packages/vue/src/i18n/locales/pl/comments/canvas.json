@@ -1,0 +1,18 @@
+{
+  "leaveComment": "Zostaw komentarz",
+  "markResolved": "Oznacz jako rozwiązany",
+  "markUnresolved": "Oznacz jako nierozwiązany",
+  "threadActions": "Działania komentarza",
+  "closeComment": "Zamknij komentarz",
+  "replies": {
+    "one": "{count} odpowiedź",
+    "few": "{count} odpowiedzi",
+    "many": "{count} odpowiedzi"
+  },
+  "discardTitle": "Odrzucić zmiany?",
+  "discardText": "Ten komentarz ma niewysłane zmiany. Czy chcesz je odrzucić?",
+  "keepEditing": "Edytuj dalej",
+  "discard": "Odrzuć",
+  "commentsHidden": "Komentarze ukryte",
+  "commentsShown": "Komentarze widoczne"
+}

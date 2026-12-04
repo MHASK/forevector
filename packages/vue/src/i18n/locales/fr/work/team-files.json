@@ -1,0 +1,8 @@
+{
+  "onMembersDevices": "Sur les appareils des membres",
+  "alsoOnServer": "Aussi enregistré sur le serveur de l’équipe",
+  "keptOnServer": "Conservé sur le serveur de l’équipe, lecture seule",
+  "serverKeepsNoFiles": "Ce serveur d’équipe ne conserve aucun fichier. Enregistrez une copie sur cet appareil pour garder vos modifications.",
+  "startedOnDevice": "Créé sur cet appareil. Cette équipe garde ses fichiers sur les appareils des membres : partagez-le en direct pour y travailler ensemble.",
+  "historyKept": "Le serveur de l’équipe conserve ces versions d’avant. Ouvrez-en une pour la consulter ou enregistrez une copie sur cet appareil."
+}

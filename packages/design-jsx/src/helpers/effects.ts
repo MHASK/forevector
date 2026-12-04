@@ -3,6 +3,7 @@ import type {
   Effect,
   GlassEffectParams,
   NoiseEffectParams,
+  ShaderEffectKind,
   TextureEffectParams
 } from '@open-pencil/scene-graph'
 import { parseColor } from '@open-pencil/scene-graph/color'
@@ -15,6 +16,12 @@ import {
   TRANSPARENT
 } from '@open-pencil/scene-graph/constants'
 import type { Color, Vector } from '@open-pencil/scene-graph/primitives'
+import {
+  createShaderEffect,
+  isShaderEffectKind,
+  SHADER_EFFECT_KINDS,
+  SHADER_EFFECT_SPECS
+} from '@open-pencil/scene-graph/shaders'
 
 export type EffectColor = string | Color
 
@@ -220,4 +227,38 @@ export function texture(options: TextureEffectOptions = {}): Effect {
     visible: options.visible ?? true,
     texture: params
   }
+}
+
+/**
+ * Forevector: a shader effect's settings, by the names its kind gives them, such as
+ * `{ size: 12 }` for a pixelate; a colour as a CSS string or `{ r, g, b, a }`.
+ */
+export interface ShaderEffectOptions {
+  visible?: boolean
+  [setting: string]: number | EffectColor | boolean | undefined
+}
+
+/**
+ * Forevector: an effect that runs the layer's pixels through a shader, such as
+ * `shaderEffect('PIXELATE', { size: 12 })`: one of PIXELATE, HALFTONE, DITHER,
+ * CHROMATIC_ABERRATION, POSTERIZE, DUOTONE, VIGNETTE, WAVE, or SCANLINES.
+ */
+export function shaderEffect(kind: ShaderEffectKind, options: ShaderEffectOptions = {}): Effect {
+  if (!isShaderEffectKind(kind)) {
+    throw new Error(`shaderEffect() takes one of ${SHADER_EFFECT_KINDS.join(', ')}, not ${kind}`)
+  }
+  const effect = createShaderEffect(kind)
+  const values = { ...effect.shader?.values }
+  for (const setting of SHADER_EFFECT_SPECS[kind].settings) {
+    const value = options[setting.key]
+    if (setting.type === 'number' && typeof value === 'number') values[setting.key] = value
+    if (setting.type === 'color' && (typeof value === 'string' || isColorObject(value))) {
+      values[setting.key] = { ...toColor(value) }
+    }
+  }
+  return { ...effect, visible: options.visible ?? true, shader: { kind, values } }
+}
+
+function isColorObject(value: unknown): value is Color {
+  return typeof value === 'object' && value !== null && 'r' in value && 'g' in value
 }

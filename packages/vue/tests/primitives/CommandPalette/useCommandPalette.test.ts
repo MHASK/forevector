@@ -80,3 +80,29 @@ describe('nested steps', () => {
     expect(labels(filteredGroups.value)).toHaveLength(12)
   })
 })
+
+describe('searched groups', () => {
+  const withLayers = () =>
+    useCommandPalette({
+      groups: [
+        { id: 'commands', items: [{ id: 'zoom', label: 'Zoom to fit' }] },
+        {
+          id: 'layers',
+          searched: true,
+          items: [{ id: 'layer', label: 'Hero', description: 'Welcome text · Page 1' }]
+        }
+      ]
+    })
+
+  test('stay out of the unfiltered list', () => {
+    expect(labels(withLayers().filteredGroups.value)).toEqual(['Zoom to fit'])
+  })
+
+  test('list their items as given while something is typed, after the matched commands', () => {
+    const { searchTerm, filteredGroups } = withLayers()
+    searchTerm.value = 'welcome'
+    expect(labels(filteredGroups.value)).toEqual(['Hero'])
+    searchTerm.value = 'zoom'
+    expect(labels(filteredGroups.value)).toEqual(['Zoom to fit', 'Hero'])
+  })
+})

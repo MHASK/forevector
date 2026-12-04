@@ -128,7 +128,9 @@ export function createOkHCLFieldFormats(
   profile: () => ColorProfile
 ) {
   function getFieldFormat(node: SceneNode | null, index: number, kind: ColorKind) {
-    if (!node) return 'rgb' as const
+    // Forevector: a colour field reads as hex until another format is chosen, as the measured
+    // picker and Figma's do.
+    if (!node) return 'hex' as const
     const key = fieldKey(kind, node.id, index)
     const stored = fieldFormats.value.get(key)
     if (stored) return stored
@@ -137,7 +139,7 @@ export function createOkHCLFieldFormats(
       kind === 'fill'
         ? getFillOkHCLColor(node, index, profile())
         : getStrokeOkHCLColor(node, index, profile())
-    return okhcl ? 'okhcl' : 'rgb'
+    return okhcl ? 'okhcl' : 'hex'
   }
 
   function setFillFieldFormat(node: SceneNode, index: number, format: ColorFieldFormat) {

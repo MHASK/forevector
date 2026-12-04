@@ -159,6 +159,11 @@ export function renderTextNode(
   ctx: SVGExportContext,
   fillOpacity?: number
 ): SVGNode {
+  // Forevector: Figma's "Outline text" draws the glyphs as one path in the layer's fill.
+  const outline = ctx.textOutline?.(node)
+  if (outline) {
+    return svg('path', { d: outline, fill: fillAttr ?? undefined, 'fill-opacity': fillOpacity })
+  }
   const { textLayout } = ctx
   const direction = resolveNodeTextDirection(node)
   const lines = textLayout ? textLayout(node) : null

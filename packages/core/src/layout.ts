@@ -181,6 +181,42 @@ export function computeSubtreeLayouts(
 }
 
 /**
+ * Forevector: lays out a page as it loads, as `computeAllLayouts` does within
+ * `applyDerivedLayoutDuring`, its top-level layers a few at a time with `pause` between them once
+ * a slice has run `sliceMs`: one pass over a large page held the main thread half a second. The
+ * page's own layers lay out apart, so the result is one pass's.
+ */
+export async function layOutLoadedPageInSlices(
+  graph: SceneGraph,
+  pageId: string,
+  pause: () => Promise<void>,
+  sliceMs: number
+): Promise<void> {
+  const page = graph.getNode(pageId)
+  if (!page) return
+  const visited = new Set<string>()
+  const relaid = new Set<string>()
+  const layOut = (fn: () => void) =>
+    graph.applyDerivedLayoutDuring(() => graph.withLayoutMutations(fn))
+  // The page's layers as it was when this began; one added meanwhile is laid out by its own edit.
+  const childIds = page.childIds.slice()
+  let sliceStarted = performance.now()
+  for (const childId of childIds) {
+    layOut(() => computeLayoutsBottomUp(graph, childId, visited, relaid))
+    if (performance.now() - sliceStarted < sliceMs) continue
+    await pause()
+    sliceStarted = performance.now()
+  }
+  layOut(() => {
+    computeLayoutsBottomUp(graph, pageId, visited, relaid)
+    if (applyEffectiveGeneratedTextLayout(graph, pageId)) {
+      computeLayoutsBottomUp(graph, pageId, new Set(), relaid)
+    }
+    routeUnroutedConnectors(graph, pageId)
+  })
+}
+
+/**
  * Routes each connector that has no route yet, as one read from a file that saved none, once its
  * label is measured, as FigJam routes such a connector when it opens. A saved route is kept.
  */

@@ -81,16 +81,23 @@ export function createDocumentExportActions(
 
   // Export a batch of targets. A single file downloads directly; multiple files
   // are bundled into one zip so the user gets a single download.
-  async function exportTargets(requests: ExportTargetRequest[]) {
-    if (requests.length === 0) return
+  // Forevector: `extraFiles`, files made elsewhere (such as an image fill's original bytes) that go
+  // in the same download; `zipName` names the zip. Tells whether the files were delivered.
+  async function exportTargets(
+    requests: ExportTargetRequest[],
+    extraFiles: ExportedFile[] = [],
+    zipName?: string
+  ): Promise<boolean> {
+    if (requests.length === 0 && extraFiles.length === 0) return false
 
     const files: ExportedFile[] = []
     for (const request of requests) {
       files.push(await renderExportFile(request.target, request.formatId, request.options))
     }
+    for (const file of extraFiles) files.push(file)
 
     const baseNames = new Set(requests.map((r) => getExportBaseName(editor.graph, r.target)))
-    const zipBaseName = baseNames.size === 1 ? [...baseNames][0] : 'export'
+    const zipBaseName = zipName ?? (baseNames.size === 1 ? [...baseNames][0] : 'export')
     const saved =
       files.length === 1
         ? await saveExportFile(files[0])
@@ -105,6 +112,7 @@ export function createDocumentExportActions(
     // Counted once delivered, so a failed render or a cancelled save is not an export.
     if (saved)
       for (const { formatId } of requests) trackDocumentFormat('document_exported', formatId)
+    return saved
   }
 
   async function exportSelection(scale: number, formatId: BuiltinIOFormatId) {
@@ -113,6 +121,8 @@ export function createDocumentExportActions(
 
   return {
     renderExportImage,
+    // Forevector: one file rendered as exporting it would, for previews such as a slice's.
+    renderExportFile,
     listSelectionExportFormats,
     exportTarget,
     exportTargets,

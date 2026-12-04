@@ -48,7 +48,9 @@ export const documentRoles = {
     document: ['read', 'comment', 'edit', 'moderate', 'share', 'delete', 'purge']
   }),
   editor: accessControl.newRole({ document: ['read', 'comment', 'edit', 'moderate', 'share'] }),
-  viewer: accessControl.newRole({ document: ['read', 'comment'] })
+  // Forevector: a grant to comment reads and comments; one to view only reads.
+  commenter: accessControl.newRole({ document: ['read', 'comment'] }),
+  viewer: accessControl.newRole({ document: ['read'] })
 }
 
 export type DocumentRole = keyof typeof documentRoles
@@ -56,6 +58,7 @@ export type DocumentRole = keyof typeof documentRoles
 /** The document role a direct grant of this permission gives. */
 export const GRANT_DOCUMENT_ROLE: Record<DocumentPermission, DocumentRole> = {
   view: 'viewer',
+  comment: 'commenter',
   edit: 'editor'
 }
 

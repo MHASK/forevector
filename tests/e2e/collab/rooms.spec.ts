@@ -57,7 +57,7 @@ test('a share link opens the room in its own tab, waiting until someone with it 
     )
     await expect(guest.page.getByRole('link', { name: 'Download' })).toHaveAttribute(
       'href',
-      'https://github.com/open-pencil/open-pencil/releases/latest'
+      'https://github.com/MHASK/forevector/releases/latest'
     )
 
     host = await createPeer(browser, 'Host', relay.url)

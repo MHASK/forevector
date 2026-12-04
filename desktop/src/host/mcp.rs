@@ -65,7 +65,7 @@ fn random_hex() -> Result<String, String> {
 /// The token an MCP client connects with: an HMAC-SHA-256 of the context, keyed with the
 /// server's token, as `mcpClientToken` works it out.
 #[expect(clippy::expect_used, reason = "HMAC takes a key of any length")]
-fn client_token(server: &str) -> String {
+pub(crate) fn client_token(server: &str) -> String {
     let mut mac =
         Hmac::<Sha256>::new_from_slice(server.as_bytes()).expect("HMAC takes a key of any length");
     mac.update(CLIENT_TOKEN_CONTEXT);
@@ -90,6 +90,26 @@ pub struct ConsentRequest {
     pub path: String,
     #[serde(default)]
     pub client: Option<String>,
+    /// Forevector: `work` for a work tool's step (`stdioPathConsent`), whose `path` is only a
+    /// summary of `action` and `detail`.
+    #[serde(default)]
+    pub kind: Option<String>,
+    #[serde(default)]
+    pub action: Option<String>,
+    #[serde(default)]
+    pub detail: Vec<String>,
+}
+
+impl ConsentRequest {
+    /// Forevector: the step a work tool asks about, as a sentence and what it touches, when the
+    /// question is one.
+    pub fn work_step(&self) -> Option<(String, Vec<String>)> {
+        if self.kind.as_deref() != Some("work") {
+            return None;
+        }
+        let action = self.action.clone().unwrap_or_else(|| self.path.clone());
+        Some((action, self.detail.clone()))
+    }
 }
 
 /// A line the server writes to the app, besides its log.
@@ -153,9 +173,22 @@ mod tests {
                 access: Access::Write,
                 path: "/Users/me/a.fig".to_owned(),
                 client: Some("claude-code".to_owned()),
+                kind: None,
+                action: None,
+                detail: Vec::new(),
             })
         );
         assert_eq!(consent_request("OpenPencil MCP server"), None);
+        // Forevector: a work step is asked as itself.
+        let work = consent_request(
+            r#"{"type":"consent","id":4,"tool":"archive_files","access":"write","path":"Archive files: A","client":"codex","kind":"work","risk":"archive","action":"Archive files","detail":["A"]}"#,
+        )
+        .unwrap();
+        assert_eq!(
+            work.work_step(),
+            Some(("Archive files".to_owned(), vec!["A".to_owned()]))
+        );
+        assert_eq!(consent_request(line).unwrap().work_step(), None);
         assert_eq!(consent_request(r#"{"type":"other","id":1}"#), None);
         assert_eq!(
             consent_answer(3, true),

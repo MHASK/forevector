@@ -30,11 +30,15 @@ export const RENDER_SCRIPTS = {
  * Tries to render a web page in a hidden desktop webview of `viewport`'s size, where its scripts
  * run and build it, as a browser shows it, and reads back the document they built. Rejects when
  * the page cannot be rendered, and when `signal` aborts, which closes the page at once.
+ * Forevector: only a public page renders, and it reaches public addresses only; `typedLocal` says
+ * the person typed the address, which lets one on this computer render too
+ * (`desktop/src/network/page.rs`).
  */
 export async function renderWebPage(
   url: string,
   viewport: DesignViewport,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  { typedLocal = false }: { typedLocal?: boolean } = {}
 ): Promise<RenderedWebPage> {
   signal?.throwIfAborted()
   const id = randomHex(16)
@@ -48,7 +52,8 @@ export async function renderWebPage(
         width: viewport.width,
         height: viewport.height,
         settleScript: RENDER_SCRIPTS.settle,
-        snapshotScript: RENDER_SCRIPTS.snapshot
+        snapshotScript: RENDER_SCRIPTS.snapshot,
+        typedLocal
       }
     })
     signal?.throwIfAborted()

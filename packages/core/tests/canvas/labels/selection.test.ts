@@ -5,6 +5,7 @@ import { getCanvasKit } from '@open-pencil/core/canvaskit'
 import { SceneGraph } from '@open-pencil/scene-graph'
 import { expectDefined } from '@open-pencil/test-support/assert'
 
+import { sizeLabelText } from '#core/canvas/labels/selection'
 import { renderFromEditorState } from '#core/canvas/renderer/pipeline'
 import { BLACK, SIZE_PILL_HEIGHT, SIZE_PILL_PADDING_Y } from '#core/constants'
 import { createDefaultEditorState } from '#core/editor'
@@ -62,4 +63,33 @@ test('a selection shows its size under it in the selection colour', () => {
 
 test('a host that turns size labels off gets none', () => {
   expect(pillPixel(false)).toEqual([0, 0, 0])
+})
+
+const WORDS = { hug: 'Hug', fill: 'Fill' }
+
+test('the size label names a side that hugs or fills before its number', () => {
+  const graph = new SceneGraph()
+  const page = expectDefined(graph.getPages()[0], 'page')
+  const stack = graph.createNode('FRAME', page.id, { x: 0, y: 0, width: 200, height: 100 })
+  graph.updateNode(stack.id, {
+    layoutMode: 'VERTICAL',
+    primaryAxisSizing: 'HUG',
+    counterAxisSizing: 'FIXED'
+  })
+  const text = graph.createNode('TEXT', stack.id, { x: 0, y: 0, width: 177, height: 17 })
+  graph.updateNode(text.id, { textAutoResize: 'WIDTH_AND_HEIGHT' })
+  const fill = graph.createNode('RECTANGLE', stack.id, { x: 0, y: 0, width: 200, height: 40 })
+  graph.updateNode(fill.id, { layoutAlignSelf: 'STRETCH' })
+  const node = (id: string) => expectDefined(graph.getNode(id), id)
+
+  expect(sizeLabelText(graph, node(text.id), WORDS)).toBe('Hug 177 × Hug 17')
+  expect(sizeLabelText(graph, node(stack.id), WORDS)).toBe('200 × Hug 100')
+  expect(sizeLabelText(graph, node(fill.id), WORDS)).toBe('Fill 200 × 40')
+})
+
+test('without words the size label shows the numbers alone', () => {
+  const graph = new SceneGraph()
+  const page = expectDefined(graph.getPages()[0], 'page')
+  const { id } = graph.createNode('RECTANGLE', page.id, LAYER)
+  expect(sizeLabelText(graph, expectDefined(graph.getNode(id), 'layer'))).toBe('48 × 32')
 })

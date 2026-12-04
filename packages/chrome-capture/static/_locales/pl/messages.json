@@ -1,0 +1,47 @@
+{
+  "extName": {
+    "message": "Tomadora Capture"
+  },
+  "extDescription": {
+    "message": "Skopiuj stronę internetową lub jej część i wklej ją do Tomadora jako edytowalne warstwy. Nic nie opuszcza twojego komputera."
+  },
+  "actionTitle": {
+    "message": "Skopiuj tę stronę do Tomadora"
+  },
+  "commandCapturePage": {
+    "message": "Skopiuj całą stronę"
+  },
+  "commandPickElement": {
+    "message": "Wybierz część strony do skopiowania"
+  },
+  "popupCopyPage": {
+    "message": "Skopiuj całą stronę"
+  },
+  "popupPickElement": {
+    "message": "Wybierz element"
+  },
+  "popupHint": {
+    "message": "Potem wklej ją do pliku Tomadora."
+  },
+  "popupPrivacy": {
+    "message": "Nic nie opuszcza twojego komputera."
+  },
+  "statusCopying": {
+    "message": "Kopiowanie…"
+  },
+  "statusCopied": {
+    "message": "Skopiowano. Wklej to do pliku Tomadora."
+  },
+  "statusTooLarge": {
+    "message": "Ta strona jest za duża do skopiowania (ponad 15 MB). Wybierz jej część."
+  },
+  "statusRestricted": {
+    "message": "Tej strony nie można skopiować. Strony przeglądarki i sklep z rozszerzeniami są wyłączone."
+  },
+  "statusFailed": {
+    "message": "Nie udało się skopiować tej strony."
+  },
+  "pickerHint": {
+    "message": "Kliknij część strony, aby ją skopiować. Naciśnij Esc, aby przerwać."
+  }
+}

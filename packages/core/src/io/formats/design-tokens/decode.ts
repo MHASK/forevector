@@ -17,7 +17,7 @@ import type { Color } from '@open-pencil/scene-graph/primitives'
 import { easingForBezier, ROOT_FONT_SIZE_PX } from '@open-pencil/scene-graph/variables'
 
 import type { ReadToken } from './read'
-import { OPENPENCIL_EXTENSION } from './types'
+import { ownExtension } from './types'
 
 /** A `{group.token}` reference, as its path segments. */
 export function referencePath(value: unknown): string[] | null {
@@ -283,7 +283,8 @@ export function decodeVariableToken(
 ): DecodedVariable | DecodeFailure {
   const tokenType = variableTypeOf(token)
   if (tokenType === 'unsupported-type' || tokenType === 'invalid-value') return tokenType
-  const own = v.safeParse(ownFieldsSchema, token.extensions[OPENPENCIL_EXTENSION])
+  // Forevector: our own key or upstream's (`ownExtension`).
+  const own = v.safeParse(ownFieldsSchema, ownExtension(token.extensions))
   const fields = own.success ? own.output : {}
   // A duration is a timing, unless OpenPencil wrote it for a number kept in ms or s.
   const type = token.type === 'duration' && !fields.unit ? 'TIMING' : tokenType

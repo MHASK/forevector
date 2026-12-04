@@ -37,9 +37,10 @@ export async function resolveDocumentAccess(
 ): Promise<DocumentAccess | undefined> {
   const grants = await documentAccessGrants(database, userId, documentId)
   if (!grantsAllow(grants, { document: ['read'] })) return undefined
-  const permission: DocumentPermission = grantsAllow(grants, { document: ['edit'] })
-    ? 'edit'
-    : 'view'
+  // Forevector: commenting is a permission of its own, between viewing and editing.
+  let permission: DocumentPermission = 'view'
+  if (grantsAllow(grants, { document: ['edit'] })) permission = 'edit'
+  else if (grantsAllow(grants, { document: ['comment'] })) permission = 'comment'
   return {
     permission,
     canManageSharing: grantsAllow(grants, { document: ['share'] }),
@@ -49,7 +50,8 @@ export async function resolveDocumentAccess(
 
 /**
  * What the user may do with a live document's comments, or undefined when they may not read it:
- * everyone who can read may comment, and those who can edit may delete anyone's comments.
+ * those who may comment write them (Forevector: not those who may only view), and those who can
+ * edit may delete anyone's comments.
  */
 export async function resolveDocumentCommentAccess(
   database: AccessDatabase,

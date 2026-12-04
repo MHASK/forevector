@@ -33,7 +33,13 @@ function updateOpen(open: boolean) {
       :description="files.saveBeforeClosingDescription"
       :show-close="false"
       :ui="documentCloseUI"
-    />
+    >
+      <!-- Forevector: a line about where the document's work is, as a branch (close-note.ts). -->
+      <template v-if="prompt?.note" #description>
+        {{ files.saveBeforeClosingDescription }}
+        <span class="mt-1.5 block" data-test-id="close-prompt-note">{{ prompt.note }}</span>
+      </template>
+    </AppDialogHeader>
     <AppDialogFooter :ui="documentCloseUI">
       <template #start>
         <AppButton color="neutral" variant="ghost" @click="answerClosePrompt('discard')">

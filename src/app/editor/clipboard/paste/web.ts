@@ -9,6 +9,8 @@ import { messageStores } from '@open-pencil/vue/i18n'
 import { loadHTMLImporter } from '@/app/document/io/importer'
 import { pageFetch } from '@/app/document/io/url/fetch'
 import { importIconMatcher } from '@/app/editor/icons/provider'
+import { captureFromClipboard } from '@/app/forevector/capture/clipboard'
+import { offerPageImport, pastedWebAddress } from '@/app/forevector/import-url/paste'
 import { toast } from '@/app/shell/ui'
 
 import { isDesignClipboardHTML } from '../html'
@@ -210,6 +212,9 @@ export async function pasteWebClipboard(
   clipboard: WebClipboard,
   cursorPos?: Vector
 ): Promise<boolean> {
+  // Forevector: a capture from the Tomadora extension pastes as layers at once (`forevector/capture`).
+  const capture = captureFromClipboard(clipboard)
+  if (capture) return pasteHTMLAsLayers(editor, capture.markup, pastePoint(editor, cursorPos))
   const { text, links } = pastedText(clipboard)
   const { x, y } = pastePoint(editor, cursorPos)
   rememberWebClipboard(clipboard.html, clipboard.text)
@@ -220,7 +225,9 @@ export async function pasteWebClipboard(
     return offered && markup ? pasteHTMLAsLayers(editor, markup, { x, y }) : false
   }
   const pastedId = await editor.pasteText(text, x, y, links)
-  if (!pastedId || !markup) return pastedId !== null
+  // Forevector: a pasted web address offers to import its page in its place (`import-url/paste.ts`).
+  const address = pastedId ? pastedWebAddress(text) : null
+  if (!pastedId || (!markup && !address)) return pastedId !== null
   // The step this paste made, which the offer and its undo are about, whatever is pasted later.
   // `pasteText` selects its text and records its step together, so while the text is still the
   // whole selection, no later paste has recorded one since.
@@ -228,6 +235,13 @@ export async function pasteWebClipboard(
   const own = selected.size === 1 && selected.has(pastedId)
   const step =
     own && editor.undo.undoLabel === PASTE_TEXT_LABEL ? (editor.undo.peekUndo() ?? null) : null
+  if (address) {
+    offerPageImport(editor, address, { x, y }, () => {
+      if (isLastTextPaste(editor, step, pastedId)) editor.undoAction()
+    })
+    return true
+  }
+  if (!markup) return true
   // The text is in first; the offer of layers waits for the importer, which may load slowly or
   // not at all, and shows only while that paste is still the last edit.
   void offerLayers(editor, clipboard, markup, { step, pastedId }, { x, y })

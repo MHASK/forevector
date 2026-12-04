@@ -7,7 +7,7 @@ import type { MotionPreset } from './motion/presets'
 import type { KeyframeTrack, MotionTimeline } from './motion/types'
 import type { Color, Matrix, Rect, Vector } from './primitives'
 import type { ShapeWithTextType } from './shape-with-text/kinds'
-import type { LayerAnimation, SlideSettings } from './slides/types'
+import type { LayerAnimation, SlideSettings, SlideTransitionStyle } from './slides/types'
 
 export interface SceneGraphEvents {
   'node:created': (node: SceneNode) => void
@@ -168,6 +168,11 @@ export type NodeType =
    * version and property definitions. OpenPencil keeps it for Figma and never draws it.
    */
   | 'CODE_COMPONENT'
+  /**
+   * Forevector: Figma's slice, an area of the canvas marked for export. It draws nothing; its
+   * export draws whatever shows inside it.
+   */
+  | 'SLICE'
 
 export type FillType =
   | 'SOLID'
@@ -210,6 +215,12 @@ export interface GradientStop {
   position: number
 }
 
+/**
+ * Forevector: the colour space a gradient blends its stops in: the plain sRGB blend, OKLab
+ * ("Average color") or OKLCH ("Nearest hue"); see `paints/interpolation`.
+ */
+export type GradientInterpolation = 'SRGB' | 'OKLAB' | 'OKLCH'
+
 export type GradientTransform = Matrix
 
 export interface LibraryAssetRef {
@@ -236,6 +247,11 @@ export interface Fill {
   blendMode?: BlendMode
   gradientStops?: GradientStop[]
   gradientTransform?: GradientTransform
+  /**
+   * Forevector: the space a gradient blends in; none is the plain sRGB blend. Drawn and written
+   * with sampled stops, the author's stops staying as they are (`paints/interpolation`).
+   */
+  gradientInterpolation?: GradientInterpolation
   /** The image an IMAGE paint draws, or the poster frame a VIDEO paint draws in its clip's place. */
   imageHash?: string
   /** A VIDEO paint's clip, which `imageHash`'s poster frame stands in for when drawn. */
@@ -370,6 +386,8 @@ export interface Effect {
     | 'GLASS'
     | 'NOISE'
     | 'TEXTURE'
+    // Forevector: a shader drawn over what the layer draws (`shader`); `.fig` keeps it as plugin data.
+    | 'SHADER'
   color: Color
   offset: Vector
   radius: number
@@ -385,6 +403,53 @@ export interface Effect {
   noise?: NoiseEffectParams
   /** Set on a `TEXTURE` effect, and only there. */
   texture?: TextureEffectParams
+  /** Forevector: set on a `SHADER` effect, and only there. */
+  shader?: ShaderEffectParams
+}
+
+// Forevector: shader effects, drawn by the renderer's own programs (`scene-graph/shaders/effects`).
+/** The shaders a `SHADER` effect can draw over a layer. */
+export type ShaderEffectKind =
+  | 'PIXELATE'
+  | 'HALFTONE'
+  | 'DITHER'
+  | 'CHROMATIC_ABERRATION'
+  | 'POSTERIZE'
+  | 'DUOTONE'
+  | 'VIGNETTE'
+  | 'WAVE'
+  | 'SCANLINES'
+
+/**
+ * A shader effect's settings: which shader it draws, and each setting its kind's spec names, by
+ * key, a number or a colour. A setting it lacks, or one out of range, draws as the spec says.
+ */
+export interface ShaderEffectParams {
+  kind: ShaderEffectKind
+  values: Record<string, number | Color>
+}
+
+// Forevector: CSS-style layer filters, kept apart from Figma's effects.
+/** A CSS filter function a layer can be drawn through, as `filter` names it in CSS. */
+export type LayerFilterType =
+  | 'BLUR'
+  | 'BRIGHTNESS'
+  | 'CONTRAST'
+  | 'SATURATE'
+  | 'GRAYSCALE'
+  | 'HUE_ROTATE'
+  | 'INVERT'
+  | 'SEPIA'
+
+/**
+ * One filter a layer is drawn through, in CSS's terms: `amount` is the blur's deviation in px,
+ * the hue turn in degrees, and otherwise the CSS factor, 1 being 100%. A layer's filters run in
+ * order on everything it and its children draw, after its effects, as CSS's `filter` runs.
+ */
+export interface LayerFilter {
+  type: LayerFilterType
+  amount: number
+  visible: boolean
 }
 
 export type ConstraintType = 'MIN' | 'CENTER' | 'MAX' | 'STRETCH' | 'SCALE'
@@ -734,6 +799,95 @@ export interface SourceLibraryPublication {
   catalogSource?: string
 }
 
+/**
+ * Forevector: a picture attached to a comment or reply. Its bytes are among the document's images
+ * under `hash`, so they travel with the file and a room as paint images do.
+ */
+export interface CommentImage {
+  hash: string
+  width: number
+  height: number
+  /** The file name it was attached as, for readers. */
+  name?: string
+}
+
+/**
+ * Forevector: someone asked to review: a person, or an agent, which works for `owner`. `id` is
+ * stable within the review: `person:<account or name>` or `agent:<name>:<owner>`.
+ */
+export interface CommentReviewer {
+  id: string
+  kind: 'person' | 'agent'
+  name: string
+  /** For an agent, the person it works for. */
+  owner?: string
+  /** A person's account, where one is known. */
+  userId?: string
+  /** An agent's AI system, for its logo (`claude`, `codex`, …). */
+  logo?: string
+}
+
+/** Forevector: where a reviewer stands in the current round. */
+export type CommentReviewStatus = 'waiting' | 'approved' | 'changes'
+
+/** Forevector: the covered frames as they were when every reviewer approved, for See changes. */
+export interface CommentReviewApproval {
+  /** The round approved: how many times the review had reopened before. */
+  round: number
+  at: string
+  /** Each covered frame's state key (a hash of its layers) and name. */
+  frames: { id: string; key: string; name: string }[]
+  /** The covered frames as a version snapshot (JSON), for the before side of See changes. */
+  snapshot?: string
+}
+
+/**
+ * Forevector: a review is a comment thread pinned to the frames it covers, with reviewers. Their
+ * decisions and its reopening are replies carrying a `review` event, so decisions people make at
+ * once all stay when copies merge; this part says what is reviewed and by whom.
+ */
+export interface CommentReview {
+  /** The thread's number in its file, as the comments list numbers it. */
+  number: number
+  title: string
+  pageId: string
+  frameIds: string[]
+  requester: CommentReviewer
+  reviewers: CommentReviewer[]
+  requestedAt: string
+  /** Set when every reviewer approved; kept through a reopening as its before side. */
+  approval?: CommentReviewApproval | null
+  /**
+   * The frames when it was asked for, or asked for again: the start of its Changes tab and of
+   * "New changes" before anyone approved. Same shape as an approval.
+   */
+  opened?: CommentReviewApproval | null
+}
+
+/** Forevector: a step of a review, carried by a reply. */
+export interface CommentReviewEvent {
+  /** `asked`: the person who asked asks again, which starts a new round. */
+  kind: 'approved' | 'changes' | 'reopened' | 'asked'
+  /** The reviewer who decided, by `CommentReviewer.id`. */
+  reviewer?: string
+  /** For a reopening: how many layers changed, and who changed them. */
+  layers?: number
+  by?: string
+}
+
+/**
+ * Forevector: the people reacting to a comment or reply with one emoji. `at` keeps when each
+ * person last added or took back this emoji, someone who took it back staying there without
+ * being in `by`, so copies merge with additions and removals both kept (`merge.ts`).
+ */
+export interface CommentReaction {
+  /** The emoji as text, drawn in the system's emoji font. */
+  emoji: string
+  /** Who reacts with it now, by the name the room shows them by. */
+  by: string[]
+  at?: Record<string, string>
+}
+
 /** A reply in a canvas comment thread. */
 export interface CommentReply {
   id: string
@@ -744,6 +898,14 @@ export interface CommentReply {
   agent?: string
   /** Markdown: bold, italic, strikethrough, links and lists. */
   text: string
+  /** Forevector: pictures attached to it. */
+  images?: CommentImage[]
+  /** Forevector: the review step it records, for a review thread's decisions. */
+  review?: CommentReviewEvent
+  /** Forevector: when its author last changed its text; the latest edit wins when copies merge. */
+  editedAt?: string
+  /** Forevector: emoji people reacted with. */
+  reactions?: CommentReaction[]
   createdAt: string
   deleted?: boolean
 }
@@ -770,6 +932,12 @@ export interface CommentThread {
   agent?: string
   /** Markdown: bold, italic, strikethrough, links and lists. */
   text: string
+  /** Forevector: pictures attached to the thread's first comment. */
+  images?: CommentImage[]
+  /** Forevector: when its author last changed the first comment's text. */
+  editedAt?: string
+  /** Forevector: emoji people reacted to the first comment with. */
+  reactions?: CommentReaction[]
   createdAt: string
   /** Bumped on every change. */
   updatedAt: string
@@ -777,6 +945,8 @@ export interface CommentThread {
   resolvedAt?: string | null
   /** Deleted threads stay as tombstones so a stale copy cannot bring them back. */
   deleted?: boolean
+  /** Forevector: what a review thread reviews and who reviews it. */
+  review?: CommentReview
   replies: CommentReply[]
 }
 
@@ -799,6 +969,8 @@ export interface SceneNode {
   fills: Fill[]
   strokes: Stroke[]
   effects: Effect[]
+  // Forevector: CSS-style filters; `.fig` files keep them as plugin data.
+  filters: LayerFilter[]
   layoutGrids: LayoutGrid[]
   guides: CanvasGuide[]
   fillStyleId: string | null
@@ -994,6 +1166,21 @@ export interface SceneNode {
    * as FigJam does once the shape's height was set.
    */
   shapeTruncates: boolean
+  // Forevector: prototyping, as Figma keeps it on layers and pages.
+  /** What triggers on the layer do while its prototype plays, in order. */
+  reactions: PrototypeReaction[]
+  /** On a frame at the top of a page: the flow that starts at it; null for none. */
+  flowStartingPoint: PrototypeFlowStart | null
+  /** Which ways a frame's content scrolls while its prototype plays. */
+  overflowDirection: OverflowDirection
+  /** Whether a layer scrolls with the frame it is in, stays where it is, or sticks at its top. */
+  scrollBehavior: ScrollBehavior
+  /** How a frame shows when it opens as an overlay; null keeps Figma's defaults. */
+  overlaySettings: PrototypeOverlaySettings | null
+  /** On a page: the device its prototype plays on; null for none chosen. */
+  prototypeDevice: PrototypeDevice | null
+  /** On a page: the colour around its prototype while it plays; null for the default. */
+  prototypeBackground: Color | null
 
   componentId: string | null
   instanceOverrides: InstanceOverrideState
@@ -1158,6 +1345,136 @@ export interface Easing {
   easing: EasingCurve
   bezier?: CubicBezier
   spring?: Spring
+}
+
+// Forevector: the prototype model, by the names Figma's plugin API gives it.
+
+/** What starts a prototype interaction. */
+export const PROTOTYPE_TRIGGER_TYPES = [
+  'ON_CLICK',
+  'ON_DRAG',
+  'ON_HOVER',
+  'ON_PRESS',
+  'ON_KEY_DOWN',
+  'MOUSE_ENTER',
+  'MOUSE_LEAVE',
+  'MOUSE_DOWN',
+  'MOUSE_UP',
+  'AFTER_TIMEOUT'
+] as const
+export type PrototypeTriggerType = (typeof PROTOTYPE_TRIGGER_TYPES)[number]
+
+/** The devices a Key/Gamepad trigger listens to. */
+export const PROTOTYPE_KEY_DEVICES = [
+  'KEYBOARD',
+  'XBOX_ONE',
+  'PS4',
+  'SWITCH_PRO',
+  'UNKNOWN_CONTROLLER'
+] as const
+export type PrototypeKeyDevice = (typeof PROTOTYPE_KEY_DEVICES)[number]
+
+export interface PrototypeTrigger {
+  type: PrototypeTriggerType
+  /**
+   * In seconds: how long After delay waits, or how long the pointer stays before a mouse
+   * enter, leave, down or up fires. 0 for the other triggers.
+   */
+  delay: number
+  /** What a Key/Gamepad trigger listens to, and the key codes it waits for, held together. */
+  device: PrototypeKeyDevice
+  keyCodes: number[]
+}
+
+/**
+ * Where an action that goes to a layer takes the prototype: to another frame, scrolled to a layer
+ * of the frame, opened over it, swapped for the overlay on show, or the instance changed to
+ * another variant of its set.
+ */
+export const PROTOTYPE_NAVIGATIONS = [
+  'NAVIGATE',
+  'SCROLL_TO',
+  'OVERLAY',
+  'SWAP',
+  'CHANGE_TO'
+] as const
+export type PrototypeNavigation = (typeof PROTOTYPE_NAVIGATIONS)[number]
+
+/**
+ * How one frame gives way to the next: a slide transition's style, in seconds and eased. A moving
+ * style may also animate the layers both frames hold by name, as Smart animate does.
+ */
+export interface PrototypeTransition {
+  style: Exclude<SlideTransitionStyle, 'NONE'>
+  duration: number
+  easing: Easing
+  matchLayers: boolean
+}
+
+export type PrototypeAction =
+  | { type: 'BACK' }
+  | { type: 'CLOSE' }
+  | { type: 'URL'; url: string; openInNewTab: boolean }
+  | {
+      type: 'NODE'
+      navigation: PrototypeNavigation
+      /** The frame, layer or variant it goes to; null until one is chosen. */
+      destinationId: string | null
+      /** Null is Instant. */
+      transition: PrototypeTransition | null
+      /** Whether the frame it goes to keeps the scroll position of the one it leaves. */
+      preserveScrollPosition: boolean
+      /** Where a manually placed overlay opens, from the top left of the layer that opened it. */
+      overlayOffset: Vector | null
+    }
+  /** An action Tomadora does not run yet, such as setting a variable; a saved file keeps it. */
+  | { type: 'UNSUPPORTED'; kind: string }
+
+/** A trigger and the actions it runs, in order. */
+export interface PrototypeReaction {
+  /** Its ID, by which a saved file keeps what Tomadora does not model. */
+  id: string
+  trigger: PrototypeTrigger
+  actions: PrototypeAction[]
+}
+
+/** A frame that starts a flow: its name in the player, a description, and an order key. */
+export interface PrototypeFlowStart {
+  name: string
+  description: string
+  position: string
+}
+
+export type OverflowDirection = 'NONE' | 'HORIZONTAL' | 'VERTICAL' | 'BOTH'
+export type ScrollBehavior = 'SCROLLS' | 'FIXED' | 'STICKY_SCROLLS'
+
+/** Where a frame opened as an overlay sits over the frame below it. */
+export const OVERLAY_POSITIONS = [
+  'CENTER',
+  'TOP_LEFT',
+  'TOP_CENTER',
+  'TOP_RIGHT',
+  'BOTTOM_LEFT',
+  'BOTTOM_CENTER',
+  'BOTTOM_RIGHT',
+  'MANUAL'
+] as const
+export type OverlayPosition = (typeof OVERLAY_POSITIONS)[number]
+
+export interface PrototypeOverlaySettings {
+  position: OverlayPosition
+  closeOnClickOutside: boolean
+  /** The colour drawn over the frame below; null for none. */
+  background: Color | null
+}
+
+/** A prototype's device: none, a preset size, a size of one's own, or the presentation's. */
+export interface PrototypeDevice {
+  type: 'NONE' | 'PRESET' | 'CUSTOM' | 'PRESENTATION'
+  size: Vector
+  /** Which preset; kept as a file names it. */
+  presetIdentifier: string
+  rotation: 'NONE' | 'CCW_90'
 }
 
 export interface VariableAlias {

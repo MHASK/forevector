@@ -1,0 +1,11 @@
+{
+  "reviews": "レビュー",
+  "searchReviews": "レビューを検索",
+  "waitingForYou": "あなたの対応待ち",
+  "youAsked": "あなたが依頼",
+  "reopened": "再オープン",
+  "you": "あなた",
+  "noReviews": "あなたを待っているレビューも、依頼して開いているレビューもありません。",
+  "noMatchingReviews": "一致するレビューはありません",
+  "fileNotHere": "{name} はこのデバイスにないため、そのレビューをここで開けません。"
+}

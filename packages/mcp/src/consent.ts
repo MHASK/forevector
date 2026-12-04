@@ -52,11 +52,55 @@ const answerSchema = v.pipe(
 )
 
 /**
+ * Forevector: a step of a work tool the person allows first, such as archiving files or handing
+ * a task to an agent (`src/app/forevector/work/tools/risk.ts` in the app, which says which).
+ */
+export interface WorkConsentRequest {
+  /** The work tool, such as `archive_files`. */
+  tool: string
+  /** The kind of step, as the app names it, such as `archive` or `move-project`. */
+  risk: string
+  /** What the step does, as a sentence a person reads: "Archive files". */
+  action: string
+  /** What it touches, one line each: file names, a task's title. */
+  detail: readonly string[]
+  /** The MCP client's own name, as it introduced itself. */
+  client?: string
+}
+
+/** Asks whether a work tool may take a risky step. Resolves once allowed and throws once refused. */
+export type WorkConsent = (request: WorkConsentRequest) => Promise<void>
+
+/** The work consent asked over the same channel as a path consent, by that path consent. */
+const workConsents = new WeakMap<PathConsent, WorkConsent>()
+
+/**
+ * Forevector: the work consent that goes with `consent`: the one `stdioPathConsent` asks over the
+ * same streams. A consent without one, or no consent, lets every work step through, as a server
+ * without a path consent lets every path inside its root through.
+ */
+export function workConsentFor(consent: PathConsent | undefined): WorkConsent | undefined {
+  return consent ? workConsents.get(consent) : undefined
+}
+
+/** One line of a work question as the desktop app's file question shows it, until it asks its own. */
+export function workConsentSummary(request: Pick<WorkConsentRequest, 'action' | 'detail'>): string {
+  return request.detail.length > 0
+    ? `${request.action}: ${request.detail.join(', ')}`
+    : request.action
+}
+
+/**
  * Asks the program that started the server, over the server's standard streams: a JSON line
  * `{ type: 'consent', id, tool, access, path, client }` out, and `{ type: 'consent', id, allowed }`
  * back. The desktop app starts the server this way and asks the person in a window of its own,
  * which neither the editor nor an agent can answer. An answer holds for the server's lifetime,
  * so saving the same file again does not ask again.
+ *
+ * Forevector: a work step asks over the same streams (`workConsentFor`), with the line
+ * `{ type: 'consent', id, tool, access: 'write', path, client, kind: 'work', risk, action, detail }`,
+ * whose `path` is a one-line summary so a host that reads only file questions still shows what is
+ * asked. Each work step asks again: allowing one archive does not allow the next.
  */
 export function stdioPathConsent(
   input: NodeJS.ReadableStream,
@@ -81,7 +125,18 @@ export function stdioPathConsent(
       for (const question of waiting.values()) question.reject(closedError())
       waiting.clear()
     })
-  return async (request) => {
+
+  /** Writes a question and resolves with the answer. */
+  async function ask(question: Record<string, unknown>): Promise<boolean> {
+    if (closed) throw closedError()
+    const id = next++
+    const answer = createDeferred<boolean>()
+    waiting.set(id, answer)
+    output.write(`${JSON.stringify({ type: 'consent', id, ...question })}\n`)
+    return answer.promise
+  }
+
+  const pathConsent: PathConsent = async (request) => {
     const kind = DOCUMENT_TOOLS.has(request.tool) ? 'document' : 'file'
     const key = `${kind}:${request.access}:${request.path}`
     if (
@@ -90,15 +145,30 @@ export function stdioPathConsent(
     ) {
       return
     }
-    if (closed) throw closedError()
-    const id = next++
-    const answer = createDeferred<boolean>()
-    waiting.set(id, answer)
-    output.write(`${JSON.stringify({ type: 'consent', id, ...request })}\n`)
-    if (!(await answer.promise)) {
+    if (!(await ask({ ...request }))) {
       const verb = request.access === 'read' ? 'read' : 'write'
       throw new Error(`The person did not allow ${request.tool} to ${verb} ${request.path}.`)
     }
     allowed.add(key)
   }
+
+  const workConsent: WorkConsent = async (request) => {
+    const answer = await ask({
+      tool: request.tool,
+      access: 'write',
+      path: workConsentSummary(request),
+      ...(request.client !== undefined && { client: request.client }),
+      kind: 'work',
+      risk: request.risk,
+      action: request.action,
+      detail: request.detail
+    })
+    if (!answer) {
+      throw new Error(
+        `The person did not allow ${request.tool}: ${request.action}. Ask them before trying it again.`
+      )
+    }
+  }
+  workConsents.set(pathConsent, workConsent)
+  return pathConsent
 }

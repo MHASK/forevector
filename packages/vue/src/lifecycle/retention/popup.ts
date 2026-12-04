@@ -5,6 +5,7 @@ import type { Ref } from 'vue'
 import { useOverlayOpen, type OverlayKind } from '#vue/lifecycle/overlays'
 
 import { useRetainedActivity } from './context'
+import { keepDrawingWhileAway } from './hold'
 
 /**
  * Close transient state and remove portals before their owning panel is suspended. The popup
@@ -32,7 +33,11 @@ export function useRetainedPopup(
     },
     { flush: 'sync' }
   )
-  if (getCurrentInstance()) onDeactivated(close)
+  if (getCurrentInstance()) {
+    onDeactivated(close)
+    // Forevector: a popup draws while its panel is put away, to take its portal down.
+    keepDrawingWhileAway()
+  }
 
   return { open, portalActive }
 }

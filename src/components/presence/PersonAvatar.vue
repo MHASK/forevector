@@ -24,7 +24,7 @@ const {
   name: string
   color: Color
   agentCount?: number
-  size?: 'sm' | 'md' | 'lg'
+  size?: 'xs' | 'sm' | 'md' | 'lg'
   following?: boolean
   interactive?: boolean
   voice?: PresenceVoice
@@ -44,7 +44,8 @@ const voiceState = computed(() => {
       :class="avatar({ size, bordered: true, following, interactive, voice: voiceState })"
       :style="{ background: personFill(color) }"
     >
-      {{ initials(name) }}
+      <!-- Forevector: an agent's face shows its AI system's logo in place of initials. -->
+      <slot>{{ initials(name) }}</slot>
     </span>
     <span
       v-if="voice?.muted"

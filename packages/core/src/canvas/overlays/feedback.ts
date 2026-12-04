@@ -25,12 +25,18 @@ import { createSceneGeometry, type RotationPreview } from '#core/geometry'
 import { worldXToScreen, worldYToScreen } from '#core/geometry/viewport'
 
 import { inNodeSpace, outlineNode } from './outline'
+import { drawSpacingGuide } from './spacing'
 import { drawTextEditOverlay } from './text-edit'
 
 export function drawSnapGuides(r: SkiaRenderer, canvas: Canvas, guides?: SnapGuide[]): void {
   if (!guides || guides.length === 0) return
 
   for (const guide of guides) {
+    // Forevector: equal spacing draws Figma's spacing markers rather than a line.
+    if (guide.spacing) {
+      drawSpacingGuide(r, canvas, guide.axis, guide.spacing)
+      continue
+    }
     const paint = guide.marks ? vertexSnapPaint(r, VERTEX_SNAP_GUIDE_ALPHA) : r.snapPaint
     if (guide.axis === 'x') {
       const x = worldXToScreen(r, guide.position)

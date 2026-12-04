@@ -99,11 +99,19 @@ function arrangeItem({ commandMenuItem, selection, t }: CanvasMenuOptions): Menu
   return [{ label: t.autoArrange, sub } satisfies MenuActionNode]
 }
 
+/** Forevector: an entry offered only while its command can run, as Figma's instance menu does. */
+function whenEnabled(commandMenuItem: CommandMenuItem, id: EditorCommandId): MenuEntry[] {
+  const item = commandMenuItem(id)
+  return item.disabled === false ? [item] : []
+}
+
 function componentItems({ commandMenuItem, selection }: CanvasMenuOptions): MenuEntry[] {
   return [
     selection.isComponent.value
       ? commandMenuItem('selection.createInstance')
       : commandMenuItem('selection.createComponent'),
+    // Forevector: Figma's "Create multiple components" for a selection of several layers.
+    ...whenEnabled(commandMenuItem, 'selection.createMultipleComponents'),
     ...(selection.canCreateSlot.value ? [commandMenuItem('selection.createSlot')] : [])
   ]
 }
@@ -116,7 +124,13 @@ function componentSetItems({ commandMenuItem, selection }: CanvasMenuOptions): M
 
 function instanceItems({ commandMenuItem, selection }: CanvasMenuOptions): MenuEntry[] {
   return selection.isInstance.value
-    ? [commandMenuItem('selection.goToMainComponent'), commandMenuItem('selection.detachInstance')]
+    ? [
+        commandMenuItem('selection.goToMainComponent'),
+        // Forevector: Figma's Push changes to main component and Reset all changes.
+        ...whenEnabled(commandMenuItem, 'selection.pushOverridesToMain'),
+        ...whenEnabled(commandMenuItem, 'selection.resetAllOverrides'),
+        commandMenuItem('selection.detachInstance')
+      ]
     : []
 }
 

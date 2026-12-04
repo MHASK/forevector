@@ -12,6 +12,8 @@ import { useMessages } from '@open-pencil/vue/i18n'
 import { DEFAULT_ONLINE_FONTS } from '@/app/editor/fonts'
 import { useFontSettings } from '@/app/settings/fonts/use'
 import { isTauri } from '@/app/tauri/env'
+// Forevector: the page's rarer rows fold into one Advanced, as Aura's.
+import SettingsAdvanced from '@/components/forevector/settings/SettingsAdvanced.vue'
 import SettingsGroup from '@/components/settings/layout/SettingsGroup.vue'
 import SettingsPage from '@/components/settings/layout/SettingsPage.vue'
 import SettingsRow from '@/components/settings/layout/SettingsRow.vue'
@@ -57,7 +59,8 @@ onMounted(() => {
 <template>
   <SettingsPage data-test-id="font-settings-panel">
     <div class="flex flex-col gap-6">
-      <SettingsSection>
+      <!-- Forevector: the page's opening section, named as the page is, reads as its intro. -->
+      <SettingsSection intro>
         <template #title>{{ fonts.settingsTitle }}</template>
         <template #description>{{
           desktop ? fonts.settingsDesktopDescription : fonts.settingsBrowserDescription
@@ -79,18 +82,13 @@ onMounted(() => {
             >
               {{ common.allow }}
             </AppButton>
-            <span v-else class="text-xs text-surface">{{ accessStateLabel }}</span>
+            <span v-else class="text-sm text-muted">{{ accessStateLabel }}</span>
           </SettingsRow>
-        </SettingsGroup>
-      </SettingsSection>
-
-      <SettingsSection>
-        <template #title>{{ fonts.onlineFontProviders }}</template>
-        <template #description>{{ fonts.downloadMissingWebFonts }}</template>
-        <SettingsGroup>
+          <!-- Forevector: online fonts are one more row here, not a section named as its row. -->
           <SettingsRow
             as="label"
             :label="fonts.onlineFonts"
+            :description="fonts.downloadMissingWebFonts"
             :modified="online !== DEFAULT_ONLINE_FONTS"
             :reset-disabled="busyAction !== null"
             @reset="setOnlineFontsEnabled(DEFAULT_ONLINE_FONTS)"
@@ -102,70 +100,80 @@ onMounted(() => {
               @update:model-value="setOnlineFontsEnabled"
             />
           </SettingsRow>
-          <SettingsRow
-            v-for="provider in WEB_FONT_PROVIDER_IDS"
-            :key="provider"
-            as="label"
-            :label="WEB_FONT_PROVIDER_LABELS[provider]"
-            :modified="providerEnabled(provider) !== DEFAULT_WEB_FONT_PROVIDER_SETTINGS[provider]"
-            :reset-disabled="busyAction !== null || !online"
-            @reset="setFontProviderEnabled(provider, DEFAULT_WEB_FONT_PROVIDER_SETTINGS[provider])"
-          >
-            <AppSwitch
-              :model-value="providerEnabled(provider)"
+        </SettingsGroup>
+      </SettingsSection>
+
+      <!-- Forevector: which providers, and the downloaded cache, in Advanced as Aura's. -->
+      <SettingsAdvanced>
+        <SettingsSection>
+          <template #title>{{ fonts.onlineFontProviders }}</template>
+          <SettingsGroup>
+            <SettingsRow
+              v-for="provider in WEB_FONT_PROVIDER_IDS"
+              :key="provider"
+              as="label"
               :label="WEB_FONT_PROVIDER_LABELS[provider]"
-              :disabled="busyAction !== null || !online"
-              @update:model-value="setFontProviderEnabled(provider, $event)"
-            />
-          </SettingsRow>
-        </SettingsGroup>
-      </SettingsSection>
-
-      <SettingsSection v-if="desktop">
-        <template #title>{{ fonts.downloadedCache }}</template>
-        <SettingsGroup>
-          <SettingsRow
-            :label="`${fonts.cachedFontCount(cacheCount)} · ${cacheSize}`"
-            :description="`${common.lastUpdated}: ${cacheUpdatedLabel}`"
-          >
-            <span class="flex gap-2">
-              <AppButton
-                variant="outline"
-                data-test-id="font-settings-refresh-cache"
-                :disabled="busyAction !== null"
-                @click="refreshSummary"
-              >
-                {{ common.refresh }}
-              </AppButton>
-              <AppButton
-                variant="outline"
-                data-test-id="font-settings-clear-cache"
-                :loading="busyAction === 'clear'"
-                :disabled="busyAction !== null || cacheCount === 0"
-                @click="clearCache"
-              >
-                {{ fonts.clearCache }}
-              </AppButton>
-            </span>
-          </SettingsRow>
-          <SettingsRow
-            :label="fonts.fallbackPacks"
-            :description="fonts.downloadFallbackPacksDescription"
-          >
-            <AppButton
-              variant="outline"
-              data-test-id="font-settings-download-fallbacks"
-              :loading="busyAction === 'download'"
-              :disabled="busyAction !== null"
-              @click="downloadFallbacks"
+              :modified="providerEnabled(provider) !== DEFAULT_WEB_FONT_PROVIDER_SETTINGS[provider]"
+              :reset-disabled="busyAction !== null || !online"
+              @reset="
+                setFontProviderEnabled(provider, DEFAULT_WEB_FONT_PROVIDER_SETTINGS[provider])
+              "
             >
-              {{ common.download }}
-            </AppButton>
-          </SettingsRow>
-        </SettingsGroup>
-      </SettingsSection>
+              <AppSwitch
+                :model-value="providerEnabled(provider)"
+                :label="WEB_FONT_PROVIDER_LABELS[provider]"
+                :disabled="busyAction !== null || !online"
+                @update:model-value="setFontProviderEnabled(provider, $event)"
+              />
+            </SettingsRow>
+          </SettingsGroup>
+        </SettingsSection>
+        <SettingsSection v-if="desktop">
+          <template #title>{{ fonts.downloadedCache }}</template>
+          <SettingsGroup>
+            <SettingsRow
+              :label="`${fonts.cachedFontCount(cacheCount)} · ${cacheSize}`"
+              :description="`${common.lastUpdated}: ${cacheUpdatedLabel}`"
+            >
+              <span class="flex gap-2">
+                <AppButton
+                  variant="outline"
+                  data-test-id="font-settings-refresh-cache"
+                  :disabled="busyAction !== null"
+                  @click="refreshSummary"
+                >
+                  {{ common.refresh }}
+                </AppButton>
+                <AppButton
+                  variant="outline"
+                  data-test-id="font-settings-clear-cache"
+                  :loading="busyAction === 'clear'"
+                  :disabled="busyAction !== null || cacheCount === 0"
+                  @click="clearCache"
+                >
+                  {{ fonts.clearCache }}
+                </AppButton>
+              </span>
+            </SettingsRow>
+            <SettingsRow
+              :label="fonts.fallbackPacks"
+              :description="fonts.downloadFallbackPacksDescription"
+            >
+              <AppButton
+                variant="outline"
+                data-test-id="font-settings-download-fallbacks"
+                :loading="busyAction === 'download'"
+                :disabled="busyAction !== null"
+                @click="downloadFallbacks"
+              >
+                {{ common.download }}
+              </AppButton>
+            </SettingsRow>
+          </SettingsGroup>
+        </SettingsSection>
+      </SettingsAdvanced>
 
-      <p v-if="status" role="status" class="text-2xs leading-relaxed text-muted">
+      <p v-if="status" role="status" class="mt-4 text-xs leading-4.5 text-muted">
         {{ status }}
       </p>
     </div>

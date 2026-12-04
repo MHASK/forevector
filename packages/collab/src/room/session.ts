@@ -16,6 +16,7 @@ import {
   type YNodes
 } from '../shared-tree/fields'
 import { bindVariableSync } from '../variables'
+import type { RoomAccess } from './access'
 import { connectCollabRoom, type CollabRoomConnection } from './connection'
 import { bindRoomImages, type RoomImageStore } from './images'
 import type { JoinCollabRoom } from './transport'
@@ -74,6 +75,11 @@ export interface CollabRoomOptions {
   presence?: boolean
   /** Where failures the room recovers from are reported; the console by default. */
   report?: (message: string, error: unknown) => void
+  /**
+   * Forevector: how peers show their roles in a room with no server between them, so each takes
+   * the others' writes only as far as their roles allow (`connectCollabRoom`).
+   */
+  access?: RoomAccess
 }
 
 /**
@@ -142,7 +148,8 @@ export function openCollabRoom({
   images,
   commentsOnServer = false,
   presence = true,
-  report = (message, error) => console.error(`[Collab] ${message}:`, error)
+  report = (message, error) => console.error(`[Collab] ${message}:`, error),
+  access
 }: CollabRoomOptions): CollabRoom {
   const ydoc = new Y.Doc()
   const awareness = new awarenessProtocol.Awareness(ydoc)
@@ -296,7 +303,8 @@ export function openCollabRoom({
     ydoc,
     awareness,
     updatePeersList: presenceChanged,
-    joinRoom
+    joinRoom,
+    access
   })
   if (presence) awareness.setLocalStateField('treeFormat', TREE_FORMAT)
   else awareness.setLocalState(null)
@@ -362,6 +370,8 @@ export function openCollabRoom({
       awareness.off('change', presenceChanged)
       changeHandlers.clear()
       presenceHandlers.clear()
+      // Forevector: no pass of a peer is left to run out after the room is left.
+      connection.close()
       void connection.room.leave()
       awareness.destroy()
       void persistence.destroy()

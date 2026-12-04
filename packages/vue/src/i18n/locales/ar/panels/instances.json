@@ -1,0 +1,23 @@
+{
+  "swapInstance": "تبديل النسخة",
+  "reset": "إعادة تعيين",
+  "resetInstance": "إعادة تعيين تبديل النسخة",
+  "resetName": "إعادة تعيين الاسم",
+  "resetText": "إعادة تعيين النص",
+  "resetVisibility": "إعادة تعيين الظهور",
+  "resetLock": "إعادة تعيين القفل",
+  "resetLayout": "إعادة تعيين التخطيط",
+  "resetAppearance": "إعادة تعيين المظهر",
+  "resetTypography": "إعادة تعيين الطباعة",
+  "resetFill": "إعادة تعيين التعبئة",
+  "resetStroke": "إعادة تعيين الحد",
+  "resetEffects": "إعادة تعيين التأثيرات",
+  "resetLayoutGuide": "إعادة تعيين أدلة التخطيط",
+  "editComponentDocs": "تعديل الوصف والرابط",
+  "descriptionPlaceholder": "أضف وصفًا",
+  "documentationLink": "رابط التوثيق",
+  "linkPlaceholder": "أضف رابطًا",
+  "showMore": "عرض المزيد",
+  "showLess": "عرض أقل",
+  "createComponentOptions": "خيارات إنشاء المكوّن"
+}

@@ -1,27 +1,37 @@
+import { focusStyles } from '@open-pencil/theme'
+
 /**
- * Forevector: Figma's modal, measured in research/figma-overlays.md. A 40px header with the title
- * at 16 and a 24px close button 8 from the end, over a 1px line; the body padded 8 16; a 40px
- * footer whose 24px buttons sit at the end, Cancel first. The card is radius-large (13px) on the
- * panel colour with the modal elevation, over a 50% black scrim. Figma opens and closes its modals
- * at once, without a fade or zoom.
+ * Forevector: Aura's dialog, ported from `.ui-dialog-*` in aura-shell's `components/ui/interface.css`
+ * (`ui/dialog.tsx`, `ui/alert-dialog.tsx`). A #0008 scrim (`.ui-dialog-overlay`, no blur); the card
+ * (`.ui-dialog-content`) centred, min(512px, 100vw - 32px) wide and at most 100dvh - 32px tall, on
+ * the sheet colour (`--ui-sheet`) with a 1px `--ui-border` edge, radius 8 and 0 16px 48px #0004,
+ * padded 24. The header (`.ui-dialog-header`) is a column, 6 between the title (18px, weight 550,
+ * line height 1.4) and the description (14px, line height 1.5, muted), 20 above what follows. The
+ * footer (`.ui-dialog-footer`) sits 24 under the body, its buttons at the end 8 apart, the main
+ * action last. The close button (`.ui-dialog-close`) is a 24px square, radius 4, muted, 12 from the
+ * top and end. Aura's dialogs open and close at once.
+ *
+ * Aura pads the card and lets it scroll; here the padding is laid on the header, body and footer
+ * instead, so a long body scrolls between a header and footer that stay in view, and a full-bleed
+ * dialog (Settings) can clear its own body.
  */
 export default {
   slots: {
     overlay: 'fixed inset-0 z-40 bg-(--fv-backdrop)',
     content:
-      'fixed left-1/2 z-50 flex max-h-[80vh] -translate-x-1/2 flex-col overflow-hidden rounded-[0.8125rem] bg-panel text-2xs text-surface shadow-(--fv-modal-shadow) outline-none',
-    header: 'flex h-10 shrink-0 items-center gap-2 border-b border-border pe-2 ps-4',
-    heading: 'flex min-w-0 flex-1 items-center',
+      'fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-lg border border-border bg-panel-secondary text-sm text-surface shadow-(--fv-dialog-shadow) outline-none',
+    header: 'flex shrink-0 flex-col gap-1.5 px-6 pt-6',
+    heading: 'flex min-w-0 items-center gap-2 pe-6',
     title:
-      'min-w-0 truncate text-2xs leading-4 font-[550] text-surface data-[visually-hidden=true]:sr-only',
-    /** Text under the header, set as the body's first paragraph, as Figma writes it. */
-    description: 'shrink-0 px-4 pt-2 text-2xs leading-4 text-surface',
-    close:
-      'flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-[0.3125rem] border-none bg-transparent text-surface hover:bg-hover',
-    body: 'min-h-0 flex-1 overflow-y-auto px-4 py-2',
-    /** Its actions sit at the end, Cancel first and the main action last. */
-    footer:
-      'flex h-10 shrink-0 items-center justify-end gap-2 border-t border-border py-2 pe-2 ps-4',
+      'm-0 min-w-0 flex-1 text-lg leading-[1.4] font-[550] text-surface data-[visually-hidden=true]:sr-only',
+    description: 'm-0 text-sm leading-normal text-muted',
+    close: [
+      'absolute inset-e-3 top-3 grid size-6 shrink-0 cursor-pointer place-items-center rounded border-0 bg-transparent text-muted hover:bg-hover hover:text-surface',
+      focusStyles.ring
+    ],
+    body: 'min-h-0 flex-1 overflow-y-auto px-6 pt-5 last:pb-6',
+    /** Its actions sit at the end, the main action last. */
+    footer: 'flex shrink-0 items-center justify-end gap-2 p-6',
     /** A separate action at the start, such as Delete or Copy codes; never Cancel. */
     footerStart: 'me-auto flex min-w-0 items-center gap-2',
     /** A strip of a dialog's own layout between header and footer, lined up with them. */
@@ -29,31 +39,27 @@ export default {
   },
   variants: {
     size: {
-      /** Figma's rename dialogs (320). */
-      sm: { content: 'w-[min(20rem,92vw)]' },
-      /** Figma's share, move, invite, and delete dialogs (480). */
-      md: { content: 'w-[min(30rem,94vw)]' },
-      /** Figma's settings and team members windows (650). */
-      wide: { content: 'w-[min(40.625rem,94vw)]' },
-      lg: { content: 'w-[min(46rem,94vw)]' },
-      xl: { content: 'w-[min(64rem,96vw)]' },
+      /** Aura's small dialog (`.ui-rename-chat`, 384). */
+      sm: { content: 'w-[min(24rem,calc(100vw-2rem))]' },
+      /** Aura's dialog (512). */
+      md: { content: 'w-[min(32rem,calc(100vw-2rem))]' },
+      /** Settings-sized windows (650). */
+      wide: { content: 'w-[min(40.625rem,calc(100vw-2rem))]' },
+      lg: { content: 'w-[min(46rem,calc(100vw-2rem))]' },
+      xl: { content: 'w-[min(64rem,calc(100vw-2rem))]' },
       /** Nearly the whole window, for editors such as the variables dialog when expanded. */
       screen: { content: 'w-[98vw]' }
     },
-    /**
-     * Figma centres a short dialog, such as Rename or Delete, and hangs a dialog whose content
-     * grows, such as Share or Settings, 10% of the window from the top.
-     */
+    /** Aura centres every dialog; `top` stays for callers and centres too. */
     placement: {
-      center: { content: 'top-1/2 -translate-y-1/2' },
-      top: { content: 'top-[10vh]' }
+      center: {},
+      top: {}
     },
-    /** A full-height window hangs where Figma hangs its tall dialogs; it follows `placement`. */
     height: {
       auto: {},
       tall: { content: 'h-[min(75vh,48rem)]' },
-      full: { content: 'top-[10vh] h-[80vh] max-h-[80vh] translate-y-0' },
-      screen: { content: 'top-[2vh] h-[96vh] max-h-[96vh] translate-y-0' }
+      full: { content: 'h-[80vh] max-h-[80vh]' },
+      screen: { content: 'h-[96vh] max-h-[96vh]' }
     }
   },
   defaultVariants: { placement: 'center' }

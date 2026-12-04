@@ -35,7 +35,8 @@ const totals = computed(() => {
 </script>
 
 <template>
-  <SettingsSection data-test-id="settings-usage-panel">
+  <SettingsSection intro data-test-id="settings-usage-panel">
+    <!-- Forevector: the page's opening section, named as the page is, reads as its intro. -->
     <template #title>{{ settings.usage }}</template>
     <template #description>{{ diagnosticMessages.usageDescription }}</template>
 
@@ -54,35 +55,43 @@ const totals = computed(() => {
       </SettingsRow>
     </SettingsGroup>
 
-    <div class="grid grid-cols-2 gap-2">
-      <div v-for="total in totals" :key="total.label" class="rounded border border-border p-3">
-        <div class="text-2xs text-muted">{{ total.label }}</div>
-        <div class="mt-1 text-sm font-semibold text-surface">{{ total.value }}</div>
+    <!-- Forevector: totals and models read as Aura's table of facts: a hairline per line, the name
+         muted at the start and the figure at the end; the note under them is a help line. -->
+    <dl class="mt-2 mb-4 flex flex-col text-sm">
+      <div
+        v-for="total in totals"
+        :key="total.label"
+        class="flex items-center justify-between gap-4 border-b border-border py-2.5"
+      >
+        <dt class="text-muted">{{ total.label }}</dt>
+        <dd class="text-end text-surface tabular-nums">{{ total.value }}</dd>
       </div>
-    </div>
+    </dl>
 
-    <div class="flex flex-col gap-2">
-      <h4 class="text-xs font-semibold text-surface">{{ diagnosticMessages.usageByModel }}</h4>
-      <div v-if="summary.models.length === 0" class="text-2xs text-muted">
-        {{ diagnosticMessages.usageNoData }}
-      </div>
+    <h3 class="mt-6 mb-1 text-base leading-6 font-medium text-surface">
+      {{ diagnosticMessages.usageByModel }}
+    </h3>
+    <p v-if="summary.models.length === 0" class="border-b border-border py-6 text-sm text-muted">
+      {{ diagnosticMessages.usageNoData }}
+    </p>
+    <dl v-else class="mt-2 mb-4 flex flex-col text-sm">
       <div
         v-for="model in summary.models"
         :key="`${model.provider}-${model.model}`"
-        class="flex justify-between gap-3 text-2xs"
+        class="flex items-center justify-between gap-4 border-b border-border py-2.5"
       >
-        <span class="min-w-0 truncate text-muted">{{ model.provider }} · {{ model.model }}</span>
-        <span class="shrink-0 text-surface tabular-nums">
+        <dt class="min-w-0 truncate text-muted">{{ model.provider }} · {{ model.model }}</dt>
+        <dd class="shrink-0 text-end text-surface tabular-nums">
           {{
             diagnosticMessages.modelStepTokens({
               input: formatTokenValue(model.inputTokens),
               output: formatTokenValue(model.outputTokens)
             })
           }}
-        </span>
+        </dd>
       </div>
-    </div>
+    </dl>
 
-    <p class="text-2xs text-muted">{{ diagnosticMessages.usageCacheNote }}</p>
+    <p class="mt-4 text-xs leading-4.5 text-muted">{{ diagnosticMessages.usageCacheNote }}</p>
   </SettingsSection>
 </template>

@@ -14,6 +14,7 @@ import { reviewOf } from '@/app/ai/review/message'
 import type { ReasoningDisplay } from '@/app/settings/preferences/store'
 import ChatReferenceText from '@/components/chat/reference/ChatReferenceText.vue'
 import { CHAT_NODES_LIVE } from '@/components/chat/tool/context'
+import { useAgentScan } from '@/components/forevector/character/useAgentScan'
 import AppButton from '@/components/ui/button/AppButton.vue'
 import IconButton from '@/components/ui/button/IconButton.vue'
 import AppPlaceholder from '@/components/ui/feedback/AppPlaceholder.vue'
@@ -85,6 +86,12 @@ const running = computed(() => status === 'submitted' || status === 'streaming')
  * they think, and most send no thinking text, or send it only once a stretch of it ends.
  */
 const isThinking = computed(() => (sending !== null && !compacting) || running.value)
+/** Forevector: a spinner and the agent's step stand in for the typing dots while nothing streams. */
+const scan = useAgentScan(
+  () => messages,
+  isThinking,
+  () => ai.value.thinking
+)
 const idle = computed(() => interactive && (status === 'ready' || status === 'error'))
 // A request that failed before any reply is the last message; it is retried, not an older reply.
 const lastMessage = computed(() => messages.at(-1))
@@ -229,27 +236,20 @@ const { arrivedState, resumeFollowing } = useScrollFollowing(
           {{ ai.reviewing }}
         </p>
 
-        <!-- Shown while the AI works, below whatever it has sent so far. -->
-        <div v-if="isThinking" data-test-id="chat-typing-indicator" class="flex gap-2">
-          <div
-            class="flex size-6 shrink-0 items-center justify-center rounded-full bg-muted/20 text-3xs font-bold text-muted"
-          >
-            AI
-          </div>
-          <div class="flex items-center gap-1 py-2">
-            <span
-              class="size-1.5 animate-bounce motion-reduce:animate-none rounded-full bg-muted"
-            />
-            <span
-              class="size-1.5 animate-bounce motion-reduce:animate-none rounded-full bg-muted"
-              :style="{ animationDelay: '150ms' }"
-            />
-            <span
-              class="size-1.5 animate-bounce motion-reduce:animate-none rounded-full bg-muted"
-              :style="{ animationDelay: '300ms' }"
-            />
-          </div>
-        </div>
+        <!-- Shown while the AI works, below whatever it has sent so far. Forevector: the spinner
+             and, in plain words, the step the agent is on, while no words or thinking stream. -->
+        <p
+          v-if="scan.shown.value"
+          role="status"
+          class="flex min-w-0 items-center gap-1.5 py-1 text-2xs text-muted"
+          data-test-id="chat-typing-indicator"
+        >
+          <icon-lucide-loader-circle
+            class="size-3 shrink-0 animate-spin motion-reduce:animate-none"
+            aria-hidden="true"
+          />
+          <span class="min-w-0 truncate">{{ scan.caption.value }}</span>
+        </p>
 
         <ChatMessageQueued
           v-for="item in queued"

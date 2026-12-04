@@ -1,0 +1,16 @@
+{
+  "leaveComment": "留下评论",
+  "markResolved": "标记为已解决",
+  "markUnresolved": "标记为未解决",
+  "threadActions": "评论操作",
+  "closeComment": "关闭评论",
+  "replies": {
+    "many": "{count} 条回复"
+  },
+  "discardTitle": "放弃更改？",
+  "discardText": "此评论有未发送的更改。要放弃吗？",
+  "keepEditing": "继续编辑",
+  "discard": "放弃",
+  "commentsHidden": "已隐藏评论",
+  "commentsShown": "已显示评论"
+}

@@ -41,6 +41,18 @@ describe('close_document and save_document never prompt', () => {
     expect(getTabById(tab.id)).toBeDefined()
   })
 
+  // Forevector: a tab that saves to a branch, not its file, says so.
+  test('saving a tab kept by the app says the file on disk did not change', async () => {
+    const kept: File[] = []
+    const tab = dirtyTab()
+    tab.store.setKeptDocumentSource({ keep: async (file) => void kept.push(file) })
+    tab.store.createShape('RECTANGLE', 20, 0, 10, 10)
+    const saved = await request('save_document', { document_id: tab.id })
+    expect(kept).toHaveLength(1)
+    expect(saved.result).toMatchObject({ saved: true, saved_to: 'app' })
+    expect(String((saved.result as { note?: unknown }).note)).toContain('not to a file on disk')
+  })
+
   test('a failed save to a path keeps the document source it had', async () => {
     const tab = dirtyTab()
     // Outside Tauri a path cannot be written, so the save fails.

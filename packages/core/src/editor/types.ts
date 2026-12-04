@@ -19,13 +19,18 @@ import type { HistoryChange, UndoEntry, UndoManager } from '@open-pencil/scene-g
 import type { GuideOverlayState } from '#core/canvas/guides/types'
 import type { DesignIssueOverlay } from '#core/canvas/issues/types'
 import type { RulerTheme, SkiaRenderer } from '#core/canvas/renderer/skia'
-import type { MeasurementMode, PresenceCursor, SelectionTheme } from '#core/canvas/renderer/types'
+import type {
+  MeasurementMode,
+  PresenceCursor,
+  SelectionTheme,
+  SizingWords
+} from '#core/canvas/renderer/types'
 import type { InterfaceTheme } from '#core/constants'
 import type { VideoReader } from '#core/editor/clipboard/video'
 import type { ConnectorTarget } from '#core/editor/connectors/attach'
 import type { MotionPreview } from '#core/editor/motion/preview'
 import type { DecidedMove } from '#core/editor/move-policy'
-import type { SnappingPreferences } from '#core/editor/preferences'
+import type { NudgePreferences, SnappingPreferences } from '#core/editor/preferences'
 import type { ShaderRasterizer } from '#core/editor/shaders/types'
 import type { PenPressEvent, PenReleaseEvent } from '#core/editor/shapes/pen/gesture'
 import type { NodeEditState } from '#core/editor/vector/types'
@@ -57,6 +62,7 @@ export type Tool =
   | 'COMMENT'
   | 'EYEDROPPER'
   | 'SCALE'
+  | 'SLICE' // Forevector: Figma's Slice tool (S), an area to export
 
 /** The gradient whose handles the canvas shows while its paint picker is open. */
 export interface GradientEdit {
@@ -138,10 +144,14 @@ export interface EditorSharedState {
   documentKind: DocumentKind
   hostRestrictions: EditorRestrictions
   snappingPreferences: SnappingPreferences
+  /** Forevector: how far the arrow keys move the selection; 1 and 10 with Shift when unset. */
+  nudgePreferences?: NudgePreferences
   /** Draw the pixel grid once zoomed in far enough, as Figma's View › Pixel grid; shown unless false. */
   showPixelGrid?: boolean
   /** Draw the selection's width × height under it, as Figma does; shown unless false. */
   showSizeLabels?: boolean
+  /** Forevector: draw frames' layout guides, as Figma's View › Layout guides; shown unless false. */
+  showLayoutGuides?: boolean
   /** The gradient being edited, whose handles the canvas draws and drags. */
   gradientEdit?: GradientEdit | null
   /** The progressive blur being edited, whose start and end the canvas draws and drags. */
@@ -169,6 +179,8 @@ export interface EditorSharedState {
   rulerTheme?: RulerTheme
   /** Selection chrome on the canvas, following the interface accent; the default blue when unset. */
   selectionTheme?: SelectionTheme
+  /** Forevector: the size label's Hug and Fill words, in the interface language. */
+  sizingWords?: SizingWords
   /** The interface theme new sections take their fill from; light when unset. */
   theme?: InterfaceTheme
   /** Bumped by every document change; views, saving, and recovery follow it. */

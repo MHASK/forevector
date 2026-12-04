@@ -349,7 +349,8 @@ describe('MCP stdio readiness without an open document', () => {
       expect(result.isError).toBe(true)
       const message = textContent(result.content)
       expect(message).toContain('Tomadora app is not connected')
-      expect(message).toContain('no document is open')
+      // Forevector: says no editor ever connected, rather than blaming open documents.
+      expect(message).toContain('No Tomadora editor has connected to this MCP server')
     } finally {
       await client?.close().catch(() => undefined)
       await transport?.close().catch(() => undefined)

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tv } from 'tailwind-variants'
 import { computed, useTemplateRef } from 'vue'
 
 import { providerKind } from '@open-pencil/core/constants'
@@ -8,34 +9,45 @@ import { useMessages } from '@open-pencil/vue/i18n'
 import { agentModeCategories } from '@/app/ai/agents/acp/options'
 import { revokeImagePreviewURL } from '@/app/ai/attachment/image/prepare'
 import { MAX_IMAGE_ATTACHMENTS } from '@/app/ai/attachment/image/types'
-import { takeBackMessages } from '@/app/ai/chat/queue'
+// Forevector: the queue of the chat instance the panel shows.
+import { injectChatInstance } from '@/app/ai/chat/instance'
 import type { ChatSubmission } from '@/app/ai/chat/submission/types'
 import { chatAgentOptions } from '@/app/ai/chat/thinking'
-import { useAIChat } from '@/app/ai/chat/use'
-import { designModelProfile } from '@/app/ai/models'
-import ChatProfileSelect from '@/components/chat/ChatProfileSelect.vue'
-import ChatThinkingSelect from '@/components/chat/ChatThinkingSelect.vue'
+import { editorChat, useAIChat } from '@/app/ai/chat/use'
 import { useComposerCompletions } from '@/components/chat/composer/useComposerCompletions'
 import ChatAgentAccess from '@/components/chat/input/ChatAgentAccess.vue'
-import ChatAgentModelMenu from '@/components/chat/input/ChatAgentModelMenu.vue'
 import ChatAgentModeSelect from '@/components/chat/input/ChatAgentModeSelect.vue'
 import { useAttachmentDrafts } from '@/components/chat/input/useAttachments'
-import IconButton from '@/components/ui/button/IconButton.vue'
-import AppDropOverlay from '@/components/ui/feedback/AppDropOverlay.vue'
+import ComposerAddMenu from '@/components/forevector/chat/composer/ComposerAddMenu.vue'
+import ComposerModelPicker from '@/components/forevector/chat/model/ComposerModelPicker.vue'
+import composerTheme from '@/theme/forevector/chat/composer'
 
 import ChatComposer from './ChatComposer.vue'
 
-const { providerID, providerDef, modelID, customModelID } = useAIChat()
+// Forevector: the model picker names the model, so only the provider's kind is read here.
+const { providerID } = useAIChat()
+const chatInstance = injectChatInstance(editorChat)
+const { takeBackMessages } = chatInstance.queue
+/**
+ * Forevector: the conversation whose draft and sent messages the composer keeps, whether anything
+ * has been sent in it, and the chat's own slot for a new conversation's draft.
+ */
+const conversation = computed(() => chatInstance.history.current.value?.id ?? null)
+const conversationEmpty = computed(() => chatInstance.history.messages.value.length === 0)
+const draftSlot = chatInstance.key ?? 'editor'
 const { editor, selectedIds } = useSelectionState()
 const ai = useMessages('ai')
 
 const {
   status,
   disabled = false,
+  sendDisabled = false,
   dragging = false
 } = defineProps<{
   status: 'ready' | 'submitted' | 'streaming' | 'error'
   disabled?: boolean
+  /** Forevector: the field stays writable, its draft kept, but nothing sends, as before AI is set up. */
+  sendDisabled?: boolean
   /** Whether images are being dragged over the chat, which shows where they will go. */
   dragging?: boolean
 }>()
@@ -68,7 +80,9 @@ const {
 const composer = useTemplateRef<{
   restoreDraft: (text: string) => boolean
   insert: (text: string) => void
+  focus: () => void
 }>('composer')
+const composerUI = tv(composerTheme)()
 
 const completions = useComposerCompletions()
 
@@ -104,32 +118,15 @@ function dropFiles(files: File[]): void {
   void addFiles(files)
 }
 
-defineExpose({ restoreDraft, dropFiles })
+/** Whether images can be added now, by the ＋ menu, ⌘U, a paste or a drop. */
+const canAttach = computed(() => !disabled && images.value.length < MAX_IMAGE_ATTACHMENTS)
 
-/** A coding agent sets its own thinking effort, so the composer offers no direct-model levels. */
-const isAgentProvider = computed(() => providerKind(providerID.value) !== 'api')
-/** An ACP agent, whose mode, model, and thinking level the composer offers by its own names. */
+defineExpose({ restoreDraft, dropFiles, focus: () => composer.value?.focus() })
+
+/** An ACP agent, whose mode and access the composer offers by its own names. */
 const isACPProvider = computed(() => providerKind(providerID.value) === 'acp')
 /** Which of the agent's options is its mode, and which is access it keeps apart from it. */
 const agentCategories = computed(() => agentModeCategories(chatAgentOptions.value ?? {}))
-const isCustomProvider = computed(
-  () => providerID.value === 'openai-compatible' || providerID.value === 'anthropic-compatible'
-)
-const customModelName = computed(() => customModelID.value.trim())
-const usesCustomModel = computed(
-  () => !!providerDef.value.supportsCustomModel && !!customModelName.value
-)
-
-const selectedModelName = computed(() => {
-  if (usesCustomModel.value) return customModelName.value
-  if (isCustomProvider.value) return 'No model'
-  return providerDef.value.models.find((m) => m.id === modelID.value)?.name ?? modelID.value
-})
-
-// The composer switches configured Design-role profiles; raw provider model selection lives in Settings.
-const selectedProfileName = computed(
-  () => designModelProfile.value?.name ?? selectedModelName.value
-)
 </script>
 
 <template>
@@ -137,83 +134,56 @@ const selectedProfileName = computed(
     ref="composer"
     :status="status"
     :disabled="disabled"
+    :send-disabled="sendDisabled"
     :completions="completions"
     :take-back="takeBack"
+    :conversation="conversation"
+    :conversation-empty="conversationEmpty"
+    :draft-slot="draftSlot"
+    :drag-over="dragging && !dropRefusal"
+    :can-attach="canAttach"
     @submit="(text, afterWork) => emit('submit', takeSubmission(text), afterWork)"
     @stop="emit('stop')"
     @interrupt="emit('interrupt')"
     @paste="handlePaste"
+    @attach="openImageDialog()"
   >
+    <!-- Forevector: Aura's attachment chips (`.ui-attachment`), the image, its name, a remove. -->
     <template v-if="images.length" #attachment>
-      <div class="flex flex-wrap gap-1.5">
-        <div
-          v-for="(image, index) in images"
-          :key="image.previewURL"
-          class="flex min-w-0 max-w-full items-center gap-2 rounded-lg border border-border bg-canvas p-1.5 shadow-xs"
+      <span
+        v-for="(image, index) in images"
+        :key="image.previewURL"
+        :class="composerUI.attachment()"
+        data-test-id="chat-attachment"
+      >
+        <img :src="image.previewURL" alt="" :class="composerUI.attachmentImage()" />
+        <span :class="composerUI.attachmentName()">{{ image.file.name }}</span>
+        <button
+          type="button"
+          :class="composerUI.attachmentRemove()"
+          :aria-label="ai.removeImageAttachment({ name: image.file.name })"
+          @click="removeImage(index)"
         >
-          <img
-            :src="image.previewURL"
-            :alt="image.file.name"
-            width="40"
-            height="40"
-            class="size-10 shrink-0 rounded-md border border-border object-cover"
-          />
-          <span class="min-w-0 flex-1 truncate text-3xs text-surface">
-            {{ image.file.name }}
-          </span>
-          <IconButton
-            :label="ai.removeImageAttachment({ name: image.file.name })"
-            size="xs"
-            @click="removeImage(index)"
-          >
-            <icon-lucide-x class="size-3" />
-          </IconButton>
-        </div>
-      </div>
+          <icon-lucide-x aria-hidden="true" />
+        </button>
+      </span>
     </template>
-    <template #overlay>
-      <AppDropOverlay
-        shape="field"
-        :visible="dragging"
-        :accepts="!dropRefusal"
-        :label="dropRefusal ?? ai.dropImagesToAttach"
+    <template #tools>
+      <ComposerAddMenu
+        :disabled="disabled"
+        :can-mention="canMentionSelection"
+        :can-attach="canAttach"
+        @mention="composer?.insert(selectionMentions())"
+        @attach="openImageDialog()"
       />
-    </template>
-    <template #leading>
-      <IconButton
-        :label="ai.mentionSelection"
-        size="sm"
-        :disabled="disabled || !canMentionSelection"
-        @click="composer?.insert(selectionMentions())"
-      >
-        <icon-lucide-mouse-pointer-2 class="size-4" />
-      </IconButton>
-      <IconButton
-        :label="ai.attachImages"
-        size="sm"
-        :disabled="disabled || images.length >= MAX_IMAGE_ATTACHMENTS"
-        @click="openImageDialog()"
-      >
-        <icon-lucide-image-plus class="size-4" />
-      </IconButton>
     </template>
     <template #model>
       <div class="@container flex min-w-0 items-center gap-0.5">
+        <!-- Forevector: Aura's model picker, agents and models in one menu with their Effort. -->
+        <ComposerModelPicker />
         <template v-if="isACPProvider">
           <ChatAgentModeSelect v-if="agentCategories.mode" :category="agentCategories.mode" />
           <ChatAgentAccess v-if="agentCategories.access" :category="agentCategories.access" />
-          <!-- The model control folds by the room left to it, not by the row's. -->
-          <div class="@container/model flex min-w-0 flex-1 justify-end">
-            <ChatAgentModelMenu :access="agentCategories.access" />
-          </div>
-        </template>
-        <template v-else>
-          <ChatProfileSelect>
-            <template #value>
-              <span class="min-w-0 truncate">{{ selectedProfileName }}</span>
-            </template>
-          </ChatProfileSelect>
-          <ChatThinkingSelect v-if="!isAgentProvider" />
         </template>
       </div>
     </template>

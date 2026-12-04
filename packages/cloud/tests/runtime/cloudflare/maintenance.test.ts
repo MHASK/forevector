@@ -13,6 +13,13 @@ describe('maintenance', () => {
     expect(inMaintenance({})).toBe(false)
   })
 
+  // Forevector: Tomadora's names.
+  test('is named for Tomadora, and still taken from upstream’s name', () => {
+    expect(MAINTENANCE_VARIABLE).toBe('TOMADORA_CLOUD_MAINTENANCE')
+    expect(inMaintenance({ OPENPENCIL_CLOUD_MAINTENANCE: 'on' })).toBe(true)
+    expect(inMaintenance({ OPENPENCIL_CLOUD_MAINTENANCE: 'off' })).toBe(false)
+  })
+
   test('answers 503 with a retry hint, named by its ray ID', async () => {
     const response = maintenanceResponse(
       new Request('https://cloud.example/api', { headers: { 'cf-ray': '8f1e2d3c4b5a6978-FRA' } })
@@ -20,6 +27,6 @@ describe('maintenance', () => {
     expect(response.status).toBe(503)
     expect(response.headers.get('Retry-After')).toBe('300')
     expect(response.headers.get('X-Request-Id')).toBe('8f1e2d3c4b5a6978-FRA')
-    expect(await response.text()).toContain('maintenance')
+    expect(await response.text()).toBe('Tomadora Cloud is down for maintenance.')
   })
 })

@@ -14,6 +14,8 @@ import { createCommunityService } from '#cloud/server/community'
 import { CloudConfigError, type CloudServerConfig } from '#cloud/server/config'
 import type { CloudDatabase } from '#cloud/server/db'
 import { createDocumentService } from '#cloud/server/documents'
+// Forevector: a server that doesn't store team files refuses their content writes.
+import { withoutTeamFileWrites, withoutVersionWrites } from '#cloud/server/documents/storage'
 import { createDocumentToolService, type CallDocumentTool } from '#cloud/server/documents/tools'
 import { createDocumentVersionService } from '#cloud/server/documents/versions'
 import type { TransactionalEmailService } from '#cloud/server/email'
@@ -39,6 +41,8 @@ import {
   createTeamServices,
   DOMAIN_JOIN_PROVIDERS
 } from '#cloud/server/teams'
+// Forevector: the server's copy of each project's work space.
+import { createWorkService } from '#cloud/server/work/service'
 import { createWorkspaceMemberService, createWorkspaceService } from '#cloud/server/workspaces'
 import type { Kysely } from 'kysely'
 
@@ -146,6 +150,8 @@ export function createAppServices(services: CloudServices) {
     ),
     onSeatsChanged
   })
+  // Forevector: the server's copy of each project's work space, and who takes a run.
+  const work = createWorkService(database, { authSecret: config.authSecret })
   const enrollment =
     services.enrollment ??
     createEnrollmentService(database, enrollmentEmailOptions(config, services.transactionalEmail))
@@ -154,7 +160,7 @@ export function createAppServices(services: CloudServices) {
     (services.entitlementSource
       ? createDefaultCloudPolicy(new EntitlementOpenFeatureProvider(services.entitlementSource))
       : createConfiguredCloudPolicy(config, database))
-  const documents = createDocumentService(database, objects, {
+  const storedDocuments = createDocumentService(database, objects, {
     policy,
     technicalMaximumUploadBytes: config.technicalLimits.maximumUploadBytes,
     onVersionsChanged: services.onDocumentVersionsChanged,
@@ -166,12 +172,17 @@ export function createAppServices(services: CloudServices) {
     },
     reportError: services.reportError
   })
-  const versions = createDocumentVersionService(database, objects, {
+  const storedVersions = createDocumentVersionService(database, objects, {
     policy,
     deploymentMode: config.deployment,
     onRestored: services.onDocumentRestored,
     onVersionsChanged: services.onDocumentVersionsChanged
   })
+  // Forevector: without team file storage, what the server stored stays readable and takes no writes.
+  const documents = config.teamFileStorage
+    ? storedDocuments
+    : withoutTeamFileWrites(storedDocuments)
+  const versions = config.teamFileStorage ? storedVersions : withoutVersionWrites(storedVersions)
   const community = createCommunityService(
     database,
     objects,
@@ -201,7 +212,9 @@ export function createAppServices(services: CloudServices) {
     authSecret: config.authSecret,
     relayURL: services.relayURL,
     policy,
-    deploymentMode: config.deployment
+    deploymentMode: config.deployment,
+    // Forevector: rooms of files the server stored before only view when it stores no more.
+    teamFileStorage: config.teamFileStorage
   })
   if (config.servicesSigningKey && !services.servicesSigningKey) {
     throw new CloudConfigError('Services need the signing key imported by loadServicesSigningKey')
@@ -240,6 +253,7 @@ export function createAppServices(services: CloudServices) {
     documentTools,
     workspaceMembers,
     teams,
+    work,
     enrollment,
     policy,
     documents,

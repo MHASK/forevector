@@ -129,6 +129,9 @@ function fillValue(fill: Fill, node: SceneNode): JSXValue {
         opacity: fill.opacity === 1 ? undefined : fill.opacity,
         visible,
         blendMode: blendMode(fill.blendMode),
+        // Forevector: the blend space, left out for the plain sRGB blend.
+        interpolation:
+          fill.gradientInterpolation === 'SRGB' ? undefined : fill.gradientInterpolation,
         transform: isIdentity(fill.gradientTransform)
           ? undefined
           : plainValue(rows(fill.gradientTransform))
@@ -270,7 +273,9 @@ const EFFECT_HELPERS: Record<Effect['type'], string> = {
   FOREGROUND_BLUR: 'foregroundBlur',
   GLASS: 'glass',
   NOISE: 'noise',
-  TEXTURE: 'texture'
+  TEXTURE: 'texture',
+  // Forevector: a shader effect, by its kind and settings.
+  SHADER: 'shaderEffect'
 }
 
 /** A grain size as one number when both axes match, as Figma's plugin API writes it. */
@@ -327,6 +332,16 @@ function effectValue(effect: Effect): HelperCall {
         visible
       })
     )
+  }
+  // Forevector: a shader effect writes its kind, then its settings as its kind names them.
+  if (effect.type === 'SHADER' && effect.shader) {
+    const values = Object.fromEntries(
+      Object.entries(effect.shader.values).map(([key, value]) => [
+        key,
+        typeof value === 'number' ? value : formatColor(value, value.a)
+      ])
+    )
+    return helperCall(EFFECT_HELPERS.SHADER, effect.shader.kind, options({ ...values, visible }))
   }
   if (effect.type === 'TEXTURE') {
     const grain = effect.texture ?? UNSET_TEXTURE

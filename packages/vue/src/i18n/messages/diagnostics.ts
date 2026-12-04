@@ -82,10 +82,9 @@ export const diagnosticsMessageDefaults = {
   sharingUsageStatsDescription:
     'Which features and file formats are used, under a random ID that names no person. Off unless you agree.',
   sharingDetails: 'What is sent',
-  sharingUnofficialBuild:
-    'This build sends nothing. Only official Tomadora releases send pings or usage stats.',
+  sharingUnofficialBuild: 'Tomadora sends nothing: no pings and no usage stats.',
   sharingDisabledByEnvironment:
-    'Turned off by OPENPENCIL_TELEMETRY or DO_NOT_TRACK in your environment.',
+    'Turned off by TOMADORA_TELEMETRY or DO_NOT_TRACK in your environment.',
   sharingQuestionTitle: 'Help improve Tomadora?',
   sharingQuestionDescription:
     'Share anonymous usage stats: app launches, file formats, and features used. Never your designs, file names, or prompts. They show us what to build next and that Tomadora is used, which keeps it funded.',

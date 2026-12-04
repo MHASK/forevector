@@ -29,6 +29,11 @@ const reasons: Record<MCPFailureCode, MCPFailure> = {
   rejected: { code: 'rejected', detail: 'HTTP 401' },
   malformed: { code: 'malformed', detail: 'HTTP 200' },
   unreachable: { code: 'unreachable', detail: 'http://127.0.0.1:7600/mcp' },
+  // Forevector: a server no editor registered with.
+  'editor-not-connected': {
+    code: 'editor-not-connected',
+    detail: 'The server at http://127.0.0.1:7600/mcp runs, but no editor registered with it.'
+  },
   unknown: { code: 'unknown', detail: 'Failed to fetch' }
 }
 

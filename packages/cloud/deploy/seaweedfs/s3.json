@@ -1,7 +1,17 @@
 {
   "identities": [
     {
-      "name": "openpencil-cloud",
+      "name": "tomadora-cloud",
+      "credentials": [
+        {
+          "accessKey": "tomadora",
+          "secretKey": "tomadora-development-secret"
+        }
+      ],
+      "actions": ["Admin", "Read", "List", "Write"]
+    },
+    {
+      "name": "development",
       "credentials": [
         {
           "accessKey": "openpencil",

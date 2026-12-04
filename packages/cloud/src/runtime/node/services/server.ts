@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 
 import { CLOUD_SERVICES_JWKS_PATH } from '#cloud/contract'
 import { POSTGRES_CONNECTION_TIMEOUT_MS } from '#cloud/runtime/postgres/timeouts'
+import { environmentValue } from '#cloud/server/config/environment'
 import {
   ServicesConfigError,
   createServicesApp,
@@ -23,9 +24,10 @@ export type NodeServicesOptions = {
 
 export async function startNodeServices(options: NodeServicesOptions = {}) {
   const environment = options.environment ?? process.env
-  const path = environment.OPENPENCIL_SERVICES_CONFIG
+  // Forevector: `TOMADORA_SERVICES_CONFIG`, else upstream's `OPENPENCIL_SERVICES_CONFIG`.
+  const path = environmentValue(environment, 'TOMADORA_SERVICES_CONFIG')
   if (!path) {
-    throw new ServicesConfigError('OPENPENCIL_SERVICES_CONFIG must name a services TOML file')
+    throw new ServicesConfigError('TOMADORA_SERVICES_CONFIG must name a services TOML file')
   }
   const config = parseServicesTOML(await readFile(path, 'utf8'), environment)
   const database = createServicesDatabase(

@@ -1,7 +1,11 @@
 import { panelFieldBase, panelFieldState } from '#theme/panel/field/base'
 
+/**
+ * Forevector: a form's field is the measured elevated control too (no border, the control wash and
+ * its shadow stack, a 2px focus outline), so dialogs and Settings match the panel.
+ */
 const defaultInputBase =
-  'min-w-0 rounded-md border border-border bg-input text-surface outline-none hover:border-muted/60 focus:border-panel-focus focus:ring-1 focus:ring-accent/25 disabled:cursor-not-allowed disabled:opacity-60'
+  'min-w-0 rounded-md border-0 bg-control text-gray-1 shadow-(--fv-shadow-control) outline-hidden placeholder:text-gray-3 focus:outline-2 focus:outline-solid focus:outline-ring disabled:cursor-not-allowed disabled:opacity-60'
 
 export const inputAdornment = {
   root: 'relative flex min-w-0 shrink-0 items-center',
@@ -18,7 +22,7 @@ export const inputTheme = {
       panel: panelFieldBase
     },
     size: {
-      xs: 'h-6 px-2 text-2xs',
+      xs: 'h-6 px-1.5 text-xs',
       sm: 'h-7 px-2.5 text-xs',
       md: 'h-8 px-3 text-xs',
       lg: 'h-9 px-3 text-sm'

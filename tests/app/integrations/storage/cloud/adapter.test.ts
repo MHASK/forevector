@@ -9,7 +9,8 @@ import { repoPath } from '@open-pencil/test-support/paths'
 
 import {
   StorageDocumentInTrashError,
-  StorageRevisionConflictError
+  StorageRevisionConflictError,
+  StorageUnavailableError
 } from '@/app/integrations/storage'
 import { createCloudStorageAdapter } from '@/app/integrations/storage/cloud/adapter'
 
@@ -48,6 +49,8 @@ function cloudServer() {
   /** The workspace's images by checksum, as the object key their upload put them under. */
   const images = new Map<string, string>()
   const imageUploads: string[] = []
+  /** Forevector: whether the server stores team files; one that doesn't refuses their writes. */
+  let storesFiles = true
   const summary = (id: string, doc: Doc) => ({
     id,
     workspaceId: WORKSPACE,
@@ -77,6 +80,7 @@ function cloudServer() {
       documentsPath,
       (_match, body) => {
         const id = String(body.id)
+        if (!storesFiles) return json({ error: { code: 'team_storage_off' } }, 409)
         if (trashed.has(id)) return json({ error: { code: 'document_in_trash' } }, 409)
         const doc = { name: String(body.name), revision: null, version: 0 }
         documents.set(id, doc)
@@ -88,6 +92,7 @@ function cloudServer() {
       /^\/documents\/([^/]+)\/uploads$/,
       ([, documentId = ''], body) => {
         const base = typeof body.baseRevisionId === 'string' ? body.baseRevisionId : null
+        if (!storesFiles) return json({ error: { code: 'team_storage_off' } }, 409)
         if ((documents.get(documentId)?.revision ?? null) !== base) {
           return json({ error: { code: 'revision_conflict' } }, 409)
         }
@@ -295,6 +300,10 @@ function cloudServer() {
     cancelledReads: () => cancelledReads,
     answerRanges(answer: typeof ranges) {
       ranges = answer
+    },
+    /** The server stops storing team files, as `team_file_storage = "off"` makes it. */
+    stopStoringFiles() {
+      storesFiles = false
     }
   }
 }
@@ -322,6 +331,27 @@ describe('Cloud storage adapter', () => {
     await storage.deleteDocument(id)
     await storage.deleteDocument(id)
     expect(await storage.listDocuments()).toEqual([])
+  })
+
+  // Forevector: a save the server refuses since it stores no team files waits on this device.
+  test('keeps a save on this device once the server stores no team files', async () => {
+    const server = cloudServer()
+    const storage = adapter(server)
+    const saved = crypto.randomUUID()
+    const bytes = new TextEncoder().encode('design')
+    const first = await storage.putDocument(saved, bytes, { name: 'Kept', updatedAt: '' })
+    server.stopStoringFiles()
+
+    const refused = storage.putDocument(saved, bytes, { name: 'Kept', updatedAt: '' }, undefined, {
+      baseRevision: first.revision
+    })
+    await expect(refused).rejects.toBeInstanceOf(StorageUnavailableError)
+    await expect(refused).rejects.toThrow('keeps no files')
+    await expect(
+      storage.putDocument(crypto.randomUUID(), bytes, { name: 'New', updatedAt: '' })
+    ).rejects.toBeInstanceOf(StorageUnavailableError)
+    // What it stored before stays as it was.
+    expect(await storage.listDocuments()).toMatchObject([{ id: saved, name: 'Kept' }])
   })
 
   test('reports a deletion Cloud refuses', async () => {

@@ -73,7 +73,14 @@ function lineGeometry(d: DragDraw, dx: number, dy: number, shiftKey: boolean): P
   return { x: d.startX, y: d.startY, width: Math.hypot(dx, dy), height: 0, rotation: angle }
 }
 
-export function handleDrawMove(d: DragDraw, cx: number, cy: number, shiftKey: boolean) {
+export function handleDrawMove(
+  d: DragDraw,
+  cx: number,
+  cy: number,
+  shiftKey: boolean,
+  // Forevector: ⌥ draws from the centre, as in Figma; lines keep their start.
+  altKey = false
+) {
   const point = d.toLocal(cx, cy)
   let w = d.snap(point.x) - d.startX
   let h = d.snap(point.y) - d.startY
@@ -88,6 +95,15 @@ export function handleDrawMove(d: DragDraw, cx: number, cy: number, shiftKey: bo
     h = Math.sign(h) * size
   }
 
+  if (altKey) {
+    d.update({
+      x: d.startX - Math.abs(w),
+      y: d.startY - Math.abs(h),
+      width: 2 * Math.abs(w),
+      height: 2 * Math.abs(h)
+    })
+    return
+  }
   d.update({
     x: w < 0 ? d.startX + w : d.startX,
     y: h < 0 ? d.startY + h : d.startY,

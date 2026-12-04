@@ -1,0 +1,13 @@
+// Darkens toward the layer's corners: from `reach` of the way out from its centre, as a share of
+// the distance to a corner, down by `amount` at the corners, in an ellipse the layer's shape.
+uniform float2 box;
+uniform float amount;
+uniform float reach;
+
+half4 main(float2 p) {
+  half4 color = source.eval(p);
+  float2 fromCenter = (localOf(p) / max(box, float2(0.0001)) - 0.5) * 2.0;
+  float away = length(fromCenter) * 0.70710678;
+  half dark = half(amount * smoothstep(reach, 1.0, away));
+  return half4(color.rgb * (1 - dark), color.a);
+}

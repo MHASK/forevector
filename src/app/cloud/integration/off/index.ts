@@ -2,7 +2,7 @@ import { noop } from 'es-toolkit'
 import { computed, ref } from 'vue'
 
 import type { CloudServicesClient } from '@open-pencil/cloud/client'
-import type { StarredItem } from '@open-pencil/cloud/contract'
+import type { DocumentVersion, StarredItem } from '@open-pencil/cloud/contract'
 import type { LibraryCatalog, LibrarySummary } from '@open-pencil/core/library'
 
 import type { CloudAIWorkspace } from '@/app/cloud/ai/access'
@@ -10,8 +10,13 @@ import type { CloudCanvasDestination } from '@/app/cloud/canvas/destinations'
 import type { CloudCanvasFailure } from '@/app/cloud/canvas/documents'
 import type { CloudCanvasLink } from '@/app/cloud/canvas/link'
 import type { HomeCloudWorkspace } from '@/app/cloud/home'
+import type { HomeCloudFile, HomeCloudMember } from '@/app/cloud/home-files'
 import type { CloudAccount } from '@/app/cloud/servers/store'
+import { CLOUD_STORAGE_PROVIDER_ID as CLOUD_PROVIDER } from '@/app/cloud/sessions/token'
 import type { EditorStore } from '@/app/editor/session'
+import type { RoomPassSource } from '@/app/forevector/roles/access'
+import type { WorkLink } from '@/app/forevector/work/sync/link'
+import type { StorageLocation } from '@/app/integrations/storage'
 import { readLibraryCatalogSource } from '@/app/libraries/preferences'
 import type { LibraryService } from '@/app/libraries/service'
 import type { SaveDestination, SaveFailure } from '@/app/storage/save-to/model'
@@ -89,6 +94,22 @@ export function startCloud(): () => void {
   return noop
 }
 
+/** Forevector: without Cloud no server stores team files, and no place is a server's. */
+export function cloudStoresTeamFiles(_serverId: string): boolean {
+  return false
+}
+export function isCoordinationOnlyPlace(_location: StorageLocation | null | undefined): boolean {
+  return false
+}
+/** Forevector: without Cloud no team server signs passes to a project's rooms. */
+export function projectRoomPassSource(
+  _serverId: string,
+  _projectId: string,
+  _roomId: string
+): RoomPassSource {
+  return () => Promise.reject(new Error('This build has no team servers'))
+}
+
 export function isCloudBinding(): boolean {
   return false
 }
@@ -111,6 +132,28 @@ export function openCloudShare(): boolean {
 }
 export const openVersionDialog = noop
 export const openVersionHistory = noop
+// Forevector: the file history's team versions; none without Cloud.
+export async function listVersions(): Promise<{ versions: never[]; nextCursor: null }> {
+  return { versions: [], nextCursor: null }
+}
+export async function versionBytes(): Promise<Uint8Array> {
+  throw new Error('This build has no Cloud')
+}
+export async function restoreVersion(): Promise<void> {
+  throw new Error('This build has no Cloud')
+}
+// Forevector versions: no team file is open without Cloud, so a branch never leaves one's room
+// and a merge never names one's version.
+export const leaveCloudRoom: (store: EditorStore) => void = noop
+export async function uploadCloudDocument(_store: EditorStore): Promise<boolean> {
+  return false
+}
+export async function saveVersion(
+  _store: EditorStore,
+  _input: { name: string; description: string }
+): Promise<DocumentVersion> {
+  throw new Error('This build has no Cloud')
+}
 
 export function shownEditorStore<Store>(store: Store): Store {
   return store
@@ -207,3 +250,29 @@ export const createCloudCanvas = async (..._args: unknown[]): Promise<never> => 
 export const openCloudCanvasLink = async (..._args: unknown[]): Promise<never> => withoutCloud()
 export const saveCloudCanvasDocument = async (..._args: unknown[]): Promise<never> => withoutCloud()
 export const cloudCanvasRoom = async (..._args: unknown[]): Promise<never> => withoutCloud()
+
+// Forevector: without Cloud, Home's list and Board have no server's files to show.
+export type { HomeCloudFile, HomeCloudMember } from '@/app/cloud/home-files'
+export const homeCloudFilesRevision = ref(0)
+export function homeCloudLocation(serverId: string, workspaceId: string): StorageLocation {
+  return { providerId: CLOUD_PROVIDER, profileId: serverId, containerId: workspaceId }
+}
+export async function listHomeCloudFiles(_serverId: string): Promise<HomeCloudFile[]> {
+  return []
+}
+export async function listHomeCloudMembers(_serverId: string): Promise<HomeCloudMember[]> {
+  return []
+}
+export async function loadHomeCloudPreview(
+  _serverId: string,
+  _file: HomeCloudFile
+): Promise<Uint8Array | null> {
+  return null
+}
+export const openHomeCloudFile = async (..._args: unknown[]): Promise<never> => withoutCloud()
+export const moveHomeCloudFile = noop
+
+// Forevector: without Cloud, work spaces stay on this device.
+export function cloudWorkLink(): WorkLink | null {
+  return null
+}

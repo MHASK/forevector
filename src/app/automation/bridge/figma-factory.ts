@@ -1,15 +1,10 @@
-import {
-  FigmaAPI,
-  MAX_IMAGE_FETCH_BYTES,
-  type FigmaViewportHost
-} from '@open-pencil/core/figma-api'
-import { screenCenterInWorld, screenToWorld } from '@open-pencil/core/geometry'
+import { FigmaAPI, MAX_IMAGE_FETCH_BYTES } from '@open-pencil/core/figma-api'
 import { createCanvasKitRasterCodec } from '@open-pencil/core/io/formats/raster'
 
 import { renderAutomationImage } from '@/app/automation/bridge/export-handlers'
 import type { EditorStore } from '@/app/editor/active-store'
 import { listFonts } from '@/app/editor/fonts'
-import { activeTab } from '@/app/tabs'
+import { agentViewportHost, type AgentView } from '@/app/presence/agent-view'
 import { createTauriFetch } from '@/app/tauri/http'
 import { IS_TAURI } from '@/constants'
 
@@ -20,49 +15,18 @@ const imageFetch = IS_TAURI
   : undefined
 
 /**
- * `figma.viewport` as the editor's view: reading it reads the canvas, and moving it moves the
- * canvas the person sees. Only the page on screen can move; another page or a document in a
- * background tab has no view to scroll, so the call says how to show it first.
+ * The Figma API an agent's call runs against, on `pageId`. Forevector: an agent never moves the
+ * person's view: `figma.viewport` is the agent's own (`view`), and a page switch or a selection
+ * the call makes is the agent's too, once `settleAgentView` hands it over (`agent-view.ts`).
+ * Without `view` the call keeps them to itself.
  */
-function editorViewport(store: EditorStore): FigmaViewportHost {
-  function assertOnScreen(pageId: string) {
-    if (activeTab.value?.store === store && store.state.currentPageId === pageId) return
-    const page = store.graph.getNode(pageId)?.name ?? pageId
-    throw new Error(
-      `Page "${page}" is not on screen, so its view cannot move. ` +
-        'Show it with activate_document (document_id and page_id) first.'
-    )
-  }
-  return {
-    get: () => {
-      const { width, height } = store.getViewportSize()
-      const { zoom } = store.state
-      const topLeft = screenToWorld(store.state, { x: 0, y: 0 })
-      return {
-        center: screenCenterInWorld(store.state, width, height),
-        zoom,
-        bounds: { ...topLeft, width: width / zoom, height: height / zoom }
-      }
-    },
-    set: (pageId, center, zoom) => {
-      assertOnScreen(pageId)
-      store.centerOn(center.x, center.y, zoom)
-    },
-    fit: (pageId, bounds) => {
-      assertOnScreen(pageId)
-      // Figma's `scrollAndZoomIntoView` fits as Zoom to selection does but stops at 100%.
-      const { x, y, width, height } = bounds
-      store.zoomToBounds(x, y, x + width, y + height, { maxZoom: 1 })
-    }
-  }
-}
-
 export function makeFigmaFromStore(
   store: EditorStore,
   pageId = store.state.currentPageId,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  view?: AgentView
 ): FigmaAPI {
-  const api = new FigmaAPI(store.graph, {
+  const api: FigmaAPI = new FigmaAPI(store.graph, {
     fetch: imageFetch,
     signal,
     // A page not yet visited has no layers until the editor prepares it, as it does a page it
@@ -81,12 +45,14 @@ export function makeFigmaFromStore(
     // The editor tells its renderers about edits itself; an API made per call that listened too
     // would stay on the graph after the call, one more listener for every call.
     renderer: () => store.renderer ?? null,
-    viewport: editorViewport(store)
+    // The viewport reads the page the call is on, which it may switch.
+    viewport: agentViewportHost(store, () => api.currentPageId, view)
   })
   api.icons = store.iconProvider
   api.theme = store.state.theme ?? 'light'
   api.currentPage = api.wrapNode(pageId)
-  // The user's selection belongs to the page on screen.
+  // The user's selection belongs to the page on screen. Reading it is how a person points an
+  // agent at layers, so the agent reads the person's; what the agent selects is its own.
   api.currentPage.selection =
     pageId === store.state.currentPageId
       ? [...store.state.selectedIds]

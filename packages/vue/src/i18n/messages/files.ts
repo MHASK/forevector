@@ -39,6 +39,9 @@ export const filesMessageDefaults = {
   openURLRenderRefused:
     'The site refused the app’s request for this page, and loading it in the app’s browser failed too.',
   openURLPDF: 'This address holds a PDF, which Tomadora cannot open yet.',
+  // Forevector: a web address on the local network, refused (src/app/forevector/import-url/).
+  openURLPrivate:
+    'Only public web addresses open here, or this computer’s own (localhost), not others on its network.',
   openURLUnsupported: 'This address holds a file Tomadora cannot open.',
   newTab: 'New tab',
   home: 'Home',
@@ -62,6 +65,19 @@ export const filesMessageDefaults = {
   noHTMLToPasteAsLayers: 'The clipboard has no HTML to paste as layers.',
   htmlPasteEmpty: 'The HTML has nothing to show as layers.',
   htmlPasteFailed: params('Could not paste the HTML as layers. {error}'),
+  // Forevector: a pasted web address, imported as layers; the HTML project export.
+  pastedWebAddress: 'Pasted the address as text.',
+  importWebPage: 'Import page',
+  importingWebPage: params('Loading {name}…'),
+  importWebPageEmpty: 'The page has nothing to show as layers.',
+  importWebPageFailed: params('Could not import the page. {error}'),
+  importedWebPageWithoutScripts:
+    'Imported the page as its site sent it. Pages that scripts build import fully in the desktop app.',
+  importedWebPageUnrendered:
+    'The page’s scripts could not run, so it was imported as its site sent it.',
+  openURLScriptsDesktopOnly:
+    'Pages that scripts build open empty here. The desktop app runs their scripts first.',
+  htmlProjectFailed: params('Could not export the HTML project. {error}'),
   recentFiles: 'Recent files',
   recentFilesDescription: 'Continue working on a design or start a new one.',
   noRecentFiles: 'No recent files yet',
@@ -121,6 +137,71 @@ export const filesMessageDefaults = {
   getStartedTourDetail: 'Learn the editor in a guided file',
   getStartedSample: 'Sample canvas',
   getStartedSampleDetail: 'Two screens to explore on the canvas',
+  // Forevector: the first-run screens.
+  onboardingSetUp: 'Set up Tomadora',
+  onboardingSteps: 'Setup steps',
+  onboardingStepSignIn: 'Sign in',
+  onboardingStepTeam: 'Team',
+  onboardingStepAI: 'AI',
+  onboardingStepStart: 'Start',
+  onboardingWelcome: 'Welcome to Tomadora',
+  onboardingSignInDetail: params(
+    'Sign in to {host} to work with your team. Your files stay on your devices.'
+  ),
+  onboardingSignInDetailNoServer:
+    'Sign in to your team’s server to work together. Your files stay on your devices.',
+  onboardingJoinTeam: params('Join {team}'),
+  onboardingInvitedDetail: params(
+    '{inviter} invited you to work on {team}’s files. Sign in with {email} to join.'
+  ),
+  onboardingWaitingForBrowser: 'Waiting for the browser…',
+  onboardingApproveInBrowser: 'Approve in your browser. Code',
+  onboardingSignedIn: 'Signed in',
+  onboardingSkipForNow: 'Skip for now',
+  onboardingSkipSignInNote: 'Files stay on this device. You can sign in later from Settings.',
+  onboardingJoinLater: 'You can join later from the invite link.',
+  onboardingOffline: params(
+    'Can’t reach {host}. Check your connection and try again, or skip for now and sign in when you’re back online.'
+  ),
+  onboardingAgreeTermsAndPrivacy: params(
+    'By signing in, you agree to the {host} {terms} and {privacy}.'
+  ),
+  onboardingAgreeTerms: params('By signing in, you agree to the {host} {terms}.'),
+  onboardingAgreePrivacy: params('By signing in, you agree to the {host} {privacy}.'),
+  onboardingServerDetail:
+    'Enter the address your company gave you. You sign in there, in your browser.',
+  onboardingServerNote: 'For example, design.example.com.',
+  onboardingServerInvalid: 'That isn’t a server address. Try one like design.example.com.',
+  onboardingServerUnreachable: params('Can’t reach {host}. Check the address and try again.'),
+  onboardingTeamTitle: 'Choose your team',
+  onboardingTeamSignedInAs: params('Signed in as {email}. Home opens on the team you choose.'),
+  onboardingRoleOwner: 'Owner',
+  onboardingPeople: count({ one: '{count} person', many: '{count} people' }),
+  onboardingCreateTeam: 'Create a team',
+  onboardingCreateTeamOr: 'Or create a team',
+  onboardingTeamName: 'Team name',
+  onboardingCreate: 'Create',
+  onboardingCreateTeamFailed: 'The team couldn’t be created. Try again.',
+  onboardingAITitle: 'Connect AI',
+  onboardingAIDetail:
+    'Connect an agent or a model you already use. It works on your canvas like a teammate. You can change this later in Settings.',
+  onboardingContinueWithoutAI: 'Continue without AI',
+  onboardingAIConnectedNote: params(
+    '{name} edits live, like a teammate. Change how in Settings > AI.'
+  ),
+  onboardingTerminalAgent: 'Already working in a terminal agent?',
+  onboardingCopyMCPCommand: 'Copy the MCP command',
+  onboardingStartTitle: 'Start designing',
+  onboardingStartDetail: 'Drop a design file on this window, or choose one.',
+  onboardingDropToOpen: 'Let go to open it.',
+  onboardingChooseFile: 'Choose a file',
+  onboardingRecent: 'Recent',
+  onboardingRecentIn: params('Recent in {team}'),
+  onboardingYou: 'You',
+  onboardingSomeone: 'A teammate',
+  onboardingStartNew: 'Or start new',
+  onboardingNewFile: 'New design file',
+  onboardingGoHome: 'Go to your files',
   importFilter: '.fig, .sketch, and other design files',
   importProgress: params('Importing “{name}”…'),
   importCount: params('{done} of {total}'),
@@ -143,5 +224,34 @@ export const filesMessageDefaults = {
   starFailed: params('Couldn’t change the star: {error}'),
   saveAsPrompt: 'Save as:',
   browserFileAPINotSupported:
-    "Your browser doesn't support the local file API. Files will be downloaded instead of saved in place."
+    "Your browser doesn't support the local file API. Files will be downloaded instead of saved in place.",
+  // Forevector: Home's empty places, lost pages, and the status line's words.
+  noFilesDetail: 'Drop a file here, or start a new design.',
+  noMatchingFilesDetail: 'Try another word, or check the spelling.',
+  inviteTeamTitle: 'Invite your team',
+  inviteTeamDetail: 'People you invite edit with you, live.',
+  lostPageTitle: 'This page fell off the canvas.',
+  lostPageDetail: 'Nothing in Tomadora lives at this address.',
+  statusLineOffline: 'offline',
+  statusLineAllSaved: 'all saved',
+  statusLineUnsavedFiles: count({ one: '{count} file unsaved', many: '{count} files unsaved' }),
+  statusLineWaitingSync: count({
+    one: '{count} file waiting to sync',
+    many: '{count} files waiting to sync'
+  }),
+  statusLineSyncing: 'syncing',
+  statusLineSyncFailed: 'sync failed',
+  // Forevector: a file card's menu, in the reference's order (paper-capture § 20).
+  cardOpen: 'Open',
+  cardOpenInNewTab: 'Open in new tab',
+  cardCopyLink: 'Copy link',
+  cardRename: 'Rename',
+  cardDuplicate: 'Duplicate',
+  cardMoveTo: 'Move to…',
+  cardArchive: 'Archive',
+  cardUnarchive: 'Unarchive',
+  /** A copy's name, beside the original. */
+  cardCopyName: params('{name} copy'),
+  /** Rename or Duplicate met a name another file beside it has. */
+  cardNameTaken: params('“{name}” is taken by another file there')
 } as const

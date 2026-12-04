@@ -23,6 +23,8 @@
   "oldestFirst": "Prima i meno recenti",
   "empty": "Ancora nessun commento. Fai clic sulla tela per lasciarne uno.",
   "noMatches": "Nessun commento corrisponde.",
+  "emptyTitle": "Ancora nessun commento",
+  "emptyHint": "Premi {shortcut} e fai clic in un punto qualsiasi per lasciarne uno.",
   "replyCount": "Risposte: {count}",
   "clusterCount": "Commenti: {count}",
   "commentDeleted": "Commento eliminato",
@@ -32,5 +34,14 @@
   "notifyMention": "Menzioni nei commenti",
   "notifyReply": "Risposte ai tuoi commenti",
   "notifyReplyHint": "Qualcuno risponde in una discussione in cui hai scritto.",
-  "notifyTitle": "{author} · {document}"
+  "notifyTitle": "{author} · {document}",
+  "fixWithAgent": "Correggi con l’agente",
+  "fixRequest": "Correggi questo commento: {text}",
+  "attachImage": "Allega immagine",
+  "removeImage": "Rimuovi {name}",
+  "viewImage": "Visualizza {name}",
+  "imageNumber": "Immagine {number}",
+  "imageLimit": "Un commento può contenere fino a {count} immagini.",
+  "imageTooLarge": "Questa immagine è troppo grande per essere allegata.",
+  "imageFailed": "Impossibile allegare questa immagine."
 }

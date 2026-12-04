@@ -121,6 +121,26 @@ describe('host restrictions', () => {
     expect(editor.state.activeTool).toBe('HAND')
   })
 
+  // Forevector: someone a file is shared with to comment on.
+  test('a read-only document that may be commented on keeps the Comment tool, and only that', () => {
+    const editor = createEditor()
+    editor.setHostRestrictions({ comments: true })
+    editor.setReadOnly(true)
+    const profile = resolveEditorProfile(editor.state)
+    expect([profile.edits, profile.tools && [...profile.tools]]).toEqual([
+      false,
+      ['SELECT', 'HAND', 'COMMENT']
+    ])
+    editor.setTool('COMMENT')
+    expect(editor.state.activeTool).toBe('COMMENT')
+    editor.setTool('RECTANGLE')
+    expect(editor.state.activeTool).toBe('COMMENT')
+    editor.setHostRestrictions({ comments: false })
+    expect(editor.state.activeTool).toBe('SELECT')
+    editor.setTool('COMMENT')
+    expect(editor.state.activeTool).toBe('SELECT')
+  })
+
   test('lifting the restriction gives the view its own profile back', () => {
     const editor = createEditor()
     editor.setReadOnly(true)

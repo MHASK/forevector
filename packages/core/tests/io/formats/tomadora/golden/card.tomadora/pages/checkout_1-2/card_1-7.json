@@ -1,0 +1,84 @@
+{
+  "id": "1:7",
+  "type": "FRAME",
+  "name": "Card",
+  "width": 320,
+  "height": 200,
+  "cornerRadius": 16,
+  "fills": [
+    {
+      "color": { "r": 1, "g": 1, "b": 1, "a": 1 },
+      "opacity": 1,
+      "type": "SOLID",
+      "visible": true
+    }
+  ],
+  "children": [
+    {
+      "id": "1:8",
+      "type": "RECTANGLE",
+      "name": "Button",
+      "x": 24,
+      "y": 136,
+      "width": 120,
+      "height": 40,
+      "boundVariables": {
+        "fills": "1:6"
+      },
+      "cornerRadius": 8,
+      "fills": [
+        {
+          "color": { "r": 1, "g": 0.39, "b": 0.28, "a": 1 },
+          "opacity": 1,
+          "type": "SOLID",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "1:9",
+      "type": "TEXT",
+      "name": "Label",
+      "x": 40,
+      "y": 146,
+      "width": 88,
+      "height": 20,
+      "autoRename": false,
+      "text": "Pay now"
+    },
+    {
+      "id": "1:10",
+      "type": "VECTOR",
+      "name": "Check",
+      "x": 272,
+      "y": 24,
+      "width": 24,
+      "height": 24,
+      "fillGeometry": [
+        {
+          "commandsBlob": { "$path": "M4 12L10 18L20 6Z" },
+          "styleID": 0,
+          "windingRule": "NONZERO"
+        }
+      ]
+    },
+    {
+      "id": "1:11",
+      "type": "RECTANGLE",
+      "name": "Logo",
+      "x": 24,
+      "y": 24,
+      "width": 2,
+      "height": 1,
+      "fills": [
+        {
+          "imageHash": "9ff75ae98ea8deea40e08b52dc2b9a878d8bde16",
+          "imageScaleMode": "FILL",
+          "opacity": 1,
+          "type": "IMAGE",
+          "visible": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,26 +1,28 @@
 # Tomadora brand sources
 
-Tomadora uses the TouchStage mark (from `touchstage/apps/dashboard/src/app/touchstage.svg`): a
-`#6047EC` disc holding three white shapes, a capsule, a dot and a rounded triangle.
+The mark is the Tomadora dino, the red-orange T. rex drummer in a marching hat, rising from the
+bottom edge of a cream squircle. The badge is the whole icon: it is never put on another tile.
 
-- `mark.svg` and `mark-micro.svg` are the same artwork on a `0 0 56 56` viewBox. The disc is
-  `data-part="body"`, with the three shapes cut out of it (even-odd), and the white shapes sit on
-  top as `data-detail="glyph"`. The monochrome marks drop the details, so the shapes read as
-  cut-outs; the dark marks keep the same colors.
-- The disc is drawn with curves, not arcs, so the BIMI conversion keeps the cut-outs.
-- App icons (desktop, PWA, Apple Touch) put the mark on a `#6047EC` tile, which leaves the white
-  shapes on purple; the favicon is the plain disc, as TouchStage's own favicon.
+- `mark.svg` (256px intrinsic) and `mark-micro.svg` (16px intrinsic) share a `0 0 1024 1024`
+  viewBox. The squircle is a superellipse (n = 5, close to the macOS icon shape) drawn with line
+  segments only, as `data-part="body"` in `#FFF1DE`. The art is a PNG embedded as
+  `data-detail="art"`, clipped to the squircle.
+- `mark.svg` shows the head, hat and neck (a 768px crop of the 1024px source art) and is used from
+  32px up. `mark-micro.svg` crops tighter to the head and hat (256px embedded) for 16–24px.
+- Both crops leave out the drumsticks and paint the drum strap in the outline color, so the neck
+  reads cleanly where it leaves the badge.
+- Dark artwork only changes the badge to `#F5DFC3`; monochrome artwork keeps the squircle alone.
 
-The upstream OpenPencil notes follow for the generator itself.
+Edit these SVGs, not generated files. Platform backgrounds, margins and dark colors live in
+`tools/generate/brand/src/config.ts`:
 
-
-- `mark.svg` is the teal pencil-P master: a long pointed stem, contrasting teal blocks, a faint clipped pixel grid, and white editing handles with blue borders (`#005CFF`). The square sits at the top-left; the circle sits on the outer curve.
-- `mark-micro.svg` renders at 16px and preserves the main P's geometry and proportions. Its square and circular handles are enlarged for small sizes, with the circle slightly larger than the square. It has no grid.
-- Both use the same tight `28 28 228 228` viewBox. Keep the P geometry aligned between masters; optical adjustments belong to the handles, not the letter's proportions.
-- Both use real transparent counters and no white outline. Preserve the `data-part` attributes used for derived dark and monochrome artwork.
-- Dark artwork has its own brighter teal palette, lighter blue borders, soft-white handle centers, and a subtler grid. Monochrome artwork omits the grid.
-
-Edit these SVGs, not generated files. Platform backgrounds, padding, and dark colors live in `tools/generate/brand/src/config.ts`. The approved main colors are defined by the SVG artwork. The official app-icon variant puts the light-palette mark on an ivory (`#F5F5EF`) rounded tile that fills the image, with transparency only at the rounded corners. Native desktop assets retain their platform-specific outer margin. Desktop icons, any-purpose PWA icons, and larger in-app branding share this composition. The tile stays ivory in both themes; use `BrandMark` with `variant="app-icon"` for larger placements. The editor header uses a 24px tile. Favicons use the same tile with the optical micro master inside, in both browser themes. Generated `brand/app-icon.svg` and `brand/app-icon-1024.png` are suitable for profile images. Generated `brand/bimi.svg` is the BIMI logo mail apps show beside openpencil.dev's messages: SVG Tiny Portable/Secure on the ivory tile, without the grid, sized to stay inside the circle most apps crop it to. Apple Touch keeps an opaque square for platform rounding; maskable artwork stays opaque and inside the central 80%-diameter safe circle.
+- App icon, PWA and favicon: the badge fills the image, transparent outside the squircle.
+- Desktop (macOS, Windows, Linux): the badge on the macOS grid, 824px on 1024 with a soft shadow.
+- Apple Touch and maskable PWA: opaque cream squares the platform crops. The badge stands on the
+  bottom edge, so the neck runs off the image; in the maskable icon the hat, eyes and snout stay in
+  the central 80% safe circle.
+- BIMI (`brand/bimi.svg`, the logo mail apps show beside the domain's messages): SVG Tiny
+  Portable/Secure allows no images, so it is the cream squircle on the dino's red-orange.
 
 ## Generation
 

@@ -6,10 +6,11 @@ import { resolveEditorProfile } from '@open-pencil/core'
 import { isCloudBinding } from '@/app/cloud/integration'
 import { DONATION_URL } from '@/app/donation'
 import { useEditorStore } from '@/app/editor/active-store'
+import { isGitBinding } from '@/app/forevector/git/binding'
 import { showsDocument } from '@/app/tabs'
 import { canSelfUpdate } from '@/app/tauri/capabilities'
 import { isTauri } from '@/app/tauri/env'
-import { DOCS_URL } from '@/constants'
+import { COMMUNITY_URL, DOCS_URL } from '@/constants'
 
 import type { AppMenuFeature } from './schema'
 
@@ -21,7 +22,9 @@ const available: Record<AppMenuFeature, () => boolean> = {
   // Cloud and storage documents always save; auto-save is a choice only for a file on disk.
   'local-file': () => store.hasWritableSource() && !store.getStorageBinding(),
   // Version history lives on the Cloud server that keeps the document.
-  'cloud-document': () => isCloudBinding(store.getStorageBinding()),
+  // Forevector: or a git folder, whose versions are commits (forevector/git/version.ts).
+  'cloud-document': () =>
+    isCloudBinding(store.getStorageBinding()) || isGitBinding(store.getStorageBinding()),
   donation: () => DONATION_URL !== null,
   // The browser and packages a store or package manager updates have no updater to open.
   'self-update': () => canSelfUpdate(),
@@ -30,7 +33,12 @@ const available: Record<AppMenuFeature, () => boolean> = {
   // A board has no rulers, as FigJam has none.
   rulers: () => showsDocument() && resolveEditorProfile(store.state).rulers,
   // Forevector: upstream's guides are on openpencil.dev, so a build without its own has none.
-  docs: () => DOCS_URL !== undefined
+  docs: () => DOCS_URL !== undefined,
+  // Forevector: upstream's community is its own, so a build without one of its own has none.
+  community: () => COMMUNITY_URL !== undefined,
+  // Forevector: only the desktop app writes and commits a git folder (forevector/git).
+  'git-folder': () => isTauri() && showsDocument(),
+  desktop: () => isTauri()
 }
 
 /** Whether a menu item that waits for a feature shows; items without one always do. */

@@ -48,7 +48,8 @@ beforeEach(() => {
     fetchStub(async (input) => {
       const url = new URL(input instanceof Request ? input.url : String(input))
       switch (url.pathname) {
-        case '/.well-known/openpencil':
+        // Forevector: Tomadora's names.
+        case '/.well-known/tomadora':
           return Response.json({
             ...cloudDiscoveryFixture(ORIGIN),
             services: {

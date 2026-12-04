@@ -1,84 +1,52 @@
 <script setup lang="ts">
-import { isGeneratedFrame } from '@open-pencil/scene-graph/generated'
-import { LAYOUT_CONTAINER_TYPES } from '@open-pencil/vue/controls/selection-layout'
 import { useMessages } from '@open-pencil/vue/i18n'
 import { LayoutControlsRoot } from '@open-pencil/vue/primitives/LayoutControls'
+import { PositionControlsRoot } from '@open-pencil/vue/primitives/PositionControls'
 
+import { useLayoutRows } from '@/app/forevector/design/use-layout-rows'
+import LayoutAlignBar from '@/components/forevector/design/layout/LayoutAlignBar.vue'
+import LayoutAutoBlock from '@/components/forevector/design/layout/LayoutAutoBlock.vue'
+import LayoutConstraintsBlock from '@/components/forevector/design/layout/LayoutConstraintsBlock.vue'
+import LayoutPositioningRow from '@/components/forevector/design/layout/LayoutPositioningRow.vue'
+import LayoutPositionRow from '@/components/forevector/design/layout/LayoutPositionRow.vue'
+import PanelReveal from '@/components/forevector/design/PanelReveal.vue'
 import ClipContentControl from '@/components/properties/layout/ClipContentControl.vue'
-import FlexControls from '@/components/properties/layout/flex/FlexControls.vue'
-import GridControls from '@/components/properties/layout/grid/GridControls.vue'
-import LayoutFlowControl from '@/components/properties/layout/LayoutFlowControl.vue'
-import LayoutWrapToggle from '@/components/properties/layout/LayoutWrapToggle.vue'
-import PaddingControls from '@/components/properties/layout/padding/PaddingControls.vue'
 import SizeControls from '@/components/properties/layout/size/SizeControls.vue'
 import TextResizingControl from '@/components/properties/layout/TextResizingControl.vue'
-import IconButton from '@/components/ui/button/IconButton.vue'
-import PanelFieldGroup from '@/components/ui/panel/PanelFieldGroup.vue'
 import PanelSection from '@/components/ui/panel/PanelSection.vue'
 
+const { resizes = true } = defineProps<{ resizes?: boolean }>()
 const panels = useMessages('panels')
+const rows = useLayoutRows()
 </script>
 
 <template>
-  <LayoutControlsRoot v-slot="ctx">
-    <template v-if="ctx.node">
-      <!-- A generated frame, such as a shape with text, lays out its own sublayers; its auto layout is not offered. -->
-      <PanelSection
-        :label="
-          ctx.node.layoutMode === 'NONE' || isGeneratedFrame(ctx.node)
-            ? panels.layout
-            : panels.autoLayout
-        "
-      >
-        <template v-if="LAYOUT_CONTAINER_TYPES.has(ctx.node.type)" #actions>
-          <IconButton
-            :label="ctx.node.layoutMode === 'NONE' ? panels.addAutoLayout : panels.removeAutoLayout"
-            size="xs"
-            :active="ctx.node.layoutMode !== 'NONE'"
-            class="data-[state=on]:bg-accent/15"
-            @click="
-              ctx.editor.setLayoutMode(
-                ctx.node.id,
-                ctx.node.layoutMode === 'NONE' ? 'VERTICAL' : 'NONE'
-              )
-            "
-          >
-            <icon-lucide-layout-panel-top class="size-3.5" />
-          </IconButton>
+  <!-- Forevector: one Layout section, as the measured panel has it, in place of Position,
+  Constraints and Layout, in the reference's order. The head holds the alignments; the rows are X,
+  Y and the angle, then W, H and the joined lock and flips, then the constraints where they apply,
+  then auto layout (the Add or Wrap button without it, its flows and flex or grid block with it),
+  then, for a layer in an auto layout, the Absolute position checkbox with Tomadora's own
+  align-in-parent buttons at its end, then Clip content for a frame. Which rows show is
+  `layoutRows`, a pure function of the layer and its parent. A layer that cannot be resized, such
+  as a sticky note, shows the position rows alone. -->
+  <PositionControlsRoot v-slot="{ active }">
+    <LayoutControlsRoot v-slot="ctx">
+      <PanelSection v-if="active || ctx.node" :label="panels.layout" data-test-id="layout-section">
+        <template #actions>
+          <LayoutAlignBar />
         </template>
-
-        <LayoutFlowControl v-if="LAYOUT_CONTAINER_TYPES.has(ctx.node.type)">
-          <LayoutWrapToggle v-if="ctx.isFlex" />
-        </LayoutFlowControl>
-        <!-- Forevector: Dimensions under its small label, as Figma UI3's rows. -->
-        <TextResizingControl v-if="ctx.node.type === 'TEXT'" />
-        <PanelFieldGroup
-          :label="
-            ctx.node.type === 'TEXT'
-              ? undefined
-              : ctx.node.layoutMode === 'NONE'
-                ? panels.dimensions
-                : panels.resizing
-          "
-          class="mt-1"
-        >
+        <LayoutPositionRow />
+        <template v-if="resizes && ctx.node">
+          <TextResizingControl v-if="rows?.textResize" />
           <SizeControls />
-        </PanelFieldGroup>
-        <ClipContentControl
-          v-if="LAYOUT_CONTAINER_TYPES.has(ctx.node.type) && ctx.node.layoutMode === 'NONE'"
-        />
-
-        <template
-          v-if="LAYOUT_CONTAINER_TYPES.has(ctx.node.type) && ctx.node.layoutMode !== 'NONE'"
-        >
-          <FlexControls v-if="ctx.isFlex" />
-          <template v-if="ctx.isGrid">
-            <GridControls />
-            <PaddingControls />
-            <ClipContentControl />
-          </template>
         </template>
+        <LayoutConstraintsBlock />
+        <LayoutAutoBlock v-if="resizes && ctx.node" />
+        <PanelReveal :show="active && !!rows?.positioning">
+          <LayoutPositioningRow :align-self="rows?.alignSelf ?? null" />
+        </PanelReveal>
+        <ClipContentControl v-if="resizes && ctx.node && rows?.clipContent" />
       </PanelSection>
-    </template>
-  </LayoutControlsRoot>
+    </LayoutControlsRoot>
+  </PositionControlsRoot>
 </template>

@@ -33,7 +33,6 @@ defineSlots<{
 }>()
 const emit = defineEmits<{ update: [color: Color]; openChange: [open: boolean] }>()
 // The hex reads at the size of the field's other text.
-const hexSize = computed(() => (tone === 'form' ? 'text-xs' : 'text-2xs'))
 </script>
 
 <template>
@@ -44,7 +43,8 @@ const hexSize = computed(() => (tone === 'form' ? 'text-xs' : 'text-2xs'))
     @update="emit('update', $event)"
   >
     <template #default="{ editable: isEditable, hex, actions, okhcl: okhclControls }">
-      <!-- A paint row's frame, so a colour reads alike wherever the panel edits one. -->
+      <!-- A paint row's frame, so a colour reads alike wherever the panel edits one. Forevector:
+      its hex in the interface face, uppercase, as the measured colour row. -->
       <PaintField v-bind="fieldAttrs" :tone="tone">
         <template #preview>
           <ColorPicker
@@ -58,15 +58,15 @@ const hexSize = computed(() => (tone === 'form' ? 'text-xs' : 'text-2xs'))
           <input
             v-if="isEditable"
             data-test-id="color-hex-input"
-            :class="[
-              'min-w-0 flex-1 border-none bg-transparent font-mono text-surface outline-none',
-              hexSize
-            ]"
+            class="min-w-0 flex-1 border-none bg-transparent font-sans text-xs text-gray-1 uppercase tabular-nums outline-none"
             :value="hex"
             maxlength="6"
             @change="actions.updateFromHex(inputValue($event))"
           />
-          <span v-else :class="['min-w-0 flex-1 truncate font-mono text-muted', hexSize]">
+          <span
+            v-else
+            class="min-w-0 flex-1 truncate font-sans text-xs text-gray-2 uppercase tabular-nums"
+          >
             {{ hex }}
           </span>
         </template>

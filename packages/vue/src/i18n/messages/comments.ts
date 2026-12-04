@@ -25,6 +25,8 @@ export const commentMessageDefaults = {
   oldestFirst: 'Oldest first',
   empty: 'No comments yet. Click the canvas to leave one.',
   noMatches: 'No comments match.',
+  emptyTitle: 'No comments yet',
+  emptyHint: params('Press {shortcut} and click anywhere to leave one.'),
   replyCount: params('Replies: {count}'),
   clusterCount: params('Comments: {count}'),
   commentDeleted: 'Comment deleted',
@@ -34,5 +36,14 @@ export const commentMessageDefaults = {
   notifyMention: 'Mentions in comments',
   notifyReply: 'Replies to your comments',
   notifyReplyHint: 'Someone replies in a comment thread you wrote in.',
-  notifyTitle: params('{author} · {document}')
+  notifyTitle: params('{author} · {document}'),
+  fixWithAgent: 'Fix with agent',
+  fixRequest: params('Fix this comment: {text}'),
+  attachImage: 'Attach image',
+  removeImage: params('Remove {name}'),
+  viewImage: params('View {name}'),
+  imageNumber: params('Image {number}'),
+  imageLimit: params('A comment can hold up to {count} images.'),
+  imageTooLarge: 'This image is too large to attach.',
+  imageFailed: 'This image could not be attached.'
 } as const

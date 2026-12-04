@@ -11,7 +11,7 @@ export const COMMENT_MENTION = 'comment-mention'
 /**
  * Turns each mention link of a comment into the `comment-mention` element, which keeps the link's
  * text and names the account. It runs before the security plugin, which would drop the
- * `openpencil:` address, and every other link stays a link.
+ * `tomadora:` address, and every other link stays a link.
  */
 export const mentionPlugin = defineComarkPlugin(() => ({
   name: 'comment-mentions',

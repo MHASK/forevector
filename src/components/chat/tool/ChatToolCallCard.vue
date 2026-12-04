@@ -17,6 +17,7 @@ import {
   type ToolCallPart
 } from '@/app/ai/chat/tool-calls/display'
 import { readToolChange } from '@/app/ai/tools/changes/store'
+import ChatToolApprovalCard from '@/components/chat/tool/ChatToolApprovalCard.vue'
 import ChatToolChangeView from '@/components/chat/tool/ChatToolChangeView.vue'
 import ChatToolNodeChips from '@/components/chat/tool/ChatToolNodeChips.vue'
 import ChatToolWebResults from '@/components/chat/tool/ChatToolWebResults.vue'
@@ -116,6 +117,8 @@ function json(value: unknown): string {
       </span>
       <icon-lucide-chevron-down v-if="expandable" :class="ui.chevron()" aria-hidden="true" />
     </CollapsibleTrigger>
+    <!-- Forevector: a work step that waits for the person asks here (plan section 6.5). -->
+    <ChatToolApprovalCard :tool-call-id="part.toolCallId" />
     <CollapsibleContent :class="collapsibleContentMotion">
       <div :class="ui.body()">
         <AppAlert v-if="error" tone="error" :heading="ai.toolError" :description="error" />

@@ -13,7 +13,8 @@ export const menuMessageDefaults = {
   open: 'Open…',
   openURL: 'Open from URL…',
   place: 'Place…',
-  openTour: 'Open the Tour',
+  // Forevector: Help's item for the welcome file, in place of the tour.
+  openWelcomeFile: 'Open welcome file',
   diagnostics: 'Diagnostics…',
   reportProblem: 'Report a problem…',
   supportOpenPencil: 'Support Tomadora…',
@@ -25,6 +26,9 @@ export const menuMessageDefaults = {
   save: 'Save',
   saveAs: 'Save as…',
   saveTo: 'Save to…',
+  // Forevector: the file as text files in a git repository, on the desktop app.
+  saveToGitFolder: 'Save to a git folder…',
+  openGitFolder: 'Open a git folder…',
   showVersionHistory: 'Show version history',
   saveToVersionHistory: 'Save to version history…',
   exportSelection: 'Export selection…',
@@ -33,6 +37,14 @@ export const menuMessageDefaults = {
   exportSelectionAsPPTX: 'Export selection as PPTX',
   exportSelectionAsDrawIO: 'Export selection as draw.io',
   exportSelectionAsFig: 'Export selection as .fig',
+  // Forevector: more of the export formats, and Export…, which exports every layer set to export.
+  exportSelectionAsJPG: 'Export selection as JPG',
+  exportSelectionAsWebP: 'Export selection as WebP',
+  exportSelectionAsPDF: 'Export selection as PDF',
+  exportAll: 'Export…',
+  // Forevector: the HTML project export (src/app/forevector/export/html-project.ts).
+  htmlProject: 'HTML project',
+  exportAsHTMLProject: 'Export as HTML project',
   autosave: 'Auto-save to local file',
   closeTab: 'Close tab',
   selectPreviousTab: 'Select previous tab',
@@ -85,8 +97,12 @@ export const menuMessageDefaults = {
   italic: 'Italic',
   underline: 'Underline',
   addLink: 'Add link',
+  // Forevector: Text > Replace fonts…, which opens the Missing fonts dialog.
+  replaceFonts: 'Replace fonts…',
   strikethrough: 'Strikethrough',
 
+  // Forevector: Edit > Find…, which opens the layer search (Mod+F).
+  find: 'Find…',
   pasteHere: 'Paste here',
   pasteToReplace: 'Paste to replace',
   copyProperties: 'Copy properties',
@@ -98,9 +114,20 @@ export const menuMessageDefaults = {
   copyAsSVG: 'Copy as SVG',
   copyAsPNG: 'Copy as PNG',
   copyAsJSX: 'Copy as JSX',
+  // Forevector: Edit > Copy as, and the selection's CSS from Dev Mode's Inspect.
+  copyAs: 'Copy as',
+  copyAsCSS: 'Copy as CSS',
+  // Forevector: the canvas menu's Copy as, the code the Code panel writes.
+  copyAsTailwind: 'Copy as Tailwind',
+  copyAsReact: 'Copy as React',
+  copyAsVue: 'Copy as Vue',
+  copyAsHTML: 'Copy as HTML',
   copyNodeId: 'Copy node ID',
   copyXPath: 'Copy XPath',
   convertToVector: 'Convert to vector',
+  // Forevector: the canvas menu's image actions (forevector/images).
+  removeBackground: 'Remove background',
+  generateImage: 'Generate image…',
   booleanOperations: 'Boolean operations',
   arrangeAlignLeft: 'Align left',
   arrangeAlignCenter: 'Align center',
@@ -113,5 +140,55 @@ export const menuMessageDefaults = {
   splitRight: 'Split right',
   splitDown: 'Split down',
   closeView: 'Close view',
-  removeGuide: 'Remove guide'
+  removeGuide: 'Remove guide',
+  // Forevector: the canvas menu's Select layer and Copy link, and View › Layout guides.
+  selectLayer: 'Select layer',
+  copyLink: 'Copy link',
+  layoutGuides: 'Layout guides',
+  // Forevector: View › Preferences › Zoom into selection and Nudge amount….
+  zoomIntoSelection: 'Zoom into selection',
+  nudgeAmount: 'Nudge amount…',
+  // Forevector: View › Interface scale, the desktop window's own zoom.
+  interfaceScale: 'Interface scale',
+  interfaceScaleReset: 'Reset to default',
+  interfaceScaleLarger: 'Make larger',
+  interfaceScaleSmaller: 'Make smaller',
+  // Forevector: the canvas and Layers panel menus' Paste over selection, Rename, Adjust text and
+  // Collapse all.
+  pasteOverSelection: 'Paste over selection',
+  rename: 'Rename',
+  adjustText: 'Adjust text',
+  collapseAll: 'Collapse all',
+  // Forevector: Text › Alignment and Text › Adjust, and Object › Swap fill and stroke, Remove auto
+  // layout and Unlock all.
+  textAlignment: 'Alignment',
+  textAdjust: 'Adjust',
+  alignTextLeft: 'Align text left',
+  alignTextCenter: 'Align text center',
+  alignTextRight: 'Align text right',
+  justifyText: 'Justify text',
+  increaseFontSize: 'Increase font size',
+  decreaseFontSize: 'Decrease font size',
+  increaseFontWeight: 'Increase font weight',
+  decreaseFontWeight: 'Decrease font weight',
+  increaseLineHeight: 'Increase line height',
+  decreaseLineHeight: 'Decrease line height',
+  increaseLetterSpacing: 'Increase letter spacing',
+  decreaseLetterSpacing: 'Decrease letter spacing',
+  swapFillAndStroke: 'Swap fill and stroke',
+  removeAutoLayout: 'Remove auto layout',
+  unlockAll: 'Unlock all',
+  // Forevector: the keyboard shortcuts sheet (Help › Keyboard shortcuts) and its groups.
+  shortcutSheetSearch: 'Search shortcuts',
+  shortcutSheetEmpty: 'No shortcuts found',
+  shortcutGroupTools: 'Tools',
+  shortcutGroupNavigation: 'Navigation',
+  shortcutGroupPanels: 'Panels',
+  shortcutGroupZoom: 'Zoom',
+  shortcutGroupSelection: 'Selection',
+  shortcutGroupAlignment: 'Alignment',
+  shortcutGroupLayout: 'Layout',
+  shortcutGroupDesign: 'Design',
+  shortcutGroupExport: 'Export',
+  deselect: 'Deselect'
 } as const

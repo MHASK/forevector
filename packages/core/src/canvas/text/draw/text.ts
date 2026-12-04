@@ -12,6 +12,7 @@ import { shownText } from '#core/text/case'
 import { mayHoldEmoji } from '#core/text/emoji'
 
 import { drawTextLayout } from './decorations'
+import { drawLowDetailText, drawsLowDetailText } from './low-detail'
 import { drawLaidOutText, drawOwnPaints, drawsOwnPaintsApart } from './ranges'
 
 export function hasOverflowPathTextPaint(node: SceneNode): boolean {
@@ -92,6 +93,8 @@ export function drawTextOwnPaints(
   graph: SceneGraph
 ): void {
   if (!drawsOwnPaintsApart(node) || !node.fills.some((fill) => fill.visible)) return
+  // Forevector: text too small to read drew whole in the layer's fills.
+  if (drawsLowDetailText(r, node)) return
   if ((drawsSaved(r, node) && drawsSavedText(node)) || !laysOutText(r, node)) return
   canvas.save()
   drawOwnPaints(r, canvas, node, graph)
@@ -103,6 +106,8 @@ export function drawTextOwnPaints(
  * over the blank squares the editor's layout gives them.
  */
 export function drawTextEmoji(r: SkiaRenderer, canvas: Canvas, node: SceneNode): void {
+  // Forevector: text too small to read draws no emoji over it.
+  if (drawsLowDetailText(r, node)) return
   const saved = drawsSaved(r, node) && drawsSavedText(node)
   if (!saved && !drawsLaidOutText(r, node)) return
   canvas.save()
@@ -159,7 +164,8 @@ export function renderText(r: SkiaRenderer, canvas: Canvas, node: SceneNode, fil
 
   canvas.save()
 
-  if (drawSavedText(r, canvas, node, fill)) {
+  // Forevector: text too small to read where a tile draws it is not shaped.
+  if (drawLowDetailText(r, canvas, node, fill) || drawSavedText(r, canvas, node, fill)) {
     canvas.restore()
     return
   }

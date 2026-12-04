@@ -14,18 +14,21 @@ import { propertiesTab, type PropertiesTab } from '@/app/ai/chat/panel'
 export type LeftPanelView = 'file' | 'brand' | 'checks' | 'agents'
 export const leftPanelView = shallowRef<LeftPanelView>('file')
 
-/** Brand's pages, fixed together at the top of its pane, as on the canvas. */
-export const BRAND_PAGES = ['variables', 'styles', 'components'] as const
+/** Brand's pages, fixed together at the top of its pane as on the canvas, then the memory. */
+export const BRAND_PAGES = ['variables', 'styles', 'components', 'memory'] as const
 export type BrandPage = (typeof BRAND_PAGES)[number]
 export const brandPage = useLocalStorage<BrandPage>('forevector:design-brand-page', 'variables')
 if (!(BRAND_PAGES as readonly string[]).includes(brandPage.value)) brandPage.value = 'variables'
 
 /**
  * Whether a Brand page covers the canvas: Variables and Styles do, full size as Figma's variables
- * view; Components lists them in the pane, beside the canvas they are dragged onto.
+ * view; Components lists them in the pane, beside the canvas they are dragged onto, and Memory
+ * keeps the canvas in view so its frames can be pinned.
  */
 export const brandCoversCanvas = computed(
-  () => leftPanelView.value === 'brand' && brandPage.value !== 'components'
+  () =>
+    leftPanelView.value === 'brand' &&
+    (brandPage.value === 'variables' || brandPage.value === 'styles')
 )
 
 /**
@@ -52,6 +55,9 @@ export function showBrandPage(page: BrandPage): void {
 export type EditorMode = 'draw' | 'design' | 'motion' | 'dev'
 export const editorMode = shallowRef<EditorMode>('design')
 
+/** Modes switched off for now, to keep the editor simple; the switch offers only the others. */
+export const HIDDEN_EDITOR_MODES: ReadonlySet<EditorMode> = new Set(['draw', 'motion'])
+
 export function showLeftPanel(view: LeftPanelView): void {
   leftPanelView.value = view
 }
@@ -62,6 +68,7 @@ function mainTab(mode: EditorMode): PropertiesTab {
 }
 
 export function setEditorMode(mode: EditorMode): void {
+  if (HIDDEN_EDITOR_MODES.has(mode)) mode = 'design'
   editorMode.value = mode
   propertiesTab.value = mainTab(mode)
 }

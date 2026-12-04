@@ -10,6 +10,7 @@
   "arcRatio": "Rapport",
   "stickyPlaceholder": "Écrivez ce que vous voulez, @mentionnez quelqu’un",
   "connectorLabelPlaceholder": "Ajouter du texte",
+  "emptyCanvasHint": "Appuyez sur {shortcut} et faites glisser pour dessiner un cadre",
   "showUI": "Afficher l’interface ({shortcut})",
   "openChat": "Ouvrir le chat IA",
   "closeChat": "Fermer le chat IA",

@@ -52,7 +52,7 @@ export interface ExportStorybookOptions {
    * page's name between when it has several. Without it, stories are titled by page.
    */
   document?: string
-  /** Repository-relative `.fig`/`.pen` path; adds an `openpencil://` design link to stories. */
+  /** Repository-relative `.fig`/`.pen` path; adds a `tomadora://` design link to stories. */
   linkPath?: string
   /** Renders a variant to PNG; each story then shows it next to the link as its design. */
   renderDesignImage?: (nodeId: string) => Promise<Uint8Array>
@@ -71,7 +71,7 @@ export interface ExportStorybookOptions {
   fonts?: WebFontFaceResolver
   /**
    * The folder a document's shared files go in, its fonts and design tokens, which must differ
-   * for each document exported into the same place; `openpencil/<document>` by default.
+   * for each document exported into the same place; `tomadora/<document>` by default.
    */
   folder?: string
 }
@@ -135,7 +135,8 @@ function designLink(
 ): StoryDesign[] {
   const node = candidates.find((name) => name !== undefined && context.uniqueNames.has(name))
   if (!context.linkPath || !node) return []
-  const url = `openpencil://open?file=${encodeURIComponent(context.linkPath)}&node=${encodeURIComponent(node)}`
+  // Forevector: design links open the rebranded app's URL scheme.
+  const url = `tomadora://open?file=${encodeURIComponent(context.linkPath)}&node=${encodeURIComponent(node)}`
   return [{ type: 'link', url }]
 }
 
@@ -315,7 +316,8 @@ function documentFolder(graph: SceneGraph, options: ExportStorybookOptions): str
   if (options.folder) return options.folder
   const page = options.pageId ? graph.getNode(options.pageId)?.name : undefined
   const named = compact([options.document ?? 'document', page]).map((name) => storyId(name))
-  return `openpencil/${named.join('-')}`
+  // Forevector: the shared folder carries the rebranded name.
+  return `tomadora/${named.join('-')}`
 }
 
 /**
@@ -399,7 +401,8 @@ export async function exportStorybook(
           // A gallery lays out static variants; a generated component's stories are its states.
           single: mode === 'single',
           design: design.flatMap((entry) =>
-            entry.type === 'link' ? [{ name: 'OpenPencil', type: 'link', url: entry.url }] : []
+            // Forevector: the design link names the rebranded app.
+            entry.type === 'link' ? [{ name: 'Tomadora', type: 'link', url: entry.url }] : []
           )
         })
       )

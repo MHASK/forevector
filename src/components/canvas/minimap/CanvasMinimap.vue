@@ -243,6 +243,7 @@ function onWheel(event: WheelEvent) {
   <AppContextMenuRoot v-if="shown" :modal="false">
     <AppContextMenuTrigger as-child>
       <!-- Its own right-click menu, in place of the canvas's (`data-canvas-overlay`). -->
+      <!-- Forevector: on a dark page its edge is Aura's popover edge (1px border, menu shadow), as the toolbelt's. -->
       <div
         data-test-id="canvas-minimap"
         data-canvas-obstacle
@@ -253,7 +254,7 @@ function onWheel(event: WheelEvent) {
         :class="
           lightPage
             ? 'shadow-[0_0_0_1px_rgb(0_0_0/0.1),0_2px_6px_rgb(0_0_0/0.08)]'
-            : 'shadow-(--floating-bar-shadow)'
+            : 'border border-border shadow-(--menu-shadow)'
         "
         :style="{ width: `${size.width}px`, height: `${size.height}px` }"
         @pointerdown="onPointerDown"

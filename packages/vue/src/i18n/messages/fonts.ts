@@ -4,6 +4,8 @@ export const fontsMessageDefaults = {
   settingsTitle: 'Font settings',
   issueFound: '1 font face is unavailable or substituted',
   issuesFound: params('{count} font faces are unavailable or substituted'),
+  loadingFont: 'Loading 1 font…',
+  loadingFonts: params('Loading {count} fonts…'),
   selectAffectedLayers: 'Select layers',
   retry: 'Retry fonts',
   retrying: 'Retrying…',
@@ -14,6 +16,19 @@ export const fontsMessageDefaults = {
   unsupportedFormat: 'Installed, but in a format Tomadora can’t draw yet',
   affectedLayer: '1 affected layer',
   affectedLayerCount: params('{count} affected layers'),
+  // Forevector: the Replace fonts dialog, which replaces each missing font across the file.
+  replaceFonts: 'Replace fonts',
+  missingFonts: 'Missing fonts',
+  missingFontsDescription:
+    'Each font is replaced across the whole file, in the layers and text styles that use it.',
+  missingFont: 'Missing font',
+  replacement: 'Replacement',
+  missingFontLayers: count({ one: '{count} layer', many: '{count} layers' }),
+  missingFontStyles: count({ one: '{count} text style', many: '{count} text styles' }),
+  checkingFonts: 'Checking the file’s fonts…',
+  noMissingFonts: 'Every font in this file is available.',
+  replacementFamilyLabel: params('Font replacing {font}'),
+  replacementStyleLabel: params('Style replacing {font}'),
   settingsDesktopDescription:
     'Access system fonts, online providers, fallback packs, and cached downloads.',
   settingsBrowserDescription:

@@ -4,6 +4,7 @@ import type { FontFaceData, RemoteFontSource, ResolveFontResult } from 'unifont'
 import { parseFontStyle } from '@open-pencil/scene-graph/font-style'
 import { minOf } from '@open-pencil/std/arrays'
 import { toError } from '@open-pencil/std/errors'
+import { anySignal, DEADLINE_MS } from '@open-pencil/std/timing'
 
 import { IS_BROWSER } from '#core/constants'
 import {
@@ -20,6 +21,9 @@ import {
   type WebFontResolveOptions,
   type WebUnifont
 } from '#core/text/web-font/providers'
+
+/** Forevector: how long one provider operation, a catalog download at most, holds the queue. */
+const PROVIDER_OPERATION_DEADLINE_MS = DEADLINE_MS.transfer
 
 export const WEB_FONT_PROVIDER_IDS = ['google', 'fontsource', 'bunny', 'fontshare'] as const
 export type WebFontProviderId = (typeof WEB_FONT_PROVIDER_IDS)[number]
@@ -410,13 +414,15 @@ export class WebFontResolver {
       throw error
     }
 
+    // Forevector: each font waits behind the one before, so one that never answers held them all.
+    const bounded = anySignal([signal, AbortSignal.timeout(PROVIDER_OPERATION_DEADLINE_MS)])
     const originalFetch = globalThis.fetch
     const proxyFetch = (input: RequestInfo | URL, init?: RequestInit) => {
       const url = typeof input === 'string' || input instanceof URL ? input.toString() : input.url
       if (isWebFontProviderURL(url)) {
-        signal?.throwIfAborted()
+        bounded.throwIfAborted()
         return (
-          this.remoteFetch?.(url, { ...init, signal: signal ?? init?.signal }) ??
+          this.remoteFetch?.(url, { ...init, signal: anySignal([bounded, init?.signal]) }) ??
           Promise.reject(new TypeError('No font proxy fetcher'))
         )
       }
@@ -425,7 +431,7 @@ export class WebFontResolver {
     globalThis.fetch = proxyFetch as typeof fetch
 
     try {
-      return await waitForFontOperation(operation(), signal)
+      return await waitForFontOperation(operation(), bounded)
     } finally {
       if (globalThis.fetch === proxyFetch) globalThis.fetch = originalFetch
       release?.()
@@ -470,8 +476,13 @@ export class WebFontResolver {
   private async unifont(provider: WebFontProviderId, signal?: AbortSignal): Promise<WebUnifont> {
     let promise = this.unifontPromises.get(provider)
     if (!promise) {
-      promise = this.withFetchProxy(() => createProviderUnifont(provider))
-      this.unifontPromises.set(provider, promise)
+      const created = this.withFetchProxy(() => createProviderUnifont(provider))
+      this.unifontPromises.set(provider, created)
+      // Forevector: a provider that failed to start, or ran out of time, is tried again later.
+      void created.catch(() => {
+        if (this.unifontPromises.get(provider) === created) this.unifontPromises.delete(provider)
+      })
+      promise = created
     }
     return waitForFontOperation(promise, signal)
   }

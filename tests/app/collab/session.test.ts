@@ -170,7 +170,9 @@ describe('room sessions', () => {
       await settle()
       expect(shared.peers.value.map((peer) => peer.cursor?.x)).toEqual([1])
 
-      await new Promise((resolve) => setTimeout(resolve, 80))
+      await new Promise((resolve) => {
+        setTimeout(resolve, 80)
+      })
       await settle()
       expect(shared.peers.value.map((peer) => peer.cursor?.x)).toEqual([5])
     })

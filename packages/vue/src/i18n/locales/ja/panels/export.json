@@ -1,0 +1,23 @@
+{
+  "exportSettings": "書き出し設定",
+  "suffix": "接尾辞",
+  "suffixPlaceholder": "なし",
+  "outlineText": "テキストをアウトライン化",
+  "includeId": "id 属性を含める",
+  "simplifyStroke": "線を単純化",
+  "includeBounds": "バウンディングボックスを含める",
+  "dialogTitle": "書き出し",
+  "dialogDescription": "すべてのページで書き出し設定があるレイヤー。",
+  "selectAll": "すべて選択",
+  "layers": "書き出すレイヤー",
+  "noLayers": "書き出し設定はありません",
+  "noLayersHint": "デザインパネルでレイヤーに書き出しを追加すると、ここに表示されます。",
+  "fileCount": {
+    "many": "{count} 個のファイル"
+  },
+  "exportFiles": {
+    "many": "{count} 個のファイルを書き出す"
+  },
+  "exporting": "書き出し中…",
+  "exportFailed": "書き出しが完了しませんでした。{message}"
+}

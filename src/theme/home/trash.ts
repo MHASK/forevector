@@ -1,17 +1,20 @@
-// Forevector: Trash as a list of Figma's file browser (research/figma-home.md at the Forevector
-// root): 48px rows of 11px text, the kind's 16px mark first, hovered rather than boxed.
+// Forevector: Trash as Aura's Home rows (`.ui-home-row`, aura-shell workflow-patterns.css:453-494):
+// 44 tall, padded 16, 12 between the kind's 16px mark, the name and its other columns, a hairline
+// under each, 14px in the muted text with the columns at 12px, the 5% lift under the pointer. Rows
+// with a name over a detail line grow to fit them. Loading rows are Aura's skeleton
+// (interface.css:2048-2051).
 export default {
   slots: {
     root: 'flex min-w-0 flex-col',
     list: 'flex flex-col',
-    row: 'flex min-h-12 items-center gap-3 rounded-[0.3125rem] py-1.5 ps-4 pe-2 hover:bg-hover',
+    row: 'flex min-h-11 items-center gap-3 border-b border-border px-4 py-1 text-sm text-muted hover:bg-hover',
     icon: 'size-4 shrink-0 text-primary',
     body: 'min-w-0 flex-1',
-    name: 'block truncate text-2xs leading-4 font-[550] text-surface',
-    metadata: 'block truncate text-2xs leading-4 text-muted',
-    left: 'hidden w-[16.5rem] shrink-0 truncate text-2xs text-muted sm:inline',
+    name: 'block truncate text-sm leading-5',
+    metadata: 'block truncate text-xs leading-4',
+    left: 'hidden w-[16.5rem] shrink-0 truncate text-xs sm:inline',
     actions: 'flex shrink-0 items-center gap-1',
-    skeleton: 'h-12 animate-pulse rounded-[0.3125rem] bg-panel-field/40 motion-reduce:animate-none'
+    skeleton: 'h-11 rounded bg-panel'
   },
   variants: {
     kind: {

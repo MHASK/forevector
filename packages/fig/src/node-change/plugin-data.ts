@@ -1,9 +1,15 @@
 import { omit } from 'es-toolkit/object'
 import * as v from 'valibot'
 
-import type { NodeChange, PluginData, PluginRelaunchData } from '@open-pencil/kiwi/fig/codec'
+import type {
+  Effect as KiwiEffect,
+  NodeChange,
+  PluginData,
+  PluginRelaunchData
+} from '@open-pencil/kiwi/fig/codec'
 import { guidToString } from '@open-pencil/kiwi/fig/guid'
 import type {
+  ColorProfile,
   ExportSetting,
   PluginDataEntry,
   PluginRelaunchDataEntry,
@@ -12,10 +18,18 @@ import type {
 import { EXPORT_COLOR_PROFILE_NAMES } from '@open-pencil/scene-graph/color'
 import { compactExportSetting, type ExportFormatId } from '@open-pencil/scene-graph/export-format'
 import { clampExportScale } from '@open-pencil/scene-graph/export-scale'
+import { blurSigma } from '@open-pencil/scene-graph/geometry'
+import {
+  combinedFilterBlurSigma,
+  gradientInterpolationRecords,
+  type GradientInterpolationRecord,
+  type LayerFiltersRecord
+} from '@open-pencil/scene-graph/paints'
 import {
   hasPluginData,
   OPEN_PENCIL_PLUGIN_DATA,
   OPEN_PENCIL_PLUGIN_ID,
+  readPluginData,
   withPluginData,
   type PluginDataField
 } from '@open-pencil/scene-graph/plugin-data'
@@ -33,8 +47,15 @@ import {
 import { effectBindingsFromKiwi } from './variable/effects'
 import { staticVariableData } from './variable/expression'
 
-const { boundVariables, exportSettings, libraryLayer, librarySource, textPathBox } =
-  OPEN_PENCIL_PLUGIN_DATA
+const {
+  boundVariables,
+  exportSettings,
+  gradientInterpolation,
+  layerFilters,
+  libraryLayer,
+  librarySource,
+  textPathBox
+} = OPEN_PENCIL_PLUGIN_DATA
 
 const NATIVE_EXPORT_FORMATS: Record<string, ExportFormatId> = {
   PNG: 'png',
@@ -90,6 +111,93 @@ export function applyTextPathBoxPluginData(
     textPathBox,
     savedInFigmaBox ? undefined : node.textPathBox
   )
+}
+
+/**
+ * Forevector: notes the author's stops and blend space of each fill or stroke gradient that blends
+ * in OKLab or OKLCH, whose Kiwi paint is written with sampled stops; a node with none drops the
+ * note.
+ */
+export function applyGradientInterpolationPluginData(
+  node: Pick<SceneNode, 'fills' | 'strokes' | 'pluginData'>,
+  profile: ColorProfile
+): void {
+  node.pluginData = withPluginData(
+    node.pluginData,
+    gradientInterpolation,
+    gradientInterpolationRecords(node, profile)
+  )
+}
+
+/**
+ * Forevector: notes a layer's CSS-style filters, which Kiwi has no slot for, so the file reopens
+ * with them here. Figma shows none of them but their blur, which goes on the record as one layer
+ * blur last among its effects, as wide as the blur filters together; a layer without filters
+ * drops the note.
+ */
+export function applyLayerFiltersPluginData(
+  node: Pick<SceneNode, 'filters' | 'pluginData' | 'source'>,
+  nc: Pick<NodeChange, 'effects'>
+): void {
+  dropWrittenFilterBlur(node, nc)
+  const filters: SceneNode['filters'] | undefined = node.filters
+  if (!filters || filters.length === 0) {
+    node.pluginData = withPluginData(node.pluginData, layerFilters, undefined)
+    return
+  }
+  const sigma = combinedFilterBlurSigma(filters)
+  const note: LayerFiltersRecord = { filters: filters.map((filter) => ({ ...filter })) }
+  if (sigma > 0) {
+    note.blur = sigma / blurSigma(1)
+    const blur: KiwiEffect = {
+      type: 'FOREGROUND_BLUR',
+      color: { r: 0, g: 0, b: 0, a: 1 },
+      offset: { x: 0, y: 0 },
+      radius: note.blur,
+      spread: 0,
+      visible: true,
+      blendMode: 'NORMAL'
+    }
+    nc.effects = [...(nc.effects ?? []), blur]
+  }
+  node.pluginData = withPluginData(node.pluginData, layerFilters, note)
+}
+
+/**
+ * A record read from a file this wrote keeps the layer blur written for the filters among its
+ * own effects; the record writes them again as read while the layer's effects are unedited, so
+ * that blur comes off before the filters' current one goes on.
+ */
+function dropWrittenFilterBlur(
+  node: Pick<SceneNode, 'pluginData' | 'source'>,
+  nc: Pick<NodeChange, 'effects'>
+): void {
+  const written = readPluginData(node.pluginData, layerFilters)?.blur
+  if (written === undefined || !Array.isArray(readEffectiveFigmaRawField(node, 'effects'))) return
+  const last = nc.effects?.at(-1)
+  if (
+    last?.radius !== undefined &&
+    (last.type === 'FOREGROUND_BLUR' || last.type === 'LAYER_BLUR') &&
+    last.blurOpType !== 'PROGRESSIVE' &&
+    Math.abs(last.radius - written) <= 1e-4 * Math.max(1, written)
+  ) {
+    nc.effects = nc.effects?.slice(0, -1)
+    if (nc.effects?.length === 0) delete nc.effects
+  }
+}
+
+/** A `.fig` record's note of its layer's CSS-style filters. */
+export function extractLayerFilters(
+  nc: Pick<NodeChange, 'pluginData'>
+): LayerFiltersRecord | undefined {
+  return readNodeChangePluginData(nc, layerFilters)
+}
+
+/** The author's stops and blend space a `.fig` record notes for its OKLab or OKLCH gradients. */
+export function extractGradientInterpolation(
+  nc: Pick<NodeChange, 'pluginData'>
+): GradientInterpolationRecord[] | undefined {
+  return readNodeChangePluginData(nc, gradientInterpolation)
 }
 
 export function extractTextPathBox(nc: NodeChange): Rect | null {

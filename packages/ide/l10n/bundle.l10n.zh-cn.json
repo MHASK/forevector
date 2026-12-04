@@ -1,0 +1,11 @@
+{
+  "Set the address of your Tomadora app to open this file.": "请先设置你的 Tomadora 应用地址，才能打开此文件。",
+  "Tomadora can’t use the address “{0}”. Use https, or http for an app on this computer.": "Tomadora 无法使用地址“{0}”。请使用 https，或为这台电脑上的应用使用 http。",
+  "Open Settings": "打开设置",
+  "Opening Tomadora…": "正在打开 Tomadora…",
+  "Tomadora isn’t answering at {0}. Start it, or change the address in Settings.": "Tomadora 在 {0} 没有响应。请启动它，或在设置中更改地址。",
+  "This file’s editor is closed.": "此文件的编辑器已关闭。",
+  "Tomadora didn’t answer in time.": "Tomadora 没有及时响应。",
+  "Tomadora couldn’t open this file: {0}": "Tomadora 无法打开此文件：{0}",
+  "The file wasn’t saved.": "文件未保存。"
+}

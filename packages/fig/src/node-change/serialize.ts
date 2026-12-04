@@ -25,7 +25,7 @@ import {
 import { EMPTY_EXPORT_RUNTIME, type FigNodeChangeExportRuntime } from './export/runtime'
 import { applyFontFeaturesToKiwi } from './font/features'
 import { figmaStyleName } from './font/style'
-import { fillToKiwiPaint, safeColor } from './paint'
+import { fillToKiwiPaint, fillToKiwiPaintIn, safeColor } from './paint'
 import { exportTextData, fontVariationToKiwi } from './text/data-export'
 import { figmaLetterSpacing, figmaLineHeight } from './text/values'
 import {
@@ -530,7 +530,8 @@ export function sceneNodeToKiwi(
     writeChildren,
     fractionalPosition,
     mapToFigmaType,
-    fillToKiwiPaint,
+    // Forevector: a layer's paints in the document's profile, for OKLab and OKLCH gradients.
+    fillToKiwiPaint: fillToKiwiPaintIn,
     safeColor,
     computeExportTransform,
     serializeCornerRadii,

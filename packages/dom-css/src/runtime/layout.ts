@@ -6,6 +6,7 @@ import type { Rect } from '@open-pencil/scene-graph/primitives'
 import { appendAll } from '@open-pencil/std/arrays'
 
 import type { DesignElement, DesignLayout } from '../types'
+import { laysOutLines } from './white-space'
 
 /** The window of the sandboxed document, whose `Text` and `Element` its nodes are instances of. */
 type DocumentView = Window & typeof globalThis
@@ -41,7 +42,8 @@ function lineTextNodes(element: Element, view: DocumentView): Text[] {
   const texts: Text[] = []
   for (const child of Array.from(element.childNodes)) {
     if (child instanceof view.Text) {
-      if (child.data.trim().length > 0) texts.push(child)
+      // Forevector: white space a `pre` keeps lays out lines too (`./white-space`).
+      if (laysOutLines(child, (element) => view.getComputedStyle(element))) texts.push(child)
     } else if (child instanceof view.Element) {
       if (isInlineFlow(view.getComputedStyle(child).display)) {
         appendAll(texts, lineTextNodes(child, view))

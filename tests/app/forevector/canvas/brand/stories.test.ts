@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { Window } from 'happy-dom'
 
+import { expectDefined } from '@open-pencil/test-support/assert'
 import { asDouble } from '@open-pencil/test-support/doubles'
 
 import {
@@ -123,7 +124,7 @@ describe('reading a story from its element', () => {
       .chip:hover { background: var(--brand) }
       .other { color: var(--unused) }
     </style></head><body><span class="chip" style="border-color: var(--line)">x</span></body></html>`)
-    const element = asDouble<Element>(window.document.querySelector('.chip'))
+    const element = asDouble<Element>(expectDefined(window.document.querySelector('.chip')))
     expect(variablesOf(element).map((each) => each.name)).toEqual(['--brand', '--ink', '--line'])
     void window.happyDOM.close()
   })
@@ -131,7 +132,7 @@ describe('reading a story from its element', () => {
   test('takes the indentation off its markup', () => {
     const window = new Window()
     window.document.write('<body>\n    <div class="a">\n      <b>x</b>\n    </div>\n</body>')
-    const element = asDouble<Element>(window.document.querySelector('.a'))
+    const element = asDouble<Element>(expectDefined(window.document.querySelector('.a')))
     expect(markupOf(element)).toBe('<div class="a">\n  <b>x</b>\n</div>')
     void window.happyDOM.close()
   })

@@ -51,5 +51,10 @@
   "stylisticSet": "Zestaw stylistyczny {number}",
   "characterVariants": "Warianty znaków",
   "characterVariant": "Wariant znaku {number}",
-  "otherFeatures": "Inne funkcje"
+  "otherFeatures": "Inne funkcje",
+  "textSettings": "Ustawienia tekstu",
+  "fontSizePresets": "Gotowe rozmiary czcionki",
+  "letterSpacingPresets": "Gotowe odstępy między literami",
+  "addUnderline": "Dodaj podkreślenie",
+  "removeDecoration": "Usuń dekorację"
 }

@@ -75,8 +75,9 @@ export function createMCPRoutes(dependencies: MCPRouteDependencies) {
   }
   const handler = createMCPHandler(
     ({ authInfo }) => {
+      // Forevector: the server product's name, and the app's for a paired editor.
       const server = new McpServer(
-        { name: 'OpenPencil Cloud', version: CLOUD_PROTOCOL_VERSION },
+        { name: 'Tomadora Cloud', version: CLOUD_PROTOCOL_VERSION },
         { instructions: MCP_INSTRUCTIONS }
       )
       if (!authInfo) return server
@@ -84,7 +85,7 @@ export function createMCPRoutes(dependencies: MCPRouteDependencies) {
       const callPaired = dependencies.callPairedTool
       if (pairing.success && callPaired) {
         const paired = new McpServer(
-          { name: 'OpenPencil', version: CLOUD_PROTOCOL_VERSION },
+          { name: 'Tomadora', version: CLOUD_PROTOCOL_VERSION },
           { instructions: PAIRED_INSTRUCTIONS }
         )
         registerPairedDesignTools(paired, (call) =>

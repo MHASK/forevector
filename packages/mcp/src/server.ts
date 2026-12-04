@@ -5,8 +5,6 @@ import { resolve } from 'node:path'
 import type { McpServer } from '@modelcontextprotocol/server'
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
-import { resolveCommand } from 'package-manager-detector/commands'
-import { detect, getUserAgent } from 'package-manager-detector/detect'
 import { WebSocketServer, type WebSocket } from 'ws'
 
 import { AUTOMATION_HTTP_PORT } from '@open-pencil/core/constants'
@@ -47,27 +45,6 @@ export const MCP_VERSION: string = packageJSON.version
 
 const HEARTBEAT_INTERVAL_MS = 5_000
 const MCP_METHODS: readonly string[] = ['GET', 'POST', 'DELETE']
-
-let installCommandPromise: Promise<string> | null = null
-
-async function resolveMCPInstallCommand(): Promise<string> {
-  const agent =
-    getUserAgent() ??
-    (
-      await detect({
-        strategies: ['install-metadata', 'lockfile', 'packageManager-field', 'devEngines-field']
-      })
-    )?.agent ??
-    'npm'
-  const resolved = resolveCommand(agent, 'global', [`@open-pencil/mcp@${MCP_VERSION}`])
-  if (!resolved) return `npm install -g @open-pencil/mcp@${MCP_VERSION}`
-  return [resolved.command, ...resolved.args].join(' ')
-}
-
-function mcpInstallCommand(): Promise<string> {
-  installCommandPromise ??= resolveMCPInstallCommand()
-  return installCommandPromise
-}
 
 export { fail, ok, type MCPContent, type MCPResult } from '#mcp/result'
 export type { ServerOptions } from '#mcp/server/options'
@@ -130,7 +107,7 @@ function createHonoApp(options: {
     return c.json({
       status: browserRPC.isConnected() ? 'ok' : 'no_app',
       version: MCP_VERSION,
-      installCommand: await mcpInstallCommand(),
+      // Forevector: no install command: the server comes with the app, and the app names its own.
       authRequired,
       // Tells the app it reports agent_session_opened, so a chat may wait for its agent.
       agentSessionEvents: true,

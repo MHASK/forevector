@@ -56,12 +56,14 @@ function select(event: MouseEvent) {
 </script>
 
 <template>
+  <!-- Forevector: opaque on the panel with no rule, as Aura pins a sidebar group's caption
+       (app-navigation.css:130-139). -->
   <div
     v-if="pinned && actions"
     data-test-id="layers-sticky-row"
     :data-node-id="pinned.row.node.id"
     :data-pushing-away="pinned.offset < 0 || undefined"
-    class="absolute inset-x-1 top-0 z-10 border-b border-border bg-panel"
+    class="absolute inset-x-1 top-0 z-10 bg-panel"
     :style="{ transform: `translateY(${pinned.offset}px)` }"
     @click="select"
   >

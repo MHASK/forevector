@@ -64,6 +64,9 @@ export async function validateMaskable(data: Buffer): Promise<void> {
       )
       if (difference < 30) continue
       foreground++
+      // Forevector: the badge stands on the bottom edge, so the dino's jaw and neck run off it as
+      // in a portrait; the hat, eyes and snout, all above the middle, must stay in the safe circle.
+      if (y + 0.5 > info.height / 2) continue
       assert.ok(
         Math.hypot(x + 0.5 - info.width / 2, y + 0.5 - info.height / 2) <= radius,
         'Mark exceeds maskable safe circle'

@@ -33,6 +33,8 @@ const defaultNames = new Set([
   'lint_fix',
   // Lets the model look at what it built.
   'export_image',
+  // Forevector: pictures from the person's own image service, with the brand's imagery guidance.
+  'generate_image',
   'list_pages',
   'create_page',
   // Tools for one kind of document are on, and offered only while the chat's document is one.

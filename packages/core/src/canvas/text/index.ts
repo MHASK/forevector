@@ -17,9 +17,10 @@ import {
 
 import { drawTextLayout } from './draw/decorations'
 import { textInkBounds } from './ink-bounds'
+import type { TextLayout } from './layout'
 import { buildParagraph } from './layout/build'
 import { resolveParagraphLayoutWidth } from './paragraph'
-import { withPreparedText } from './preparation'
+import { withDrawnText, withPreparedText } from './preparation'
 import type { FontReadinessRenderer, TextRenderer } from './renderer'
 
 export { buildParagraph } from './layout/build'
@@ -108,23 +109,34 @@ function observedGlyphReadiness(r: TextRenderer, node: SceneNode): NodeFontReadi
   )
     return 'ready'
 
-  const missingOccurrences = withPreparedText(
-    r,
-    node,
-    'coverage',
-    () => buildParagraph(r, node),
-    (prepared) => {
-      if (!prepared.missingGlyphs) {
-        prepared.paragraph.layout(resolveParagraphLayoutWidth(node))
-        prepared.missingGlyphs = missingGlyphOccurrences(
-          shownText(node),
-          prepared.paragraph.getShapedLines(),
-          transformedSourceOffsets(node)
-        )
-      }
+  // Forevector: the paragraph the text will be drawn with shows its coverage too, as laid out
+  // for drawing; text drawn any other way shapes a paragraph of its own for it.
+  const missingOccurrences =
+    withDrawnText(r, node, (prepared) => {
+      prepared.missingGlyphs ??= missingGlyphOccurrences(
+        shownText(node),
+        prepared.paragraph.getShapedLines(),
+        transformedSourceOffsets(node)
+      )
       return prepared.missingGlyphs
-    }
-  )
+    })?.value ??
+    withPreparedText(
+      r,
+      node,
+      'coverage',
+      () => buildParagraph(r, node),
+      (prepared) => {
+        if (!prepared.missingGlyphs) {
+          prepared.paragraph.layout(resolveParagraphLayoutWidth(node))
+          prepared.missingGlyphs = missingGlyphOccurrences(
+            shownText(node),
+            prepared.paragraph.getShapedLines(),
+            transformedSourceOffsets(node)
+          )
+        }
+        return prepared.missingGlyphs
+      }
+    )
   if (missingOccurrences.length === 0) {
     r.textPreparationCache?.recordGlyphCoverage(node)
     return 'ready'
@@ -291,10 +303,15 @@ export function measureTextInkAsDrawn(
   const readiness = nodeFontReadiness(r, node)
   if (readiness === 'pending' || readiness === 'exhausted') return undefined
   if (!node.text) return null
+  const inkOf = (layout: TextLayout) =>
+    textInkBounds(node, layout, textVerticalOffset(node, layout.getHeight()))
   const compute = () => {
+    // Forevector: the paragraph the text is drawn with, when it shares one, holds its ink too.
+    const drawn = withDrawnText(r, node, (prepared) => inkOf(prepared.paragraph))
+    if (drawn) return drawn.value
     const layout = buildParagraph(r, node, undefined, { halfLeading: true })
     try {
-      return textInkBounds(node, layout, textVerticalOffset(node, layout.getHeight()))
+      return inkOf(layout)
     } finally {
       layout.delete()
     }

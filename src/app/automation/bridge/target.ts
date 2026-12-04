@@ -2,6 +2,7 @@ import type { AutomationDocumentSummary } from '@open-pencil/core/rpc'
 import { isRecord, type UnknownRecord } from '@open-pencil/std/records'
 
 import type { EditorStore } from '@/app/editor/active-store'
+import { tabLineOf, type AgentBranch } from '@/app/forevector/versions/agents/tab-line'
 import { getTabById, getTabForStore, getTabsSnapshot, type Tab } from '@/app/tabs'
 
 export type AutomationTargetArgs = {
@@ -16,6 +17,8 @@ export type AutomationTarget = {
   path?: string
   pageId: string
   pageName: string
+  /** Forevector: the line the tab is on, so an agent says where its saves went. */
+  branch?: AgentBranch
 }
 
 export type AutomationTargetResult = Omit<AutomationTarget, 'store'>
@@ -26,13 +29,16 @@ export function stripAutomationTargetArgs(args: UnknownRecord): UnknownRecord {
 }
 
 export function targetToResult(target: AutomationTarget): AutomationTargetResult {
-  return {
+  const result: AutomationTargetResult = {
     documentId: target.documentId,
     documentName: target.documentName,
     ...(target.path ? { path: target.path } : {}),
     pageId: target.pageId,
     pageName: target.pageName
   }
+  // Forevector: main, or the branch saves go to.
+  if (target.branch) result.branch = target.branch
+  return result
 }
 
 export type TargetResponse = Record<string, unknown> & { target: AutomationTargetResult }
@@ -99,7 +105,9 @@ export function listAutomationDocuments(activeStore: EditorStore): AutomationDoc
       active: tab.id === activeTab?.id,
       current_page_id: tab.store.state.currentPageId,
       current_page_name: currentPage?.name ?? '',
-      pages
+      pages,
+      // Forevector: main, or the branch the tab's saves go to.
+      branch: tabLineOf(tab.store)
     }
   })
 }
@@ -135,7 +143,9 @@ export function resolveAutomationTarget(
     documentName: tab.store.state.documentName,
     ...(path ? { path } : {}),
     pageId,
-    pageName: page.name
+    pageName: page.name,
+    // Forevector: main, or the branch the tab's saves go to.
+    branch: tabLineOf(tab.store)
   }
 }
 

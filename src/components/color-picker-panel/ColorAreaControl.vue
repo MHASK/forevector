@@ -38,15 +38,19 @@ watchEffect(() => {
   <LeftToRight>
     <ColorAreaRoot
       v-slot="{ style }"
+      class="size-full"
       :model-value="ctx.rekaColor"
       color-space="hsb"
       x-channel="saturation"
       y-channel="brightness"
       @update:color="ctx.onRekaColorUpdate"
     >
+      <!-- Forevector: the measured 232 x 244 area, radius 3.75, its thumb a 12px white ring with
+      a dark halo. -->
       <ColorAreaArea
-        class="relative aspect-square w-full cursor-crosshair overflow-hidden rounded"
+        class="relative size-full cursor-crosshair rounded-[0.234375rem]"
         :style="pixels ? undefined : style"
+        data-test-id="color-area"
       >
         <canvas
           v-if="pixels"
@@ -54,11 +58,11 @@ watchEffect(() => {
           ref="canvas"
           :width="AREA_SIZE"
           :height="AREA_SIZE"
-          class="pointer-events-none absolute inset-0 size-full"
+          class="pointer-events-none absolute inset-0 size-full rounded-[inherit]"
           data-test-id="color-area-pixels"
         />
         <ColorAreaThumb
-          class="pointer-events-none absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-sm"
+          class="pointer-events-none absolute size-3 rounded-full border-2 border-white shadow-[0_0_0_1px_rgb(0_0_0/0.3),0_1px_3px_rgb(0_0_0/0.4)]"
         />
       </ColorAreaArea>
     </ColorAreaRoot>

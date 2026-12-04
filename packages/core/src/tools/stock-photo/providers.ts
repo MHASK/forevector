@@ -172,7 +172,8 @@ const unsplashListSchema = v.array(unsplashPhotoSchema)
 const REPORT_USE_TIMEOUT_MS = DEADLINE_MS.request
 
 /** Unsplash asks for links back to it to name the app they come from. */
-const UNSPLASH_REFERRAL = 'utm_source=openpencil&utm_medium=referral'
+// Forevector: the attribution links name the rebranded app.
+const UNSPLASH_REFERRAL = 'utm_source=tomadora&utm_medium=referral'
 
 function unsplashLink(url: string): string {
   return `${url}${url.includes('?') ? '&' : '?'}${UNSPLASH_REFERRAL}`

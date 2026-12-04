@@ -257,6 +257,7 @@ useHead({ title: () => document.value?.name ?? communityMessages.value.community
           <DocumentEntry
             v-for="entry in more"
             :key="entry.id"
+            :owner="null"
             :name="entry.name"
             :kind="entry.kind"
             :metadata="dates.format(entry.updatedAt, 'date')"

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ListboxContent, ListboxGroup, ListboxGroupLabel, ListboxItem, ListboxRoot } from 'reka-ui'
 import { tv } from 'tailwind-variants'
-import { computed, ref, useTemplateRef, type ComponentPublicInstance } from 'vue'
+import { computed, nextTick, ref, useTemplateRef, type ComponentPublicInstance } from 'vue'
 
 import {
   isLibraryCollection,
@@ -18,6 +18,12 @@ import {
   type TokenGroup,
   type TokenRow
 } from '@/app/editor/tokens/model'
+import {
+  TOKEN_MOVES,
+  tokenMoveChanges,
+  tokenMoveForKey,
+  type TokenMove
+} from '@/app/forevector/variables/move'
 import BindingPill from '@/components/ui/binding/BindingPill.vue'
 import Tip from '@/components/ui/overlay/Tip.vue'
 import FillSwatch from '@/components/ui/paint/FillSwatch.vue'
@@ -48,6 +54,7 @@ const emit = defineEmits<{
   newGroup: [ids: string[]]
   remove: [ids: string[]]
   reorder: [sourceId: string, targetIndex: number, visibleIds: string[]]
+  move: [ids: string[], move: TokenMove]
 }>()
 
 const variables = useMessages('variables/panel')
@@ -172,8 +179,31 @@ function onContextMenu(event: MouseEvent) {
   if (id && !selectedIds.value.includes(id)) selectedIds.value = [id]
 }
 
+const movable = computed(
+  () =>
+    Object.fromEntries(
+      TOKEN_MOVES.map((move) => [
+        move,
+        !libraryCollection.value && tokenMoveChanges(groups, selectedIds.value, move)
+      ])
+    ) as Record<TokenMove, boolean>
+)
+
+/** Moves the selection and keeps the keyboard in the list, which redrawing the rows takes away. */
+function moveSelection(move: TokenMove) {
+  if (!movable.value[move]) return
+  emit('move', [...selectedIds.value], move)
+  void nextTick(focus)
+}
+
 function onKeydown(event: KeyboardEvent) {
   if (editing.value || selectedIds.value.length === 0) return
+  const move = tokenMoveForKey(event)
+  if (move) {
+    event.preventDefault()
+    moveSelection(move)
+    return
+  }
   if (event.code !== 'Delete' && event.code !== 'Backspace') return
   event.preventDefault()
   emit('remove', [...selectedIds.value])
@@ -222,10 +252,12 @@ function dropEdge(id: string) {
     <TokenRowMenu
       :groups="groupOptions"
       :single="selectedIds.length === 1"
+      :movable="movable"
       @rename="selectedIds[0] && startRename(selectedIds[0])"
       @duplicate="emit('duplicate', [...selectedIds])"
       @move-to-group="emit('moveToGroup', [...selectedIds], $event)"
       @new-group="emit('newGroup', [...selectedIds])"
+      @move="moveSelection"
       @remove="emit('remove', [...selectedIds])"
     >
       <ListboxContent

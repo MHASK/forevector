@@ -105,6 +105,14 @@ function onEscapeKeyDown() {
 }
 
 const outside = pickerOutsideHandlers(() => keepOpen)
+
+function onOpenAutoFocus(event: Event) {
+  const scope = event.target instanceof HTMLElement ? event.target : null
+  const field = scope?.querySelector<HTMLElement>('[data-picker-autofocus]')
+  if (!field) return
+  event.preventDefault()
+  field.focus()
+}
 </script>
 
 <template>
@@ -121,6 +129,8 @@ const outside = pickerOutsideHandlers(() => keepOpen)
     </PopoverTrigger>
 
     <PopoverPortal v-if="portalActive">
+      <!-- Forevector: a picker that marks a field with data-picker-autofocus opens with it focused,
+      its text selected, as the measured picker opens on its value. -->
       <PopoverContent
         :class="ui?.content"
         :side-offset="4"
@@ -129,6 +139,7 @@ const outside = pickerOutsideHandlers(() => keepOpen)
         :side="side"
         data-picker-content
         @escape-key-down="onEscapeKeyDown"
+        @open-auto-focus="onOpenAutoFocus"
         @pointer-down-outside="outside.onPointerDownOutside"
         @focus-outside="outside.onFocusOutside"
       >

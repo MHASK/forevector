@@ -1,4 +1,4 @@
-import type { DesignDocument } from '@open-pencil/dom-css'
+import type { DesignDocument, DesignViewport } from '@open-pencil/dom-css'
 import type { StyleRun } from '@open-pencil/scene-graph'
 
 import { parentLocalPoint, resolvePasteTarget } from '#core/editor/clipboard/paste/target'
@@ -73,11 +73,18 @@ export function createClipboardWebActions(ctx: EditorContext, deps: WebPasteDepe
    * Builds a styled, laid-out document's layers as HTML import builds them, ready to paste as
    * copied layers are; null when it shows nothing. Building first lets a caller keep what it would
    * replace until the layers exist. `matchIcon` names the icons its inline SVG draws, and
-   * `pageFamilies` are the page's own fonts, as `loadPageFontFaces` loaded them.
+   * `pageFamilies` are the page's own fonts, as `loadPageFontFaces` loaded them. Forevector: a
+   * whole web page pasted as its address passes the `pageWindow` it was laid out in, so its
+   * layers go in one frame of that window, as opening it does.
    */
   async function prepareStyledHTML(
     styled: DesignDocument,
-    options: { matchIcon?: IconMatcher; pageFamilies?: PageFontFamilies } = {}
+    options: {
+      matchIcon?: IconMatcher
+      pageFamilies?: PageFontFamilies
+      pageName?: string
+      pageWindow?: DesignViewport
+    } = {}
   ): Promise<ClipboardSnapshot | null> {
     const { sceneGraphFromStyledHTML } = await import('#core/io/formats/html/layers')
     const graph = await sceneGraphFromStyledHTML(styled, options)

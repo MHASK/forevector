@@ -2,6 +2,23 @@
   "selectAffectedLayers": "Sélectionner les calques",
   "affectedLayer": "1 calque concerné",
   "affectedLayerCount": "{count} calques concernés",
+  "replaceFonts": "Remplacer les polices",
+  "missingFonts": "Polices manquantes",
+  "missingFontsDescription": "Chaque police est remplacée dans tout le fichier, dans les calques et styles de texte qui l’utilisent.",
+  "missingFont": "Police manquante",
+  "replacement": "Remplacement",
+  "missingFontLayers": {
+    "one": "{count} calque",
+    "many": "{count} calques"
+  },
+  "missingFontStyles": {
+    "one": "{count} style de texte",
+    "many": "{count} styles de texte"
+  },
+  "checkingFonts": "Vérification des polices du fichier…",
+  "noMissingFonts": "Toutes les polices de ce fichier sont disponibles.",
+  "replacementFamilyLabel": "Police remplaçant {font}",
+  "replacementStyleLabel": "Style remplaçant {font}",
   "localFonts": "Polices locales",
   "onlineFonts": "Polices en ligne",
   "downloadedCache": "Cache téléchargé",
@@ -26,6 +43,8 @@
   "settingsTitle": "Réglages des polices",
   "issueFound": "Un style de police est indisponible ou remplacé",
   "issuesFound": "{count} styles de police sont indisponibles ou remplacés",
+  "loadingFont": "Chargement d’une police…",
+  "loadingFonts": "Chargement de {count} polices…",
   "retry": "Réessayer les polices",
   "retrying": "Nouvelle tentative…",
   "expandIssues": "Afficher les problèmes de police",

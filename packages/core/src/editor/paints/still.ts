@@ -15,7 +15,13 @@ const STROKE_FIELDS = [
 ] as const satisfies readonly (keyof Stroke)[]
 
 /** What a paint drawn by OpenPencil keeps of the paint it replaced, for switching back. */
-const KEPT_PAINT_FIELDS = ['color', 'gradientStops', 'gradientTransform', 'blendMode'] as const
+const KEPT_PAINT_FIELDS = [
+  'color',
+  'gradientStops',
+  'gradientTransform',
+  'gradientInterpolation',
+  'blendMode'
+] as const
 
 const replaceAt = <T>(items: readonly T[], index: number, item: T) =>
   items.map((existing, at) => (at === index ? item : existing))

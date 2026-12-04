@@ -10,6 +10,7 @@ import {
   requestBrowserNotificationPermission
 } from '@/app/shell/notifications/permission'
 import { notificationPreference } from '@/app/shell/notifications/preferences'
+import SettingsAdvanced from '@/components/forevector/settings/SettingsAdvanced.vue'
 import SettingsGroup from '@/components/settings/layout/SettingsGroup.vue'
 import SettingsRow from '@/components/settings/layout/SettingsRow.vue'
 import SettingsSection from '@/components/settings/layout/SettingsSection.vue'
@@ -34,7 +35,8 @@ const defaults = DEFAULT_APP_PREFERENCES.notifications
 </script>
 
 <template>
-  <SettingsSection data-test-id="settings-notifications">
+  <SettingsSection intro data-test-id="settings-notifications">
+    <!-- Forevector: the page's opening section, named as the page is, reads as its intro. -->
     <template #title>{{ settings.notifications }}</template>
     <template #description>{{
       IS_TAURI ? `${ai.notificationsHint} ${ai.notificationsSystemHint}` : ai.notificationsHint
@@ -62,6 +64,36 @@ const defaults = DEFAULT_APP_PREFERENCES.notifications
         <AppSwitch v-model="needsInput" :label="ai.notifyNeedsInput" />
       </SettingsRow>
       <SettingsRow
+        :label="comments.notifyMention"
+        :modified="mention !== defaults.commentMention"
+        @reset="mention = defaults.commentMention"
+      >
+        <AppSwitch v-model="mention" :label="comments.notifyMention" />
+      </SettingsRow>
+      <SettingsRow
+        :label="notifications.notifySaveFailed"
+        :description="notifications.notifySaveFailedHint"
+        :modified="saveFailed !== defaults.saveFailed"
+        @reset="saveFailed = defaults.saveFailed"
+      >
+        <AppSwitch v-model="saveFailed" :label="notifications.notifySaveFailed" />
+      </SettingsRow>
+    </SettingsGroup>
+    <AppAlert
+      v-if="browserNotificationPermission === 'denied'"
+      tone="warning"
+      :heading="ai.notificationsBlocked"
+    />
+    <AppAlert
+      v-else-if="browserNotificationPermission === 'unsupported'"
+      :heading="ai.notificationsUnsupported"
+    />
+  </SettingsSection>
+  <!-- Forevector: the rarer ones in Advanced, so the page reads as four plain choices;
+       at the page's foot after its section, as Aura's. -->
+  <SettingsAdvanced>
+    <SettingsGroup>
+      <SettingsRow
         :label="ai.notifyFinished"
         :modified="finished !== defaults.agentFinished"
         @reset="finished = defaults.agentFinished"
@@ -76,27 +108,12 @@ const defaults = DEFAULT_APP_PREFERENCES.notifications
         <AppSwitch v-model="failed" :label="ai.notifyFailed" />
       </SettingsRow>
       <SettingsRow
-        :label="comments.notifyMention"
-        :modified="mention !== defaults.commentMention"
-        @reset="mention = defaults.commentMention"
-      >
-        <AppSwitch v-model="mention" :label="comments.notifyMention" />
-      </SettingsRow>
-      <SettingsRow
         :label="comments.notifyReply"
         :description="comments.notifyReplyHint"
         :modified="reply !== defaults.commentReply"
         @reset="reply = defaults.commentReply"
       >
         <AppSwitch v-model="reply" :label="comments.notifyReply" />
-      </SettingsRow>
-      <SettingsRow
-        :label="notifications.notifySaveFailed"
-        :description="notifications.notifySaveFailedHint"
-        :modified="saveFailed !== defaults.saveFailed"
-        @reset="saveFailed = defaults.saveFailed"
-      >
-        <AppSwitch v-model="saveFailed" :label="notifications.notifySaveFailed" />
       </SettingsRow>
       <template v-if="CLOUD_INCLUDED">
         <SettingsRow
@@ -117,14 +134,5 @@ const defaults = DEFAULT_APP_PREFERENCES.notifications
         </SettingsRow>
       </template>
     </SettingsGroup>
-    <AppAlert
-      v-if="browserNotificationPermission === 'denied'"
-      tone="warning"
-      :heading="ai.notificationsBlocked"
-    />
-    <AppAlert
-      v-else-if="browserNotificationPermission === 'unsupported'"
-      :heading="ai.notificationsUnsupported"
-    />
-  </SettingsSection>
+  </SettingsAdvanced>
 </template>

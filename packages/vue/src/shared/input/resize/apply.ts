@@ -33,6 +33,8 @@ import {
 } from '@open-pencil/scene-graph/resize'
 import { markSourceFieldsEdited } from '@open-pencil/scene-graph/source-metadata'
 
+import { centredResizedRect } from '#vue/shared/input/resize/centred'
+import { keepChildrenInPlace, keepsChildrenInPlace } from '#vue/shared/input/resize/frame-only'
 import { draggedSizing, layerSizing } from '#vue/shared/input/resize/sizing'
 import { layerSnapSource, resizedRect } from '#vue/shared/input/resize/snap'
 import { optionalEditorState } from '#vue/shared/input/snap/resolve'
@@ -111,14 +113,16 @@ function resizedPlacement(
   cy: number,
   shiftKey: boolean,
   editor: Editor,
-  ctrlKey: boolean
+  ctrlKey: boolean,
+  centred: boolean
 ): LayerPlacement {
   const { origRect } = d
   const aspect = keptAspectRatio(d, shiftKey, ctrlKey)
   // Control sets a lock aside even when Shift keeps the same ratio; the commit stores the size.
   d.freesLock = d.lockedAspectRatio !== null && ctrlKey
   const delta = canvasDeltaInLayer(placement, cx - d.startX, cy - d.startY)
-  const rect = resizedRect(
+  // Forevector: ⌥ resizes from the centre, as in Figma.
+  const rect = (centred ? centredResizedRect : resizedRect)(
     d.handle,
     origRect,
     delta,
@@ -128,6 +132,16 @@ function resizedPlacement(
     ctrlKey
   )
   return placeInResizedFrame(placement, origRect, rect)
+}
+
+/**
+ * Forevector: what the modifiers held during a resize add to Shift and Control, as in Figma: ⌥
+ * resizes from the centre and ⌘ (Ctrl elsewhere) resizes a frame alone, its children staying
+ * where they are on the canvas.
+ */
+export interface ResizeModifiers {
+  centred?: boolean
+  keepsChildren?: boolean
 }
 
 /** The angle and flips a layer had when the drag started. */
@@ -246,7 +260,9 @@ export function applyResize(
   cy: number,
   shiftKey: boolean,
   editor: Editor,
-  ctrlKey = false
+  ctrlKey = false,
+  // Forevector: ⌥ and ⌘ while resizing.
+  modifiers: ResizeModifiers = {}
 ) {
   // Drag state lives in Vue-reactive input state; nested arrays read through
   // it are reactive proxies. Writing those into the graph poisons it for
@@ -263,10 +279,11 @@ export function applyResize(
     cy,
     shiftKey,
     editor,
-    ctrlKey
+    ctrlKey,
+    modifiers.centred === true
   )
   const changes = { ...scaledChanges(d, node.type, newRect), rotation, flipX, flipY }
-  applyResizedRect(d, node, newRect, changes, editor)
+  applyResizedRect(d, node, newRect, changes, editor, modifiers)
   editor.requestRepaint()
 }
 
@@ -279,7 +296,9 @@ export function applyResizedRect(
   node: SceneNode,
   newRect: Rect,
   changes: Partial<SceneNode>,
-  editor: Editor
+  editor: Editor,
+  // Forevector: ⌘ keeps a frame's children where they are.
+  { keepsChildren = false }: ResizeModifiers = {}
 ) {
   d.appliedRect = { ...newRect }
   d.origSizing ??= layerSizing(node)
@@ -305,6 +324,12 @@ export function applyResizedRect(
     editor.renderer?.invalidateVectorPath(d.nodeId)
   }
 
+  // Forevector: ⌘ resizes a frame alone, as in Figma: its children keep their place and size.
+  if (keepsChildren && keepsChildrenInPlace(node)) {
+    keepChildrenInPlace(d, node, newRect, changes, startingTurn(d) ?? node, editor)
+    editor.graph.runPreviewUpdates(() => computeAllLayouts(editor.graph, d.nodeId))
+    return
+  }
   // Two passes around the layout run: the first sizes children so layout can
   // resolve HUG/FILL, the second re-applies against the settled boxes.
   applyConstrainedChildren(d, newRect, editor)

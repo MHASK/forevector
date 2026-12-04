@@ -20,8 +20,23 @@ export const COLLAB_ACTIONS = {
    * Between an editor and the server only: design tools apps run through the editor that has the
    * document open.
    */
-  agentTools: 'agent-tools'
+  agentTools: 'agent-tools',
+  /**
+   * Forevector: between peers only, in a room with no server between them: a peer's pass, which
+   * shows its role, made for the one peer it is sent to (`access.ts`).
+   */
+  roomPass: 'room-pass'
 } as const
+
+/** The origin a peer's live update is applied with. */
+export const REMOTE_ORIGIN = 'remote'
+/**
+ * Forevector: the origin of what a peer's sync reply brings, the room's document as it stood: what
+ * this tab lacked, not an edit someone made now, so the Activity of who edits what passes it by.
+ */
+export const REMOTE_BACKLOG_ORIGIN = 'remote-backlog'
+/** Forevector: the origin of a tab putting its whole document into a room, as Share does. */
+export const ROOM_UPLOAD_ORIGIN = 'room-upload'
 
 /**
  * The most a room message may decode to, compressed or not. A peer's update past it is dropped

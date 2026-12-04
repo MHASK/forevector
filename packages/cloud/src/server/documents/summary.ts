@@ -16,7 +16,9 @@ export const SUMMARY_COLUMNS = [
   'updatedAt',
   // Forevector: the project it is filed under, and who sees the library published from it.
   'projectId',
-  'libraryWorkspaceWide'
+  'libraryWorkspaceWide',
+  // Forevector: who made it, for Home's owner column.
+  'createdBy'
 ] as const
 
 function toISOString(value: Date | string): string {

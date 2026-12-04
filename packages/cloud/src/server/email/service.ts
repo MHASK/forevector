@@ -20,6 +20,11 @@ import type {
 } from './types'
 
 const DEFAULT_MAXIMUM_ATTEMPTS = 5
+/**
+ * The header naming each email's delivery, so a provider's logs lead back to it. Forevector:
+ * renamed from upstream's `X-OpenPencil-Delivery-ID`, which nothing reads.
+ */
+export const EMAIL_DELIVERY_ID_HEADER = 'X-Tomadora-Delivery-ID'
 /** Mail is retried patiently: a provider that refused it is rarely back within seconds. */
 const EMAIL_RETRY: Backoff = { baseMs: 30 * SECOND_MS, capMs: HOUR_MS, jitter: false }
 
@@ -241,7 +246,7 @@ export function createTransactionalEmailService(
             subject: rendered.subject,
             html: rendered.html,
             text: rendered.text,
-            headers: { 'X-OpenPencil-Delivery-ID': message.id }
+            headers: { [EMAIL_DELIVERY_ID_HEADER]: message.id }
           })
           await database
             .updateTable('transactionalEmail')

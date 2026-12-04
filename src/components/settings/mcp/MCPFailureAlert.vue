@@ -114,6 +114,11 @@ const copy$ = computed(() => {
         endpoint: failure.detail ?? 'the local server'
       })
     },
+    // Forevector: a server no editor registered with.
+    'editor-not-connected': {
+      heading: messages.mcpFailureEditor,
+      description: messages.mcpFailureEditorHint
+    },
     unknown: { heading: messages.mcpFailureUnknown, description: messages.mcpFailureUnknownHint }
   }
   return map[failure.code]
@@ -190,9 +195,10 @@ const details = computed(() =>
         @click="emit('install')"
         >{{ installAction }}</AppButton
       >
+      <!-- Forevector: the prompt points at the server the app ships, not at an install command. -->
       <AppCopyButton
         v-if="manualCommand"
-        :value="mcpServerSetupPrompt(failure, manualCommand)"
+        :value="mcpServerSetupPrompt(failure)"
         :label="automation.mcpCopyAgentPrompt"
         :copied-label="common.copied"
         size="xs"

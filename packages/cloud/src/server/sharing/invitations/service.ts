@@ -89,7 +89,8 @@ export function createInvitationService(
     return {
       kind: 'document',
       documentName: invitation.documentName,
-      inviterName: inviter?.name ?? 'An OpenPencil user',
+      // Forevector: the product's name.
+      inviterName: inviter?.name ?? 'A Tomadora user',
       permission: invitation.permission,
       expiresAt: dateString(invitation.expiresAt) ?? '',
       recipientHint: recipientHint(invitation.emailNormalized)

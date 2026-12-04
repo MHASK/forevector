@@ -11,6 +11,8 @@ import { sceneNodeIcon } from '@/components/icons'
 /** A completion with the glyph its row shows: a layer's kind, a page, a skill, a command. */
 export interface ComposerCompletion extends Completion {
   icon: Component
+  /** Forevector: an `@` mention or a `/` command, which Aura's list draws each its own way. */
+  kind: 'mention' | 'command'
 }
 
 export function isComposerCompletion(completion: Completion): completion is ComposerCompletion {
@@ -55,6 +57,7 @@ export function referenceCompletion(
       filter: false,
       options: candidates(query).map(({ reference, detail, node }): ComposerCompletion => ({
         icon: node ? sceneNodeIcon(node) : KIND_ICONS[reference.kind],
+        kind: 'mention',
         label: reference.label || reference.id,
         detail: detail ?? undefined,
         section: { name: names[reference.kind], rank: SECTION_RANK[reference.kind] },
@@ -85,6 +88,7 @@ export function commandCompletion(
       validFor: /^\/\S*$/,
       options: candidates().map((command): ComposerCompletion => ({
         icon: command.kind === 'skill' ? IconBookOpen : IconSquareSlash,
+        kind: 'command',
         label: command.label,
         detail: command.detail,
         section,

@@ -27,6 +27,8 @@ const emit = defineEmits<{
 const ui = tv(permissionStyles)()
 const ai = useMessages('ai')
 const t = useMessages('permission')
+// Forevector: a step an agent working on Home's files and tasks asks about.
+const work = useMessages('work/agent')
 
 const toolCall = computed(() => (question.kind === 'tool' ? question.params.toolCall : null))
 const summary = computed(() => (toolCall.value ? summarizeToolCall(toolCall.value) : null))
@@ -109,6 +111,16 @@ const otherAllowOptions = computed(() => allowOptions.value.slice(1))
             {{ t.modeRequest({ agent: question.agent, mode: question.mode }) }}
           </p>
         </template>
+        <!-- Forevector: the editor words the question in the agent's name; the lines name what it touches. -->
+        <template v-else-if="question.kind === 'work'">
+          <h1 :class="ui.title()">{{ work.approvalTitle }}</h1>
+          <p :class="ui.subtitle()">{{ question.action }}</p>
+          <div v-if="question.detail.length > 0" :class="ui.detail()">
+            <code v-for="(line, index) in question.detail" :key="index" :class="ui.code()">{{
+              line
+            }}</code>
+          </div>
+        </template>
       </div>
     </div>
 
@@ -153,6 +165,15 @@ const otherAllowOptions = computed(() => allowOptions.value.slice(1))
             @click="emit('answer', mainOption.optionId)"
           >
             {{ mainOption.name }}
+          </AppButton>
+        </template>
+        <!-- Forevector: a work step is allowed or refused, as a file is. -->
+        <template v-else-if="question.kind === 'work'">
+          <AppButton color="neutral" variant="ghost" @click="emit('answer', null)">
+            {{ work.approvalRefuse }}
+          </AppButton>
+          <AppButton color="primary" variant="solid" @click="emit('answer', ALLOW_MODE)">
+            {{ work.approvalAllow }}
           </AppButton>
         </template>
         <template v-else>

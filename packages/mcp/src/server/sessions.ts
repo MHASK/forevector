@@ -7,11 +7,7 @@ import {
 } from '@modelcontextprotocol/server'
 import { withTimeout } from 'es-toolkit/promise'
 
-import {
-  MCP_AGENT_HEADER,
-  MCP_DEFERS_TOOLS_HEADER,
-  MCP_CHAT_HEADER
-} from '@open-pencil/core/constants'
+import { MCP_DEFERS_TOOLS_HEADER, MCP_CHAT_HEADER } from '@open-pencil/core/constants'
 import { errorMessage } from '@open-pencil/std/errors'
 import { MINUTE_MS } from '@open-pencil/std/timing'
 
@@ -56,9 +52,16 @@ const MAX_MCP_SESSIONS = 10
 /** App chat ids are random hex; anything else is ignored rather than forwarded. */
 const CHAT_ID = /^[0-9a-f]{16,64}$/
 
+/**
+ * Forevector: the names the app's agent header goes by: `MCP_AGENT_HEADER` now, and the one before
+ * the rename, which the server reads for one release. Both are spelled here, as the server may run
+ * against a build of `@open-pencil/core` from before the rename.
+ */
+const AGENT_HEADERS = ['x-tomadora-agent', 'x-openpencil-agent'] as const
+
 /** The opener a session's first request names through the app's agent, chat, and tool headers. */
 export function sessionOpener(header: (name: string) => string | undefined): MCPSessionOpener {
-  const kind = header(MCP_AGENT_HEADER)
+  const kind = AGENT_HEADERS.map((name) => header(name)).find((value) => value !== undefined)
   const opener: MCPSessionOpener = {
     kind: MCP_AGENT_KINDS.find((candidate) => candidate === kind) ?? 'mcp'
   }
@@ -166,8 +169,9 @@ export function createMCPSessionManager({
     if (inFlight) return inFlight
 
     const promise = (async () => {
+      // Forevector: the name clients show for the server is the product's.
       const server = new McpServer(
-        { name: 'open-pencil', version: serverVersion },
+        { name: 'tomadora', version: serverVersion },
         { instructions: MCP_SERVER_INSTRUCTIONS }
       )
       const agent: MCPAgentSession = { id, ...opener }

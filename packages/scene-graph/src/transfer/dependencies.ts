@@ -1,7 +1,10 @@
+import { uniq } from 'es-toolkit'
+
 import { appendAll } from '@open-pencil/std/arrays'
 
 import { readBehaviour } from '../behaviours/model'
 import { transitionVariableIds } from '../behaviours/transition'
+import { commentImageHashesOf } from '../comments/document'
 import type { SceneGraph } from '../graph'
 import { paintMediaHashes } from '../images'
 import { overriddenBindingField } from '../instances/overrides'
@@ -50,10 +53,11 @@ export function layerVariableIds(node: SceneNode): string[] {
 
 /**
  * The images a layer paints with: its fills, strokes, vector regions, text decorations, and
- * characters. Forevector: with the clips its video paints play, which are kept as images are.
+ * characters. Forevector: with the clips its video paints play, which are kept as images are, and
+ * for the document node the pictures its comments show, so a room carries them too.
  */
 export function layerImageHashes(node: SceneNode): string[] {
-  return paintMediaHashes([
+  const painted = paintMediaHashes([
     ...node.fills,
     ...node.strokes,
     ...regionFills(node.vectorNetwork),
@@ -63,6 +67,9 @@ export function layerImageHashes(node: SceneNode): string[] {
       ...(run.style.textDecorationFills ?? [])
     ])
   ])
+  if (node.parentId !== null) return painted
+  const pictured = commentImageHashesOf(node.pluginData)
+  return pictured.length > 0 ? uniq([...painted, ...pictured]) : painted
 }
 
 /**

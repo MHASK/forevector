@@ -156,6 +156,56 @@ pub fn allow_save_partial<R: Runtime>(
     Ok(partial)
 }
 
+/// Forevector: the longest name Home's Rename and Duplicate give a file, before its extension.
+const MAX_SIBLING_NAME: usize = 200;
+
+/// Forevector: where a file or folder called `name` beside `path` is, with `path`'s extension, as
+/// Home's Rename and Duplicate name one: none for a name with a separator, a character a desktop
+/// system refuses, a leading dot (hidden) or a trailing dot or space, or no name at all.
+pub(crate) fn sibling_path(path: &Path, name: &str) -> Option<PathBuf> {
+    const UNSAFE: &[char] = &['/', '\\', ':', '<', '>', '"', '|', '?', '*'];
+    let plain = !name.is_empty()
+        && name.chars().count() <= MAX_SIBLING_NAME
+        && !name.starts_with('.')
+        && !name.ends_with(['.', ' '])
+        && !name.starts_with(' ')
+        && !name.chars().any(|c| c.is_control() || UNSAFE.contains(&c));
+    if !plain {
+        return None;
+    }
+    let parent = path.parent()?;
+    let file = match path.extension() {
+        Some(extension) => format!("{name}.{}", extension.to_string_lossy()),
+        None => name.to_owned(),
+    };
+    Some(parent.join(file))
+}
+
+/// Forevector: gives the editor a new file called `name` beside `path`, a file it was given, to
+/// move `path` to or write a copy into (Home's Rename and Duplicate); the path, which no file
+/// holds yet. A name another file has is refused with `taken`.
+#[tauri::command]
+pub fn allow_sibling<R: Runtime>(
+    app: AppHandle<R>,
+    webview: tauri::Webview<R>,
+    path: PathBuf,
+    name: String,
+) -> Result<PathBuf, String> {
+    from_editor(webview.label())?;
+    granted(&app, &path)?;
+    if !path.is_file() {
+        return Err(format!("not a file: {}", path.display()));
+    }
+    let target = sibling_path(&path, &name).ok_or_else(|| format!("not a file name: {name}"))?;
+    if target.symlink_metadata().is_ok() {
+        return Err("taken".to_owned());
+    }
+    app.fs_scope()
+        .allow_file(&target)
+        .map_err(|e| e.to_string())?;
+    Ok(target)
+}
+
 /// The asset a document opened from `document` names relative to itself, read from the
 /// document's folder only: a path that leaves the folder, passes a link or a hidden name, or is
 /// not an image, a font, a stylesheet, or an imported `.pen` reads as no bytes.
@@ -224,6 +274,41 @@ mod tests {
         assert_eq!(full.len(), MAX_GRANTS);
         assert_eq!(full.first().map(String::as_str), Some("/new.fig"));
         assert!(!full.contains(&format!("/{}.fig", MAX_GRANTS - 1)));
+    }
+
+    #[test]
+    fn names_a_sibling_with_the_files_extension() {
+        let file = Path::new("/work/Checkout.fig");
+        assert_eq!(
+            sibling_path(file, "Checkout copy"),
+            Some(PathBuf::from("/work/Checkout copy.fig"))
+        );
+        assert_eq!(
+            sibling_path(Path::new("/repo/Checkout.tomadora"), "Pay"),
+            Some(PathBuf::from("/repo/Pay.tomadora"))
+        );
+        assert_eq!(
+            sibling_path(Path::new("/work/notes"), "Plan"),
+            Some(PathBuf::from("/work/Plan"))
+        );
+        for refused in [
+            "",
+            ".hidden",
+            "a/b",
+            "a\\b",
+            "..",
+            "a:b",
+            "a*",
+            "end.",
+            "end ",
+            " start",
+            "line\nbreak",
+        ] {
+            assert_eq!(sibling_path(file, refused), None, "{refused:?}");
+        }
+        assert_eq!(sibling_path(file, &"n".repeat(MAX_SIBLING_NAME + 1)), None);
+        assert!(sibling_path(file, &"n".repeat(MAX_SIBLING_NAME)).is_some());
+        assert_eq!(sibling_path(Path::new("/"), "a"), None);
     }
 
     #[test]

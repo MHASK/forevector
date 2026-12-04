@@ -45,6 +45,8 @@ export function getExportOptions(format: IOFormatAdapter, options?: ExportOption
   if (format.exportOptions?.scale) {
     return { scale: options?.scale ?? 1, quality: options?.quality }
   }
+  // Forevector: a layer's SVG export settings.
+  if (format.id === 'svg' && options?.svg) return options.svg
   return undefined
 }
 
@@ -54,6 +56,8 @@ export function getExportFileName(
   extension: string,
   options?: ExportOptions
 ): string {
+  // Forevector: a setting's suffix names the file in place of the scale, as in Figma.
+  if (options?.suffix) return `${baseName}${options.suffix}.${extension}`
   return format.exportOptions?.scale
     ? `${baseName}@${options?.scale ?? 1}x.${extension}`
     : `${baseName}.${extension}`

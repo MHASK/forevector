@@ -52,6 +52,10 @@ export function createShapeActions(ctx: EditorContext, updateNodeWithUndo: Updat
       height: h,
       name: name ?? drawnLayerName(type, pid)
     }
+    // Forevector: a slice marks an area, so auto layout leaves it where it is drawn.
+    if (type === 'SLICE' && (ctx.graph.getNode(pid)?.layoutMode ?? 'NONE') !== 'NONE') {
+      overrides.layoutPositioning = 'ABSOLUTE'
+    }
     const node =
       type === 'SHAPE_WITH_TEXT'
         ? createShapeWithText(ctx.graph, pid, {

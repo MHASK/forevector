@@ -23,6 +23,8 @@
   "oldestFirst": "Älteste zuerst",
   "empty": "Noch keine Kommentare. Klicke auf die Arbeitsfläche, um einen zu hinterlassen.",
   "noMatches": "Keine passenden Kommentare.",
+  "emptyTitle": "Noch keine Kommentare",
+  "emptyHint": "Drücke {shortcut} und klicke irgendwohin, um einen zu hinterlassen.",
   "replyCount": "Antworten: {count}",
   "clusterCount": "Kommentare: {count}",
   "commentDeleted": "Kommentar gelöscht",
@@ -32,5 +34,14 @@
   "notifyMention": "Erwähnungen in Kommentaren",
   "notifyReply": "Antworten auf deine Kommentare",
   "notifyReplyHint": "Jemand antwortet in einem Kommentar-Thread, in dem du geschrieben hast.",
-  "notifyTitle": "{author} · {document}"
+  "notifyTitle": "{author} · {document}",
+  "fixWithAgent": "Mit Agent beheben",
+  "fixRequest": "Behebe diesen Kommentar: {text}",
+  "attachImage": "Bild anhängen",
+  "removeImage": "{name} entfernen",
+  "viewImage": "{name} ansehen",
+  "imageNumber": "Bild {number}",
+  "imageLimit": "Ein Kommentar kann bis zu {count} Bilder enthalten.",
+  "imageTooLarge": "Dieses Bild ist zu groß zum Anhängen.",
+  "imageFailed": "Dieses Bild konnte nicht angehängt werden."
 }

@@ -18,8 +18,13 @@ const test = chatTest.extend({
 
 async function turnOnInSettings(page: Page, label: string) {
   await page.keyboard.press(process.platform === 'darwin' ? 'Meta+,' : 'Control+,')
-  await page.getByRole('tab', { name: 'Notifications' }).click()
-  await page.getByTestId('settings-notifications').getByRole('switch', { name: label }).click()
+  // Forevector: Notifications hangs under General in the Settings window's list.
+  await page.getByTestId('settings-section-general').click()
+  await page.getByTestId('settings-section-notifications').click()
+  // Forevector: replies and failures sit in the page's Advanced, below its section.
+  const shown = page.getByRole('tabpanel')
+  await shown.getByTestId('settings-advanced').click()
+  await shown.getByRole('switch', { name: label }).click()
   await page.getByTestId('app-settings-done').click()
 }
 
@@ -66,24 +71,20 @@ test('a finished reply notifies only when turned on and away, and its click show
     .poll(() => page.evaluate(() => document.documentElement.dataset.closedNotifications))
     .toBe('2')
 
-  // Another document and the Design tab are in view when the notification is clicked.
-  const tabs = page.getByTestId('tabbar-tab')
-  const chatDocument = tabs.first()
-  await expect(chatDocument).toHaveAttribute('aria-selected', 'true')
-  await page.getByTestId('tabbar-new').click()
-  await page.getByTestId('home-new-design').click()
-  await expect(tabs.last()).toHaveAttribute('aria-selected', 'true')
-  await chat.designTab.click()
+  // Forevector: the web app has no tab bar. Home is in front, and the pane on File, when the
+  // notification is clicked; it brings back the chat's document with its chat in view.
+  await page.getByTestId('fv-rail-file').click()
+  await page.getByTestId('fv-rail-home').click()
   await page.evaluate(() => document.dispatchEvent(new Event('notification-click')))
-  await expect(chatDocument).toHaveAttribute('aria-selected', 'true')
-  await expect(chat.chatTab).toHaveAttribute('aria-selected', 'true')
+  await expect(chat.chatTab).toHaveAttribute('aria-pressed', 'true')
+  await expect(chat.panel).toBeVisible()
 
   // With the panels hidden, the click shows them again.
-  await chat.designTab.click()
+  await page.getByTestId('fv-rail-file').click()
   await page.keyboard.press('ControlOrMeta+Backslash')
   await expect(chat.chatTab).toBeHidden()
   await page.evaluate(() => document.dispatchEvent(new Event('notification-click')))
-  await expect(chat.chatTab).toHaveAttribute('aria-selected', 'true')
+  await expect(chat.chatTab).toHaveAttribute('aria-pressed', 'true')
 })
 
 test('a failed reply notifies when turned on, but not while its chat is in view', async ({

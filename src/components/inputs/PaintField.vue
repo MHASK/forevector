@@ -62,6 +62,7 @@ const styles = computed(() => tv(paintFieldTheme)({ tone }))
       :class="styles.divider({ class: ui?.divider })"
       data-slot="divider"
     />
+    <!-- Forevector: the measured row's opacity is right-aligned inside the field, without an edge. -->
     <NumberField
       v-if="opacity !== undefined"
       :inherit-binding="false"
@@ -72,10 +73,10 @@ const styles = computed(() => tv(paintFieldTheme)({ tone }))
       :min="0"
       :max="100"
       :ui="{
-        root: 'h-full rounded-none border-0 bg-transparent shadow-none',
+        root: 'h-full rounded-none border-0 bg-transparent shadow-none focus:outline-hidden focus-within:outline-hidden',
         leading: 'hidden',
-        field: 'ps-1.5',
-        display: 'ps-1.5'
+        field: 'ps-1.5 text-end',
+        display: 'justify-end ps-1.5 pe-1.5'
       }"
       data-property="opacity"
       @update:model-value="emit('update:opacity', Math.max(0, Math.min(1, $event / 100)))"

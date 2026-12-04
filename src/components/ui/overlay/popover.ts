@@ -1,12 +1,12 @@
 import { tv } from 'tailwind-variants'
 
 import type { ComponentUI } from '@/components/ui/types'
-import { floatingSurface } from '@/theme/overlay'
+import { floatingMotion, floatingSurface } from '@/theme/overlay'
 
 const popoverTheme = {
   slots: {
-    // Forevector: Figma's floating panels open at once, without a grow-in.
-    content: ['z-[100]', floatingSurface],
+    // Forevector: Aura's popover, which grows in as its flyouts do.
+    content: ['z-[100]', floatingSurface, floatingMotion],
     header: '',
     body: '',
     footer: ''

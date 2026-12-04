@@ -37,7 +37,7 @@ test('@ inserts a layer as a chip that the reply shows and that selects the laye
   const sent = chat.userMessage().locator('[data-slot="chat-reference"]')
   await expect(sent).toHaveText('Hero')
   const request = await page.evaluate(() => document.documentElement.dataset.lastChatRequest)
-  expect(request).toContain(`(openpencil://node/${encodeURIComponent(heroId)})`)
+  expect(request).toContain(`(tomadora://node/${encodeURIComponent(heroId)})`)
 
   // The mock reply repeats the request, so it carries the reference too.
   const replied = chat.assistantMessage().getByRole('button', { name: /Hero/ })

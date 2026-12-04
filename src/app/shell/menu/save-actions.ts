@@ -1,8 +1,13 @@
 import { isCanvasTextInput } from '@open-pencil/vue/canvas/text-edit'
 
-import { openVersionDialog, openVersionHistory, saveDocument } from '@/app/cloud/integration'
+import { saveDocument } from '@/app/cloud/integration'
 import { saveWithFeedback } from '@/app/document/io/save/feedback'
 import { getActiveEditorStore, type EditorStore } from '@/app/editor/active-store'
+import { openGitFolder, saveToGitFolder } from '@/app/forevector/git/open'
+import { openSaveVersion } from '@/app/forevector/git/version'
+import { savePlacing } from '@/app/forevector/versions/app/placed'
+import { noteSave } from '@/app/forevector/versions/app/saved'
+import { openFileHistory } from '@/app/forevector/versions/history/state'
 import { openSaveTo } from '@/app/storage/save-to/session'
 import { getTabForStore, showsDocument } from '@/app/tabs'
 
@@ -37,21 +42,28 @@ function onDocument(run: (store: EditorStore) => void): () => void {
 export function createSaveMenuActions() {
   return {
     save: onDocument((store) => {
-      void saveWithFeedback(() => saveDocument(store), {
+      // Forevector: a draft saved to a file branches from its next edit (versions/app/placed.ts).
+      void saveWithFeedback(() => savePlacing(store, () => saveDocument(store)), {
         key: store,
         isOpen: () => getTabForStore(store) !== undefined,
         hasUnsavedChanges: () => store.hasUnsavedChanges()
-      })
+        // Forevector: a save on a branch says so in the file header (versions/app/saved.ts).
+      }).then((saved) => saved && noteSave(store))
     }),
     'save-as': onDocument((store) => {
-      void saveWithFeedback(() => store.saveFigFileAs(), {
+      // Forevector: the file saved to branches from its next edit (versions/app/placed.ts).
+      void saveWithFeedback(() => savePlacing(store, () => store.saveFigFileAs()), {
         key: store,
         isOpen: () => getTabForStore(store) !== undefined,
         hasUnsavedChanges: () => store.hasUnsavedChanges()
       })
     }),
     'save-to': onDocument((store) => void openSaveTo(store)),
-    'save-version': onDocument((store) => openVersionDialog(store)),
-    'version-history': onDocument((store) => openVersionHistory(store))
+    // Forevector: a git folder, and a version that is a commit there (forevector/git).
+    'save-to-git': onDocument((store) => void saveToGitFolder(store)),
+    'open-git': () => void openGitFolder(),
+    'save-version': onDocument((store) => openSaveVersion(store)),
+    // Forevector: every file's version history, local and shared alike (versions/history).
+    'version-history': onDocument((store) => openFileHistory(store))
   }
 }

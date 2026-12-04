@@ -55,6 +55,7 @@ import {
 import { narrowToChangedFields, type RecordWriter } from './fields'
 import { addKeptComponents, keptUsedOnUnloadedPages } from './kept'
 import { addAnimatedSlides, addTransitionSlides } from './slides'
+import { stylePositions } from './style-positions' // Forevector: styles keep their list order
 
 /**
  * The layer whose record holds a layer: itself, or the outermost instance or generated frame it
@@ -247,27 +248,6 @@ function siblingPositions(graph: SceneGraph, records: Set<string>): Map<string, 
     })
   }
   return orderKeys
-}
-
-/**
- * Styles' positions on the internal canvas: the ones the archive saved, and new ones after the
- * internal canvas's records.
- */
-function stylePositions(graph: SceneGraph, records: Set<string>, orderKeys: Map<string, string>) {
-  const styles = [...records].flatMap((id) => {
-    const node = graph.getNode(id)
-    return node?.sharedStyleType ? [node] : []
-  })
-  for (const style of styles)
-    if (style.source.orderKey) orderKeys.set(style.id, style.source.orderKey)
-  const placed = styles.filter((style) => !style.source.orderKey)
-  if (placed.length === 0) return
-  const internal = graph.getPages(true).find((page) => page.internalOnly)
-  const saved = (internal ? graph.getChildren(internal.id) : [])
-    .filter((child) => !placed.includes(child))
-    .map((child) => child.source.orderKey)
-  const keys = siblingOrderKeys([...saved, ...placed.map(() => undefined)])
-  placed.forEach((style, index) => orderKeys.set(style.id, keys[saved.length + index]))
 }
 
 function planRecords(

@@ -8,7 +8,6 @@ import { useMessages } from '@open-pencil/vue/i18n'
 import { ConstraintsControlRoot } from '@open-pencil/vue/primitives/ConstraintsControl'
 
 import ConstraintsPinControl from '@/components/properties/constraints/ConstraintsPinControl.vue'
-import PanelFieldGroup from '@/components/ui/panel/PanelFieldGroup.vue'
 import PanelSection from '@/components/ui/panel/PanelSection.vue'
 import AppSelect from '@/components/ui/select/AppSelect.vue'
 import constraintsTheme from '@/theme/constraints'
@@ -43,30 +42,36 @@ function optionsWithMixed(
 <template>
   <ConstraintsControlRoot v-slot="{ active, horizontal, vertical, actions }">
     <PanelSection v-if="active" :label="panels.constraints" data-property="constraints">
+      <!-- Forevector: the measured block, the two selects stacked 8 apart in the wide column, each
+      with its line glyph, and the 80 x 56 pad beside them. -->
       <div :class="styles.root()">
-        <ConstraintsPinControl :horizontal="horizontal" :vertical="vertical" :actions="actions" />
         <div :class="styles.selects()">
-          <PanelFieldGroup :label="panels.horizontalConstraint">
-            <AppSelect
-              :model-value="horizontal === MIXED ? 'MIXED' : horizontal"
-              :label="panels.horizontalConstraint"
-              :options="optionsWithMixed(horizontalOptions, horizontal === MIXED)"
-              @update:model-value="
-                (value: ConstraintSelectValue) => value !== 'MIXED' && actions.setHorizontal(value)
-              "
-            />
-          </PanelFieldGroup>
-          <PanelFieldGroup :label="panels.verticalConstraint">
-            <AppSelect
-              :model-value="vertical === MIXED ? 'MIXED' : vertical"
-              :label="panels.verticalConstraint"
-              :options="optionsWithMixed(verticalOptions, vertical === MIXED)"
-              @update:model-value="
-                (value: ConstraintSelectValue) => value !== 'MIXED' && actions.setVertical(value)
-              "
-            />
-          </PanelFieldGroup>
+          <AppSelect
+            :model-value="horizontal === MIXED ? 'MIXED' : horizontal"
+            :label="panels.horizontalConstraint"
+            :options="optionsWithMixed(horizontalOptions, horizontal === MIXED)"
+            @update:model-value="
+              (value: ConstraintSelectValue) => value !== 'MIXED' && actions.setHorizontal(value)
+            "
+          >
+            <template #leading>
+              <span :class="styles.glyph()"><icon-lucide-move-horizontal /></span>
+            </template>
+          </AppSelect>
+          <AppSelect
+            :model-value="vertical === MIXED ? 'MIXED' : vertical"
+            :label="panels.verticalConstraint"
+            :options="optionsWithMixed(verticalOptions, vertical === MIXED)"
+            @update:model-value="
+              (value: ConstraintSelectValue) => value !== 'MIXED' && actions.setVertical(value)
+            "
+          >
+            <template #leading>
+              <span :class="styles.glyph()"><icon-lucide-move-vertical /></span>
+            </template>
+          </AppSelect>
         </div>
+        <ConstraintsPinControl :horizontal="horizontal" :vertical="vertical" :actions="actions" />
       </div>
     </PanelSection>
   </ConstraintsControlRoot>

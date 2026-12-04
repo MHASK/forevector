@@ -43,6 +43,8 @@ type EmailDefinition<Payload> = {
 
 function documentInvitationSubject(payload: DocumentInvitationEmailPayload, t: EmailMessages) {
   const names = { inviter: payload.inviterName ?? t.someone, document: payload.documentName }
+  // Forevector: an invitation to comment says so.
+  if (payload.permission === 'comment') return t.documentInvitationCommentSubject(names)
   return payload.permission === 'edit'
     ? t.documentInvitationEditSubject(names)
     : t.documentInvitationViewSubject(names)

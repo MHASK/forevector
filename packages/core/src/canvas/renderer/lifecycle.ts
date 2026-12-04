@@ -2,6 +2,7 @@ import { releaseMeshCache } from '#core/canvas/mesh/fill'
 import { disposeNodeEditPaints } from '#core/canvas/overlays/node-edit'
 import { clearPatternTiles } from '#core/canvas/patterns/tiles'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
+import { releaseTextPreparationCache } from '#core/canvas/text/preparation/shared'
 import { fontManager } from '#core/text/font/manager'
 
 import { releaseDocumentSurface } from './document-surface'
@@ -75,7 +76,8 @@ export function destroyRenderer(r: SkiaRenderer): void {
   clearNodePictures(r)
   r.issueMarkerStage.clear()
   r.labelParagraphCache.clear()
-  r.textPreparationCache.clear()
+  // Forevector: shared with the other renderers on its CanvasKit, which keep using it.
+  releaseTextPreparationCache(r.ck, r.textPreparationCache)
   clearPatternTiles(r)
   r.tiledScene.destroy()
   r.wholeScene.picture?.delete()

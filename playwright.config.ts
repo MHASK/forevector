@@ -51,7 +51,9 @@ const appDefaults = {
             {
               name: 'open-pencil:preferences:v1',
               value: JSON.stringify({ version: 1, onboarding: { aiSetup: 'done' } })
-            }
+            },
+            // Forevector: past the first-run screens too (`app/forevector/onboarding/state.ts`).
+            { name: 'forevector:onboarding-edition', value: '2' }
           ]
         }
       ]

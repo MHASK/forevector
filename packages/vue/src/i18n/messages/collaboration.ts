@@ -103,5 +103,46 @@ export const collaborationMessageDefaults = {
   liveSharingNotSetUpTitle: 'Live sharing isn’t set up',
   liveSharingNotSetUpDescription:
     'Sign in to your team’s server, or enter a signaling server in Settings.',
-  liveSharingSettings: 'Live sharing settings'
+  liveSharingSettings: 'Live sharing settings',
+  // Forevector: people meeting in a room, drawn in characters.
+  characterYou: 'you',
+  peerWentQuiet: params('{name} went quiet.'),
+  peerEditsStay: 'Your edits stay on this device.',
+  peerBack: params('Back with {name}.'),
+  peerAway: params('{name} is away'),
+  peerAwayDetail: params('Your edits stay here and sync when {name} is back.'),
+  peerAwayLabel: params('{name}, away'),
+  // Forevector: someone else deleted the page you were on, so the view went to the page beside it.
+  pageGoneMoved: params('The page you were on was deleted. You’re on {page} now.'),
+  // Forevector: cursor chat, a short message beside your cursor that everyone in the room sees.
+  cursorChatPlaceholder: 'Say something',
+  cursorChat: 'Cursor chat',
+  cursorChatHint: 'Press / to chat',
+  // Forevector: an agent session shared with the room, which everyone reads and prompts.
+  sharedAgent: 'Shared agent',
+  shareAgent: 'Share',
+  shareAgentHint:
+    'Share your agent so people in the room can prompt it and follow along. Each prompt runs with its sender’s role; permission requests still come to you.',
+  noAgentToShare: 'Your agent shows here once it works in this file.',
+  sharedBy: params('{agent}, shared by {host}'),
+  sharingYourAgent: params('{agent} is shared with the room'),
+  sharingPaused: 'Paused',
+  pauseSharing: 'Pause',
+  resumeSharing: 'Resume',
+  stopSharingAgent: 'Stop sharing',
+  promptApproval: 'Prompts from others',
+  approveFirst: 'Approve each person’s first',
+  approveEvery: 'Approve every prompt',
+  approveNone: 'Don’t ask',
+  approvePrompt: 'Approve',
+  declinePrompt: 'Decline',
+  promptFromTo: params('{from} → {to}'),
+  promptWaitingApproval: 'Waiting for approval',
+  promptQueued: 'Queued',
+  promptRunning: 'Working on it',
+  promptDeclined: 'Declined',
+  noPromptsYet: 'No prompts yet.',
+  askAgent: params('Ask {agent}'),
+  sendPrompt: 'Send',
+  promptWaitingToast: params('{name} asks {agent}: {text}')
 } as const

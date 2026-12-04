@@ -97,7 +97,8 @@ export function renderElement(
       : []),
     ...content()
   ]
-  const { 'data-open-pencil-node-id': _id, ...attrs } = element.attrs
+  // Forevector: the projection's rebranded source-id attribute (`dom-css/src/export/projection.ts`).
+  const { 'data-tomadora-node-id': _id, ...attrs } = element.attrs
   const tag = override.tag ?? element.tagName
   return h(
     tag,

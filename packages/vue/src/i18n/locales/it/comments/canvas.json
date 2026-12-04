@@ -1,0 +1,17 @@
+{
+  "leaveComment": "Lascia un commento",
+  "markResolved": "Segna come risolto",
+  "markUnresolved": "Segna come non risolto",
+  "threadActions": "Azioni del commento",
+  "closeComment": "Chiudi commento",
+  "replies": {
+    "one": "{count} risposta",
+    "many": "{count} risposte"
+  },
+  "discardTitle": "Scartare le modifiche?",
+  "discardText": "Questo commento ha modifiche non inviate. Vuoi scartarle?",
+  "keepEditing": "Continua a modificare",
+  "discard": "Scarta",
+  "commentsHidden": "Commenti nascosti",
+  "commentsShown": "Commenti visibili"
+}

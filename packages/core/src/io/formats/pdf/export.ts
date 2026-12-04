@@ -8,6 +8,7 @@ import { exportBounds, prepareSelectionRenderGraph } from '#core/io/formats/rast
 import { extractExportGraph } from '#core/io/subgraph'
 
 import type { PDFPageSpec } from './plan'
+import { withTomadoraProducer } from './producer'
 
 /**
  * Resolution, in dots per inch of the page, of what PDF cannot draw as vectors and Skia draws as
@@ -39,7 +40,8 @@ export function renderPagesToPDF(
   specs: readonly PDFPageSpec[],
   options: PDFExportOptions = {}
 ): PDFExportResult | null {
-  const doc = new renderer.ck.PDFDocument(options.title ?? '', 'OpenPencil', PDF_RASTER_DPI)
+  // Forevector: the PDF's Creator and Producer name the rebranded app.
+  const doc = new renderer.ck.PDFDocument(options.title ?? '', 'Tomadora', PDF_RASTER_DPI)
   try {
     const pages = renderer.withoutTextEdit(() =>
       drawingExport(renderer.images, null, () =>
@@ -53,7 +55,8 @@ export function renderPagesToPDF(
     const data = doc.close()
     // Null only for a document closed or aborted before, which this one is not.
     if (!data) throw new Error('The PDF document was closed before its pages were written')
-    return { data, pages }
+    // Forevector: the Producer names Tomadora, not the CanvasKit build's `OpenPencil`.
+    return { data: withTomadoraProducer(data), pages }
   } finally {
     doc.delete()
   }

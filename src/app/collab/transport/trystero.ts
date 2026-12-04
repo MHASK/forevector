@@ -1,4 +1,9 @@
-import { getRelaySockets, joinRoom as joinTrysteroRoom, type Room } from '@trystero-p2p/mqtt'
+import {
+  getRelaySockets,
+  joinRoom as joinTrysteroRoom,
+  selfId,
+  type Room
+} from '@trystero-p2p/mqtt'
 
 import type { CollabAction, CollabMediaTransport, CollabRoomTransport } from '@open-pencil/collab'
 
@@ -49,22 +54,25 @@ function relayOpen(): boolean {
 /**
  * Forevector: joins with the brokers and ICE servers `resolvePeerTransport` chose, rather than
  * the public ones upstream hard-coded. `iceServers` is always given, even empty, since Trystero
- * otherwise adds public STUN servers of its own.
+ * otherwise adds public STUN servers of its own. With a `password`, only peers that know it meet
+ * (a project space's room key, `src/app/forevector/work/sync/`).
  */
 export function joinTrysteroCollabRoom(
   roomId: string,
-  config: PeerTransportConfig
+  config: PeerTransportConfig,
+  password?: string
 ): CollabRoomTransport {
-  const room = joinTrysteroRoom(
-    {
-      appId: COLLAB_APP_ID,
-      ...(config.relayURLs ? { relayConfig: { urls: config.relayURLs } } : {}),
-      rtcConfig: { iceServers: config.iceServers }
-    },
-    roomId
-  )
+  const options: Parameters<typeof joinTrysteroRoom>[0] = {
+    appId: COLLAB_APP_ID,
+    rtcConfig: { iceServers: config.iceServers }
+  }
+  if (config.relayURLs) options.relayConfig = { urls: config.relayURLs }
+  if (password) options.password = password
+  const room = joinTrysteroRoom(options, roomId)
 
   return {
+    // Forevector: peers' proofs of their room passes name whom they are for.
+    selfId,
     makeAction(namespace): CollabAction {
       const action = room.makeAction<Uint8Array>(namespace)
       return [

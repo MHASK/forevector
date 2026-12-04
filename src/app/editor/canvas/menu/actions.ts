@@ -1,9 +1,10 @@
 import type { Ref } from 'vue'
 
 import { nodeToXPath } from '@open-pencil/core/xpath'
+import { collapseAllLayers } from '@open-pencil/vue/editor/events'
 
 import { useComments } from '@/app/comments/use'
-import type { EditorStore } from '@/app/editor/active-store'
+import { getActiveEditorStore, type EditorStore } from '@/app/editor/active-store'
 import { pasteClipboardToReplace } from '@/app/editor/clipboard/paste/replace'
 import { pasteClipboardAsLayers } from '@/app/editor/clipboard/paste/web'
 import {
@@ -12,7 +13,15 @@ import {
 } from '@/app/editor/clipboard/properties'
 import { executeClipboardCommand, pasteFromClipboard } from '@/app/editor/clipboard/system'
 import { createTextClipboard } from '@/app/editor/clipboard/text'
+import { requestRenameSelection } from '@/app/editor/selection/rename-dialog'
 import { canVectorizeImageNode, vectorizeImageNode } from '@/app/editor/vectorize'
+import { copyLayerLink } from '@/app/forevector/editing/link'
+import { pasteClipboardOver } from '@/app/forevector/editing/paste'
+import { canRemoveImageBackground, removeImageBackground } from '@/app/forevector/images/background'
+import { canGenerateImage, openImageGeneration } from '@/app/forevector/images/generate'
+import { canChat, openCursorChat } from '@/app/forevector/presence/chat/controller'
+import { adjustSelectedText, hasSelectedText } from '@/app/forevector/text/adjust'
+import type { AdjustDirection, TextAdjustKind } from '@/app/forevector/text/keys'
 import { notificationMessages } from '@/app/i18n/notifications'
 import { toast } from '@/app/shell/ui'
 
@@ -106,6 +115,8 @@ export function createCanvasMenuActions(store: EditorStore, selectedIds: Ref<Set
     copyNodeId,
     copyXPath,
     copyAsPNG,
+    // Forevector: Copy link to the selected layer.
+    copyLink: () => copyLayerLink(store),
     canVectorizeImage: () => {
       void selectedIds.value
       return canVectorizeImageNode(store)
@@ -113,6 +124,38 @@ export function createCanvasMenuActions(store: EditorStore, selectedIds: Ref<Set
     vectorizeImage: async () => {
       const nodeId = ids()[0]
       if (nodeId) await vectorizeImageNode(store, nodeId)
+    },
+    // Forevector: Remove background and Generate image (forevector/images).
+    canRemoveBackground: () => {
+      void selectedIds.value
+      return canRemoveImageBackground(store)
+    },
+    removeBackground: async () => {
+      const nodeId = ids()[0]
+      if (nodeId) await removeImageBackground(store, nodeId)
+    },
+    canGenerateImage: () => {
+      void selectedIds.value
+      return canGenerateImage(store)
+    },
+    generateImage: () => openImageGeneration(store),
+    // Forevector: Paste over selection, Rename, Adjust text, Collapse all and Cursor chat
+    // (forevector/editing/canvas-menu).
+    pasteOver: () => pasteClipboardOver(store),
+    rename: () => requestRenameSelection(store),
+    hasText: () => {
+      void selectedIds.value
+      return hasSelectedText(store)
+    },
+    adjustText: (kind: TextAdjustKind, direction: AdjustDirection) => {
+      void adjustSelectedText(store, kind, direction)
+    },
+    // The Layers panel listens on the active document's own store.
+    collapseLayers: () => collapseAllLayers(getActiveEditorStore()),
+    // Rooms are kept by the tab's own store.
+    canCursorChat: () => canChat(getActiveEditorStore()),
+    openCursorChat: () => {
+      openCursorChat(getActiveEditorStore())
     }
   }
 }

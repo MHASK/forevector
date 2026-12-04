@@ -311,8 +311,31 @@ describe('BrowserRpcBridge reconnection', () => {
       appWaitTimeoutMs: 50
     })
 
-    // No browser registered — sendRPC rejects with APP_NOT_CONNECTED.
-    await expect(bridge.sendRPC(RPC_BODY)).rejects.toThrow('Tomadora app is not connected')
+    // No browser registered — sendRPC rejects as not connected, saying none ever registered.
+    await expect(bridge.sendRPC(RPC_BODY)).rejects.toThrow(
+      'Tomadora app is not connected. No Tomadora editor has connected to this MCP server'
+    )
+  })
+
+  // Forevector: an editor that left is told apart from one that never came.
+  test('sendRPC says the editor disconnected once a registered one leaves', async () => {
+    const pair = await setupWsPair()
+    track(pair)
+    const bridge = createBrowserRPCBridge({
+      access: createMCPAccess(AUTH_TOKEN, null),
+      onConnectionChange: () => undefined,
+      appWaitTimeoutMs: 50
+    })
+    await registerBrowser(pair.serverWs, pair.clientWs, bridge)
+    pair.clientWs.close()
+    for (let i = 0; i < 100 && bridge.isConnected(); i++) {
+      await new Promise<void>((resolve) => {
+        setTimeout(resolve, 5)
+      })
+    }
+    await expect(bridge.sendRPC(RPC_BODY)).rejects.toThrow(
+      /The Tomadora editor disconnected from this MCP server \d+ s ago/
+    )
   })
 
   test('response from non-browser WebSocket is ignored (ws guard)', async () => {
@@ -482,6 +505,35 @@ describe('BrowserRpcBridge reconnection', () => {
     await expect(bridge.sendRPC(RPC_BODY)).rejects.toThrow('RPC timeout')
     await cancelled
     expect(received.get('cancel')).toEqual({ type: 'cancel', id: received.get('request')?.id })
+  })
+
+  test('waits longer for a call that makes a picture than for any other', async () => {
+    const pair = await setupWsPair()
+    track(pair)
+    const bridge = createBrowserRPCBridge({
+      access: createMCPAccess(AUTH_TOKEN, null),
+      onConnectionChange: () => undefined,
+      rpcTimeoutMs: 50,
+      slowRPCTimeoutMs: 2_000
+    })
+    await registerBrowser(pair.serverWs, pair.clientWs, bridge)
+    // An app that takes 200 ms over every call, as an image service takes its time.
+    pair.clientWs.on('message', (raw) => {
+      const message = JSON.parse(String(raw))
+      if (message.type !== 'request') return
+      setTimeout(() => {
+        pair.clientWs.send(
+          JSON.stringify({ type: 'response', id: message.id, ok: true, result: message.command })
+        )
+      }, 200)
+    })
+
+    const picture = bridge.sendRPC({
+      command: 'tool',
+      args: { name: 'generate_image', args: { prompt: 'A dino' } }
+    })
+    await expect(bridge.sendRPC(RPC_BODY)).rejects.toThrow('RPC timeout (0s)')
+    expect(await picture).toEqual({ ok: true, result: 'tool' })
   })
 
   test('ignores malformed JSON but closes sockets that send malformed messages', async () => {

@@ -1,83 +1,60 @@
-import { expect, test } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
 
-import { waitForDemo } from '#tests/helpers/demo'
+import { expect, test, type Page } from '@playwright/test'
 
-// `?test` suppresses the first-run offer, so these load the app as a person would, with none
-// of the stored preferences the other browser tests start from.
+import { FIXTURES } from '@open-pencil/test-support/paths'
+
+import { CanvasHelper } from '#tests/helpers/canvas'
+
+// Forevector: nothing the person did not ask for opens over a file. A fresh profile, loaded as a
+// person would load the app (without `?test` and with none of the stored preferences the other
+// browser tests start from), sees the first-run screens only on Home, and no AI setup dialog,
+// usage-stats card, campaign, or toast at all.
 test.use({ storageState: { cookies: [], origins: [] } })
 
-test('a fresh install offers guided AI setup once and remembers skipping it', async ({ page }) => {
-  await page.goto('/')
-  // The offer is made while the workspace starts, over Home, where a first run begins.
-  const setup = page.getByTestId('ai-setup-dialog')
-  await expect(setup.getByRole('heading', { name: 'Welcome to Tomadora' })).toBeVisible()
-  await expect(page.getByTestId('recent-files-home')).toBeVisible()
-  await setup.getByRole('button', { name: 'Start designing' }).click()
-  await expect(setup).toHaveCount(0)
+const FILE_URL = 'https://files.example.test/simple.pen'
 
-  await page.reload()
-  await expect(page.getByTestId('recent-files-home')).toBeVisible()
-  await expect(setup).toHaveCount(0)
-})
-
-test('a first visit to the demo offers the welcome without pointing to the tour', async ({
-  page
-}) => {
-  await page.goto('/demo')
-  await waitForDemo(page)
-  const setup = page.getByTestId('ai-setup-dialog')
-  await expect(setup.getByRole('heading', { name: 'Welcome to Tomadora' })).toBeVisible()
-  await expect(setup.getByTestId('ai-setup-tour')).toHaveCount(0)
-})
-
-const CONFIGURED_MODEL_SETTINGS = {
-  version: 1,
-  connections: [
-    {
-      id: 'connection-anthropic',
-      providerID: 'anthropic',
-      customBaseURL: '',
-      customAPIType: 'completions',
-      credentialProfileId: 'connection-anthropic'
-    }
-  ],
-  models: [
-    {
-      id: 'model-sonnet',
-      name: 'Claude Sonnet 5',
-      connectionId: 'connection-anthropic',
-      modelID: 'claude-sonnet-5',
-      customModelID: '',
-      capabilities: ['tools', 'vision']
-    }
-  ],
-  assignments: { design: 'model-sonnet', review: 'design', fast: 'design', vision: 'design' }
+/** Serves a small design file where a web link points, as a site that allows other sites does. */
+async function serveFile(page: Page) {
+  const body = await readFile(join(FIXTURES, 'pencil_simple.pen'))
+  await page.route(FILE_URL, (route) =>
+    route.fulfill({
+      headers: { 'access-control-allow-origin': '*', 'content-type': 'application/json' },
+      body
+    })
+  )
 }
 
-test.describe('an install with a configured model', () => {
-  test.use({
-    storageState: async ({ baseURL }, use) => {
-      if (!baseURL) throw new Error('Browser test baseURL is required')
-      await use({
-        cookies: [],
-        origins: [
-          {
-            origin: new URL(baseURL).origin,
-            localStorage: [
-              {
-                name: 'open-pencil:ai-model-settings',
-                value: JSON.stringify(CONFIGURED_MODEL_SETTINGS)
-              }
-            ]
-          }
-        ]
-      })
-    }
-  })
+/** What would cover the window: a dialog, an alert, a toast, or the first-run screens. */
+async function expectNothingOver(page: Page) {
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(page.getByRole('alertdialog')).toHaveCount(0)
+  await expect(page.locator('[data-slot="toast"]')).toHaveCount(0)
+  await expect(page.getByTestId('onboarding')).toHaveCount(0)
+}
 
-  test('never sees the first-run offer', async ({ page }) => {
-    await page.goto('/')
-    await expect(page.getByTestId('recent-files-home')).toBeVisible()
-    await expect(page.getByTestId('ai-setup-dialog')).toHaveCount(0)
-  })
+test('a fresh profile opening a file sees nothing over it, and the first run waits for Home', async ({
+  page
+}) => {
+  await serveFile(page)
+  await page.goto(`/?file=${encodeURIComponent(FILE_URL)}`)
+  await new CanvasHelper(page).waitForInit()
+  await expect(page.getByTestId('canvas-element')).toBeVisible()
+  // Whatever the launch would offer, it offers once the window settles.
+  await page.waitForLoadState('networkidle')
+  await expectNothingOver(page)
+
+  // The next launch that lands on Home shows the first run, which the file only put off.
+  await page.goto('/')
+  await expect(page.getByTestId('onboarding')).toBeVisible()
+  await expect(page.getByTestId('ai-setup-dialog')).toHaveCount(0)
+})
+
+test('a fresh profile on Home sees the first run and no AI setup dialog', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByTestId('onboarding')).toBeVisible()
+  await page.waitForLoadState('networkidle')
+  await expect(page.getByTestId('ai-setup-dialog')).toHaveCount(0)
+  await expect(page.locator('[data-slot="toast"]')).toHaveCount(0)
 })

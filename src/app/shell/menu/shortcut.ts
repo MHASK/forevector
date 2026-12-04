@@ -7,6 +7,7 @@ import {
   parseShortcut
 } from '@open-pencil/vue/editor/commands'
 
+import { PLATFORM_MENU_SHORTCUTS } from '@/app/forevector/editing/keys'
 import type { AppMenuActionItem, AppMenuEntry, AppMenuGroupSchema } from '@/app/shell/menu/schema'
 import { APP_MENU_APP_ITEMS, APP_MENU_SCHEMA } from '@/app/shell/menu/schema'
 
@@ -33,6 +34,9 @@ export function appMenuItemShortcut(
   platform?: HotkeyPlatform
 ): HotkeyChord | undefined {
   if (entry.shortcut) return entry.shortcut
+  // Forevector: a key that differs by system, as View › Layout guides' (`forevector/editing/keys`).
+  const byPlatform = PLATFORM_MENU_SHORTCUTS[entry.id]
+  if (byPlatform) return byPlatform(platform)
   return entry.command ? editorCommandMetadata(entry.command, platform).shortcut : undefined
 }
 

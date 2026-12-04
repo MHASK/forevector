@@ -120,6 +120,8 @@ export function joinTestCollabRoom(roomId: string): CollabRoomTransport {
   })
 
   return {
+    // Forevector: peers' proofs of their room passes name whom they are for.
+    selfId: peerId,
     makeAction: actions.makeAction,
     onPeerJoin(handler) {
       joinHandler = handler

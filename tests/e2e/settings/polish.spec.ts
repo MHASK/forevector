@@ -15,7 +15,8 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
     await page.setViewportSize({ width: 1280, height: 900 })
     await page.emulateMedia({ reducedMotion })
     await openSettings(page)
-    await expect(page.getByRole('dialog')).toHaveCSS('width', '840px')
+    // Settings fills the window, as a page of its own.
+    await expect(page.getByRole('dialog')).toHaveCSS('width', '1280px')
     await page.getByTestId('settings-section-tools').click()
     const trigger = page.getByRole('button', { name: 'Read-only tools', exact: true })
     await trigger.click()

@@ -548,7 +548,8 @@ export const AI_PROVIDERS: AIProviderDef[] = [
   },
   {
     id: 'openpencil',
-    name: 'OpenPencil Cloud',
+    // Forevector: rebranded label; the id stays, since profiles store it.
+    name: 'Tomadora Cloud',
     keyPlaceholder: '',
     keyURL: '',
     defaultModel: '',

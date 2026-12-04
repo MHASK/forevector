@@ -1,0 +1,106 @@
+/*
+ * Forevector: the editor's chrome and every floating surface in the compact panel's measured look
+ * (tokens in controls.css, generated). Unlayered and imported after aura.css, so it wins over
+ * Aura's roles where they meet. Upstream components keep their semantic utilities (`text-surface`,
+ * `bg-panel`, `border-border`, `bg-hover`); inside these surfaces those slots are re-pointed at the
+ * measured values, so each part follows without its markup changing.
+ */
+
+/*
+ * The right column (the panel, its tabs and the top bar), the left pane, and what floats over the
+ * editor (menus, selects, popovers, tooltips): the panel grey, the gray-1..5 ink, separators, the
+ * ghost hover and the focus blue.
+ */
+[data-test-id='properties-panel'],
+[data-test-id='fv-panel-top-bar'],
+[data-test-id='layers-panel'],
+[data-fv-chrome],
+[data-reka-popper-content-wrapper] {
+  --color-panel: var(--color-chrome);
+  --color-canvas: var(--color-chrome);
+  --color-panel-secondary: var(--color-chrome);
+  --color-surface: var(--color-gray-1);
+  --color-muted: var(--color-gray-2);
+  --color-border: var(--color-separator);
+  --color-hover: var(--color-ghost-hover);
+  --color-panel-field: var(--color-control);
+  --color-panel-field-hover: var(--color-control);
+  --color-input-border: var(--color-gray-5);
+  --color-panel-selected-muted: var(--color-chrome-hl-1);
+  --color-checkerboard: var(--color-checker-light);
+  --color-checkerboard-muted: var(--color-checker-dark);
+  --color-sidebar-muted: var(--color-gray-2);
+  --color-sidebar-fg: var(--color-gray-1);
+  color: var(--color-gray-1);
+  font-feature-settings: 'case';
+}
+
+/*
+ * Every control's keyboard focus is the 2px outline in the focus blue (`focusStyles`, and a panel
+ * field's own outline in `panelFieldBase`), app-wide, as the measured controls draw it, in the
+ * light theme too, over Aura's dark light-theme ring (aura.css), which loads first.
+ */
+:root,
+html[data-theme='light'] {
+  --color-ring: var(--color-focus);
+  --color-panel-focus: var(--color-focus);
+}
+
+/*
+ * A menu or list floats on the translucent panel grey with no border of its own: its edge is a 1px
+ * ring in the shadow, radius 12.5, padded 4 above and below; its highlighted row is the menu blue
+ * with white text. This replaces Aura's menu surface (it was in aura.css).
+ */
+[role='menu'],
+[data-surface='menu'] {
+  --color-panel: var(--color-popup);
+  --color-hover: var(--color-menu-highlight);
+  --color-border: var(--color-gray-5);
+  border: 0;
+  border-radius: 0.78125rem;
+  background-color: var(--color-popup-translucent);
+  color: var(--color-gray-1);
+  box-shadow: var(--fv-shadow-menu);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* The zoom level reads in the interface face with tabular digits (it was Aura's mono figures). */
+[data-test-id='zoom-dropdown-trigger'] {
+  font-family: var(--font-sans);
+}
+
+/*
+ * Home (the file browser) in the editor's greys, so a Home tab and a file tab under the same tab
+ * strip read as one app: the sidebar on the panel grey, the page on the root grey, the gray-1..5
+ * ink, separators, the ghost hover, and a selected place on PANEL-HL1. Home's parts keep their
+ * semantic utilities (theme/forevector/file-browser.ts); only the slots move.
+ */
+[data-file-browser] {
+  --color-canvas: var(--color-root);
+  --color-panel: var(--color-chrome);
+  --color-panel-secondary: var(--color-chrome);
+  --color-surface: var(--color-gray-1);
+  --color-muted: var(--color-gray-2);
+  --color-faint: var(--color-gray-4);
+  --color-border: var(--color-separator);
+  --color-hover: var(--color-ghost-hover);
+  --color-panel-field: var(--color-control);
+  --color-panel-field-hover: var(--color-control-pressed);
+  --color-input: var(--color-root);
+  --color-input-border: var(--color-gray-5);
+  --color-panel-selected-muted: var(--color-chrome-hl-1);
+  --color-sidebar-muted: var(--color-gray-2);
+  --color-sidebar-fg: var(--color-gray-1);
+  --color-card: var(--color-chrome-hl-2);
+  --color-muted-fill: var(--color-chrome);
+  --color-kbd: var(--color-chrome);
+  --color-on-kbd: var(--color-gray-3);
+  --color-kbd-border: var(--color-separator);
+  color: var(--color-gray-1);
+}
+
+/* Aura's light selection on Home (aura.css) is more specific; it takes PANEL-HL1 too. */
+html[data-theme='light'] [data-file-browser] {
+  --color-panel-selected-muted: var(--color-chrome-hl-1);
+}

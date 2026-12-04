@@ -32,6 +32,18 @@ export const EDIT_MENU: AppMenuGroupSchema = {
       feature: 'document',
       label: 'Paste as layers'
     },
+    // Forevector: Figma's Edit > Copy as, the canvas menu's formats plus Dev Mode's CSS.
+    {
+      id: 'copy-as',
+      feature: 'document',
+      label: 'Copy as',
+      sub: [
+        { id: 'copy-as-text', label: 'Copy as text' },
+        { id: 'copy-as-svg', label: 'Copy as SVG' },
+        { id: 'copy-as-png', label: 'Copy as PNG' },
+        { id: 'copy-as-css', label: 'Copy as CSS' }
+      ]
+    },
     {
       id: 'copy-properties',
       feature: 'document',
@@ -74,6 +86,9 @@ export const EDIT_MENU: AppMenuGroupSchema = {
       feature: 'document',
       label: 'Select Inverse',
       command: 'selection.selectInverse'
-    }
+    },
+    // Forevector: the layer search, find and replace across the file (forevector/search).
+    { type: 'separator' },
+    { id: 'find', feature: 'document', label: 'Find…', shortcut: 'Mod+F' }
   ]
 }

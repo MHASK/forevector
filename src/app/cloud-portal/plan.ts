@@ -3,6 +3,8 @@ import { computed } from 'vue'
 
 import { CLOUD_BILLING_PAGE_PATHS, type AccountEntitlements } from '@open-pencil/cloud/contract'
 
+import { FOREVECTOR_BILLING } from '@/constants'
+
 import { usePortal } from './context'
 import { usePortalAction, usePortalLoad } from './state'
 
@@ -75,7 +77,8 @@ function postBillingToken(endpoint: string, token: string) {
 /** The services the server this page is served from offers. */
 export function portalPlanServices(): PortalPlanServices {
   const portal = usePortal()
-  const endpoint = portal.discovery.billing?.endpoint
+  // Forevector: billing is off unless this build turns it on.
+  const endpoint = FOREVECTOR_BILLING ? portal.discovery.billing?.endpoint : undefined
   return {
     entitlements: async () => (await portal.api.entitlements()).entitlements,
     openBilling: endpoint

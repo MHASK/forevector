@@ -1,0 +1,11 @@
+{
+  "Set the address of your Tomadora app to open this file.": "Configura la dirección de tu app de Tomadora para abrir este archivo.",
+  "Tomadora can’t use the address “{0}”. Use https, or http for an app on this computer.": "Tomadora no puede usar la dirección «{0}». Usa https, o http para una app en este equipo.",
+  "Open Settings": "Abrir configuración",
+  "Opening Tomadora…": "Abriendo Tomadora…",
+  "Tomadora isn’t answering at {0}. Start it, or change the address in Settings.": "Tomadora no responde en {0}. Inícialo o cambia la dirección en la configuración.",
+  "This file’s editor is closed.": "El editor de este archivo está cerrado.",
+  "Tomadora didn’t answer in time.": "Tomadora no respondió a tiempo.",
+  "Tomadora couldn’t open this file: {0}": "Tomadora no pudo abrir este archivo: {0}",
+  "The file wasn’t saved.": "El archivo no se guardó."
+}

@@ -56,8 +56,9 @@ function outcomeResult(tool: string, outcome: AgentToolOutcome, notOpen: string)
   if (outcome.ok) return designToolResult(outcome.result)
   if (outcome.failure === 'editor_not_open') return errorResult(notOpen)
   if (outcome.failure === 'tool_failed') return errorResult(outcome.message ?? `${tool} failed.`)
+  // Forevector: Tomadora's name in this file's messages and descriptions.
   return errorResult(
-    `The editor did not answer ${tool} in time. Try a smaller change, or check that OpenPencil is still open.`
+    `The editor did not answer ${tool} in time. Try a smaller change, or check that Tomadora is still open.`
   )
 }
 
@@ -90,7 +91,7 @@ export function registerDesignTools(server: McpServer, caller: MCPCaller) {
               params: { documentId },
               body: { name: tool.name, args: toolArgs }
             }),
-            `Design tools run in OpenPencil, in an editor where you have the document open, and none has it open now. Ask the person to open ${documentLink(caller, documentId)} and keep it open, then call again.`
+            `Design tools run in Tomadora, in an editor where you have the document open, and none has it open now. Ask the person to open ${documentLink(caller, documentId)} and keep it open, then call again.`
           )
         )
       }
@@ -102,13 +103,13 @@ export function registerDesignTools(server: McpServer, caller: MCPCaller) {
 const PAIRED_DOCUMENT_TOOLS = [
   {
     name: 'list_documents',
-    description: 'List the documents open in the paired OpenPencil, with their IDs and pages.',
+    description: 'List the documents open in the paired Tomadora, with their IDs and pages.',
     input: v.object({})
   },
   {
     name: 'create_document',
     description:
-      'Open a new empty design, board, or slide deck in the paired OpenPencil and work on it.',
+      'Open a new empty design, board, or slide deck in the paired Tomadora and work on it.',
     input: v.object({
       kind: v.optional(
         v.pipe(
@@ -120,7 +121,7 @@ const PAIRED_DOCUMENT_TOOLS = [
   },
   {
     name: 'activate_document',
-    description: 'Show an open document in the paired OpenPencil, and a page of it when named.',
+    description: 'Show an open document in the paired Tomadora, and a page of it when named.',
     input: v.object({ document_id: v.string(), page_id: v.optional(v.string()) })
   }
 ] satisfies { name: AgentPairingCommand; description: string; input: v.GenericSchema }[]
@@ -138,7 +139,7 @@ export function registerPairedDesignTools(server: McpServer, run: RunPairedTool)
     outcomeResult(
       name,
       await run({ name, args }),
-      'OpenPencil is not open in the browser this connection was made in. Ask the person to open it there, then call again; if they disconnected, connect again.'
+      'Tomadora is not open in the browser this connection was made in. Ask the person to open it there, then call again; if they disconnected, connect again.'
     )
   for (const tool of PAIRED_DOCUMENT_TOOLS) {
     server.registerTool(

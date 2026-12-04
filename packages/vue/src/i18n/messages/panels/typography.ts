@@ -54,5 +54,10 @@ export const typographyPanelMessageDefaults = {
   stylisticSet: params<{ number: string }>('Stylistic set {number}'),
   characterVariants: 'Character variants',
   characterVariant: params<{ number: string }>('Character variant {number}'),
-  otherFeatures: 'Other features'
+  otherFeatures: 'Other features',
+  textSettings: 'Text settings',
+  fontSizePresets: 'Font size presets',
+  letterSpacingPresets: 'Letter spacing presets',
+  addUnderline: 'Add underline',
+  removeDecoration: 'Remove decoration'
 }

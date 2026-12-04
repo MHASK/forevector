@@ -1,3 +1,4 @@
+import { defaultDocument, defaultWindow, useEventListener } from '@vueuse/core'
 import * as v from 'valibot'
 
 import {
@@ -16,11 +17,16 @@ import { randomHex } from '@open-pencil/std/random'
 import { isRecord } from '@open-pencil/std/records'
 import { SECOND_MS } from '@open-pencil/std/timing'
 
-import { endAgentSession, readAgentSession } from '@/app/automation/agents'
+import { readAgentSession, sessionDisconnected, sessionReconnected } from '@/app/automation/agents'
 import { makeFigmaFromStore } from '@/app/automation/bridge/figma-factory'
 import type { AutomationFiles } from '@/app/automation/bridge/file-handlers'
 import { createAutomationCommandHandlers } from '@/app/automation/bridge/handlers'
 import type { EditorStore } from '@/app/editor/active-store'
+import {
+  claimEditorLink,
+  releaseEditorLink,
+  reportEditorLink
+} from '@/app/forevector/automation/editor-link'
 
 /**
  * The connections each MCP session's calls came over, across bridges: restarting MCP opens a new
@@ -55,6 +61,8 @@ export function connectAutomation(
   let reconnectTimer: ReturnType<typeof setTimeout> | undefined
   let intentionalDisconnect = false
   let stopWaitingForFocus: (() => void) | null = null
+  // Forevector: what Settings shows of this window's link to the server (`editor-link`).
+  const bridge = {}
 
   const { handleRequest: handleAutomationRequest } = createAutomationCommandHandlers(
     makeFigmaFromStore,
@@ -84,6 +92,7 @@ export function connectAutomation(
     socket.onopen = () => {
       console.debug('[Automation] WebSocket connected to MCP server')
       socket.send(JSON.stringify({ type: 'register', token } satisfies AutomationMessage))
+      reportEditorLink(bridge, 'registered')
     }
 
     socket.onmessage = async (event) => {
@@ -111,6 +120,8 @@ export function connectAutomation(
           const sockets = sessionSockets.get(session.session) ?? new Set<WebSocket>()
           sockets.add(socket)
           sessionSockets.set(session.session, sockets)
+          // Forevector: back within its grace, its agents carry on as they were.
+          sessionReconnected(session.session)
         }
         const controller = new AbortController()
         const call = { controller, socket }
@@ -148,19 +159,26 @@ export function connectAutomation(
           call.controller.abort(new Error('The MCP connection closed before the call finished'))
         }
       }
-      // Sessions that reached the app only over this connection cannot any more, so their agents
-      // leave; ones that also came another way, such as over a newer connection, stay.
+      // Sessions that reached the app only over this connection cannot any more; ones that also
+      // came another way, such as over a newer connection, stay. Forevector: theirs wait out a
+      // grace period rather than leave at once, as this window may take the server back, and
+      // only the session's own end (`agent_session_closed`) ends it.
       for (const [id, sockets] of sessionSockets) {
         if (!sockets.delete(socket) || sockets.size > 0) continue
         sessionSockets.delete(id)
-        endAgentSession(id)
+        sessionDisconnected(id)
       }
-      if (intentionalDisconnect || event.code === 1000) return
+      if (intentionalDisconnect || event.code === 1000) {
+        reportEditorLink(bridge, intentionalDisconnect ? 'off' : 'connecting')
+        return
+      }
       // Forevector: a newer editor took the server; take it back only once this one is in use again.
       if (event.code === AUTOMATION_SUPERSEDED_CLOSE_CODE) {
+        reportEditorLink(bridge, 'taken')
         reconnectWhenFocused()
         return
       }
+      reportEditorLink(bridge, 'connecting')
       console.warn('[Automation] WebSocket closed:', `code=${event.code} reason=${event.reason}`)
       scheduleReconnect()
     }
@@ -196,14 +214,49 @@ export function connectAutomation(
     reconnectTimer = setTimeout(connect, RECONNECT_DELAY_MS)
   }
 
+  /**
+   * Forevector: registers again at once, as Settings' "Connect this window" asks: on the open
+   * socket, or on a new one when the last closed, without waiting for the reconnect delay.
+   */
+  function registerNow() {
+    if (intentionalDisconnect) return
+    stopWaitingForFocus?.()
+    clearTimeout(reconnectTimer)
+    if (ws?.readyState === WebSocket.OPEN) {
+      ws.send(JSON.stringify({ type: 'register', token } satisfies AutomationMessage))
+      reportEditorLink(bridge, 'registered')
+    } else if (!ws) {
+      connect()
+    }
+  }
+
+  /**
+   * Forevector: coming back to the window connects at once when the server went away meanwhile,
+   * as after it restarted, rather than on the next retry; a window another editor took over is
+   * `reconnectWhenFocused`'s.
+   */
+  function onWindowBack() {
+    if (defaultDocument?.visibilityState !== 'visible' || ws || stopWaitingForFocus) return
+    if (intentionalDisconnect) return
+    clearTimeout(reconnectTimer)
+    connect()
+  }
+  const stopWatchingWindow = [
+    useEventListener(defaultWindow, 'focus', onWindowBack),
+    useEventListener(defaultDocument, 'visibilitychange', onWindowBack)
+  ]
+
   function disconnect() {
     intentionalDisconnect = true
     stopWaitingForFocus?.()
     clearTimeout(reconnectTimer)
+    for (const stop of stopWatchingWindow) stop()
     ws?.close()
     ws = null
+    releaseEditorLink(bridge)
   }
 
+  claimEditorLink(bridge, registerNow)
   connect()
   return { disconnect, token }
 }

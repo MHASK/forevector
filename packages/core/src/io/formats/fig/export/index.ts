@@ -23,6 +23,7 @@ import { fractionalPosition } from '@open-pencil/scene-graph/order-keys'
 import type { GUID } from '@open-pencil/scene-graph/primitives'
 import { appendAll } from '@open-pencil/std/arrays'
 
+import { sharedStyleNodesInOrder } from '#core/editor/styles/order'
 import { figCompressionLevel } from '#core/io/formats/fig/compression'
 import { cloneSceneGraphForFigExport } from '#core/kiwi/fig/parse/transfer'
 import { figArchive } from '#core/kiwi/fig/session/archive/access'
@@ -73,7 +74,11 @@ function appendInternalResources(context: InternalResourceContext): void {
   const { graph, internalCanvasGuid, nodeChanges } = context
   if (!internalCanvasGuid) return
   const written = countCanvasChildren(nodeChanges, internalCanvasGuid)
-  const sharedStyleNodes = [...graph.nodes.values()].filter((node) => node.sharedStyleType !== null)
+  // Forevector: styles go out in the Local styles list's order, their place on the internal page.
+  const listed = new Map(sharedStyleNodesInOrder(graph).map((node, index) => [node.id, index]))
+  const sharedStyleNodes = [...graph.nodes.values()]
+    .filter((node) => node.sharedStyleType !== null)
+    .sort((a, b) => (listed.get(a.id) ?? listed.size) - (listed.get(b.id) ?? listed.size))
   assignSharedStyleGuids(
     sharedStyleNodes,
     context.localIdCounter,

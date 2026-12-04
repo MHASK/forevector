@@ -13,3 +13,13 @@ export function aiIconCollection() {
   // Titles would add tooltips and duplicate the accessible name of the label beside the logo.
   return FileSystemIconLoader(icons, (svg) => svg.replace(/<title>.*?<\/title>/, ''))
 }
+
+/**
+ * Forevector: Tomadora's own glyphs, used as `<icon-fv-stage-in-progress />` or
+ * `~icons/fv/stage-in-progress`: Aura's In progress and In review stage marks, which Lucide has no
+ * match for (aura-shell `components/ui/workspace-preview-card.tsx`, `WorkspaceStageIcon`). They draw
+ * with `currentColor` on a 16px grid, one file each in `src/assets/icons/fv`.
+ */
+export function fvIconCollection() {
+  return FileSystemIconLoader(fileURLToPath(new URL('../src/assets/icons/fv', import.meta.url)))
+}

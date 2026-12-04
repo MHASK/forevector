@@ -1,5 +1,5 @@
 import { Chat } from '@ai-sdk/vue'
-import type { ChatTransport, FinishReason, UIMessage } from 'ai'
+import type { ChatTransport, FinishReason, ToolSet, UIMessage } from 'ai'
 import type { ComputedRef, Ref } from 'vue'
 import { ref } from 'vue'
 
@@ -63,7 +63,56 @@ type ChatSessionOptions = {
   providerID: Ref<AIProviderID>
   credentialsReady: Promise<void>
   getActiveEditorStore: () => EditorStore
+  /** Forevector: the chat's tools and prompt, as a chat instance sets them (`instance.ts`). */
+  toolset?: ChatToolset
+  /**
+   * Forevector: whether the person has a message waiting to go in mid-turn; the editor chat's
+   * queue unless its instance has its own.
+   */
+  yieldWhen?: () => boolean
+  /** Forevector: whether a reply that ends notifies; an agent run notifies for itself. */
+  notifyReplies?: boolean
+  /**
+   * Forevector: the chat's lane in its document, so its replies run beside other chats' there
+   * (`reply/run.ts`); the editor chat's when left out. `laneTask` names the task its agent
+   * says it works on.
+   */
+  lane?: string
+  laneTask?: () => string | undefined
 }
+
+/**
+ * Forevector: what a chat instance's built-in chat offers the model. The editor chat offers the
+ * design tools on the document in front; Home's chat offers the work tools instead, and an agent
+ * run both.
+ */
+export interface ChatToolset {
+  /** Whether the chat offers the design tools on its editor's document. */
+  designTools: boolean
+  /** Further tools, made for the chat's editor. */
+  extra?: (store: EditorStore) => ToolSet
+  /** The prompt the chat starts from; the Design prompt when left out. */
+  instructions?: () => string | Promise<string>
+}
+
+/**
+ * Forevector: what a chat's transport is built with, handed to a test's stand-in transport, so a
+ * scripted model can answer Home's chat and agent runs with their own tools as well as the
+ * editor's.
+ */
+export interface ChatTransportContext {
+  store: EditorStore
+  designTools: boolean
+  extraTools?: ToolSet
+  instructions?: string
+  /** The chat's lane in its document (`reply/run.ts`), for a stand-in built on the tool loop. */
+  lane?: string
+  laneTask?: string
+  /** Whether a steer waits, so a stand-in's turn ends as the tool loop's does. */
+  yieldWhen?: () => boolean
+}
+
+export type ChatTransportFactory = (context: ChatTransportContext) => ChatTransport<UIMessage>
 
 /** The effort and modes of the profile a chat's agent session starts from. */
 export interface AgentChoicesLink {
@@ -79,7 +128,9 @@ export async function createACPTransport(
   agentSession?: AgentSessionLink,
   onAgentError?: (error: unknown) => void,
   model?: string,
-  choices?: AgentChoicesLink
+  choices?: AgentChoicesLink,
+  // Forevector: the chat's lane in its document (`reply/run.ts`).
+  lane?: string
 ) {
   const agentDef = acpAgentFor(providerID)
   if (!agentDef) throw new Error(`Unknown ACP agent: ${providerID}`)
@@ -120,7 +171,8 @@ export async function createACPTransport(
     // Approving a plan can move the agent off Plan mode; the chat follows while it runs that profile.
     onAgentChoices: (moved) => {
       if (choices && designModelProfile.value?.id === choices.profileId) chooseAgentOptions(moved)
-    }
+    },
+    lane
   })
 }
 
@@ -132,9 +184,10 @@ async function settleEndedReply(
   chat: Chat<UIMessage>,
   store: EditorStore,
   messageId: string,
-  stopped: boolean
+  stopped: boolean,
+  lane?: string
 ): Promise<void> {
-  const run = currentRun(store)
+  const run = currentRun(store, lane)
   await run.settled()
   updateMessage(chat, messageId, (message) =>
     settleMessage(message, { stopped, changed: (toolCallId) => run.changedCalls.has(toolCallId) })
@@ -152,7 +205,12 @@ export function createChatSessionManager({
   isHarnessProvider,
   providerID,
   credentialsReady,
-  getActiveEditorStore
+  getActiveEditorStore,
+  toolset,
+  yieldWhen = hasSteeringMessage,
+  notifyReplies = true,
+  lane,
+  laneTask
 }: ChatSessionOptions) {
   const failure = ref<AIChatFailure | null>(null)
   // Bumped by anything that changes the transport; a chat keeps the revision it was built from.
@@ -163,7 +221,7 @@ export function createChatSessionManager({
   let chat: Chat<UIMessage> | null = null
   let acpTransportInstance: { destroy(): Promise<void> } | null = null
   let harnessTransportInstance: Pick<HarnessChatTransport, 'stop' | 'compact'> | null = null
-  let overrideTransport: (() => ChatTransport<UIMessage>) | null = null
+  let overrideTransport: ChatTransportFactory | null = null
   let activeProviderError: unknown = null
   const runRecorder = createRunRecorder(createTraceStore())
 
@@ -259,7 +317,8 @@ export function createChatSessionManager({
               const same = profile?.id === profileId && profileModelID(profile) === profileModel
               return same ? chatAgentChoices.value : {}
             }
-          }
+          },
+      lane
     )
     acpTransportInstance = transport
     return transport
@@ -288,7 +347,8 @@ export function createChatSessionManager({
           }),
           permissionMode: runtime.role.profile.harnessPermissionMode ?? 'allow-edits'
         },
-        instructions: systemPrompt(),
+        // Forevector: an instance's own prompt, as Home's.
+        instructions: (await toolset?.instructions?.()) ?? systemPrompt(),
         mcpServers: await buildPiMCPServers(),
         skills: await harnessSkills()
       },
@@ -301,7 +361,17 @@ export function createChatSessionManager({
   }
 
   async function createTransport(store: EditorStore, diagnosticContext: AIDiagnosticContext) {
-    if (overrideTransport) return overrideTransport()
+    if (overrideTransport) {
+      return overrideTransport({
+        store,
+        designTools: toolset?.designTools ?? true,
+        extraTools: toolset?.extra?.(store),
+        instructions: await toolset?.instructions?.(),
+        lane,
+        laneTask: laneTask?.(),
+        yieldWhen
+      })
+    }
 
     await destroyAgentTransports()
 
@@ -324,7 +394,17 @@ export function createChatSessionManager({
       onError: captureProviderError,
       diagnosticContext,
       recorder: runRecorder,
-      yieldWhen: hasSteeringMessage
+      yieldWhen,
+      // Forevector: an instance's own tools and prompt, and its lane in the document.
+      designTools: toolset?.designTools,
+      // Forevector: the person's own MCP servers' tools too (`integrations/mcp/tools.ts`).
+      extraTools: {
+        ...(await (await import('@/app/integrations/mcp/tools')).userMCPTools()),
+        ...toolset?.extra?.(store)
+      },
+      instructions: await toolset?.instructions?.(),
+      lane,
+      laneTask: laneTask?.()
     })
   }
 
@@ -405,10 +485,10 @@ export function createChatSessionManager({
           // The reply is over, however it ended; its agent rests instead of waiting it out.
           restAgentsOnFinish?.()
           if (event.isAbort || event.isDisconnect || event.isError) {
-            void settleEndedReply(created, store, event.message.id, event.isAbort)
+            void settleEndedReply(created, store, event.message.id, event.isAbort, lane)
           }
           // A reply stopped by the person, or cut off with its connection, ends unannounced.
-          if (!event.isAbort && !event.isDisconnect)
+          if (notifyReplies && !event.isAbort && !event.isDisconnect)
             void notifyReplyEnded(
               store,
               providerName(chatProviderID),
@@ -432,7 +512,7 @@ export function createChatSessionManager({
     chatTransportRevision = transportRevision
   }
 
-  function setOverrideTransport(factory: (() => ChatTransport<UIMessage>) | null) {
+  function setOverrideTransport(factory: ChatTransportFactory | null) {
     overrideTransport = factory
     markTransportDirty()
   }

@@ -141,6 +141,19 @@ export interface StarTable {
   createdAt: TimestampColumn
 }
 
+/** Forevector: the server's text copy of a project's work space; see migration 031. */
+export interface ProjectSpaceTable {
+  projectId: string
+  /** The space's merged Yjs state, as one V2 update. */
+  state: Uint8Array
+  bytes: number
+  /** Starts at 0; a compacted space starts a new epoch. */
+  epoch: Generated<number>
+  /** Who wrote it last. */
+  updatedBy: string | null
+  updatedAt: TimestampColumn
+}
+
 /** Forevector's tables, which `CloudDatabase` takes in beside Cloud's own. */
 export interface TeamTables {
   team: TeamTable
@@ -157,6 +170,7 @@ export interface TeamTables {
   workspaceInviteLink: WorkspaceInviteLinkTable
   workspaceAuditEvent: WorkspaceAuditEventTable
   star: StarTable
+  projectSpace: ProjectSpaceTable
 }
 
 /**

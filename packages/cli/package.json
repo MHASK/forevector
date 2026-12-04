@@ -8,6 +8,7 @@
     "#cli-tests/*": "./tests/*.ts"
   },
   "bin": {
+    "tomadora": "./bin/tomadora.js",
     "openpencil": "./bin/openpencil.js"
   },
   "exports": {

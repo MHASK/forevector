@@ -42,7 +42,7 @@ export const mentioned: CommentThread = {
       id: 'r_4',
       author: 'Ben Ortiz',
       authorColor: blue,
-      text: '[@Dana Scully](openpencil://person/acc-dana) done, the total is 20px now.',
+      text: '[@Dana Scully](tomadora://person/acc-dana) done, the total is 20px now.',
       createdAt: ago(1)
     }
   ]

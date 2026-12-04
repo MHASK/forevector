@@ -1,6 +1,7 @@
 import { computed, ref, toValue } from 'vue'
 
 import { colorToHexRaw, okhclToRGBA, parseColor } from '@open-pencil/scene-graph/color'
+import type { OkHCLColor } from '@open-pencil/scene-graph/color'
 import type { Color } from '@open-pencil/scene-graph/primitives'
 
 import {
@@ -39,7 +40,8 @@ export const BUILT_IN_COLOR_FORMATS = ['hex', 'rgb', 'hsl', 'hsb', 'okhcl'] as c
  * requiring an editor context.
  */
 export function useColorModel(options: UseColorModelOptions) {
-  const localFormat = ref<ColorFieldFormat>(options.defaultFormat ?? 'rgb')
+  // Forevector: hex by default, as the measured picker and Figma's.
+  const localFormat = ref<ColorFieldFormat>(options.defaultFormat ?? 'hex')
   const color = computed(() => toValue(options.color))
   const sourceOkHCL = computed(() => toValue(options.okhcl))
   // The profiles provided for the calling component: OkHCL values are read and made in the stored
@@ -99,7 +101,14 @@ export function useColorModel(options: UseColorModelOptions) {
   }
 
   function updateOkHCLChannel(channel: OkHCLChannel, channelValue: number) {
-    const patch = normalizeOkHCLPatch(channel, channelValue)
+    return updateOkHCL(normalizeOkHCLPatch(channel, channelValue))
+  }
+
+  /**
+   * Forevector: changes several OkHCL channels as one edit, such as a hue change that also moves
+   * lightness or chroma to stay inside the profile.
+   */
+  function updateOkHCL(patch: Partial<OkHCLColor>) {
     if (!okhclPatchChangesColor(value.value.okhcl, patch)) return value.value.okhcl
 
     if (options.onUpdateOkHCL) {
@@ -134,6 +143,7 @@ export function useColorModel(options: UseColorModelOptions) {
     updateRGBChannel,
     updateHSLChannel,
     updateHSBChannel,
-    updateOkHCLChannel
+    updateOkHCLChannel,
+    updateOkHCL
   }
 }

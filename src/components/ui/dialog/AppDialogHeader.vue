@@ -29,8 +29,8 @@ const closeName = computed(() => closeLabel ?? common.value.close)
 </script>
 
 <!--
-  Forevector: Figma's header is one 40px row, the title and the close button; a description
-  reads as the body's first paragraph under it rather than a second line in the header.
+  Forevector: Aura's dialog header (`.ui-dialog-header`): a column, the title then the description
+  6 under it. The close button sits in the card's corner (`.ui-dialog-close`), out of the flow.
 -->
 <template>
   <header data-slot="dialog-header" :class="cls.header">
@@ -42,19 +42,19 @@ const closeName = computed(() => closeLabel ?? common.value.close)
       >
         <slot name="title">{{ heading }}</slot>
       </DialogTitle>
+      <slot name="actions" />
     </div>
-    <slot name="actions" />
+    <DialogDescription
+      v-if="description || $slots.description"
+      data-slot="dialog-description"
+      :class="cls.description"
+    >
+      <slot name="description">{{ description }}</slot>
+    </DialogDescription>
     <DialogClose v-if="showClose" as-child>
       <button type="button" data-slot="dialog-close" :class="cls.close" :aria-label="closeName">
         <slot name="close-icon"><icon-lucide-x class="size-4" /></slot>
       </button>
     </DialogClose>
   </header>
-  <DialogDescription
-    v-if="description || $slots.description"
-    data-slot="dialog-description"
-    :class="cls.description"
-  >
-    <slot name="description">{{ description }}</slot>
-  </DialogDescription>
 </template>

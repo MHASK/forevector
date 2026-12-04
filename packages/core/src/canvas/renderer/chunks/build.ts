@@ -6,6 +6,8 @@ import { isVisibleMask } from '@open-pencil/scene-graph/masks'
 import type { Mat3 } from '@open-pencil/scene-graph/matrix'
 import Matrix from '@open-pencil/scene-graph/matrix'
 import { clipsChildren } from '@open-pencil/scene-graph/node-defaults'
+import { hasDrawnLayerFilter } from '@open-pencil/scene-graph/paints'
+import { hasDrawnShaderEffect } from '@open-pencil/scene-graph/shaders'
 
 import {
   backdropReach,
@@ -83,7 +85,11 @@ export function nodeRequiresAtomicChunk(graph: SceneGraph, node: SceneNode): boo
           // only what they cover together.
           effect.type === 'TEXTURE' ||
           effect.type === 'NOISE')
-    )
+    ) ||
+    // Forevector: CSS-style filters and shader effects run on what the layer and its children
+    // draw together.
+    hasDrawnLayerFilter(node.filters) ||
+    hasDrawnShaderEffect(node.effects)
   const hasMasks = node.childIds.some((childId) => {
     const child = graph.getNode(childId)
     return child !== undefined && isVisibleMask(child)

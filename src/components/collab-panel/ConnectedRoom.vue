@@ -1,76 +1,25 @@
 <script setup lang="ts">
 import { tv } from 'tailwind-variants'
-import { computed } from 'vue'
-
-import { selectTarget } from '@open-pencil/vue/shared/dom-events'
 
 import { useCollabPanelContext } from '@/components/collab-panel/context'
-import { roomStatusText } from '@/components/collab-room/statusText'
 import { useRoomActions } from '@/components/collab-room/useRoomActions'
-import AppButton from '@/components/ui/button/AppButton.vue'
-import AppCopyButton from '@/components/ui/button/AppCopyButton.vue'
-import AppInput from '@/components/ui/input/AppInput.vue'
-import roomStatusTheme from '@/theme/collaboration/room-status'
-
-const roomStatus = tv(roomStatusTheme)
+import RoomLinkAccess from '@/components/forevector/share/RoomLinkAccess.vue'
+import RoomAgentSession from '@/components/forevector/teammates/RoomAgentSession.vue'
+import sharePopoverTheme from '@/theme/forevector/share-popover'
 
 const collab = useCollabPanelContext()
 const room = useRoomActions()
-const ui = roomStatus()
-
-const statusText = computed(() =>
-  roomStatusText(collab.messages, collab.state.status ?? 'connecting', collab.state.peers.length)
-)
+const ui = tv(sharePopoverTheme)()
 </script>
 
 <template>
-  <p :class="ui.root()" :data-status="collab.state.status" data-test-id="collab-room-status">
-    <span :class="ui.dot()" aria-hidden="true" />
-    {{ statusText }}
-  </p>
+  <!-- Forevector: the measured Share frame, the access field over Copy link and a footnote line,
+       which holds the desktop handoff and Leave room. Your name is set in Settings. -->
+  <RoomLinkAccess :room-id="collab.state.roomId" />
 
-  <div class="mb-1.5 text-xs font-medium text-surface">{{ collab.messages.roomLink }}</div>
-  <div class="mb-3 flex items-center gap-1.5">
-    <AppInput
-      :model-value="collab.shareURL"
-      readonly
-      :aria-label="collab.messages.roomLink"
-      data-test-id="collab-room-link"
-      class="min-w-0 flex-1"
-      @focus="selectTarget($event)"
-    />
-    <AppCopyButton
-      :value="collab.shareURL"
-      :label="collab.messages.copyLink"
-      :copied-label="collab.messages.linkCopied"
-      color="primary"
-      variant="solid"
-      data-test-id="collab-copy-link"
-    />
-  </div>
-
-  <label for="collab-room-name-input" class="mb-1 block text-xs text-muted">
-    {{ collab.messages.yourName }}
-  </label>
-  <AppInput
-    id="collab-room-name-input"
-    v-model="collab.nameDraft"
-    data-test-id="collab-name-input"
-    :placeholder="collab.state.localName"
-    @enter="collab.saveName"
-    @change="collab.saveName"
-  />
-
-  <div class="mt-3 flex items-center justify-between gap-2 border-t border-border pt-3">
-    <p
-      v-if="room.desktopLink.value"
-      class="flex shrink-0 items-center gap-1.5 text-2xs whitespace-nowrap text-muted"
-    >
-      <a
-        :href="room.desktopLink.value"
-        class="text-primary underline-offset-2 hover:underline focus-visible:underline focus-visible:outline-none"
-        data-test-id="collab-open-desktop"
-      >
+  <p :class="ui.footnote()">
+    <template v-if="room.desktopLink.value">
+      <a :href="room.desktopLink.value" :class="ui.action()" data-test-id="collab-open-desktop">
         {{ collab.messages.openInDesktopApp }}
       </a>
       <template v-if="room.downloadURL.value">
@@ -79,21 +28,23 @@ const statusText = computed(() =>
           :href="room.downloadURL.value"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-primary underline-offset-2 hover:underline focus-visible:underline focus-visible:outline-none"
+          :class="ui.action()"
           data-test-id="collab-download-desktop"
         >
           {{ collab.messages.downloadDesktopApp }}
         </a>
       </template>
-    </p>
-    <span v-else />
-    <AppButton
-      color="neutral"
-      variant="ghost"
+    </template>
+    <button
+      type="button"
+      :class="[ui.action(), 'ms-auto']"
       data-test-id="collab-leave"
       @click="collab.disconnect"
     >
       {{ collab.messages.leaveRoom }}
-    </AppButton>
-  </div>
+    </button>
+  </p>
+
+  <!-- Forevector: an agent session shared with the room, which everyone reads and prompts. -->
+  <RoomAgentSession />
 </template>

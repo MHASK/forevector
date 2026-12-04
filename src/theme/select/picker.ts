@@ -1,7 +1,6 @@
 import { panelFieldBase } from '@open-pencil/theme'
 
-import { motionStyles } from '../motion/styles'
-import { floatingSurface } from '../overlay'
+import { floatingMotion, floatingSurface } from '../overlay'
 
 /** Choices per row in the grid and gallery layouts; keyboard navigation moves this many for a row. */
 export const APP_PICKER_COLUMNS = { grid: 8, gallery: 3 } as const
@@ -12,7 +11,7 @@ const appPickerTheme = {
     content: [
       'z-[100] flex max-h-96 w-64 max-w-[calc(100vw-1rem)] flex-col overflow-hidden',
       floatingSurface,
-      motionStyles.floating
+      floatingMotion
     ],
     // The title and close button line up with the panel's section headers and the search field.
     header: 'flex h-9 shrink-0 items-center gap-1.5 border-b border-border pe-2 ps-3',

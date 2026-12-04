@@ -11,6 +11,7 @@ import {
 
 import {
   currentRun,
+  EDITOR_RUN_LANE,
   markRunWork,
   runBaseline,
   runPageId,
@@ -20,6 +21,7 @@ import {
 import { makeFigmaFromStore } from '@/app/automation/bridge/figma-factory'
 import { recordToolCompleted, type AIDiagnosticContext } from '@/app/diagnostics/events/ai'
 import type { EditorStore } from '@/app/editor/active-store'
+import { runInLane } from '@/app/forevector/work/agent/lanes'
 import { useLibraryService } from '@/app/libraries'
 
 import { aiToolDefinitions } from './catalog'
@@ -49,7 +51,9 @@ function withUndoNote(result: unknown, note: string): unknown {
 export function createAITools(
   store: EditorStore,
   diagnosticContext?: AIDiagnosticContext,
-  encodeModelImage?: AIAdapterOptions['encodeModelImage']
+  encodeModelImage?: AIAdapterOptions['encodeModelImage'],
+  // Forevector: the chat's lane in the document, its own run beside other chats' (`reply/run.ts`).
+  lane = EDITOR_RUN_LANE
 ) {
   const libraryService = useLibraryService()
   libraryService.bindEditor(store)
@@ -59,30 +63,33 @@ export function createAITools(
     aiToolDefinitions,
     {
       getFigma: () => {
-        const figma = makeFigmaFromStore(store, runPageId(store))
+        // Forevector: the agent pages, selects, and scrolls in the run's own view, never the person's.
+        const figma = makeFigmaFromStore(
+          store,
+          runPageId(store, lane),
+          undefined,
+          currentRun(store, lane).view
+        )
         figma.changeBaseline = (pageId) => {
-          const baseline = runBaseline(store, pageId)
+          const baseline = runBaseline(store, pageId, lane)
           return baseline ? graphFromPageSnapshot(store.graph, baseline) : null
         }
         return figma
       },
-      executeTool: async (def, figma, args, { toolCallId }) =>
-        withUndoNote(
-          // The call belongs to the reply that made it, even if a later one starts meanwhile.
-          await runEditorTool({
-            store,
-            figma,
-            def,
-            args,
-            reply: { run: currentRun(store), toolCallId }
-          }),
-          takeRunUndoNote(store)
-        ),
+      executeTool: async (def, figma, args, { toolCallId }) => {
+        // The call belongs to the reply that made it, even if a later one starts meanwhile.
+        const run = currentRun(store, lane)
+        // Forevector: a task run's edit keeps out of frames other agents hold (`agent/lanes.ts`).
+        const result = await runInLane(store, lane, def.name, args, (allowed) =>
+          runEditorTool({ store, figma, def, args: allowed, reply: { run, toolCallId } })
+        )
+        return withUndoNote(result, takeRunUndoNote(store, currentRun(store, lane)))
+      },
       onAfterExecute: (def) => {
         if (def.mutates && !isAtomicTool(def)) store.requestRender()
       },
       onFlashNodes: (nodeIds) => {
-        markRunWork(store, nodeIds)
+        markRunWork(store, nodeIds, lane)
         store.renderer?.aiClearActive()
         if (nodeIds.length > 0) {
           store.aiFlashDone(nodeIds)
@@ -100,7 +107,7 @@ export function createAITools(
           entry.cause
         )
       },
-      getStepBudget: () => stepBudget(store),
+      getStepBudget: () => stepBudget(store, lane),
       encodeModelImage
     },
     { tool }

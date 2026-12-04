@@ -33,7 +33,7 @@ import {
   shadowTokenValue,
   typographyValue
 } from '#core/io/formats/design-tokens/styles'
-import { OPENPENCIL_EXTENSION } from '#core/io/formats/design-tokens/types'
+import { ownExtension } from '#core/io/formats/design-tokens/types'
 
 import type { AliasTarget, ImportSkip, ResolvedReference } from './'
 
@@ -130,7 +130,8 @@ const pixels = (value: unknown) =>
  * the edit wins over the exact fields.
  */
 function ownText(token: ReadToken) {
-  const own = v.safeParse(ownTextSchema, token.extensions[OPENPENCIL_EXTENSION])
+  // Forevector: our own key or upstream's (`ownExtension`).
+  const own = v.safeParse(ownTextSchema, ownExtension(token.extensions))
   if (!own.success) return null
   const { text, bindings = {} } = own.output
   return { ...own.output, current: isEqual(token.value, typographyValue(text, bindings)) }
@@ -326,7 +327,7 @@ function effectStyle(
   alias: Alias,
   profile: ColorProfile
 ): Pick<PlannedStyle, 'fields' | 'bindings'> | null {
-  const parsed = v.safeParse(ownEffectsSchema, token.extensions[OPENPENCIL_EXTENSION])
+  const parsed = v.safeParse(ownEffectsSchema, ownExtension(token.extensions))
   const own = parsed.success ? parsed.output : null
   const ownBindings = own?.bindings ?? {}
   // Extension effects that do not read fall back to the token's own shadows.

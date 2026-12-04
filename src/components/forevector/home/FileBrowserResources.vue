@@ -6,6 +6,7 @@ import IconFrame from '~icons/lucide/frame'
 import IconPenTool from '~icons/lucide/pen-tool'
 
 import { useMessages } from '@open-pencil/vue/i18n'
+import { vTestId } from '@open-pencil/vue/testing'
 
 import { listWorkspaceLibraries, useHomeCloud } from '@/app/cloud/integration'
 import { useEditedTime } from '@/app/forevector/edited'
@@ -118,6 +119,7 @@ const templates = computed(() =>
       <DocumentEntry
         v-for="template in templates"
         :key="template.id"
+        :owner="null"
         :view="view"
         :name="template.name"
         :icon="template.icon"

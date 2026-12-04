@@ -1,0 +1,27 @@
+{
+  "exportSettings": "Настройки экспорта",
+  "suffix": "Суффикс",
+  "suffixPlaceholder": "Нет",
+  "outlineText": "Текст в кривые",
+  "includeId": "Добавить атрибут id",
+  "simplifyStroke": "Упростить обводку",
+  "includeBounds": "Учитывать габаритную рамку",
+  "dialogTitle": "Экспорт",
+  "dialogDescription": "Слои с настройками экспорта на всех страницах.",
+  "selectAll": "Выбрать все",
+  "layers": "Слои для экспорта",
+  "noLayers": "Ничего не настроено для экспорта",
+  "noLayersHint": "Добавьте экспорт слою на панели «Дизайн», и он появится здесь.",
+  "fileCount": {
+    "one": "{count} файл",
+    "few": "{count} файла",
+    "many": "{count} файлов"
+  },
+  "exportFiles": {
+    "one": "Экспортировать {count} файл",
+    "few": "Экспортировать {count} файла",
+    "many": "Экспортировать {count} файлов"
+  },
+  "exporting": "Экспорт…",
+  "exportFailed": "Экспорт не завершился. {message}"
+}

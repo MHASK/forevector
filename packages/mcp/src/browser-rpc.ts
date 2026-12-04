@@ -17,13 +17,33 @@ import type { MCPAccess } from '#mcp/auth'
 import type { RPCJSONObject } from '#mcp/json'
 import type { PendingRequest } from '#mcp/rpc-types'
 import { scopeRPC, type MCPToolScope } from '#mcp/tool/scope'
-import { APP_RPC_DEADLINE_MS, APP_WAIT_DEADLINE_MS } from '#mcp/transport/deadlines'
+import {
+  APP_RPC_DEADLINE_MS,
+  APP_WAIT_DEADLINE_MS,
+  SLOW_APP_RPC_DEADLINE_MS,
+  isSlowRPC
+} from '#mcp/transport/deadlines'
 
 const RPC_TIMEOUT = APP_RPC_DEADLINE_MS
 const APP_WAIT_TIMEOUT = APP_WAIT_DEADLINE_MS
 
-const APP_NOT_CONNECTED_MESSAGE =
-  'Tomadora app is not connected. STOP and tell the user: "The Tomadora desktop app is not running, no document is open, or the desktop app is connected to a different MCP server. Please start Tomadora, open a document, and try again." Do NOT attempt to start the app yourself or retry automatically.'
+/**
+ * Forevector: why a call cannot reach the app, as far as this server knows: no editor ever
+ * registered here (the app is not running, or runs another server), or the one that did left, as
+ * a reload or a closed window leaves. The app's documents have nothing to do with it: Home answers
+ * calls such as `list_documents` with no document open.
+ */
+function appNotConnectedMessage(editorLeftAt: number | null): string {
+  const situation =
+    editorLeftAt === null
+      ? 'No Tomadora editor has connected to this MCP server: the app is not running, or it runs a different MCP server.'
+      : `The Tomadora editor disconnected from this MCP server ${Math.round((Date.now() - editorLeftAt) / 1000)} s ago and has not come back: the app was closed or reloaded, or its window lost the connection.`
+  return (
+    `Tomadora app is not connected. ${situation} STOP and tell the user: "${situation} ` +
+    'Please open Tomadora (restarting the MCP server in Settings > AI > MCP if it is open), then ask me again." ' +
+    'Do NOT attempt to start the app yourself or retry automatically.'
+  )
+}
 
 type BrowserRPCBridgeOptions = {
   /** Who may register as the app (`app`) and send it requests over the socket (`rpc`). */
@@ -31,13 +51,18 @@ type BrowserRPCBridgeOptions = {
   /** What callers can reach in the app; see `MCPToolScope`. Defaults to the whole document. */
   scope?: MCPToolScope
   onConnectionChange: () => void
-  /** How long an RPC waits for the app to register before failing with APP_NOT_CONNECTED. Defaults to 10 s. */
+  /** How long an RPC waits for the app to register before failing as not connected (`appNotConnectedMessage`). Defaults to 10 s. */
   appWaitTimeoutMs?: number
   /**
    * How long an RPC waits for the app's answer. On timeout the app is told to cancel the call, so
    * a call still waiting for its turn never runs. Defaults to 20 s.
    */
   rpcTimeoutMs?: number
+  /**
+   * Forevector: the same for a call that waits on a slow outside step, such as `generate_image`
+   * (`isSlowRPC`). Defaults to 120 s.
+   */
+  slowRPCTimeoutMs?: number
 }
 
 type ConnectionListener = (connected: boolean) => void
@@ -95,7 +120,8 @@ export function createBrowserRPCBridge({
   scope = 'document',
   onConnectionChange,
   appWaitTimeoutMs = APP_WAIT_TIMEOUT,
-  rpcTimeoutMs = RPC_TIMEOUT
+  rpcTimeoutMs = RPC_TIMEOUT,
+  slowRPCTimeoutMs = SLOW_APP_RPC_DEADLINE_MS
 }: BrowserRPCBridgeOptions) {
   const pending = new Map<string, PendingRequest>()
   const clients = new Set<WebSocket>()
@@ -108,6 +134,8 @@ export function createBrowserRPCBridge({
   let browserWs: WebSocket | null = null
   let browserRegistered = false
   let bridgeClosed = false
+  /** When the registered editor left, or null while none ever registered or one is registered. */
+  let editorLeftAt: number | null = null
 
   function isConnected(): boolean {
     return Boolean(browserWs && browserRegistered)
@@ -147,7 +175,7 @@ export function createBrowserRPCBridge({
 
       const timer = setTimeout(() => {
         if (waiter) connectionWaiters.delete(waiter)
-        reject(new Error(APP_NOT_CONNECTED_MESSAGE))
+        reject(new Error(appNotConnectedMessage(editorLeftAt)))
       }, appWaitTimeoutMs)
 
       waiter = {
@@ -206,17 +234,19 @@ export function createBrowserRPCBridge({
       const doSend = () => {
         const ws = browserWs
         if (!ws || ws.readyState !== ws.OPEN || !browserRegistered) {
-          reject(new Error(APP_NOT_CONNECTED_MESSAGE))
+          reject(new Error(appNotConnectedMessage(editorLeftAt)))
           return
         }
         const id = randomUUID()
         const settle = createSettler(resolve, reject)
+        // Forevector: a call that waits on a slow outside step gets longer.
+        const deadline = isSlowRPC(body) ? slowRPCTimeoutMs : rpcTimeoutMs
         const timer = setTimeout(() => {
           pending.delete(id)
           // The caller has its answer; the app stops the call rather than finish it unseen.
           sendJSON(ws, { type: 'cancel', id })
-          settle.reject(new Error(`RPC timeout (${Math.round(rpcTimeoutMs / 1000)}s)`))
-        }, rpcTimeoutMs)
+          settle.reject(new Error(`RPC timeout (${Math.round(deadline / 1000)}s)`))
+        }, deadline)
         pending.set(id, { resolve: settle.resolve, reject: settle.reject, timer })
         try {
           ws.send(JSON.stringify({ ...body, type: 'request', id }))
@@ -269,6 +299,7 @@ export function createBrowserRPCBridge({
     const previousBrowserWs = browserWs
     browserWs = ws
     browserRegistered = true
+    editorLeftAt = null
     if (previousBrowserWs && previousBrowserWs !== ws) {
       // Reject in-flight requests to the old browser. Without this, pending
       // requests sit in the pending map until the RPC timeout (20s), because
@@ -356,6 +387,7 @@ export function createBrowserRPCBridge({
     if (browserWs !== ws) return
     browserWs = null
     browserRegistered = false
+    editorLeftAt = Date.now()
     rejectAllPending('Browser disconnected')
     // Intentionally NOT rejecting connectionWaiters here. If a request
     // entered waitForConnection() before the close event (e.g. during a

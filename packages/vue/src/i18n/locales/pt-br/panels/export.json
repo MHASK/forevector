@@ -1,0 +1,25 @@
+{
+  "exportSettings": "Configurações de exportação",
+  "suffix": "Sufixo",
+  "suffixPlaceholder": "Nenhum",
+  "outlineText": "Converter texto em contornos",
+  "includeId": "Incluir o atributo id",
+  "simplifyStroke": "Simplificar traço",
+  "includeBounds": "Incluir caixa delimitadora",
+  "dialogTitle": "Exportar",
+  "dialogDescription": "Camadas com configurações de exportação em todas as páginas.",
+  "selectAll": "Selecionar tudo",
+  "layers": "Camadas para exportar",
+  "noLayers": "Nada está configurado para exportar",
+  "noLayersHint": "Adicione uma exportação a uma camada no painel Design e ela aparece aqui.",
+  "fileCount": {
+    "one": "{count} arquivo",
+    "many": "{count} arquivos"
+  },
+  "exportFiles": {
+    "one": "Exportar {count} arquivo",
+    "many": "Exportar {count} arquivos"
+  },
+  "exporting": "Exportando…",
+  "exportFailed": "A exportação não terminou. {message}"
+}

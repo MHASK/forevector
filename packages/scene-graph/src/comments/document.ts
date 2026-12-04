@@ -7,8 +7,12 @@ import {
 } from '../plugin-data/field'
 import { OPEN_PENCIL_PLUGIN_DATA } from '../plugin-data/fields'
 import type { CommentThread, PluginDataEntry } from '../types'
+import { commentImageHashes } from './threads'
 
 const { comments } = OPEN_PENCIL_PLUGIN_DATA
+/** Forevector: the design memory's document-node entries, which follow the live document. */
+const isDesignMemory = (entry: PluginDataEntry) =>
+  entry.pluginId === 'tomadora' && entry.key.startsWith('memory.')
 
 /**
  * A document's comment threads, deleted ones included. Comments are part of the document: they
@@ -18,6 +22,15 @@ const { comments } = OPEN_PENCIL_PLUGIN_DATA
  */
 export function readComments(graph: SceneGraph): CommentThread[] {
   return readPluginData(graph.getNode(graph.rootId)?.pluginData, comments) ?? []
+}
+
+/**
+ * Forevector: the images the comments kept in a node's plugin data show: the document node's,
+ * as only it keeps comments; none for any other node.
+ */
+export function commentImageHashesOf(pluginData: readonly PluginDataEntry[] | undefined): string[] {
+  if (!pluginData?.some((entry) => isPluginDataEntry(entry, comments))) return []
+  return commentImageHashes(readPluginData(pluginData, comments) ?? [])
 }
 
 /**
@@ -44,8 +57,12 @@ export function withLiveComments(
   entries: readonly PluginDataEntry[],
   live: readonly PluginDataEntry[]
 ): PluginDataEntry[] {
+  // Forevector: the design memory (rules and pinned references, plugin `tomadora`) is not an
+  // undo step either, so undo leaves it as it is now, as it leaves comments.
+  const followsLive = (entry: PluginDataEntry) =>
+    isPluginDataEntry(entry, comments) || isDesignMemory(entry)
   return [
-    ...withoutPluginData(entries, [comments]),
-    ...live.filter((entry) => isPluginDataEntry(entry, comments))
+    ...withoutPluginData(entries, [comments]).filter((entry) => !isDesignMemory(entry)),
+    ...live.filter(followsLive)
   ]
 }

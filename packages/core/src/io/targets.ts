@@ -1,4 +1,6 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import { getAxisAlignedWorldBounds } from '@open-pencil/scene-graph/coordinate'
+import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
 import { slideRows } from '@open-pencil/scene-graph/slides'
 
 import { findPageId } from './subgraph'
@@ -8,6 +10,36 @@ import type { ExportRequest } from './types'
 export interface ExportNodes {
   pageId: string
   nodeIds: string[]
+  /** Forevector: the area drawn, a slice's, in place of what the layers cover. */
+  bounds?: VisualBounds
+}
+
+/**
+ * Forevector: what a slice exports, as Figma's do: everything on its page that shows inside its
+ * area, cut to it; other slices draw nothing and are left out.
+ */
+function sliceExportNodes(graph: SceneGraph, slice: SceneNode, pageId: string): ExportNodes | null {
+  const page = graph.getNode(pageId)
+  if (!page) return null
+  const area = getAxisAlignedWorldBounds(slice, graph)
+  const bounds = {
+    minX: area.x,
+    minY: area.y,
+    maxX: area.x + area.width,
+    maxY: area.y + area.height
+  }
+  const nodeIds = page.childIds.filter((id) => {
+    const node = graph.getNode(id)
+    if (!node?.visible || node.type === 'SLICE') return false
+    const box = getAxisAlignedWorldBounds(node, graph)
+    return (
+      box.x < bounds.maxX &&
+      box.x + box.width > bounds.minX &&
+      box.y < bounds.maxY &&
+      box.y + box.height > bounds.minY
+    )
+  })
+  return { pageId, nodeIds, bounds }
 }
 
 /** The one layer an export target names, or null for a document, page, or several layers. */
@@ -42,11 +74,18 @@ export function resolveExportNodes(request: ExportRequest): ExportNodes | null {
       }
       return { pageId, nodeIds: request.target.nodeIds }
     }
-    case 'node':
+    case 'node': {
+      // Forevector: a slice exports the area it marks.
+      const slice = request.graph.getNode(request.target.nodeId)
+      if (slice?.type === 'SLICE') {
+        const pageId = findPageId(request.graph, slice.id)
+        return pageId ? sliceExportNodes(request.graph, slice, pageId) : null
+      }
       return resolveExportNodes({
         ...request,
         target: { scope: 'selection', nodeIds: [request.target.nodeId] }
       })
+    }
     default:
       return null
   }

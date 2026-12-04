@@ -4,6 +4,8 @@ export const settingsMessageDefaults = {
   appearance: 'Appearance',
   interfaceScale: 'Interface size',
   interfaceScaleDescription: 'Scale panels, text, and controls without changing canvas zoom.',
+  // Forevector: the desktop app's Interface scale, which zooms its whole window.
+  desktopInterfaceScaleDescription: 'Scale everything in the window, the canvas included.',
   mirrorInterface: 'Mirror the interface',
   mirrorInterfaceDescription:
     'Lay out panels, menus, and controls right to left, as the language reads. The canvas, coordinates, and code stay left to right.',
@@ -16,6 +18,7 @@ export const settingsMessageDefaults = {
   windowFrameCompact: 'Compact',
   windowFrameSystem: 'System',
   accentColor: 'Accent color',
+  accentSand: 'Sand',
   accentBlue: 'Blue',
   accentPurple: 'Purple',
   accentPink: 'Pink',
@@ -87,6 +90,24 @@ export const settingsMessageDefaults = {
   usage: 'Usage',
   privacy: 'Privacy',
   diagnostics: 'Diagnostics',
+  // Forevector: the Settings search, matching each page's name and these words for what it holds.
+  searchSettings: 'Search settings…',
+  keywordsGeneral:
+    'language, theme, appearance, dark, light, accent color, interface size, animations, updates, window frame, recent files',
+  keywordsEditor: 'canvas, snapping, pixel grid, zoom, navigation, import, icons, toolbar',
+  keywordsFonts: 'fonts, typefaces, local fonts, web fonts, text',
+  keywordsStorage: 'storage, bucket, folder, workspace, files, location',
+  keywordsNotifications: 'notifications, alerts, sounds, comments, mentions',
+  keywordsCloud: 'account, server, sign in, sign out, team, workspace',
+  keywordsAI: 'AI, models, provider, API key, chat, assistant',
+  keywordsTools: 'tools, permissions, access, approval',
+  keywordsSkills: 'skills, instructions, knowledge',
+  keywordsPrompts: 'prompts, templates, instructions',
+  keywordsServices: 'integrations, images, media, generation, services',
+  keywordsMCP: 'MCP, agents, servers, connections, automation',
+  keywordsUsage: 'usage, tokens, cost, credits, limits',
+  keywordsPrivacy: 'privacy, telemetry, usage statistics, data sharing',
+  keywordsDiagnostics: 'diagnostics, logs, debugging, bug report, troubleshooting',
   fonts: 'Fonts',
   media: 'Media',
   mcp: 'MCP',
@@ -117,6 +138,13 @@ export const settingsMessageDefaults = {
   discard: 'Discard',
   storage: 'Storage',
   cloud: 'Cloud',
+  account: 'Account',
+  advanced: 'Advanced',
   mobilePanelNavigation: 'Mobile panel navigation',
-  notifications: 'Notifications'
+  notifications: 'Notifications',
+  // Forevector: Nudge amount, under Advanced.
+  nudgeAmount: 'Nudge amount',
+  nudgeAmountDescription: 'How far the arrow keys move a selection.',
+  smallNudge: 'Small nudge',
+  bigNudge: 'Big nudge'
 } as const

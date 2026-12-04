@@ -126,7 +126,8 @@ export const fvMessages = {
     pages: {
       variables: 'Variables',
       styles: 'Styles',
-      components: 'Components'
+      components: 'Components',
+      memory: 'Memory'
     },
     collections: 'Collections',
     newCollection: 'New collection',
@@ -329,7 +330,8 @@ export const fvMessages = {
       TEXT: 'Text',
       COMPONENT: 'Component',
       COMPONENT_SET: 'Component set',
-      INSTANCE: 'Instance'
+      INSTANCE: 'Instance',
+      SLICE: 'Slice'
     } as Record<string, string>,
     noStyles:
       'This file has no styles yet. Styles made from a fill, text, effect or layout guide are listed here.',

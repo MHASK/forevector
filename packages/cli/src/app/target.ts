@@ -55,7 +55,7 @@ export function pageOptions(fallback: string) {
     },
     'page-id': {
       type: 'string',
-      description: `Page ID, as \`openpencil pages\` lists it (default: ${fallback})`,
+      description: `Page ID, as \`tomadora pages\` lists it (default: ${fallback})`,
       required: false
     }
   } as const

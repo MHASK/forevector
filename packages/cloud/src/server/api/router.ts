@@ -16,6 +16,7 @@ import { createServicesRateLimits, type ServicesTokenService } from '#cloud/serv
 import type { DocumentSharingService } from '#cloud/server/sharing'
 import { createSharingRateLimits } from '#cloud/server/sharing'
 import type { TeamServices } from '#cloud/server/teams'
+import type { WorkService } from '#cloud/server/work/service'
 import type { WorkspaceMemberService, WorkspaceService } from '#cloud/server/workspaces'
 import { createWorkspaceRateLimits } from '#cloud/server/workspaces'
 import { Hono, type Context } from 'hono'
@@ -48,6 +49,8 @@ export type CloudAPIServices = {
   workspaceMembers: WorkspaceMemberService
   /** Forevector: teams, projects, groups, and workspace sign-in; without them, no such routes. */
   teams?: TeamServices
+  /** Forevector: the server's copy of each project's work space; without it, no such routes. */
+  work?: WorkService
 }
 
 export function createPublicCloudAPIRouter(services: CloudAPIServices) {

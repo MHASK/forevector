@@ -46,9 +46,10 @@ describe('normalizeToolbarLayout', () => {
   test('drops unknown entries, repeats and empty groups', () => {
     const groups = [['SELECT', 'LASSO', 'SELECT'], [], ['FRAME', 'SECTION', 'FRAME']]
     const result = normalizeToolbarLayout(groups, ['HAND', 'HAND', 'GHOST'])
+    // Forevector: Figma UI3's Move flyout holds Hand, and its Frame flyout Slice.
     expect(result.groups.slice(0, 2)).toEqual([
-      ['SELECT', 'SCALE'],
-      ['FRAME', 'SECTION']
+      ['SELECT', 'HAND', 'SCALE'],
+      ['FRAME', 'SECTION', 'SLICE']
     ])
     // The sticky, shape and connector tools are placed hidden, as the default layout keeps them.
     expect(result.hidden).toEqual(['HAND', 'STICKY', 'SHAPE_WITH_TEXT', 'CONNECTOR'])
@@ -60,13 +61,14 @@ describe('normalizeToolbarLayout', () => {
 
   test('keeps commands out of flyouts', () => {
     const result = layout([['SELECT', 'insert-icon', 'HAND'], ['COMMENT']])
+    // Forevector: the toolbelt's hidden board tools come after Comment.
     expect(result.groups.slice(-6)).toEqual([
-      ['STICKY'],
-      ['SHAPE_WITH_TEXT'],
-      ['CONNECTOR'],
       ['insert-icon'],
       ['HAND'],
-      ['COMMENT']
+      ['COMMENT'],
+      ['STICKY'],
+      ['SHAPE_WITH_TEXT'],
+      ['CONNECTOR']
     ])
   })
 
@@ -81,16 +83,16 @@ describe('normalizeToolbarLayout', () => {
     expect(layout(stored).groups).toEqual([
       ['TEXT'],
       ['SPEC'],
+      ['COMMENT'],
       ['STICKY'],
       ['SHAPE_WITH_TEXT'],
       ['CONNECTOR'],
+      ['insert-icon'],
       ['SELECT', 'SCALE'],
-      ['FRAME', 'SECTION'],
+      ['FRAME', 'SECTION', 'SLICE'],
       SHAPES,
       ['PEN', 'PENCIL'],
-      ['HAND'],
-      ['COMMENT'],
-      ['insert-icon']
+      ['HAND']
     ])
   })
 })
@@ -108,7 +110,8 @@ describe('tools hidden by default', () => {
 describe('toolbarItems', () => {
   test('makes a button of a single shown tool and a flyout keyed by the first shown member', () => {
     const items = toolbarItems(
-      layout(DEFAULT_TOOLBAR_LAYOUT.groups, ['SECTION', 'RECTANGLE']),
+      // Forevector: Slice is in the Frame flyout too.
+      layout(DEFAULT_TOOLBAR_LAYOUT.groups, ['SECTION', 'SLICE', 'RECTANGLE']),
       LABELS,
       SHORTCUTS
     )
@@ -154,19 +157,28 @@ describe('editing', () => {
   test('a button swaps with the button or flyout next to it', () => {
     const moved = moveToolbarEntry(base, 'TEXT', -1)
     expect(moved.groups.slice(3, 5)).toEqual([['TEXT'], ['PEN', 'PENCIL']])
-    // Move leads its flyout with Scale: up, it leaves the flyout as the first button, and no further.
+    // Move leads its flyout with Hand and Scale: up, it leaves the flyout as the first button, and
+    // no further.
     const first = moveToolbarEntry(base, 'SELECT', -1)
-    expect(first.groups.slice(0, 2)).toEqual([['SELECT'], ['SCALE']])
+    expect(first.groups.slice(0, 2)).toEqual([['SELECT'], ['HAND', 'SCALE']])
     expect(moveToolbarEntry(first, 'SELECT', -1)).toBe(first)
   })
 
   test('a flyout member moves inside the flyout and past its end becomes a button', () => {
     const inside = moveToolbarEntry(base, 'SECTION', -1)
-    expect(inside.groups[1]).toEqual(['SECTION', 'FRAME'])
+    expect(inside.groups[1]).toEqual(['SECTION', 'FRAME', 'SLICE'])
     const out = moveToolbarEntry(inside, 'SECTION', -1)
-    expect(out.groups.slice(0, 3)).toEqual([['SELECT', 'SCALE'], ['SECTION'], ['FRAME']])
+    expect(out.groups.slice(0, 3)).toEqual([
+      ['SELECT', 'HAND', 'SCALE'],
+      ['SECTION'],
+      ['FRAME', 'SLICE']
+    ])
     const below = moveToolbarEntry(base, 'SECTION', 1)
-    expect(below.groups.slice(1, 3)).toEqual([['FRAME'], ['SECTION']])
+    expect(below.groups[1]).toEqual(['FRAME', 'SLICE', 'SECTION'])
+    expect(moveToolbarEntry(below, 'SECTION', 1).groups.slice(1, 3)).toEqual([
+      ['FRAME', 'SLICE'],
+      ['SECTION']
+    ])
   })
 
   test('joining merges a group into the one above', () => {
@@ -218,13 +230,18 @@ describe('dragging', () => {
 
   test('a tool dropped between groups becomes a button there', () => {
     const dropped = placeToolbarEntry(base, 'PEN', indexOf('RECTANGLE'))
-    expect(dropped.groups.slice(1, 4)).toEqual([['FRAME', 'SECTION'], ['PEN'], SHAPES])
+    expect(dropped.groups.slice(1, 4)).toEqual([['FRAME', 'SECTION', 'SLICE'], ['PEN'], SHAPES])
   })
 
   test('a flyout member dragged to the gap leaves its flyout', () => {
     const flat = base.groups.flat().filter((entry) => entry !== 'SECTION')
     const dropped = placeToolbarEntry(base, 'SECTION', flat.indexOf('PEN'))
-    expect(dropped.groups.slice(1, 5)).toEqual([['FRAME'], SHAPES, ['SECTION'], ['PEN', 'PENCIL']])
+    expect(dropped.groups.slice(1, 5)).toEqual([
+      ['FRAME', 'SLICE'],
+      SHAPES,
+      ['SECTION'],
+      ['PEN', 'PENCIL']
+    ])
   })
 
   test('a command never lands inside a flyout', () => {
@@ -276,23 +293,15 @@ describe('toolbarLayoutFor', () => {
     expect(keys([['SELECT', 'HAND'], ['FRAME'], ['insert-icon']])).toEqual([
       ['SELECT', 'SELECT', 'HAND']
     ])
-    expect(keys(DEFAULT_TOOLBAR_LAYOUT.groups)).toEqual([['SELECT'], ['HAND']])
+    // Forevector: Hand stays in the Move flyout.
+    expect(keys(DEFAULT_TOOLBAR_LAYOUT.groups)).toEqual([['SELECT', 'SELECT', 'HAND']])
   })
 
   test('shows every tool a board offers, even those the layout hides', () => {
     const board = toolbarLayoutFor(DEFAULT_TOOLBAR_LAYOUT, profileTools(false, 'board'))
     expect(
       toolbarItems(board, LABELS, SHORTCUTS).map((item) => item.kind === 'tool' && item.tool.key)
-    ).toEqual([
-      'SELECT',
-      'SECTION',
-      'TEXT',
-      'STICKY',
-      'SHAPE_WITH_TEXT',
-      'CONNECTOR',
-      'HAND',
-      'COMMENT'
-    ])
+    ).toEqual(['SELECT', 'SECTION', 'TEXT', 'COMMENT', 'STICKY', 'SHAPE_WITH_TEXT', 'CONNECTOR'])
   })
 })
 

@@ -381,6 +381,20 @@ export interface NodeChange {
   prototypeStartNodeID?: GUID
   prototypeInteractions?: unknown[]
   transitionInfo?: unknown
+  // Forevector: the prototype fields Tomadora reads into its model (`node-change/prototype`).
+  prototypeStartingPoint?: { name?: string; description?: string; position?: string }
+  scrollDirection?: string
+  scrollBehavior?: string
+  overlayPositionType?: string
+  overlayBackgroundInteraction?: string
+  overlayBackgroundAppearance?: { backgroundType?: string; backgroundColor?: Color }
+  prototypeDevice?: {
+    type?: string
+    size?: Vector
+    presetIdentifier?: string
+    rotation?: string
+  }
+  prototypeBackgroundColor?: Color
   // Variables
   variableData?: VariableDataEntry
   variableConsumptionMap?: { entries?: VariableConsumptionEntry[] }

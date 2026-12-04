@@ -1,11 +1,13 @@
 import { computed, shallowRef, watch } from 'vue'
 
-import type { JoinCollabRoom, RoomImageStore } from '@open-pencil/collab'
+import type { JoinCollabRoom, PeerRole, RoomImageStore } from '@open-pencil/collab'
 
 import { generateRoomId } from '@/app/collab/awareness'
 import { isRoomId } from '@/app/collab/room/id'
 import { openRoomSession, type RoomIdentity, type RoomSession } from '@/app/collab/session'
 import type { EditorStore } from '@/app/editor/active-store'
+import type { RoomRoleAccess } from '@/app/forevector/roles/access'
+import { roomAccessFor, takeRoomKey } from '@/app/forevector/roles/rooms'
 import { activeTab, allTabs, closeTab, createTab, getTabForStore, switchTab } from '@/app/tabs'
 
 /**
@@ -46,11 +48,25 @@ function removeSession(session: RoomSession) {
   sessions.value = sessions.value.filter((candidate) => candidate !== session)
 }
 
-/** Puts a tab's document into a new room, or returns the room it is already in. */
-export function shareDocument(store: EditorStore, roomId = generateRoomId()): RoomSession {
+/**
+ * Puts a tab's document into a new room, or returns the room it is already in. Forevector: a new
+ * room is named by a key this device holds, so its links carry their own access.
+ */
+export function shareDocument(
+  store: EditorStore,
+  roomId?: string,
+  { access }: { access?: RoomRoleAccess } = {}
+): RoomSession {
   const existing = roomForStore(store)
   if (existing) return existing
-  const session = openRoomSession({ roomId, store, origin: 'shared' })
+  const id = roomId ?? takeRoomKey() ?? generateRoomId()
+  // Forevector: a project's, a link's, or a test server's passes hold the peers to their roles.
+  const session = openRoomSession({
+    roomId: id,
+    store,
+    origin: 'shared',
+    access: access ?? roomAccessFor(id)
+  })
   addSession(session)
   session.shareDocument()
   return session
@@ -92,6 +108,18 @@ export interface JoinRoomOptions {
   /** What the new tab is called until the room's document brings its own name. */
   tabName: string
   transport?: JoinCollabRoom
+  /**
+   * Forevector: joins in a tab behind the one in front, which stays in front, as a merge into a
+   * room's document does for a person not in it.
+   */
+  background?: boolean
+  /**
+   * Forevector: the most the new tab does in the room, as a prototype link's viewer only views;
+   * where peers check passes, the others hold it to that too.
+   */
+  role?: PeerRole
+  /** Forevector: the room's access, in place of the one it has on this device. */
+  access?: RoomRoleAccess
 }
 
 /**
@@ -100,22 +128,24 @@ export interface JoinRoomOptions {
  */
 export function joinRoom(
   roomId: string,
-  { tabName, transport }: JoinRoomOptions
+  { tabName, transport, background = false, role, access }: JoinRoomOptions
 ): RoomSession | null {
   if (!isRoomId(roomId)) return null
   const existing = roomById(roomId)
   if (existing) {
     const tab = getTabForStore(existing.store)
-    if (tab) switchTab(tab.id)
+    if (tab && !background) switchTab(tab.id)
     return existing
   }
-  const tab = createTab()
+  const tab = createTab(undefined, undefined, { activate: !background })
   tab.store.state.documentName = tabName
   const session = openRoomSession({
     roomId,
     store: tab.store,
     origin: 'joined',
-    joinRoom: transport
+    joinRoom: transport,
+    access: access ?? (transport ? undefined : roomAccessFor(roomId, role)),
+    role
   })
   addSession(session)
   return session

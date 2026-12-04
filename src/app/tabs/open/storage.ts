@@ -5,6 +5,8 @@ import { viewDiagnosticsAction } from '@/app/diagnostics/view'
 import { readFigDocument } from '@/app/document/io/fig'
 import type { EditorPreparationHandle } from '@/app/editor/preparation/types'
 import type { EditorStore } from '@/app/editor/session'
+import { isGitBinding } from '@/app/forevector/git/binding'
+import { readGitDocumentToShow } from '@/app/forevector/git/show'
 import { notificationMessages } from '@/app/i18n/notifications'
 import {
   activeStorageProviderID,
@@ -26,7 +28,13 @@ import {
   reusableTabStore,
   showImportedGraph
 } from '@/app/tabs/open/show'
-import { emptyDocumentGraph, getTabsSnapshot, switchTab, type Tab } from '@/app/tabs/state'
+import {
+  emptyDocumentGraph,
+  getTabsSnapshot,
+  switchTab,
+  type Tab,
+  type TabOpenOptions
+} from '@/app/tabs/state'
 
 /**
  * Whether this device's copy can open in place of downloading: it has unsent changes or a
@@ -89,8 +97,17 @@ async function showStorageDocument(
   binding: StorageDocumentBinding,
   document: StorageDocument,
   load: EditorPreparationHandle,
-  given?: Uint8Array
+  given?: Uint8Array,
+  options: TabOpenOptions = {}
 ): Promise<void> {
+  // Forevector: a file in a git folder is read from its folder (forevector/git/show.ts).
+  if (isGitBinding(binding)) {
+    const git = await readGitDocumentToShow(binding, document, load)
+    const bind = () => store.setStorageDocumentSource(git.binding, git.name)
+    await showImportedGraph(store, git.graph, bind, load, options)
+    git.shown(store)
+    return
+  }
   // A document an app created through the API holds nothing yet: it opens empty, as a document
   // made here starts, and its first save gives it its first revision.
   // A copy this device still holds, such as one whose first upload failed, comes before that.
@@ -100,7 +117,8 @@ async function showStorageDocument(
       store,
       emptyDocumentGraph(document.kind ?? 'design'),
       () => store.setStorageDocumentSource(binding, document.name),
-      load
+      load,
+      options
     )
     return
   }
@@ -112,7 +130,8 @@ async function showStorageDocument(
     store,
     imported,
     () => store.setStorageDocumentSource(binding, document.name),
-    load
+    load,
+    options
   )
 }
 
@@ -143,22 +162,28 @@ export async function reloadStorageDocumentInTab(
   }
 }
 
+/**
+ * Opens a stored document in a tab, or shows the tab that has it. Forevector: `activate: false`
+ * opens it behind the tab in front, as an agent does, and leaves a tab that has it where it is.
+ */
 export async function openStorageDocumentInNewTab(
   document: StorageDocument,
-  location: StorageLocation = { providerId: activeStorageProviderID.value }
+  location: StorageLocation = { providerId: activeStorageProviderID.value },
+  options: TabOpenOptions = {}
 ): Promise<EditorStore> {
+  const activate = options.activate ?? true
   const binding: StorageDocumentBinding = {
     ...storageLocationOf(location),
     documentId: document.id
   }
   const existing = findStorageTab(binding)
   if (existing) {
-    switchTab(existing.id)
+    if (activate) switchTab(existing.id)
     rememberRecentStorageDocument(binding, document.name, existing.store.state.documentKind)
     return existing.store
   }
 
-  const opening = reusableTabStore()
+  const opening = reusableTabStore({ activate })
   const { store } = opening
   store.state.documentName = document.name
   const load = store.preparationController.begin({
@@ -167,7 +192,7 @@ export async function openStorageDocumentInNewTab(
   })
   let succeeded = false
   try {
-    await showStorageDocument(store, binding, document, load)
+    await showStorageDocument(store, binding, document, load, undefined, { activate })
     rememberRecentStorageDocument(binding, document.name, store.state.documentKind)
     succeeded = true
   } catch (error) {

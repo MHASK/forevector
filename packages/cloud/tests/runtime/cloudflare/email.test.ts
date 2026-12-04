@@ -8,12 +8,13 @@ import { TransactionalEmailTransportError } from '#cloud/server'
 
 const envelope = {
   deliveryId: 'delivery-id',
-  from: 'notifications@openpencil.dev',
+  // Forevector: Tomadora's names.
+  from: 'notifications@example.com',
   to: 'person@example.com',
   subject: 'Welcome',
   html: '<p>Welcome</p>',
   text: 'Welcome',
-  headers: { 'X-OpenPencil-Delivery-ID': 'delivery-id' }
+  headers: { 'X-Tomadora-Delivery-ID': 'delivery-id' }
 }
 
 function failingWith(code?: string): CloudflareEmailBinding {
@@ -56,9 +57,9 @@ describe('Cloudflare Email Service transport', () => {
         return { messageId: 'cloudflare-message-id' }
       }
     })
-    await transport.send({ ...envelope, replyTo: 'hello@openpencil.dev' })
+    await transport.send({ ...envelope, replyTo: 'hello@example.com' })
     await transport.send(envelope)
-    expect(sent.map((message) => message.replyTo)).toEqual(['hello@openpencil.dev', undefined])
+    expect(sent.map((message) => message.replyTo)).toEqual(['hello@example.com', undefined])
     expect('replyTo' in (sent[1] ?? {})).toBe(false)
   })
 

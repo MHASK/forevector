@@ -3,6 +3,7 @@ import { limitAsync } from 'es-toolkit/promise'
 
 import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
 import { faceLoadKey } from '@open-pencil/scene-graph/font-style'
+import { sleep } from '@open-pencil/std/timing'
 
 import { DEFAULT_FONT_FAMILY } from '#core/constants'
 import {
@@ -83,6 +84,14 @@ export interface PrepareGraphFontsOptions {
    * desktop where faces load without their coverage.
    */
   treatUnknownCoverageAsMissing?: boolean
+  /**
+   * Forevector: how long to wait for the fonts before the text goes on without the faces still
+   * loading. Those draw as missing faces do, from saved glyphs or the substitute, and load on;
+   * `onLateFonts` learns when they are in. Without it, the wait has no bound.
+   */
+  waitMs?: number
+  /** Called once the wait ran out, with the loading still running, which settles when it ends. */
+  onLateFonts?: (loading: Promise<void>) => void
 }
 
 export interface PreparedGraphFonts extends DocumentFontStatus {
@@ -100,6 +109,46 @@ export interface PreparedGraphFonts extends DocumentFontStatus {
 export async function prepareTextFonts(
   nodes: readonly SceneNode[],
   options: PrepareGraphFontsOptions = {}
+): Promise<boolean> {
+  const generationBefore = fontManager.generation()
+  const loading = prepareAllTextFonts(nodes, options)
+  if (options.waitMs === undefined) return loading
+  // Forevector: the text stops waiting once `waitMs` pass, so one unreachable provider cannot
+  // keep a page from opening; the faces not in yet draw as missing until they arrive.
+  const timer = new AbortController()
+  const settled = await Promise.race([
+    loading.then(
+      (changed) => ({ changed }),
+      (error: unknown) => ({ error })
+    ),
+    sleep(options.waitMs, timer.signal).then(
+      () => null,
+      () => null
+    )
+  ])
+  timer.abort()
+  if (settled === null) {
+    const faces = collectFontRequirements(nodes).nodes.flatMap(collectNodeFontFaceRefs)
+    for (const { family, style } of faces) fontManager.deferFace(family, style)
+    // Whatever loader ran them, the faces stop reading as loading once their loads end.
+    const late = loading.then(
+      () => undefined,
+      () => undefined
+    )
+    void late.then(() => {
+      for (const { family, style } of faces) fontManager.settleDeferredFace(family, style)
+      return undefined
+    })
+    options.onLateFonts?.(late)
+    return fontManager.generation() !== generationBefore
+  }
+  if ('error' in settled) throw settled.error
+  return settled.changed
+}
+
+async function prepareAllTextFonts(
+  nodes: readonly SceneNode[],
+  options: PrepareGraphFontsOptions
 ): Promise<boolean> {
   const { signal, label = '', onProgress } = options
   const load =

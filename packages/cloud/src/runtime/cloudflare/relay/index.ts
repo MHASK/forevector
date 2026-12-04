@@ -19,6 +19,8 @@ import {
   type CollaborationRelay,
   type CollaborationRelayOptions
 } from '#cloud/server'
+// Forevector: rooms save nothing on a server that doesn't store team files.
+import { readOnlyCollaborationStateStore } from '#cloud/server/documents/storage'
 import { DurableObject } from 'cloudflare:workers'
 import type { Context } from 'hono'
 import * as v from 'valibot'
@@ -132,10 +134,11 @@ function configuredRelay(
     connectionString: config.databaseURL,
     statementTimeoutMs: null
   })
+  const store = createCollaborationStateStore(database, createS3ObjectStore(config))
   return createCollaborationRelay({
     authSecret: config.authSecret,
     documentId,
-    store: createCollaborationStateStore(database, createS3ObjectStore(config)),
+    store: config.teamFileStorage ? store : readOnlyCollaborationStateStore(store),
     maximumMessageBytes: config.technicalLimits.maximumCollaborationMessageBytes,
     maximumRoomBytes: CLOUDFLARE_MAXIMUM_ROOM_BYTES,
     maximumConnectionsPerRoom: config.technicalLimits.maximumConnectionsPerRoom,

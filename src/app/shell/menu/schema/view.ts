@@ -87,6 +87,13 @@ export const VIEW_MENU: AppMenuGroupSchema = {
       checkbox: true,
       shortcut: "Shift+'"
     },
+    // Forevector: Figma's View › Layout guides; its key differs by system (`forevector/editing/keys`).
+    {
+      id: 'view-layout-guides',
+      feature: 'document',
+      label: 'Layout Guides',
+      checkbox: true
+    },
     {
       id: 'view-multiplayer-cursors',
       feature: 'document',
@@ -118,6 +125,34 @@ export const VIEW_MENU: AppMenuGroupSchema = {
         { id: 'theme-auto', label: 'Auto', checkbox: true, handler: 'shell' }
       ]
     },
+    // Forevector: Figma's View › Interface scale, the desktop window's own zoom
+    // (`forevector/interface-scale`); its first item shows the scale.
+    {
+      id: 'interface-scale',
+      feature: 'desktop',
+      label: 'Interface Scale',
+      sub: [
+        { id: 'interface-scale-current', label: '100%', disabled: true },
+        {
+          id: 'interface-scale-reset',
+          label: 'Reset to Default',
+          shortcut: 'Mod+Alt+Shift+0',
+          handler: 'shell'
+        },
+        {
+          id: 'interface-scale-larger',
+          label: 'Make Larger',
+          shortcut: 'Mod+Alt+Shift+=',
+          handler: 'shell'
+        },
+        {
+          id: 'interface-scale-smaller',
+          label: 'Make Smaller',
+          shortcut: 'Mod+Alt+Shift+-',
+          handler: 'shell'
+        }
+      ]
+    },
     { id: 'language', label: 'Language', target: 'browser' },
     { type: 'separator' },
     {
@@ -142,7 +177,16 @@ export const VIEW_MENU: AppMenuGroupSchema = {
           checkbox: true,
           shortcut: "Mod+Shift+'",
           handler: 'shell'
-        }
+        },
+        // Forevector: zooming keeps the selection in the middle (`forevector/editing/zoom`), and
+        // the nudge amounts under Settings › General › Advanced.
+        {
+          id: 'zoom-into-selection',
+          label: 'Zoom into Selection',
+          checkbox: true,
+          handler: 'shell'
+        },
+        { id: 'nudge-amount', label: 'Nudge Amount…', handler: 'shell' }
       ]
     },
     { type: 'separator' },

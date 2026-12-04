@@ -129,7 +129,8 @@ const rawCloudServerConfigSchema = v.object({
   passkeysEnabled: v.optional(v.boolean(), false),
   recoveryCodesEnabled: v.optional(v.boolean(), false),
   mfaTrustedDeviceDays: v.optional(v.pipe(v.number(), v.integer(), v.minValue(0)), 14),
-  passkeyRPName: v.optional(v.pipe(v.string(), v.trim(), v.minLength(1)), 'OpenPencil Cloud'),
+  // Forevector: named for the product by default.
+  passkeyRPName: v.optional(v.pipe(v.string(), v.trim(), v.minLength(1)), 'Tomadora'),
   captchaProvider: v.optional(v.literal('cloudflare-turnstile')),
   captchaSiteKey: optionalTextSchema,
   captchaSecretKey: optionalTextSchema,
@@ -189,6 +190,14 @@ const rawCloudServerConfigSchema = v.object({
     v.pipe(v.number(), v.integer(), v.minValue(0)),
     7 * 24 * 60 * 60_000
   ),
+  /**
+   * Forevector: whether the server stores team files: documents, versions, thumbnails, images,
+   * and live rooms' state. Off, it only coordinates, and what it stored before stays readable
+   * but takes no new writes (`src/server/documents/storage.ts`). Deployments set it through
+   * `[documents] team_file_storage`, which is off unless they turn it on; a configuration built in
+   * code keeps upstream's stored documents unless it says otherwise.
+   */
+  teamFileStorage: v.optional(v.boolean(), true),
   /** The OpenPencil services editors reach with tokens this server signs; see `src/contract/services.ts`. */
   servicesEndpoint: v.optional(httpURLSchema),
   /** The PKCS #8 PEM of the P-256 key that signs service tokens. */

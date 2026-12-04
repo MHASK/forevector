@@ -172,9 +172,12 @@ function pathLabel(name: string): string {
       <span v-if="modify" class="shrink-0 text-white/40">
         {{ modify.type }} {{ Math.round(modify.value * 100) }}%
       </span>
-      <span v-if="resolved?.error" class="shrink-0 text-[#f24822]" :aria-label="resolved.error"
-        >!</span
-      >
+      <icon-lucide-circle-alert
+        v-if="resolved?.error"
+        class="size-3 shrink-0 text-[#f24822]"
+        role="img"
+        :aria-label="resolved.error"
+      />
     </button>
     <button
       v-if="!editing"

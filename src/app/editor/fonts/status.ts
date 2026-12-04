@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue'
+import { computed, onScopeDispose, ref } from 'vue'
 
 import { computeAllLayouts } from '@open-pencil/core/layout'
 import { DocumentFontUses, fontManager, fontResolver } from '@open-pencil/core/text'
@@ -34,6 +34,8 @@ export function useDocumentFontStatus() {
   useEditorEvent('font:resolution-changed', refresh)
   // Fonts a paste or script loads reach no resolver, so their arrival refreshes the status too.
   useEditorEvent('font:loaded', refresh)
+  // Forevector: a face a page stopped waiting for reads as loading until its load ends.
+  onScopeDispose(fontManager.onDeferredFacesChanged(refresh))
   useEditorEvent('graph:replaced', rebuild)
   useEditorEvent('page:changed', rebuild)
   useEditorEvent('node:created', (node) => updateNode(node.id))

@@ -1,18 +1,18 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "dev.openpencil/mcp",
-  "title": "OpenPencil",
-  "description": "Read, create, and edit designs in the running OpenPencil editor, and export them.",
-  "websiteUrl": "https://openpencil.dev/developers/mcp-server",
+  "title": "Tomadora",
+  "description": "Read, create, and edit designs in the running Tomadora editor, and export them.",
+  "websiteUrl": "https://tomadora.com",
   "repository": {
-    "url": "https://github.com/open-pencil/open-pencil",
+    "url": "https://github.com/MHASK/forevector",
     "source": "github",
     "subfolder": "packages/mcp"
   },
   "icons": [
     {
-      "src": "https://openpencil.dev/brand/favicon.svg",
-      "mimeType": "image/svg+xml",
+      "src": "https://tomadora.com/site/favicon.png",
+      "mimeType": "image/png",
       "sizes": ["any"]
     }
   ],

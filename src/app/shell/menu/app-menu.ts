@@ -27,6 +27,20 @@ import type {
 
 import { createPlaceMenuActions } from '@/app/document/io/place'
 import { useEditorStore } from '@/app/editor/active-store'
+import { OBJECT_MENU_LABEL_KEYS } from '@/app/forevector/editing/object-menu'
+import { createObjectMenuActions, objectMenuItemDisabled } from '@/app/forevector/editing/objects'
+import { setZoomIntoSelection, zoomIntoSelectionOn } from '@/app/forevector/editing/zoom'
+import { createHandoffMenuActions } from '@/app/forevector/export/menu'
+import { openReplaceFontsDialog } from '@/app/forevector/fonts/dialog'
+import {
+  INTERFACE_SCALE_CURRENT_ID,
+  INTERFACE_SCALE_MENU_LABEL_KEYS,
+  interfaceScaleCurrentEntry,
+  interfaceScaleMenuActions
+} from '@/app/forevector/interface-scale/menu'
+import { openLayerSearch } from '@/app/forevector/search/state'
+import { TEXT_MENU_LABEL_KEYS } from '@/app/forevector/text/keys'
+import { createTextMenuActions, textMenuItemDisabled } from '@/app/forevector/text/menu'
 import { openSettingsDialog } from '@/app/settings/dialog'
 import {
   setCommentsOnCanvas,
@@ -35,6 +49,7 @@ import {
   setSnappingPreference
 } from '@/app/settings/preferences/apply'
 import { appPreferences } from '@/app/settings/preferences/store'
+import { onCanvasSelection } from '@/app/shell/commands/focused'
 import { createSharedEditorMenuActions } from '@/app/shell/menu/actions/editor'
 import { createSelectionMenuActions } from '@/app/shell/menu/actions/selection'
 import { createTabMenuActions } from '@/app/shell/menu/actions/tabs'
@@ -104,8 +119,11 @@ export function useAppMenu() {
     'new-tab': 'newTab',
     open: 'open',
     'open-url': 'openURL',
+    // Forevector: forevector/git/open.ts.
+    'open-git': 'openGitFolder',
     place: 'place',
-    'open-tour': 'openTour',
+    // Forevector: the tour item opens the welcome file.
+    'open-tour': 'openWelcomeFile',
     diagnostics: 'diagnostics',
     'report-problem': 'reportProblem',
     'support-openpencil': 'supportOpenPencil',
@@ -118,9 +136,19 @@ export function useAppMenu() {
     save: 'save',
     'save-as': 'saveAs',
     'save-to': 'saveTo',
+    // Forevector: forevector/git/open.ts.
+    'save-to-git': 'saveToGitFolder',
     'save-version': 'saveToVersionHistory',
     'version-history': 'showVersionHistory',
     'export-selection': 'exportSelection',
+    // Forevector: Export… and Edit > Copy as (src/app/forevector/export/menu.ts).
+    'export-all': 'exportAll',
+    'export-html-project': 'htmlProject',
+    'copy-as': 'copyAs',
+    'copy-as-text': 'copyAsText',
+    'copy-as-svg': 'copyAsSVG',
+    'copy-as-png': 'copyAsPNG',
+    'copy-as-css': 'copyAsCSS',
     autosave: 'autosave',
     close: 'closeTab',
     'previous-tab': 'selectPreviousTab',
@@ -129,6 +157,7 @@ export function useAppMenu() {
     cut: 'cut',
     paste: 'paste',
     'paste-to-replace': 'pasteToReplace',
+    find: 'find', // Forevector
     'paste-as-layers': 'pasteAsLayers',
     'copy-properties': 'copyProperties',
     'paste-properties': 'pasteProperties',
@@ -149,6 +178,11 @@ export function useAppMenu() {
     'snap-geometry': 'snapToGeometry',
     'snap-objects': 'snapToObjects',
     'snap-pixel-grid': 'snapToPixelGrid',
+    // Forevector: View › Layout guides, and View › Preferences › Zoom into selection and Nudge
+    // amount….
+    'view-layout-guides': 'layoutGuides',
+    'zoom-into-selection': 'zoomIntoSelection',
+    'nudge-amount': 'nudgeAmount',
     profiler: 'profiler',
     'toggle-ui': 'toggleUI',
     'toggle-preview': 'togglePreview',
@@ -165,12 +199,19 @@ export function useAppMenu() {
     'text.italic': 'italic',
     'text.underline': 'underline',
     'text.link': 'addLink',
+    'text.replace-fonts': 'replaceFonts', // Forevector
     'arrange.align-left': 'arrangeAlignLeft',
     'arrange.align-center': 'arrangeAlignCenter',
     'arrange.align-right': 'arrangeAlignRight',
     'arrange.align-top': 'arrangeAlignTop',
     'arrange.align-middle': 'arrangeAlignMiddle',
-    'arrange.align-bottom': 'arrangeAlignBottom'
+    'arrange.align-bottom': 'arrangeAlignBottom',
+    // Forevector: Text › Strikethrough, Alignment, Adjust; Object › Unlock all, Swap fill and
+    // stroke, Remove auto layout.
+    ...TEXT_MENU_LABEL_KEYS,
+    ...OBJECT_MENU_LABEL_KEYS,
+    // Forevector: View › Interface scale, in the desktop app.
+    ...INTERFACE_SCALE_MENU_LABEL_KEYS
   }
 
   const languageMenu = computed<MenuEntry[]>(() =>
@@ -194,12 +235,18 @@ export function useAppMenu() {
     'export-selection': () => exportSelection('png'),
     ...createSelectionMenuActions(store),
     settings: openSettingsDialog,
+    'text.replace-fonts': openReplaceFontsDialog, // Forevector
+    find: () => openLayerSearch(store), // Forevector
     ...createHelpMenuActions(updates),
     'export-png': () => exportSelection('png'),
     'export-svg': () => exportSelection('svg'),
     'export-pptx': () => exportSelection('pptx'),
     'export-drawio': () => exportSelection('drawio'),
     'export-fig': () => exportSelection('fig'),
+    ...createHandoffMenuActions(store), // Forevector
+    ...createTextMenuActions(() => store, onCanvasSelection), // Forevector
+    ...createObjectMenuActions(() => store, onCanvasSelection), // Forevector
+    ...interfaceScaleMenuActions(), // Forevector
     ...createSharedEditorMenuActions(setTheme, isMobile)
   }
 
@@ -231,6 +278,11 @@ export function useAppMenu() {
         return store.state.snappingPreferences.objects
       case 'snap-pixel-grid':
         return store.state.snappingPreferences.pixelGrid
+      // Forevector: View › Layout guides and View › Preferences › Zoom into selection.
+      case 'view-layout-guides':
+        return store.state.showLayoutGuides !== false
+      case 'zoom-into-selection':
+        return zoomIntoSelectionOn.value
       case 'theme-light':
         return theme.value === 'light'
       case 'theme-dark':
@@ -274,6 +326,13 @@ export function useAppMenu() {
         return (value: boolean) => setSnappingPreference('objects', value)
       case 'snap-pixel-grid':
         return (value: boolean) => setSnappingPreference('pixelGrid', value)
+      // Forevector: View › Layout guides and View › Preferences › Zoom into selection.
+      case 'view-layout-guides':
+        return (value: boolean) => {
+          if ((store.state.showLayoutGuides !== false) !== value) itemAction(item)?.()
+        }
+      case 'zoom-into-selection':
+        return (value: boolean) => setZoomIntoSelection(value)
       case 'theme-light':
       case 'theme-dark':
       case 'theme-auto':
@@ -294,7 +353,8 @@ export function useAppMenu() {
       case 'paste-properties':
         return store.state.selectedIds.size === 0
       default:
-        return undefined
+        // Forevector: the added Text and Object items wait for something to act on.
+        return textMenuItemDisabled(store, item.id) ?? objectMenuItemDisabled(store, item.id)
     }
   }
 
@@ -320,6 +380,9 @@ export function useAppMenu() {
     if (entry.id === 'language') {
       return { label: menuLabel(entry), sub: languageMenu.value }
     }
+
+    // Forevector: View › Interface scale's first item shows the scale.
+    if (entry.id === INTERFACE_SCALE_CURRENT_ID) return interfaceScaleCurrentEntry(locale.value)
 
     if (entry.id === 'selection.moveToPage') {
       if (otherPages.value.length === 0) return null

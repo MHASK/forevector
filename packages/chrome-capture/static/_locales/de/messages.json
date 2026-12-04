@@ -1,0 +1,47 @@
+{
+  "extName": {
+    "message": "Tomadora Capture"
+  },
+  "extDescription": {
+    "message": "Kopiere eine Webseite oder einen Teil davon und füge sie in Tomadora als bearbeitbare Ebenen ein. Nichts verlässt deinen Computer."
+  },
+  "actionTitle": {
+    "message": "Diese Seite für Tomadora kopieren"
+  },
+  "commandCapturePage": {
+    "message": "Ganze Seite kopieren"
+  },
+  "commandPickElement": {
+    "message": "Einen Teil der Seite zum Kopieren auswählen"
+  },
+  "popupCopyPage": {
+    "message": "Ganze Seite kopieren"
+  },
+  "popupPickElement": {
+    "message": "Element auswählen"
+  },
+  "popupHint": {
+    "message": "Füge sie dann in eine Tomadora-Datei ein."
+  },
+  "popupPrivacy": {
+    "message": "Nichts verlässt deinen Computer."
+  },
+  "statusCopying": {
+    "message": "Wird kopiert …"
+  },
+  "statusCopied": {
+    "message": "Kopiert. Füge es in eine Tomadora-Datei ein."
+  },
+  "statusTooLarge": {
+    "message": "Diese Seite ist zu groß zum Kopieren (über 15 MB). Wähle stattdessen einen Teil davon aus."
+  },
+  "statusRestricted": {
+    "message": "Diese Seite kann nicht kopiert werden. Browserseiten und der Erweiterungsshop sind gesperrt."
+  },
+  "statusFailed": {
+    "message": "Die Seite konnte nicht kopiert werden."
+  },
+  "pickerHint": {
+    "message": "Klicke auf einen Teil der Seite, um ihn zu kopieren. Esc beendet."
+  }
+}

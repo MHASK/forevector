@@ -35,7 +35,7 @@ async function showExport(page: Page, graph: SceneGraph, ids: string[]): Promise
 }
 
 const box = (page: Page, name: string) =>
-  page.locator(`[data-open-pencil-node-id="${name}"]`).evaluate((element) => {
+  page.locator(`[data-tomadora-node-id="${name}"]`).evaluate((element) => {
     const rect = element.getBoundingClientRect()
     const range = document.createRange()
     range.selectNodeContents(element)

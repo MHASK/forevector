@@ -22,6 +22,11 @@ export interface CommandPaletteGroup {
   id: string
   label?: string
   items: CommandPaletteItem[]
+  /**
+   * Forevector: its items are the host's own search for what is typed, such as layers found by
+   * name, text or ID, so they are listed as given while something is typed, and never otherwise.
+   */
+  searched?: boolean
 }
 
 export interface CommandPaletteLabels {

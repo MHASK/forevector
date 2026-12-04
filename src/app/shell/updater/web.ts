@@ -5,6 +5,7 @@ import { messageStores } from '@open-pencil/vue/i18n'
 import { useOpenOverlays } from '@open-pencil/vue/lifecycle/overlays'
 
 import { confirmAppExit } from '@/app/document/close/exit'
+import { showWebUpdateReady } from '@/app/forevector/updates'
 import { toast } from '@/app/shell/ui'
 import { allTabs } from '@/app/tabs'
 import { IS_TAURI } from '@/constants'
@@ -29,6 +30,8 @@ export type WebUpdateOptions = {
   overlayOpen?: () => boolean
   /** Whether nobody is looking at the page. */
   hidden?: () => boolean
+  /** Forevector: where the offer shows, given what Reload does; a toast unless given. */
+  show?: (take: () => void) => void
 }
 
 /**
@@ -50,19 +53,19 @@ export function offerWebUpdate(options: WebUpdateOptions = {}): void {
     reload()
   }
 
-  function offer() {
-    const messages = messageStores.updates.get()
-    toast.info(messages.webUpdateReady, {
-      label: messages.reload,
-      run: () => {
-        // A dialog's draft is no document, so nothing would ask about it: it is closed first.
-        if (overlayOpen()) return
-        void confirm().then((agreed) => {
-          if (agreed) reloadOnce()
-          return undefined
-        })
-      }
+  const take = () => {
+    // A dialog's draft is no document, so nothing would ask about it: it is closed first.
+    if (overlayOpen()) return
+    void confirm().then((agreed) => {
+      if (agreed) reloadOnce()
+      return undefined
     })
+  }
+
+  function offer() {
+    if (options.show) return options.show(take)
+    const messages = messageStores.updates.get()
+    toast.info(messages.webUpdateReady, { label: messages.reload, run: take })
   }
 
   offer()
@@ -213,7 +216,11 @@ export function useWebUpdates(): void {
               })
               return undefined
             }),
-          overlayOpen: () => overlays?.holdsKeys() ?? false
+          overlayOpen: () => overlays?.holdsKeys() ?? false,
+          // Forevector: a line in the main menu and on Home, never a toast over the file, and a
+          // page with a file open is never reloaded under it, saved or not.
+          show: showWebUpdateReady,
+          hasUnkeptEdits: () => allTabs.value.some((tab) => !tab.isHome && !tab.isNewFile)
         }),
       { once: true }
     )

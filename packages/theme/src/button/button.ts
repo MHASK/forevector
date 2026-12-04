@@ -1,6 +1,12 @@
 import { focusStyles } from '#theme/focus/styles'
 
-/** The app's button: a colour, a variant, a size, and a shape. */
+/**
+ * The app's button: a colour, a variant, a size, and a shape. Forevector: the measured buttons. A
+ * neutral outline, soft or subtle button is the elevated control (the 6% wash and its four-layer
+ * shadow, no border), labels 12px at weight 500 on a 12px line; pressed, it takes the pressed
+ * wash, and hovering leaves it as it is. A solid one is the high-contrast button; a ghost one has
+ * no fill until hovered.
+ */
 export const buttonTheme = {
   slots: {
     base: [
@@ -26,8 +32,8 @@ export const buttonTheme = {
       link: {}
     },
     size: {
-      xs: { base: 'h-6 px-1.5 text-3xs', icon: 'size-3' },
-      sm: { base: 'h-7 px-2 text-xs' },
+      xs: { base: 'h-6 px-2 text-xs leading-3', icon: 'size-3' },
+      sm: { base: 'h-7 px-2.5 text-xs leading-3' },
       md: { base: 'h-8 px-3 text-xs' },
       lg: { base: 'h-9 px-3.5 text-sm' }
     },
@@ -41,32 +47,42 @@ export const buttonTheme = {
     {
       color: 'neutral',
       variant: 'solid',
-      class: { base: 'bg-surface text-panel hover:bg-surface/90' }
+      class: {
+        base: 'bg-button-strong text-on-button-strong active:bg-button-strong-pressed'
+      }
     } as const,
     {
       color: 'neutral',
       variant: 'outline',
-      class: { base: 'border border-border text-surface hover:bg-hover' }
+      class: {
+        base: 'bg-control text-gray-1 shadow-(--fv-shadow-control) active:bg-control-pressed'
+      }
     } as const,
     {
       color: 'neutral',
       variant: 'soft',
-      class: { base: 'bg-hover text-surface hover:bg-hover/80' }
+      class: {
+        base: 'bg-control text-gray-1 shadow-(--fv-shadow-control) active:bg-control-pressed'
+      }
     } as const,
     {
       color: 'neutral',
       variant: 'subtle',
-      class: { base: 'border border-border/60 text-muted hover:bg-hover hover:text-surface' }
+      class: {
+        base: 'bg-control text-gray-2 shadow-(--fv-shadow-control) hover:text-gray-1 active:bg-control-pressed'
+      }
     } as const,
     {
       color: 'neutral',
       variant: 'ghost',
-      class: { base: 'text-muted hover:bg-hover hover:text-surface' }
+      class: {
+        base: 'text-gray-2 hover:bg-ghost-hover hover:text-gray-1 active:bg-ghost-pressed'
+      }
     } as const,
     {
       color: 'neutral',
       variant: 'link',
-      class: { base: 'text-muted hover:text-surface hover:underline' }
+      class: { base: 'text-gray-2 hover:text-gray-1 hover:underline' }
     } as const,
     {
       color: 'primary',

@@ -138,7 +138,8 @@ describe('two-step confirmation', () => {
     try {
       const account = await accountWithAuthenticator(fixture)
       const held = await sessionWithoutSecondStep(fixture, account.userId)
-      const clientId = 'openpencil-desktop:test-connection'
+      // Forevector: Tomadora's names.
+      const clientId = 'tomadora-desktop:test-connection'
       const issued = await fixture.app.fetch(
         accountAuthenticationRequest('/api/auth/device/code', {
           client_id: clientId,

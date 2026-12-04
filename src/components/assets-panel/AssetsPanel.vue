@@ -22,11 +22,11 @@ import { useLibraryService } from '@/app/libraries'
 import { openExternalLink } from '@/app/shell/ui'
 import AssetThumbnail from '@/components/assets-panel/AssetThumbnail.vue'
 import { findAssetPage } from '@/components/assets-panel/page'
+import EmptyState from '@/components/forevector/character/EmptyState.vue'
 import { nodeIcon } from '@/components/icons'
 import { useLibraryEntry } from '@/components/libraries/useLibraryEntry'
 import AppButton from '@/components/ui/button/AppButton.vue'
 import { AppDialogRoot, useDialogUI } from '@/components/ui/dialog'
-import AppPlaceholder from '@/components/ui/feedback/AppPlaceholder.vue'
 import AppInput from '@/components/ui/input/AppInput.vue'
 import AppContextMenuRoot from '@/components/ui/menu/AppContextMenuRoot.vue'
 import AppContextMenuTrigger from '@/components/ui/menu/AppContextMenuTrigger.vue'
@@ -36,6 +36,7 @@ import { useHeldContent } from '@/components/ui/overlay/held'
 import Tip from '@/components/ui/overlay/Tip.vue'
 import SegmentedControl from '@/components/ui/select/SegmentedControl.vue'
 import { ASSET_GRID_THUMBNAIL_SIZE, ASSET_LIST_THUMBNAIL_SIZE } from '@/constants'
+import { sidebar } from '@/theme/forevector/left-pane'
 
 type AssetView = 'grid' | 'list'
 
@@ -351,13 +352,14 @@ async function insertSelectedAsset() {
 
 <template>
   <section data-test-id="assets-panel" class="flex min-h-0 flex-1 flex-col overflow-hidden">
+    <!-- Forevector: at the pane's narrowest the placeholder ends in an ellipsis, not a hard cut. -->
     <div class="flex shrink-0 items-center gap-2 px-2 py-2">
       <AppInput
         v-model="query"
         type="search"
         data-test-id="assets-search"
         size="sm"
-        class="min-w-0 flex-1"
+        class="min-w-0 flex-1 text-ellipsis"
         :placeholder="libraryMessages.searchLocalComponents"
       />
       <AppButton
@@ -392,9 +394,10 @@ async function insertSelectedAsset() {
       </SegmentedControl>
     </div>
 
-    <div class="flex min-h-0 flex-1 flex-col overflow-y-auto px-2 pb-2">
+    <!-- Forevector: Aura's sidebar content, group captions and rows (theme/forevector/left-pane.ts). -->
+    <div class="flex min-h-0 flex-1 flex-col overflow-y-auto px-1.5 pb-1.5">
       <section v-for="group in assetGroups" :key="group.pageId" class="mb-3">
-        <h2 class="mb-1 px-1 text-2xs font-semibold text-muted">
+        <h2 :class="sidebar.assetGroupTitle">
           {{ group.pageName }}
         </h2>
         <div :class="assetView === 'grid' ? 'grid grid-cols-2 gap-2' : 'flex flex-col gap-0.5'">
@@ -408,38 +411,44 @@ async function insertSelectedAsset() {
                 :draggable="!!asset.componentId"
                 :aria-busy="insertingAssetId === asset.id"
                 :class="[
-                  'group/asset rounded text-start text-xs text-surface hover:bg-hover',
+                  sidebar.assetItem,
                   focusStyles.ring,
-                  assetView === 'grid'
-                    ? 'flex min-w-0 flex-col items-center gap-1 p-1.5'
-                    : 'flex w-full items-center gap-2 px-1.5 py-1'
+                  assetView === 'grid' ? sidebar.assetTile : sidebar.assetRow
                 ]"
                 @click="void openDetails(asset)"
                 @keydown="onAssetKeydown($event, asset)"
                 @dragstart="onDragStart($event, asset)"
               >
-                <AssetThumbnail
-                  v-if="asset.componentId"
-                  :node-id="asset.componentId"
-                  :alt="`${asset.name} preview`"
-                  :size="
-                    assetView === 'grid' ? ASSET_GRID_THUMBNAIL_SIZE : ASSET_LIST_THUMBNAIL_SIZE
-                  "
-                />
-                <AssetThumbnail
-                  v-else-if="asset.thumbnail"
-                  :png="asset.thumbnail"
-                  :alt="`${asset.name} preview`"
-                  :size="
-                    assetView === 'grid' ? ASSET_GRID_THUMBNAIL_SIZE : ASSET_LIST_THUMBNAIL_SIZE
-                  "
-                />
-                <component
-                  :is="nodeIcon(asset.node)"
-                  v-else
-                  class="size-4 shrink-0 text-component"
-                  aria-hidden="true"
-                />
+                <!-- Forevector: a tile shows its description on hover, as Figma's grid does; the
+                list shows it under the name. -->
+                <Tip
+                  lazy
+                  :label="asset.description"
+                  :disabled="assetView !== 'grid' || !asset.description"
+                >
+                  <AssetThumbnail
+                    v-if="asset.componentId"
+                    :node-id="asset.componentId"
+                    :alt="`${asset.name} preview`"
+                    :size="
+                      assetView === 'grid' ? ASSET_GRID_THUMBNAIL_SIZE : ASSET_LIST_THUMBNAIL_SIZE
+                    "
+                  />
+                  <AssetThumbnail
+                    v-else-if="asset.thumbnail"
+                    :png="asset.thumbnail"
+                    :alt="`${asset.name} preview`"
+                    :size="
+                      assetView === 'grid' ? ASSET_GRID_THUMBNAIL_SIZE : ASSET_LIST_THUMBNAIL_SIZE
+                    "
+                  />
+                  <component
+                    :is="nodeIcon(asset.node)"
+                    v-else
+                    class="size-4 shrink-0 text-component"
+                    aria-hidden="true"
+                  />
+                </Tip>
                 <span :class="assetView === 'grid' ? 'w-full min-w-0' : 'min-w-0 flex-1'">
                   <span class="flex min-w-0 items-center gap-1">
                     <span data-test-id="asset-name" class="truncate">{{ asset.name }}</span>
@@ -528,16 +537,21 @@ async function insertSelectedAsset() {
         </div>
       </section>
 
-      <AppPlaceholder
-        v-if="filteredAssets.length === 0"
+      <!-- Forevector: hairline empty states: a lens over an empty slot for a search that finds
+           nothing, a stamp and its prints for a file with no components yet. -->
+      <EmptyState
+        v-if="filteredAssets.length === 0 && query.trim()"
         data-test-id="assets-empty"
-        :label="panels.noLocalComponents"
-        size="compact"
+        :heading="panels.noComponentsFound"
       >
-        <template #icon>
-          <icon-lucide-component class="size-4" />
-        </template>
-      </AppPlaceholder>
+      </EmptyState>
+      <EmptyState
+        v-else-if="filteredAssets.length === 0"
+        data-test-id="assets-empty"
+        :heading="panels.noLocalComponents"
+        :detail="panels.noLocalComponentsHint"
+      >
+      </EmptyState>
     </div>
 
     <AppDialogRoot

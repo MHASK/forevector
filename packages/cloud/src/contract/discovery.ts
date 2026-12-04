@@ -7,7 +7,13 @@ import { cloudBillingDiscoverySchema } from './billing'
 import { cloudServicesDiscoverySchema } from './services'
 
 export const CLOUD_PROTOCOL_VERSION = '1' as const
-export const CLOUD_DISCOVERY_PATH = '/.well-known/openpencil' as const
+/**
+ * Forevector: where a server describes itself. Servers also answer at upstream's
+ * `LEGACY_CLOUD_DISCOVERY_PATH`, where desktop apps from before the rename ask, and editors ask
+ * there when a server from before the rename has no Tomadora address.
+ */
+export const CLOUD_DISCOVERY_PATH = '/.well-known/tomadora' as const
+export const LEGACY_CLOUD_DISCOVERY_PATH = '/.well-known/openpencil' as const
 
 export const cloudDeploymentSchema = v.picklist(['official', 'self-hosted'])
 export type CloudDeployment = v.InferOutput<typeof cloudDeploymentSchema>
@@ -64,7 +70,14 @@ export const cloudCapabilitiesSchema = v.object({
    * Whether the server's editor may pair a tab with a coding agent, without an account
    * (`agent-pairing.ts`); servers before it pair none.
    */
-  agents: v.optional(v.boolean(), false)
+  agents: v.optional(v.boolean(), false),
+  /**
+   * Forevector: whether the server stores team files: documents, their versions, thumbnails,
+   * images, and live rooms' state. Without it the server only coordinates (sign-in, projects,
+   * membership, signalling): team files live on members' devices and sync peer to peer, and files
+   * it stored before stay readable but take no new writes. Servers before it store them.
+   */
+  teamFileStorage: v.optional(v.boolean(), true)
 })
 export type CloudCapabilities = v.InferOutput<typeof cloudCapabilitiesSchema>
 
@@ -95,8 +108,12 @@ function isSemVer(value: string): boolean {
  * The header desktop editors send with each request, naming their version, so a server can refuse
  * an editor older than its `minimumEditorVersion`. Browser editors leave it out: the server serves
  * them, and an older server's CORS rules would refuse a header they don't list.
+ *
+ * Forevector: renamed; servers still read upstream's `LEGACY_CLOUD_EDITOR_VERSION_HEADER`, which
+ * desktop apps from before the rename send.
  */
-export const CLOUD_EDITOR_VERSION_HEADER = 'X-OpenPencil-Editor-Version' as const
+export const CLOUD_EDITOR_VERSION_HEADER = 'X-Tomadora-Editor-Version' as const
+export const LEGACY_CLOUD_EDITOR_VERSION_HEADER = 'X-OpenPencil-Editor-Version' as const
 
 /**
  * Whether `version` is `minimum` or later, in SemVer order: a pre-release comes before its
@@ -144,7 +161,7 @@ const webURLSchema = v.pipe(
 
 /**
  * How a self-hosted server names itself on its public pages: the operator's name and logo in the
- * bar, and where its people get help. The official server is OpenPencil's own and names none.
+ * bar, and where its people get help. The official server is the product's own and names none.
  */
 export const cloudBrandingSchema = v.object({
   name: v.optional(v.pipe(v.string(), v.trim(), v.minLength(1), v.maxLength(80))),

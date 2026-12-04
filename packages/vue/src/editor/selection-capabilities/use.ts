@@ -63,6 +63,17 @@ export function useSelectionCapabilities() {
       () => layersToOutline(editor.getSelectedNodes(), editor.graph).length > 0
     ),
     canGoToMainComponent: computed(() => selection.isInstance.value),
+    // Forevector: the instance menu's Reset all changes and Push changes, Create multiple components.
+    canResetOverrides: useSceneComputed(() =>
+      [...selectedIds.value].some((id) => editor.hasInstanceOverrides(id))
+    ),
+    canPushOverridesToMain: useSceneComputed(
+      () =>
+        selectedCount.value === 1 &&
+        !!selectedNode.value &&
+        editor.canPushOverridesToMainComponent(selectedNode.value.id)
+    ),
+    canCreateMultipleComponents: computed(() => selectedCount.value > 1),
     canCreateInstance: computed(() => selectedNode.value?.type === 'COMPONENT'),
     canCreateSlot: selection.canCreateSlot,
     canSetAsThumbnail: computed(() => selection.thumbnailAction.value === 'set'),

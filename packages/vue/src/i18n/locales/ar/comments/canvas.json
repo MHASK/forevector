@@ -1,0 +1,21 @@
+{
+  "leaveComment": "اترك تعليقًا",
+  "markResolved": "وضع علامة كمحلول",
+  "markUnresolved": "وضع علامة كغير محلول",
+  "threadActions": "إجراءات التعليق",
+  "closeComment": "إغلاق التعليق",
+  "replies": {
+    "zero": "لا ردود",
+    "one": "رد واحد",
+    "two": "ردّان",
+    "few": "{count} ردود",
+    "many": "{count} ردًا",
+    "other": "{count} رد"
+  },
+  "discardTitle": "هل تريد تجاهل التغييرات؟",
+  "discardText": "في هذا التعليق تغييرات لم تُرسل. هل تريد تجاهلها؟",
+  "keepEditing": "متابعة التحرير",
+  "discard": "تجاهل",
+  "commentsHidden": "التعليقات مخفية",
+  "commentsShown": "التعليقات ظاهرة"
+}

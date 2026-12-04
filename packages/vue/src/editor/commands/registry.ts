@@ -54,6 +54,10 @@ export const EDITOR_COMMAND_METADATA = {
   'selection.detachInstance': { shortcut: 'Mod+Alt+B' },
   'selection.detachIcon': {},
   'selection.goToMainComponent': {},
+  // Forevector: the instance's Reset all changes and Push changes, and Create multiple components.
+  'selection.resetAllOverrides': { contextTestId: 'context-reset-all-overrides' },
+  'selection.pushOverridesToMain': { contextTestId: 'context-push-overrides' },
+  'selection.createMultipleComponents': { contextTestId: 'context-create-multiple-components' },
   'selection.createInstance': {},
   'selection.createSlot': { contextTestId: 'context-create-slot' },
   'selection.setAsThumbnail': { contextTestId: 'context-set-as-thumbnail' },

@@ -11,7 +11,8 @@ import { downloadBlob } from '@/app/document/io/browser'
 
 import type { TraceAsset, TraceStore } from './types'
 
-export const CHAT_TRACE_FORMAT = 'openpencil-chat-trace'
+// Forevector: written under the product's name; nothing in the app reads a trace back.
+export const CHAT_TRACE_FORMAT = 'tomadora-chat-trace'
 export const CHAT_TRACE_VERSION = 2
 
 /**

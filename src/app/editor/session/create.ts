@@ -1,6 +1,6 @@
 import { shallowReactive } from 'vue'
 
-import { createEditor, LayerThumbnails } from '@open-pencil/core'
+import { createEditor } from '@open-pencil/core'
 import { BUILTIN_IO_FORMATS, IORegistry } from '@open-pencil/core/io'
 import { setVideoFillReader } from '@open-pencil/core/tools'
 import { SceneGraph } from '@open-pencil/scene-graph'
@@ -39,6 +39,7 @@ import {
   type AppEditorState,
   type AppSwitchPageOptions
 } from '@/app/editor/session/types'
+import { createLayerThumbnails } from '@/app/forevector/thumbnails'
 import { createVideoReader } from '@/app/forevector/video/reader'
 import { notificationMessages } from '@/app/i18n/notifications'
 import { toast } from '@/app/shell/ui'
@@ -90,7 +91,7 @@ function buildEditorStore(initialGraph?: SceneGraph) {
   )
   editor.onEditorEvent('graph:replaced', syncDocumentColorSpace)
   const recentPages = createRecentPages(editor)
-  const layerThumbnails = new LayerThumbnails(editor)
+  const layerThumbnails = createLayerThumbnails(editor, state) // Forevector: idle, once opened
 
   const preparationEvents = createEditorPreparationEvents()
   const preparationLifecycle = new Map<

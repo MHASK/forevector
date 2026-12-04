@@ -1,0 +1,11 @@
+{
+  "id": "1:12",
+  "type": "SECTION",
+  "name": "Flows",
+  "x": 400,
+  "width": 500,
+  "height": 900,
+  "children": [
+    { "$file": "receipt_1-13.json" }
+  ]
+}

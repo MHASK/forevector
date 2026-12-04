@@ -16,10 +16,16 @@ import PanelFieldGroup from '@/components/ui/panel/PanelFieldGroup.vue'
 import AppCheckbox from '@/components/ui/toggle/AppCheckbox.vue'
 
 /** A texture effect's settings as Figma's panel lays them out: grain size, radius, clipping. */
-const { effect, index, nodeIds } = defineProps<{
+const {
+  effect,
+  index,
+  nodeIds,
+  showRadius = true
+} = defineProps<{
   effect: Effect
   index: number
   nodeIds: readonly string[]
+  showRadius?: boolean
 }>()
 const emit = defineEmits<{
   scrub: [changes: EffectChange]
@@ -57,7 +63,8 @@ function radiusChange(radius: number): Partial<Effect> {
       disabled
     />
   </PanelFieldGroup>
-  <PanelFieldGroup :label="panels.radius">
+  <!-- Forevector: the Filters row's slider can show the radius instead. -->
+  <PanelFieldGroup v-if="showRadius" :label="panels.radius">
     <VariableNumberField
       :aria-label="panels.radius"
       :model-value="effect.radius"

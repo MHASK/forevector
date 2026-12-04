@@ -210,6 +210,34 @@ export function createSelectionCommands({
       enabled: capabilities.canGoToMainComponent,
       run: () => void editor.goToMainComponent()
     },
+    // Forevector: Figma's instance menu entries and its "Create multiple components".
+    'selection.resetAllOverrides': {
+      id: 'selection.resetAllOverrides',
+      get label() {
+        return t.value.resetAllChanges
+      },
+      enabled: capabilities.canResetOverrides,
+      run: () => void editor.resetInstanceOverrides([...selection.selectedIds.value])
+    },
+    'selection.pushOverridesToMain': {
+      id: 'selection.pushOverridesToMain',
+      get label() {
+        return t.value.pushChangesToMain
+      },
+      enabled: capabilities.canPushOverridesToMain,
+      run: () => {
+        const node = selection.selectedNode.value
+        if (node) editor.pushOverridesToMainComponent(node.id)
+      }
+    },
+    'selection.createMultipleComponents': {
+      id: 'selection.createMultipleComponents',
+      get label() {
+        return t.value.createMultipleComponents
+      },
+      enabled: capabilities.canCreateMultipleComponents,
+      run: () => void editor.createMultipleComponents()
+    },
     'selection.createSlot': {
       id: 'selection.createSlot',
       get label() {

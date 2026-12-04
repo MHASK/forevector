@@ -5,7 +5,8 @@ import type {
   CloudSessionResolver
 } from '#cloud/server'
 
-const TEST_SESSION_COOKIE = 'openpencil-cloud-e2e-session'
+// Forevector: Tomadora's names.
+const TEST_SESSION_COOKIE = 'tomadora-cloud-e2e-session'
 
 export const cloudE2EActors = {
   owner: {

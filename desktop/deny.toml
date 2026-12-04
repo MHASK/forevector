@@ -26,6 +26,11 @@ allow = [
   "Zlib",
 ]
 confidence-threshold = 0.9
+# Forevector: git2 and libgit2-sys declare MIT OR Apache-2.0, but libgit2-sys compiles the C
+# libgit2 it vendors into the app: GPL-2.0 with a linking exception (commonly recorded as
+# GPL-2.0-only WITH GCC-exception-2.0), bundling LibXDiff (LGPL-2.1-or-later), PCRE2 (BSD-3-Clause)
+# and MIT code; see libgit2/COPYING in the crate. The linking exception allows the app; NOTICE says
+# so, as the crate's metadata does not.
 # Only system-deps' build scripts use it, so it is never compiled into the app.
 exceptions = [{ allow = ["Apache-2.0 WITH LLVM-exception"], crate = "target-lexicon" }]
 

@@ -9,9 +9,14 @@ import { AUTOMATION_HTTP_PORT } from '@open-pencil/core/constants'
  * and the discovery JSON file.
  *
  * Socket directory layout (overridable via OPENPENCIL_MCP_SOCKET):
- *   macOS:   ~/Library/Application Support/OpenPencil/
- *   Linux:   $XDG_RUNTIME_DIR/openpencil/  (fallback: ~/.openpencil/)
- *   Windows: %LOCALAPPDATA%\OpenPencil\  (fallback: ~\AppData\Local\OpenPencil\)
+ *   macOS:   ~/Library/Application Support/com.touchstage.forevector/
+ *   Linux:   $XDG_RUNTIME_DIR/tomadora/  (fallback: ~/.tomadora/)
+ *   Windows: %LOCALAPPDATA%\com.touchstage.forevector\  (fallback: ~\AppData\Local\…)
+ *
+ * Forevector: on macOS and Windows the folder is the desktop app's own data folder, named for its
+ * bundle identifier, since another app may own one named `Tomadora`. A server from before keeps
+ * its files under an old name, `Tomadora` or `OpenPencil` (`openpencil` on Linux), where
+ * `readDiscoveryFile` still looks (`getLegacyDiscoveryPaths`).
  *
  * On Windows, Unix domain sockets are unavailable — the server uses TCP only.
  *
@@ -31,8 +36,21 @@ import { AUTOMATION_HTTP_PORT } from '@open-pencil/core/constants'
  * OPENPENCIL_MCP_SOCKET is set, the discovery file stays at getPlatformDir().
  */
 
-const DIR_NAME_UNIX = 'openpencil'
-const DIR_NAME_MACOS = 'OpenPencil'
+// Forevector: the app's own folder (`identifier` in `desktop/tauri.conf.json`), with the names
+// servers from before used, newest first.
+const DIR_NAMES: DirNames = { unix: 'tomadora', macos: 'com.touchstage.forevector' }
+const LEGACY_DIR_NAMES: readonly DirNames[] = [
+  { unix: 'tomadora', macos: 'Tomadora' },
+  { unix: 'openpencil', macos: 'OpenPencil' }
+]
+
+interface DirNames {
+  /** The folder's name on Linux and other Unix systems. */
+  unix: string
+  /** Its name on macOS and Windows. */
+  macos: string
+}
+
 /** The name a server's runtime files share: `mcp`, or `mcp-<port>` off the default port. */
 function runtimeName(port: number): string {
   return port > 0 && port !== AUTOMATION_HTTP_PORT ? `mcp-${port}` : 'mcp'
@@ -62,30 +80,24 @@ const isWindows = platform() === 'win32'
  * filesystem, not the permission bits.
  */
 async function getPlatformDir(): Promise<string> {
-  let dir: string
-
-  if (isMacOS) {
-    dir = join(homedir(), 'Library', 'Application Support', DIR_NAME_MACOS)
-  } else if (isWindows) {
-    const localAppData = process.env.LOCALAPPDATA?.trim()
-    if (localAppData) {
-      dir = join(localAppData, DIR_NAME_MACOS)
-    } else {
-      dir = join(homedir(), 'AppData', 'Local', DIR_NAME_MACOS)
-    }
-  } else {
-    // Linux / other Unix
-    const xdgRuntime = process.env.XDG_RUNTIME_DIR?.trim()
-    if (xdgRuntime) {
-      dir = join(xdgRuntime, DIR_NAME_UNIX)
-    } else {
-      dir = join(homedir(), `.${DIR_NAME_UNIX}`)
-    }
-  }
-
+  const dir = platformDirNamed(DIR_NAMES)
   await mkdir(dir, { recursive: true, mode: 0o700 })
   if (!isWindows) await chmod(dir, 0o700)
   return dir
+}
+
+/** The platform directory for MCP runtime files under `names`, without creating it. */
+function platformDirNamed(names: DirNames): string {
+  if (isMacOS) return join(homedir(), 'Library', 'Application Support', names.macos)
+  if (isWindows) {
+    const localAppData = process.env.LOCALAPPDATA?.trim()
+    return localAppData
+      ? join(localAppData, names.macos)
+      : join(homedir(), 'AppData', 'Local', names.macos)
+  }
+  // Linux / other Unix
+  const xdgRuntime = process.env.XDG_RUNTIME_DIR?.trim()
+  return xdgRuntime ? join(xdgRuntime, names.unix) : join(homedir(), `.${names.unix}`)
 }
 
 /**
@@ -162,6 +174,22 @@ export async function getDiscoveryPath(port: number = mcpFilesPort()): Promise<s
 }
 
 /**
+ * Forevector: the discovery files servers from before the folder's renames keep, under its old
+ * names, newest first, which clients read when the current one names no running server. None
+ * when OPENPENCIL_MCP_DISCOVERY_PATH names the file. Nothing is created.
+ */
+export function getLegacyDiscoveryPaths(port: number = mcpFilesPort()): string[] {
+  if (process.env.OPENPENCIL_MCP_DISCOVERY_PATH?.trim()) return []
+  const current = platformDirNamed(DIR_NAMES)
+  return (
+    LEGACY_DIR_NAMES.map(platformDirNamed)
+      // On Linux the folder kept its name.
+      .filter((dir) => dir !== current)
+      .map((dir) => join(dir, `${runtimeName(port)}.json`))
+  )
+}
+
+/**
  * Returns true if the current platform supports Unix domain sockets.
  * Unix domain sockets are available on macOS, Linux, and other POSIX
  * platforms but not on native Windows. WSL is detected as Linux.
@@ -184,5 +212,8 @@ export {
   APP_RPC_DEADLINE_MS,
   APP_WAIT_DEADLINE_MS,
   CLIENT_RPC_DEADLINE_MS,
-  SERVER_RPC_DEADLINE_MS
+  SERVER_RPC_DEADLINE_MS,
+  SLOW_APP_RPC_DEADLINE_MS,
+  isSlowRPC,
+  rpcDeadlines
 } from './deadlines'

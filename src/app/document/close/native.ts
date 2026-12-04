@@ -13,11 +13,16 @@ export type NativeMessageDialog = (
 /** Desktop uses the platform alert so the choice matches the rest of the operating system. */
 export async function chooseNativeDocumentClose(
   documentName: string,
-  show: NativeMessageDialog = message
+  show: NativeMessageDialog = message,
+  // Forevector: a line about the document, as a branch's work not yet merged (close-note.ts).
+  note: string | null = null
 ): Promise<CloseChoice> {
   const files = messageStores.files.get()
   const common = messageStores.common.get()
-  const result = await show(files.saveBeforeClosingDescription, {
+  const description = note
+    ? `${files.saveBeforeClosingDescription}\n\n${note}`
+    : files.saveBeforeClosingDescription
+  const result = await show(description, {
     title: files.saveBeforeClosing({ name: documentName }),
     kind: 'warning',
     buttons: { yes: common.save, no: files.discard, cancel: common.cancel }

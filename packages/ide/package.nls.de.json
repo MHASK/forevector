@@ -1,0 +1,7 @@
+{
+  "displayName": "Tomadora",
+  "description": "Öffne und bearbeite Tomadora-Designdateien (.fig, .jam, .deck) in deinem Editor, mit der Tomadora-App, die du betreibst.",
+  "customEditor.displayName": "Tomadora",
+  "configuration.title": "Tomadora",
+  "configuration.appUrl": "Adresse der Tomadora-Web-App, die deine Designdateien öffnet, etwa `http://localhost:1440` für eine App auf diesem Computer. Für eine App auf einem anderen Computer https verwenden. Dateien öffnen sich erst, wenn dies gesetzt ist."
+}

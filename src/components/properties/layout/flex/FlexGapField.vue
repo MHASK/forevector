@@ -40,8 +40,8 @@ function setMode(value: string) {
     <div ref="anchor" class="min-w-0">
       <PanelField v-if="auto" data-test-id="layout-gap-input">
         <template #leading>
-          <icon-lucide-align-horizontal-space-between v-if="horizontal" class="size-3.5" />
-          <icon-lucide-align-vertical-space-between v-else class="size-3.5" />
+          <icon-lucide-align-horizontal-space-between v-if="horizontal" class="size-3" />
+          <icon-lucide-align-vertical-space-between v-else class="size-3" />
         </template>
         {{ panels.auto }}
         <template #trailing>
@@ -68,8 +68,8 @@ function setMode(value: string) {
         @cancel="ctx.cancelPreview"
       >
         <template #icon>
-          <icon-lucide-align-horizontal-space-between v-if="horizontal" class="size-3.5" />
-          <icon-lucide-align-vertical-space-between v-else class="size-3.5" />
+          <icon-lucide-align-horizontal-space-between v-if="horizontal" class="size-3" />
+          <icon-lucide-align-vertical-space-between v-else class="size-3" />
         </template>
         <template v-if="allowAuto" #menu>
           <SelectFieldTrigger

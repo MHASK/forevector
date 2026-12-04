@@ -52,7 +52,8 @@ const columns = computed<Array<{ title: string; links: SiteLinkTarget[] }>>(() =
         ? [{ label: communityMessages.value.siteCloudDocs, href: CLOUD_DOCS_URL, external: true }]
         : []),
       { label: 'GitHub', href: REPOSITORY_URL, external: true },
-      { label: 'Discord', href: COMMUNITY_URL, external: true }
+      // Forevector: no community to link yet (`COMMUNITY_URL`).
+      ...(COMMUNITY_URL ? [{ label: 'Discord', href: COMMUNITY_URL, external: true }] : [])
     ]
   },
   ...(site.legalLinks.value.length > 0

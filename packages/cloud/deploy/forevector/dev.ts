@@ -147,7 +147,12 @@ function deploymentTOML(google: GoogleClient | null): string {
         credential_lifetime_minutes: 720
       }
     },
-    documents: { retention_days: 30, purge_grace_days: 7 },
+    documents: {
+      retention_days: 30,
+      purge_grace_days: 7,
+      // Off unless TEAM_FILE_STORAGE=on: team files live on members' devices.
+      team_file_storage: process.env.TEAM_FILE_STORAGE === 'on' ? 'on' : 'off'
+    },
     email: {
       transport: 'smtp',
       from: 'Tomadora <forevector@localhost>',
@@ -266,6 +271,8 @@ async function up(): Promise<void> {
       ...process.env,
       HOST: '127.0.0.1',
       PORT: String(PORTS.server),
+      TOMADORA_CLOUD_CONFIG: configFile,
+      TOMADORA_CLOUD_DEV_SITE_URL: siteURL,
       OPENPENCIL_CLOUD_CONFIG: configFile,
       OPENPENCIL_CLOUD_DEV_SITE_URL: siteURL,
       DATABASE_URL: `postgresql://forevector:${secrets.POSTGRES_PASSWORD}@127.0.0.1:${PORTS.postgres}/forevector`,

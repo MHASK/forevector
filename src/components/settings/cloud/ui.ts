@@ -1,5 +1,6 @@
 import { tv } from 'tailwind-variants'
 
-import serversTheme from '@/theme/cloud/servers'
+// Forevector: Settings draws the servers as Aura's account rows.
+import serversTheme from '@/theme/forevector/settings-cloud'
 
 export const cloudServers = tv(serversTheme)

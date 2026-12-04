@@ -37,6 +37,12 @@ const RELATIVE_DAYS = 7
 const formats = new Map<string, Intl.DateTimeFormat>()
 const relativeFormats = new Map<string, Intl.RelativeTimeFormat>()
 
+/**
+ * Forevector: how a relative time reads: `short`, "5 min. ago", or `long`, "5 minutes ago", as
+ * Paper's comments write it.
+ */
+export type RelativeTimeStyle = 'short' | 'long'
+
 function dateFormat(format: DateFormat, locale: string): Intl.DateTimeFormat {
   const key = `${locale}\u0000${format}`
   let found = formats.get(key)
@@ -47,11 +53,12 @@ function dateFormat(format: DateFormat, locale: string): Intl.DateTimeFormat {
   return found
 }
 
-function relativeFormat(locale: string): Intl.RelativeTimeFormat {
-  let found = relativeFormats.get(locale)
+function relativeFormat(locale: string, style: RelativeTimeStyle): Intl.RelativeTimeFormat {
+  const key = `${locale}\u0000${style}`
+  let found = relativeFormats.get(key)
   if (!found) {
-    found = new Intl.RelativeTimeFormat(locale, { numeric: 'auto', style: 'short' })
-    relativeFormats.set(locale, found)
+    found = new Intl.RelativeTimeFormat(locale, { numeric: 'auto', style })
+    relativeFormats.set(key, found)
   }
   return found
 }
@@ -84,13 +91,21 @@ export function formatTimeOrDay(value: DateInput, now: number, locale: string): 
  * "now", "5 min. ago", "3 hr. ago", then "yesterday" or "3 days ago" by calendar day, then a short
  * date; empty for a bad date. Days count midnights where the person is, not 24-hour spans, so
  * something from late the day before yesterday never reads as "yesterday".
+ * Forevector: the `long` style spells units out, "5 minutes ago", and under a minute reads
+ * `justNow` when given ("just now", as Paper's comments say), else the locale's "now".
  */
-export function formatRelativeTime(value: DateInput, now: number, locale: string): string {
+export function formatRelativeTime(
+  value: DateInput,
+  now: number,
+  locale: string,
+  style: RelativeTimeStyle = 'short',
+  justNow?: string
+): string {
   const time = timeOf(value)
   if (time === null) return ''
   const elapsed = Math.max(0, now - time)
-  const relative = relativeFormat(locale)
-  if (elapsed < MINUTE) return relative.format(0, 'second')
+  const relative = relativeFormat(locale, style)
+  if (elapsed < MINUTE) return justNow ?? relative.format(0, 'second')
   if (elapsed < HOUR) return relative.format(-Math.floor(elapsed / MINUTE), 'minute')
   if (elapsed < DAY) return relative.format(-Math.floor(elapsed / HOUR), 'hour')
   // A day may run 25 hours when the clocks change, so a full day ago is at least yesterday.
@@ -112,6 +127,9 @@ export function useDateFormat() {
   return {
     format: (value: DateInput, format: DateFormat) => formatDate(value, format, locale.value),
     timeOrDay: (value: DateInput) => formatTimeOrDay(value, now.value.getTime(), locale.value),
-    relative: (value: DateInput) => formatRelativeTime(value, now.value.getTime(), locale.value)
+    relative: (value: DateInput) => formatRelativeTime(value, now.value.getTime(), locale.value),
+    // Forevector: comments' long relative times, "just now", "6 minutes ago".
+    relativeLong: (value: DateInput, justNow?: string) =>
+      formatRelativeTime(value, now.value.getTime(), locale.value, 'long', justNow)
   }
 }

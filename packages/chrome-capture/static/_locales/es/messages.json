@@ -1,0 +1,47 @@
+{
+  "extName": {
+    "message": "Tomadora Capture"
+  },
+  "extDescription": {
+    "message": "Copia una página web, o una parte, y pégala en Tomadora como capas que puedes editar. Nada sale de tu ordenador."
+  },
+  "actionTitle": {
+    "message": "Copiar esta página para Tomadora"
+  },
+  "commandCapturePage": {
+    "message": "Copiar toda la página"
+  },
+  "commandPickElement": {
+    "message": "Elegir una parte de la página para copiarla"
+  },
+  "popupCopyPage": {
+    "message": "Copiar toda la página"
+  },
+  "popupPickElement": {
+    "message": "Elegir un elemento"
+  },
+  "popupHint": {
+    "message": "Después, pégala en un archivo de Tomadora."
+  },
+  "popupPrivacy": {
+    "message": "Nada sale de tu ordenador."
+  },
+  "statusCopying": {
+    "message": "Copiando…"
+  },
+  "statusCopied": {
+    "message": "Copiado. Pégalo en un archivo de Tomadora."
+  },
+  "statusTooLarge": {
+    "message": "Esta página es demasiado grande para copiarla (más de 15 MB). Elige una parte."
+  },
+  "statusRestricted": {
+    "message": "Esta página no se puede copiar. Las páginas del navegador y la tienda de extensiones están vetadas."
+  },
+  "statusFailed": {
+    "message": "No se pudo copiar esta página."
+  },
+  "pickerHint": {
+    "message": "Haz clic en una parte de la página para copiarla. Pulsa Esc para parar."
+  }
+}

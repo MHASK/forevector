@@ -5,7 +5,12 @@ import { computed, ref } from 'vue'
 import { IS_BROWSER } from '@open-pencil/core/constants'
 
 const homeLocationSchema = v.variant('kind', [
+  /** Forevector: Home, Aura's list of files; keeps Recent's id so stored places keep their meaning. */
   v.object({ kind: v.literal('recent') }),
+  /** Forevector: the Board, which Home no longer shows: a stored Board opens Recent. */
+  v.object({ kind: v.literal('board') }),
+  /** Forevector: Home › Reviews, the reviews that ask something of the person. */
+  v.object({ kind: v.literal('reviews') }),
   /** Forevector: the files saved on this device, as Figma's Drafts while signed out. */
   v.object({ kind: v.literal('drafts') }),
   /** Forevector: the server's community gallery, when it has none; one it has is a workspace. */

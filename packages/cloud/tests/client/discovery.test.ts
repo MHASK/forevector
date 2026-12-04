@@ -3,11 +3,16 @@ import { describe, expect, test } from 'bun:test'
 import { CloudClientError, discoverCloud } from '#cloud/client'
 import { CLOUD_PROTOCOL_VERSION } from '#cloud/contract'
 
+// Forevector: Tomadora's names.
+/** The path a request asks for. */
+const pathOf = (input: RequestInfo | URL) =>
+  new URL(input instanceof Request ? input.url : input).pathname
+
 const discovery = {
   protocolVersion: CLOUD_PROTOCOL_VERSION,
   deployment: 'official' as const,
-  apiURL: 'https://cloud.openpencil.dev/api',
-  authURL: 'https://cloud.openpencil.dev/api/auth',
+  apiURL: 'https://cloud.example.com/api',
+  authURL: 'https://cloud.example.com/api/auth',
   localEditor: true,
   authentication: {
     socialProviders: ['apple' as const, 'google' as const],
@@ -29,34 +34,83 @@ const discovery = {
     collaboration: false,
     embedding: false,
     apps: false,
-    agents: false
+    agents: false,
+    teamFileStorage: true
   }
 }
 
 describe('discoverCloud', () => {
   test('loads and validates discovery from the well-known path', async () => {
     let requestedURL = ''
-    const result = await discoverCloud('https://cloud.openpencil.dev/custom?ignored=yes', {
+    const result = await discoverCloud('https://cloud.example.com/custom?ignored=yes', {
       fetch: async (input) => {
         requestedURL = String(input)
         return Response.json(discovery)
       }
     })
 
-    expect(requestedURL).toBe('https://cloud.openpencil.dev/.well-known/openpencil')
+    expect(requestedURL).toBe('https://cloud.example.com/.well-known/tomadora')
     expect(result).toEqual(discovery)
   })
 
+  test('asks at upstream’s address when a server from before the rename has no Tomadora one', async () => {
+    const requested: string[] = []
+    const result = await discoverCloud('https://cloud.example.com/custom', {
+      fetch: async (input) => {
+        requested.push(pathOf(input))
+        return pathOf(input) === '/.well-known/openpencil'
+          ? Response.json(discovery)
+          : new Response(null, { status: 404 })
+      }
+    })
+
+    expect(requested).toEqual(['/.well-known/tomadora', '/.well-known/openpencil'])
+    expect(result).toEqual(discovery)
+  })
+
+  test('asks at upstream’s address when a browser blocks the old server’s 404 for Tomadora’s', async () => {
+    const requested: string[] = []
+    const result = await discoverCloud('https://cloud.example.com', {
+      fetch: async (input) => {
+        requested.push(pathOf(input))
+        if (pathOf(input) === '/.well-known/openpencil') return Response.json(discovery)
+        throw new TypeError('Load failed')
+      }
+    })
+
+    expect(requested).toEqual(['/.well-known/tomadora', '/.well-known/openpencil'])
+    expect(result).toEqual(discovery)
+  })
+
+  test('asks only at Tomadora’s address unless it is not found', async () => {
+    for (const status of [500, 502, 403]) {
+      const requested: string[] = []
+      const request = discoverCloud('https://cloud.example.com', {
+        fetch: async (input) => {
+          requested.push(pathOf(input))
+          return new Response(null, { status })
+        }
+      })
+      await expect(request).rejects.toThrow(`HTTP ${status}`)
+      expect(requested).toEqual(['/.well-known/tomadora'])
+    }
+  })
+
   test('reports non-successful discovery responses', async () => {
-    const request = discoverCloud('https://cloud.openpencil.dev', {
-      fetch: async () => new Response(null, { status: 404 })
+    const requested: string[] = []
+    const request = discoverCloud('https://cloud.example.com', {
+      fetch: async (input) => {
+        requested.push(pathOf(input))
+        return new Response(null, { status: 404 })
+      }
     })
 
     await expect(request).rejects.toThrow('HTTP 404')
+    expect(requested).toEqual(['/.well-known/tomadora', '/.well-known/openpencil'])
   })
 
   test('rejects non-HTTP server URLs before fetching', async () => {
-    const request = discoverCloud('file:///tmp/openpencil', {
+    const request = discoverCloud('file:///tmp/tomadora', {
       fetch: async () => Response.json(discovery)
     })
 

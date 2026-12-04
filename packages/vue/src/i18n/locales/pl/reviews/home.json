@@ -1,0 +1,11 @@
+{
+  "reviews": "Recenzje",
+  "searchReviews": "Szukaj recenzji",
+  "waitingForYou": "Czekają na ciebie",
+  "youAsked": "Twoje prośby",
+  "reopened": "Otwarte ponownie",
+  "you": "Ty",
+  "noReviews": "Żadna recenzja na ciebie nie czeka i żadna, o którą prosisz, nie jest otwarta.",
+  "noMatchingReviews": "Brak pasujących recenzji",
+  "fileNotHere": "{name} nie ma na tym urządzeniu, więc jego recenzji nie można tu otworzyć."
+}

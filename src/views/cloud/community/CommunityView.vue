@@ -135,6 +135,7 @@ useHead({ title: () => communityMessages.value.communityTitle })
         <DocumentEntry
           v-for="document in shown"
           :key="document.id"
+          :owner="null"
           :name="document.name"
           :kind="document.kind"
           :metadata="metadata(document)"

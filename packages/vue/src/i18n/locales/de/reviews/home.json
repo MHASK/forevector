@@ -1,0 +1,11 @@
+{
+  "reviews": "Überprüfungen",
+  "searchReviews": "Überprüfungen durchsuchen",
+  "waitingForYou": "Warten auf dich",
+  "youAsked": "Von dir angefragt",
+  "reopened": "Wieder geöffnet",
+  "you": "Du",
+  "noReviews": "Keine Überprüfung wartet auf dich, und keine von dir angefragte ist offen.",
+  "noMatchingReviews": "Keine passenden Überprüfungen",
+  "fileNotHere": "{name} ist nicht auf diesem Gerät, daher kann seine Überprüfung hier nicht geöffnet werden."
+}

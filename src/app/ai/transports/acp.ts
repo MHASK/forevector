@@ -6,7 +6,7 @@ import {
   type Usage
 } from '@agentclientprotocol/sdk/unstable'
 import type { ChatTransport, UIMessage, UIMessageChunk } from 'ai'
-import { isEmptyObject } from 'es-toolkit'
+import { compact, isEmptyObject } from 'es-toolkit'
 import * as v from 'valibot'
 
 import type { ACPAgentDef } from '@open-pencil/core/constants'
@@ -54,6 +54,8 @@ import { subagentAgent } from '@/app/automation/agents'
 import { getMCPClientToken } from '@/app/automation/mcp/client-token'
 import { describeDiagnosticError, recordACPTransportFailure } from '@/app/diagnostics'
 import type { EditorStore } from '@/app/editor/active-store'
+// Forevector: the file's design memory goes with an agent's first instructions.
+import { designMemoryPrompt } from '@/app/forevector/memory/agents'
 
 /** What starting an agent reaches outside the transport, which tests replace. */
 export interface ACPStartup extends AgentLaunch {
@@ -184,6 +186,7 @@ export class ACPChatTransport implements ChatTransport<UIMessage> {
   private onAgentChoices: ((choices: AgentChoices) => void) | null
   /** Ends the permission requests of the turn now running, which a stopped turn leaves behind. */
   private startTimeoutMs: number | undefined
+  private lane: string | undefined
 
   constructor(options: {
     agentDef: ACPAgentDef
@@ -217,6 +220,7 @@ export class ACPChatTransport implements ChatTransport<UIMessage> {
     onAgentChoices?: (choices: AgentChoices) => void
     startup?: ACPStartup
     startTimeoutMs?: number
+    lane?: string // Forevector: the chat's lane in its document, whose run a reply is (reply/run.ts)
   }) {
     this.agentDef = options.agentDef
     this.cwd = options.cwd ?? '.'
@@ -231,6 +235,7 @@ export class ACPChatTransport implements ChatTransport<UIMessage> {
     this.onChoices = options.onChoices ?? null
     this.onAgentChoices = options.onAgentChoices ?? null
     this.startTimeoutMs = options.startTimeoutMs
+    this.lane = options.lane
   }
 
   async sendMessages({
@@ -265,7 +270,12 @@ export class ACPChatTransport implements ChatTransport<UIMessage> {
     }
 
     const carriesContext = !this.sentContext
-    const promptText = carriesContext ? `${this.designPrompt}\n\n${text}` : text
+    // Forevector: with the instructions, the file's design memory (`memory/agents.ts`); the agent
+    // reads it again with get_design_memory over MCP.
+    const memory = carriesContext && this.store ? designMemoryPrompt(this.store) : ''
+    const promptText = carriesContext
+      ? compact([this.designPrompt, memory, text]).join('\n\n')
+      : text
     this.sentContext = true
 
     const { connection, sessionId } = this.session
@@ -282,7 +292,7 @@ export class ACPChatTransport implements ChatTransport<UIMessage> {
         let closed = false
         // The reply's run collects the edits the agent's calls make in the chat's document.
         const store = this.store
-        const run = store ? startAgentRun(store, session.chat) : null
+        const run = store ? startAgentRun(store, session.chat, this.lane) : null
 
         function finish(reason: 'stop' | 'other' | 'error', errorText?: string) {
           if (closed) return

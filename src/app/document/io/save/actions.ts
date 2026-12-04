@@ -103,7 +103,8 @@ export function createSaveActions({
 
   async function saveFigFileAs() {
     if (IS_TAURI) {
-      const path = await chooseTauriFigSavePath(state.documentKind)
+      // Forevector: offered under the document's own name.
+      const path = await chooseTauriFigSavePath(state.documentKind, state.documentName)
       if (!path) return false
       setStorageBinding(null)
       setDocumentKeeper(null)
@@ -124,7 +125,7 @@ export function createSaveActions({
     }
 
     // The picker helper returns null when the browser has no File System Access API.
-    const handle = await chooseBrowserFigSaveHandle(state.documentKind)
+    const handle = await chooseBrowserFigSaveHandle(state.documentKind, state.documentName)
     if (handle) {
       setStorageBinding(null)
       setDocumentKeeper(null)

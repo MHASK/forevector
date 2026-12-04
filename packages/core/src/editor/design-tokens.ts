@@ -11,6 +11,7 @@ import {
 import type { TokenImportPlan } from '#core/io/formats/design-tokens/plan'
 
 import type { NodeActions } from './nodes/actions'
+import { createSharedStyleActions } from './styles/actions'
 import type { EditorContext } from './types'
 import type { createVariableActions } from './variables/actions'
 
@@ -82,5 +83,6 @@ export function createDesignTokenActions(
     })
   }
 
-  return { importDesignTokens }
+  // Forevector: local styles made, edited, ordered and deleted from the panel (styles authoring).
+  return { importDesignTokens, ...createSharedStyleActions(ctx) }
 }

@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
 import { createCloudTestDatabase } from '#cloud-tests/helpers/database'
-import type { CloudAPIEnvironment } from '#cloud/server/api'
 import { PEER_TO_PEER_PATH } from '#cloud/contract'
+import type { CloudAPIEnvironment } from '#cloud/server/api'
 import {
   CLOUD_RATE_LIMITS,
   createActorRateLimiter,

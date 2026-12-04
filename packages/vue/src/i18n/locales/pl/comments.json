@@ -23,6 +23,8 @@
   "oldestFirst": "Najstarsze najpierw",
   "empty": "Brak komentarzy. Kliknij obszar roboczy, aby dodać komentarz.",
   "noMatches": "Brak pasujących komentarzy.",
+  "emptyTitle": "Brak komentarzy",
+  "emptyHint": "Naciśnij {shortcut} i kliknij w dowolnym miejscu, aby dodać komentarz.",
   "replyCount": "Odpowiedzi: {count}",
   "clusterCount": "Komentarze: {count}",
   "commentDeleted": "Usunięto komentarz",
@@ -32,5 +34,14 @@
   "notifyMention": "Wzmianki w komentarzach",
   "notifyReply": "Odpowiedzi na Twoje komentarze",
   "notifyReplyHint": "Ktoś odpowiada w wątku komentarzy, w którym bierzesz udział.",
-  "notifyTitle": "{author} · {document}"
+  "notifyTitle": "{author} · {document}",
+  "fixWithAgent": "Napraw z agentem",
+  "fixRequest": "Napraw ten komentarz: {text}",
+  "attachImage": "Załącz obraz",
+  "removeImage": "Usuń {name}",
+  "viewImage": "Pokaż {name}",
+  "imageNumber": "Obraz {number}",
+  "imageLimit": "Komentarz może zawierać maksymalnie {count} obrazy.",
+  "imageTooLarge": "Ten obraz jest za duży, aby go załączyć.",
+  "imageFailed": "Nie udało się załączyć tego obrazu."
 }

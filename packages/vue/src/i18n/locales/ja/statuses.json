@@ -31,5 +31,17 @@
   "chooseWhere": "削除するステータスのレイヤーの移動先を選んでください",
   "discardTitle": "ステータスの変更を破棄しますか？",
   "discardDescription": "ここでの変更はまだ適用されていません。",
-  "discard": "破棄"
+  "discard": "破棄",
+  "changedSinceReady": "承認後に変更あり",
+  "approvedBy": "{name} が承認 · {time}",
+  "someone": "だれか",
+  "reviewChanges": "変更を確認",
+  "changesSinceReady": "承認後の {name} の変更",
+  "changedLayers": {
+    "many": "{count} レイヤーが変更済み"
+  },
+  "noCopyKept": "承認時にこのレイヤーは大きすぎたためコピーが保存されておらず、当時の状態は表示できません。",
+  "nothingChanged": "承認後、中身は変わっていません。",
+  "openBranchReview": "ブランチのレビューを開く",
+  "markReadyAgain": "再び開発準備完了にする"
 }

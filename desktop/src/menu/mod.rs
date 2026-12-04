@@ -33,6 +33,10 @@ struct MenuEntry {
     checkbox: bool,
     /// A feature the frontend turns on before the item shows (`set_native_menu_features`).
     feature: Option<String>,
+    /// Forevector: always greyed out, as an item that only shows a value, such as View ›
+    /// Interface scale's current scale.
+    #[serde(default)]
+    disabled: bool,
     #[serde(default)]
     sub: Vec<Self>,
 }
@@ -46,6 +50,9 @@ pub struct NativeMenuInputs {
     pub features: Vec<String>,
     pub disabled: HashSet<String>,
     pub checked: HashMap<String, bool>,
+    /// Forevector: labels set in place of the schema's, as View › Interface scale's current
+    /// scale (`set_native_menu_label`).
+    pub labels: HashMap<String, String>,
 }
 
 pub struct NativeMenuState(pub Mutex<NativeMenuInputs>);
@@ -156,7 +163,18 @@ fn platform_entries<'a>(items: &'a [MenuEntry], features: &[String]) -> Vec<&'a 
 }
 
 fn item_enabled(entry: &MenuEntry, disabled: &HashSet<String>) -> bool {
-    entry.id.as_ref().is_none_or(|id| !disabled.contains(id))
+    // Forevector: an item that only shows a value is never enabled.
+    !entry.disabled && entry.id.as_ref().is_none_or(|id| !disabled.contains(id))
+}
+
+/// Forevector: the label the app set for the item, else the schema's.
+fn entry_label<'a>(entry: &'a MenuEntry, labels: &'a HashMap<String, String>) -> &'a str {
+    entry
+        .id
+        .as_ref()
+        .and_then(|id| labels.get(id))
+        .or(entry.label.as_ref())
+        .map_or("", String::as_str)
 }
 
 fn build_submenu<R: tauri::Runtime>(
@@ -173,7 +191,7 @@ fn build_submenu<R: tauri::Runtime>(
             continue;
         }
 
-        let label = entry.label.as_deref().unwrap_or_default();
+        let label = entry_label(entry, &build.inputs.labels);
         if entry.id.as_deref() == Some("open-recent") {
             let submenu = build_recent_files_submenu(app, label, &build.inputs.recent_files)?;
             builder = builder.item(&submenu);
@@ -282,6 +300,13 @@ const HELP_MENU_LABEL: &str = "Help";
 
 fn schema_groups() -> serde_json::Result<Vec<MenuGroup>> {
     serde_json::from_str(include_str!("../../generated/menu.json"))
+}
+
+/// Forevector: whether the schema has an item `id`, shown or hidden.
+fn is_schema_item(entries: &[MenuEntry], id: &str) -> bool {
+    entries
+        .iter()
+        .any(|entry| entry.id.as_deref() == Some(id) || is_schema_item(&entry.sub, id))
 }
 
 /// Whether the schema has a check item `id`, shown or hidden.
@@ -418,6 +443,32 @@ pub fn set_native_menu_checked<R: tauri::Runtime>(
         Some(_) => Err(MenuError::NotCheckable(id)),
         // A check item the menu hides now takes the state when it shows again.
         None => Ok(()),
+    }
+}
+
+/// Forevector: shows `label` on the schema item `id`, as View › Interface scale's current scale.
+/// A menu that hides the item now, or is not built yet, shows it once it builds the item.
+#[tauri::command]
+pub fn set_native_menu_label<R: tauri::Runtime>(
+    app: tauri::AppHandle<R>,
+    id: String,
+    label: String,
+) -> Result<(), MenuError> {
+    let groups = schema_groups()?;
+    if !groups.iter().any(|group| is_schema_item(&group.items, &id)) {
+        return Err(MenuError::NotFound(id));
+    }
+    let state = tauri::Manager::state::<NativeMenuState>(&app);
+    let mut inputs = state.0.lock().map_err(|_| MenuError::NoState)?;
+    inputs.labels.insert(id.clone(), label.clone());
+    let Some(menu) = editor_menu(&app) else {
+        return Ok(());
+    };
+    match find_menu_item(menu.items()?, &id) {
+        Some(MenuItemKind::MenuItem(item)) => Ok(item.set_text(label)?),
+        Some(MenuItemKind::Check(item)) => Ok(item.set_text(label)?),
+        Some(MenuItemKind::Submenu(item)) => Ok(item.set_text(label)?),
+        _ => Ok(()),
     }
 }
 
@@ -699,8 +750,62 @@ mod tests {
             mac_accelerator: None,
             checkbox: false,
             feature: None,
+            disabled: false,
             sub: Vec::new(),
         }
+    }
+
+    // Forevector: View › Interface scale's first item shows the scale the app set, greyed out.
+    #[test]
+    fn shows_the_interface_scale_greyed_out() {
+        let view = groups()
+            .into_iter()
+            .find(|group| group.label == "View")
+            .expect("View menu");
+        let scale = view
+            .items
+            .iter()
+            .find(|entry| entry.id.as_deref() == Some("interface-scale"))
+            .expect("Interface Scale");
+        assert_eq!(scale.feature.as_deref(), Some("desktop"));
+        assert!(!shown(&view, &[]).contains(&"interface-scale".to_string()));
+        assert!(shown(&view, &["desktop".to_string()]).contains(&"interface-scale".to_string()));
+        let current = &scale.sub[0];
+        assert_eq!(current.id.as_deref(), Some("interface-scale-current"));
+        assert!(!item_enabled(current, &HashSet::new()));
+        assert!(item_enabled(&scale.sub[1], &HashSet::new()));
+
+        let mut labels = HashMap::new();
+        assert_eq!(entry_label(current, &labels), "100%");
+        labels.insert("interface-scale-current".to_string(), "150%".to_string());
+        assert_eq!(entry_label(current, &labels), "150%");
+        assert_eq!(entry_label(&scale.sub[1], &labels), "Reset to Default");
+        assert!(groups()
+            .iter()
+            .any(|group| is_schema_item(&group.items, "interface-scale-current")));
+    }
+
+    #[test]
+    fn registers_the_interface_scale_keys() {
+        let scale = groups()
+            .into_iter()
+            .find(|group| group.label == "View")
+            .and_then(|view| {
+                view.items
+                    .into_iter()
+                    .find(|entry| entry.id.as_deref() == Some("interface-scale"))
+            })
+            .expect("Interface Scale");
+        let accelerators: Vec<Option<&str>> = scale.sub.iter().map(native_accelerator).collect();
+        assert_eq!(
+            accelerators,
+            [
+                None,
+                Some("CmdOrCtrl+Alt+Shift+0"),
+                Some("CmdOrCtrl+Alt+Shift+="),
+                Some("CmdOrCtrl+Alt+Shift+-")
+            ]
+        );
     }
 
     #[test]

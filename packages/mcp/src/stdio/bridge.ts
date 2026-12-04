@@ -1,7 +1,7 @@
 import { request } from 'node:http'
 import type { ClientRequest, RequestOptions } from 'node:http'
 
-import { CLIENT_RPC_DEADLINE_MS, SERVER_RPC_DEADLINE_MS } from '#mcp/transport/deadlines'
+import { SERVER_RPC_DEADLINE_MS, rpcDeadlines } from '#mcp/transport/deadlines'
 import { readDiscoveryFile } from '#mcp/transport/discovery'
 import { getSocketPath, platformHasUnixSockets } from '#mcp/transport/paths'
 
@@ -15,8 +15,6 @@ type StdioRPCBridgeOptions = {
   onReconnect?: () => void
 }
 
-// 35s gives a 5s margin over the worst case (10s app wait + 20s RPC timeout = 30s)
-const RPC_TIMEOUT = CLIENT_RPC_DEADLINE_MS
 const DISCONNECTED_MESSAGE =
   'Tomadora app is not connected. ' +
   'STOP and tell the user: "The Tomadora desktop app is not running or no document is open. ' +
@@ -137,7 +135,9 @@ export function createStdioRPCBridge({
   function httpRequest(
     method: string,
     path: string,
-    body?: Record<string, unknown>
+    body?: Record<string, unknown>,
+    // Forevector: the server's own deadline for this request (`rpcDeadlines`).
+    serverDeadlineMs = SERVER_RPC_DEADLINE_MS
   ): Promise<{ status: number; data: unknown; req: ClientRequest }> {
     return new Promise((resolve, reject) => {
       const bodyJSON = body ? JSON.stringify(body) : undefined
@@ -176,11 +176,11 @@ export function createStdioRPCBridge({
       req.on('error', reject)
       // Socket-level idle timeout to prevent indefinite hangs on
       // unresponsive connections: the server's own deadline, shorter than
-      // the outer RPC_TIMEOUT, so this fires deterministically first,
+      // the outer client deadline, so this fires deterministically first,
       // producing a clear "server unreachable" signal rather than racing
       // with the outer timer. If the outer sendRPC timer already rejected,
       // the error handler is a no-op (settled guard in attempt()).
-      req.setTimeout(SERVER_RPC_DEADLINE_MS, () => {
+      req.setTimeout(serverDeadlineMs, () => {
         req.destroy(new Error('Socket timeout'))
       })
       if (bodyJSON) req.write(bodyJSON)
@@ -315,6 +315,9 @@ export function createStdioRPCBridge({
       if (!ready) throw new Error(DISCONNECTED_MESSAGE)
     }
 
+    // A 5 s margin over the worst case: the server's wait for the app plus the app's deadline,
+    // which is longer for a call that waits on a slow outside step, such as making a picture.
+    const deadlines = rpcDeadlines(body)
     return awaitReady().then(
       () =>
         new Promise((resolve, reject) => {
@@ -322,8 +325,8 @@ export function createStdioRPCBridge({
           const timer = setTimeout(() => {
             if (settled) return
             settled = true
-            reject(new Error(`RPC timeout (${Math.round(RPC_TIMEOUT / 1000)}s)`))
-          }, RPC_TIMEOUT)
+            reject(new Error(`RPC timeout (${Math.round(deadlines.client / 1000)}s)`))
+          }, deadlines.client)
 
           /**
            * Performs one HTTP request attempt. `allowAuthRetry` controls whether
@@ -331,7 +334,7 @@ export function createStdioRPCBridge({
            * It is set to `false` for the second attempt to prevent infinite loops.
            */
           function attempt(allowAuthRetry: boolean) {
-            httpRequest('POST', '/rpc', body)
+            httpRequest('POST', '/rpc', body, deadlines.server)
               .then(({ status, data, req }) => {
                 // If the overall RPC timeout fired while the request was in-flight,
                 // the server may have already executed the tool. Destroying the

@@ -10,6 +10,15 @@ import {
 } from '@/app/editor/clipboard/properties'
 import { requestTextLink } from '@/app/editor/text-link'
 import { openVariablesDialog } from '@/app/editor/tokens/dialog'
+import { toggleLayoutGuides } from '@/app/forevector/editing/shortcuts'
+import {
+  setZoomIntoSelection,
+  ZOOM_IN_STEP,
+  ZOOM_OUT_STEP,
+  zoomIntoSelectionOn,
+  zoomStep
+} from '@/app/forevector/editing/zoom'
+import { openNudgeSettings } from '@/app/forevector/settings/anchors'
 import {
   setCommentsOnCanvas,
   setDesignIssuesOnCanvas,
@@ -70,8 +79,9 @@ export function createSharedEditorMenuActions(
   return {
     'copy-properties': onCanvasSelection(() => void copySelectionProperties(store)),
     'paste-properties': onCanvasSelection(() => void pasteClipboardProperties(store)),
-    'zoom-in': () => store.applyZoom(-100, window.innerWidth / 2, window.innerHeight / 2),
-    'zoom-out': () => store.applyZoom(100, window.innerWidth / 2, window.innerHeight / 2),
+    // Forevector: into the selection while View › Preferences › Zoom into selection is on.
+    'zoom-in': () => zoomStep(store, ZOOM_IN_STEP, window.innerWidth / 2, window.innerHeight / 2),
+    'zoom-out': () => zoomStep(store, ZOOM_OUT_STEP, window.innerWidth / 2, window.innerHeight / 2),
     'view-split-right': () => store.splitPane(store.activePaneId.value, 'horizontal'),
     'view-split-down': () => store.splitPane(store.activePaneId.value, 'vertical'),
     'view-rulers': () => {
@@ -90,6 +100,11 @@ export function createSharedEditorMenuActions(
       setDesignIssuesOnCanvas(!appPreferences.value.designCheck.showOnCanvas),
     'view-minimap': () => setMinimapShown(!appPreferences.value.navigation.showMinimap),
     'view-comments': () => setCommentsOnCanvas(!appPreferences.value.comments.showOnCanvas),
+    // Forevector: View › Layout guides, and View › Preferences › Zoom into selection and Nudge
+    // amount….
+    'view-layout-guides': () => toggleLayoutGuides(store),
+    'zoom-into-selection': () => setZoomIntoSelection(!zoomIntoSelectionOn.value),
+    'nudge-amount': openNudgeSettings,
     'snap-geometry': () =>
       setSnappingPreference('geometry', !store.state.snappingPreferences.geometry),
     'snap-objects': () =>

@@ -4,6 +4,7 @@ import { MAX_PRESENCE_NAME_LENGTH } from '@open-pencil/cloud/contract'
 import { ZOOM_MAX, ZOOM_MIN } from '@open-pencil/core/constants'
 
 import type { RemotePeer } from '@/app/collab/types'
+import { clampChatText } from '@/app/forevector/presence/chat/state'
 import { PEER_COLORS } from '@/constants'
 
 import { AGENT_KINDS, AGENT_STATUSES } from './types'
@@ -15,6 +16,17 @@ const MAX_SELECTION = 256
 export const MAX_OUTLINE = 32
 export const MAX_NAME_LENGTH = MAX_PRESENCE_NAME_LENGTH
 const MAX_ID = 64
+/** Forevector: the longest text a peer may send for a chat message or a task title. */
+const MAX_SENT_TEXT = 1_000
+/** Forevector: the longest task title an agent's cursor shows. */
+const MAX_TASK_LENGTH = 60
+/** Forevector: the most frames an agent holds at once (`forevector/teammates/claims.ts`). */
+export const MAX_AGENT_CLAIMS = 16
+
+/** Forevector: a task title on one line, cut to what a cursor label shows. */
+function taskTitle(text: string): string {
+  return clampChatText(text.trim(), MAX_TASK_LENGTH)
+}
 
 const finiteSchema = v.pipe(v.number(), v.finite())
 const unitSchema = v.pipe(finiteSchema, v.minValue(0), v.maxValue(1))
@@ -50,13 +62,46 @@ const agentSchema = v.object({
   model: lenient(v.pipe(v.string(), v.maxLength(MAX_NAME_LENGTH))),
   status: v.picklist(AGENT_STATUSES),
   pageId: lenient(idSchema),
-  cursor: lenient(pointSchema),
+  // Forevector: an agent's cursor carries its own view's zoom once it moved it, as a person's does.
+  cursor: lenient(personPointSchema),
   selection: lenient(selectionSchema),
-  outline: lenient(outlineSchema)
+  outline: lenient(outlineSchema),
+  // Forevector: the board task it works on, by its title, cut to a label's length.
+  task: lenient(v.pipe(v.string(), v.maxLength(MAX_SENT_TEXT), v.transform(taskTitle))),
+  // Forevector: whose agent it is, the frames it holds, and whether it writes now (`teammates/`).
+  agent: lenient(v.pipe(v.string(), v.maxLength(MAX_NAME_LENGTH))),
+  owner: lenient(v.pipe(v.string(), v.maxLength(MAX_NAME_LENGTH))),
+  claims: lenient(
+    v.pipe(
+      v.array(v.object({ id: idSchema, since: finiteSchema, at: finiteSchema })),
+      v.maxLength(MAX_AGENT_CLAIMS)
+    )
+  ),
+  writing: lenient(v.boolean()),
+  writingIn: lenient(v.pipe(v.array(idSchema), v.maxLength(MAX_AGENT_CLAIMS)))
+})
+
+/**
+ * Forevector: a person's cursor chat, cut to a message's length; a much longer one is dropped.
+ * Only the room's presence carries it (`forevector/presence/chat`).
+ */
+const chatSchema = v.object({
+  text: v.pipe(
+    v.string(),
+    v.maxLength(MAX_SENT_TEXT),
+    v.transform((text) => clampChatText(text))
+  ),
+  sent: v.boolean()
 })
 
 const peerStateSchema = v.object({
-  user: v.object({ name: lenient(nameSchema), color: lenient(colorSchema) }),
+  user: v.object({
+    name: lenient(nameSchema),
+    color: lenient(colorSchema),
+    // Forevector: when they came into the room, so a colour clash knows who keeps the colour.
+    since: lenient(finiteSchema)
+  }),
+  chat: lenient(chatSchema),
   cursor: lenient(personPointSchema),
   selection: lenient(selectionSchema),
   treeFormat: lenient(v.pipe(v.number(), v.integer(), v.minValue(1))),
@@ -74,7 +119,16 @@ const peerStateSchema = v.object({
 export function parsePeer(clientId: number, state: unknown): RemotePeer | null {
   const result = v.safeParse(peerStateSchema, state)
   if (!result.success) return null
-  const { user, cursor, selection: selected, agents, treeFormat, hasFile, voice } = result.output
+  const {
+    user,
+    cursor,
+    selection: selected,
+    agents,
+    treeFormat,
+    hasFile,
+    voice,
+    chat
+  } = result.output
   return {
     clientId,
     name: user.name ?? 'Anonymous',
@@ -84,6 +138,8 @@ export function parsePeer(clientId: number, state: unknown): RemotePeer | null {
     agents: (agents ?? []).flatMap((entry) => (entry ? [entry] : [])),
     treeFormat,
     hasFile: hasFile === true,
-    voice
+    voice,
+    chat,
+    since: user.since
   }
 }

@@ -16,7 +16,8 @@ const discovery: CloudDiscovery = {
     collaboration: true,
     embedding: false,
     apps: false,
-    agents: false
+    agents: false,
+    teamFileStorage: true
   }
 }
 

@@ -7,6 +7,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger
 } from 'reka-ui'
+import { computed } from 'vue'
 
 import { useMessages } from '@open-pencil/vue/i18n'
 
@@ -20,9 +21,10 @@ import { menu } from '@/components/ui/menu/menu'
 import { fileBrowser } from './ui'
 
 /**
- * Forevector: the account row at the top of the file browser's sidebar, as Figma's: the account's
- * picture, name, and a chevron opening its menu, which holds Settings as Figma's does. Signed out,
- * the same row offers to sign in.
+ * Forevector: the account row at the top of the file browser's sidebar, as Figma's place for it,
+ * drawn as Aura's account switcher (`AppNavigationAccount`, app-navigation.tsx:163-182): the
+ * account's letter, its name, and a chevron opening its menu, which holds Settings as Figma's
+ * does. Signed out, the same row offers to sign in.
  */
 const {
   account = null,
@@ -46,6 +48,8 @@ const emit = defineEmits<{
 
 const ui = fileBrowser()
 const menuUI = menu()
+/** The account's first letter, as Aura's switcher marks it. */
+const initial = computed(() => Array.from(account?.name.trim() ?? '')[0]?.toLocaleUpperCase() ?? '')
 const t = useMessages('cloud/editor')
 const settings = useMessages('settings')
 </script>
@@ -57,7 +61,7 @@ const settings = useMessages('settings')
         :class="ui.accountTrigger()"
         :aria-label="t.homeAccount({ email: account.email })"
       >
-        <AccountAvatar :id="account.id" :name="account.name" :image="account.image" />
+        <span :class="ui.accountIcon()" aria-hidden="true">{{ initial }}</span>
         <span :class="ui.accountName()">{{ account.name }}</span>
         <icon-lucide-chevron-down :class="ui.accountChevron()" />
       </DropdownMenuTrigger>
@@ -119,12 +123,12 @@ const settings = useMessages('settings')
       role="status"
       :aria-label="t.checkingServer"
     >
-      <AppSkeleton class="size-6 shrink-0 rounded-full" />
+      <AppSkeleton class="size-4 shrink-0 rounded-full" />
       <AppSkeleton class="w-24" />
     </div>
     <AppDropdownMenuRoot v-else :modal="false">
       <DropdownMenuTrigger :class="ui.accountTrigger()" data-test-id="home-sign-in">
-        <span :class="ui.accountIcon()"><icon-lucide-user class="size-4" /></span>
+        <span :class="ui.accountIcon()"><icon-lucide-user class="size-3" /></span>
         <span :class="ui.accountName()">{{ cloud ? t.homeSignIn : settings.title }}</span>
         <icon-lucide-chevron-down :class="ui.accountChevron()" />
       </DropdownMenuTrigger>

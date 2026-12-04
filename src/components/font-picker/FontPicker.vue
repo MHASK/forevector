@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, inject } from 'vue'
 
 import { WEB_FONT_PROVIDER_IDS } from '@open-pencil/core/text'
 import { useMessages } from '@open-pencil/vue/i18n'
@@ -12,7 +12,7 @@ import {
   requestLocalFontAccess
 } from '@/app/editor/fonts'
 import { usePopoverUI } from '@/components/ui/overlay/popover'
-import { useSelectUI } from '@/components/ui/select/select'
+import { appSelectSizeKey, useSelectUI } from '@/components/ui/select/select'
 
 const panels = useMessages('panels')
 const pickerMessages = useMessages('panels/pickers')
@@ -25,8 +25,12 @@ const emit = defineEmits<{ select: [family: string] }>()
 const cls = usePopoverUI({
   content: 'w-[var(--reka-combobox-trigger-width)] min-w-56 overflow-hidden p-0'
 })
+// Forevector: in a dialog the trigger is Aura's 32px select, as AppSelect is there.
+const inDialog = inject(appSelectSizeKey, undefined) === 'md'
 const selectCls = useSelectUI({
-  trigger: 'w-full rounded px-2 py-1 text-xs',
+  trigger: inDialog
+    ? 'h-8 w-full rounded-md px-3 py-1 text-sm'
+    : 'w-full rounded px-2 py-1 text-xs',
   item: 'w-full gap-2 px-3 py-2.5 text-sm leading-tight'
 })
 
@@ -76,7 +80,9 @@ function loadPreviewFont(family: string, source: string) {
         :aria-label="label"
         :class="selectCls.trigger"
       >
-        <span class="truncate" :class="{ 'text-muted': !modelValue }">{{
+        <!-- Forevector: a glyph before the family, as the panel's family field shows. -->
+        <slot name="leading" />
+        <span class="min-w-0 flex-1 truncate text-start" :class="{ 'text-muted': !modelValue }">{{
           modelValue || placeholder
         }}</span>
         <icon-lucide-chevron-down :class="selectCls.chevron" />

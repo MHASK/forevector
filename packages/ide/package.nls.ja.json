@@ -1,0 +1,7 @@
+{
+  "displayName": "Tomadora",
+  "description": "Tomadora のデザインファイル (.fig、.jam、.deck) を、自分で動かしている Tomadora アプリを使ってエディターで開いて編集します。",
+  "customEditor.displayName": "Tomadora",
+  "configuration.title": "Tomadora",
+  "configuration.appUrl": "デザインファイルを開く Tomadora ウェブアプリのアドレス。このコンピューターで動いているアプリなら `http://localhost:1440` のように指定します。ほかのコンピューターのアプリには https を使ってください。これを設定するまでファイルは開きません。"
+}

@@ -1,11 +1,13 @@
 import type { Component, ComputedRef, VNode } from 'vue'
 
-import type { Effect, Fill, Stroke } from '@open-pencil/scene-graph'
+import type { Effect, Fill, LayerFilter, Stroke } from '@open-pencil/scene-graph'
 
 export interface PropertyListItemMap {
   fills: Fill
   strokes: Stroke
   effects: Effect
+  // Forevector: CSS-style layer filters, listed in the Filters section.
+  filters: LayerFilter
 }
 
 export type PropertyListKey = keyof PropertyListItemMap

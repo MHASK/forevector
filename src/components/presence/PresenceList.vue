@@ -7,11 +7,12 @@ import { useMessages } from '@open-pencil/vue/i18n'
 
 import { initials } from '@/app/presence/initials'
 import type { FollowTarget } from '@/app/presence/types'
+import AgentLogo from '@/components/forevector/ai/AgentLogo.vue'
 import IconButton from '@/components/ui/button/IconButton.vue'
 import presenceListTheme from '@/theme/collaboration/presence-list'
 
 import { personFill } from './color'
-import { isFollowing, type PresenceAgentRow, type PresencePersonRow } from './rows'
+import { agentRowColor, isFollowing, type PresenceAgentRow, type PresencePersonRow } from './rows'
 import { avatar } from './ui'
 
 const presenceList = tv(presenceListTheme)
@@ -83,9 +84,11 @@ function followLabel(name: string, target: FollowTarget): string {
       </div>
       <ul v-if="person.agents.length > 0">
         <li v-for="agent in person.agents" :key="agent.id" data-slot="agent" :class="ui.agent()">
-          <icon-lucide-sparkle
+          <!-- Forevector: the logo of the AI system the agent is, in its own colour. -->
+          <AgentLogo
+            :logo="agent.logo"
             :class="ui.agentIcon()"
-            :style="{ color: colorToCSS(person.color) }"
+            :style="{ color: colorToCSS(agentRowColor(person, agent)) }"
           />
           <input
             v-if="rename.editingId.value === agent.id"

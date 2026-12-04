@@ -9,9 +9,12 @@ import { createDeferred } from '@open-pencil/std/async'
 import { expectDefined } from '@open-pencil/test-support/assert'
 
 import { createConversationHistory } from '@/app/ai/chat/history/controller'
-import type { ChatDocumentEditor } from '@/app/ai/chat/history/document'
 import { createConversationStore } from '@/app/ai/chat/history/idb'
-import type { AgentSessionLink, ConversationStore } from '@/app/ai/chat/history/types'
+import type {
+  AgentSessionLink,
+  ChatDocumentEditor,
+  ConversationStore
+} from '@/app/ai/chat/history/types'
 function editor(): ChatDocumentEditor {
   const id = crypto.randomUUID()
   return {

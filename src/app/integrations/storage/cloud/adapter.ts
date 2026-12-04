@@ -14,6 +14,11 @@ import {
 import { extractFigThumbnailFromReader, figArchiveKind } from '@open-pencil/fig'
 import { errorMessage } from '@open-pencil/std/errors'
 
+import {
+  cloudStoresTeamFiles,
+  isTeamStorageOff,
+  teamStorageOffText
+} from '@/app/cloud/documents/team-storage'
 import { cloudServerHost } from '@/app/cloud/servers/address'
 import { findCloudServer } from '@/app/cloud/servers/store'
 import { cloudAPIClient, recheckedCloudConnection } from '@/app/cloud/sessions/connection'
@@ -122,7 +127,9 @@ export function createCloudStorageAdapter(
         library: document.library
           ? { name: document.library.name, workspaceWide: document.libraryWorkspaceWide ?? true }
           : null,
-        projectId: document.projectId ?? null
+        projectId: document.projectId ?? null,
+        // Forevector: who made it, whose face its card shows.
+        createdBy: document.createdBy
       }))
     },
 
@@ -138,6 +145,9 @@ export function createCloudStorageAdapter(
 
     async putDocument(id, bytes, metadata, onProgress, options) {
       const cloud = await client()
+      // Forevector: a server that stores no team files takes no saves; the file stays on this
+      // device, and its save waits rather than retrying.
+      if (!cloudStoresTeamFiles(serverId)) throw new StorageUnavailableError(teamStorageOffText())
       const baseRevision = options?.baseRevision ?? null
       const name = cloudDocumentName(metadata.name)
       // The file says whether it is a board, as its header does for Figma.
@@ -149,6 +159,8 @@ export function createCloudStorageAdapter(
           if (error instanceof CloudAPIError && error.code === 'document_in_trash') {
             throw new StorageDocumentInTrashError('This file is in Cloud Trash')
           }
+          // Forevector: the server stopped storing team files since this app last asked.
+          if (isTeamStorageOff(error)) throw new StorageUnavailableError(teamStorageOffText())
           throw error
         })
       }
@@ -171,6 +183,7 @@ export function createCloudStorageAdapter(
         if (revisionConflict(error)) {
           throw new StorageRevisionConflictError((await listed(id))?.currentRevisionId ?? null)
         }
+        if (isTeamStorageOff(error)) throw new StorageUnavailableError(teamStorageOffText())
         throw error
       }
     },

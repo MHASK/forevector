@@ -262,7 +262,8 @@ describe('community gallery', () => {
     }
     const docs = 'https://docs.example.com'
 
-    for (const path of ['/api/community', '/.well-known/openpencil']) {
+    // Forevector: Tomadora's names.
+    for (const path of ['/api/community', '/.well-known/tomadora', '/.well-known/openpencil']) {
       const response = await server.request(path, from(docs))
       expect(response.headers.get('access-control-allow-origin')).toBe('*')
       expect(response.headers.get('access-control-allow-credentials')).toBeNull()

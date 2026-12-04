@@ -1,24 +1,34 @@
 import type { RoomEditor } from '@open-pencil/collab'
 import { populateWholeFigDocument } from '@open-pencil/core/io/formats/fig'
 
+import { replacementForGonePage } from '@/app/collab/own-view'
 import type { EditorStore } from '@/app/editor/active-store'
+import { roomEditGate } from '@/app/forevector/versions/app/hold'
 
 /** A tab's editor as its room sees it. */
 export function collabEditor(store: EditorStore): RoomEditor {
+  // Forevector: the first local edit to a file's main goes to a branch; the room hears none of it
+  // and keeps main as it was (`versions/app/hold.ts`).
+  const gate = roomEditGate(store)
+  const subscribe: RoomEditor['onEditorEvent'] = store.onEditorEvent
   return {
     get graph() {
-      return store.graph
+      return gate.graph(store.graph)
     },
     isReadOnly: () => store.state.hostRestrictions.readOnly,
-    onEditorEvent: store.onEditorEvent,
+    // Forevector: a read-only tab whose role lets it comment still sends its comments.
+    canComment: () => store.state.hostRestrictions.comments === true,
+    onEditorEvent: (event, handler) => gate.follow(subscribe(event, handler)),
     requestRender: () => store.requestRender(),
     refreshVariables: (scope) => store.refreshVariables(scope),
     refreshDocumentSettings: () => store.refreshDocumentSettings(),
-    adoptChanges: (apply) => store.adoptChanges(apply),
+    adoptChanges: (apply) => store.adoptChanges(() => gate.adopt(apply)),
     get currentPageId() {
       return store.state.currentPageId
     },
-    switchPage: (pageId) => store.switchPage(pageId),
+    // Forevector: when a peer deleted the page on screen, the view goes to the page beside it, not
+    // the room's first page, and says so (`own-view.ts`).
+    switchPage: (pageId) => store.switchPage(replacementForGonePage(store) ?? pageId),
     get documentName() {
       return store.state.documentName
     },
@@ -28,7 +38,7 @@ export function collabEditor(store: EditorStore): RoomEditor {
     onDocumentRenamed: (handler) => store.onDocumentRenamed(handler).off,
     // Forevector: a stored document loads whole before its room's layers reach it.
     loadWholeDocument: () => {
-      populateWholeFigDocument(store.graph)
+      gate.adopt(() => populateWholeFigDocument(store.graph))
     }
   }
 }

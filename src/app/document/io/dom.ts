@@ -52,7 +52,8 @@ async function renderedPage(
   try {
     const { renderWebPage } = await import('@/app/document/io/url/render/page')
     const viewport = webPage.viewport ?? (await loadHTMLImporter()).HTML_IMPORT_VIEWPORT
-    return await renderWebPage(webPage.url, viewport, load.signal)
+    // Forevector: a page opened from Open from URL is one the person typed.
+    return await renderWebPage(webPage.url, viewport, load.signal, { typedLocal: true })
   } catch {
     load.signal.throwIfAborted()
     return null

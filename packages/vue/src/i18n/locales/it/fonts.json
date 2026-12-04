@@ -2,6 +2,23 @@
   "selectAffectedLayers": "Seleziona livelli",
   "affectedLayer": "1 livello interessato",
   "affectedLayerCount": "{count} livelli interessati",
+  "replaceFonts": "Sostituisci font",
+  "missingFonts": "Font mancanti",
+  "missingFontsDescription": "Ogni font viene sostituito in tutto il file, nei livelli e negli stili di testo che lo usano.",
+  "missingFont": "Font mancante",
+  "replacement": "Sostituto",
+  "missingFontLayers": {
+    "one": "{count} livello",
+    "many": "{count} livelli"
+  },
+  "missingFontStyles": {
+    "one": "{count} stile di testo",
+    "many": "{count} stili di testo"
+  },
+  "checkingFonts": "Controllo dei font del file…",
+  "noMissingFonts": "Tutti i font di questo file sono disponibili.",
+  "replacementFamilyLabel": "Font che sostituisce {font}",
+  "replacementStyleLabel": "Stile che sostituisce {font}",
   "localFonts": "Font locali",
   "onlineFonts": "Font online",
   "downloadedCache": "Cache scaricata",
@@ -26,6 +43,8 @@
   "settingsTitle": "Impostazioni font",
   "issueFound": "Uno stile di font non è disponibile o è stato sostituito",
   "issuesFound": "{count} stili di font non sono disponibili o sono stati sostituiti",
+  "loadingFont": "Caricamento di 1 carattere…",
+  "loadingFonts": "Caricamento di {count} caratteri…",
   "retry": "Riprova i font",
   "retrying": "Nuovo tentativo…",
   "expandIssues": "Mostra problemi dei font",

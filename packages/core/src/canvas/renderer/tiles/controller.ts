@@ -4,6 +4,7 @@ import type { SceneGraph } from '@open-pencil/scene-graph'
 import { type RenderChunkIndex, RenderChunkPictureCache } from '#core/canvas/renderer/chunks'
 import { rendererNow } from '#core/canvas/renderer/clock'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
+import { withEstimatedTextInk } from '#core/canvas/text/draw/low-detail'
 
 import {
   type CachedTile,
@@ -15,6 +16,7 @@ import {
 import { TilePageContent } from './content'
 import { TileCostModel } from './cost'
 import { exactTileLevel, type TileKey, tileLevel, type TileWorldBounds } from './geometry'
+import { drawnInParts, TileParts } from './parts'
 import { type TilePlan, planTiles, type TilePlanOptions } from './planner'
 import { drawPresentation, resolveVisible, type VisiblePresentation } from './presentation'
 import {
@@ -23,7 +25,6 @@ import {
   downsampleTile,
   estimateTileCost,
   recordTilePictures,
-  renderTile,
   tileJobResult
 } from './render'
 import {
@@ -127,6 +128,7 @@ export class TiledSceneController {
   private readonly pictureCache = new RenderChunkPictureCache()
   private readonly tileCache = new TileImageCache()
   private readonly surfacePool = new TileSurfacePool()
+  private readonly parts = new TileParts(this.pictureCache, this.surfacePool, () => this.now())
   private readonly scheduler: TileScheduler
   private readonly costs = new TileCostModel()
   private readonly content: TilePageContent
@@ -351,7 +353,7 @@ export class TiledSceneController {
   }
 
   invalidate(): void {
-    this.cancelledJobs += this.scheduler.clear()
+    this.cancelledJobs += this.scheduler.clear() + this.parts.drop()
     this.content.reset()
     this.lastCoveredGeneration = ''
     this.lastLevel = null
@@ -393,10 +395,13 @@ export class TiledSceneController {
     navigationGeneration: number
   ): void {
     this.cancelledJobs += this.scheduler.setGeneration(navigationGeneration, contentGeneration)
-    this.content.sync(graph, renderer.pageId, contentGeneration, {
-      pageSwitched: () => this.redrawFromScratch(),
-      tooManyStructureChanges: () => this.invalidate()
-    })
+    // Forevector: the index only places chunks on tiles, so its text bounds need no shaping.
+    withEstimatedTextInk(() =>
+      this.content.sync(graph, renderer.pageId, contentGeneration, {
+        pageSwitched: () => this.redrawFromScratch(),
+        tooManyStructureChanges: () => this.invalidate()
+      })
+    )
   }
 
   /**
@@ -486,10 +491,11 @@ export class TiledSceneController {
     const tile =
       job.kind === 'downsample'
         ? this.downsample(renderer, job)
-        : renderTile(renderer, graph, index, job.key, this.pictureCache, this.surfacePool)
+        : this.parts.render(renderer, graph, index, job)
     if (!tile) return { renderMs: 0, overBudget: job.kind !== 'downsample' }
+    // Forevector: a tile drawn in parts costs all of them.
     if (job.kind !== 'downsample') {
-      this.costs.record(job.key, this.now() - startedAt, tile.chunkCount)
+      this.costs.record(job.key, Math.max(this.now() - startedAt, tile.renderMs), tile.chunkCount)
     }
     if (
       job.navigationGeneration !== this.navigationGeneration ||
@@ -519,6 +525,8 @@ export class TiledSceneController {
     remainingMs: number
   ): boolean {
     this.startRecordingPassForNewFonts(renderer)
+    // Forevector: a background tile records and draws in parts (`parts.ts`), whole at last.
+    if (drawnInParts(job)) return this.parts.step(renderer, graph, index, job, remainingMs)
     const nodesBefore = this.nodesRecordedThisPass.size
     const complete = recordTilePictures(
       renderer,

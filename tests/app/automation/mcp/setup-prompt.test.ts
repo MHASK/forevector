@@ -9,25 +9,18 @@ describe('MCP server setup prompt', () => {
     expect(needsMCPInstall({ code: 'timeout' })).toBe(false)
   })
 
-  test('asks the agent to install and verify the version that matches the app', () => {
+  // Forevector: the desktop app ships its server, so the prompt names no package to install.
+  test('points the agent at the app’s own release and at connecting a terminal agent', () => {
     const prompt = mcpServerSetupPrompt({ code: 'outdated', detail: '0.15.1' })
-    expect(prompt).toContain('`npm i -g @open-pencil/mcp@0.0.0-test`')
-    expect(prompt).toContain('`openpencil-mcp-http --version` prints 0.0.0-test')
-    expect(prompt).toContain('found version 0.15.1 installed')
-    expect(prompt).toContain('to keep its download small')
+    expect(prompt).toContain("comes with its MCP server, at the app's own version (0.0.0-test)")
+    expect(prompt).toContain('found MCP server version 0.15.1')
+    expect(prompt).toContain('Settings → AI → "Connect a terminal agent"')
+    expect(prompt).not.toMatch(/npm|openpencil|open-pencil/i)
   })
 
-  test('uses the command for the package manager that installed the server', () => {
-    const prompt = mcpServerSetupPrompt(
-      { code: 'outdated', detail: '0.15.1' },
-      'bun add -g @open-pencil/mcp@0.0.0-test'
-    )
-    expect(prompt).toContain('`bun add -g @open-pencil/mcp@0.0.0-test`')
-  })
-
-  test('explains a missing command when nothing is installed', () => {
+  test('explains a missing server when the app has none', () => {
     expect(mcpServerSetupPrompt({ code: 'not-installed' })).toContain(
-      'could not find the `openpencil-mcp-http` command'
+      'could not find the MCP server it comes with'
     )
   })
 })

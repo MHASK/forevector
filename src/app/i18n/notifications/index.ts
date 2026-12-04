@@ -32,17 +32,46 @@ export const notificationMessageDefaults = {
   xPaths: 'XPaths',
   pngClipboardUnavailable: 'PNG clipboard export is not available in this browser.',
   openFileFailed: params('Could not open “{name}”: {error}'),
-  openTourFailed: params('Could not open the tour: {error}'),
   viewDiagnostics: 'View diagnostics',
   importedDOMCSS: 'Imported DOM/CSS document.',
   importDOMCSSFailed: params('Could not import DOM/CSS: {error}'),
   openDOMCSSFailed: params('Could not open DOM/CSS file: {error}'),
-  vectorizeCredentialRequired: params('Add a {provider} API key in Settings → Image services.'),
+  // Forevector: each settings path names the Integrations section the person will see.
+  vectorizeCredentialRequired: params(
+    'Add a {provider} API key in Settings › Integrations › Image vectorization.'
+  ),
   vectorizeImageMissing: 'Image data is missing for this layer.',
   vectorizingImage: 'Vectorizing image…',
   imageConvertedToVectors: 'Image converted to vectors.',
-  vectorizeCredentialFailed: params('{error}. Update it in Settings → Image services.'),
+  vectorizeCredentialFailed: params(
+    '{error}. Update it in Settings › Integrations › Image vectorization.'
+  ),
   vectorizeFailed: params('{provider} could not vectorize this image: {error}'),
+  // Forevector: Remove background (forevector/images/background).
+  removeBackgroundWorking: 'Removing background…',
+  removeBackgroundDone: 'Background removed.',
+  removeBackgroundImageMissing: 'Image data is missing for this layer.',
+  removeBackgroundCredentialRequired: params(
+    'Add a {provider} API key in Settings › Integrations › Remove background to remove backgrounds.'
+  ),
+  removeBackgroundCredentialFailed: params(
+    '{error}. Update it in Settings › Integrations › Remove background.'
+  ),
+  removeBackgroundFailed: params('{provider} could not remove the background: {error}'),
+  removeBackgroundNoSubject: 'No subject was found in this image, so nothing was removed.',
+  removeBackgroundUnavailable:
+    'This device can’t remove backgrounds itself. Choose fal.ai or Recraft in Settings › Integrations › Remove background.',
+  removeBackgroundChanged: 'The image changed while its background was being removed. Try again.',
+  removeBackgroundThisDevice: 'This Mac',
+  // Forevector: Generate image (forevector/images/generate).
+  imageGenerationModelKeyRequired: params('Add an API key for {provider} in Settings › Models.'),
+  imageGenerationServiceKeyRequired: params(
+    'Add a {provider} API key in Settings › Integrations › Image generation.'
+  ),
+  imageGenerationKeyRefused: params('{provider} refused the API key. Check it in Settings.'),
+  imageGenerationFailed: params('{provider} could not generate this image: {error}'),
+  imageGenerationPlacedAsNew:
+    'The layer changed while the image was being generated, so it was placed as a new layer.',
   savingDocument: 'Saving document…',
   operationFailed: params('Operation failed: {error}'),
   saveFailedRetry: 'Retry save',
@@ -60,7 +89,9 @@ export const notificationMessageDefaults = {
   deepLinkPickerDismissed: 'Link cancelled: no file was chosen.',
   deepLinkCancelled: params('Link cancelled: expected a file ending in “{file}”.'),
   deepLinkNodeNotFound: params('Node “{node}” was not found in “{file}”.'),
-  openQueuedFilesFailed: params('Could not open the files handed to Tomadora: {error}')
+  openQueuedFilesFailed: params('Could not open the files handed to Tomadora: {error}'),
+  // Forevector: Copy link on a file with no address to link to.
+  layerLinkUnavailable: 'Save this file to a project to copy a link to its layers.'
 } as const
 
 const localeLoaders = {

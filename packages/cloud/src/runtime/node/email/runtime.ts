@@ -27,7 +27,9 @@ export function createNodeTransactionalEmailRuntime(
           port: config.smtpPort,
           secure: config.smtpSecure ?? config.smtpPort === 465,
           user: config.smtpUser,
-          password: config.smtpPassword
+          password: config.smtpPassword,
+          // Forevector: message IDs fall back to this server's host (`messageIdDomain`).
+          siteURL: config.publicURL
         })
       : undefined
   const email = createTransactionalEmailService(database, {

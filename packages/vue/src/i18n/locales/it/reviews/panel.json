@@ -1,0 +1,87 @@
+{
+  "checking": "Verifica dello stato",
+  "working": "{agent} sta lavorando",
+  "clashes": {
+    "one": "{count} livello in conflitto",
+    "many": "{count} livelli in conflitto"
+  },
+  "reopened": "Riaperta",
+  "layers": {
+    "one": "{count} livello",
+    "many": "{count} livelli"
+  },
+  "changedAfterApprovalBy": "Modificata dopo l’approvazione: {layers} da {by}",
+  "newChanges": "Nuove modifiche",
+  "newChangesHint": "Modificato dalla richiesta: {layers}",
+  "changesAsked": "{name} ha chiesto modifiche",
+  "inReview": "In revisione",
+  "waitingFor": "In attesa di {name}",
+  "waitingForReviewers": {
+    "one": "In attesa di {count} revisore",
+    "many": "In attesa di {count} revisori"
+  },
+  "waitingForYou": "In attesa di te",
+  "approved": "Approvata",
+  "branchEdits": "Modifiche sul tuo ramo",
+  "deviceOnly": "Solo su questo dispositivo",
+  "deviceOnlyHint": "Nessun altro può ancora vederlo",
+  "changesToReview": {
+    "one": "{count} modifica da rivedere",
+    "many": "{count} modifiche da rivedere"
+  },
+  "upToDate": "Aggiornato",
+  "reviewsOnPage": {
+    "one": "{count} revisione",
+    "many": "{count} revisioni"
+  },
+  "pickReview": "Scegli una revisione",
+  "resolve": "Risolvi",
+  "askAgain": "Chiedi di nuovo",
+  "approve": "Approva",
+  "merge": "Unisci",
+  "mergeIntoMain": "Unisci in main",
+  "share": "Condividi",
+  "requestReview": "Richiedi revisione",
+  "openReview": "Apri la revisione n. {number}",
+  "openInHome": "Apri n. {number} in Home, Revisioni",
+  "tabsLabel": "Pannello",
+  "changes": "Modifiche",
+  "reviews": "Revisioni",
+  "checks": "Controlli",
+  "askedBy": "Richiesta da",
+  "reviewers": "Revisori",
+  "frames": "Cornici",
+  "page": "Pagina",
+  "status": "Stato",
+  "changedAfterApproval": "Modificata dopo l’approvazione",
+  "seeChanges": "Vedi modifiche",
+  "toAskAgain": {
+    "one": "{count} revisore a cui richiedere",
+    "many": "{count} revisori a cui richiedere"
+  },
+  "moreReviews": {
+    "one": "Un’altra revisione su questa pagina",
+    "many": "Altre {count} revisioni su questa pagina"
+  },
+  "open": "Apri",
+  "notShared": "Non ancora condiviso con la stanza",
+  "clashesWithMain": "In conflitto con main",
+  "sharedWithRoom": "Condiviso con la stanza",
+  "reviewsOnThisPage": "Revisioni in questa pagina",
+  "needsYou": "Serve a te",
+  "noReviews": "Ancora nessuna revisione in questa pagina.",
+  "askedByLine": "Richiesta da {name} · {age} · {page}",
+  "showChangesSince": "Mostra modifiche da",
+  "sinceReviewOpened": "Dall’apertura della revisione",
+  "sinceApproval": "Dall’approvazione",
+  "sinceBranchStarted": "Dall’inizio del ramo",
+  "afterApproval": "Dopo l’approvazione",
+  "changedLayers": "Livelli modificati",
+  "countsLabel": "{added} aggiunti, {changed} modificati, {removed} rimossi",
+  "added": "Aggiunto",
+  "changed": "Modificato",
+  "removed": "Rimosso",
+  "restore": "Ripristina",
+  "showLayers": "Mostra i livelli di {name}",
+  "noChanges": "Qui non è ancora cambiato nulla."
+}

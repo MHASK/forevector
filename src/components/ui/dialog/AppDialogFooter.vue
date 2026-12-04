@@ -1,13 +1,14 @@
 <script setup lang="ts">
-import { provide } from 'vue'
+import { inject, provide } from 'vue'
 
 import { appButtonVariantKey } from '@/components/ui/button/button'
-import { useDialogUI, type DialogUI } from '@/components/ui/dialog/ui'
+import { appAlertDialogKey, useDialogUI, type DialogUI } from '@/components/ui/dialog/ui'
 
 const { ui } = defineProps<{ ui?: DialogUI }>()
 const cls = useDialogUI(ui)
-// Forevector: Figma's footer buttons that are not the main action are outlined.
-provide(appButtonVariantKey, 'outline')
+// Forevector: a footer's buttons that are not the main action are ghost buttons, as Cancel is in
+// the dialog footers of Aura, and outlined in an alert dialog, as its AlertDialogCancel is.
+provide(appButtonVariantKey, inject(appAlertDialogKey, false) ? 'outline' : 'ghost')
 </script>
 
 <template>

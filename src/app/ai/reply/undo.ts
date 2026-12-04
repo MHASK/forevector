@@ -17,6 +17,8 @@ interface UndoRecordOptions {
   chat: Ref<ChatInstance | null>
   flush?: () => Promise<void>
   getEditor: () => EditorStore
+  /** Forevector: the chat's lane in its document (`reply/run.ts`). */
+  lane?: string
 }
 
 /**
@@ -54,7 +56,7 @@ export function useUndoRecords(options: UndoRecordOptions) {
     await send()
     const reply = lastAssistantId(chat)
     if (!reply || reply === previous) return
-    const undo = await recordReplyTurn(reply, options.getEditor())
+    const undo = await recordReplyTurn(reply, options.getEditor(), options.lane)
     if (!undo) return
     updateMessage(chat, reply, (message) => withUndo(message, undo))
   }

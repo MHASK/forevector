@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises'
+import { readFile, rm } from 'node:fs/promises'
 import { isAbsolute, join, posix } from 'node:path'
 
 import * as v from 'valibot'
@@ -7,17 +7,23 @@ import { writeFileAtomic } from '@open-pencil/core/node/fs'
 
 /**
  * Records which document and page generated each file in a Storybook output folder, so a
- * re-export replaces its own stories and leaves every other file alone.
+ * re-export replaces its own stories and leaves every other file alone. Forevector: written under
+ * the rebranded name; upstream's {@link LEGACY_MANIFEST_FILE} is still read.
  */
-export const MANIFEST_FILE = '.openpencil-stories.json'
+export const MANIFEST_FILE = '.tomadora-stories.json'
+/** The name upstream wrote the manifest under, read when a folder has no {@link MANIFEST_FILE}. */
+const LEGACY_MANIFEST_FILE = '.openpencil-stories.json'
 
 /** Files the export writes directly in the output folder: stories and generated components. */
 const OWN_FILE = /^[^/]+\.(stories\.ts|vue|tsx|module\.css)$/
 /** A variant's design image, in its story's `<Name>.design/` folder. */
 const DESIGN_IMAGE = /^[^/]+\.design\/[^/]+\.png$/
-/** A document's shared files in `openpencil/<document>/`: its fonts and design tokens. */
+/**
+ * A document's shared files in `tomadora/<document>/`: its fonts and design tokens. Forevector:
+ * upstream's `openpencil/<document>/` still counts, so a re-export removes what it wrote there.
+ */
 const SHARED_FILE =
-  /^openpencil\/[^/]+\/(fonts\.css|tokens\.css|fonts\/[^/]+\.(woff2|woff|otf|ttf))$/
+  /^(tomadora|openpencil)\/[^/]+\/(fonts\.css|tokens\.css|fonts\/[^/]+\.(woff2|woff|otf|ttf))$/
 
 /**
  * A file the export writes: a story, a generated component and its stylesheet, a design image,
@@ -42,16 +48,25 @@ const manifestSchema = v.object({
 export type StoryOwner = v.InferOutput<typeof storyOwnerSchema>
 export type StoryManifest = v.InferOutput<typeof manifestSchema>
 
-export async function readManifest(outputDir: string): Promise<StoryManifest> {
-  const path = join(outputDir, MANIFEST_FILE)
-  let text: string
+/** The text of the manifest at `path`, or null when there is none. */
+async function readManifestText(path: string): Promise<string | null> {
   try {
-    text = await readFile(path, 'utf8')
+    return await readFile(path, 'utf8')
   } catch (error) {
-    if (error instanceof Error && 'code' in error && error.code === 'ENOENT')
-      return { version: 1, files: {} }
+    if (error instanceof Error && 'code' in error && error.code === 'ENOENT') return null
     throw error
   }
+}
+
+export async function readManifest(outputDir: string): Promise<StoryManifest> {
+  let path = join(outputDir, MANIFEST_FILE)
+  let text = await readManifestText(path)
+  // Forevector: a folder last exported before the rename has only upstream's manifest.
+  if (text === null) {
+    path = join(outputDir, LEGACY_MANIFEST_FILE)
+    text = await readManifestText(path)
+  }
+  if (text === null) return { version: 1, files: {} }
   const result = v.safeParse(v.pipe(v.string(), v.parseJson(), manifestSchema), text)
   if (!result.success)
     throw new Error(
@@ -60,7 +75,11 @@ export async function readManifest(outputDir: string): Promise<StoryManifest> {
   return result.output
 }
 
-/** Written all at once, so a failed write keeps the old one. */
+/**
+ * Written all at once, so a failed write keeps the old one. Forevector: upstream's manifest,
+ * whose entries the new one carries on, goes once the new one is written.
+ */
 export async function writeManifest(outputDir: string, manifest: StoryManifest): Promise<void> {
   await writeFileAtomic(join(outputDir, MANIFEST_FILE), `${JSON.stringify(manifest, null, 2)}\n`)
+  await rm(join(outputDir, LEGACY_MANIFEST_FILE), { force: true })
 }

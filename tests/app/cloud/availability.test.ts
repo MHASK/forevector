@@ -3,6 +3,7 @@ import { afterEach, describe, expect, spyOn, test } from 'bun:test'
 import { fetchStub } from '@open-pencil/test-support/fetch'
 
 import { cloudOfficialListed, checkCloudAvailability } from '@/app/cloud/availability'
+import { forgetCloudDiscoveryMisses } from '@/app/cloud/sessions/connection'
 import { APP_VERSION } from '@/app/runtime/version'
 import { OFFICIAL_CLOUD_URL } from '@/constants'
 
@@ -16,6 +17,7 @@ function officialServer(answer: () => Response) {
 afterEach(async () => {
   officialServer(() => Response.error())
   await checkCloudAvailability(`${EDITOR}?cloud=off`)
+  forgetCloudDiscoveryMisses()
 })
 
 describe('Cloud availability', () => {

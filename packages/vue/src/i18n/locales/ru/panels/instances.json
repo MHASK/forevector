@@ -1,0 +1,23 @@
+{
+  "swapInstance": "Заменить экземпляр",
+  "reset": "Сбросить",
+  "resetInstance": "Сбросить замену экземпляра",
+  "resetName": "Сбросить имя",
+  "resetText": "Сбросить текст",
+  "resetVisibility": "Сбросить видимость",
+  "resetLock": "Сбросить блокировку",
+  "resetLayout": "Сбросить макет",
+  "resetAppearance": "Сбросить внешний вид",
+  "resetTypography": "Сбросить типографику",
+  "resetFill": "Сбросить заливку",
+  "resetStroke": "Сбросить обводку",
+  "resetEffects": "Сбросить эффекты",
+  "resetLayoutGuide": "Сбросить направляющие",
+  "editComponentDocs": "Изменить описание и ссылку",
+  "descriptionPlaceholder": "Добавьте описание",
+  "documentationLink": "Ссылка на документацию",
+  "linkPlaceholder": "Добавьте ссылку",
+  "showMore": "Показать больше",
+  "showLess": "Показать меньше",
+  "createComponentOptions": "Параметры создания компонентов"
+}

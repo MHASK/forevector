@@ -1,0 +1,8 @@
+{
+  "onMembersDevices": "Auf den Geräten der Mitglieder",
+  "alsoOnServer": "Auch auf dem Team-Server gespeichert",
+  "keptOnServer": "Von früher auf dem Team-Server, nur ansehen",
+  "serverKeepsNoFiles": "Dieser Team-Server speichert keine Dateien. Sichere eine Kopie auf diesem Gerät, um deine Änderungen zu behalten.",
+  "startedOnDevice": "Auf diesem Gerät begonnen. Dieses Team speichert seine Dateien auf den Geräten der Mitglieder: Teile sie live, um gemeinsam daran zu arbeiten.",
+  "historyKept": "Der Team-Server bewahrt diese Versionen von früher auf. Öffne eine, um sie anzusehen, oder sichere eine Kopie auf diesem Gerät."
+}

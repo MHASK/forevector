@@ -10,6 +10,7 @@ import {
   UploadInvalidError
 } from '#cloud/server/documents/errors'
 import type { DocumentService } from '#cloud/server/documents/service'
+import { TeamFileStorageOffError } from '#cloud/server/documents/storage'
 import { StorageQuotaExceededError } from '#cloud/server/quota'
 import { grantReach, type SignedInProcedureContext } from '#cloud/server/tokens'
 import { ORPCError } from '@orpc/client'
@@ -26,6 +27,8 @@ function documentErrorCode(error: unknown): CloudAPIErrorCode | null {
   if (error instanceof DocumentPurgeFailedError) return 'purge_failed'
   if (error instanceof UploadInvalidError) return 'invalid_upload'
   if (error instanceof DocumentKindMismatchError) return 'wrong_document_kind'
+  // Forevector: a content write to a server that doesn't store team files.
+  if (error instanceof TeamFileStorageOffError) return 'team_storage_off'
   return null
 }
 

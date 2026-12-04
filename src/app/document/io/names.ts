@@ -24,6 +24,15 @@ export function documentNameFromFigPath(path: string): string {
   return filename(path) || 'Untitled'
 }
 
+/**
+ * Forevector: the file name Save As offers for a document named `name`, as a branch's tab keeps
+ * its file's name: that name, with what a file name cannot hold made a dash, or Untitled.
+ */
+export function saveAsFileName(name: string, kind: DocumentKind): string {
+  const safe = name.replaceAll(/[/\\:]/g, '-').trim()
+  return documentFileName(safe || 'Untitled', kind)
+}
+
 export function downloadNameFromPath(path: string): string {
   return basename(path) || 'Untitled.fig'
 }

@@ -21,6 +21,10 @@ export type EditorCommandId =
   | 'selection.detachInstance'
   | 'selection.detachIcon'
   | 'selection.goToMainComponent'
+  // Forevector: Reset all changes, Push changes to main component, Create multiple components.
+  | 'selection.resetAllOverrides'
+  | 'selection.pushOverridesToMain'
+  | 'selection.createMultipleComponents'
   | 'selection.createSlot'
   | 'selection.setAsThumbnail'
   | 'selection.restoreDefaultThumbnail'

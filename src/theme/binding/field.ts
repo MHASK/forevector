@@ -3,16 +3,17 @@ import { focusStyles } from '@open-pencil/theme'
 const bindingFieldTheme = {
   slots: {
     root: 'min-w-0',
-    // A tint of the text colour reads as a chip on the field in both themes.
-    pill: 'flex h-4.5 min-w-0 flex-1 items-center overflow-hidden rounded-sm bg-surface/10 px-1 text-surface outline-none',
-    pillLabel: 'min-w-0 flex-1 truncate text-2xs font-medium',
+    // Forevector: the measured token chip, 18 tall with radius 5, padded 1 3, on the chip grey,
+    // its name 12/400 in gray-1.
+    pill: 'flex h-4.5 min-w-0 flex-1 items-center overflow-hidden rounded-[0.3125rem] bg-chip px-0.75 py-px text-gray-1 outline-none',
+    pillLabel: 'min-w-0 flex-1 truncate text-xs font-normal',
     trigger: [
-      'flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-sm border border-transparent bg-transparent text-muted hover:bg-surface/10 hover:text-surface data-[open]:bg-surface/10 data-[open]:text-surface disabled:opacity-0 data-[disabled]:opacity-0',
+      'flex h-6 w-5 shrink-0 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent text-gray-2 hover:text-gray-1 data-[open]:text-gray-1 disabled:opacity-0 data-[disabled]:opacity-0',
       focusStyles.ring
     ],
     createForm: 'flex items-center gap-1.5 p-1',
     createInput:
-      'h-6 min-w-0 flex-1 rounded border border-transparent bg-panel-field px-2 text-2xs text-surface outline-none placeholder:text-muted focus:border-panel-focus'
+      'h-6 min-w-0 flex-1 rounded-md border-0 bg-control px-1.5 text-xs text-gray-1 shadow-(--fv-shadow-control) outline-hidden placeholder:text-gray-3 focus:outline-2 focus:outline-solid focus:outline-ring'
   },
   variants: {
     state: {
@@ -25,7 +26,7 @@ const bindingFieldTheme = {
     },
     open: {
       true: {
-        trigger: 'bg-surface/10 text-surface opacity-100'
+        trigger: 'text-gray-1 opacity-100'
       },
       false: {}
     },

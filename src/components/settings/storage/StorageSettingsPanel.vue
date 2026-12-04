@@ -10,6 +10,7 @@ import { useStorageSettingsFeedback } from '@/app/integrations/storage/settings/
 import { useStorageSettings } from '@/app/integrations/storage/settings/use'
 import { settingsDialogOpen } from '@/app/settings/dialog'
 import { useSettingsFormGuard } from '@/app/settings/navigation/use'
+import GitStorageSection from '@/components/forevector/git/GitStorageSection.vue'
 import { focusInvalidField } from '@/components/settings/layout/focus'
 import SettingsPage from '@/components/settings/layout/SettingsPage.vue'
 import SettingsSaveFeedback from '@/components/settings/layout/SettingsSaveFeedback.vue'
@@ -20,6 +21,7 @@ import AppButton from '@/components/ui/button/AppButton.vue'
 import AppAlert from '@/components/ui/feedback/AppAlert.vue'
 import AppActionRow from '@/components/ui/list/AppActionRow.vue'
 import PanelDrillIn from '@/components/ui/panel/PanelDrillIn.vue'
+import { settingsActionRowUI } from '@/theme/forevector/settings-action-row'
 
 const storage = useMessages('storage')
 const settings = useMessages('settings')
@@ -211,10 +213,12 @@ async function testConnection() {
     <SettingsPage>
       <!-- Sections are spaced as other multi-section pages space them. -->
       <div class="flex flex-col gap-6">
-        <SettingsSection>
+        <!-- Forevector: the page's opening section, named as the page is, reads as its intro. -->
+        <SettingsSection intro>
           <template #title>{{ settings.storage }}</template>
           <template #description>{{ provider.description }}</template>
-          <AppActionRow @click="edit">
+          <!-- Forevector: an open row, as Aura's settings rows. -->
+          <AppActionRow :ui="settingsActionRowUI" @click="edit">
             {{ provider.label }}
             <template #description>{{
               configured ? settings.configured : settings.notConfigured
@@ -224,18 +228,21 @@ async function testConnection() {
               }}<icon-lucide-chevron-right data-direction="reading" class="size-3.5"
             /></template>
           </AppActionRow>
+          <!-- Forevector: the page's action 24px under its row, its hint a help line under it. -->
           <AppButton
-            class="self-start"
+            class="mt-6 self-start"
             variant="outline"
             :disabled="!configured"
             data-test-id="settings-storage-open-workspace"
             @click="openWorkspace"
             >{{ storage.openWorkspace }}</AppButton
           >
-          <p v-if="!configured" class="text-2xs text-muted">
+          <p v-if="!configured" class="mt-2 text-xs leading-4.5 text-muted">
             {{ settings.configureStorageHint }}
           </p>
         </SettingsSection>
+        <!-- Forevector: git folders, one more place a file can be kept, on the desktop app. -->
+        <GitStorageSection />
       </div>
     </SettingsPage>
   </PanelDrillIn>

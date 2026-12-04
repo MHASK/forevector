@@ -1,0 +1,10 @@
+// Rounds every channel to the nearest of `levels` steps.
+uniform float levels;
+
+half4 main(float2 p) {
+  half4 color = source.eval(p);
+  if (color.a <= 0) return half4(0);
+  half steps = half(levels - 1);
+  half3 rgb = floor(unpremultiplied(color) * steps + 0.5) / steps;
+  return half4(rgb * color.a, color.a);
+}

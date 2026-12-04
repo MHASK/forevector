@@ -12,6 +12,8 @@ import { useOverlayOpen } from '@open-pencil/vue/lifecycle/overlays'
 
 import { appButtonSizeKey } from '@/components/ui/button/button'
 import { useDialogUI, type DialogUI, type DialogVariants } from '@/components/ui/dialog/ui'
+import { appInputSizeKey } from '@/components/ui/input/input'
+import { appSelectSizeKey } from '@/components/ui/select/select'
 
 defineOptions({ inheritAttrs: false })
 
@@ -23,7 +25,7 @@ const {
 } = defineProps<{
   size?: DialogVariants['size']
   height?: DialogVariants['height']
-  /** Forevector: Figma centres short dialogs and hangs growing ones 10% from the top. */
+  /** Forevector: short dialogs sit centred and growing ones hang 10% from the top. */
   placement?: DialogVariants['placement']
   ui?: DialogUI
 }>()
@@ -37,8 +39,10 @@ const emit = defineEmits<{
 
 const open = defineModel<boolean>('open', { default: false })
 useOverlayOpen(open)
-// Forevector: Figma's dialog buttons are 24px.
-provide(appButtonSizeKey, 'xs')
+// Forevector: Aura's dialog buttons, fields and select triggers are its default 32px control.
+provide(appButtonSizeKey, 'md')
+provide(appInputSizeKey, 'md')
+provide(appSelectSizeKey, 'md')
 const cls = computed(() => useDialogUI(ui, { size, height, placement }))
 
 // A press on a window drag region, such as the title-bar row while the tab bar is the title bar,

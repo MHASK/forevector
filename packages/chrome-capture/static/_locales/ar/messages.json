@@ -1,0 +1,47 @@
+{
+  "extName": {
+    "message": "Tomadora Capture"
+  },
+  "extDescription": {
+    "message": "انسخ صفحة ويب أو جزءًا منها، والصقها في Tomadora طبقاتٍ يمكنك تعديلها. لا يغادر شيء جهازك."
+  },
+  "actionTitle": {
+    "message": "انسخ هذه الصفحة إلى Tomadora"
+  },
+  "commandCapturePage": {
+    "message": "نسخ الصفحة كاملة"
+  },
+  "commandPickElement": {
+    "message": "اختر جزءًا من الصفحة لنسخه"
+  },
+  "popupCopyPage": {
+    "message": "نسخ الصفحة كاملة"
+  },
+  "popupPickElement": {
+    "message": "اختيار عنصر"
+  },
+  "popupHint": {
+    "message": "ثم الصقها في ملف Tomadora."
+  },
+  "popupPrivacy": {
+    "message": "لا يغادر شيء جهازك."
+  },
+  "statusCopying": {
+    "message": "جارٍ النسخ…"
+  },
+  "statusCopied": {
+    "message": "تم النسخ. الصقه في ملف Tomadora."
+  },
+  "statusTooLarge": {
+    "message": "هذه الصفحة أكبر من أن تُنسخ (أكثر من 15 ميغابايت). اختر جزءًا منها بدلًا من ذلك."
+  },
+  "statusRestricted": {
+    "message": "لا يمكن نسخ هذه الصفحة. صفحات المتصفح ومتجر الإضافات غير متاحة."
+  },
+  "statusFailed": {
+    "message": "تعذّر نسخ هذه الصفحة."
+  },
+  "pickerHint": {
+    "message": "انقر جزءًا من الصفحة لنسخه. اضغط Esc للإيقاف."
+  }
+}

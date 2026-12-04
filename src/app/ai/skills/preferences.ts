@@ -53,9 +53,14 @@ export function isSkillsFolderTrusted(path: string, preferences: SkillPreference
  */
 const SOURCES_ON_BY_DEFAULT: Record<SkillSourceID, boolean> = {
   openpencil: true,
+  // Forevector: the team's skills and the app's own design skills are for design work too.
+  team: true,
   project: true,
   agents: false,
-  claude: false
+  claude: false,
+  codex: false,
+  cursor: false,
+  tomadora: true
 }
 
 export function isSkillSourceEnabled(source: SkillSourceID, preferences: SkillPreferences) {

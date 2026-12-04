@@ -1,45 +1,36 @@
+import { panelFieldBase } from '@open-pencil/theme'
+
 /**
- * Forevector: Figma's "Share this file" dialog (research/figma-sharing.md). The dialog's own card
- * is see-through so its parts stack as Figma's do: the share card, then, 8 below, a card of
- * further ways to share. Rows are 36 tall with a 24px icon or avatar at 12 and the label at 44,
- * bleeding 4 past the body's edges; a role is plain text for the owner and a 24px trigger for
- * everyone else.
+ * Forevector: a Cloud document's Share, in the measured Share popover's frame (panel-spec § 18a),
+ * with the parts it shares with the live room's Share in `forevector/share-popover`. The invite
+ * field is the large elevated field, 32 tall, radius 7.5, its icon in a 32px cell and its text 30
+ * in, a role picker at its end once it holds an address, and Invite beside it. People are rows 32
+ * tall at 12/16 with a 22px face 8 before the name, which alone gives way to a long one, the role
+ * at the end in gray-2, as a ghost button for those whose role can change. The workspace's row has
+ * its letter on a 22px tile.
  */
 export default {
   slots: {
-    dialog: 'gap-2 overflow-visible rounded-none bg-transparent shadow-none',
-    card: 'flex min-h-0 flex-col overflow-hidden rounded-[0.8125rem] bg-panel shadow-(--fv-modal-shadow)',
-    headerLink:
-      'flex h-6 shrink-0 cursor-pointer items-center gap-1 rounded-[0.3125rem] border-none bg-transparent px-1 text-2xs leading-4 font-[450] text-primary hover:bg-hover',
-    invite: 'flex items-center gap-2 pt-2',
-    inviteField:
-      'flex h-[2.125rem] min-w-0 flex-1 items-center gap-1 rounded-[0.3125rem] border border-transparent bg-panel-field p-1 focus-within:border-panel-focus',
+    invite: 'flex items-center gap-1.5',
+    inviteField: [
+      panelFieldBase,
+      'relative flex h-8 min-w-0 flex-1 items-center gap-1 rounded-[0.46875rem] ps-[1.875rem] pe-1'
+    ],
     inviteInput:
-      'h-6 min-w-0 flex-1 border-none bg-transparent px-1 text-2xs leading-4 text-surface outline-none placeholder:text-muted',
-    heading: 'pt-4 pb-1.5 text-2xs leading-4 font-[550] text-muted',
-    list: 'flex flex-col',
-    row: '-mx-1 flex h-9 shrink-0 items-center gap-2 rounded-[0.3125rem] ps-3 pe-1',
-    linkRow:
-      '-mx-1 flex h-9 w-[calc(100%+0.5rem)] shrink-0 cursor-pointer items-center gap-2 rounded-[0.3125rem] border-none bg-transparent ps-3 pe-4 text-start text-2xs text-surface hover:bg-hover disabled:cursor-default disabled:hover:bg-transparent',
-    rowIcon: 'flex size-6 shrink-0 items-center justify-center text-surface',
-    teamIcon:
-      'flex size-6 shrink-0 items-center justify-center rounded-[0.3125rem] bg-panel-field text-2xs font-[550] text-surface',
-    rowName: 'min-w-0 flex-1 truncate text-2xs leading-4 text-surface',
-    rowRole: 'shrink-0 pe-2 text-2xs leading-4 text-surface',
+      'h-full min-w-0 flex-1 border-none bg-transparent p-0 text-xs leading-4 text-gray-1 outline-none placeholder:text-gray-3',
+    list: 'mt-2 flex max-h-48 flex-col overflow-y-auto',
+    row: 'flex h-8 shrink-0 items-center gap-2',
+    face: 'flex size-[1.375rem] shrink-0 items-center justify-center text-gray-2 [&_svg]:size-[0.9375rem]',
+    teamFace:
+      'flex size-[1.375rem] shrink-0 items-center justify-center rounded-md bg-control text-xs font-medium text-gray-1 shadow-(--fv-shadow-control)',
+    who: 'flex min-w-0 flex-1 items-center gap-1 text-xs leading-4',
+    name: 'min-w-0 truncate text-gray-1',
+    aside: 'shrink-0 text-gray-2',
+    role: 'shrink-0 pe-2 text-xs leading-4 text-gray-2',
     roleTrigger:
-      'flex h-6 shrink-0 cursor-pointer items-center gap-0.5 rounded-[0.3125rem] border-none bg-transparent ps-2 pe-1 text-2xs leading-4 text-surface outline-none hover:bg-hover focus-visible:ring-1 focus-visible:ring-panel-focus data-[state=open]:bg-hover',
-    inviteRole:
-      'flex h-6 shrink-0 cursor-pointer items-center gap-0.5 rounded-[0.3125rem] border-none bg-panel ps-2 pe-1 text-2xs leading-4 text-surface outline-none',
-    settingsLabel: 'pt-2 pb-2 text-2xs leading-4 font-[500] text-surface',
-    help: 'py-2 text-2xs leading-4 text-muted',
-    legend: 'pt-2 pb-2 text-2xs leading-4 font-[550] text-muted',
-    radios: 'flex flex-col gap-3 pb-2',
-    radio: 'flex cursor-pointer items-center gap-2 text-2xs leading-4 text-surface',
-    radioMark:
-      'size-4 shrink-0 rounded-full border border-muted bg-transparent outline-none focus-visible:ring-1 focus-visible:ring-panel-focus data-[state=checked]:border-[0.3125rem] data-[state=checked]:border-accent',
-    back: 'flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-[0.3125rem] border-none bg-transparent text-surface hover:bg-hover',
-    actions: 'flex flex-col px-2 py-2',
-    action:
-      'flex h-9 w-full cursor-pointer items-center gap-2 rounded-[0.3125rem] border-none bg-transparent ps-1 pe-2 text-start text-2xs leading-4 text-surface hover:bg-hover'
+      'flex h-6 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border-0 bg-transparent px-2 text-xs leading-3 font-caption text-gray-2 outline-none hover:bg-ghost-hover hover:text-gray-1 focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-solid data-[state=open]:bg-ghost-hover data-[state=open]:text-gray-1 [&_svg]:size-3',
+    access: 'mt-2',
+    menuCheck:
+      'pointer-events-none absolute inset-y-0 inset-s-3 flex w-2.5 items-center justify-center [&_svg]:size-2.5'
   }
 } as const

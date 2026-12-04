@@ -32,11 +32,12 @@ const tooltip = computed(() => (variableName ? `${variableName} · #${model.hex.
     :unresolved="!!unavailableLabel"
     :tooltip="unavailableLabel ?? tooltip"
   />
+  <!-- Forevector: the measured hex, 12/16 in the interface face, uppercase, gray-1. -->
   <input
     v-else
     :aria-label="label"
     data-property="color-hex"
-    class="min-w-0 flex-1 border-none bg-transparent font-mono text-2xs text-surface outline-none"
+    class="min-w-0 flex-1 border-none bg-transparent font-sans text-xs text-gray-1 uppercase tabular-nums outline-none"
     :value="model.hex.value"
     maxlength="6"
     @change="model.updateHex(inputValue($event))"

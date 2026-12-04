@@ -4,6 +4,6 @@
  */
 export default {
   slots: {
-    root: 'overflow-hidden rounded-md border border-border focus-within:border-panel-focus'
+    root: 'overflow-hidden rounded-md border border-border focus-within:border-ring'
   }
 } as const

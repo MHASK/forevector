@@ -2,26 +2,27 @@ import { computed } from 'vue'
 
 import { remToPx } from '@/app/shell/root-font-size'
 import {
-  PANE_INDENT_REM,
-  PANE_LAYER_NAME_START_REM,
-  PANE_LAYER_ROW_END_REM,
-  PANE_ROW_PITCH_REM
+  LAYER_INDENT_REM,
+  LAYER_NAME_START_REM,
+  LAYER_PART_REM,
+  LAYER_ROW_END_REM,
+  LAYER_ROW_REM
 } from '@/theme/forevector/left-pane'
 
 // Virtualized offsets, both display/rename rows and the drop indicator must use the same geometry.
 // It is in rem so the rows follow the interface size; scroll math and the virtualizer take pixels.
-// Forevector: the rows are /canvas's (theme/forevector/left-pane.ts): a 24px pill and 4 under it,
-// 17 more in for each level.
-const ROW_HEIGHT_REM = PANE_ROW_PITCH_REM
-const INDENT_REM = PANE_INDENT_REM
+// Forevector: the rows are Aura's file tree (theme/forevector/left-pane.ts): 28 tall, touching,
+// 16 more in for each level, a 12px chevron, a 14px glyph and 6 between them.
+const ROW_HEIGHT_REM = LAYER_ROW_REM
+const INDENT_REM = LAYER_INDENT_REM
 
 const rowPartRem = {
-  '--layer-row-gap': 0.25,
-  '--layer-row-disclosure': 1,
-  '--layer-row-icon': 0.75,
+  '--layer-row-gap': LAYER_PART_REM.gap,
+  '--layer-row-disclosure': LAYER_PART_REM.disclosure,
+  '--layer-row-icon': LAYER_PART_REM.icon,
   '--layer-row-issue-mark': 1,
-  '--layer-row-action': 1,
-  '--layer-row-action-gap': 0.125,
+  '--layer-row-action': LAYER_PART_REM.action,
+  '--layer-row-action-gap': LAYER_PART_REM.actionGap,
   '--layer-row-badge-gap': 0.375,
   '--layer-row-badge-padding': 0.375,
   '--layer-row-badge-text': 0.625,
@@ -40,10 +41,10 @@ export function useLayerTreeGeometry() {
   return {
     rowHeight: computed(() => remToPx(ROW_HEIGHT_REM)),
     indent: computed(() => remToPx(INDENT_REM)),
-    // Forevector: the pill's padding and /canvas's glyph box and gaps, as left-pane.ts lays them.
-    nameStart: computed(() => remToPx(PANE_LAYER_NAME_START_REM)),
+    // Forevector: the row's start, chevron, glyph and gaps, as left-pane.ts lays them.
+    nameStart: computed(() => remToPx(LAYER_NAME_START_REM)),
     /** After the trailing block's last part: its end padding and the row's gap before it. */
-    rowEnd: computed(() => remToPx(PANE_LAYER_ROW_END_REM)),
+    rowEnd: computed(() => remToPx(LAYER_ROW_END_REM)),
     trailingGap: computed(() => remToPx(rowPartRem['--layer-row-gap'])),
     issueMark: computed(() => remToPx(rowPartRem['--layer-row-issue-mark'])),
     buttons: computed(() =>

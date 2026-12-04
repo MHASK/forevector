@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { matchesKeyboardEvent, type HotkeyChord } from '@tanstack/hotkeys'
 import { useEventListener } from '@vueuse/core'
+import { compact } from 'es-toolkit'
 import { DialogDescription, DialogTitle, VisuallyHidden } from 'reka-ui'
-import { computed } from 'vue'
+import { computed, shallowRef } from 'vue'
 import Search from '~icons/lucide/search'
 import X from '~icons/lucide/x'
 
@@ -10,7 +11,9 @@ import { useMessages } from '@open-pencil/vue/i18n'
 import { CommandPaletteRoot } from '@open-pencil/vue/primitives/CommandPalette'
 
 import { usePagePaletteGroup } from '@/app/editor/pages/palette'
+import { textTakesPaletteKey } from '@/app/forevector/commands/palette-key'
 import { useAppMenu } from '@/app/shell/menu/app-menu'
+import { useLayerPaletteGroup } from '@/components/forevector/search/useLayerPaletteGroup'
 import IconButton from '@/components/ui/button/IconButton.vue'
 import AppDialogRoot from '@/components/ui/dialog/AppDialogRoot.vue'
 import { IS_BROWSER } from '@/constants'
@@ -21,9 +24,9 @@ const COMMAND_PALETTE_SHORTCUT: HotkeyChord = 'Mod+K'
 
 const { commandGroups } = useAppMenu()
 const pageGroup = usePagePaletteGroup()
-const groups = computed(() =>
-  pageGroup.value ? [pageGroup.value, ...commandGroups.value] : commandGroups.value
-)
+const searchTerm = shallowRef('')
+const layerGroup = useLayerPaletteGroup(searchTerm)
+const groups = computed(() => compact([pageGroup.value, ...commandGroups.value, layerGroup.value]))
 const commands = useMessages('commands')
 const common = useMessages('common')
 const paletteUI = useCommandPaletteUI()
@@ -41,12 +44,18 @@ function close() {
 }
 
 if (IS_BROWSER) {
-  useEventListener(window, 'keydown', (event) => {
-    // Text being edited takes Mod+K to add a link, as in Figma.
-    if (event.defaultPrevented || !matchesKeyboardEvent(event, COMMAND_PALETTE_SHORTCUT)) return
-    event.preventDefault()
-    open.value = true
-  })
+  useEventListener(
+    window,
+    'keydown',
+    (event) => {
+      // Text being edited takes Mod+K to add a link, as in Figma.
+      if (event.defaultPrevented || !matchesKeyboardEvent(event, COMMAND_PALETTE_SHORTCUT)) return
+      if (textTakesPaletteKey(event)) return
+      event.preventDefault()
+      open.value = true
+    },
+    { capture: true }
+  )
 }
 </script>
 
@@ -64,7 +73,15 @@ if (IS_BROWSER) {
       <DialogTitle>{{ commands.paletteAriaLabel }}</DialogTitle>
       <DialogDescription>{{ commands.paletteDescription }}</DialogDescription>
     </VisuallyHidden>
-    <CommandPaletteRoot :groups="groups" :labels="labels" :ui="paletteUI" @select="open = false">
+    <!-- Forevector: the Layers group searches the file's layers for what is typed; Mod+K is -->
+    <!-- heard before the editor's keys, unless text takes it (app/forevector/commands/palette-key.ts). -->
+    <CommandPaletteRoot
+      :groups="groups"
+      :labels="labels"
+      :ui="paletteUI"
+      @select="open = false"
+      @search="searchTerm = $event"
+    >
       <template #search-leading>
         <Search class="mx-2 size-5 shrink-0 text-muted" />
       </template>

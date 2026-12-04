@@ -62,7 +62,10 @@ export function figmaStrokes(node: SceneNode): FigmaPaint[] {
  */
 export function figmaEffects(node: SceneNode): FigmaEffect[] {
   const bound = effectBindings(node)
-  return node.effects.map((effect, index) => toFigmaEffect(effect, bound.get(index)))
+  // Forevector: shader effects have no counterpart among Figma's, so the list leaves them out.
+  return node.effects.flatMap((effect, index) =>
+    effect.type === 'SHADER' ? [] : [toFigmaEffect(effect, bound.get(index))]
+  )
 }
 
 function setFills(
@@ -163,9 +166,13 @@ export function installVisualNodeProxyAccessors(
       },
       set(this: ProxyThis, value: readonly FigmaEffect[]) {
         const node = raw(this, internals)
-        const effects = parseFigmaEffects(value)
+        // Forevector: the layer's shader effects, which the list leaves out, stay after the rest.
+        const shaders = node.effects.filter((effect) => effect.type === 'SHADER')
+        const effects = [...parseFigmaEffects(value), ...structuredClone(shaders)]
         const replaced = {
-          effects: figmaEffects(node).map(toSceneEffect),
+          effects: node.effects.map((effect) =>
+            effect.type === 'SHADER' ? effect : toSceneEffect(toFigmaEffect(effect))
+          ),
           boundVariables: node.boundVariables,
           variableBindingScales: node.variableBindingScales
         }

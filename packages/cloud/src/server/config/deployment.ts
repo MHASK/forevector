@@ -4,6 +4,7 @@ import * as v from 'valibot'
 
 import { DAY_MS } from '@open-pencil/std/timing'
 
+import { environmentValue } from './environment'
 import { parseCloudServerConfig, type CloudServerConfig } from './schema'
 import {
   cloudDeploymentConfigSchema,
@@ -17,8 +18,9 @@ export function parseCloudDeploymentSource(source: string): CloudDeploymentConfi
   return v.parse(cloudDeploymentConfigSchema, parseTOML(source))
 }
 
+// Forevector: secrets are read through `environmentValue`, which also takes their names from before the rename.
 function requiredSecret(environment: CloudEnvironment, reference: CloudSecretReference): string {
-  const value = environment[reference.from_env]
+  const value = environmentValue(environment, reference.from_env)
   if (!value) throw new Error(`Required secret binding is unavailable: ${reference.from_env}`)
   return value
 }
@@ -34,7 +36,7 @@ function optionalSecret(
   environment: CloudEnvironment,
   reference?: CloudSecretReference
 ): string | undefined {
-  return reference ? environment[reference.from_env] : undefined
+  return reference ? environmentValue(environment, reference.from_env) : undefined
 }
 
 function staticEntitlements(config: CloudDeploymentConfig) {
@@ -98,7 +100,9 @@ function workerConfig(config: CloudDeploymentConfig) {
     cleanupIntervalMs: cleanup?.interval_ms,
     cleanupLeaseDurationMs: cleanup?.lease_ms,
     documentRetentionMs: config.documents.retention_days * DAY_MS,
-    documentPurgeGraceMs: config.documents.purge_grace_days * DAY_MS
+    documentPurgeGraceMs: config.documents.purge_grace_days * DAY_MS,
+    // Forevector: team files are stored here only when the deployment turns it on.
+    teamFileStorage: config.documents.team_file_storage === 'on'
   }
 }
 
@@ -226,7 +230,7 @@ export function parseCloudDeploymentConfig(
       environment,
       config.object_storage.credentials.secret_access_key
     ),
-    s3SessionToken: environment[config.object_storage.credentials.session_token.from_env],
+    s3SessionToken: optionalSecret(environment, config.object_storage.credentials.session_token),
     s3ForcePathStyle: config.object_storage.force_path_style,
     s3ChecksumVerification: config.object_storage.checksum_verification,
     s3ServerSideEncryption: config.object_storage.server_side_encryption,

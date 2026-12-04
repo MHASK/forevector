@@ -1,4 +1,4 @@
-import type { CloudDiscovery } from '#cloud/contract'
+import { CLOUD_DESKTOP_CLIENT_PREFIX, type CloudDiscovery } from '#cloud/contract'
 import { joinURL } from 'ufo'
 import * as v from 'valibot'
 
@@ -61,7 +61,8 @@ export async function requestCloudDeviceAuthorization(
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      client_id: `openpencil-desktop:${connectionId}`,
+      // Forevector: `tomadora-desktop:`, where upstream sends `openpencil-desktop:`.
+      client_id: `${CLOUD_DESKTOP_CLIENT_PREFIX}${connectionId}`,
       scope: 'openid profile'
     })
   })
@@ -90,7 +91,7 @@ export async function pollCloudDeviceToken(
       body: JSON.stringify({
         grant_type: 'urn:ietf:params:oauth:grant-type:device_code',
         device_code: authorization.device_code,
-        client_id: `openpencil-desktop:${connectionId}`
+        client_id: `${CLOUD_DESKTOP_CLIENT_PREFIX}${connectionId}`
       }),
       signal: options.signal
     })

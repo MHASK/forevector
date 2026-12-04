@@ -108,6 +108,8 @@ describe('campaigns in the app', () => {
   })
 
   test('shows served campaigns only while the daily ping is on', () => {
+    // Forevector: the ping is off until the person turns it on.
+    appPreferences.value.sharing.dailyPing = true
     const cloud = served({})
     receiveCampaigns({ campaigns: [cloud] })
     expect(campaigns.value.map((campaign) => campaign.id)).toContain('try-cloud')

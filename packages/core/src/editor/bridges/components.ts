@@ -31,6 +31,17 @@ export function createComponentBridge(
       components.focusComponent(componentId, pages.switchPage),
     goToMainComponent: () =>
       components.goToMainComponent(selection.getSelectedNode(), pages.switchPage),
+    // Forevector: instance essentials (`components/instance-edits.ts`).
+    getOverriddenProperties: components.getOverriddenProperties,
+    hasInstanceOverrides: components.hasInstanceOverrides,
+    resetInstanceOverrides: components.resetInstanceOverrides,
+    canPushOverridesToMainComponent: components.canPushOverridesToMainComponent,
+    pushOverridesToMainComponent: components.pushOverridesToMainComponent,
+    swapInstances: components.swapInstances,
+    createMultipleComponents: () =>
+      components.createMultipleComponents(selection.getSelectedNodes()),
+    setComponentDescription: components.setComponentDescription,
+    setComponentDocumentationLink: components.setComponentDocumentationLink,
     getComponentSetPropertyDefs: components.getComponentSetPropertyDefs,
     createSlot: () => components.createSlot(selection.getSelectedNodes()),
     convertToSlot: components.convertToSlot,

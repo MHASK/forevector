@@ -70,6 +70,10 @@ export function deferredCollabRoom(
   }
 
   return {
+    // Forevector: who this peer is on the room it joins, once joined.
+    get selfId() {
+      return room?.selfId
+    },
     makeAction(namespace): CollabAction {
       if (slots.has(namespace)) {
         throw new Error(`Collaboration action ${namespace} is already registered`)

@@ -29,9 +29,45 @@ export interface AgentPresence {
   status: AgentStatus
   /** The page the agent works on, known before its first edit. */
   pageId?: string
-  /** Where the agent last worked, derived from the nodes it touched. */
-  cursor?: PagePoint
+  /**
+   * Where the agent last worked, derived from the nodes it touched, or the middle of its own view
+   * with its zoom once it scrolled or zoomed (Forevector: `./agent-view.ts`), which followers match.
+   */
+  cursor?: PersonPoint
   selection?: string[]
   /** Outlines, in world coordinates on the cursor's page, of what is not a layer yet. */
   outline?: Rect[]
+  /**
+   * Forevector: the board task the agent works on, by its title, shown muted after its name on
+   * its cursor ("Codex  Align the pricing cards"), or what an outside agent says it is
+   * working on as it claims frames (`forevector/teammates/claims.ts`).
+   */
+  task?: string
+  /**
+   * Forevector: the program an agent from outside the app is, such as "Claude Code" or "Codex",
+   * and in a room the person who runs it, by their name there. Published with the agent, whose
+   * `name` then reads "Claude Code · Mo" for everyone (`forevector/teammates/label.ts`).
+   */
+  agent?: string
+  owner?: string
+  /** Forevector: the frames and sections the agent holds for its work (`teammates/claims.ts`). */
+  claims?: AgentClaim[]
+  /**
+   * Forevector: the agent is writing an edit now, set just before its edit goes out and cleared
+   * just after, so peers tell its edits from its owner's as they arrive (`teammates/writing.ts`).
+   */
+  writing?: boolean
+  /**
+   * Forevector: the frames the edit it writes now works in, so an edit its owner makes elsewhere
+   * meanwhile stays the owner's; absent when the edit may land anywhere, as a new frame does.
+   */
+  writingIn?: string[]
+}
+
+/** Forevector: a frame or section an agent holds: since it took it, and its last edit there. */
+export interface AgentClaim {
+  /** The frame's or section's layer id. */
+  id: string
+  since: number
+  at: number
 }

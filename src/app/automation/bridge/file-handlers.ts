@@ -3,6 +3,7 @@ import * as v from 'valibot'
 import { DOCUMENT_EXTENSIONS, documentKindOfFile } from '@open-pencil/core/io'
 import { parseToolArgs } from '@open-pencil/core/tools'
 import { DOCUMENT_KINDS, type DocumentKind } from '@open-pencil/scene-graph'
+import { errorMessage } from '@open-pencil/std/errors'
 
 import {
   resolveAutomationTarget,
@@ -13,9 +14,11 @@ import {
 import { resolveBrowserFileURL } from '@/app/document/io/browser'
 import { documentPathFor } from '@/app/document/io/names'
 import type { EditorStore } from '@/app/editor/active-store'
+import { savedToBranchNote } from '@/app/forevector/versions/agents/branch-target'
+import { savePlacing } from '@/app/forevector/versions/app/placed'
 import { openBrowserFileFromURL } from '@/app/shell/menu/files'
 import { openFileFromPath } from '@/app/shell/menu/use'
-import { closeTab, createDocumentTabWith, getTabById } from '@/app/tabs'
+import { closeTab, createDocumentTabWith, getTabById, type TabOpenOptions } from '@/app/tabs'
 import { isTauri } from '@/app/tauri/env'
 
 /** Where a browser app reads and writes the paths the file tools name: the MCP server's `/files/`. */
@@ -108,6 +111,29 @@ function unsavedDocumentError(store: AutomationTarget['store']): Error {
   )
 }
 
+/**
+ * Forevector: the desktop reaches only the files the person gave it, and an agent's file is given
+ * when the person allows it as the app's MCP server asks; a connection that cannot ask, such as
+ * the stdio bridge, gets the file system's bare "forbidden path". Says what happened instead.
+ */
+async function givenFile<T>(
+  path: string,
+  access: 'open' | 'save',
+  run: () => Promise<T>
+): Promise<T> {
+  try {
+    return await run()
+  } catch (error) {
+    if (!errorMessage(error).startsWith('forbidden path')) throw error
+    throw new Error(
+      `Tomadora was not given "${path}" to ${access}: the person allows each file an agent ` +
+        `opens or saves when the app asks, and this connection did not ask. Ask the person to ` +
+        `${access} it from the File menu once, or connect through the app's own MCP server.`,
+      { cause: error }
+    )
+  }
+}
+
 const closeArgsSchema = v.object({
   path: v.optional(v.string()),
   unsaved: v.optional(v.picklist(['error', 'save', 'discard']), 'error')
@@ -147,14 +173,37 @@ export function createFileHandlers(files?: AutomationFiles) {
     }
     // On desktop the app made the file's folder when the person allowed the save.
     // A failed save to a new path leaves the document with the source it had.
-    const saved = path ? await store.saveFigFileToPath(path) : await store.saveFigFile()
+    const saved = path
+      ? // Forevector: the file, as a new document's, is main from here: its edits branch.
+        await givenFile(path, 'save', () => savePlacing(store, () => store.saveFigFileToPath(path)))
+      : await store.saveFigFile()
     if (!saved) throw new Error(`Could not save "${name}"`)
   }
 
   async function handleSaveFile(target: AutomationTarget, args: unknown): Promise<unknown> {
     const { path } = parseToolArgs('save_document', saveArgsSchema, args)
     await saveWithoutPrompt(target.store, path)
-    return { ok: true, result: { saved: true } }
+    return { ok: true, result: { saved: true, ...savedElsewhere(target.store, path) } }
+  }
+
+  /**
+   * Forevector: where a save without a path went when it was not a file. Once anyone edits a
+   * file's main, its tab saves to the task's branch, and the file changes only when the branch is
+   * merged: agents told the person a file was "saved in place" while it was as it had been.
+   */
+  function savedElsewhere(store: AutomationTarget['store'], path?: string) {
+    if (path || store.getDocumentFilePath()) return {}
+    // Forevector: on a branch, says which, and that the file is as it was until a person merges.
+    const onBranch = savedToBranchNote(store)
+    if (onBranch) return { saved_to: 'branch', note: onBranch }
+    if (store.getStorageBinding()) return { saved_to: 'storage' }
+    return {
+      saved_to: 'app',
+      note:
+        'Saved where Tomadora keeps this tab, not to a file on disk: editing a file starts a ' +
+        'branch of it, which reaches the file when the person merges it. Tell the person so; ' +
+        'do not say the file was saved in place.'
+    }
   }
 
   async function handleCloseFile(target: AutomationTarget, args: unknown): Promise<unknown> {
@@ -174,29 +223,37 @@ export function createFileHandlers(files?: AutomationFiles) {
   }
 
   // Creating and opening work while the selected tab is Home or a New file tab.
-  async function handleNewDocument(args: unknown): Promise<TargetResponse> {
+  // Forevector: `open` says whether the tab comes to the front (`agentTabOpening`).
+  async function handleNewDocument(
+    args: unknown,
+    open: TabOpenOptions = {}
+  ): Promise<TargetResponse> {
     const { path, kind } = parseToolArgs('create_document', createArgsSchema, args)
-    const tab = await createDocumentTabWith(newDocumentKind(path, kind), async ({ store }) => {
-      if (path) await saveWithoutPrompt(store, path)
-    })
+    const tab = await createDocumentTabWith(
+      newDocumentKind(path, kind),
+      async ({ store }) => {
+        if (path) await saveWithoutPrompt(store, path)
+      },
+      open
+    )
     const target = resolveAutomationTarget(tab.store, { document_id: tab.id })
     return responseWithTarget({ ok: true, result: { created: true } }, target)
   }
 
-  async function handleOpenFile(args: unknown): Promise<TargetResponse> {
+  async function handleOpenFile(args: unknown, open: TabOpenOptions = {}): Promise<TargetResponse> {
     const path = (args as { path?: string }).path
     if (!path) throw new Error('Missing "path" in args')
     // The opened tab's own store, not the active one: another tab can come to the front while
     // the file is read and decoded.
     let store: EditorStore | undefined
     if (isTauri()) {
-      store = await openFileFromPath(path)
+      store = await givenFile(path, 'open', () => openFileFromPath(path, open))
     } else if (files) {
       // The browser cannot read the path, so it fetches it from the MCP server, with the same
       // cap and format check as every other browser open.
-      store = await openBrowserFileFromURL(files.url(path), { headers: files.headers })
+      store = await openBrowserFileFromURL(files.url(path), { headers: files.headers }, open)
     } else {
-      store = await openBrowserFileFromURL(resolveBrowserFileURL(path))
+      store = await openBrowserFileFromURL(resolveBrowserFileURL(path), undefined, open)
     }
     if (!store) throw new Error(`Could not open "${path}"`)
     const target = resolveAutomationTarget(store, undefined)

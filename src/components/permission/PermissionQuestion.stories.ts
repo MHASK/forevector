@@ -179,6 +179,24 @@ export const File: Story = {
   }
 }
 
+/** Forevector: an agent working on Home's files asks before archiving them. */
+const work: Question = {
+  id: 9,
+  kind: 'work',
+  agent: 'Design agent',
+  action: 'Let Design agent archive these files?',
+  detail: ['Checkout flow', 'Pricing page', 'Onboarding v2']
+}
+
+export const Work: Story = {
+  args: { question: work },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole('button', { name: 'Don’t allow' }))
+    await expect(args.onAnswer).toHaveBeenCalledWith(null)
+  }
+}
+
 export const FileFromUnnamedClient: Story = {
   args: { question: { ...file, client: '', write: false, tool: 'import_image' } }
 }

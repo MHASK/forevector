@@ -186,7 +186,11 @@ describe('MCP server', () => {
     const { tools } = await client.listTools()
     // The app has a design open, so tools for other kinds of document are not listed.
     const expectedNames = createToolDescriptors(false)
-      .filter((tool) => tool.availability === 'default' && !tool.documentKinds)
+      .filter(
+        (tool) =>
+          tool.availability === 'default' &&
+          (!tool.documentKinds || tool.documentKinds.includes('design'))
+      )
       .map((tool) => tool.name)
       .sort()
     expect(tools.map((tool) => tool.name).sort()).toEqual(expectedNames)
@@ -1035,7 +1039,7 @@ describe('MCP sessions as agents', () => {
   })
 
   test("the app's ACP chat marks its session, and closing the session tells the app", async () => {
-    await withAgentClient({ [MCP_AGENT_HEADER]: 'acp' }, async (client, browser, transport) => {
+    await withAgentClient({ 'x-tomadora-agent': 'acp' }, async (client, browser, transport) => {
       await client.callTool({ name: 'get_page_tree', arguments: {} })
       const agent = agentOf(browser) as { session: string; kind: string }
       expect(agent.kind).toBe('acp')
@@ -1045,6 +1049,13 @@ describe('MCP sessions as agents', () => {
       // The notice reaches the app over its socket after the DELETE is answered.
       for (let attempt = 0; attempt < 50 && !closed(); attempt++) await Bun.sleep(10)
       expect(closed()?.args).toEqual({ session: agent.session })
+    })
+  })
+
+  test('an agent set up before the header was renamed still marks its session', async () => {
+    await withAgentClient({ 'x-openpencil-agent': 'acp' }, async (client, browser) => {
+      await client.callTool({ name: 'get_page_tree', arguments: {} })
+      expect(agentOf(browser)).toMatchObject({ kind: 'acp' })
     })
   })
 

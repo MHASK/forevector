@@ -22,7 +22,7 @@ import {
 import { bootSplashPlugin } from './vite/boot-splash'
 import { cloudSitePlugin } from './vite/cloud-site'
 import { donationDefine } from './vite/funding'
-import { aiIconCollection } from './vite/icons'
+import { aiIconCollection, fvIconCollection } from './vite/icons'
 import { inlineScriptPlugin } from './vite/inline-script'
 import { metricsBrandPlugin } from './vite/metrics'
 import { chunkFileNames, openPencilPwaPlugin } from './vite/pwa'
@@ -83,8 +83,14 @@ export default defineConfig(async ({ command, mode }) => {
       // Not added to the page: Core loads behind the support gate, so the app's canvas module,
       // which `boot.ts` loads, imports @open-pencil/core/runtime-assets/install itself.
       openPencil({ inject: false }),
-      Icons({ compiler: 'vue3', customCollections: { ai: aiIconCollection() } }),
-      Components({ resolvers: [IconsResolver({ prefix: 'icon', customCollections: ['ai'] })] }),
+      // Forevector: `fv`, Tomadora's own glyphs beside the provider logos.
+      Icons({
+        compiler: 'vue3',
+        customCollections: { ai: aiIconCollection(), fv: fvIconCollection() }
+      }),
+      Components({
+        resolvers: [IconsResolver({ prefix: 'icon', customCollections: ['ai', 'fv'] })]
+      }),
       automation ? openPencilAutomationPlugin(command, host) : undefined,
       vue(),
       metrics ? metricsBrandPlugin((outDir) => resolve(outDir, '..')) : openPencilPwaPlugin(),

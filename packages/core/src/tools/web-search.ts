@@ -67,7 +67,8 @@ export const webSearch = defineTool({
       return {
         error:
           'Web search is not set up. Ask the user to add an Exa key in Settings › Integrations, ' +
-          'or to use an OpenPencil Cloud model whose plan includes search.'
+          // Forevector: names the rebranded Cloud.
+          'or to use a Tomadora Cloud model whose plan includes search.'
       }
     }
     try {

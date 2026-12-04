@@ -1,0 +1,19 @@
+/*
+ * Forevector: the desktop window's tab strip, measured from Figma's desktop app (scratchpad
+ * plans/desktop-tabs-spec.md). Only what the existing tokens lack is here; the rest maps onto them
+ * (theme/forevector/tab-bar.ts): lines gray-5, ink gray-2 and gray-1, a tab under the pointer the
+ * ghost hover, the tab in front the panels' grey, its icon the accent.
+ */
+@theme {
+  /* The strip's ground: the window's own colour, which Figma's tab bar is transparent over. */
+  --color-tab-bar: rgb(56 56 56);
+  /* A close or + button on the strip, under the pointer and pressed. */
+  --color-tab-bar-button-hover: rgb(255 255 255 / 0.1);
+  --color-tab-bar-button-pressed: rgb(255 255 255 / 0.15);
+}
+
+html[data-theme='light'] {
+  --color-tab-bar: rgb(233 233 233);
+  --color-tab-bar-button-hover: rgb(0 0 0 / 0.1);
+  --color-tab-bar-button-pressed: rgb(0 0 0 / 0.15);
+}

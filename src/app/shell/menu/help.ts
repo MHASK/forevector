@@ -1,7 +1,8 @@
 import type { Ref } from 'vue'
 
-import { openTourFromMenu } from '@/app/demo/document'
 import { donate } from '@/app/donation'
+import { toggleShortcutSheet } from '@/app/forevector/shortcuts/sheet'
+import { openWelcomeFileFromMenu } from '@/app/forevector/welcome/file'
 import { openReportDialog, REPORTS_ENABLED } from '@/app/reports/state'
 import { APP_VERSION } from '@/app/runtime/version'
 import { openSettingsDialog } from '@/app/settings/dialog'
@@ -14,7 +15,6 @@ import {
   COMMUNITY_URL,
   DOCS_URL,
   IS_CLOUD_SITE,
-  KEYBOARD_SHORTCUTS_URL,
   releaseNotesURL,
   REPOSITORY_URL,
   WEB_APP_ORIGIN
@@ -54,9 +54,11 @@ function reportProblem() {
 export function createHelpMenuActions(updates: Ref<UpdaterMessages>): Record<string, () => void> {
   return {
     'help-docs': () => open(DOCS_URL),
-    'help-shortcuts': () => open(KEYBOARD_SHORTCUTS_URL),
+    // Forevector: the keyboard shortcuts sheet, in the app (forevector/shortcuts/sheet).
+    'help-shortcuts': toggleShortcutSheet,
     'help-whats-new': () => open(releaseNotesURL(APP_VERSION)),
-    'open-tour': openTourFromMenu,
+    // Forevector: the welcome file stands in for the tour, which needs the official server.
+    'open-tour': openWelcomeFileFromMenu,
     'check-updates': () => void checkForAppUpdate({ messages: updates }),
     'report-problem': reportProblem,
     diagnostics: () => openSettingsDialog('diagnostics'),

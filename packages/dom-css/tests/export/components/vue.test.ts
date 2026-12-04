@@ -515,7 +515,7 @@ describe('generated Vue stories', () => {
   test('tag every state after Default, so Storybook can show one story per component', async () => {
     const { stories } = await generate(switchSet())
     const tags = (name: string) => (stories[name] as { tags?: string[] } | undefined)?.tags
-    expect((stories.default as { tags: string[] }).tags).toContain('openpencil')
+    expect((stories.default as { tags: string[] }).tags).toContain('tomadora')
     expect(tags('Default')).toBeUndefined()
     expect(tags('Checked')).toEqual(['variant'])
     expect(tags('Disabled')).toEqual(['variant'])

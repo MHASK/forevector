@@ -232,6 +232,13 @@ export async function loadFonts(
         r.chromeFonts.sectionTitle = new r.ck.Font(typeface, SECTION_TITLE_FONT_SIZE)
         r.chromeFonts.componentLabel = new r.ck.Font(typeface, COMPONENT_LABEL_FONT_SIZE)
         r.chromeFonts.hud = new r.ck.Font(typeface, HUD_FONT_SIZE)
+        // Forevector: the pills' small text (size labels, hover name chips) places each glyph at
+        // its fractional advance instead of a whole pixel, so letters keep even spacing.
+        for (const font of [r.chromeFonts.label, r.chromeFonts.size]) {
+          font.setSubpixel(true)
+          font.setLinearMetrics(true)
+          font.setHinting(r.ck.FontHinting.None)
+        }
         r.profiler.setFont(r.chromeFonts.hud)
       } finally {
         // The fonts hold their own references to the face.

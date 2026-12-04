@@ -15,8 +15,13 @@ export const emailMessageDefaults = {
   documentInvitationHeading: 'You’re invited to a document',
   documentInvitationViewSubject: params('{inviter} invited you to view “{document}”'),
   documentInvitationEditSubject: params('{inviter} invited you to edit “{document}”'),
+  // Forevector: an invitation to comment on a document, which does not let one edit it.
+  documentInvitationCommentSubject: params('{inviter} invited you to comment on “{document}”'),
   documentInvitationView: params('{inviter} invited you to view “{document}” on Tomadora Cloud.'),
   documentInvitationEdit: params('{inviter} invited you to edit “{document}” on Tomadora Cloud.'),
+  documentInvitationComment: params(
+    '{inviter} invited you to comment on “{document}” on Tomadora Cloud.'
+  ),
   documentInvitationAction: 'Open document',
 
   workspaceInvitationSubject: params('{inviter} invited you to {workspace}'),

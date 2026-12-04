@@ -1,15 +1,15 @@
 /**
- * Forevector: Figma UI3's selection header (research/figma-design-panel.md at the Forevector root):
- * a 48px row and its 1px #444 line, 49 in all; the title 13/22 at weight 550 from 16 in; its 24px
- * buttons 4 apart, ending 8 from the edge.
+ * Forevector: the selection header in the measured panel's terms: a 40px row over the separator,
+ * 12 in from either side, its title 12px at weight 500 in gray-1, its buttons 24px squares with
+ * radius 6 and no gap between them.
  */
 const panelHeaderTheme = {
   slots: {
-    root: 'grid h-[3.0625rem] min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-1.5 border-b border-border ps-4 pe-2 text-surface',
-    icon: 'flex min-h-3.5 min-w-3.5 items-center justify-center text-muted',
-    title: 'min-w-0 truncate text-[0.8125rem] leading-[1.375rem] font-[550] text-surface',
+    root: 'grid h-10 min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-1.5 border-b border-separator px-3 text-gray-1',
+    icon: 'flex min-h-3.5 min-w-3.5 items-center justify-center text-gray-2',
+    title: 'min-w-0 truncate text-xs font-medium text-gray-1',
     actions:
-      'flex min-w-0 items-center justify-end gap-1 [&_[data-slot=icon-button]]:size-6 [&_[data-slot=icon-button]]:rounded-[0.3125rem]'
+      'flex min-w-0 items-center justify-end gap-0 [&_[data-slot=icon-button]]:size-6 [&_[data-slot=icon-button]]:rounded-md'
   },
   variants: {
     component: {

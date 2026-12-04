@@ -1,0 +1,33 @@
+{
+  "search": "Rechercher",
+  "clearSearch": "Effacer la recherche",
+  "sort": "Trier les commentaires",
+  "newestFirst": "Plus récents d’abord",
+  "oldestFirst": "Plus anciens d’abord",
+  "byPage": "Par page",
+  "author": "Auteur ou autrice",
+  "anyone": "Tout le monde",
+  "page": "Filtrer par page",
+  "anyPage": "Toutes les pages",
+  "showResolved": "Afficher les commentaires résolus",
+  "markResolved": "Marquer comme résolu",
+  "markUnresolved": "Marquer comme non résolu",
+  "threadActions": "Actions du commentaire",
+  "markUnread": "Marquer comme non lu",
+  "copyLink": "Copier le lien",
+  "deleteComment": "Supprimer le commentaire",
+  "askAgain": "Redemander",
+  "closeReview": "Clore la revue",
+  "linkUnavailable": "Enregistrez ce fichier dans un projet pour copier un lien vers ses commentaires.",
+  "empty": "Cliquez n’importe où sur le canevas pour placer un nouveau commentaire",
+  "noMatches": "Aucun commentaire ne correspond à vos filtres",
+  "replies": {
+    "one": "{count} réponse",
+    "many": "{count} réponses"
+  },
+  "justNow": "à l’instant",
+  "commentResolved": "Commentaire résolu",
+  "reviewClosed": "Revue close",
+  "undo": "Annuler",
+  "approved": "Approuvée"
+}

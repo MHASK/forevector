@@ -28,7 +28,9 @@ export const listPages = defineTool({
 export const switchPage = defineTool({
   name: 'switch_page',
 
-  description: 'Switch to a different page by name or ID.',
+  // Forevector: in the app an agent's page is its own; the people in the document keep theirs.
+  description:
+    'Switch to a different page by name or ID. In the app it is the page your calls work on; people keep the page they look at and see you on yours.',
   execution: { kind: 'async', mutation: 'view' },
   input: v.strictObject({
     page: v.pipe(v.string(), v.description('Page name or ID'))

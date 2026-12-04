@@ -15,15 +15,19 @@ pub fn webview_version() -> Option<String> {
     tauri::webview_version().ok()
 }
 
-/// Whether the environment turns off pings and usage stats: `OPENPENCIL_TELEMETRY` set to
-/// `0`, `false`, or `no`, or `DO_NOT_TRACK` set to anything but `0` or `false`.
+/// Whether the environment turns off pings and usage stats: `TOMADORA_TELEMETRY` set to `0`,
+/// `false`, or `no`, or `DO_NOT_TRACK` set to anything but `0` or `false`.
 #[tauri::command]
 pub fn sharing_disabled_by_env() -> bool {
-    let is_off = |name: &str, off: &[&str]| {
-        std::env::var(name)
-            .map(|value| off.contains(&value.trim().to_ascii_lowercase().as_str()))
-            .unwrap_or(false)
-    };
+    // Forevector: the app's own variable, under its name or upstream's (`app_var`).
+    let telemetry_off = app_var("TELEMETRY")
+        .and_then(|(_, value)| value.into_string().ok())
+        .is_some_and(|value| {
+            matches!(
+                value.trim().to_ascii_lowercase().as_str(),
+                "0" | "false" | "no"
+            )
+        });
     let do_not_track = std::env::var("DO_NOT_TRACK")
         .map(|value| {
             !matches!(
@@ -32,7 +36,27 @@ pub fn sharing_disabled_by_env() -> bool {
             )
         })
         .unwrap_or(false);
-    is_off("OPENPENCIL_TELEMETRY", &["0", "false", "no"]) || do_not_track
+    telemetry_off || do_not_track
+}
+
+/// Forevector: the prefixes of the app's own variables, the current one first. Upstream's
+/// `OPENPENCIL_` still counts, so packages and scripts that set it keep working.
+const APP_VAR_PREFIXES: [&str; 2] = ["TOMADORA_", "OPENPENCIL_"];
+
+/// Forevector: the app's own variable `TOMADORA_<suffix>`, or upstream's `OPENPENCIL_<suffix>`
+/// when that is unset, with the name it was read under.
+pub fn app_var(suffix: &str) -> Option<(String, OsString)> {
+    app_var_from(suffix, |name| std::env::var_os(name))
+}
+
+fn app_var_from(
+    suffix: &str,
+    lookup: impl Fn(&str) -> Option<OsString>,
+) -> Option<(String, OsString)> {
+    APP_VAR_PREFIXES.iter().find_map(|prefix| {
+        let name = format!("{prefix}{suffix}");
+        lookup(&name).map(|value| (name, value))
+    })
 }
 
 /// The AppImage's mount directory, while the app runs from one. The AppImage runtime sets
@@ -178,6 +202,48 @@ mod tests {
                 (OsString::from("HOME"), OsString::from("/home/me")),
                 (OsString::from("PATH"), OsString::from("/usr/bin")),
             ]
+        );
+    }
+
+    fn app_var_among(vars: &[(&str, &str)], suffix: &str) -> Option<(String, OsString)> {
+        app_var_from(suffix, |name| {
+            vars.iter()
+                .find(|(key, _)| *key == name)
+                .map(|(_, value)| OsString::from(value))
+        })
+    }
+
+    #[test]
+    fn reads_the_apps_own_variable_before_upstreams() {
+        assert_eq!(
+            app_var_among(
+                &[("OPENPENCIL_TELEMETRY", "1"), ("TOMADORA_TELEMETRY", "0")],
+                "TELEMETRY"
+            ),
+            Some(("TOMADORA_TELEMETRY".to_owned(), OsString::from("0")))
+        );
+        // Set but empty is still set: a package chose the default under the new name.
+        assert_eq!(
+            app_var_among(
+                &[
+                    ("TOMADORA_SELF_UPDATE", ""),
+                    ("OPENPENCIL_SELF_UPDATE", "0")
+                ],
+                "SELF_UPDATE"
+            ),
+            Some(("TOMADORA_SELF_UPDATE".to_owned(), OsString::new()))
+        );
+    }
+
+    #[test]
+    fn falls_back_to_upstreams_variable_while_its_own_is_unset() {
+        assert_eq!(
+            app_var_among(&[("OPENPENCIL_HOST_PROCESSES", "0")], "HOST_PROCESSES"),
+            Some(("OPENPENCIL_HOST_PROCESSES".to_owned(), OsString::from("0")))
+        );
+        assert_eq!(
+            app_var_among(&[("HOST_PROCESSES", "0")], "HOST_PROCESSES"),
+            None
         );
     }
 

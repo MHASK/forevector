@@ -22,6 +22,9 @@ const {
 >()
 
 const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>()
+// Forevector: the measured checkbox, the elevated control at 16px with radius 5 under its own
+// shadow stack (a brighter inner rim than a field), no border; checked, it keeps its fill and draws
+// a 10px check in gray-1.
 </script>
 
 <template>
@@ -32,14 +35,14 @@ const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>()
     :aria-describedby="ariaDescribedby"
     :disabled="disabled"
     :class="[
-      'flex size-4 shrink-0 items-center justify-center rounded border border-border bg-panel-field text-on-accent transition-colors hover:border-accent/60 data-[state=checked]:border-accent data-[state=checked]:bg-accent data-[state=indeterminate]:border-accent data-[state=indeterminate]:bg-accent disabled:opacity-50',
+      'flex size-4 shrink-0 items-center justify-center rounded-[0.3125rem] border-0 bg-control text-gray-1 shadow-(--fv-shadow-checkbox) active:bg-control-pressed disabled:cursor-not-allowed disabled:opacity-50',
       focusStyles.ring
     ]"
     @update:model-value="(value) => emit('update:modelValue', value === true)"
   >
     <CheckboxIndicator class="flex items-center justify-center">
-      <icon-lucide-minus v-if="modelValue === 'indeterminate'" class="size-3" />
-      <icon-lucide-check v-else class="size-3" />
+      <icon-lucide-minus v-if="modelValue === 'indeterminate'" class="size-2.5" />
+      <icon-lucide-check v-else class="size-2.5 stroke-3" />
     </CheckboxIndicator>
   </CheckboxRoot>
 </template>

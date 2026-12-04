@@ -23,7 +23,8 @@ const t = useMessages('menu')
     :data-persistent="node.locked || !node.visible || undefined"
     :class="ui.actions"
   >
-    <Tip :label="node.locked ? t.unlock : t.lock">
+    <!-- Forevector: a row's tooltips are set up once pointed at, so a long list builds fast. -->
+    <Tip lazy :label="node.locked ? t.unlock : t.lock">
       <button
         type="button"
         data-slot="action"
@@ -37,7 +38,7 @@ const t = useMessages('menu')
         <icon-lucide-unlock v-else data-slot="action-icon" :class="ui.lockIcon" />
       </button>
     </Tip>
-    <Tip :label="node.visible ? t.hide : t.show">
+    <Tip lazy :label="node.visible ? t.hide : t.show">
       <button
         type="button"
         data-slot="action"

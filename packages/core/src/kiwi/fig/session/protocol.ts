@@ -5,12 +5,12 @@ import type {
   FigSessionCheckpoint
 } from '@open-pencil/fig'
 import type { FigPageManifestEntry } from '@open-pencil/kiwi/fig'
-import type { SceneNode } from '@open-pencil/scene-graph'
 
 import type { ParseFigFileOptions } from '#core/io/formats/fig/read'
 import type { SerializedSceneGraph } from '#core/kiwi/fig/parse/transfer'
 import type { FigPopulationDelta } from '#core/kiwi/fig/population/delta'
 import type { FigGraphEdits } from '#core/kiwi/fig/population/edits'
+import type { SentLayer } from '#core/kiwi/fig/population/sparse'
 
 export interface FigSessionOpenRequest {
   type: 'open'
@@ -129,7 +129,8 @@ export type FigSessionResponse =
    * Some of a page load's new layers, each after its parent, sent ahead of its result so the main
    * thread applies a large page piece by piece.
    */
-  | { type: 'population-chunk'; requestId: string; created: SceneNode[] }
+  // Forevector: sent with only the fields a new layer would not start with.
+  | { type: 'population-chunk'; requestId: string; created: SentLayer[] }
   /** A page load is still advancing; sent at most once a second while it runs. */
   | { type: 'population-progress'; requestId: string }
   | { type: 'population-error'; requestId?: string; error: string }

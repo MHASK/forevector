@@ -39,6 +39,11 @@ interface NodeRasterOptions {
   useAbsoluteBounds?: boolean
   /** Seconds into the layers' timelines: they are drawn as their keyframes have them then. */
   time?: number
+  /**
+   * Forevector: the layers' `exportBounds` as they stand, when the caller has them already;
+   * measuring a large layer again cost as much as drawing it small.
+   */
+  bounds?: VisualBounds
 }
 
 interface RenderOptions extends NodeRasterOptions {
@@ -123,19 +128,51 @@ export function fittedLayerRenderer(
 /**
  * `nodeIds` in the order the source page paints them, bottom to top, whatever order they came in,
  * without those a selected ancestor already paints.
+ *
+ * Forevector: each layer is placed by its path of indices up to the page, rather than by walking
+ * the whole page, which took longer than drawing a small layer of a large page.
  */
 function inPaintOrder(source: SceneGraph, pageId: string, nodeIds: readonly string[]): string[] {
   const selected = new Set(nodeIds)
-  const ordered: string[] = []
-  const visit = (id: string): void => {
-    if (selected.has(id)) {
-      ordered.push(id)
-      return
-    }
-    for (const childId of source.getNode(id)?.childIds ?? []) visit(childId)
+  if (selected.has(pageId)) return [pageId]
+  const placed: Array<{ id: string; path: number[] }> = []
+  for (const id of selected) {
+    const path = paintPath(source, pageId, id, selected)
+    if (path) placed.push({ id, path })
   }
-  visit(pageId)
-  return ordered
+  placed.sort((a, b) => comparePaths(a.path, b.path))
+  return placed.map(({ id }) => id)
+}
+
+/**
+ * The child index at each level from the page down to layer `id`; null when it is not on the
+ * page, or a selected ancestor paints it.
+ */
+function paintPath(
+  source: SceneGraph,
+  pageId: string,
+  id: string,
+  selected: ReadonlySet<string>
+): number[] | null {
+  const path: number[] = []
+  for (let node = source.getNode(id); node;) {
+    const parentId = node.parentId
+    const parent = parentId ? source.getNode(parentId) : undefined
+    const index = parent ? parent.childIds.indexOf(node.id) : -1
+    if (!parent || index < 0) return null
+    path.push(index)
+    if (parent.id === pageId) return path.reverse()
+    if (selected.has(parent.id)) return null
+    node = parent
+  }
+  return null
+}
+
+function comparePaths(a: readonly number[], b: readonly number[]): number {
+  for (let level = 0; level < Math.min(a.length, b.length); level++) {
+    if (a[level] !== b[level]) return a[level] - b[level]
+  }
+  return a.length - b.length
 }
 
 export function prepareSelectionRenderGraph(
@@ -310,7 +347,10 @@ function nodesRasterTarget(
   }
 
   const measured = options.time === undefined ? graph : sampledAt(graph, nodeIds, options.time)
-  const bounds = exportBounds(measured, nodeIds, options.useAbsoluteBounds)
+  const bounds =
+    options.time === undefined && options.bounds
+      ? options.bounds
+      : exportBounds(measured, nodeIds, options.useAbsoluteBounds)
   if (!bounds) return null
 
   const contentW = bounds.maxX - bounds.minX

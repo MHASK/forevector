@@ -21,7 +21,8 @@ beforeEach(() => {
   spyOn(globalThis, 'fetch').mockImplementation(
     fetchStub(async (input) => {
       const url = new URL(input instanceof Request ? input.url : String(input))
-      if (url.pathname === '/.well-known/openpencil') {
+      // Forevector: Tomadora's names.
+      if (url.pathname === '/.well-known/tomadora') {
         return Response.json({
           ...cloudDiscoveryFixture(url.origin),
           ...(minimum ? { minimumEditorVersion: minimum } : {})
@@ -69,7 +70,7 @@ describe('Cloud servers that need a newer editor', () => {
     spyOn(globalThis, 'fetch').mockImplementation(
       fetchStub(async (input) => {
         const url = new URL(input instanceof Request ? input.url : String(input))
-        if (url.pathname === '/.well-known/openpencil') {
+        if (url.pathname === '/.well-known/tomadora') {
           discoveries += 1
           return Response.json(cloudDiscoveryFixture(url.origin))
         }

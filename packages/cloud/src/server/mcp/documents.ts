@@ -41,7 +41,8 @@ function withLink(caller: MCPCaller, document: DocumentSummary) {
 const DOCUMENT_TOOLS: DocumentTool[] = [
   {
     name: 'list_workspaces',
-    description: 'List the OpenPencil Cloud workspaces this connection reaches.',
+    // Forevector: Tomadora's names in this file's descriptions.
+    description: 'List the Tomadora Cloud workspaces this connection reaches.',
     scope: 'documents:read',
     input: v.object({}),
     run: async (caller) => jsonResult(await caller.api.workspaces.list())
@@ -49,7 +50,7 @@ const DOCUMENT_TOOLS: DocumentTool[] = [
   {
     name: 'list_documents',
     description:
-      'List the documents in a workspace, with the link where each opens in OpenPencil. Pass query to keep those whose name contains it.',
+      'List the documents in a workspace, with the link where each opens in Tomadora. Pass query to keep those whose name contains it.',
     scope: 'documents:read',
     input: v.object({
       workspace_id: workspaceIdSchema,
@@ -70,7 +71,7 @@ const DOCUMENT_TOOLS: DocumentTool[] = [
   {
     name: 'create_document',
     description:
-      'Create an empty document in a workspace. To design in it, the person opens its link in OpenPencil, and the design tools then work on it.',
+      'Create an empty document in a workspace. To design in it, the person opens its link in Tomadora, and the design tools then work on it.',
     scope: 'documents:write',
     input: v.object({
       workspace_id: workspaceIdSchema,

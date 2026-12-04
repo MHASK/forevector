@@ -51,5 +51,10 @@
   "stylisticSet": "مجموعة أسلوبية {number}",
   "characterVariants": "أشكال بديلة للأحرف",
   "characterVariant": "شكل بديل للحرف {number}",
-  "otherFeatures": "ميزات أخرى"
+  "otherFeatures": "ميزات أخرى",
+  "textSettings": "إعدادات النص",
+  "fontSizePresets": "أحجام الخط الجاهزة",
+  "letterSpacingPresets": "قيم تباعد الأحرف الجاهزة",
+  "addUnderline": "إضافة تسطير",
+  "removeDecoration": "إزالة الزخرفة"
 }

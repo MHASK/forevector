@@ -27,15 +27,16 @@ const secrets = {
 
 describe('Node Cloud configuration', () => {
   test('ignores flat environment variables that the TOML file owns', async () => {
-    const directory = await mkdtemp(join(tmpdir(), 'openpencil-cloud-config-'))
+    // Forevector: Tomadora's names.
+    const directory = await mkdtemp(join(tmpdir(), 'tomadora-cloud-config-'))
     const path = join(directory, 'cloud.toml')
     try {
       await writeFile(path, source)
       const config = await loadNodeCloudServerConfig({
         ...secrets,
-        OPENPENCIL_CLOUD_CONFIG: path,
-        OPENPENCIL_CLOUD_URL: 'https://ignored.example.com',
-        OPENPENCIL_CLOUD_INDEXING_POLICY: 'allow'
+        TOMADORA_CLOUD_CONFIG: path,
+        TOMADORA_CLOUD_URL: 'https://ignored.example.com',
+        TOMADORA_CLOUD_INDEXING_POLICY: 'allow'
       })
       expect(config.publicURL).toBe('https://toml.example.com')
       expect(config.indexingPolicy).toBe('deny')
@@ -44,7 +45,19 @@ describe('Node Cloud configuration', () => {
     }
   })
 
+  test('finds the TOML file by its variable from before the rename too', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'tomadora-cloud-config-'))
+    const path = join(directory, 'cloud.toml')
+    try {
+      await writeFile(path, source)
+      const config = await loadNodeCloudServerConfig({ ...secrets, OPENPENCIL_CLOUD_CONFIG: path })
+      expect(config.publicURL).toBe('https://toml.example.com')
+    } finally {
+      await rm(directory, { recursive: true })
+    }
+  })
+
   test('requires a deployment TOML file', async () => {
-    await expect(loadNodeCloudServerConfig(secrets)).rejects.toThrow('OPENPENCIL_CLOUD_CONFIG')
+    await expect(loadNodeCloudServerConfig(secrets)).rejects.toThrow('TOMADORA_CLOUD_CONFIG')
   })
 })

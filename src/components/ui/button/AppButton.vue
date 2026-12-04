@@ -38,7 +38,7 @@ const {
 defineOptions({ inheritAttrs: false })
 // Forevector: a button that names no size takes its surroundings' (a dialog's 24px), else `sm`.
 const fallbackSize = inject(appButtonSizeKey, 'sm')
-// Forevector: a dialog footer's plain buttons are Figma's outlined secondary; elsewhere ghost.
+// Forevector: a dialog footer's plain buttons are ghost, as Aura's Cancel is; elsewhere ghost too.
 const fallbackVariant = inject(appButtonVariantKey, 'ghost')
 const styles = computed(() =>
   useAppButtonUI({

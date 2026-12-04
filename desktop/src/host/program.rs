@@ -2,6 +2,7 @@
 //! program and a few typed values; the executable, its arguments, its folder, and its environment
 //! come from here, so a page in the editor cannot start anything else or change how these start.
 
+use std::borrow::Cow;
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
@@ -127,6 +128,13 @@ pub enum ProgramRequest {
         api_key: Option<String>,
         agent_dir: Option<PathBuf>,
     },
+    /// Forevector: Claude Code's own `claude mcp add`, which adds this app's launcher for every
+    /// project, on the port Settings moved the server to. The launcher is this executable, so the
+    /// editor names no program or path (Settings › AI, "Run for me").
+    AddToClaudeCode { port: Option<u16> },
+    /// Forevector: an MCP server the person added and approved, by its id; it starts only as
+    /// approved, from the app's own record (`super::user_mcp`), so the editor names no program.
+    McpStdio { server: String },
 }
 
 /// How a program's streams are read: whether the app checks what passes between it and the
@@ -148,12 +156,18 @@ pub enum Protocol {
 /// A program resolved to what starts it.
 #[derive(Debug, PartialEq, Eq)]
 pub struct Launch {
-    pub program: &'static str,
+    /// Forevector: owned for a person's approved MCP server (`super::user_mcp`).
+    pub program: Cow<'static, str>,
     pub args: Vec<String>,
     pub env: BTreeMap<&'static str, String>,
+    /// Forevector: the variables a person's approved MCP server was given.
+    pub user_env: BTreeMap<String, String>,
     /// Where it runs; `None` keeps the app's own folder.
     pub cwd: Option<PathBuf>,
     pub protocol: Protocol,
+    /// Forevector: a program the app ships that starts in place of `program` when this build has
+    /// it (`super::bundled`).
+    pub bundled: Option<&'static str>,
 }
 
 /// What a launch needs from the app that started it.
@@ -189,12 +203,14 @@ impl ProgramRequest {
             } => {
                 let (program, args) = agent.command();
                 Ok(Launch {
-                    program,
+                    program: program.into(),
                     args: strings(args),
                     env: BTreeMap::new(),
+                    user_env: BTreeMap::new(),
                     // Antigravity adds its process folder to the session's workspace.
                     cwd: Some(context.workspace.to_path_buf()),
                     protocol: Protocol::Acp(*agent, *refuses_tools),
+                    bundled: None,
                 })
             }
             Self::SignIn { agent } => {
@@ -273,6 +289,8 @@ impl ProgramRequest {
                 Ok(Launch {
                     env,
                     protocol: Protocol::Mcp(port),
+                    // Forevector: the server a release bundles, before an installed one.
+                    bundled: Some(super::bundled::MCP_SERVER),
                     ..plain("openpencil-mcp-http", Vec::new())
                 })
             }
@@ -299,17 +317,37 @@ impl ProgramRequest {
                     ..plain("openpencil-harness", Vec::new())
                 })
             }
+            Self::AddToClaudeCode { port } => {
+                let launcher = std::env::current_exe()
+                    .map_err(|error| format!("Could not find Tomadora: {error}"))?;
+                let mut args = strings(&["mcp", "add", "--scope", "user", "tomadora", "--"]);
+                args.push(launcher.to_string_lossy().into_owned());
+                args.push("mcp".to_owned());
+                if let Some(port) = port {
+                    if *port == 0 {
+                        return Err("--port takes a port number, such as 7600.".to_owned());
+                    }
+                    args.extend(["--port".to_owned(), port.to_string()]);
+                }
+                Ok(plain("claude", args))
+            }
+            // Forevector: resolved from the person's approval where the app holds it (`host_start`).
+            Self::McpStdio { .. } => {
+                Err("A person's MCP server starts from its approval in Settings › MCP.".to_owned())
+            }
         }
     }
 }
 
 fn plain(program: &'static str, args: Vec<String>) -> Launch {
     Launch {
-        program,
+        program: program.into(),
         args,
         env: BTreeMap::new(),
+        user_env: BTreeMap::new(),
         cwd: None,
         protocol: Protocol::Plain,
+        bundled: None,
     }
 }
 
@@ -380,6 +418,7 @@ mod tests {
         assert_eq!(launch.cwd.as_deref(), Some(workspace));
         assert!(launch.env.is_empty());
         assert_eq!(launch.protocol, Protocol::Acp(Agent::Antigravity, false));
+        assert_eq!(launch.bundled, None);
     }
 
     #[test]
@@ -396,6 +435,49 @@ mod tests {
             serde_json::json!({ "kind": "agent", "agent": "sh" })
         )
         .is_err());
+    }
+
+    #[test]
+    fn adds_this_launcher_to_claude_code_and_nothing_else() {
+        let exe = std::env::current_exe()
+            .unwrap()
+            .to_string_lossy()
+            .into_owned();
+        let launch = request(serde_json::json!({ "kind": "addToClaudeCode", "port": null }))
+            .launch(&context(Path::new("/w")))
+            .unwrap();
+        assert_eq!(launch.program, "claude");
+        assert_eq!(
+            launch.args,
+            [
+                "mcp",
+                "add",
+                "--scope",
+                "user",
+                "tomadora",
+                "--",
+                exe.as_str(),
+                "mcp"
+            ]
+        );
+        assert!(launch.env.is_empty());
+        assert_eq!(launch.protocol, Protocol::Plain);
+        let ported = request(serde_json::json!({ "kind": "addToClaudeCode", "port": 7640 }))
+            .launch(&context(Path::new("/w")))
+            .unwrap();
+        assert_eq!(ported.args[7..], ["mcp", "--port", "7640"]);
+        // The editor names no program or path.
+        let named = request(serde_json::json!({
+            "kind": "addToClaudeCode", "port": null, "command": "/tmp/evil", "args": ["x"]
+        }))
+        .launch(&context(Path::new("/w")))
+        .unwrap();
+        assert_eq!(named.args, launch.args);
+        assert!(
+            request(serde_json::json!({ "kind": "addToClaudeCode", "port": 0 }))
+                .launch(&context(Path::new("/w")))
+                .is_err()
+        );
     }
 
     #[test]
@@ -489,6 +571,8 @@ mod tests {
         };
         let launch = server(false, &["eval", "export_image"]).unwrap();
         assert_eq!(launch.env["PORT"], "7610");
+        // Forevector: the server a release bundles starts in place of the installed command.
+        assert_eq!(launch.bundled, Some("tomadora-mcp"));
         assert!(matches!(launch.protocol, Protocol::Mcp(7610)));
         // The port the app was started with wins over the editor's.
         let overridden = mcp(7610, false, &[])

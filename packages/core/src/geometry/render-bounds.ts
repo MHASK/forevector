@@ -8,6 +8,7 @@ import {
   shadowReach,
   shadowSpreadOf,
   intersectVisualBounds,
+  kernelReach,
   strokeOverflow,
   drawsStrokeSides,
   strokeSideReach,
@@ -20,8 +21,9 @@ import {
 import { isVisibleMask, maskRuns } from '@open-pencil/scene-graph/masks'
 import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
 import { clipsChildren } from '@open-pencil/scene-graph/node-defaults'
-import { paintShows } from '@open-pencil/scene-graph/paints'
+import { combinedFilterBlurSigma, paintShows } from '@open-pencil/scene-graph/paints'
 import type { Vector } from '@open-pencil/scene-graph/primitives'
+import { shaderEffectsReach, shaderEffectsSampleRadius } from '@open-pencil/scene-graph/shaders'
 import { textLinesReach } from '@open-pencil/scene-graph/text'
 import { maxOf, minOf } from '@open-pencil/std/arrays'
 
@@ -249,8 +251,15 @@ function withEffects(
       bounds = swept(bounds, matrix, { minX: -by, minY: -by, maxX: by, maxY: by })
     }
   }
-  const by = textureReach(node)
+  // Forevector: a layer's blur filters blur its effects too, as CSS's `filter` does, and its
+  // shader effects move its ink as far as they reach.
+  const by = textureReach(node) + filterBlurReach(node) + shaderEffectsReach(node.effects)
   return by > 0 ? swept(bounds, matrix, { minX: -by, minY: -by, maxX: by, maxY: by }) : bounds
+}
+
+/** Forevector: how far past what a layer draws its blur filters leave ink (`kernelReach`). */
+export function filterBlurReach(node: Pick<SceneNode, 'filters'>): number {
+  return kernelReach(combinedFilterBlurSigma(node.filters))
 }
 
 /**
@@ -274,7 +283,8 @@ export function textureReach(node: SceneNode): number {
  * shadows too, grows all of it to where its kernel ends (`blurReach`).
  */
 function withDrawnEffects(node: SceneNode, content: VisualBounds, matrix: Mat3): VisualBounds {
-  const blur = drawnLayerBlurReach(node) + textureReach(node)
+  // Forevector: shader effects move the layer's ink as far as they reach.
+  const blur = drawnLayerBlurReach(node) + textureReach(node) + shaderEffectsReach(node.effects)
   return swept(withDrawnShadows(node, content, matrix), matrix, {
     minX: -blur,
     minY: -blur,
@@ -303,7 +313,16 @@ export function drawnLayerBlurReach(node: SceneNode): number {
       reach = Math.max(reach, blurReach(widestBlurRadius(effect)))
     }
   }
-  return reach
+  // Forevector: blur filters blur the blurred layer again, so their reach adds to its.
+  return reach + filterBlurReach(node)
+}
+
+/**
+ * Forevector: how far past the viewport a node's layer reads what it draws: as far as its blur
+ * leaves ink, and as far as its shader effects read.
+ */
+export function drawnLayerReadReach(node: SceneNode): number {
+  return drawnLayerBlurReach(node) + shaderEffectsSampleRadius(node.effects)
 }
 
 /**

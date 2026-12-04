@@ -18,6 +18,8 @@ const WorkspaceView = () => editorViews().then((views) => views.WorkspaceView)
 const EmbedView = () => import('./views/embed/EmbedView.vue')
 // Forevector: the artboard canvas (HTML artboards, `.dc.html` projects) runs without the editor.
 const CanvasView = () => import('./components/forevector/canvas/CanvasView.vue')
+// Forevector: an address with no page shows the lost page rather than an empty window.
+const LostRoute = () => import('./components/forevector/home/NotFoundRoute.vue')
 
 const router = createRouter({
   history: createWebHistory(),
@@ -55,6 +57,8 @@ const router = createRouter({
         { path: 'demo', component: WorkspaceView, meta: { demo: true } },
         // A peer-to-peer room, joined by its ID.
         { path: 'rooms/:roomId', component: WorkspaceView },
+        // Forevector: a prototype link: the room's file, read-only, played as a prototype.
+        { path: 'proto/:roomId', component: WorkspaceView, meta: { prototype: true } },
         // Cloud invitations and links; the app takes their secret out of the address on start.
         { path: 'invitations/:invitationId', component: WorkspaceView },
         { path: 'share/:shareId', component: WorkspaceView },
@@ -64,7 +68,10 @@ const router = createRouter({
         // on the server, `/community/:documentId`, links here.
         { path: 'community/:documentId/open', component: WorkspaceView }
       ]
-    }
+    },
+    // Forevector: the app's own file name is its start, as a window opened on it asks for.
+    { path: '/index.html', redirect: (to) => ({ path: '/', query: to.query, hash: to.hash }) },
+    { path: '/:lost(.*)*', component: LostRoute }
   ]
 })
 

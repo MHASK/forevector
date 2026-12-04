@@ -2,6 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import type { CommentThread } from '@open-pencil/scene-graph'
 import {
+  commentListAuthors,
+  commentListText,
   commentThreadNumbers,
   listCommentThreads,
   type CommentListOptions
@@ -26,10 +28,8 @@ function thread(id: string, patch: Partial<CommentThread> = {}): CommentThread {
 const base: CommentListOptions = {
   query: '',
   showResolved: false,
-  onlyPage: false,
-  pageId: '0:1',
-  onlyMine: false,
-  author: 'Ada',
+  author: null,
+  pageId: null,
   sort: 'newest'
 }
 
@@ -53,7 +53,7 @@ describe('comments list', () => {
     expect(ids(listCommentThreads(threads, { ...base, query: 'LOGO' }))).toEqual(['b'])
   })
 
-  test('filters to this page and to threads I started or replied to', () => {
+  test('filters to a page and to the threads a person started or replied to', () => {
     const threads = [
       thread('mine'),
       thread('replied', {
@@ -62,14 +62,46 @@ describe('comments list', () => {
       }),
       thread('theirs', { pageId: '0:2', author: 'Claude' })
     ]
-    expect(ids(listCommentThreads(threads, { ...base, onlyPage: true }))).toEqual([
+    expect(ids(listCommentThreads(threads, { ...base, pageId: '0:1' }))).toEqual([
       'mine',
       'replied'
     ])
-    expect(ids(listCommentThreads(threads, { ...base, onlyMine: true }))).toEqual([
+    expect(ids(listCommentThreads(threads, { ...base, author: 'Ada' }))).toEqual([
       'mine',
       'replied'
     ])
+    expect(ids(listCommentThreads(threads, { ...base, author: 'Claude', pageId: '0:2' }))).toEqual([
+      'theirs'
+    ])
+  })
+
+  test('a deleted reply no longer counts its author in', () => {
+    const threads = [
+      thread('a', {
+        author: 'Claude',
+        replies: [{ id: 'r', author: 'Ada', text: 'Gone', createdAt: '', deleted: true }]
+      })
+    ]
+    expect(ids(listCommentThreads(threads, { ...base, author: 'Ada' }))).toEqual([])
+  })
+
+  test('finds a review by its title', () => {
+    const threads = [
+      thread('review', {
+        text: 'Please look',
+        review: {
+          number: 1,
+          title: 'Checkout flow',
+          pageId: '0:1',
+          frameIds: [],
+          requester: { id: 'person:Ada', kind: 'person', name: 'Ada' },
+          reviewers: [],
+          requestedAt: ''
+        }
+      }),
+      thread('plain')
+    ]
+    expect(ids(listCommentThreads(threads, { ...base, query: 'checkout' }))).toEqual(['review'])
   })
 
   test('sorts by when each thread was started', () => {
@@ -82,6 +114,43 @@ describe('comments list', () => {
     ]
     expect(ids(listCommentThreads(threads, base))).toEqual(['new', 'old'])
     expect(ids(listCommentThreads(threads, { ...base, sort: 'oldest' }))).toEqual(['old', 'new'])
+  })
+
+  test('by page follows the page order, then oldest first, with lost pages last', () => {
+    const threads = [
+      thread('second-new', { pageId: '0:2', createdAt: '2026-10-08T12:00:00.000Z' }),
+      thread('first-new', { pageId: '0:1', createdAt: '2026-10-08T11:00:00.000Z' }),
+      thread('gone', { pageId: '0:9', createdAt: '2026-10-08T09:00:00.000Z' }),
+      thread('second-old', { pageId: '0:2', createdAt: '2026-10-08T08:00:00.000Z' }),
+      thread('first-old', { pageId: '0:1', createdAt: '2026-10-08T07:00:00.000Z' })
+    ]
+    expect(
+      ids(listCommentThreads(threads, { ...base, sort: 'page', pageOrder: ['0:2', '0:1'] }))
+    ).toEqual(['second-old', 'second-new', 'first-old', 'first-new', 'gone'])
+  })
+
+  test('names everyone who wrote, once each, by name', () => {
+    const threads = [
+      thread('a', {
+        author: 'Grace',
+        replies: [
+          { id: 'r1', author: 'Ada', text: 'Yes', createdAt: '' },
+          { id: 'r2', author: 'Linus', text: 'Gone', createdAt: '', deleted: true }
+        ]
+      }),
+      thread('b', { author: 'Ada' }),
+      thread('c', { author: 'Ken', deleted: true }),
+      thread('d', { author: '' })
+    ]
+    expect(commentListAuthors(threads)).toEqual(['Ada', 'Grace'])
+  })
+
+  test('a row keeps the line breaks of a comment and drops its Markdown', () => {
+    expect(
+      commentListText('**Spacing** feels tight here\naround the [header](https://x.y) block.')
+    ).toBe('Spacing feels tight here\naround the header block.')
+    expect(commentListText('- one\n- two\n\n\n3. three  ')).toBe('one\ntwo\nthree')
+    expect(commentListText('  a  \n   b')).toBe('a\nb')
   })
 
   test('numbers threads in the order they were started, deleted ones included', () => {

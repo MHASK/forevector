@@ -10,6 +10,7 @@
   "arcRatio": "Proporcja",
   "stickyPlaceholder": "Wpisz cokolwiek, @wspomnij kogoś",
   "connectorLabelPlaceholder": "Dodaj tekst",
+  "emptyCanvasHint": "Naciśnij {shortcut} i przeciągnij, aby narysować ramkę",
   "showUI": "Pokaż interfejs ({shortcut})",
   "openChat": "Otwórz czat AI",
   "closeChat": "Zamknij czat AI",

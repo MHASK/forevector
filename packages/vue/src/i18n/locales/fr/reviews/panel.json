@@ -1,0 +1,87 @@
+{
+  "checking": "Vérification de l’état",
+  "working": "{agent} travaille",
+  "clashes": {
+    "one": "{count} calque en conflit",
+    "many": "{count} calques en conflit"
+  },
+  "reopened": "Rouverte",
+  "layers": {
+    "one": "{count} calque",
+    "many": "{count} calques"
+  },
+  "changedAfterApprovalBy": "Modifiée après approbation : {layers} par {by}",
+  "newChanges": "Nouvelles modifications",
+  "newChangesHint": "Modifié depuis la demande : {layers}",
+  "changesAsked": "{name} a demandé des modifications",
+  "inReview": "En revue",
+  "waitingFor": "En attente de {name}",
+  "waitingForReviewers": {
+    "one": "En attente de {count} relecteur",
+    "many": "En attente de {count} relecteurs"
+  },
+  "waitingForYou": "En attente de vous",
+  "approved": "Approuvée",
+  "branchEdits": "Modifications sur votre branche",
+  "deviceOnly": "Uniquement sur cet appareil",
+  "deviceOnlyHint": "Personne d’autre ne peut encore le voir",
+  "changesToReview": {
+    "one": "{count} modification à relire",
+    "many": "{count} modifications à relire"
+  },
+  "upToDate": "À jour",
+  "reviewsOnPage": {
+    "one": "{count} revue",
+    "many": "{count} revues"
+  },
+  "pickReview": "Choisir une revue",
+  "resolve": "Résoudre",
+  "askAgain": "Redemander",
+  "approve": "Approuver",
+  "merge": "Fusionner",
+  "mergeIntoMain": "Fusionner dans main",
+  "share": "Partager",
+  "requestReview": "Demander une revue",
+  "openReview": "Ouvrir la revue n° {number}",
+  "openInHome": "Ouvrir n° {number} dans Accueil, Revues",
+  "tabsLabel": "Panneau",
+  "changes": "Modifications",
+  "reviews": "Revues",
+  "checks": "Vérifications",
+  "askedBy": "Demandée par",
+  "reviewers": "Relecteurs",
+  "frames": "Cadres",
+  "page": "Page du fichier",
+  "status": "Statut",
+  "changedAfterApproval": "Modifiée après approbation",
+  "seeChanges": "Voir les modifications",
+  "toAskAgain": {
+    "one": "{count} relecteur à solliciter de nouveau",
+    "many": "{count} relecteurs à solliciter de nouveau"
+  },
+  "moreReviews": {
+    "one": "{count} autre revue sur cette page",
+    "many": "{count} autres revues sur cette page"
+  },
+  "open": "Ouvrir",
+  "notShared": "Pas encore partagé avec le salon",
+  "clashesWithMain": "En conflit avec main",
+  "sharedWithRoom": "Partagé avec le salon",
+  "reviewsOnThisPage": "Revues sur cette page",
+  "needsYou": "Vous attend",
+  "noReviews": "Aucune revue sur cette page pour l’instant.",
+  "askedByLine": "Demandée par {name} · {age} · {page}",
+  "showChangesSince": "Afficher les modifications depuis",
+  "sinceReviewOpened": "Depuis l’ouverture de la revue",
+  "sinceApproval": "Depuis l’approbation",
+  "sinceBranchStarted": "Depuis le début de la branche",
+  "afterApproval": "Après approbation",
+  "changedLayers": "Calques modifiés",
+  "countsLabel": "{added} ajoutés, {changed} modifiés, {removed} supprimés",
+  "added": "Ajouté",
+  "changed": "Modifié",
+  "removed": "Supprimé",
+  "restore": "Restaurer",
+  "showLayers": "Afficher les calques de {name}",
+  "noChanges": "Rien n’a encore changé ici."
+}

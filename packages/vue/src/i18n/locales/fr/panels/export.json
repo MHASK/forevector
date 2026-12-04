@@ -1,0 +1,25 @@
+{
+  "exportSettings": "Réglages d’export",
+  "suffix": "Suffixe",
+  "suffixPlaceholder": "Aucun",
+  "outlineText": "Vectoriser le texte",
+  "includeId": "Inclure l’attribut id",
+  "simplifyStroke": "Simplifier le contour",
+  "includeBounds": "Inclure le cadre de sélection",
+  "dialogTitle": "Exporter",
+  "dialogDescription": "Les calques avec des réglages d’export, sur toutes les pages.",
+  "selectAll": "Tout sélectionner",
+  "layers": "Calques à exporter",
+  "noLayers": "Rien n’est prévu pour l’export",
+  "noLayersHint": "Ajoutez un export à un calque dans le panneau Design et il apparaîtra ici.",
+  "fileCount": {
+    "one": "{count} fichier",
+    "many": "{count} fichiers"
+  },
+  "exportFiles": {
+    "one": "Exporter {count} fichier",
+    "many": "Exporter {count} fichiers"
+  },
+  "exporting": "Export en cours…",
+  "exportFailed": "L’export n’a pas abouti. {message}"
+}

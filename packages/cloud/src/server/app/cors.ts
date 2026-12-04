@@ -1,21 +1,26 @@
-import { CLOUD_BILLING_TOKEN_PATH, CLOUD_DISCOVERY_PATH } from '#cloud/contract'
+import {
+  CLOUD_BILLING_TOKEN_PATH,
+  CLOUD_DISCOVERY_PATH,
+  LEGACY_CLOUD_DISCOVERY_PATH
+} from '#cloud/contract'
 import type { MiddlewareHandler } from 'hono'
 import { cors } from 'hono/cors'
 
 /** The community gallery's addresses, which anyone may read from any page. */
 const COMMUNITY_API_PATH = '/api/community'
 
+/** Forevector: the server's discovery, at its address and at upstream's from before the rename. */
+function isDiscovery(path: string): boolean {
+  return path === CLOUD_DISCOVERY_PATH || path === LEGACY_CLOUD_DISCOVERY_PATH
+}
+
 /**
- * Whether an address is a public read any page may make: the server's discovery, and the
- * community gallery's list, documents, and thumbnails. They need no account, so they carry none.
+ * Whether an address is a public read any page may make: the community gallery's list,
+ * documents, and thumbnails. They need no account, so they carry none.
  */
 function isOpenRead(method: string, path: string): boolean {
   if (method !== 'GET' && method !== 'HEAD' && method !== 'OPTIONS') return false
-  return (
-    path === CLOUD_DISCOVERY_PATH ||
-    path === COMMUNITY_API_PATH ||
-    path.startsWith(`${COMMUNITY_API_PATH}/`)
-  )
+  return path === COMMUNITY_API_PATH || path.startsWith(`${COMMUNITY_API_PATH}/`)
 }
 
 /**
@@ -44,6 +49,10 @@ export function createCloudCORS(
     maxAge: 600
   })
   return (context, next) => {
+    // Forevector: discovery is public and carries no account, so it answers every page alike:
+    // `*` and never credentials, whether the page is one the server trusts, any other, or none.
+    // One answer for all also stays right in any cache between the server and the page.
+    if (isDiscovery(context.req.path)) return openRead(context, next)
     const origin = context.req.header('Origin')
     if (
       billingOrigin &&

@@ -26,6 +26,7 @@ import { importClipboardDependenciesWithUndo } from './clipboard/dependencies'
 import { createClipboardExportActions } from './clipboard/export'
 import { createClipboardFontActions } from './clipboard/fonts'
 import { deleteIds, recreateSnapshots, restoreDeletedEntries } from './clipboard/history'
+import { placeOverTargets, selectedOverTargets, selectionPasteParent } from './clipboard/paste/over'
 import type { PasteHistoryOperation } from './clipboard/paste/replace'
 import { replaceTargetsWithCreated, selectedReplacementTargets } from './clipboard/paste/replace'
 import {
@@ -44,6 +45,8 @@ import type { EditorContext } from './types'
 
 type PasteOptions = {
   replaceSelection?: boolean
+  /** Forevector: Paste over selection: on top of the selection, beside it, at its x and y. */
+  overSelection?: boolean
 }
 
 /**
@@ -209,7 +212,9 @@ export function createClipboardActions(
       const pasted = ctx.undo.runBatch('Paste', () => {
         const prevSelection = new Set(ctx.state.selectedIds)
         const replacementTargets = options.replaceSelection ? selectedReplacementTargets(ctx) : []
-        const pasteTarget = replacementTargets[0]?.parentId ?? resolvePasteTarget(ctx)
+        const overTargets = selectedOverTargets(ctx, options.overSelection)
+        const pasteTarget =
+          selectionPasteParent(replacementTargets, overTargets) ?? resolvePasteTarget(ctx)
         if (!prepareSlotEdits(ctx, [pasteTarget])) return null
         const operation = prepareClipboardImport(figma.nodes, ctx.graph, pasteTarget, figma.blobs)
         let deliveryError: CommittedGraphEventError | undefined
@@ -232,7 +237,17 @@ export function createClipboardActions(
           placementActions.keepCanvasTransforms(created, copied)
           replaceTargetsWithCreated(ctx, created, replacementTargets, prevSelection, operation)
         } else {
-          placementActions.placeForeignPaste(created, pasteTarget, cursorPos)
+          if (overTargets.length > 0) {
+            // Forevector: as in the replace above, then on top of the selection.
+            placementActions.keepCanvasTransforms(
+              created,
+              created.flatMap((id) => {
+                const node = ctx.graph.getNode(id)
+                return node ? [getNodeLocalMatrix(node)] : []
+              })
+            )
+            placeOverTargets(ctx, created, overTargets)
+          } else placementActions.placeForeignPaste(created, pasteTarget, cursorPos)
           computeAllLayouts(ctx.graph, ctx.state.currentPageId)
           ctx.setSelectedIds(new Set(created))
           pushCreatedNodesUndo(created, prevSelection, 'Paste', operation)
@@ -262,6 +277,8 @@ export function createClipboardActions(
   ) {
     const prevSelection = new Set(ctx.state.selectedIds)
     const replacementTargets = options.replaceSelection ? selectedReplacementTargets(ctx) : []
+    // Forevector: Paste over selection.
+    const overTargets = selectedOverTargets(ctx, options.overSelection)
     for (const [hash, bytes] of images) ctx.graph.images.set(hash, bytes)
 
     const created: string[] = []
@@ -280,7 +297,7 @@ export function createClipboardActions(
     const { requestedTarget, returningTo } = requestedPasteTarget(
       ctx,
       placement.sources.map((source) => source?.id ?? null),
-      replacementTargets[0]?.parentId ?? null,
+      selectionPasteParent(replacementTargets, overTargets),
       !!cursorPos
     )
     const pasteTarget = cycleSafeParent(
@@ -325,7 +342,8 @@ export function createClipboardActions(
       return created
     }
 
-    if (cursorPos) placementActions.centerNodesAtCanvasPoint(created, cursorPos)
+    if (overTargets.length > 0) placeOverTargets(ctx, created, overTargets)
+    else if (cursorPos) placementActions.centerNodesAtCanvasPoint(created, cursorPos)
     else if (returningTo === pasteTarget) placementActions.placeReturned(created)
     else placementActions.placePasted(created, placement, pasteTarget, requestedTarget)
     computeAllLayouts(ctx.graph, ctx.state.currentPageId)

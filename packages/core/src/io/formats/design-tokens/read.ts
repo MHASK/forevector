@@ -5,7 +5,7 @@ import * as v from 'valibot'
 import { appendAll } from '@open-pencil/std/arrays'
 
 import { pathName } from './paths'
-import { OPENPENCIL_EXTENSION } from './types'
+import { ownExtension } from './types'
 
 /** A file the user picked: its path within the folder or archive, and its text. */
 export interface DesignTokenSourceFile {
@@ -99,7 +99,8 @@ function extensionsOf(node: Record<string, unknown>): Record<string, unknown> {
 
 /** The collection and mode a file says it holds, which OpenPencil writes into each mode file. */
 function modeInfo(parsed: Record<string, unknown> | undefined) {
-  const own = v.safeParse(modeExtensionSchema, parsed && extensionsOf(parsed)[OPENPENCIL_EXTENSION])
+  // Forevector: our own key or upstream's (`ownExtension`).
+  const own = v.safeParse(modeExtensionSchema, parsed && ownExtension(extensionsOf(parsed)))
   return own.success ? own.output : {}
 }
 
@@ -116,7 +117,7 @@ export function documentTokens(parsed: Record<string, unknown>): ReadToken[] {
         continue
       }
       const extensions = extensionsOf(child)
-      const own = v.safeParse(nameExtensionSchema, extensions[OPENPENCIL_EXTENSION])
+      const own = v.safeParse(nameExtensionSchema, ownExtension(extensions))
       tokens.push({
         path: at,
         name: (own.success ? own.output.name : undefined) ?? pathName(at),

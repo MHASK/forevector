@@ -38,6 +38,7 @@ import { createCanvasContextSelection } from '@/app/editor/canvas/context-select
 import { canvasOverlayObstacles } from '@/app/editor/canvas/obstacles'
 import { requestTextLink } from '@/app/editor/text-link'
 import { useVideoPlayback } from '@/app/forevector/video/playback'
+import { editorMode } from '@/app/forevector/workspace'
 import { useFollowView } from '@/app/presence/follow-view'
 import { appRuntimeConfig } from '@/app/runtime/config'
 import { appPreferences } from '@/app/settings/preferences/store'
@@ -46,6 +47,13 @@ import CanvasMinimap from '@/components/canvas/minimap/CanvasMinimap.vue'
 import CommentsLayer from '@/components/comments/CommentsLayer.vue'
 import IssueMarkerTooltip from '@/components/design-check/IssueMarkerTooltip.vue'
 import SelectionToolbar from '@/components/figjam/SelectionToolbar.vue'
+import CursorChat from '@/components/forevector/presence/CursorChat.vue'
+// Forevector: the prototype's connections, drawn while the Prototype tab shows.
+import PrototypeConnections from '@/components/forevector/prototype/PrototypeConnections.vue'
+// Forevector: reviews on the canvas: covered frames' outline, the request popover, See changes.
+import ReviewsOverlay from '@/components/forevector/reviews/editor/ReviewsOverlay.vue'
+// Forevector: an agent's suggestions for this document (Suggest mode), with their preview.
+import SuggestOverlay from '@/components/forevector/versions/agents/SuggestOverlay.vue'
 import CanvasVideoControls from '@/components/forevector/video/CanvasVideoControls.vue'
 import PreparationOverlay from '@/components/preparation/canvas/PreparationOverlay.vue'
 import FollowFrame from '@/components/presence/FollowFrame.vue'
@@ -192,7 +200,9 @@ const {
   updatePaneCursor,
   activatePane,
   () => isActivePane.value,
-  () => appPreferences.value.navigation.zoomSpeed
+  () => appPreferences.value.navigation.zoomSpeed,
+  // Forevector: Dev Mode's redlines, measured on hover without ⌥.
+  () => editorMode.value === 'dev'
 )
 
 watch(isActivePane, (active) => {
@@ -388,12 +398,18 @@ const cursor = computed(() =>
           :hidden="!!drag || !!canvasLabelEdit"
           @rename-section="renameSelectedSection"
         />
+        <!-- Forevector: an agent's suggestions, as a bar and an in-place preview. -->
+        <SuggestOverlay v-if="isActivePane" :view="overlayView" />
+        <!-- Forevector: prototype connections and flow starts (Prototype tab). -->
+        <PrototypeConnections v-if="isActivePane" :view="overlayView" />
         <!-- Forevector: Figma's controls on a selected video. -->
         <CanvasVideoControls
           v-if="isActivePane"
           :view="overlayView"
           :hidden="!!drag || !!canvasLabelEdit"
         />
+        <!-- Forevector: your cursor chat bubble, at your pointer (`/` in a room). -->
+        <CursorChat v-if="isActivePane" :view="overlayView" />
         <AppPopoverRoot :open="!!autoLayoutValueEdit">
           <PopoverPortal>
             <PopoverContent
@@ -435,6 +451,8 @@ const cursor = computed(() =>
           :followed="followView.label.value"
           @stop="followView.stop"
         />
+        <!-- Forevector: reviews, under the comment pins (forevector/reviews). -->
+        <ReviewsOverlay v-if="isActivePane" :view="overlayView" :canvas="canvasRef" />
         <CommentsLayer v-if="isActivePane" :canvas-el="canvasRef" :drawn="drawnView" />
         <CanvasMinimap v-if="minimapShown" :view="paneView" :area="area" />
         <PreparationOverlay

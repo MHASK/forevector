@@ -17,6 +17,8 @@ export interface ToastAction {
   label: string
   /** Gets the toast it was clicked on, for actions that close it once their work is done. */
   run: (toastId: number) => void
+  /** Forevector: how long the offer stays, for a quick one such as a resolved comment's Undo. */
+  duration?: number
 }
 
 export interface Toast {
@@ -107,6 +109,8 @@ function trim() {
 export function toastDuration(entry: Toast): number {
   if (entry.progress || entry.sticky) return 0
   // A toast that offers an action stays long enough to reach it.
+  // Forevector: unless the action says how long it stays.
+  if (entry.variant !== 'error' && entry.action?.duration) return entry.action.duration
   return entry.variant === 'error' || entry.action ? ERROR_TOAST_DURATION : TOAST_DURATION
 }
 
@@ -175,6 +179,12 @@ function setupGlobalErrorHandler() {
   // An edit the document refuses, as a read-only one's, does nothing, as in Figma.
   useEventListener(window, 'error', (e) => {
     if (e.error instanceof RefusedEditError) {
+      e.preventDefault()
+      return
+    }
+    // Forevector: a browser notice, not a fault: a layout change during a ResizeObserver pass
+    // (a tooltip label growing as a status changes) is delivered next frame. Never toast it.
+    if (!e.error && e.message.startsWith('ResizeObserver loop')) {
       e.preventDefault()
       return
     }

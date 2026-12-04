@@ -120,7 +120,7 @@ Pi non sa leggere le immagini. Dopo il riavvio di Pi o di OpenPencil, una conver
 
 - **Non trovato dopo l’installazione.** Le app avviate dal Dock o dal menu Start non vedono tutte le cartelle che vede il terminale. OpenPencil cerca nelle cartelle abituali di npm, Bun, Volta, mise e Homebrew. Se la tua è altrove, aggiungila al `PATH` della shell di login e riavvia OpenPencil.
 - **Aggiornamento necessario.** Il server MCP o il programma di supporto di Pi non corrisponde alla versione dell’app. Fai clic sul pulsante di aggiornamento, o esegui il comando mostrato dalla configurazione guidata, poi **Controlla di nuovo**.
-- **L’agente non raggiunge gli strumenti di OpenPencil** o non riesce a modificare la tela. Verifica che il server MCP risulti installato nella configurazione guidata e sia in esecuzione in **Impostazioni → MCP**. Codex ignora il server di OpenPencil quando il suo `config.toml` contiene un server chiamato `open-pencil`: rimuovi quella voce.
+- **L’agente non raggiunge gli strumenti di OpenPencil** o non riesce a modificare la tela. Verifica che il server MCP risulti installato nella configurazione guidata e sia in esecuzione in **Impostazioni → MCP**. Un server chiamato `tomadora` nel `config.toml` di Codex non dà problemi: nella chat dell’app, Codex usa al suo posto il server dell’app.
 - **L’agente ti chiede di accedere.** Fai clic su **Accedi** nella configurazione guidata, o accedi con il comando proprio dell’agente, poi invia di nuovo il messaggio.
 
 L’agente lavora in una cartella tutta sua nei dati dell’app di OpenPencil, così non prende le impostazioni di progetto dalla tua cartella home. Usa comunque le proprie impostazioni, come i server MCP e le regole in `~/.codex` o `~/.claude`.

@@ -154,14 +154,15 @@ test('a run keeps working on its page while the user views another', async () =>
   })
 })
 
-test("the agent's switch_page moves the run and the user's view", async () => {
-  await withStore(async (store, { b }) => {
+// Forevector: the agent's page is its own; the user's view stays where it is.
+test("the agent's switch_page moves the run and its agent, not the user's view", async () => {
+  await withStore(async (store, { a, b }) => {
     await runMessage(store, [{ toolName: 'switch_page', input: { page: b } }, rectangle])
 
     expect(runPageId(store)).toBe(b)
     expect(store.graph.getChildren(b)).toHaveLength(1)
     expect(presenceOf(store).agents.value[0]?.pageId).toBe(b)
-    expect(store.state.currentPageId).toBe(b)
+    expect(store.state.currentPageId).toBe(a)
   })
 })
 

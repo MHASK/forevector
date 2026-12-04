@@ -5,10 +5,15 @@ import { createDeferred } from '@open-pencil/std/async'
 import { isRecord } from '@open-pencil/std/records'
 
 import type { EditorStore } from '@/app/editor/active-store'
+import { agentNamesIn, outsideAgentName } from '@/app/forevector/automation/agent-names'
+import { agentDisplayName } from '@/app/forevector/teammates/label'
+import { createAgentView, type AgentView } from '@/app/presence/agent-view'
 import {
   addAgent,
   agentPlacement,
   localAgentColor,
+  presenceOf,
+  renameAgent,
   type AgentHandle
 } from '@/app/presence/registry'
 import { MAX_NAME_LENGTH } from '@/app/presence/schema'
@@ -17,6 +22,12 @@ import { MAX_NAME_LENGTH } from '@/app/presence/schema'
 export const MCP_AGENT_IDLE_MS = 20_000
 /** A session that never says goodbye, such as one whose client crashed, is dropped after this. */
 export const MCP_AGENT_GONE_MS = 10 * 60_000
+/**
+ * Forevector: how long a session's agents stay after the connection its calls came over closed,
+ * as when another window takes the MCP server and this one takes it back: their presence, frames
+ * and shared-session place wait for the session to call again (`sessionDisconnected`).
+ */
+export const SESSION_GRACE_MS = 30_000
 const MAX_SESSION_ID = 128
 /** Argument and result fields that name the layers a tool works on. */
 const NODE_ID_FIELDS = ['id', 'ids', 'node_id', 'node_ids', 'parent_id', 'root_id', 'target_id']
@@ -56,12 +67,20 @@ interface SessionAgent {
   /** The ACP session of the subagent this agent shows, or undefined for the session's own agent. */
   subagent: string | undefined
   handle: AgentHandle
+  /** Forevector: the page it chose, what it selected, and its own pan and zoom; never the person's. */
+  view: AgentView
   kind: AgentSession['kind']
   /**
    * Which reply its tool calls belong to, drawn from `replyTokens` and renewed when its chat's reply
    * ends, so a call from an earlier reply, or from an agent this one replaced, is ignored.
    */
   replies: number
+  /** Forevector: an outside agent changed the document since its last commit (`commitStretch`). */
+  edited?: boolean
+  /** Forevector: the program the session runs, "claude-code", to know it again (`adoptAgent`). */
+  client: string | undefined
+  /** Forevector: set while its connection is gone, until it calls again or the grace runs out. */
+  graceTimer?: ReturnType<typeof setTimeout>
   idleTimer?: ReturnType<typeof setTimeout>
   goneTimer?: ReturnType<typeof setTimeout>
 }
@@ -91,15 +110,49 @@ function findAgent(store: EditorStore, session: AgentSession): SessionAgent | un
   return undefined
 }
 
+/**
+ * Forevector: an outside agent waiting out its grace in `store` that a new session of the same
+ * program takes over, as when its client's bridge restarted: the new session keeps the agent's
+ * name, presence, frames and shared-session place. Every agent here is this app's person's, so
+ * the program names it, with its owner, "Claude Code · Mo".
+ */
+function adoptAgent(store: EditorStore, session: AgentSession): SessionAgent | undefined {
+  if (session.kind !== 'mcp' || session.subagent) return undefined
+  for (const agent of sessionAgents) {
+    if (agent.store !== store || agent.kind !== 'mcp' || agent.subagent) continue
+    if (!agent.graceTimer || agent.client !== session.client) continue
+    clearTimeout(agent.graceTimer)
+    agent.graceTimer = undefined
+    agent.session = session.session
+    return agent
+  }
+  return undefined
+}
+
 function sessionAgent(store: EditorStore, session: AgentSession): SessionAgent {
-  let agent = findAgent(store, session)
+  let agent = findAgent(store, session) ?? adoptAgent(store, session)
+  // Forevector: calling again ends its grace (`sessionDisconnected`).
+  clearTimeout(agent?.graceTimer)
+  if (agent) agent.graceTimer = undefined
   if (!agent) {
+    const handle = addAgent(store, session.kind, session.client || undefined)
+    // Forevector: an agent from outside the app goes by its program's name, as "Claude Code".
+    const outside =
+      session.kind === 'mcp'
+        ? outsideAgentName(session.client, agentNamesIn(store, handle.id))
+        : null
+    if (outside) renameAgent(store, handle.id, outside)
+    // Forevector: and says which program it is, which the room shows with its owner's name.
+    if (outside) handle.update({ agent: outside.replace(/ \d+$/, '') })
     agent = {
       session: session.session,
       chat: session.chat,
+      client: session.client,
       store,
       subagent: session.subagent,
-      handle: addAgent(store, session.kind, session.client || undefined),
+      handle,
+      // Its calls work where the person looks until it switches page itself.
+      view: createAgentView(store, null, (presence) => handle.update(presence)),
       kind: session.kind,
       replies: ++replyTokens
     }
@@ -108,7 +161,69 @@ function sessionAgent(store: EditorStore, session: AgentSession): SessionAgent {
   return agent
 }
 
+/** Forevector: the session's agent in `store`, once it worked there (`forevector/teammates/`). */
+export function agentHandleOf(store: EditorStore, session: AgentSession): AgentHandle | null {
+  return findAgent(store, session)?.handle ?? null
+}
+
+/**
+ * Forevector: the session's agent in `store`, shown there from now on as at work on `pageId`, as
+ * a tool call shows it; for the teammate commands, which answer for it (`forevector/teammates/`).
+ */
+export function ensureSessionAgent(
+  store: EditorStore,
+  session: AgentSession,
+  pageId: string
+): AgentHandle {
+  agentStarted(store, session, pageId)
+  return sessionAgent(store, session).handle
+}
+
+/**
+ * Forevector: the view of the session's agent in `store`, which its calls' page switches,
+ * selections and scrolling move instead of the person's; null before its first call there.
+ */
+export function agentViewOf(store: EditorStore, session: AgentSession): AgentView | null {
+  return findAgent(store, session)?.view ?? null
+}
+
+/** The page the session's agent switched to in `store`, while that page is still there. */
+export function agentChosenPage(store: EditorStore, session: AgentSession): string | null {
+  const pageId = agentViewOf(store, session)?.pageId
+  return pageId && store.graph.getNode(pageId)?.type === 'CANVAS' ? pageId : null
+}
+
+/**
+ * The session's agent works on `pageId` of `store` from now on, as `activate_document` asks: it
+ * shows there, and its calls that name no page go there. The person's view stays where it is.
+ */
+export function moveAgentTo(store: EditorStore, session: AgentSession, pageId: string): void {
+  const agent = sessionAgent(store, session)
+  agent.handle.update({ status: 'thinking' })
+  agent.view.moveTo(pageId)
+  restartTimers(agent)
+}
+
+/**
+ * Forevector: an outside agent's stretch of edits ended, as it rests or leaves: one git commit
+ * with it as co-author (`forevector/teammates/run-commit.ts`). The app's own chats commit when
+ * their reply ends (`src/app/ai/reply/run.ts`).
+ */
+function commitStretch(agent: SessionAgent): void {
+  if (agent.kind !== 'mcp' || !agent.edited) return
+  agent.edited = false
+  const { store } = agent
+  const presence = presenceOf(store)
+  const entry = presence.agents.value.find((candidate) => candidate.id === agent.handle.id)
+  const name = entry ? agentDisplayName(entry, presence.ownerName.value) : agent.handle.name
+  void import('@/app/forevector/teammates/run-commit').then(({ commitRun }) =>
+    commitRun(store, name)
+  )
+}
+
 function remove(agent: SessionAgent): void {
+  commitStretch(agent)
+  clearTimeout(agent.graceTimer)
   clearTimeout(agent.idleTimer)
   clearTimeout(agent.goneTimer)
   agent.handle.remove()
@@ -116,6 +231,7 @@ function remove(agent: SessionAgent): void {
 }
 
 function rest(agent: SessionAgent): void {
+  commitStretch(agent)
   agent.handle.update({ status: 'idle', cursor: undefined, selection: undefined })
 }
 
@@ -188,6 +304,7 @@ export function agentFinished(
   // or moving it away from what a later reply works on, and one whose subagent finished has no
   // agent left to show it.
   if (!agent || work.reply !== agent.replies) return
+  if (work.edited) agent.edited = true
   const placement = agentPlacement(store, work.nodeIds, work.pageId)
   agent.handle.update({
     status: work.edited ? 'editing' : 'thinking',
@@ -306,7 +423,28 @@ export function agentSessionOpened(args: unknown): void {
   waitingChats.delete(chat)
 }
 
-/** A session ended or lost its connection: its agents leave every document. */
+/**
+ * Forevector: the last connection a session's calls came over closed, as when another window
+ * took the MCP server: its agents stay for `SESSION_GRACE_MS`, presence, frames and all, and
+ * leave only if it has not called again by then. Another window registering never ends a session.
+ */
+export function sessionDisconnected(sessionId: string): void {
+  for (const agent of sessionAgents) {
+    if (agent.session !== sessionId || agent.graceTimer) continue
+    agent.graceTimer = setTimeout(() => remove(agent), SESSION_GRACE_MS)
+  }
+}
+
+/** Forevector: the session called again: its agents waiting out their grace stay. */
+export function sessionReconnected(sessionId: string): void {
+  for (const agent of sessionAgents) {
+    if (agent.session !== sessionId || !agent.graceTimer) continue
+    clearTimeout(agent.graceTimer)
+    agent.graceTimer = undefined
+  }
+}
+
+/** A session ended, as its client or the server says: its agents leave every document now. */
 export function endAgentSession(sessionId: string): void {
   // Removing entries while iterating a Set is safe: visited ones stay visited.
   for (const agent of sessionAgents) if (agent.session === sessionId) remove(agent)

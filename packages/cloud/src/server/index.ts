@@ -125,8 +125,23 @@ export {
   createCollaborationTicketService,
   signCollaborationTicket,
   type CollaborationTicketClaims,
-  type CollaborationTicketService
+  type CollaborationTicketService,
+  // Forevector: room passes, which peers of a peer-to-peer room check each other's writes by.
+  roomPassKey,
+  signRoomPass
 } from './collaboration'
+// Forevector: the server's copy of each project's work space.
+export {
+  claimInSpace,
+  createWorkService,
+  emptySpaceState,
+  mergeSpaceUpdate,
+  type ClaimRequest,
+  type ClaimResult,
+  type SpaceClaim,
+  type SpaceMerge,
+  type WorkService
+} from './work'
 export {
   CloudConfigError,
   cloudDeploymentConfigSchema,

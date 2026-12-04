@@ -51,5 +51,10 @@
   "stylisticSet": "Stilsatz {number}",
   "characterVariants": "Zeichenvarianten",
   "characterVariant": "Zeichenvariante {number}",
-  "otherFeatures": "Andere Funktionen"
+  "otherFeatures": "Andere Funktionen",
+  "textSettings": "Texteinstellungen",
+  "fontSizePresets": "Schriftgrößen-Vorgaben",
+  "letterSpacingPresets": "Laufweiten-Vorgaben",
+  "addUnderline": "Unterstreichung hinzufügen",
+  "removeDecoration": "Linie entfernen"
 }

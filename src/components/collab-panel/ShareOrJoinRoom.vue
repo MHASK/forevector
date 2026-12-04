@@ -1,79 +1,80 @@
 <script setup lang="ts">
+import { tv } from 'tailwind-variants'
+
+import { openSettingsDialog } from '@/app/settings/dialog'
 import { useCollabPanelContext } from '@/components/collab-panel/context'
-import LiveSharingNotice from '@/components/forevector/LiveSharingNotice.vue'
-import AppButton from '@/components/ui/button/AppButton.vue'
 import AppInput from '@/components/ui/input/AppInput.vue'
+import sharePopoverTheme from '@/theme/forevector/share-popover'
 
 const collab = useCollabPanelContext()
+const ui = tv(sharePopoverTheme)()
 const JOIN_ERROR_ID = 'collab-join-error'
 </script>
 
 <template>
-  <!-- Forevector: with nowhere set up to meet, say so rather than share a room nobody reaches. -->
-  <LiveSharingNotice v-if="collab.liveSharingNotSetUp" class="mb-3" />
-
-  <div class="mb-3">
-    <label for="collab-name-input" class="mb-1 block text-xs text-muted">
-      {{ collab.messages.yourName }}
-    </label>
-    <AppInput
-      id="collab-name-input"
-      v-model="collab.nameDraft"
-      data-test-id="collab-name-input"
-      :placeholder="collab.state.localName"
-      @enter="collab.share"
-    />
-  </div>
-
-  <AppButton
-    size="md"
-    color="primary"
-    variant="solid"
-    class="mb-3 w-full"
+  <!-- Forevector: before a room, Share's frame holds Share live as its high-contrast button, then
+       a field to join a room by its link, and a footnote when there is something to say. -->
+  <button
+    type="button"
+    :class="ui.strong()"
     data-test-id="collab-share-file"
     :disabled="collab.liveSharingNotSetUp"
     @click="collab.share"
   >
-    <template #leading><icon-lucide-share-2 class="size-3.5" /></template>
     {{ collab.messages.shareThisFile }}
-  </AppButton>
+  </button>
 
-  <div class="mb-2 flex items-center gap-2">
-    <div class="h-px flex-1 bg-border" />
-    <span class="text-2xs text-muted">{{ collab.messages.orJoinRoom }}</span>
-    <div class="h-px flex-1 bg-border" />
-  </div>
-
-  <div class="flex items-center gap-1.5">
-    <AppInput
-      v-model="collab.joinInput"
-      data-test-id="collab-join-input"
-      :placeholder="collab.messages.pasteRoomLinkOrId"
-      :aria-label="collab.messages.pasteRoomLinkOrId"
-      :state="collab.joinError ? 'invalid' : 'idle'"
-      :aria-invalid="collab.joinError"
-      :aria-describedby="collab.joinError ? JOIN_ERROR_ID : undefined"
-      class="min-w-0 flex-1"
-      @update:model-value="collab.clearJoinError"
-      @enter="collab.join"
-    />
-    <AppButton
-      color="primary"
-      variant="solid"
+  <div :class="ui.joinRow()">
+    <div class="relative min-w-0 flex-1">
+      <span :class="ui.fieldIcon()" aria-hidden="true"><icon-lucide-link /></span>
+      <AppInput
+        v-model="collab.joinInput"
+        tone="panel"
+        size="md"
+        :class="ui.joinField()"
+        data-test-id="collab-join-input"
+        :placeholder="collab.messages.pasteRoomLinkOrId"
+        :aria-label="collab.messages.pasteRoomLinkOrId"
+        :state="collab.joinError ? 'invalid' : 'idle'"
+        :aria-invalid="collab.joinError"
+        :aria-describedby="collab.joinError ? JOIN_ERROR_ID : undefined"
+        @update:model-value="collab.clearJoinError"
+        @enter="collab.join"
+      />
+    </div>
+    <button
+      type="button"
+      :class="ui.control()"
       data-test-id="collab-join-room-button"
       :disabled="!collab.joinInput.trim() || collab.liveSharingNotSetUp"
       @click="collab.join"
     >
       {{ collab.messages.join }}
-    </AppButton>
+    </button>
   </div>
+
   <p
     v-if="collab.joinError"
     :id="JOIN_ERROR_ID"
     data-test-id="collab-join-error"
-    class="mt-1.5 text-xs text-error"
+    :class="ui.footnote({ class: 'text-error' })"
     role="alert"
   >
     {{ collab.messages.invalidRoomLink }}
+  </p>
+  <p
+    v-else-if="collab.liveSharingNotSetUp"
+    :class="ui.footnote()"
+    data-test-id="live-sharing-not-set-up"
+  >
+    <span class="min-w-0 truncate">{{ collab.messages.liveSharingNotSetUp }}</span>
+    <button
+      type="button"
+      :class="[ui.action(), 'ms-auto']"
+      data-test-id="live-sharing-open-settings"
+      @click="openSettingsDialog('general')"
+    >
+      {{ collab.messages.liveSharingSettings }}
+    </button>
   </p>
 </template>

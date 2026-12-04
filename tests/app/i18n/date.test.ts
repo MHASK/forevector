@@ -15,6 +15,15 @@ describe('relative times', () => {
     expect(formatRelativeTime(ago(5 * 60_000), NOW, 'de')).toBe('vor 5 Min.')
   })
 
+  test('spell units out in the long style, as comments read', () => {
+    expect(formatRelativeTime(ago(10_000), NOW, 'en', 'long', 'just now')).toBe('just now')
+    expect(formatRelativeTime(ago(10_000), NOW, 'en', 'long')).toBe('now')
+    expect(formatRelativeTime(ago(60_000), NOW, 'en', 'long')).toBe('1 minute ago')
+    expect(formatRelativeTime(ago(6 * 60_000), NOW, 'en', 'long')).toBe('6 minutes ago')
+    expect(formatRelativeTime(ago(3 * 3_600_000), NOW, 'en', 'long')).toBe('3 hours ago')
+    expect(formatRelativeTime(ago(5 * 60_000), NOW, 'en')).toBe('5 min. ago')
+  })
+
   test('count days by the calendar, not by 24-hour spans', () => {
     // 37 hours back is late the day before yesterday, not yesterday.
     expect(formatRelativeTime(new Date(2026, 9, 7, 23), NOW, 'en')).toBe('2 days ago')

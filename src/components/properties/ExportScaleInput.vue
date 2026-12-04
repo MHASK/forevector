@@ -7,8 +7,10 @@ import {
 } from 'reka-ui'
 import { onDeactivated, ref, watch } from 'vue'
 
+import type { ExportSize } from '@open-pencil/scene-graph'
 import { useRetainedPopup } from '@open-pencil/vue/lifecycle/retention'
 
+import { exportScaleText, parseExportScale } from '@/app/forevector/export/settings'
 import AppDropdownMenuRoot from '@/components/ui/menu/AppDropdownMenuRoot.vue'
 import { menuItem, useMenuUI } from '@/components/ui/menu/menu'
 import MenuScrollArea from '@/components/ui/menu/MenuScrollArea.vue'
@@ -20,23 +22,28 @@ interface ExportScaleInputProps {
   presets: readonly number[]
   clamp: (scale: number) => number
   label?: string
+  /** Forevector: a fixed width or height in place of the scale, typed as `512w` or `64h`. */
+  size?: ExportSize
 }
 
 defineOptions({ inheritAttrs: false })
 
-const { presets, clamp, label } = defineProps<ExportScaleInputProps>()
+const { presets, clamp, label, size } = defineProps<ExportScaleInputProps>()
 
 const modelValue = defineModel<number>({ required: true })
+const emit = defineEmits<{ 'update:size': [size: ExportSize | undefined] }>()
+/** Forevector: the field's text, `2x`, or `512w` for a fixed width. */
+const shownText = () => exportScaleText({ scale: modelValue.value, size })
 
 const { open, portalActive } = useRetainedPopup()
 const inputRef = ref<HTMLInputElement | null>(null)
 const text = ref('')
 onDeactivated(() => {
-  text.value = `${modelValue.value}x`
+  text.value = shownText()
 })
 
 // Keep the editable text in sync with the committed scale (e.g. 1.5 -> "1.5x").
-watch(modelValue, (value) => (text.value = `${value}x`), { immediate: true })
+watch([modelValue, () => size], () => (text.value = shownText()), { immediate: true })
 
 // The field draws the frame and focus border; the input only holds the text.
 const inputClass =
@@ -46,20 +53,30 @@ const menuCls = useMenuUI({ content: 'min-w-[7rem]' })
 const itemCls = menuItem({ justify: 'between' })
 
 function commit() {
+  // Forevector: `512w` and `64h` set a size, as in Figma; anything else reads as a scale.
+  const entry = parseExportScale(text.value)
+  if (portalActive.value && entry && 'size' in entry) {
+    emit('update:size', entry.size)
+    return
+  }
   const parsed = Number.parseFloat(text.value.replace(/[^0-9.]/g, ''))
-  if (portalActive.value && Number.isFinite(parsed) && parsed > 0) modelValue.value = clamp(parsed)
+  if (portalActive.value && Number.isFinite(parsed) && parsed > 0) {
+    if (size) emit('update:size', undefined)
+    modelValue.value = clamp(parsed)
+  }
   // Reformat from the resulting value: normalizes "9" -> "9x", reverts invalid
   // input, and reflects clamping (e.g. "9999999" -> "1024x").
-  text.value = `${modelValue.value}x`
+  text.value = shownText()
 }
 
 function pick(scale: number) {
+  if (size) emit('update:size', undefined)
   modelValue.value = scale
   open.value = false
 }
 
 function isActive(scale: number) {
-  return Math.abs(modelValue.value - scale) < 1e-9
+  return !size && Math.abs(modelValue.value - scale) < 1e-9
 }
 </script>
 
@@ -80,7 +97,7 @@ function isActive(scale: number) {
         @focus="inputRef?.select()"
         @blur="commit"
         @keydown.enter.prevent="inputRef?.blur()"
-        @keydown.escape.prevent="((text = `${modelValue}x`), inputRef?.blur())"
+        @keydown.escape.prevent="((text = shownText()), inputRef?.blur())"
       />
       <template #trailing>
         <AppDropdownMenuRoot v-model:open="open">

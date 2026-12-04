@@ -10,6 +10,9 @@ import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
 
 import { createPlaceMenuActions } from '@/app/document/io/place'
 import { useEditorStore } from '@/app/editor/active-store'
+import { createHandoffMenuActions } from '@/app/forevector/export/menu'
+import { openReplaceFontsDialog } from '@/app/forevector/fonts/dialog'
+import { openLayerSearch } from '@/app/forevector/search/state'
 import { clearRecentFiles, forgetRecentFile, recentLocalFileAt } from '@/app/recent-files'
 import { runFocusedCommand } from '@/app/shell/commands/focused'
 import { createSharedEditorMenuActions } from '@/app/shell/menu/actions/editor'
@@ -94,6 +97,10 @@ export function useEditorMenu() {
     'export-fig': () => {
       if (store.state.selectedIds.size > 0) void store.exportSelection(1, 'fig')
     },
+    ...createHandoffMenuActions(store), // Forevector
+    // Forevector: Edit > Find… and Text > Replace fonts…, from the desktop menu too.
+    find: () => openLayerSearch(store),
+    'text.replace-fonts': openReplaceFontsDialog,
     autosave: () => {
       store.state.autosaveEnabled = !store.state.autosaveEnabled
     },

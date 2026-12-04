@@ -5,6 +5,8 @@ import { CanvasHelper } from '#tests/helpers/canvas'
 async function openChatSettings(page: Page) {
   await page.keyboard.press(process.platform === 'darwin' ? 'Meta+,' : 'Control+,')
   await page.getByTestId('settings-section-ai').click()
+  // Forevector: chat options sit in the AI page's Advanced.
+  await page.getByTestId('settings-ai-panel').getByTestId('settings-advanced').click()
 }
 
 async function reloadAndOpenChatSettings(page: Page) {

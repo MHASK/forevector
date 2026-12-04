@@ -1,3 +1,5 @@
+// Forevector: passes to the peer-to-peer rooms of a project's files.
+import { createRoomPassProcedures } from '#cloud/server/collaboration/procedures'
 import {
   createCommentProcedures,
   createSharedCommentProcedures
@@ -12,6 +14,7 @@ import {
   createSharingProcedures
 } from '#cloud/server/sharing/procedures'
 import { createTeamProcedures } from '#cloud/server/teams'
+import { createWorkProcedures } from '#cloud/server/work/procedures'
 import {
   createSessionProcedures,
   createWorkspaceProcedures
@@ -35,7 +38,11 @@ export function createCloudAPIProcedures(services: CloudAPIServices) {
     }),
     session: createSessionProcedures(services),
     // Forevector: the workspace's teams, projects, groups, sign-in, and audit log.
-    ...(services.teams && { teams: createTeamProcedures(services.teams) })
+    ...(services.teams && { teams: createTeamProcedures(services.teams) }),
+    // Forevector: the server's copy of each project's work space.
+    ...(services.work && { work: createWorkProcedures(services.work) }),
+    // Forevector: passes to the peer-to-peer rooms of a project's files.
+    roomPasses: createRoomPassProcedures(services.collaboration)
   }
 }
 

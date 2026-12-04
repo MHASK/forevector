@@ -1,16 +1,19 @@
 //! Features a package switches off in its launcher environment, so the app never asks which
 //! package it came from: a Snap or Flatpak sets both to `0`, an AUR or Nix package only
-//! `OPENPENCIL_SELF_UPDATE`. Unset keeps a feature on, as in the GitHub release builds.
+//! `TOMADORA_SELF_UPDATE`. Unset keeps a feature on, as in the GitHub release builds.
+//! Forevector: upstream's `OPENPENCIL_` names still count while the new ones are unset
+//! (`crate::system::env::app_var`).
 
 use std::ffi::OsStr;
 
 use serde::Serialize;
 
-/// The built-in updater: its plugin, the startup check, and the macOS menu item.
-const SELF_UPDATE_ENV: &str = "OPENPENCIL_SELF_UPDATE";
+/// The built-in updater: its plugin, the startup check, and the macOS menu item;
+/// `TOMADORA_SELF_UPDATE`.
+const SELF_UPDATE_ENV: &str = "SELF_UPDATE";
 /// Starting host programs: ACP agents, `npm` installs, the MCP server, and the Pi harness
-/// (`crate::host`).
-const HOST_PROCESSES_ENV: &str = "OPENPENCIL_HOST_PROCESSES";
+/// (`crate::host`); `TOMADORA_HOST_PROCESSES`.
+const HOST_PROCESSES_ENV: &str = "HOST_PROCESSES";
 
 /// The main window's capability, for tests that check what it allows.
 #[cfg(test)]
@@ -43,8 +46,9 @@ impl DesktopCapabilities {
     }
 }
 
-fn env_flag(name: &str) -> bool {
-    enabled(name, std::env::var_os(name).as_deref())
+/// Forevector: the variable under its name or upstream's, and the error names the one read.
+fn env_flag(suffix: &str) -> bool {
+    crate::system::env::app_var(suffix).is_none_or(|(name, value)| enabled(&name, Some(&value)))
 }
 
 /// Unset or empty keeps a feature on. Anything but a clear "on" turns it off, including a typo

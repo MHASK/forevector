@@ -110,13 +110,13 @@ describe('Google sign-in', () => {
   })
 
   test('is offered only once the server has a client', async () => {
-    const offered = await fixture.client['.well-known'].openpencil.$get()
+    const offered = await fixture.client['.well-known'].tomadora.$get()
     expect(parseCloudDiscovery(await offered.json()).authentication.socialProviders).toContain(
       'google'
     )
     const plain = await createAccountAuthenticationFixture()
     try {
-      const response = await plain.client['.well-known'].openpencil.$get()
+      const response = await plain.client['.well-known'].tomadora.$get()
       expect(parseCloudDiscovery(await response.json()).authentication.socialProviders).toEqual([])
     } finally {
       await plain.close()
@@ -205,7 +205,7 @@ describe('Google sign-in', () => {
     })
     const issued = await fixture.app.fetch(
       accountAuthenticationRequest('/api/auth/device/code', {
-        client_id: 'openpencil-desktop:google-test',
+        client_id: 'tomadora-desktop:google-test',
         scope: 'openid profile'
       })
     )
@@ -259,7 +259,7 @@ describe('Google sign-in', () => {
         accountAuthenticationRequest('/api/auth/device/token', {
           grant_type: 'urn:ietf:params:oauth:grant-type:device_code',
           device_code: device.device_code,
-          client_id: 'openpencil-desktop:google-test'
+          client_id: 'tomadora-desktop:google-test'
         })
       )
       expect(token.status).toBe(200)

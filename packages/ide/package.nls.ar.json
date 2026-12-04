@@ -1,0 +1,7 @@
+{
+  "displayName": "Tomadora",
+  "description": "افتح ملفات تصميم Tomadora وعدّلها (.fig و.jam و.deck) في محررك، باستخدام تطبيق Tomadora الذي تشغّله.",
+  "customEditor.displayName": "Tomadora",
+  "configuration.title": "Tomadora",
+  "configuration.appUrl": "عنوان تطبيق Tomadora على الويب الذي يفتح ملفات التصميم، مثل `http://localhost:1440` لتطبيق يعمل على هذا الكمبيوتر. استخدم https لتطبيق على أي كمبيوتر آخر. لا تُفتح الملفات إلا بعد ضبط هذا العنوان."
+}

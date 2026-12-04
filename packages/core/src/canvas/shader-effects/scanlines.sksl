@@ -1,0 +1,9 @@
+// Darkens the layer in horizontal bands `spacing` px apart, by up to `intensity`.
+uniform float spacing;
+uniform float intensity;
+
+half4 main(float2 p) {
+  half4 color = source.eval(p);
+  half band = half(0.5 - 0.5 * cos(6.28318531 * localOf(p).y / spacing));
+  return half4(color.rgb * (1 - half(intensity) * band), color.a);
+}

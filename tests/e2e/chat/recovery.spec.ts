@@ -19,12 +19,16 @@ test('recovering an unsaved document restores its selected conversation automati
     .getByRole('button', { name: 'Conversation belonging to recovered document', exact: true })
     .click()
   await page.reload()
-  await expect(page.getByRole('alertdialog', { name: 'Recover unsaved work' })).toBeVisible()
-  await page.getByRole('button', { name: 'Restore', exact: true }).click()
+  // Forevector: unsaved work waits in Home's file list, where a click opens it, not in a dialog.
+  await page.getByTestId('fv-rail-home').click()
+  await page
+    .getByTestId(/^home-list-row-unsaved:/)
+    .first()
+    .click()
   await chat.chatTab.click()
   await expect(chat.userMessage()).toContainText('Conversation belonging to recovered document')
   await expect(chat.assistantMessage()).toBeVisible()
-  await expect(page.getByTestId('chat-title')).toHaveText(
+  await expect(chat.panel.getByTestId('chat-title')).toHaveText(
     'Conversation belonging to recovered document'
   )
 })

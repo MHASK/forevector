@@ -2,7 +2,18 @@ import { ref, type Ref } from 'vue'
 
 import { getActiveEditorStoreOrNull, type EditorStore } from '@/app/editor/active-store'
 
-export type PropertiesTab = 'design' | 'animate' | 'code' | 'ai' | 'lint'
+// Forevector: `prototype` is the Prototype tab, beside Design; `changes`, `reviews` and `checks`
+// follow the review state the panel's header shows (reviews/header.ts).
+export type PropertiesTab =
+  | 'design'
+  | 'prototype'
+  | 'animate'
+  | 'code'
+  | 'ai'
+  | 'lint'
+  | 'changes'
+  | 'reviews'
+  | 'checks'
 
 /** The properties panel's tab; `ai` shows the chat. */
 export const propertiesTab = ref<PropertiesTab>('design')

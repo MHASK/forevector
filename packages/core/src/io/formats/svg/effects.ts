@@ -2,6 +2,11 @@ import type { Effect, SceneNode } from '@open-pencil/scene-graph'
 import { CSS_BLEND_MODE } from '@open-pencil/scene-graph/css'
 import { widestBlurRadius } from '@open-pencil/scene-graph/geometry'
 import Matrix from '@open-pencil/scene-graph/matrix'
+import {
+  colorMatrixToSVGValues,
+  hasDrawnLayerFilter,
+  layerFilterSteps
+} from '@open-pencil/scene-graph/paints'
 import { maxOf } from '@open-pencil/std/arrays'
 
 import { subtreeRenderBounds } from '#core/geometry/render-bounds'
@@ -163,7 +168,7 @@ function feBlendMode(effect: Effect): string {
 /** The filter for a layer's shadows and layer blurs, `null` when it has none to draw. */
 function effectFilter(node: SceneNode, effects: Effect[], ctx: SVGExportContext): string | null {
   const drawn = effects.filter((e) => e.type !== 'BACKGROUND_BLUR')
-  if (drawn.length === 0) return null
+  if (drawn.length === 0 && !hasDrawnLayerFilter(node.filters)) return null
 
   const id = nextDefId(ctx, 'fx')
   const filter = new FilterBuilder(id, ctx)
@@ -229,6 +234,23 @@ function effectFilter(node: SceneNode, effects: Effect[], ctx: SVGExportContext)
     const stdDeviation = round(effect.radius / 2)
     filter.push('feGaussianBlur', { in: shape, stdDeviation, result: blurred })
     shape = blurred
+  }
+
+  // Forevector: CSS-style filters last, in order, as CSS runs them: a blur as a Gaussian of the
+  // amount, every other filter as its spec colour matrix, in sRGB as the region sets.
+  for (const step of layerFilterSteps(node.filters)) {
+    const result = filter.result('layerFilter')
+    if (step.kind === 'blur') {
+      filter.push('feGaussianBlur', { in: shape, stdDeviation: round(step.sigma), result })
+    } else {
+      filter.push('feColorMatrix', {
+        in: shape,
+        type: 'matrix',
+        values: colorMatrixToSVGValues(step.matrix),
+        result
+      })
+    }
+    shape = result
   }
 
   ctx.defs.push(svgElement('filter', filterRegion(node, id, ctx), filter.primitives))

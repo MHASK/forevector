@@ -23,6 +23,8 @@
   "oldestFirst": "古い順",
   "empty": "まだコメントはありません。キャンバスをクリックしてコメントを残せます。",
   "noMatches": "一致するコメントはありません。",
+  "emptyTitle": "まだコメントはありません",
+  "emptyHint": "{shortcut} を押して任意の場所をクリックすると、コメントを残せます。",
   "replyCount": "返信: {count}",
   "clusterCount": "コメント: {count}",
   "commentDeleted": "コメントを削除しました",
@@ -32,5 +34,14 @@
   "notifyMention": "コメントでのメンション",
   "notifyReply": "あなたのコメントへの返信",
   "notifyReplyHint": "あなたが書き込んだコメントスレッドに誰かが返信したとき。",
-  "notifyTitle": "{author} · {document}"
+  "notifyTitle": "{author} · {document}",
+  "fixWithAgent": "エージェントで修正",
+  "fixRequest": "このコメントを修正: {text}",
+  "attachImage": "画像を添付",
+  "removeImage": "{name} を削除",
+  "viewImage": "{name} を表示",
+  "imageNumber": "画像 {number}",
+  "imageLimit": "1 件のコメントに添付できる画像は {count} 枚までです。",
+  "imageTooLarge": "この画像は大きすぎて添付できません。",
+  "imageFailed": "この画像を添付できませんでした。"
 }

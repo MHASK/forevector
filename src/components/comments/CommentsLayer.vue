@@ -1,23 +1,40 @@
 <script setup lang="ts">
-import { useEventListener } from '@vueuse/core'
+import { useElementSize, useEventListener } from '@vueuse/core'
 import { ContextMenuContent, ContextMenuPortal, PopoverContent, PopoverPortal } from 'reka-ui'
-import { computed, onBeforeUnmount, ref, useTemplateRef, watch } from 'vue'
+import { tv } from 'tailwind-variants'
+import { computed, provide, ref, shallowRef, useTemplateRef, watch } from 'vue'
 
-import type { ViewportTransform } from '@open-pencil/core/geometry'
+import { worldRectToScreen, type ViewportTransform } from '@open-pencil/core/geometry'
 import type { CommentThread } from '@open-pencil/scene-graph'
+import { commentAnchor } from '@open-pencil/scene-graph/comments'
 import type { Vector } from '@open-pencil/scene-graph/primitives'
 import { useMessages } from '@open-pencil/vue/i18n'
 
 import { commentPreview } from '@/app/comments/format'
 import { useComments } from '@/app/comments/use'
 import { useEditorStore } from '@/app/editor/active-store'
+import {
+  COMMENT_CARD_WIDTH,
+  COMMENT_EDGE_PADDING,
+  draftCardAnchor,
+  previewPlace,
+  threadCardAnchor
+} from '@/app/forevector/comments/card-place'
+import { commentCardKey, dropUnsent } from '@/app/forevector/comments/discard'
+import { closeCommentCard } from '@/app/forevector/comments/escape'
+import type { CommentImageDraft } from '@/app/forevector/comments/images'
+import { hoverReviewPin } from '@/app/forevector/reviews/canvas'
+import CommentCardHeader from '@/components/forevector/comments/CommentCardHeader.vue'
+import CommentDiscardDialog from '@/components/forevector/comments/CommentDiscardDialog.vue'
+import CommentPreview from '@/components/forevector/comments/CommentPreview.vue'
+import ReviewThreadCard from '@/components/forevector/reviews/editor/ReviewThreadCard.vue'
 import AppContextMenuRoot from '@/components/ui/menu/AppContextMenuRoot.vue'
 import AppContextMenuTrigger from '@/components/ui/menu/AppContextMenuTrigger.vue'
 import { useMenuUI } from '@/components/ui/menu/menu'
 import MenuScrollArea from '@/components/ui/menu/MenuScrollArea.vue'
 import AppPopoverRoot from '@/components/ui/overlay/AppPopoverRoot.vue'
 import { usePopoverUI } from '@/components/ui/overlay/popover'
-import { COMMENT_PIN_SIZE } from '@/theme/comments'
+import canvasTheme from '@/theme/forevector/comments/canvas'
 
 import { useCommentAuthor } from './author'
 import CommentActionsMenu from './CommentActionsMenu.vue'
@@ -25,7 +42,6 @@ import CommentComposer from './CommentComposer.vue'
 import CommentPin from './CommentPin.vue'
 import CommentThreadCard from './CommentThreadCard.vue'
 import { comments as commentsTheme } from './ui'
-import { clusterView, usePinClusters, type PinCluster } from './usePinClusters'
 import { usePinDrag } from './usePinDrag'
 
 const { canvasEl, drawn = null } = defineProps<{
@@ -37,18 +53,17 @@ const { canvasEl, drawn = null } = defineProps<{
   drawn?: ViewportTransform | null
 }>()
 
-/** Room between a card and its pin's bubble. */
-const CARD_GAP = 8
+// Forevector: comment mode in the measured reference's look and behaviour
+// (plans/figma-comments-spec.md §1): pins are 30px faces centred on their spots, never clustered,
+// the newest on top; a pin's first message shows beside it under the pointer; the frame under the
+// pointer is outlined as the one a click attaches to, and an open comment's frame is ringed in
+// dots; cards sit where the reference places them (forevector/comments/card-place.ts); closing a
+// card, a click on the canvas, another pin or another tool ask before unsent text is lost.
+provide(commentCardKey, true)
 
 const store = useEditorStore()
 const comments = useComments()
-const { canComment } = comments
-
-/** Whether the open thread's reply may be deleted here. */
-function canDeleteReply(replyId: string): boolean {
-  const thread = activePin.value?.thread
-  return !!thread && comments.canDelete(thread.id, replyId)
-}
+const { canComment, canAttach } = comments
 
 /** What a pin says to assistive technology: who wrote what, and whether it is new to you. */
 function pinLabel(thread: CommentThread): string {
@@ -56,21 +71,39 @@ function pinLabel(thread: CommentThread): string {
   return comments.isUnread(thread.id) ? `${messages.value.unread}, ${label}` : label
 }
 const messages = useMessages('comments')
+const canvasText = useMessages('comments/canvas')
 const author = useCommentAuthor()
 const menuCls = useMenuUI({ content: 'min-w-40' })
-const ui = commentsTheme()
-const threadCls = usePopoverUI({ content: ui.card() })
-const draftCls = usePopoverUI({ content: ui.draftCard() })
+const layerUI = commentsTheme()
+const ui = tv(canvasTheme)()
+const cardCls = usePopoverUI({ content: ui.card() })
 const { activeThreadId, draft, showOnCanvas, listShowResolved } = comments
 const commenting = computed(() => store.state.activeTool === 'COMMENT')
 
 const draftText = ref('')
 const draftComposer = useTemplateRef<{ focus: () => void }>('draftComposer')
 const threadCard = useTemplateRef<{ focus: () => void }>('threadCard')
+const layer = useTemplateRef<HTMLElement>('layer')
+const layerSize = useElementSize(layer)
+const previewCard = useTemplateRef<InstanceType<typeof CommentPreview>>('previewCard')
+const previewSize = useElementSize(previewCard, undefined, { box: 'border-box' })
+/** The pin under the pointer, whose first message shows beside it. */
+const hoveredPin = shallowRef<string | null>(null)
 
-// Picking another tool drops a comment that was never sent, as in Figma.
+// The canvas hides its selection in comment mode (pipeline.ts); the frame under the pointer is
+// outlined only while commenting. Picking another tool drops an unsent new comment after asking,
+// and Keep editing comes back to the Comment tool.
 watch(commenting, (on) => {
-  if (!on) draft.value = null
+  store.requestRepaint()
+  if (on) return
+  store.setHoveredNode(null)
+  if (!draft.value) return
+  dropUnsent(
+    () => {
+      draft.value = null
+    },
+    () => store.setTool('COMMENT')
+  )
 })
 
 const placement = computed<ViewportTransform>(() => drawn ?? store.state)
@@ -80,24 +113,31 @@ function toLayer(at: Vector) {
   return { left: at.x * placement.value.zoom, top: at.y * placement.value.zoom }
 }
 
-function toScreen(at: Vector) {
+function toScreen(at: Vector): Vector {
   const { left, top } = toLayer(at)
-  return { left: left + placement.value.panX, top: top + placement.value.panY }
+  return { x: left + placement.value.panX, y: top + placement.value.panY }
+}
+
+/** Opens or closes a pin's thread, asking first when that would drop unsent text. */
+function openPin(threadId: string) {
+  dropUnsent(() => comments.toggleThread(threadId))
 }
 
 const pinDrag = usePinDrag({
   zoom: () => store.state.zoom,
   onDrop: comments.movePin,
-  onClick: comments.toggleThread
+  onClick: openPin
 })
 
 // Pins show unless View → Comments hid them; the Comment tool always shows them, as in Figma.
+// None is gathered into a count when crowded; the newest sits on top, the open or moving one
+// above them all.
 const pins = computed(() => {
   // Layers move without the comment changing; re-place pins on every scene change.
   void store.state.sceneVersion
   if (!showOnCanvas.value && !commenting.value) return []
   const pageId = store.state.currentPageId
-  return comments.threads.value
+  const placed = comments.threads.value
     .filter(
       (thread) =>
         !thread.deleted && thread.pageId === pageId && (!thread.resolved || listShowResolved.value)
@@ -106,66 +146,14 @@ const pins = computed(() => {
       const dragged = pinDrag.draggedTo(thread.id)
       const at = dragged ?? comments.pinPosition(thread)
       const dragging = dragged !== null
-      const standalone =
-        pinDrag.pressed(thread.id) || dragging || thread.id === activeThreadId.value
-      return { thread, at, dragging, standalone, ...toLayer(at) }
+      const raised = dragging || thread.id === activeThreadId.value
+      return { thread, at, dragging, raised, ...toLayer(at) }
     })
-})
-
-const { pins: shownPins, clusters } = usePinClusters(pins)
-
-const pinsLayer = useTemplateRef<HTMLElement>('pinsLayer')
-
-/**
- * A cluster's click zooms in on its pins until they part, as in Figma. Focus on the cluster,
- * which the zoom removes, moves to its first pin, or to the cluster that pin is in now.
- */
-function openCluster(event: MouseEvent, cluster: PinCluster<(typeof pins.value)[number]>) {
-  const button = event.currentTarget
-  if (button instanceof HTMLElement && document.activeElement === button) {
-    handFocusOnSplit(button, cluster)
-  }
-  const { bounds, maxZoom } = clusterView(cluster)
-  store.zoomToBounds(bounds.x, bounds.y, bounds.x + bounds.width, bounds.y + bounds.height, {
-    maxZoom
-  })
-}
-
-/**
- * Moves focus from a cluster to its first pin once the cluster is gone, which can be a drawn
- * frame later; focus the user moved elsewhere in the meantime stays where they put it.
- */
-let pendingHandoff: (() => void) | null = null
-onBeforeUnmount(() => pendingHandoff?.())
-
-function handFocusOnSplit(button: HTMLElement, cluster: PinCluster<{ thread: { id: string } }>) {
-  pendingHandoff?.()
-  const stop = watch(
-    clusters,
-    (next) => {
-      if (next.some((other) => other.key === cluster.key)) {
-        if (document.activeElement !== button) pendingHandoff?.()
-        return
-      }
-      pendingHandoff?.()
-      // Removing the cluster drops focus to the page; focus anywhere else was the user's move.
-      if (document.activeElement && document.activeElement !== document.body) return
-      const id = CSS.escape(cluster.pins[0].thread.id)
-      pinsLayer.value
-        ?.querySelector<HTMLElement>(`[data-thread-id="${id}"], [data-cluster~="${id}"]`)
-        ?.focus()
-    },
-    { flush: 'post' }
+  return placed.sort(
+    (a, b) =>
+      Number(a.raised) - Number(b.raised) || a.thread.createdAt.localeCompare(b.thread.createdAt)
   )
-  pendingHandoff = () => {
-    stop()
-    pendingHandoff = null
-  }
-}
-
-function clusterLabel(count: number) {
-  return messages.value.clusterCount({ count })
-}
+})
 
 const activePin = computed(() => pins.value.find((pin) => pin.thread.id === activeThreadId.value))
 const draftAt = computed(() =>
@@ -173,23 +161,60 @@ const draftAt = computed(() =>
 )
 const draftPlace = computed(() => draftAt.value && toLayer(draftAt.value))
 
-// The card sits beside the pin's bubble, which rises above and right of the commented spot,
-// on whichever side has room; the bubble's box is what it keeps clear of.
-const cardAnchor = computed(() => activePin.value?.at ?? draftAt.value ?? null)
+const preview = computed(() => {
+  const id = hoveredPin.value
+  if (!id || id === activeThreadId.value || pinDrag.pressed(id)) return null
+  const pin = pins.value.find((entry) => entry.thread.id === id)
+  if (!pin) return null
+  const place = previewPlace(
+    toScreen(pin.at),
+    { width: COMMENT_CARD_WIDTH, height: previewSize.height.value },
+    { width: layerSize.width.value, height: layerSize.height.value }
+  )
+  return { thread: pin.thread, ...place }
+})
+
+function enterPin(thread: CommentThread) {
+  hoveredPin.value = thread.id
+  hoverReviewPin(store, thread)
+}
+
+function leavePin(thread: CommentThread) {
+  if (hoveredPin.value === thread.id) hoveredPin.value = null
+  hoverReviewPin(store, null)
+}
+
+/**
+ * The frame an open comment is on, or a new comment would go on, ringed in dots. A review's
+ * frames have their own outline (forevector/reviews).
+ */
+const frameMark = computed(() => {
+  void store.state.sceneVersion
+  const pin = activePin.value
+  const place = draftAt.value
+  let id: string | null = null
+  if (pin && !pin.thread.review) id = pin.thread.nodeId ?? null
+  else if (place) id = commentAnchor(store.graph, place.pageId, place).nodeId
+  if (!id || !store.graph.getNode(id)) return null
+  return { id, ...worldRectToScreen(placement.value, store.graph.getAbsoluteBounds(id)) }
+})
+
+// The card starts beside the pin, its top above the pin's so the first message lines up with it,
+// or beside the clicked point for a new comment; on whichever side has room.
+const cardAnchor = computed(() => {
+  const pin = activePin.value
+  if (pin) return threadCardAnchor(toScreen(pin.at))
+  return draftAt.value ? draftCardAnchor(toScreen(draftAt.value)) : null
+})
 const cardReference = computed(() => {
-  const at = cardAnchor.value
+  const anchor = cardAnchor.value
   const canvas = canvasEl
-  if (!at || !canvas) return null
-  const { left, top } = toScreen(at)
+  if (!anchor || !canvas) return null
+  const { box } = anchor
   return {
     getBoundingClientRect() {
       const rect = canvas.getBoundingClientRect()
-      return new DOMRect(
-        rect.left + left,
-        rect.top + top - COMMENT_PIN_SIZE,
-        COMMENT_PIN_SIZE,
-        COMMENT_PIN_SIZE
-      )
+      return new DOMRect(rect.left + box.x, rect.top + box.y, box.width, box.height)
     }
   }
 })
@@ -198,7 +223,10 @@ function placeDraft(event: PointerEvent) {
   if (!commenting.value || event.button !== 0 || !canvasEl) return
   event.preventDefault()
   // With a card open, a click on the canvas only closes it, as in Figma.
-  if (comments.closeCard()) return
+  if (draft.value || activeThreadId.value) {
+    closeCommentCard()
+    return
+  }
   const rect = canvasEl.getBoundingClientRect()
   const at = store.screenToCanvas(event.clientX - rect.left, event.clientY - rect.top)
   comments.startDraft({ pageId: store.state.currentPageId, ...at })
@@ -208,6 +236,28 @@ function placeDraft(event: PointerEvent) {
 // The canvas places drafts itself, so its other buttons keep panning and opening the layer menu.
 useEventListener(() => canvasEl, 'pointerdown', placeDraft)
 
+/**
+ * The top-level layer under the pointer, which a click would attach a comment to, is outlined;
+ * with a card open, its frame's dotted ring shows instead.
+ */
+function hoverAttachTarget(event: PointerEvent) {
+  if (!commenting.value || !canvasEl || event.buttons !== 0) return
+  if (cardKey.value) {
+    store.setHoveredNode(null)
+    return
+  }
+  const rect = canvasEl.getBoundingClientRect()
+  const at = store.screenToCanvas(event.clientX - rect.left, event.clientY - rect.top)
+  store.setHoveredNode(commentAnchor(store.graph, store.state.currentPageId, at).nodeId)
+}
+
+function leaveCanvas() {
+  if (commenting.value) store.setHoveredNode(null)
+}
+
+useEventListener(() => canvasEl, 'pointermove', hoverAttachTarget)
+useEventListener(() => canvasEl, 'pointerleave', leaveCanvas)
+
 // Scrolling and zooming keep working over pins and while placing comments, as in Figma.
 function forwardWheel(event: WheelEvent) {
   if (!canvasEl) return
@@ -215,14 +265,17 @@ function forwardWheel(event: WheelEvent) {
   canvasEl.dispatchEvent(new WheelEvent('wheel', event))
 }
 
-function postDraft(text: string) {
-  comments.addThread(text)
+function postDraft(text: string, images: CommentImageDraft[]) {
+  comments.addThread(text, images)
   draftText.value = ''
 }
 
+const cardKey = computed(() => (draftAt.value ? 'draft' : (activePin.value?.thread.id ?? null)))
+
+/** A new comment's field takes focus; a thread's reply does unless the list opened it. */
 function focusCard() {
-  const card = draftAt.value ? draftComposer.value : threadCard.value
-  card?.focus()
+  if (draftAt.value) draftComposer.value?.focus()
+  else if (comments.focusReplyOnOpen.value) threadCard.value?.focus()
 }
 
 function onCardOpen(event: Event) {
@@ -231,47 +284,70 @@ function onCardOpen(event: Event) {
 }
 
 // The card stays open when a sent comment becomes its thread or another pin is picked.
-const cardKey = computed(() => (draftAt.value ? 'draft' : (activePin.value?.thread.id ?? null)))
-watch(cardKey, (key) => key && focusCard(), { flush: 'post' })
+watch(
+  cardKey,
+  (key) => {
+    if (!key) return
+    if (commenting.value) store.setHoveredNode(null)
+    focusCard()
+  },
+  { flush: 'post' }
+)
 
-function closeCard() {
-  comments.closeCard()
+/** Escape closes the card, once: the canvas's own Escape must not also leave the tool. */
+function onCardEscape(event: KeyboardEvent) {
+  event.preventDefault()
+  closeCommentCard()
+}
+
+/** A press or focus outside the card closes it; a pin handles its own press. */
+function onCardOutside(event: CustomEvent<{ originalEvent: Event }>) {
+  event.preventDefault()
+  const target = event.detail.originalEvent.target
+  if (target instanceof Element && target.closest('[data-slot="comment-pin"]')) return
+  closeCommentCard()
+}
+
+function onOpenChange(open: boolean) {
+  if (!open) closeCommentCard()
 }
 </script>
 
 <template>
   <!-- Right-clicks here belong to comments, not to the canvas layer menu underneath; scrolling
        and zooming over pins or while placing comments still reach the canvas. -->
-  <div :class="ui.layer()" data-canvas-overlay="comments" @contextmenu.stop @wheel="forwardWheel">
+  <div
+    ref="layer"
+    :class="layerUI.layer()"
+    data-canvas-overlay="comments"
+    @contextmenu.stop
+    @wheel="forwardWheel"
+  >
+    <!-- Forevector: the frame an open or new comment is on, ringed in dots. -->
     <div
-      ref="pinsLayer"
-      :class="ui.pins()"
+      v-if="frameMark"
+      :class="ui.frameMark()"
+      :style="{
+        left: `${frameMark.x}px`,
+        top: `${frameMark.y}px`,
+        width: `${frameMark.width}px`,
+        height: `${frameMark.height}px`
+      }"
+      data-test-id="comment-frame-mark"
+      :data-frame-id="frameMark.id"
+    />
+    <div
+      :class="layerUI.pins()"
       :style="{ transform: `translate(${placement.panX}px, ${placement.panY}px)` }"
     >
-      <!-- Before the pins, so an open or dragged pin a cluster sits over stays on top. -->
-      <button
-        v-for="cluster in clusters"
-        :key="cluster.key"
-        type="button"
-        :class="ui.cluster()"
-        :style="{ left: `${cluster.left}px`, top: `${cluster.top}px` }"
-        :aria-label="clusterLabel(cluster.pins.length)"
-        :data-cluster="cluster.key"
-        data-slot="comment-cluster"
-        @pointerdown.stop
-        @mousedown.prevent
-        @click.stop="openCluster($event, cluster)"
-      >
-        {{ cluster.pins.length }}
-      </button>
-
-      <AppContextMenuRoot v-for="pin in shownPins" :key="pin.thread.id" :modal="false">
+      <!-- Forevector: a review's pin carries its eye mark, and under the pointer outlines the
+           frames it covers (forevector/reviews). -->
+      <AppContextMenuRoot v-for="pin in pins" :key="pin.thread.id" :modal="false">
         <AppContextMenuTrigger as-child>
           <CommentPin
             :author="author.name(pin.thread.author)"
             :color="pin.thread.authorColor"
-            :text="pin.thread.text"
-            :at="pin.thread.createdAt"
+            :agent="pin.thread.agent"
             :active="activeThreadId === pin.thread.id"
             :resolved="pin.thread.resolved"
             :dragging="pin.dragging"
@@ -279,6 +355,9 @@ function closeCard() {
             :style="{ left: `${pin.left}px`, top: `${pin.top}px` }"
             :aria-label="pinLabel(pin.thread)"
             :data-thread-id="pin.thread.id"
+            :review="pin.thread.review"
+            @pointerenter="enterPin(pin.thread)"
+            @pointerleave="leavePin(pin.thread)"
             @pointerdown.stop="pinDrag.start($event, pin.thread.id, pin.at)"
             @pointermove="pinDrag.move"
             @pointerup="pinDrag.end"
@@ -301,47 +380,79 @@ function closeCard() {
         draft
         :style="{ left: `${draftPlace.left}px`, top: `${draftPlace.top}px` }"
         aria-hidden="true"
-        tabindex="-1"
       />
     </div>
 
+    <CommentPreview
+      v-if="preview"
+      ref="previewCard"
+      :thread="preview.thread"
+      :data-side="preview.side"
+      :style="{ left: `${preview.left}px`, top: `${preview.top}px` }"
+    />
+
     <AppPopoverRoot
       :open="!!cardReference && (!!activePin || !!draftAt)"
-      @update:open="(open: boolean) => !open && closeCard()"
+      @update:open="onOpenChange"
     >
       <PopoverPortal>
         <PopoverContent
-          v-if="cardReference"
+          v-if="cardReference && cardAnchor"
           :reference="cardReference"
           side="right"
-          :align="draftAt ? 'center' : 'start'"
-          :side-offset="CARD_GAP"
-          :collision-padding="8"
-          :class="draftAt ? draftCls.content : threadCls.content"
+          align="start"
+          :side-offset="cardAnchor.sideOffset"
+          :align-offset="cardAnchor.alignOffset"
+          :collision-padding="COMMENT_EDGE_PADDING"
+          sticky="always"
+          :class="cardCls.content"
           data-canvas-obstacle
+          data-test-id="comment-card"
           @open-auto-focus="onCardOpen"
+          @escape-key-down="onCardEscape"
+          @interact-outside="onCardOutside"
         >
-          <CommentComposer
+          <!-- Forevector: comments carry pictures, a new comment has a card of its own with only
+               Close in its header, and a review has a card of its own (forevector/reviews). -->
+          <section
             v-if="draftAt"
-            ref="draftComposer"
-            v-model="draftText"
-            bare
-            :label="messages.addComment"
-            :mentionable="comments.mentionable"
-            @submit="postDraft"
-            @cancel="closeCard"
-          />
+            data-slot="comment-draft"
+            :aria-label="canvasText.leaveComment"
+            :class="ui.cardBody()"
+          >
+            <CommentCardHeader @close="closeCommentCard" />
+            <div :class="ui.form()">
+              <CommentComposer
+                ref="draftComposer"
+                v-model="draftText"
+                :label="canvasText.leaveComment"
+                :attachable="canAttach"
+                @submit="postDraft"
+                @cancel="closeCommentCard"
+              />
+            </div>
+          </section>
+          <ReviewThreadCard
+            v-else-if="activePin?.thread.review"
+            :key="activePin.thread.id"
+            ref="threadCard"
+            :thread="activePin.thread"
+            @close="closeCommentCard"
+          >
+            <template v-if="canComment" #menu>
+              <CommentActionsMenu :thread="activePin.thread" kind="dropdown" />
+            </template>
+          </ReviewThreadCard>
           <CommentThreadCard
             v-else-if="activePin"
+            :key="activePin.thread.id"
             ref="threadCard"
             :thread="activePin.thread"
             :read-only="!canComment"
-            :mentionable="comments.mentionable"
-            :can-delete-reply="canDeleteReply"
-            @close="closeCard"
+            :attachable="canAttach"
+            @close="closeCommentCard"
             @resolve="comments.setResolved"
             @reply="comments.reply"
-            @delete-reply="comments.deleteReply"
           >
             <template v-if="canComment" #menu>
               <CommentActionsMenu :thread="activePin.thread" kind="dropdown" />
@@ -350,5 +461,6 @@ function closeCard() {
         </PopoverContent>
       </PopoverPortal>
     </AppPopoverRoot>
+    <CommentDiscardDialog />
   </div>
 </template>

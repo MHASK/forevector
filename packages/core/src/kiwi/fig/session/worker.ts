@@ -3,6 +3,7 @@ import { errorMessage } from '@open-pencil/std/errors'
 
 import { serializeSceneGraph } from '#core/kiwi/fig/parse/transfer'
 import { applyFigGraphEdits } from '#core/kiwi/fig/population/edits'
+import { sentLayer } from '#core/kiwi/fig/population/sparse'
 import { createFigArchiveOperations } from '#core/kiwi/fig/session/archive/access'
 import { sendStream } from '#core/kiwi/fig/session/port-stream'
 import type {
@@ -19,8 +20,11 @@ let port: MessagePort | undefined
 
 /** How often a page load reports that it is still advancing. */
 const PROGRESS_INTERVAL_MS = 1000
-/** New layers per piece of a page load: copying and applying one takes the main thread ~50 ms. */
-const POPULATION_CHUNK_LAYERS = 1000
+/**
+ * New layers per piece of a page load. Forevector: half the upstream thousand, which still took
+ * Chrome's main thread 50 to 70 ms to copy and apply, past a long task.
+ */
+const POPULATION_CHUNK_LAYERS = 500
 
 function respond(message: FigSessionResponse, transfer: Transferable[] = []): void {
   port?.postMessage(message, transfer)
@@ -47,7 +51,10 @@ function populate(request: FigSessionLoadRequest): void {
     respond({
       type: 'population-chunk',
       requestId,
-      created: created.slice(start, start + POPULATION_CHUNK_LAYERS).map(([, node]) => node)
+      // Forevector: only the fields a new layer would not start with, a tenth of them.
+      created: created
+        .slice(start, start + POPULATION_CHUNK_LAYERS)
+        .map(([, node]) => sentLayer(node))
     })
   }
   respond({

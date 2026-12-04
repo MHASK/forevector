@@ -45,12 +45,35 @@ async function xdgRuntimeDir(): Promise<string> {
 }
 
 /**
+ * Forevector: the server's folder is the desktop app's own, named for its bundle identifier, and
+ * `tomadora` on Linux (`DIR_NAMES` in packages/mcp/src/transport/paths.ts); a server from before
+ * keeps its file under an old name, newest first.
+ */
+const DIR_NAMES = { macos: 'com.touchstage.forevector', unix: 'tomadora' }
+const LEGACY_DIR_NAMES = [
+  { macos: 'Tomadora', unix: 'tomadora' },
+  { macos: 'OpenPencil', unix: 'openpencil' }
+]
+
+/**
  * Computes the expected MCP discovery file path using the same platform
  * logic as the server's getDiscoveryPath(), but via Tauri APIs since we
  * run in the browser. This avoids trusting the unauthenticated /health
  * endpoint's discoveryPath field.
  */
 export async function computeExpectedDiscoveryPath(): Promise<string> {
+  return discoveryPathNamed(DIR_NAMES)
+}
+
+/** Forevector: the discovery files servers from before the folder's renames keep, newest first. */
+export async function computeLegacyDiscoveryPaths(): Promise<string[]> {
+  const current = await computeExpectedDiscoveryPath()
+  const paths = await Promise.all(LEGACY_DIR_NAMES.map(discoveryPathNamed))
+  // On Linux the folder kept its name.
+  return paths.filter((path) => path !== current)
+}
+
+async function discoveryPathNamed(names: { macos: string; unix: string }): Promise<string> {
   const home = await homeDir()
   if (!home) throw new Error('homeDir() returned an empty string')
 
@@ -61,16 +84,16 @@ export async function computeExpectedDiscoveryPath(): Promise<string> {
   // fallback matches the server in the common case. A custom LOCALAPPDATA still
   // reaches resolveDiscoveryPath()'s /health fallback.
   if (isMac) {
-    return join(home, 'Library', 'Application Support', 'OpenPencil', 'mcp.json')
+    return join(home, 'Library', 'Application Support', names.macos, 'mcp.json')
   }
   if (isWindows) {
-    return join(home, 'AppData', 'Local', 'OpenPencil', 'mcp.json')
+    return join(home, 'AppData', 'Local', names.macos, 'mcp.json')
   }
-  // Linux and other Unix: $XDG_RUNTIME_DIR/openpencil/mcp.json, else ~/.openpencil/mcp.json.
+  // Linux and other Unix: $XDG_RUNTIME_DIR/tomadora/mcp.json, else ~/.tomadora/mcp.json.
   // That directory sits outside home, which the /health fallback refuses.
   const runtime = await xdgRuntimeDir()
-  if (runtime) return join(runtime, 'openpencil', 'mcp.json')
-  return join(home, '.openpencil', 'mcp.json')
+  if (runtime) return join(runtime, names.unix, 'mcp.json')
+  return join(home, `.${names.unix}`, 'mcp.json')
 }
 
 /**
@@ -110,6 +133,12 @@ export async function resolveDiscoveryPath(healthDiscoveryPath?: string): Promis
         )
         return healthDiscoveryPath
       }
+    }
+  }
+  // Forevector: a server from before the folder's renames keeps its file under an old name.
+  if (!(await discoveryFileExists(expected))) {
+    for (const legacy of await computeLegacyDiscoveryPaths()) {
+      if (await discoveryFileExists(legacy)) return legacy
     }
   }
   return expected

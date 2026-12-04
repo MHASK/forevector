@@ -8,6 +8,7 @@ import type {
 } from '@open-pencil/kiwi/fig/codec'
 import { isUnsetGuid, stringToGuid, UNSET_GUID } from '@open-pencil/kiwi/fig/guid'
 import type {
+  ColorProfile,
   ComponentPropertyDefinition,
   Effect,
   GlassEffectParams,
@@ -20,6 +21,7 @@ import type {
 import { UNSET_GLASS, UNSET_NOISE, UNSET_TEXTURE } from '@open-pencil/scene-graph/constants'
 import { findInstanceAncestor } from '@open-pencil/scene-graph/instances'
 import type { Color, GUID, Matrix } from '@open-pencil/scene-graph/primitives'
+import { nonShaderEffectIndexes } from '@open-pencil/scene-graph/shaders'
 import { sharedStyleLayers } from '@open-pencil/scene-graph/shared-styles'
 import {
   EFFECT_BINDING_PROPERTIES,
@@ -146,7 +148,8 @@ export interface SceneNodeToKiwiContext {
   textStyles?: TextStyleLookup
   fractionalPosition: (index: number) => string
   mapToFigmaType: (type: SceneNode['type']) => string
-  fillToKiwiPaint: (fill: SceneNode['fills'][number]) => Paint
+  /** A layer's own paint in the document's profile (`fillToKiwiPaintIn`). */
+  fillToKiwiPaint: (fill: SceneNode['fills'][number], profile: ColorProfile) => Paint
   safeColor: (color: Color) => Color
   computeExportTransform: (node: SceneNode) => Matrix
   serializeCornerRadii: (node: SceneNode, nc: KiwiNodeChange) => void
@@ -313,7 +316,12 @@ export function withColorVariable(
 /** A node's fills with their colour variable aliases, for the record and for override claims alike. */
 export function createFillPaints(context: SceneNodeToKiwiContext, node: SceneNode): Paint[] {
   return node.fills.map((fill, index) =>
-    applyColorVariableBinding(context, node, context.fillToKiwiPaint(fill), `fills/${index}/color`)
+    applyColorVariableBinding(
+      context,
+      node,
+      context.fillToKiwiPaint(fill, context.graph.documentColorSpace),
+      `fills/${index}/color`
+    )
   )
 }
 
@@ -323,7 +331,7 @@ export function createStrokePaints(context: SceneNodeToKiwiContext, node: SceneN
     applyColorVariableBinding(
       context,
       node,
-      context.fillToKiwiPaint(stroke),
+      context.fillToKiwiPaint(stroke, context.graph.documentColorSpace),
       `strokes/${index}/color`
     )
   )
@@ -351,9 +359,14 @@ export function bindKiwiEffects(
   const alias = (variableId: string) =>
     variableAlias(context.graph, variableId, context.varIdToGuid)
   const indexes = modeledEffectIndexes(effects)
+  // Forevector: the record leaves shader effects out, so its nth modeled effect is the node's
+  // nth other one.
+  const written = nonShaderEffectIndexes(node.effects)
   return effects.map((effect, rawIndex) => {
-    const index = indexes[rawIndex]
-    if (index === null) return effect
+    const modeled = indexes[rawIndex]
+    if (modeled === null) return effect
+    // One past the node's effects binds nothing, as before.
+    const index = written.at(modeled) ?? node.effects.length + modeled
     const bound = kiwiEffectWithBindings(
       effect,
       index,
@@ -385,7 +398,8 @@ export function createEffects(context: SceneNodeToKiwiContext, node: SceneNode):
   return bindKiwiEffects(
     context,
     node,
-    node.effects.map((effect) => ({
+    // Forevector: shader effects go in plugin data instead (`../shader-effects`).
+    node.effects.filter(isWrittenEffect).map((effect) => ({
       type: KIWI_EFFECT_TYPE[effect.type],
       color: context.safeColor(effect.color),
       offset: effect.offset,
@@ -399,8 +413,15 @@ export function createEffects(context: SceneNodeToKiwiContext, node: SceneNode):
   )
 }
 
+/** Forevector: an effect a record writes among its effects: any but a shader effect. */
+type WrittenEffect = Effect & { type: Exclude<Effect['type'], 'SHADER'> }
+
+function isWrittenEffect(effect: Effect): effect is WrittenEffect {
+  return effect.type !== 'SHADER'
+}
+
 /** The `.fig` name of each effect type. */
-const KIWI_EFFECT_TYPE: Record<Effect['type'], KiwiEffect['type']> = {
+const KIWI_EFFECT_TYPE: Record<WrittenEffect['type'], KiwiEffect['type']> = {
   DROP_SHADOW: 'DROP_SHADOW',
   INNER_SHADOW: 'INNER_SHADOW',
   LAYER_BLUR: 'FOREGROUND_BLUR',

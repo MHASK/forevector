@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Tomadora Capture</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <img src="icons/icon-32.png" width="16" height="16" alt="" />
+      <span data-message="extName"></span>
+    </header>
+    <button id="copy-page" type="button" data-message="popupCopyPage"></button>
+    <button id="pick-element" type="button" data-message="popupPickElement"></button>
+    <p class="hint" data-message="popupHint"></p>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <p class="hint" data-message="popupPrivacy"></p>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

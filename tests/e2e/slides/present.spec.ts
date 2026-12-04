@@ -116,6 +116,7 @@ test('the Animate tab sets the transition of the slide on the stage', async () =
 })
 
 test('a design has no Present button; only decks present', async () => {
-  await expect(editor.page.getByTestId('editor-start-preview')).toBeVisible()
+  // Forevector: a design's Play presents its prototype instead.
+  await expect(editor.page.getByTestId('prototype-present')).toBeVisible()
   await expect(editor.page.getByTestId('slides-present')).toHaveCount(0)
 })

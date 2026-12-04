@@ -8,7 +8,7 @@ import { autoUpdate, flip, offset, shift, useFloating } from '@floating-ui/vue'
 import { defaultDocument, unrefElement, useEventListener, useTimeoutFn } from '@vueuse/core'
 import { Primitive } from 'reka-ui'
 import type { ComponentPublicInstance } from 'vue'
-import { computed, onDeactivated, ref, shallowRef, watch } from 'vue'
+import { computed, effectScope, onDeactivated, ref, shallowRef, watch } from 'vue'
 
 import {
   TOOLTIP_SKIP_DELAY_MS,
@@ -16,13 +16,13 @@ import {
   useTooltipWarmth
 } from '@/components/ui/overlay/tooltip'
 
-const TOOLTIP_OPEN_DELAY_MS = 400
-// Forevector: Figma's tooltip sits 6 from its control (research/figma-overlays.md).
-const TOOLTIP_SIDE_OFFSET = 6
+// Forevector: Aura's tooltip opens after 250ms and sits 4 from its control (`ui/tooltip.tsx`).
+const TOOLTIP_OPEN_DELAY_MS = 250
+const TOOLTIP_SIDE_OFFSET = 4
 const TOOLTIP_VIEWPORT_PADDING = 8
 const TOOLTIP_CLAIM_EVENT = 'open-pencil:tooltip-claim'
 
-// Forevector: Figma shows its tooltips at once, without a fade or zoom.
+// Forevector: tooltips show at once, without a fade or zoom, as Aura's do.
 const cls = useTooltipUI()
 const lastClosedAt = useTooltipWarmth()
 
@@ -31,6 +31,7 @@ const {
   side = 'top',
   disabled = false,
   truncated = false,
+  lazy = false,
   label
 } = defineProps<{
   asChild?: boolean
@@ -42,6 +43,11 @@ const {
    * truncated label does.
    */
   truncated?: boolean
+  /**
+   * Forevector: set up its positioning, timer and listeners when first pointed at or focused,
+   * for a control repeated down a long list, such as a layer row's buttons.
+   */
+  lazy?: boolean
 }>()
 
 const trigger = shallowRef<HTMLElement>()
@@ -56,31 +62,55 @@ const anchor = computed(() => {
 })
 const content = shallowRef<HTMLElement>()
 const open = ref(false)
-const { floatingStyles } = useFloating(anchor, content, {
-  open,
-  placement: () => side,
-  strategy: 'fixed',
-  // Position with left and top, which keeps transform free for the tooltip's own use.
-  transform: false,
-  middleware: [
-    offset(TOOLTIP_SIDE_OFFSET),
-    flip({ padding: TOOLTIP_VIEWPORT_PADDING }),
-    shift({ padding: TOOLTIP_VIEWPORT_PADDING })
-  ],
-  whileElementsMounted: autoUpdate
-})
 
-const {
-  isPending,
-  start: startOpenTimer,
-  stop: stopOpenTimer
-} = useTimeoutFn(
-  () => {
-    open.value = true
-  },
-  TOOLTIP_OPEN_DELAY_MS,
-  { immediate: false }
-)
+/** Forevector: the tooltip's working parts, set up with it or, when lazy, on first use. */
+function setUpTooltip() {
+  const { floatingStyles } = useFloating(anchor, content, {
+    open,
+    placement: () => side,
+    strategy: 'fixed',
+    // Position with left and top, which keeps transform free for the tooltip's own use.
+    transform: false,
+    middleware: [
+      offset(TOOLTIP_SIDE_OFFSET),
+      flip({ padding: TOOLTIP_VIEWPORT_PADDING }),
+      shift({ padding: TOOLTIP_VIEWPORT_PADDING })
+    ],
+    whileElementsMounted: autoUpdate
+  })
+
+  const {
+    isPending,
+    start: startOpenTimer,
+    stop: stopOpenTimer
+  } = useTimeoutFn(
+    () => {
+      open.value = true
+    },
+    TOOLTIP_OPEN_DELAY_MS,
+    { immediate: false }
+  )
+
+  const claimTarget = computed(() => (open.value || isPending.value ? defaultDocument : undefined))
+  useEventListener(claimTarget, TOOLTIP_CLAIM_EVENT, (event: Event) => {
+    if (event instanceof CustomEvent && event.detail !== trigger.value) leave()
+  })
+  watch(
+    () => !label || disabled,
+    (off) => {
+      if (off) hide()
+    }
+  )
+  return { floatingStyles, startOpenTimer, stopOpenTimer }
+}
+
+// A lazy tooltip's parts live in a scope of its own, which ends with the tooltip.
+const lazyScope = lazy ? effectScope() : undefined
+const tooltip = shallowRef(lazyScope ? undefined : setUpTooltip())
+function setUp() {
+  if (!tooltip.value && lazyScope) tooltip.value = lazyScope.run(setUpTooltip)
+  return tooltip.value
+}
 
 /** The control or text inside it is cut off, such as a button's truncated label. */
 function isCutOff() {
@@ -93,14 +123,16 @@ function isCutOff() {
 
 function show() {
   if (!label || disabled || (truncated && !isCutOff())) return
+  const parts = setUp()
+  if (!parts) return
   document.dispatchEvent(new CustomEvent(TOOLTIP_CLAIM_EVENT, { detail: trigger.value }))
-  stopOpenTimer()
+  parts.stopOpenTimer()
   if (performance.now() - lastClosedAt.value < TOOLTIP_SKIP_DELAY_MS) open.value = true
-  else startOpenTimer()
+  else parts.startOpenTimer()
 }
 
 function hide() {
-  stopOpenTimer()
+  tooltip.value?.stopOpenTimer()
   open.value = false
 }
 
@@ -148,21 +180,28 @@ function onFocusOut(event: FocusEvent) {
   if (!staysInside(event)) leave()
 }
 
-const claimTarget = computed(() => (open.value || isPending.value ? defaultDocument : undefined))
-useEventListener(claimTarget, TOOLTIP_CLAIM_EVENT, (event: Event) => {
-  if (event instanceof CustomEvent && event.detail !== trigger.value) leave()
-})
 onDeactivated(hide)
-watch(
-  () => !label || disabled,
-  (off) => {
-    if (off) hide()
-  }
-)
 </script>
 
 <template>
+  <!-- Forevector: a lazy tooltip's wrapper is the span Primitive draws, without its component. -->
+  <span
+    v-if="lazy && !asChild"
+    :ref="setTrigger"
+    data-tooltip-trigger
+    data-as-child="false"
+    class="data-[as-child=false]:contents"
+    @pointerover="onPointerOver"
+    @pointerout="onPointerOut"
+    @focusin="onFocusIn"
+    @focusout="onFocusOut"
+    @pointerdown="hide"
+    @click="hide"
+  >
+    <slot />
+  </span>
   <Primitive
+    v-else
     :ref="setTrigger"
     as="span"
     :as-child="asChild"
@@ -184,7 +223,7 @@ watch(
       role="tooltip"
       :class="cls.content"
       class="pointer-events-none"
-      :style="floatingStyles"
+      :style="tooltip?.floatingStyles.value"
     >
       {{ label }}
     </div>

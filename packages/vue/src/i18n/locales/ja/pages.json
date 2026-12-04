@@ -7,5 +7,8 @@
   "goToPage": "ページへ移動…",
   "recentPage": "最近",
   "currentPage": "現在のページ",
-  "pageNameLabel": "ページ名"
+  "pageNameLabel": "ページ名",
+  "duplicatePage": "複製",
+  "addDivider": "区切りを追加",
+  "copyOfPage": "{name} のコピー"
 }

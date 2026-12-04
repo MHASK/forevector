@@ -1,44 +1,26 @@
 <script setup lang="ts">
 /**
- * The row above the right panel's tabs, as Figma UI3's: 48px tall with no line under it, its
- * buttons 32px squares 8 from the end. Figma puts the avatar and Share here too; Forevector leaves
- * them to the workspace, so the row holds Present (decks) and Play, which runs the design.
+ * The row above the right panel's tabs, in Figma UI3's order: the other people in the file and
+ * Share, then Present (decks) and Play, which presents the prototype or previews the design. It
+ * is drawn as Aura's git toolbar, the row atop Aura's right rail
+ * (`components/ui/workflow-patterns.css`, `.ui-git-toolbar`): 40px on the sidebar colour over a
+ * 1px line, 8 in from each side, its controls 8 apart. Its buttons are Aura's small ghost icon
+ * buttons (`.ui-control-sm.ui-control-icon`, `.ui-button-ghost`): 28px squares, radius 6, in the
+ * text colour.
  */
-import { computed } from 'vue'
-
-import { resolveEditorProfile } from '@open-pencil/core'
-import { formatShortcut } from '@open-pencil/vue/editor/commands'
-import { useMessages } from '@open-pencil/vue/i18n'
-
-import { useEditorStore } from '@/app/editor/active-store'
-import { appMenuShortcut } from '@/app/shell/menu/shortcut'
+import DesignPanelPeople from '@/components/forevector/design/DesignPanelPeople.vue'
+// Forevector: Play presents the prototype (prototype/), its menu offering Preview.
+import PrototypePlayButton from '@/components/forevector/prototype/PrototypePlayButton.vue'
 import PresentButton from '@/components/slides/present/PresentButton.vue'
-import IconButton from '@/components/ui/button/IconButton.vue'
-
-const store = useEditorStore()
-const editor = useMessages('editor')
-// The view being worked in runs its design, which the Play button shows pressed.
-const previewing = computed(() => resolveEditorProfile(store.state).live !== null)
 </script>
 
 <template>
   <div
     data-test-id="fv-panel-top-bar"
-    class="flex h-12 shrink-0 items-center justify-end gap-1 border-s border-border bg-panel pe-2 [&_[data-slot=icon-button]]:size-8 [&_[data-slot=icon-button]]:rounded-[0.3125rem] [&_[data-slot=icon-button]]:text-surface"
+    class="flex h-10 min-w-0 shrink-0 items-center justify-end gap-2 border-s border-b border-separator bg-chrome px-3 [&_[data-slot=icon-button]]:size-6 [&_[data-slot=icon-button]]:rounded-md [&_[data-slot=icon-button]]:text-gray-1"
   >
+    <DesignPanelPeople />
     <PresentButton />
-    <IconButton
-      :label="
-        editor.startPreview({
-          shortcut: formatShortcut(appMenuShortcut('toggle-preview')) ?? ''
-        })
-      "
-      data-test-id="editor-start-preview"
-      toggle
-      :active="previewing"
-      @click="store.togglePlay()"
-    >
-      <icon-lucide-play class="size-4" />
-    </IconButton>
+    <PrototypePlayButton />
   </div>
 </template>

@@ -1,3 +1,4 @@
+import { isEqual } from 'es-toolkit'
 import { computed, shallowRef } from 'vue'
 
 import {
@@ -21,16 +22,25 @@ export function useSelectionColors() {
   const batch = useUndoBatch(editor.undo, editor.beginInteractiveEdit)
   const ids = useSceneComputed(() => [...editor.state.selectedIds])
   // A move, resize, or rotation changes no colour, so the list is not walked again mid-drag.
+  // Forevector: a list equal to the last one is kept as it is, so its rows are not drawn again,
+  // and an emptied selection, whose panel is put away, keeps it too: the next selection's rows
+  // then change in place instead of being built anew.
   let last: SelectionColor[] = []
+  let lastShown = false
   const live = useSceneComputed(() => {
-    if (!editor.state.transforming) last = selectionColors(editor.graph, ids.value)
+    if (!editor.state.transforming && ids.value.length > 0) {
+      const next = selectionColors(editor.graph, ids.value)
+      if (!isEqual(next, last)) last = next
+    }
     return last
   })
   const frozen = shallowRef<SelectionColor[] | null>(null)
   const colors = computed(() => frozen.value ?? live.value)
-  const shown = useSceneComputed(
-    () => live.value.length > 0 && selectionColorsShown(editor.graph, ids.value)
-  )
+  const shown = useSceneComputed(() => {
+    if (ids.value.length > 0)
+      lastShown = live.value.length > 0 && selectionColorsShown(editor.graph, ids.value)
+    return lastShown
+  })
 
   /** Recolours every paint using the colour in row `index`. */
   function replace(index: number, to: Pick<SelectionColor, 'color' | 'opacity'>) {

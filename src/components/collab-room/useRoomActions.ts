@@ -5,6 +5,7 @@ import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
 
 import { roomLinkURL } from '@/app/collab/room/links'
 import { DEFAULT_COLLAB_STATE, useCollabInjected } from '@/app/collab/use'
+import { roomLinkKind } from '@/app/forevector/roles/rooms'
 import { DESKTOP_DOWNLOAD_URL, getShareURL, IS_BROWSER, IS_TAURI } from '@/constants'
 
 /** What the room screens offer for the active tab's room: its link, a desktop handoff, Leave. */
@@ -30,6 +31,8 @@ export function useRoomActions() {
   const desktopLink = computed(() => {
     const roomId = state.value.roomId
     if (!roomId || !IS_BROWSER || IS_TAURI || isMobile.value) return null
+    // Forevector: a desktop link names only the room, so it cannot carry a link's access.
+    if (roomLinkKind(roomId) === 'link') return null
     return roomLinkURL(roomId)
   })
   /** Offered beside the desktop link, for people without the app. */

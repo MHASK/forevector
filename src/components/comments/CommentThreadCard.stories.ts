@@ -4,8 +4,6 @@ import { expect, fn, userEvent, within } from 'storybook/test'
 
 import type { CommentThread } from '@open-pencil/scene-graph'
 
-import type { MentionPerson } from '@/app/comments/mentions/links'
-
 import CommentComposer from './CommentComposer.vue'
 import CommentThreadCard from './CommentThreadCard.vue'
 import { discussed, long, mentioned, resolved } from './examples/threads'
@@ -13,7 +11,6 @@ import { discussed, long, mentioned, resolved } from './examples/threads'
 type Args = {
   thread: CommentThread
   readOnly?: boolean
-  mentionable?: () => Promise<readonly MentionPerson[]>
   onReply: (threadId: string, text: string) => void
 }
 
@@ -27,11 +24,10 @@ const meta = {
     setup: () => ({ args }),
     template: `
       <TooltipProvider>
-        <div class="flex max-h-[28rem] w-80 flex-col overflow-hidden rounded-xl bg-panel shadow-[0_0_0_1px_var(--color-border)]">
+        <div class="flex max-h-[28rem] w-[21.25rem] flex-col overflow-hidden rounded-xl bg-popup shadow-[0_0_0_1px_var(--color-border)]">
           <CommentThreadCard
             :thread="args.thread"
             :read-only="args.readOnly"
-            :mentionable="args.mentionable"
             @reply="args.onReply"
           />
         </div>
@@ -53,38 +49,13 @@ export const LongThread: Story = { args: { thread: long } }
 /** A reply that names someone shows the name as a mention, not as a link. */
 export const Mentioned: Story = { args: { thread: mentioned } }
 
-const people: MentionPerson[] = [
-  { id: 'acc-ada', name: 'Ada Lovelace', image: null },
-  { id: 'acc-grace', name: 'Grace Hopper', image: null },
-  { id: 'acc-alan', name: 'Alan Kay', image: null }
-]
-
-/** `@` offers the people who can open the document; the one picked is sent as a mention. */
-export const Mentioning: Story = {
-  args: { mentionable: async () => people },
-  play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement)
-    const reply = canvas.getByRole('textbox', { name: 'Reply' })
-    await userEvent.type(reply, 'Thanks @gra')
-    const options = await canvas.findAllByRole('option')
-    await expect(options[0]).toHaveTextContent('Grace Hopper')
-    await userEvent.keyboard('{Enter}')
-    await expect(reply).toHaveValue('Thanks @Grace Hopper ')
-    await userEvent.keyboard('{Enter}')
-    await expect(args.onReply).toHaveBeenCalledWith(
-      discussed.id,
-      'Thanks [@Grace Hopper](openpencil://person/acc-grace)'
-    )
-  }
-}
-
 /** A guest on a link reads the thread and cannot answer, resolve, or delete in it. */
 export const ReadOnly: Story = {
   args: { readOnly: true },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.queryByRole('textbox', { name: 'Reply' })).toBeNull()
-    await expect(canvas.queryByRole('button', { name: 'Resolve' })).toBeNull()
+    await expect(canvas.queryByRole('button', { name: 'Mark as resolved' })).toBeNull()
   }
 }
 
@@ -101,17 +72,17 @@ export const Replying: Story = {
   }
 }
 
-/** The composer on its own, as it opens on a new pin: Shift+Enter continues a list, then ends it. */
+/** The composer on its own, as a new comment's card holds it: Shift+Enter continues a list, then ends it. */
 export const NewComment: StoryObj<{ onSubmit: (text: string) => void }> = {
   args: { onSubmit: fn() },
   render: (args) => ({
     components: { CommentComposer },
     setup: () => ({ args }),
     template:
-      '<div class="w-72 rounded-xl bg-panel p-2 shadow-[0_0_0_1px_var(--color-border)]"><CommentComposer label="Add a comment" @submit="args.onSubmit" /></div>'
+      '<div class="w-[21.25rem] rounded-xl bg-popup px-2 pb-2 shadow-[0_0_0_1px_var(--color-border)]"><CommentComposer label="Leave a comment" @submit="args.onSubmit" /></div>'
   }),
   play: async ({ canvasElement, args }) => {
-    const input = within(canvasElement).getByRole('textbox', { name: 'Add a comment' })
+    const input = within(canvasElement).getByRole('textbox', { name: 'Leave a comment' })
     await userEvent.type(input, '- first')
     await userEvent.keyboard('{Shift>}{Enter}{/Shift}')
     await expect(input).toHaveValue('- first\n- ')

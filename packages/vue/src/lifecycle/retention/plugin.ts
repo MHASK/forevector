@@ -2,6 +2,7 @@ import { getCurrentScope, nextTick, onActivated, onBeforeUnmount, onDeactivated 
 import type { Plugin } from 'vue'
 
 import { installRetainedScopes, useRetainedActivity } from './context'
+import { holdDrawingWhileAway } from './hold'
 
 /**
  * Installs per-component suspension inside explicitly opted-in KeepAlive trees.
@@ -17,8 +18,11 @@ export function createRetainedScopePlugin(): Plugin {
           const active = useRetainedActivity()
           const scope = getCurrentScope()
           if (!active || !scope) return
+          // Forevector: what the panel last drew stays while it is put away (`hold.ts`).
+          const held = holdDrawingWhileAway(active)
           let generation = 0
           onDeactivated(() => {
+            held?.putAway()
             const ticket = ++generation
             // Let cancellation and popup cleanup render once before suspending.
             void nextTick(() => {
@@ -28,6 +32,7 @@ export function createRetainedScopePlugin(): Plugin {
           onActivated(() => {
             generation++
             scope.resume()
+            held?.broughtBack()
           })
           onBeforeUnmount(() => {
             generation++

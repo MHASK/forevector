@@ -10,7 +10,7 @@ const relayClaimsSchema = v.object({
   documentId: v.pipe(v.string(), v.uuid()),
   roomId: v.string(),
   principal: collaborationPrincipalSchema,
-  permission: v.picklist(['view', 'edit']),
+  permission: v.picklist(['view', 'comment', 'edit']),
   roomEpoch: v.pipe(v.number(), v.integer(), v.minValue(0)),
   serverEnforcedWrites: v.literal(true),
   exp: v.pipe(v.number(), v.integer())

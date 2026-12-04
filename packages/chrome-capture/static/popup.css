@@ -1,0 +1,79 @@
+:root {
+  color-scheme: light dark;
+  --text: #1f1f1f;
+  --muted: #6b6b6b;
+  --surface: #ffffff;
+  --control: #f4f2ef;
+  --control-hover: #ebe8e3;
+  --line: rgba(0, 0, 0, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #ededed;
+    --muted: #a3a3a3;
+    --surface: #1c1c1c;
+    --control: #2a2a2a;
+    --control-hover: #333333;
+    --line: rgba(255, 255, 255, 0.1);
+  }
+}
+
+body {
+  width: 240px;
+  margin: 0;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font:
+    13px/1.4 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    system-ui,
+    sans-serif;
+  color: var(--text);
+  background: var(--surface);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  padding-bottom: 4px;
+}
+
+button {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--control);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--control-hover);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+p {
+  margin: 0;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.status:empty {
+  display: none;
+}

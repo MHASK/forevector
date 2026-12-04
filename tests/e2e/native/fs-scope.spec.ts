@@ -6,7 +6,11 @@ import { join } from 'node:path'
 import { invokeNative, writeNativeFile } from '#tests/helpers/tauri/invoke'
 
 const NAME = 'openpencil-native-test-scope.txt'
-const DISCOVERY = join(homedir(), 'Library', 'Application Support', 'OpenPencil', 'mcp.json')
+// Forevector: the server's folder is the app's own, named for its bundle identifier; an older
+// server's keeps an old name.
+const DISCOVERY_FILES = ['com.touchstage.forevector', 'Tomadora', 'OpenPencil'].map((name) =>
+  join(homedir(), 'Library', 'Application Support', name, 'mcp.json')
+)
 
 describe('desktop file scope', () => {
   // The protected paths below are macOS ones; other platforms are not claimed.
@@ -40,6 +44,7 @@ describe('desktop file scope', () => {
     const refused = [
       join(homedir(), 'Library', 'LaunchAgents', NAME),
       join(homedir(), `.${NAME}`),
+      join(homedir(), '.tomadora', 'mcp.json'),
       join(homedir(), '.openpencil', 'mcp.json')
     ]
     // Only files this test would have created are removed afterwards.
@@ -69,11 +74,13 @@ describe('desktop file scope', () => {
   it('refuses to open the MCP discovery file for writing', async () => {
     // The scope is checked before the file is opened, so a refusal does not depend on the file
     // existing; opening without truncating changes nothing even if the scope let it through.
-    const opened = await invokeNative<number>('plugin:fs|open', {
-      path: DISCOVERY,
-      options: { write: true }
-    }).then((rid) => rid, String)
-    if (typeof opened === 'number') await invokeNative('plugin:resources|close', { rid: opened })
-    assert.match(String(opened), /forbidden|not allowed/i, `${DISCOVERY} opened for writing`)
+    for (const discovery of DISCOVERY_FILES) {
+      const opened = await invokeNative<number>('plugin:fs|open', {
+        path: discovery,
+        options: { write: true }
+      }).then((rid) => rid, String)
+      if (typeof opened === 'number') await invokeNative('plugin:resources|close', { rid: opened })
+      assert.match(String(opened), /forbidden|not allowed/i, `${discovery} opened for writing`)
+    }
   })
 })

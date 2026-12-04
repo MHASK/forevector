@@ -1,3 +1,5 @@
+import { dropUnsent } from '@/app/forevector/comments/discard'
+
 import {
   canPaste,
   copySelection,
@@ -9,6 +11,7 @@ import {
   toggleHidden
 } from './arrange'
 import { viewOnly } from './cloud'
+import { closeComment, commentDraft, openThread } from './comments'
 import { createComponent } from './components'
 import { pickImages } from './image'
 import { toggleChat } from './layout'
@@ -114,7 +117,9 @@ const ZOOM_KEYS: Record<string, () => void> = {
 }
 
 function escape(): void {
-  if (tool.value !== 'SELECT') tool.value = 'SELECT'
+  // An open comment card takes Escape alone; the next one leaves the Comment tool.
+  if (commentDraft.value || openThread.value) dropUnsent(closeComment)
+  else if (tool.value !== 'SELECT') tool.value = 'SELECT'
   else if (selectedBoard.value || selectedNote.value) clearSelection()
   else if (viewMode.value === 'focused') viewMode.value = 'canvas'
 }

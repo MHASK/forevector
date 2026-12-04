@@ -1,0 +1,80 @@
+{
+  "checking": "状況を確認中",
+  "working": "{agent} が作業中",
+  "clashes": {
+    "many": "{count} 個のレイヤーが競合"
+  },
+  "reopened": "再オープン",
+  "layers": {
+    "many": "{count} 個のレイヤー"
+  },
+  "changedAfterApprovalBy": "承認後に変更: {layers}（{by}）",
+  "newChanges": "新しい変更",
+  "newChangesHint": "依頼後に変更: {layers}",
+  "changesAsked": "{name} が変更を依頼",
+  "inReview": "レビュー中",
+  "waitingFor": "{name} の対応待ち",
+  "waitingForReviewers": {
+    "many": "{count} 人のレビュアーの対応待ち"
+  },
+  "waitingForYou": "あなたの対応待ち",
+  "approved": "承認済み",
+  "branchEdits": "あなたのブランチの編集",
+  "deviceOnly": "このデバイスのみ",
+  "deviceOnlyHint": "まだ他の人には見えません",
+  "changesToReview": {
+    "many": "レビュー待ちの変更 {count} 件"
+  },
+  "upToDate": "最新",
+  "reviewsOnPage": {
+    "many": "{count} 件のレビュー"
+  },
+  "pickReview": "レビューを選択",
+  "resolve": "解決",
+  "askAgain": "再依頼",
+  "approve": "承認",
+  "merge": "マージ",
+  "mergeIntoMain": "メインにマージ",
+  "share": "共有",
+  "requestReview": "レビューを依頼",
+  "openReview": "レビュー #{number} を開く",
+  "openInHome": "#{number} をホームのレビューで開く",
+  "tabsLabel": "パネル",
+  "changes": "変更",
+  "reviews": "レビュー",
+  "checks": "チェック",
+  "askedBy": "依頼者",
+  "reviewers": "レビュアー",
+  "frames": "フレーム",
+  "page": "ページ",
+  "status": "状態",
+  "changedAfterApproval": "承認後に変更",
+  "seeChanges": "変更を見る",
+  "toAskAgain": {
+    "many": "再依頼するレビュアー {count} 人"
+  },
+  "moreReviews": {
+    "many": "このページのほかのレビュー {count} 件"
+  },
+  "open": "開く",
+  "notShared": "まだルームと共有されていません",
+  "clashesWithMain": "メインと競合",
+  "sharedWithRoom": "ルームと共有済み",
+  "reviewsOnThisPage": "このページのレビュー",
+  "needsYou": "あなたの対応待ち",
+  "noReviews": "このページにはまだレビューがありません。",
+  "askedByLine": "依頼者 {name} · {age} · {page}",
+  "showChangesSince": "変更の表示範囲",
+  "sinceReviewOpened": "レビュー開始以降",
+  "sinceApproval": "承認以降",
+  "sinceBranchStarted": "ブランチ作成以降",
+  "afterApproval": "承認後",
+  "changedLayers": "変更されたレイヤー",
+  "countsLabel": "追加 {added}、変更 {changed}、削除 {removed}",
+  "added": "追加",
+  "changed": "変更",
+  "removed": "削除",
+  "restore": "元に戻す",
+  "showLayers": "{name} のレイヤーを表示",
+  "noChanges": "ここではまだ何も変わっていません。"
+}

@@ -1,0 +1,62 @@
+{
+  "extName": {
+    "message": "Tomadora Capture",
+    "description": "The extension’s name"
+  },
+  "extDescription": {
+    "message": "Copy a web page, or one part of it, and paste it into Tomadora as layers you can edit. Nothing leaves your computer.",
+    "description": "What the extension does, in the store and the extensions page"
+  },
+  "actionTitle": {
+    "message": "Copy this page for Tomadora",
+    "description": "Tooltip of the toolbar button"
+  },
+  "commandCapturePage": {
+    "message": "Copy the whole page",
+    "description": "Keyboard command"
+  },
+  "commandPickElement": {
+    "message": "Pick a part of the page to copy",
+    "description": "Keyboard command"
+  },
+  "popupCopyPage": {
+    "message": "Copy whole page",
+    "description": "Popup button"
+  },
+  "popupPickElement": {
+    "message": "Pick an element",
+    "description": "Popup button"
+  },
+  "popupHint": {
+    "message": "Then paste it into a Tomadora file.",
+    "description": "Popup hint under the buttons"
+  },
+  "popupPrivacy": {
+    "message": "Nothing leaves your computer.",
+    "description": "Popup privacy line"
+  },
+  "statusCopying": {
+    "message": "Copying…",
+    "description": "Popup status"
+  },
+  "statusCopied": {
+    "message": "Copied. Paste it into a Tomadora file.",
+    "description": "Status after copying"
+  },
+  "statusTooLarge": {
+    "message": "This page is too big to copy (over 15 MB). Pick one part of it instead.",
+    "description": "Status when the page is over the size limit"
+  },
+  "statusRestricted": {
+    "message": "This page can’t be copied. Browser pages and the extension store are off limits.",
+    "description": "Status on a page extensions cannot reach"
+  },
+  "statusFailed": {
+    "message": "Couldn’t copy this page.",
+    "description": "Status when copying failed"
+  },
+  "pickerHint": {
+    "message": "Click a part of the page to copy it. Press Esc to stop.",
+    "description": "Note shown at the top of the page while picking"
+  }
+}

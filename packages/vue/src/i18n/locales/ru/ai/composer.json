@@ -1,0 +1,9 @@
+{
+  "addContext": "Добавить контекст",
+  "addImages": "Добавить изображения",
+  "queueMessage": "Поставить сообщение в очередь",
+  "stopResponse": "Остановить ответ",
+  "cancel": "Отмена",
+  "mentionSuggestions": "Варианты упоминаний",
+  "commandSuggestions": "Варианты команд"
+}

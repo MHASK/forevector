@@ -8,8 +8,13 @@ const { payload } = defineProps<{ payload: DocumentInvitationEmailPayload }>()
 
 const { t, dateTime } = useEmailLocalization()
 const names = { inviter: payload.inviterName ?? t.someone, document: payload.documentName }
-const message =
-  payload.permission === 'edit' ? t.documentInvitationEdit(names) : t.documentInvitationView(names)
+// Forevector: an invitation to comment says so.
+const messages = {
+  edit: t.documentInvitationEdit,
+  comment: t.documentInvitationComment,
+  view: t.documentInvitationView
+}
+const message = messages[payload.permission](names)
 </script>
 
 <template>

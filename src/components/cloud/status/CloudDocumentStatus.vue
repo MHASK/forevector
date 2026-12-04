@@ -24,6 +24,7 @@ const {
   host,
   savedAgo = null,
   viewOnly = false,
+  commentOnly = false,
   atStorageLimit = false,
   canManagePlan = false,
   notLive = false,
@@ -34,6 +35,8 @@ const {
   host: string
   savedAgo?: string | null
   viewOnly?: boolean
+  /** Forevector: view only, with comments, for someone the file is shared with to comment on. */
+  commentOnly?: boolean
   /** View only because the document's owner holds their whole storage allowance. */
   atStorageLimit?: boolean
   /** The server has a billing portal, where a plan with more storage can be chosen. */
@@ -80,6 +83,7 @@ const summary = computed(() => {
   if (viewOnly && atStorageLimit) {
     return { label: m.statusStorageFull, detail: m.statusStorageFullDetail }
   }
+  if (viewOnly && commentOnly) return { label: m.commentOnly, detail: m.statusCommentOnlyDetail }
   if (viewOnly) return { label: m.viewOnly, detail: m.statusViewOnlyDetail }
   const summaries: Record<CloudSyncState, { label: string; detail: string }> = {
     synced: {
@@ -107,6 +111,7 @@ const summary = computed(() => {
       >
         <icon-lucide-unplug v-if="showsNotLive" class="size-3.5" />
         <icon-lucide-hard-drive v-else-if="viewOnly && atStorageLimit" class="size-3.5" />
+        <icon-lucide-message-square v-else-if="viewOnly && commentOnly" class="size-3.5" />
         <icon-lucide-eye v-else-if="viewOnly" class="size-3.5" />
         <icon-lucide-cloud-check v-else-if="state === 'synced'" class="size-3.5" />
         <icon-lucide-loader-circle

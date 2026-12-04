@@ -32,6 +32,21 @@ export const cloudAccountStatusResponseSchema = v.object({
 export const cloudTermsAcceptanceSchema = v.object({ version: v.pipe(v.string(), v.minLength(1)) })
 
 /**
+ * Forevector: how a desktop app's `client_id` for a device code starts, before its connection's
+ * ID. Apps from before the rename start it `openpencil-desktop:`, which servers still accept.
+ */
+export const CLOUD_DESKTOP_CLIENT_PREFIX = 'tomadora-desktop:'
+const LEGACY_DESKTOP_CLIENT_PREFIX = 'openpencil-desktop:'
+
+/** Whether a device code is asked for by a desktop app, as its `client_id` says. */
+export function isCloudDesktopClient(clientId: string): boolean {
+  return (
+    clientId.startsWith(CLOUD_DESKTOP_CLIENT_PREFIX) ||
+    clientId.startsWith(LEGACY_DESKTOP_CLIENT_PREFIX)
+  )
+}
+
+/**
  * The providers a person can sign in with besides a password, which this editor has buttons for,
  * in the order it shows them. Every list of providers in Cloud derives from this one.
  */

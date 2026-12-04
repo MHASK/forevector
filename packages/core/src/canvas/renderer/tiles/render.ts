@@ -1,5 +1,6 @@
 import type { Image as CKImage } from '@open-pencil/canvaskit'
 import type { SceneGraph } from '@open-pencil/scene-graph'
+import { combinedFilterBlurSigma } from '@open-pencil/scene-graph/paints'
 
 import { paintPageBackground } from '#core/canvas/page/background'
 import {
@@ -10,6 +11,7 @@ import {
 } from '#core/canvas/renderer/chunks'
 import { rendererNow } from '#core/canvas/renderer/clock'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
+import { enterTileTextDetail } from '#core/canvas/text/draw/low-detail'
 
 import type { CachedTile } from './cache'
 import type { TileCostModel } from './cost'
@@ -25,7 +27,7 @@ export interface TileRegion {
   bounds: TileWorldBounds
   /** Device pixels the region extends past the tile on every side. */
   margin: number
-  chunks: RenderChunk[]
+  chunks: readonly RenderChunk[]
 }
 
 /**
@@ -61,14 +63,17 @@ export interface RenderedTile {
   snapshotMs: number
 }
 
-function isBoundedAtomicBlurChunk(graph: SceneGraph, chunk: RenderChunk): boolean {
+// Forevector: shared with a tile drawn in parts (`parts.ts`).
+export function isBoundedAtomicBlurChunk(graph: SceneGraph, chunk: RenderChunk): boolean {
   if (chunk.interruptible || chunk.kind !== 'subtree') return false
   const node = graph.getNode(chunk.nodeId)
   return (
     node?.effects.some(
       (effect) =>
         effect.visible && (effect.type === 'LAYER_BLUR' || effect.type === 'FOREGROUND_BLUR')
-    ) === true
+    ) === true ||
+    // Forevector: a blur filter blurs the whole chunk as a layer blur does.
+    (node !== undefined && combinedFilterBlurSigma(node.filters) > 0)
   )
 }
 
@@ -93,6 +98,8 @@ export function renderTile(
   const canvas = surface.getCanvas()
   const previousDetail = renderer.images.detailScale
   renderer.images.detailScale = key.level
+  // Forevector: text too small to read at the tile's detail is drawn without shaping.
+  const leaveTextDetail = enterTileTextDetail(renderer, key.level)
   canvas.save()
   try {
     const origin = { x: -bounds.minX * key.level, y: -bounds.minY * key.level }
@@ -151,6 +158,7 @@ export function renderTile(
   } finally {
     canvas.restore()
     renderer.images.detailScale = previousDetail
+    leaveTextDetail()
     if (margin > 0) surface.dispose()
     else surfacePool.release(surface)
   }
@@ -263,7 +271,7 @@ export function deleteRenderedTile(tile: RenderedTile): void {
   tile.image?.delete()
 }
 
-export function tileChunks(index: RenderChunkIndex, key: TileKey): RenderChunk[] {
+export function tileChunks(index: RenderChunkIndex, key: TileKey): readonly RenderChunk[] {
   return tileRegion(index, key).chunks
 }
 
@@ -314,6 +322,7 @@ export function recordTilePictures(
   // Pictures record at the tile's detail, so their image previews suit its level.
   const previousDetail = renderer.images.detailScale
   renderer.images.detailScale = key.level
+  const leaveTextDetail = enterTileTextDetail(renderer, key.level)
   try {
     for (const chunk of tileChunks(index, key)) {
       if (chunk.kind === 'subtree' && !chunk.interruptible) continue
@@ -325,6 +334,7 @@ export function recordTilePictures(
     }
   } finally {
     renderer.images.detailScale = previousDetail
+    leaveTextDetail()
   }
   return true
 }

@@ -2,6 +2,7 @@
 import { compact } from 'es-toolkit/array'
 import { computed, useId } from 'vue'
 
+import { useSettingsLayoutTheme } from '@/app/forevector/settings/layout'
 import AppButton from '@/components/ui/button/AppButton.vue'
 
 interface ProviderSettingsFieldProps {
@@ -29,12 +30,14 @@ const control = computed(() => ({
 }))
 
 const emit = defineEmits<{ clear: []; blur: [] }>()
+// Forevector: in the Settings window a field is the settings `Field` of Aura (`settings-aura.ts`).
+const layout = useSettingsLayoutTheme().slots
 </script>
 
 <template>
-  <div class="flex flex-col gap-1" @focusout="emit('blur')">
+  <div :class="layout.field" @focusout="emit('blur')">
     <div class="flex items-center justify-between">
-      <label :for="inputID" class="text-xs text-surface">{{ label }}</label>
+      <label :for="inputID" :class="layout.fieldLabel">{{ label }}</label>
       <AppButton
         v-if="clearLabel"
         color="neutral"
@@ -47,10 +50,10 @@ const emit = defineEmits<{ clear: []; blur: [] }>()
       </AppButton>
     </div>
     <slot :control="control" />
-    <p v-if="error" :id="`${inputID}-error`" class="text-xs text-error" role="alert">
+    <p v-if="error" :id="`${inputID}-error`" :class="layout.fieldError" role="alert">
       {{ error }}
     </p>
-    <p v-if="hint" :id="`${inputID}-hint`" class="text-2xs leading-relaxed text-muted">
+    <p v-if="hint" :id="`${inputID}-hint`" :class="layout.fieldHint">
       {{ hint }}
     </p>
     <slot name="hint" />

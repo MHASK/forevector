@@ -1,0 +1,11 @@
+{
+  "reviews": "Revisioni",
+  "searchReviews": "Cerca revisioni",
+  "waitingForYou": "In attesa di te",
+  "youAsked": "Richieste da te",
+  "reopened": "Riaperte",
+  "you": "Tu",
+  "noReviews": "Nessuna revisione ti aspetta e nessuna di quelle che hai richiesto è aperta.",
+  "noMatchingReviews": "Nessuna revisione corrispondente",
+  "fileNotHere": "{name} non è su questo dispositivo, quindi la sua revisione non può aprirsi qui."
+}

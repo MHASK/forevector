@@ -88,7 +88,8 @@ function setExpanded(key: string, open: boolean) {
       @set-item="(_group, name, enabled) => setToolEnabled(name, enabled)"
     />
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <p class="max-w-prose text-2xs leading-relaxed text-muted">
+      <!-- Forevector: a help line, as Aura's (12px on 18px). -->
+      <p class="max-w-prose text-xs leading-4.5 text-muted">
         {{
           target === 'ai'
             ? automation.aiToolsNotice

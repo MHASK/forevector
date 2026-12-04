@@ -32,5 +32,18 @@
   "chooseWhere": "Wähle, wohin die Ebenen gelöschter Status gehen",
   "discardTitle": "Änderungen an den Status verwerfen?",
   "discardDescription": "Die Änderungen hier wurden noch nicht angewendet.",
-  "discard": "Verwerfen"
+  "discard": "Verwerfen",
+  "changedSinceReady": "Seit Freigabe geändert",
+  "approvedBy": "Freigegeben von {name} · {time}",
+  "someone": "Jemand",
+  "reviewChanges": "Änderungen prüfen",
+  "changesSinceReady": "Änderungen an {name} seit der Freigabe",
+  "changedLayers": {
+    "one": "{count} Ebene geändert",
+    "many": "{count} Ebenen geändert"
+  },
+  "noCopyKept": "Bei der Freigabe wurde keine Kopie dieser Ebene behalten, da sie zu groß war. Ihr damaliger Stand kann nicht gezeigt werden.",
+  "nothingChanged": "Seit der Freigabe hat sich darin nichts geändert.",
+  "openBranchReview": "Review des Branches öffnen",
+  "markReadyAgain": "Erneut als bereit markieren"
 }

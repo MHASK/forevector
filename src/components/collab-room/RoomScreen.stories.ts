@@ -26,7 +26,7 @@ const meta = {
     sender: null,
     othersWaiting: [],
     name: 'Teal Fox',
-    link: 'https://app.openpencil.dev/room/abcdefghijklmnopqrstuvwxyz012345',
+    link: 'https://tomadora.com/rooms/abcdefghijklmnopqrstuvwxyz012345',
     desktopLink: null,
     downloadURL: null,
     onLeave: fn(),
@@ -67,7 +67,7 @@ export const Waiting: Story = {}
 export const WaitingInDesktopBrowser: Story = {
   args: {
     desktopLink: 'forevector://join?room=abcdefghijklmnopqrstuvwxyz012345',
-    downloadURL: 'https://github.com/open-pencil/open-pencil/releases/latest'
+    downloadURL: 'https://github.com/MHASK/forevector/releases/latest'
   }
 }
 

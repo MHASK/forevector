@@ -1,9 +1,16 @@
 import { tv, type VariantProps } from 'tailwind-variants'
+import type { InjectionKey } from 'vue'
 
 import type { ComponentUI } from '@/components/ui/types'
 import dialogTheme from '@/theme/dialog/index'
 
 export const dialog = tv(dialogTheme)
+
+/**
+ * Forevector: set inside an alert dialog, whose footer outlines its plain buttons as Aura's
+ * `AlertDialogCancel` does; a dialog's footer leaves them ghost.
+ */
+export const appAlertDialogKey: InjectionKey<boolean> = Symbol('app-alert-dialog')
 
 export type DialogVariants = VariantProps<typeof dialog>
 

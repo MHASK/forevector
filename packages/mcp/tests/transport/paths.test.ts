@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { stat } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 
 import { AUTOMATION_HTTP_PORT } from '@open-pencil/core/constants'
 
@@ -10,6 +10,7 @@ import {
   getSocketDir,
   getSocketPath,
   getDiscoveryPath,
+  getLegacyDiscoveryPaths,
   mcpFilesPort,
   platformHasUnixSockets,
   platformName
@@ -43,21 +44,22 @@ describe('transport/paths', () => {
       delete process.env.OPENPENCIL_MCP_SOCKET
       try {
         const dir = await getSocketDir()
+        // Forevector: the desktop app's own folder, named for its bundle identifier.
         if (process.platform === 'darwin') {
-          expect(dir).toContain('Library/Application Support/OpenPencil')
+          expect(dir).toEndWith('Library/Application Support/com.touchstage.forevector')
         } else if (process.platform === 'win32') {
           const localAppData = process.env.LOCALAPPDATA
           if (localAppData) {
             expect(dir.toLowerCase()).toContain(localAppData.toLowerCase())
           }
-          expect(dir.toLowerCase()).toContain('openpencil')
+          expect(dir.toLowerCase()).toContain('com.touchstage.forevector')
         } else {
           // Linux / other Unix
           const xdg = process.env.XDG_RUNTIME_DIR
           if (xdg) {
             expect(dir).toContain(xdg)
           } else {
-            expect(dir).toContain('.openpencil')
+            expect(dir).toContain('.tomadora')
           }
         }
       } finally {
@@ -196,6 +198,37 @@ describe('transport/paths', () => {
         else process.env.OPENPENCIL_MCP_SOCKET = originalSocket
         if (originalDiscovery == null) delete process.env.OPENPENCIL_MCP_DISCOVERY_PATH
         else process.env.OPENPENCIL_MCP_DISCOVERY_PATH = originalDiscovery
+      }
+    })
+
+    // Forevector: clients still read a file an older server keeps under one of the folder's old names.
+    it('names the files servers from before the renames keep, beside the current one', async () => {
+      const original = {
+        socket: process.env.OPENPENCIL_MCP_SOCKET,
+        discovery: process.env.OPENPENCIL_MCP_DISCOVERY_PATH
+      }
+      delete process.env.OPENPENCIL_MCP_SOCKET
+      delete process.env.OPENPENCIL_MCP_DISCOVERY_PATH
+      try {
+        const current = await getDiscoveryPath(7650)
+        const legacy = getLegacyDiscoveryPaths(7650)
+        // Linux kept the folder's `tomadora` name, so only `openpencil` is older there.
+        expect(legacy.at(-1)).toMatch(/[/\\]\.?openpencil[/\\]mcp-7650\.json$/i)
+        if (process.platform === 'darwin' || process.platform === 'win32') {
+          expect(legacy[0]).toMatch(/[/\\]Tomadora[/\\]mcp-7650\.json$/)
+          expect(legacy).toHaveLength(2)
+        }
+        for (const path of legacy) expect(dirname(dirname(path))).toBe(dirname(dirname(current)))
+        expect(legacy).not.toContain(current)
+        expect(getLegacyDiscoveryPaths(AUTOMATION_HTTP_PORT)[0]).toMatch(/[/\\]mcp\.json$/)
+        // A file the environment names has no older location.
+        process.env.OPENPENCIL_MCP_DISCOVERY_PATH = join(tmpdir(), 'mcp.json')
+        expect(getLegacyDiscoveryPaths()).toEqual([])
+      } finally {
+        if (original.socket == null) delete process.env.OPENPENCIL_MCP_SOCKET
+        else process.env.OPENPENCIL_MCP_SOCKET = original.socket
+        if (original.discovery == null) delete process.env.OPENPENCIL_MCP_DISCOVERY_PATH
+        else process.env.OPENPENCIL_MCP_DISCOVERY_PATH = original.discovery
       }
     })
 

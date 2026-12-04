@@ -5,7 +5,8 @@ import { useRouter } from 'vue-router'
 import IconFolderInput from '~icons/lucide/folder-input'
 import IconLibrary from '~icons/lucide/library'
 
-import type { DocumentSummary, ProjectSummary } from '@open-pencil/cloud/contract'
+import { type DocumentSummary, type ProjectSummary } from '@open-pencil/cloud/contract'
+import { errorMessage } from '@open-pencil/std/errors'
 import { useDocumentWorkspace } from '@open-pencil/vue/document/workspace'
 import { useMessages, useLocale } from '@open-pencil/vue/i18n'
 
@@ -14,6 +15,7 @@ import { listCloudCanvases, trashCloudCanvas } from '@/app/cloud/canvas/document
 import { cloudCanvasPath } from '@/app/cloud/canvas/link'
 import { cloudSyncState } from '@/app/cloud/documents/status'
 import { refreshHomeCloud } from '@/app/cloud/home'
+import { listHomeCloudMembers, type HomeCloudMember } from '@/app/cloud/home-files'
 import { findCloudServer } from '@/app/cloud/servers/store'
 import { cloudAPIClient, cloudConnection } from '@/app/cloud/sessions/connection'
 import { CLOUD_STORAGE_PROVIDER_ID } from '@/app/cloud/sessions/token'
@@ -36,7 +38,21 @@ import {
   setLibraryReach
 } from '@/app/cloud/teams/structure'
 import { openWorkspaceMembers } from '@/app/cloud/workspaces/manage'
+// Forevector: a project's activity, on its page.
+import type { ActivityTarget } from '@/app/forevector/activity/entries'
+import { openActivityTarget } from '@/app/forevector/activity/files'
+import {
+  cloudFileArchive,
+  cloudFileLink,
+  copyName,
+  duplicateCloudCanvas,
+  duplicateStoredDocument,
+  renameCloudCanvas,
+  renameStoredDocument
+} from '@/app/forevector/home/card-actions'
+import { useWorkStore } from '@/app/forevector/work/use'
 import { useDateFormat } from '@/app/i18n/date'
+import { useNotificationMessages } from '@/app/i18n/notifications'
 import {
   sameStorageLocation,
   storageLocationOf,
@@ -49,6 +65,7 @@ import { getLocalCanvasStore, type LocalCanvasMeta } from '@/app/storage/local-s
 import { pendingSyncCount, syncUIState, uploadProgressByCanvas } from '@/app/storage/sync'
 import { createStorageWorkspaceSource } from '@/app/storage/workspace/source'
 import { openStorageDocumentInNewTab } from '@/app/tabs'
+import ProjectActivity from '@/components/forevector/activity/ProjectActivity.vue'
 import FileBrowserTabs from '@/components/forevector/home/FileBrowserTabs.vue'
 import { fileBrowser } from '@/components/forevector/home/ui'
 import DocumentDeleteDialog from '@/components/home/document/DocumentDeleteDialog.vue'
@@ -78,6 +95,7 @@ const t = useMessages('cloud/editor')
 const teams = useMessages('cloud/teams')
 const common = useMessages('common')
 const fileMessages = useMessages('files')
+const activityCopy = useMessages('work/activity')
 const ui = fileBrowser()
 const dates = useDateFormat()
 const online = useOnline()
@@ -193,6 +211,11 @@ const tab = computed(
   () => tabs.value.find((entry) => entry.id === chosenTab.value)?.id ?? tabs.value[0]?.id ?? 'files'
 )
 const note = computed(() => (tabs.value.length ? null : (scoped.value.subtitle ?? null)))
+// Forevector: a project's activity, shown in place of its files while the person asks for it.
+const activityShown = ref(false)
+watch(scopeKey, () => {
+  activityShown.value = false
+})
 const usageLabel = computed(() => {
   const current = usage.value
   if (!current) return null
@@ -263,8 +286,81 @@ const actions = computed(() => [
       Boolean(row.libraryName && row.projectId && row.libraryWorkspaceWide)
   }
 ])
+const members = shallowRef<HomeCloudMember[]>([])
+async function loadMembers(id: string) {
+  members.value = await listHomeCloudMembers(id).catch(() => [])
+}
+watch(
+  () => serverId,
+  (id) => void loadMembers(id),
+  { immediate: true }
+)
+function ownerOf(userId: string | undefined) {
+  return members.value.find((member) => member.id === userId) ?? null
+}
+function copyLink(row: CloudDocumentRow) {
+  const url = cloudFileLink(serverId, row.id, row.kind === 'canvas')
+  if (url) void navigator.clipboard.writeText(url)
+}
+// Forevector: the card menu's Rename, Duplicate, Archive and Open in new tab (card-actions.ts).
+const work = useWorkStore()
+const notifications = useNotificationMessages()
+async function attempt(change: () => Promise<void>) {
+  try {
+    await change()
+  } catch (error) {
+    toast.error(notifications.value.operationFailed({ error: errorMessage(error) }))
+  }
+}
+function storedOf(row: CloudDocumentRow) {
+  return listed.value.find((candidate) => candidate.id === row.id) ?? null
+}
+function rename(row: CloudDocumentRow, name: string) {
+  void attempt(async () => {
+    if (row.kind === 'canvas') {
+      await renameCloudCanvas(serverId, row.id, name)
+      canvasesRevision.value++
+      return
+    }
+    const document = storedOf(row)
+    if (document) await renameStoredDocument(document, location.value, name)
+  })
+}
+function duplicate(row: CloudDocumentRow) {
+  const name = copyName(
+    row.name,
+    fileMessages.value.cardCopyName,
+    rows.value.map((each) => each.name)
+  )
+  void attempt(async () => {
+    if (row.kind === 'canvas') {
+      await duplicateCloudCanvas(serverId, row.id, name)
+      canvasesRevision.value++
+      return
+    }
+    const document = storedOf(row)
+    if (document) await duplicateStoredDocument(document, location.value, name)
+    await files.refresh()
+  })
+}
+function setArchived(row: CloudDocumentRow) {
+  const { ref: file } = cloudFileArchive(work.snapshot.value, serverId, row.id, row.projectId)
+  void attempt(() => work.setArchived([file], !row.archived))
+}
+function openInNewTab(row: CloudDocumentRow) {
+  const document = storedOf(row)
+  // A tab behind this one, as a browser's Open in new tab leaves the page in front.
+  if (document)
+    void openStorageDocumentInNewTab(document, location.value, { activate: false }).catch(
+      () => undefined
+    )
+}
 function act(id: string, row: CloudDocumentRow) {
-  if (id === 'move')
+  if (id === 'copy-link') copyLink(row)
+  else if (id === 'open-in-new-tab') openInNewTab(row)
+  else if (id === 'duplicate') duplicate(row)
+  else if (id === 'archive') setArchived(row)
+  else if (id === 'move')
     openMoveDialog(place.value, {
       documentId: row.id,
       name: row.name,
@@ -301,7 +397,9 @@ const canvasRows = computed<CloudDocumentRow[]>(() =>
       updatedAt: canvas.updatedAt,
       sync: 'synced',
       permission: workspace.role === 'viewer' ? 'view' : 'edit',
-      projectId: canvas.projectId ?? null
+      projectId: canvas.projectId ?? null,
+      // Home's archive holds files, not canvas projects (home/files/sources.ts).
+      archivable: false
     }))
 )
 const fileRows = computed<CloudDocumentRow[]>(() =>
@@ -320,14 +418,23 @@ const fileRows = computed<CloudDocumentRow[]>(() =>
     permission: workspace.role === 'viewer' ? 'view' : 'edit',
     libraryName: document.library?.name,
     projectId: document.projectId ?? null,
-    libraryWorkspaceWide: document.library?.workspaceWide
+    libraryWorkspaceWide: document.library?.workspaceWide,
+    owner: ownerOf(document.createdBy),
+    ...archiveOf(document.id, document.projectId)
   }))
 )
-/** Files and canvases in one list, the newest first. */
+function archiveOf(id: string, projectId: string | null | undefined) {
+  const { archived, archivable } = cloudFileArchive(work.snapshot.value, serverId, id, projectId)
+  return { archived, archivable }
+}
+/**
+ * Files and canvases in one list, the newest first. Forevector: archived files leave it, as Home's
+ * list hides them until "Hiding archived" is switched off, where they unarchive.
+ */
 const rows = computed<CloudDocumentRow[]>(() =>
-  [...fileRows.value, ...canvasRows.value].toSorted((a, b) =>
-    (b.updatedAt ?? '').localeCompare(a.updatedAt ?? '')
-  )
+  [...fileRows.value, ...canvasRows.value]
+    .filter((row) => !row.archived)
+    .toSorted((a, b) => (b.updatedAt ?? '').localeCompare(a.updatedAt ?? ''))
 )
 const state = computed(() => {
   if (files.error.value) return online.value ? 'error' : 'offline'
@@ -399,6 +506,20 @@ function open(row: CloudDocumentRow) {
   void openStorageDocumentInNewTab(document, location.value).catch(() => undefined)
 }
 
+/** Forevector: opens the file an activity row names, where it happened when its tab can say. */
+async function openActivity(fileId: string, target: ActivityTarget | null) {
+  const row = rows.value.find((candidate) => candidate.id === fileId)
+  const document = listed.value.find((candidate) => candidate.id === fileId)
+  if (!row) return
+  if (row.kind === 'canvas' || !document) {
+    open(row)
+    return
+  }
+  // Opening reports its own failure.
+  const store = await openStorageDocumentInNewTab(document, location.value).catch(() => null)
+  if (store && target) await openActivityTarget(store, target)
+}
+
 /** The workspace's files, and the server's workspaces, which may have changed elsewhere too. */
 function refresh() {
   void refreshHomeCloud({ fresh: true })
@@ -418,6 +539,18 @@ function refresh() {
   >
     <template #actions>
       <span v-if="usageLabel" :class="ui.toolNote()">{{ usageLabel }}</span>
+      <!-- Forevector: the project's activity, in place of its files. -->
+      <IconButton
+        v-if="project"
+        :label="activityCopy.activity"
+        :class="ui.tool()"
+        :active="activityShown"
+        toggle
+        data-test-id="home-project-activity"
+        @click="activityShown = !activityShown"
+      >
+        <icon-lucide-activity class="size-4" />
+      </IconButton>
       <IconButton
         v-if="!team"
         :label="t.homeMembers"
@@ -496,13 +629,25 @@ function refresh() {
       </AppButton>
     </div>
   </template>
-  <CloudTeamMembers v-else-if="tab === 'members' && team" :server-id="serverId" :team="team" />
+  <CloudTeamMembers
+    v-else-if="tab === 'members' && team"
+    :server-id="serverId"
+    :team="team"
+    @invite="openRoles(place, { kind: 'team', team })"
+  />
+  <ProjectActivity
+    v-else-if="project && activityShown"
+    :files="rows"
+    :server-id="serverId"
+    @open="openActivity"
+  />
   <CloudWorkspaceView
     v-else
     v-model:view="view"
     :heading="workspace.name"
     :role="roles[workspace.role]"
     :documents="matching"
+    :query="query"
     :state="state"
     :can-create="workspace.role !== 'viewer'"
     :can-delete="workspace.role !== 'viewer'"
@@ -512,6 +657,7 @@ function refresh() {
     @refresh="refresh"
     @new-design="createInHomeScope(location)"
     @action="act"
+    @rename="rename"
     @review-conflicts="reviewConflicts"
   />
   <DocumentDeleteDialog

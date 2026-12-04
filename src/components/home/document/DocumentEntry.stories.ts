@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { ref, type Directive } from 'vue'
 
+import type { CardMenu } from './card-menu'
 import DocumentEntry from './DocumentEntry.vue'
 
 const meta = {
@@ -19,7 +20,8 @@ const meta = {
   view: 'grid' | 'list'
   disabled?: boolean
   previewURL?: string
-  menu?: { actions: string; delete: string }
+  menu?: CardMenu
+  starred?: boolean
 }>
 
 export default meta
@@ -52,5 +54,22 @@ export const WithMenuAndDirective: Story = {
     setup: () => ({ args, deleted: ref(false) }),
     template:
       '<div class="max-w-sm bg-panel p-4 text-surface" :data-deleted="deleted"><DocumentEntry v-mark-loaded v-bind="args" @delete="deleted = true" /></div>'
+  })
+}
+
+/**
+ * Forevector: the reference's menu with Rename, Duplicate and Copy link carried out, the rest
+ * greyed; a rename shows on the frame, and a starred file's star after its name.
+ */
+export const WithRename: Story = {
+  args: {
+    menu: { ...menu, can: ['rename', 'duplicate', 'copy-link'] },
+    starred: true
+  },
+  render: (args) => ({
+    components: { DocumentEntry },
+    setup: () => ({ args, renamed: ref(''), chosen: ref('') }),
+    template:
+      '<div class="max-w-sm bg-panel p-4 text-surface" :data-renamed="renamed" :data-chosen="chosen"><DocumentEntry v-bind="args" @rename="renamed = $event" @select="chosen = $event" /></div>'
   })
 }

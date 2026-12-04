@@ -1,11 +1,11 @@
 ---
 title: MCP Server
-description: Connect Claude Code, Cursor, Windsurf, and other MCP clients to OpenPencil for AI-assisted design inspection and editing.
+description: Connect Claude Code, Cursor, Windsurf, and other MCP clients to Tomadora for AI-assisted design inspection and editing.
 ---
 
 # MCP Server
 
-OpenPencil includes an MCP (Model Context Protocol) server that lets AI coding tools — Claude Code, Cursor, Windsurf, etc. — read and modify designs through the running app.
+Tomadora includes an MCP (Model Context Protocol) server that lets AI coding tools — Claude Code, Cursor, Windsurf, etc. — read and modify designs through the running app.
 
 Two transports: **stdio** for MCP clients, and **Streamable HTTP** for browser extensions and scripts. On macOS and Linux, local clients prefer a private Unix domain socket; Windows and unavailable sockets fall back to localhost TCP.
 
@@ -25,14 +25,14 @@ The server enforces this on every call it sends to the app, including `POST /rpc
 
 ## Pair your agent with the browser editor {#agent-pairing}
 
-On a Cloud server that allows it, a coding agent can design in OpenPencil in your browser with nothing installed and no account:
+On a Cloud server that allows it, a coding agent can design in Tomadora in your browser with nothing installed and no account:
 
-1. Add the server's `/mcp` address to your agent, for example `claude mcp add --transport http openpencil https://cloud.example.com/mcp`.
-2. Sign in from the agent, as with `/mcp` in Claude Code. In the browser, choose **Use without an account**, then **Allow**. OpenPencil opens beside it, paired with the agent.
+1. Add the server's `/mcp` address to your agent, for example `claude mcp add --transport http tomadora https://cloud.example.com/mcp`.
+2. Sign in from the agent, as with `/mcp` in Claude Code. In the browser, choose **Use without an account**, then **Allow**. Tomadora opens beside it, paired with the agent.
 
 This takes a server that accepts [connected apps](/cloud/apps) too, and an agent that registers without a client secret, as command-line agents do. For any other agent, open **Settings → MCP → Agent in this browser** and choose **Connect an agent**: it gives a pairing token three ways, as instructions to paste into the agent, a `claude mcp add` command, and an `mcpServers` entry.
 
-The agent gets the design tools of the [MCP server](#tools) and can list, create, and switch the documents open in that browser; files and settings stay out of its reach. Designs stay on your device: save them, or sign in and use **Save to** to keep them in Cloud. The server carries the agent's calls and keeps no design. Closing OpenPencil pauses the agent until you open it again in that browser; **Disconnect** ends it. Anyone with the token can change what you have open, so treat it as a password.
+The agent gets the design tools of the [MCP server](#tools) and can list, create, and switch the documents open in that browser; files and settings stay out of its reach. Designs stay on your device: save them, or sign in and use **Save to** to keep them in Cloud. The server carries the agent's calls and keeps no design. Closing Tomadora pauses the agent until you open it again in that browser; **Disconnect** ends it. Anyone with the token can change what you have open, so treat it as a password.
 
 ## Browser-native WebMCP (experimental) {#webmcp}
 
@@ -40,49 +40,42 @@ WebMCP is **off by default**. Open **Settings → MCP → WebMCP** and choose **
 
 For local testing, use a Chrome version exposing `document.modelContext`, enable `chrome://flags/#enable-webmcp-testing`, and relaunch the browser. Open a document, enable access in Settings, and connect a WebMCP-capable browser agent or the [Model Context Tool Inspector](https://developer.chrome.com/docs/ai/webmcp). Settings shows browser support and registration status. See the [Chrome WebMCP guide](https://developer.chrome.com/docs/ai/webmcp) for current availability.
 
-In supported browsers, OpenPencil registers the selected reviewed set of tools directly in the workspace. Browser agents can inspect nodes, JSX, variables, components, and design patterns, and edit existing layer properties and variable values without installing or connecting an MCP server.
+In supported browsers, Tomadora registers the selected reviewed set of tools directly in the workspace. Browser agents can inspect nodes, JSX, variables, components, and design patterns, and edit existing layer properties and variable values without installing or connecting an MCP server.
 
 Tools target the document and page active when the call starts. Switching tabs does not redirect an in-flight call. Closing the workspace unregisters the tools. Tool inputs are validated and large inspection results require a narrower query. Oversized editing results are omitted with a committed-edit notice rather than reporting a successful edit as failed.
 
 Edits to geometry, paints, layout, text, and variable bindings/values commit synchronously as individual undoable operations. Failed edits roll back, and undo targets the original document/page even after a page switch. Cancellation prevents an edit from starting; cancellation after commit does not reverse it. Font loading finishes separately without holding a mutation transaction open. Atomic editing currently requires a document with at most 10,000 nodes and variables combined; this shared limit also applies when the same editing tools run through app AI/MCP.
 
-This surface does **not** expose structural creation/deletion, arbitrary JavaScript/JSX execution, image loading, filesystem operations, or credentials. Those tools retain their existing AI/MCP paths. WebMCP is an evolving browser proposal, not universally available; unsupported browsers continue to use OpenPencil normally. The stdio and HTTP integrations below remain independent.
+This surface does **not** expose structural creation/deletion, arbitrary JavaScript/JSX execution, image loading, filesystem operations, or credentials. Those tools retain their existing AI/MCP paths. WebMCP is an evolving browser proposal, not universally available; unsupported browsers continue to use Tomadora normally. The stdio and HTTP integrations below remain independent.
 
-## Install
+## Connect a terminal agent {#connect}
 
-```sh
-npm install -g @open-pencil/mcp
-```
+The desktop app connects coding agents itself. An agent starts Tomadora's own program with `mcp`, which finds the running app and talks to its MCP server, so there is nothing to install and no token to copy, and the connection keeps working after Tomadora restarts.
 
-Or run it without installing: `npx -y @open-pencil/mcp` starts the stdio server. MCP clients that install servers from the [MCP Registry](https://registry.modelcontextprotocol.io) list it as `dev.openpencil/mcp`.
+1. Open Tomadora. On macOS, move it to Applications first: a copy opened from Downloads runs from a temporary folder whose path stops working when the app quits.
+2. Open **Settings → AI → Connect a terminal agent**. It says whether agents reach this window, and **Connect this window** fixes it when they don't.
+3. Copy the command for your agent and run it once in a terminal. Settings writes the exact path of the app on your computer; the examples below use the macOS one.
 
-The package is also listed in the [Glama MCP server directory](https://glama.ai/mcp/servers/open-pencil/open-pencil).
-
-## Stdio (Claude Code, Cursor, etc.)
-
-The stdio server discovers the running OpenPencil app automatically. It prefers the app's Unix domain socket on macOS and Linux and falls back to localhost TCP when needed. Make sure the desktop app is open with a document loaded.
+The program starts no app and reaches only the MCP server on this computer, with the token that opens the MCP tools and nothing else. If Tomadora isn't open, its tools answer that, and the agent asks you to open it. When **Settings → MCP** uses a port other than 7600, the command ends with `--port <port>`; Settings adds it for you.
 
 ### Claude Code
 
-Install the MCP package and register it with Claude Code:
-
 ```sh
-npm install -g @open-pencil/mcp
-claude mcp add --scope user open-pencil -- openpencil-mcp
+claude mcp add --scope user tomadora -- /Applications/Tomadora.app/Contents/MacOS/Tomadora mcp
 ```
 
-Check the connection:
+`--scope user` adds Tomadora for all your projects. Check the connection:
 
 ```sh
 claude mcp list
 ```
 
-Claude Code asks before using each MCP tool unless you allow the server's tools. To auto-approve OpenPencil tools only, add this to `~/.claude/settings.json`:
+Claude Code asks before using each MCP tool unless you allow the server's tools. To auto-approve Tomadora tools only, add this to `~/.claude/settings.json`:
 
 ```json
 {
   "permissions": {
-    "allow": ["mcp__open-pencil__*"]
+    "allow": ["mcp__tomadora__*"]
   }
 }
 ```
@@ -92,32 +85,63 @@ This is narrower than `--permission-mode bypassPermissions`, which skips prompts
 Example prompt:
 
 ```text
-Use the open-pencil MCP server to inspect the current page and create a small hero section on the canvas.
+Use the tomadora MCP server to inspect the current page and create a small hero section on the canvas.
+```
+
+### Codex
+
+```sh
+codex mcp add tomadora -- /Applications/Tomadora.app/Contents/MacOS/Tomadora mcp
+```
+
+Codex asks before each tool that changes the document. `codex exec` cannot ask, so it refuses those tools unless you approve them for the run:
+
+```sh
+codex exec -c 'mcp_servers.tomadora.default_tools_approval_mode="approve"' "Draw a red square in Tomadora"
+```
+
+To approve them for every run, add the setting under the server in `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.tomadora]
+command = "/Applications/Tomadora.app/Contents/MacOS/Tomadora"
+args = ["mcp"]
+default_tools_approval_mode = "approve"
+```
+
+To reach the app's HTTP server instead, as **Settings → MCP → Agent in this browser** gives it, pass the token through the environment, since Codex reads a bearer token only from there:
+
+```sh
+export TOMADORA_MCP_TOKEN=<token>
+codex mcp add tomadora --url http://127.0.0.1:7600/mcp --bearer-token-env-var TOMADORA_MCP_TOKEN
 ```
 
 ### Other MCP clients
 
-Add to your MCP config (for example `.cursor/mcp.json`):
+Add this to the client's MCP settings (for example `.cursor/mcp.json`):
 
 ```json
 {
   "mcpServers": {
-    "open-pencil": {
-      "command": "openpencil-mcp"
+    "tomadora": {
+      "command": "/Applications/Tomadora.app/Contents/MacOS/Tomadora",
+      "args": ["mcp"]
     }
   }
 }
 ```
 
-Or run from source without installing:
+### From source
+
+Working on Tomadora itself, run the stdio server from the repository instead:
 
 ::: code-group
 ```json [Bun]
 {
   "mcpServers": {
-    "open-pencil": {
+    "tomadora": {
       "command": "bun",
-      "args": ["/path/to/open-pencil/packages/mcp/src/stdio.ts"]
+      "args": ["/path/to/tomadora/packages/mcp/src/stdio.ts"]
     }
   }
 }
@@ -126,9 +150,9 @@ Or run from source without installing:
 ```json [Node.js]
 {
   "mcpServers": {
-    "open-pencil": {
+    "tomadora": {
       "command": "npx",
-      "args": ["tsx", "/path/to/open-pencil/packages/mcp/src/stdio.ts"]
+      "args": ["tsx", "/path/to/tomadora/packages/mcp/src/stdio.ts"]
     }
   }
 }
@@ -137,13 +161,7 @@ Or run from source without installing:
 
 ## HTTP
 
-For browser extensions, scripts, CI, or any HTTP client:
-
-```sh
-openpencil-mcp-http
-```
-
-Or from source: `bun packages/mcp/src/index.ts` / `npx tsx packages/mcp/src/index.ts`
+For browser extensions, scripts, CI, or any HTTP client, the desktop app's server answers at `http://127.0.0.1:7600`. To start one yourself from the repository: `bun packages/mcp/src/index.ts` / `npx tsx packages/mcp/src/index.ts`
 
 Security defaults:
 
@@ -177,25 +195,15 @@ Endpoints are available over both active transports:
 7. **Save** — `save_document` to write back to `.fig` for a design, `.jam` for a board, or `.deck` for slides
 8. **Close** — `close_document` to close an open document tab. With unsaved changes it fails unless `unsaved` is `"save"` or `"discard"`; it never prompts in the app.
 
-`undo` and `redo` step back through the agent's own changes, and `activate_document` brings a tab to the front when the user should see it.
+`undo` and `redo` step back through the agent's own changes, and `activate_document` makes a document, and a page of it when named, the one the session works on. Nothing an agent does moves the user's own tab, page, selection, or view: `switch_page`, `set_selection`, `set_viewport`, and `zoom_to_fit` move the agent's, which the user sees as its presence and follows if they choose.
 
 Each MCP session shows in the app as an agent with a callsign, like the built-in chat: its cursor and outline sit on the layers each tool reads or changes, it rests after a quiet spell and leaves when the session ends, and people can follow it from their avatar. Collaborators in a shared room see it too.
 
 Most tools accept optional `document_id` and `page_id` fields. Pass them explicitly for agent workflows. A call that names no document works on the one the session last worked on: the active tab at its first call that works on a document, then whichever document it last named, opened, created, or activated, so another tab coming to the front does not move it. `list_documents` does not choose one. Once that document closes, such calls fail until one names a document. An app chat's agent works on the chat's document unless a call names another. `create_page` only creates a page; call `switch_page` separately when the workflow should change the active page.
 
-## AI Agent Skill
-
-Teach your AI coding agent to use OpenPencil tools:
-
-```sh
-npx skills add open-pencil/open-pencil
-```
-
-Works with Claude Code, Cursor, Windsurf, Codex, and any agent that supports [skills](https://skills.sh). The skill covers the CLI, MCP tools, JSX rendering, eval, and the running app's automation bridge.
-
 ## Tools
 
-OpenPencil currently registers 100+ shared design tools, plus MCP-only document and prompt operations when applicable.
+Tomadora currently registers 100+ shared design tools, plus MCP-only document and prompt operations when applicable.
 
 ### Document
 
@@ -207,7 +215,7 @@ OpenPencil currently registers 100+ shared design tools, plus MCP-only document 
 | `create_document`       | Create a new empty design, board, or slide deck: `kind`, or else the kind `path` saves as            |
 | `list_documents`        | List open app documents/tabs and their pages                                                         |
 | `list_recent_documents` | List recently opened files inside the MCP root, newest first, up to the app's recent files limit     |
-| `activate_document`     | Bring a document tab to the front, optionally on a given page                                        |
+| `activate_document`     | Work on a document, optionally on a given page; the user's own tab and page stay put                 |
 
 ### History
 
@@ -235,7 +243,7 @@ Settings tools never expose credentials, AI models, MCP connections, storage, or
 | `get_page_tree`        | Get the full node tree of the current page                                                                                                                       |
 | `get_current_page`     | Get the current page name and ID                                                                                                                                 |
 | `get_node`             | Get detailed properties of a node by ID                                                                                                                          |
-| `find_nodes`           | Find nodes by name pattern and/or type                                                                                                                           |
+| `find_nodes`           | Find nodes by name pattern, text content and/or type                                                                                                             |
 | `list_components`      | List all components in the document                                                                                                                              |
 | `list_pages`           | List all pages                                                                                                                                                   |
 | `list_variables`       | List design variables, optionally by name or type                                                                                                                |
@@ -261,6 +269,8 @@ Settings tools never expose credentials, AI models, MCP connections, storage, or
 | `set_behaviour`         | Make a component behave as a Reka UI control, by its property and slot names; `null` removes it |
 | `get_behaviour`         | Read a component's behaviour and what it still misses; without an ID, list every kind           |
 | `convert_to_components` | Convert an existing node into a component in-place                                              |
+| `swap_instance`         | Swap instances to another component, keeping overrides on layers whose names match              |
+| `reset_overrides`       | Reset an instance's changes, a layer's, or one property's, as the instance menu does            |
 
 ### Modify
 
@@ -338,6 +348,13 @@ Settings tools never expose credentials, AI models, MCP connections, storage, or
 | `create_collection`  | Create a new variable collection                                                 |
 | `delete_collection`  | Delete a variable collection                                                     |
 
+### Styles
+
+| Tool          | Description                                                                          |
+| ------------- | ------------------------------------------------------------------------------------ |
+| `list_styles` | List the document's text, paint, effect, and grid styles, by type or part of a name  |
+| `apply_style` | Put layers on a style by id or name, as picking it in the panel does, or take it off |
+
 ### Analyze
 
 | Tool                 | Description                                                                |
@@ -360,12 +377,13 @@ Settings tools never expose credentials, AI models, MCP connections, storage, or
 
 ### Comments
 
-| Tool               | Description                                                                                                        |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| `list_comments`    | Read the comments left on the canvas, open ones unless asked for resolved too, with their layer, page, and replies |
-| `add_comment`      | Pin a comment on a layer or at a point of a page, in Markdown                                                      |
-| `reply_to_comment` | Answer a thread, which reopens it if it was resolved                                                               |
-| `resolve_comment`  | Resolve a thread once its feedback is addressed, or reopen it                                                      |
+| Tool                | Description                                                                                                            |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `list_comments`     | Read the comments left on the canvas, open ones unless asked for resolved too, with their layer, page, and replies     |
+| `get_comment_image` | See an image attached to a comment or reply, such as a screenshot left with feedback, by its hash from `list_comments` |
+| `add_comment`       | Pin a comment on a layer or at a point of a page, in Markdown                                                          |
+| `reply_to_comment`  | Answer a thread, which reopens it if it was resolved                                                                   |
+| `resolve_comment`   | Resolve a thread once its feedback is addressed, or reopen it                                                          |
 
 ### Specs
 
@@ -396,6 +414,15 @@ These are listed while a deck is open: `list_documents` reports each document's 
 | `move_slides`    | Move slides after another, to the start, or into a section of their own                                            |
 | `set_slides`     | Set speaker notes, skipping, and the transition, whose duration and easing may follow variables                    |
 | `set_animations` | Animate layers as steps of their slide's build, or stop animating them                                             |
+
+### Prototype
+
+These are listed while a design file is open.
+
+| Tool            | Description                                                                                                           |
+| --------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `get_prototype` | Read a layer's interactions, flow start, scrolling and overlay settings, or the page's flows and prototype device     |
+| `set_prototype` | Set a layer's interactions (trigger, actions, destinations, transitions), flow start, scrolling, and overlay settings |
 
 ### Navigation
 

@@ -31,6 +31,11 @@ export interface EditorRestrictions {
    * and copied from, not changed.
    */
   readOnly: boolean
+  /**
+   * Forevector: a read-only document that may still be commented on, as for someone a file is
+   * shared with to comment: it keeps the Comment tool beside Move and Hand.
+   */
+  comments?: boolean
   /** The only tools the host offers, or null to leave the profile's tools as they are. */
   tools: ReadonlySet<Tool> | null
   /** How much of a path vector edit mode may change. */

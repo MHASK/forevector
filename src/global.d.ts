@@ -21,6 +21,8 @@ declare global {
 
   interface Window {
     openPencil?: OpenPencilWindowAPI
+    /** Forevector: the same object as `openPencil`, under the product's name. */
+    tomadora?: OpenPencilWindowAPI
     showOpenFilePicker?(options?: FilePickerOptions): Promise<FileSystemFileHandle[]>
     showSaveFilePicker?(options?: FilePickerOptions): Promise<FileSystemFileHandle>
     mockWindowOpen?(url: string): void

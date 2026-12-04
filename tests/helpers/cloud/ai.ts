@@ -1,6 +1,10 @@
 import { createHash } from 'node:crypto'
 
-import { CLOUD_SERVICES_CONTRACT_VERSION, CLOUD_SERVICES_TOKEN_AUDIENCE } from '#cloud/contract'
+import {
+  CLOUD_BILLING_CONTRACT_VERSION,
+  CLOUD_SERVICES_CONTRACT_VERSION,
+  CLOUD_SERVICES_TOKEN_AUDIENCE
+} from '#cloud/contract'
 import {
   createServicesApp,
   createServicesDatabase,
@@ -139,10 +143,15 @@ export async function routeCloudAI(page: Page, appOrigin: string, options: Cloud
   const discovery = {
     ...cloudDiscoveryFixture(CLOUD),
     services: { endpoint: AI, contractVersion: CLOUD_SERVICES_CONTRACT_VERSION },
-    ...(options.billingURL ? { billing: { portalURL: options.billingURL } } : {})
+    ...(options.billingURL
+      ? {
+          billing: { endpoint: options.billingURL, contractVersion: CLOUD_BILLING_CONTRACT_VERSION }
+        }
+      : {})
   }
   const cloud: Record<string, () => unknown | Promise<unknown>> = {
-    'GET /.well-known/openpencil': () => discovery,
+    // Forevector: the client asks the new discovery path first.
+    'GET /.well-known/tomadora': () => discovery,
     'GET /api/account/status': () => ({
       user: { userId: ACCOUNT.id, email: ACCOUNT.email, name: ACCOUNT.name },
       state: 'active'
@@ -160,6 +169,17 @@ export async function routeCloudAI(page: Page, appOrigin: string, options: Cloud
       ]
     }),
     [`GET /api/workspaces/${WORKSPACE_ID}/documents`]: () => ({ documents: [] }),
+    // Forevector: what Home, sharing and the account ask a signed-in server for besides AI.
+    'PUT /api/account/locale': () => ({}),
+    'GET /api/shared-documents': () => ({ documents: [] }),
+    [`GET /api/workspaces/${WORKSPACE_ID}/members`]: () => ({ members: [], invitations: [] }),
+    [`GET /api/workspaces/${WORKSPACE_ID}/teams`]: () => ({
+      teams: [],
+      projects: [],
+      canCreateTeams: true,
+      canManageWorkspace: false
+    }),
+    [`GET /api/workspaces/${WORKSPACE_ID}/starred`]: () => ({ items: [] }),
     [`GET /api/workspaces/${WORKSPACE_ID}/entitlements`]: () => ({
       entitlements: {
         features: {
@@ -184,6 +204,8 @@ export async function routeCloudAI(page: Page, appOrigin: string, options: Cloud
       const expiresAt = new Date(Date.now() + 10 * 60_000)
       const token = await new SignJWT({
         workspaceId: WORKSPACE_ID,
+        // Ada owns Studio, so its requests spend her credits.
+        accountId: ACCOUNT.id,
         monthlyCreditAllowance: options.allowance
       })
         .setProtectedHeader({ alg: 'ES256', kid: 'cloud' })

@@ -31,5 +31,17 @@
   "chooseWhere": "请选择已删除状态中的图层移至何处",
   "discardTitle": "放弃对状态的更改？",
   "discardDescription": "此处的更改尚未应用。",
-  "discard": "放弃"
+  "discard": "放弃",
+  "changedSinceReady": "批准后已更改",
+  "approvedBy": "{name} 批准 · {time}",
+  "someone": "某人",
+  "reviewChanges": "查看更改",
+  "changesSinceReady": "{name} 自批准以来的更改",
+  "changedLayers": {
+    "many": "{count} 个图层已更改"
+  },
+  "noCopyKept": "批准时这个图层太大，未保留副本，因此无法显示它当时的样子。",
+  "nothingChanged": "批准以来，里面没有任何更改。",
+  "openBranchReview": "打开分支审阅",
+  "markReadyAgain": "再次标记为可交付开发"
 }

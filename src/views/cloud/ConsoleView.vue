@@ -24,6 +24,7 @@ import ProfileSection from '@/components/cloud-portal/sections/ProfileSection.vu
 import SecuritySection from '@/components/cloud-portal/sections/SecuritySection.vue'
 import SessionsSection from '@/components/cloud-portal/sections/SessionsSection.vue'
 import type { PortalSection } from '@/components/cloud-portal/types'
+import { FOREVECTOR_BILLING } from '@/constants'
 
 const ACCOUNT_SECTIONS = [
   'profile',
@@ -89,8 +90,8 @@ const sections = computed<PortalSection[]>(() => {
       label: value.profile,
       group: value.sectionAccount
     },
-    // Only a server that sells plans has one to show.
-    ...(portal.discovery.billing
+    // Only a server that sells plans has one to show. Forevector: and only with billing on.
+    ...(FOREVECTOR_BILLING && portal.discovery.billing
       ? [
           {
             id: 'plan',

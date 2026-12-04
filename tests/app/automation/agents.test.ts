@@ -6,13 +6,17 @@ import { expectDefined } from '@open-pencil/test-support/assert'
 import {
   MCP_AGENT_GONE_MS,
   MCP_AGENT_IDLE_MS,
+  SESSION_GRACE_MS,
   agentFinished,
+  agentHandleOf,
   agentSessionOpened,
   agentStarted,
   endAgentSession,
   noteToolCall,
   readAgentSession,
   restAgents,
+  sessionDisconnected,
+  sessionReconnected,
   subagentFinished,
   touchedNodeIds,
   withSubagent,
@@ -21,7 +25,10 @@ import {
   subagentAgent
 } from '@/app/automation/agents'
 import { createEditorStore, type EditorStore } from '@/app/editor/session'
+import { claimFrames, claimHolders } from '@/app/forevector/teammates/claims'
 import { presenceOf } from '@/app/presence/registry'
+import { appPreferences } from '@/app/settings/preferences/store'
+
 const claude: AgentSession = { session: 'session-1', kind: 'mcp', client: 'claude-code' }
 const pi: AgentSession = { session: 'session-pi', kind: 'harness', client: 'pi' }
 
@@ -125,6 +132,77 @@ describe('MCP sessions as agents', () => {
     expect(readAgentSession({ session: '', kind: 'mcp' })).toBeNull()
     expect(readAgentSession({ session: 'a', kind: 'chat' })).toBeNull()
     expect(readAgentSession(undefined)).toBeNull()
+  })
+})
+
+describe('a session whose connection drops', () => {
+  const restarted: AgentSession = { session: 'session-2', kind: 'mcp', client: 'claude-code' }
+  const codex: AgentSession = { session: 'session-codex', kind: 'mcp', client: 'codex' }
+
+  afterEach(() => {
+    endAgentSession(restarted.session)
+    endAgentSession(codex.session)
+  })
+
+  function holding(): string {
+    const frame = store.graph.createNode('FRAME', pageId(), { width: 200, height: 200 })
+    agentStarted(store, claude, pageId())
+    claimFrames(store, expectDefined(agentHandleOf(store, claude), 'agent'), [frame.id])
+    return frame.id
+  }
+
+  test('keeps its agent, frames and all, for its grace, then the agent leaves', () => {
+    const frame = holding()
+    sessionDisconnected(claude.session)
+    jest.advanceTimersByTime(SESSION_GRACE_MS - 1)
+    expect(agents()[0]?.claims?.map((claim) => claim.id)).toEqual([frame])
+    jest.advanceTimersByTime(1)
+    expect(agents()).toEqual([])
+    expect(claimHolders(store)).toEqual([])
+  })
+
+  test('calling again within its grace keeps the agent as it was', () => {
+    agentStarted(store, claude, pageId())
+    const id = agents()[0]?.id
+    sessionDisconnected(claude.session)
+    jest.advanceTimersByTime(SESSION_GRACE_MS / 2)
+    agentStarted(store, claude, pageId())
+    jest.advanceTimersByTime(SESSION_GRACE_MS)
+    expect(agents().map((agent) => agent.id)).toEqual([id])
+
+    sessionDisconnected(claude.session)
+    sessionReconnected(claude.session)
+    jest.advanceTimersByTime(SESSION_GRACE_MS)
+    expect(agents().map((agent) => agent.id)).toEqual([id])
+  })
+
+  test('the session ending lets go of its frames at once, grace or not', () => {
+    holding()
+    sessionDisconnected(claude.session)
+    endAgentSession(claude.session)
+    expect(agents()).toEqual([])
+    expect(claimHolders(store)).toEqual([])
+  })
+
+  test('a new session of the same program takes the waiting agent over; another program’s does not', () => {
+    const frame = holding()
+    const id = agents()[0]?.id
+    sessionDisconnected(claude.session)
+    agentStarted(store, codex, pageId())
+    expect(agents()).toHaveLength(2)
+
+    agentStarted(store, restarted, pageId())
+    expect(agents()).toHaveLength(2)
+    expect(
+      agents()
+        .find((agent) => agent.id === id)
+        ?.claims?.map((c) => c.id)
+    ).toEqual([frame])
+    jest.advanceTimersByTime(SESSION_GRACE_MS)
+    expect(agents()).toHaveLength(2)
+    // The old session's goodbye no longer reaches the agent the new one carries on.
+    endAgentSession(claude.session)
+    expect(agents().map((agent) => agent.id)).toContain(id)
   })
 })
 
@@ -296,15 +374,21 @@ describe("a coding agent's subagents", () => {
   })
 
   test('the view moves on to another agent at work when the followed subagent finishes', () => {
-    reported('toolu_a1', 'subagent-a')
-    reported('toolu_b1', 'subagent-b')
-    const followed = work('toolu_a1')
-    const other = work('toolu_b1')
-    expect(presenceOf(store).following.value).toEqual({ kind: 'agent', agentId: followed.id })
+    // Forevector: following agents as they work is the person's to turn on.
+    appPreferences.value.chat.followAgents = true
+    try {
+      reported('toolu_a1', 'subagent-a')
+      reported('toolu_b1', 'subagent-b')
+      const followed = work('toolu_a1')
+      const other = work('toolu_b1')
+      expect(presenceOf(store).following.value).toEqual({ kind: 'agent', agentId: followed.id })
 
-    subagentFinished(CHAT, 'subagent-a')
+      subagentFinished(CHAT, 'subagent-a')
 
-    expect(presenceOf(store).following.value).toEqual({ kind: 'agent', agentId: other.id })
+      expect(presenceOf(store).following.value).toEqual({ kind: 'agent', agentId: other.id })
+    } finally {
+      appPreferences.value.chat.followAgents = false
+    }
   })
 
   test('a call that runs before its update arrives belongs to the chat’s own agent', () => {

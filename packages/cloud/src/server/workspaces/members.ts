@@ -510,7 +510,8 @@ export function createWorkspaceMemberService(
         kind: 'workspace',
         workspaceName: invitation.workspaceName,
         role: invitation.role,
-        inviterName: inviter?.name ?? 'An OpenPencil user',
+        // Forevector: the product's name.
+        inviterName: inviter?.name ?? 'A Tomadora user',
         expiresAt: dateString(invitation.expiresAt) ?? '',
         recipientHint: recipientHint(invitation.emailNormalized)
       }

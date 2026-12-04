@@ -1,13 +1,13 @@
 /**
  * The open file's local styles grouped as Figma UI3 lists them in the right panel with nothing
  * selected: by kind (Text, Color, Effect, Layout guide styles), then by the folder their names
- * give them ("Brand/Primary" sits in "Brand"), each style with what its row shows.
+ * give them ("Brand/Primary" sits in "Brand"), each style with what its row shows. Styles keep the
+ * order the list gives them, which dragging a row changes.
  */
 import { groupBy } from 'es-toolkit'
 
 import type { SceneNode, SharedStyleKind, TextLength } from '@open-pencil/scene-graph'
 import { colorToCSS } from '@open-pencil/scene-graph/color'
-import { getSharedStyles } from '@open-pencil/scene-graph/shared-styles'
 import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
 
 import { useEditorStore } from '@/app/editor/active-store'
@@ -23,6 +23,10 @@ export type ListedStyleKind = (typeof LISTED_STYLE_KINDS)[number]
 
 export interface LocalStyleRow {
   id: string
+  /** Its full name, folders first. */
+  name: string
+  /** The folders before its name ("Brand" for "Brand/Primary"), empty at the top. */
+  folder: string
   /** The name after its folder. */
   leaf: string
   /** A color style's first visible paint as CSS. */
@@ -42,11 +46,20 @@ function length(value: TextLength | null): string {
   return value.unit === 'PERCENT' ? `${Math.round(value.value)}%` : String(Math.round(value.value))
 }
 
-function swatchOf(node: SceneNode | undefined): string | null {
+/** A color style's first visible paint as CSS, or a gradient's first stop. */
+export function styleSwatch(node: SceneNode | undefined): string | null {
   const paint = node?.fills.find((fill) => fill.visible)
   if (!paint) return null
   const color = paint.type === 'SOLID' ? paint.color : (paint.gradientStops?.[0]?.color ?? null)
   return color ? colorToCSS({ ...color, a: color.a * paint.opacity }) : null
+}
+
+/** A style name's folders and the name after them. */
+export function splitStyleName(name: string): { folder: string; leaf: string } {
+  const cut = name.lastIndexOf('/')
+  return cut > 0
+    ? { folder: name.slice(0, cut).trim(), leaf: name.slice(cut + 1).trim() }
+    : { folder: '', leaf: name.trim() }
 }
 
 /** The active document's local styles, kinds without any left out. */
@@ -55,22 +68,21 @@ export function useLocalStyles() {
   return useSceneComputed<LocalStyleGroup[]>(() => {
     void store.state.sceneVersion
     return LISTED_STYLE_KINDS.map((kind) => {
-      const entries = getSharedStyles(store.graph, kind).map((style) => {
+      const entries = store.listSharedStyles(kind).map((style): LocalStyleRow => {
         const node = store.graph.getNode(style.nodeId)
-        const cut = style.name.lastIndexOf('/')
-        const row: LocalStyleRow = {
+        return {
           id: style.id,
-          leaf: (cut > 0 ? style.name.slice(cut + 1) : style.name).trim(),
-          swatch: kind === 'fill' ? swatchOf(node) : null,
+          name: style.name,
+          ...splitStyleName(style.name),
+          swatch: kind === 'fill' ? styleSwatch(node) : null,
           metrics:
             kind === 'text' && node
               ? `${Math.round(node.fontSize)}/${length(node.lineHeight)}`
               : null
         }
-        return { folder: cut > 0 ? style.name.slice(0, cut).trim() : '', row }
       })
       const folders = Object.entries(groupBy(entries, (entry) => entry.folder)).map(
-        ([name, rows]) => ({ name, rows: rows.map((entry) => entry.row) })
+        ([name, rows]) => ({ name, rows })
       )
       return { kind, folders }
     }).filter((group) => group.folders.length > 0)

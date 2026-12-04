@@ -28,6 +28,8 @@ import {
 import type { TextRenderer } from '#core/canvas/text/renderer'
 import { DEFAULT_FONT_FAMILY, DEFAULT_FONT_SIZE } from '#core/constants'
 import { autoWidthWrapWidth } from '#core/layout/text-measurement'
+// Forevector: blank lines keep the paragraph's line height (`#core/text/blank-lines`).
+import { keepBlankLineHeights } from '#core/text/blank-lines'
 import { shownTextSlice } from '#core/text/case'
 import { ELLIPSIS } from '#core/text/ellipsis'
 import { makeParagraphBuilder } from '#core/text/font/collection'
@@ -261,7 +263,9 @@ function addParagraphText(
   start: number,
   end: number
 ): void {
-  builder.addText(laidOutText(shownTextSlice(node, start, end)))
+  builder.addText(
+    laidOutText(keepBlankLineHeights(node.text, start, shownTextSlice(node, start, end)))
+  )
 }
 
 function addStyledRuns(

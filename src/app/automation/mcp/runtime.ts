@@ -1,9 +1,11 @@
+import { promiseTimeout } from '@vueuse/core'
 import { reactive } from 'vue'
 
 import { toError } from '@open-pencil/std/errors'
 
 import { connectAutomation } from '@/app/automation/bridge/server'
 import type { EditorStore } from '@/app/editor/active-store'
+import { editorLink } from '@/app/forevector/automation/editor-link'
 import { isTauri } from '@/app/tauri/env'
 
 import { mcpFailure, type MCPFailure } from './failure'
@@ -29,6 +31,11 @@ export interface MCPRuntimeState {
   failure: MCPFailure | null
   checking: boolean
   externallyManaged: boolean
+  /**
+   * Forevector: whether an editor is registered with the server, as its health last said. A server
+   * runs without one, and then agents reach no document.
+   */
+  editorConnected: boolean
 }
 
 export type MCPRuntimeResult = { ok: true } | { ok: false; error: Error }
@@ -42,7 +49,15 @@ export interface MCPRuntimeDependencies {
   /** Diagnostics for the most recent spawn/health attempt. */
   getStartupFailure: () => MCPFailure | null
   getHealthFailure: () => MCPFailure | null
+  /**
+   * Forevector: how long a started server gives the editor to register before Settings says it did
+   * not, as health checks so many times, so far apart; tests shorten it.
+   */
+  registrationWait?: { attempts: number; delayMs: number }
 }
+
+/** Forevector: the editor registers within moments of its server answering. */
+const REGISTRATION_WAIT = { attempts: 20, delayMs: 250 }
 
 /**
  * Turn a failed startup into the reason the user can act on. The spawn layer
@@ -79,7 +94,8 @@ export function createMCPRuntimeService(dependencies: MCPRuntimeDependencies) {
     agentSessionEvents: false,
     failure: null,
     checking: false,
-    externallyManaged: false
+    externallyManaged: false,
+    editorConnected: false
   })
 
   let server: AutomationServerHandle | null = null
@@ -101,11 +117,29 @@ export function createMCPRuntimeService(dependencies: MCPRuntimeDependencies) {
     state.agentSessionEvents = health.agentSessionEvents ?? false
     dependencies.setToolDescriptors(health.tools ?? [])
     state.status = 'running'
-    state.failure = null
+    // Forevector: a server that still waits for its editor keeps saying so until one registers.
+    state.editorConnected = health.status === 'ok'
+    if (state.editorConnected || state.failure?.code !== 'editor-not-connected')
+      state.failure = null
   }
 
-  async function refreshOperation(): Promise<MCPRuntimeResult> {
-    state.checking = true
+  /**
+   * Forevector: after the editor connected to a server that had no editor yet, waits for it to
+   * register; the health it registered by, or null when it never did.
+   */
+  async function waitForEditor(authToken: string | null): Promise<AutomationHealth | null> {
+    const { attempts, delayMs } = dependencies.registrationWait ?? REGISTRATION_WAIT
+    for (let attempt = 0; attempt < attempts; attempt++) {
+      await promiseTimeout(delayMs)
+      const health = await dependencies.readHealth(authToken)
+      if (health?.status === 'ok') return health
+    }
+    return null
+  }
+
+  /** Forevector: a `quiet` check, as an open page repeats it, leaves the Restart button alone. */
+  async function refreshOperation(quiet = false): Promise<MCPRuntimeResult> {
+    if (!quiet) state.checking = true
     try {
       const health = await dependencies.readHealth(server?.authToken)
       if (health) {
@@ -114,16 +148,18 @@ export function createMCPRuntimeService(dependencies: MCPRuntimeDependencies) {
       }
       state.version = null
       state.agentSessionEvents = false
+      state.editorConnected = false
       dependencies.setToolDescriptors([])
       if (state.status !== 'error') state.status = 'stopped'
       return { ok: true }
     } catch (error) {
       const runtimeError = toError(error)
       state.status = 'error'
+      state.editorConnected = false
       state.failure = mcpFailure('unreachable', runtimeError.message)
       return { ok: false, error: runtimeError }
     } finally {
-      state.checking = false
+      if (!quiet) state.checking = false
     }
   }
 
@@ -140,7 +176,11 @@ export function createMCPRuntimeService(dependencies: MCPRuntimeDependencies) {
     }
   }
 
-  async function startOperation(): Promise<MCPRuntimeResult> {
+  /**
+   * Forevector: a restart (`confirmEditor`) is done once this editor registered with the new
+   * server; the app's first start does not hold the launch's file opens back for it.
+   */
+  async function startOperation(confirmEditor = false): Promise<MCPRuntimeResult> {
     state.status = 'starting'
     state.failure = null
     state.externallyManaged = false
@@ -155,6 +195,17 @@ export function createMCPRuntimeService(dependencies: MCPRuntimeDependencies) {
           disconnectAutomation = dependencies.connect(activeStore, server?.authToken ?? null)
         }
         applyHealth(health)
+        // Forevector: a restart is done once this editor registered, or says why agents reach none.
+        if (confirmEditor && disconnectAutomation && health.status !== 'ok') {
+          const registered = await waitForEditor(server?.authToken ?? null)
+          if (registered) applyHealth(registered)
+          else {
+            state.failure = mcpFailure(
+              'editor-not-connected',
+              `The server at ${state.endpoint} runs, but no editor registered with it (this window: ${editorLink.value}).`
+            )
+          }
+        }
         return { ok: true }
       }
       failure = describeStartupFailure(dependencies, server)
@@ -166,6 +217,7 @@ export function createMCPRuntimeService(dependencies: MCPRuntimeDependencies) {
     const disconnectError = await disconnectCurrentServer()
     const detail = failureDetail(failure)
     state.status = 'error'
+    state.editorConnected = false
     state.failure = failure
     if (thrown) console.warn('[MCP]', detail, thrown)
     else console.warn('[MCP]', detail)
@@ -183,6 +235,7 @@ export function createMCPRuntimeService(dependencies: MCPRuntimeDependencies) {
     state.status = disconnectError ? 'error' : 'stopped'
     state.version = null
     state.agentSessionEvents = false
+    state.editorConnected = false
     state.failure = disconnectError ? mcpFailure('unknown', disconnectError.message) : null
     state.externallyManaged = false
     dependencies.setToolDescriptors([])
@@ -191,10 +244,12 @@ export function createMCPRuntimeService(dependencies: MCPRuntimeDependencies) {
 
   return {
     state,
-    refresh: () => enqueue(refreshOperation),
+    refresh: () => enqueue(() => refreshOperation()),
+    /** Forevector: checks again without showing a check, for status that follows the editor. */
+    poll: () => enqueue(() => refreshOperation(true)),
     start(getStore: () => EditorStore): Promise<MCPRuntimeResult> {
       activeStore = getStore
-      return enqueue(startOperation)
+      return enqueue(() => startOperation())
     },
     stop: () => enqueue(() => stopOperation(true)),
     restart: () =>
@@ -204,10 +259,11 @@ export function createMCPRuntimeService(dependencies: MCPRuntimeDependencies) {
         if (!activeStore) {
           const error = new Error('Editor is not ready')
           state.status = 'error'
-          state.failure = null
+          // Forevector: Settings shows why, rather than a bare "Error".
+          state.failure = mcpFailure('unknown', 'No editor is open to connect to the MCP server.')
           return { ok: false, error }
         }
-        return startOperation()
+        return startOperation(true)
       })
   }
 }
@@ -230,6 +286,7 @@ const appMCPRuntime = createMCPRuntimeService({
 
 export const mcpRuntime = appMCPRuntime.state
 export const refreshMCPRuntime = appMCPRuntime.refresh
+export const pollMCPRuntime = appMCPRuntime.poll
 export const restartMCPRuntime = () => appMCPRuntime.restart()
 export const startMCPRuntime = (getStore: () => EditorStore) => appMCPRuntime.start(getStore)
 export const stopMCPRuntime = () => appMCPRuntime.stop()

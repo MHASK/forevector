@@ -1,0 +1,87 @@
+{
+  "checking": "Verificando a situação",
+  "working": "{agent} está trabalhando",
+  "clashes": {
+    "one": "{count} camada em conflito",
+    "many": "{count} camadas em conflito"
+  },
+  "reopened": "Reaberta",
+  "layers": {
+    "one": "{count} camada",
+    "many": "{count} camadas"
+  },
+  "changedAfterApprovalBy": "Alterada após a aprovação: {layers} por {by}",
+  "newChanges": "Novas alterações",
+  "newChangesHint": "Alterado desde o pedido: {layers}",
+  "changesAsked": "{name} pediu alterações",
+  "inReview": "Em revisão",
+  "waitingFor": "Aguardando {name}",
+  "waitingForReviewers": {
+    "one": "Aguardando {count} revisor",
+    "many": "Aguardando {count} revisores"
+  },
+  "waitingForYou": "Aguardando você",
+  "approved": "Aprovada",
+  "branchEdits": "Edições no seu branch",
+  "deviceOnly": "Só neste dispositivo",
+  "deviceOnlyHint": "Ninguém mais pode ver isto ainda",
+  "changesToReview": {
+    "one": "{count} alteração para revisar",
+    "many": "{count} alterações para revisar"
+  },
+  "upToDate": "Em dia",
+  "reviewsOnPage": {
+    "one": "{count} revisão",
+    "many": "{count} revisões"
+  },
+  "pickReview": "Escolher uma revisão",
+  "resolve": "Resolver",
+  "askAgain": "Pedir de novo",
+  "approve": "Aprovar",
+  "merge": "Mesclar",
+  "mergeIntoMain": "Mesclar em main",
+  "share": "Compartilhar",
+  "requestReview": "Solicitar revisão",
+  "openReview": "Abrir a revisão nº {number}",
+  "openInHome": "Abrir nº {number} em Início, Revisões",
+  "tabsLabel": "Painel",
+  "changes": "Alterações",
+  "reviews": "Revisões",
+  "checks": "Verificações",
+  "askedBy": "Pedida por",
+  "reviewers": "Revisores",
+  "frames": "Quadros",
+  "page": "Página",
+  "status": "Situação",
+  "changedAfterApproval": "Alterada após a aprovação",
+  "seeChanges": "Ver alterações",
+  "toAskAgain": {
+    "one": "{count} revisor para pedir de novo",
+    "many": "{count} revisores para pedir de novo"
+  },
+  "moreReviews": {
+    "one": "Mais {count} revisão nesta página",
+    "many": "Mais {count} revisões nesta página"
+  },
+  "open": "Abrir",
+  "notShared": "Ainda não compartilhado com a sala",
+  "clashesWithMain": "Em conflito com main",
+  "sharedWithRoom": "Compartilhado com a sala",
+  "reviewsOnThisPage": "Revisões nesta página",
+  "needsYou": "Precisa de você",
+  "noReviews": "Ainda não há revisões nesta página.",
+  "askedByLine": "Pedida por {name} · {age} · {page}",
+  "showChangesSince": "Mostrar alterações desde",
+  "sinceReviewOpened": "Desde que a revisão abriu",
+  "sinceApproval": "Desde a aprovação",
+  "sinceBranchStarted": "Desde o início do branch",
+  "afterApproval": "Após a aprovação",
+  "changedLayers": "Camadas alteradas",
+  "countsLabel": "{added} adicionadas, {changed} alteradas, {removed} removidas",
+  "added": "Adicionada",
+  "changed": "Alterada",
+  "removed": "Removida",
+  "restore": "Restaurar",
+  "showLayers": "Mostrar as camadas de {name}",
+  "noChanges": "Nada mudou aqui ainda."
+}

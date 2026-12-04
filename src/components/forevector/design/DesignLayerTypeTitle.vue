@@ -52,8 +52,11 @@ function resize(preset: FramePreset) {
 }
 
 const menuCls = useMenuUI({ content: 'min-w-56', item: 'ps-1 gap-1' })
+// Aura's property menu button (`.ui-tasks-property-trigger` on an extra-small ghost `.ui-button`):
+// 24px, padded 8 and pulled 8 back so the word lines up, 6 to a 16px chevron in the muted colour,
+// radius 4, the hover lift.
 const trigger =
-  '-ms-2 flex h-6 max-w-full min-w-0 cursor-default items-center gap-1 rounded-[0.3125rem] ps-2 pe-1 text-start hover:bg-hover data-[state=open]:bg-hover'
+  '-ms-2 flex h-6 max-w-full min-w-0 cursor-default items-center gap-1.5 rounded px-2 text-start hover:bg-hover data-[state=open]:bg-hover'
 </script>
 
 <template>
@@ -64,7 +67,7 @@ const trigger =
       :aria-label="panels.layerType"
     >
       <span class="truncate">{{ title }}</span>
-      <icon-lucide-chevron-down class="size-3 shrink-0" />
+      <icon-lucide-chevron-down class="size-4 shrink-0 text-muted" />
     </DropdownMenuTrigger>
     <DropdownMenuPortal>
       <DropdownMenuContent align="start" side="bottom" :side-offset="4" :class="menuCls.content">

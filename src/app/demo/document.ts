@@ -1,12 +1,9 @@
 import type { SceneGraph } from '@open-pencil/scene-graph'
-import { errorMessage } from '@open-pencil/std/errors'
 import { nextFrame } from '@open-pencil/vue/shared/frame'
 
 import { fetchOfficialTour } from '@/app/cloud/integration'
 import type { EditorStore } from '@/app/editor/session'
-import { notificationMessages } from '@/app/i18n/notifications'
 import { resolvedAppTheme } from '@/app/shell/theme'
-import { toast } from '@/app/shell/ui'
 import { closeTab, createTab } from '@/app/tabs'
 
 import { followAppTheme } from './theme'
@@ -78,11 +75,5 @@ export async function openTour(source?: TourSource): Promise<boolean> {
   }
 }
 
-/** Open the tour from a menu, where nothing stays on screen to show a failure but a toast. */
-export function openTourFromMenu(): void {
-  openTour().catch((error: unknown) => {
-    console.error('[Tour] Could not open the tour:', error)
-    const detail = errorMessage(error)
-    toast.error(notificationMessages.get().openTourFailed({ error: detail }))
-  })
-}
+// Forevector: Help opens the welcome file instead (`@/app/forevector/welcome/file`), so the menu's
+// way into the tour, with its failure toast, is gone.

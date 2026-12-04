@@ -6,7 +6,6 @@ import { useSelectionLayout, type TextResizeMode } from '@open-pencil/vue/contro
 import { useMessages } from '@open-pencil/vue/i18n'
 
 import Tip from '@/components/ui/overlay/Tip.vue'
-import PanelFieldGroup from '@/components/ui/panel/PanelFieldGroup.vue'
 import SegmentedControl from '@/components/ui/select/SegmentedControl.vue'
 
 const layout = useSelectionLayout()
@@ -26,22 +25,22 @@ const options = computed(() => [
 </script>
 
 <template>
-  <PanelFieldGroup :label="panels.resizing" class="mb-3">
-    <SegmentedControl
-      :model-value="mode"
-      :options="options"
-      :label="panels.resizing"
-      @change="layout.setTextResize($event as TextResizeMode)"
-    >
-      <template #option="{ option }">
-        <Tip :label="option.label">
-          <span class="flex items-center justify-center">
-            <icon-lucide-move-horizontal v-if="option.value === 'AUTO_WIDTH'" class="size-3.5" />
-            <icon-lucide-wrap-text v-else-if="option.value === 'AUTO_HEIGHT'" class="size-3.5" />
-            <icon-lucide-lock v-else class="size-3.5" />
-          </span>
-        </Tip>
-      </template>
-    </SegmentedControl>
-  </PanelFieldGroup>
+  <!-- Forevector: the resizing modes as one measured segmented row, unlabelled. -->
+  <SegmentedControl
+    :model-value="mode"
+    :options="options"
+    :label="panels.resizing"
+    :ui="{ root: 'flex w-full' }"
+    @change="layout.setTextResize($event as TextResizeMode)"
+  >
+    <template #option="{ option }">
+      <Tip :label="option.label">
+        <span class="flex items-center justify-center">
+          <icon-lucide-move-horizontal v-if="option.value === 'AUTO_WIDTH'" class="size-3.5" />
+          <icon-lucide-wrap-text v-else-if="option.value === 'AUTO_HEIGHT'" class="size-3.5" />
+          <icon-lucide-lock v-else class="size-3.5" />
+        </span>
+      </Tip>
+    </template>
+  </SegmentedControl>
 </template>

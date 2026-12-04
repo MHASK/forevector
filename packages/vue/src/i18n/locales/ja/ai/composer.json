@@ -1,0 +1,9 @@
+{
+  "addContext": "コンテキストを追加",
+  "addImages": "画像を追加",
+  "queueMessage": "メッセージを待機列に追加",
+  "stopResponse": "応答を停止",
+  "cancel": "キャンセル",
+  "mentionSuggestions": "メンションの候補",
+  "commandSuggestions": "コマンドの候補"
+}

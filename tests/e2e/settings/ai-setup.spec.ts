@@ -2,6 +2,9 @@ import { expect, test, type BrowserContext, type Page } from '@playwright/test'
 
 import { CanvasHelper } from '#tests/helpers/canvas'
 
+// Forevector: the guided setup dialog is unmounted; "set up AI" opens Settings > AI instead.
+test.skip(true, 'The guided setup dialog is not mounted in Tomadora')
+
 const SERVER_URL = 'http://ai-setup.test/v1'
 const CORS_HEADERS = {
   'access-control-allow-origin': '*',

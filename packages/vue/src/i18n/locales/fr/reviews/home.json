@@ -1,0 +1,11 @@
+{
+  "reviews": "Revues",
+  "searchReviews": "Rechercher des revues",
+  "waitingForYou": "En attente de vous",
+  "youAsked": "Demandées par vous",
+  "reopened": "Rouvertes",
+  "you": "Vous",
+  "noReviews": "Aucune revue ne vous attend, et aucune de celles que vous avez demandées n’est ouverte.",
+  "noMatchingReviews": "Aucune revue correspondante",
+  "fileNotHere": "{name} n’est pas sur cet appareil, sa revue ne peut donc pas s’ouvrir ici."
+}

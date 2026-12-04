@@ -1,0 +1,25 @@
+/*
+ * Forevector: the left pane (header, pages, layers, the Brand pane's variables) and the toolbelt in
+ * the measured compact panel's look; tokens in controls.css (generated), shared slots in chrome.css.
+ * Most of it is in the panes' class lists (theme/forevector/left-pane.ts, theme/toolbar.ts); these
+ * rules are what a class list cannot reach without changing the shared layer tree's theme.
+ */
+
+/*
+ * The measured layer rows run the pane's full width, so the shared tree's 4px side inset (set in
+ * LayerTree.vue for the mobile drawer and /canvas) goes in the editor's left pane.
+ */
+[data-test-id='layers-panel'] [data-test-id='layers-tree'] {
+  padding-inline: 0;
+}
+
+/*
+ * A selected layer sits on the selected row grey, not the accent, so its glyph keeps the row's ink
+ * instead of the on-accent white the shared tree gives it (a component's glyph keeps its colour).
+ */
+[data-test-id='layers-panel']
+  [data-slot='row'][data-selected]:not([data-component])
+  > [data-slot='content']
+  > [data-slot='icon'] {
+  color: inherit;
+}

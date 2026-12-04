@@ -20,7 +20,9 @@ export function cloudDiscoveryFixture(origin = 'https://cloud.example.com'): Clo
       collaboration: true,
       embedding: false,
       apps: false,
-      agents: false
+      agents: false,
+      // Forevector: servers store team files unless their deployment turns it off.
+      teamFileStorage: true
     }
   }
 }

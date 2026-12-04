@@ -10,6 +10,7 @@ import { DEADLINE_MS, SECOND_MS } from '@open-pencil/std/timing'
 import { MCP_TOOL_SCOPES, type MCPToolScope } from '#mcp/tool/scope'
 import {
   getDiscoveryPath,
+  getLegacyDiscoveryPaths,
   getSocketPath,
   mcpFilesPort,
   platformHasUnixSockets
@@ -94,11 +95,24 @@ export async function writeDiscoveryFile(
  * - The recorded PID is no longer running (stale file)
  *
  * On success, returns the parsed DiscoveryInfo.
+ *
+ * Forevector: a server from before the folder's renames keeps its file under an old name, read
+ * when the current file names no running server (`getLegacyDiscoveryPaths`).
  */
 export async function readDiscoveryFile(
   port: number = mcpFilesPort()
 ): Promise<DiscoveryInfo | null> {
-  const path = await getDiscoveryPath(port)
+  const info = await readDiscoveryAt(await getDiscoveryPath(port))
+  if (info) return info
+  for (const legacy of getLegacyDiscoveryPaths(port)) {
+    const found = await readDiscoveryAt(legacy)
+    if (found) return found
+  }
+  return null
+}
+
+/** The running server the discovery file at `path` names, or null. */
+async function readDiscoveryAt(path: string): Promise<DiscoveryInfo | null> {
   let raw: string
   try {
     raw = await readFile(path, 'utf-8')

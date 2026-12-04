@@ -1,0 +1,10 @@
+// Splits the colour channels: red read `shift` px one way, blue the other, green where it is.
+uniform float2 shift;
+
+half4 main(float2 p) {
+  float2 q = localOf(p);
+  half4 red = sampleLocal(q + shift);
+  half4 green = source.eval(p);
+  half4 blue = sampleLocal(q - shift);
+  return half4(red.r, green.g, blue.b, max(max(red.a, green.a), blue.a));
+}

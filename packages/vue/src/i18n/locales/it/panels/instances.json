@@ -1,0 +1,23 @@
+{
+  "swapInstance": "Scambia istanza",
+  "reset": "Ripristina",
+  "resetInstance": "Ripristina scambio di istanza",
+  "resetName": "Ripristina nome",
+  "resetText": "Ripristina testo",
+  "resetVisibility": "Ripristina visibilità",
+  "resetLock": "Ripristina blocco",
+  "resetLayout": "Ripristina layout",
+  "resetAppearance": "Ripristina aspetto",
+  "resetTypography": "Ripristina tipografia",
+  "resetFill": "Ripristina riempimento",
+  "resetStroke": "Ripristina traccia",
+  "resetEffects": "Ripristina effetti",
+  "resetLayoutGuide": "Ripristina guide di layout",
+  "editComponentDocs": "Modifica descrizione e link",
+  "descriptionPlaceholder": "Aggiungi una descrizione",
+  "documentationLink": "Link alla documentazione",
+  "linkPlaceholder": "Aggiungi un link",
+  "showMore": "Mostra di più",
+  "showLess": "Mostra meno",
+  "createComponentOptions": "Opzioni di creazione dei componenti"
+}

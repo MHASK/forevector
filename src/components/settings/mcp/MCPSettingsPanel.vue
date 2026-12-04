@@ -43,27 +43,33 @@ const restarting = computed(() => mcpRuntime.status === 'starting' || mcpRuntime
 const alertRestarts = computed(() =>
   Boolean(mcpRuntime.failure && restartFixesMCPFailure(mcpRuntime.failure))
 )
-const statusMessage = computed(
-  () =>
-    ({
-      idle: automation.value.statusIdle,
-      starting: automation.value.statusStarting,
-      running: automation.value.statusRunning,
-      stopped: automation.value.statusStopped,
-      error: automation.value.statusError
-    })[mcpRuntime.status]
+// Forevector: a server no editor registered with runs, but agents reach no document through it.
+const waitingForEditor = computed(
+  () => mcpRuntime.status === 'running' && !mcpRuntime.editorConnected
 )
-const statusTone = computed(
-  () =>
-    (
-      {
-        idle: 'neutral',
-        starting: 'pending',
-        running: 'success',
-        stopped: 'neutral',
-        error: 'error'
-      } as const
-    )[mcpRuntime.status]
+const statusMessage = computed(() =>
+  waitingForEditor.value
+    ? automation.value.statusRunningNoEditor
+    : {
+        idle: automation.value.statusIdle,
+        starting: automation.value.statusStarting,
+        running: automation.value.statusRunning,
+        stopped: automation.value.statusStopped,
+        error: automation.value.statusError
+      }[mcpRuntime.status]
+)
+const statusTone = computed(() =>
+  waitingForEditor.value
+    ? 'pending'
+    : (
+        {
+          idle: 'neutral',
+          starting: 'pending',
+          running: 'success',
+          stopped: 'neutral',
+          error: 'error'
+        } as const
+      )[mcpRuntime.status]
 )
 const { restart, chooseRootDirectory } = useMCPSettings()
 // Typed freely, kept only once it is a port the desktop app takes.
@@ -112,8 +118,9 @@ const serverSetup = useMCPServerSetup(() =>
             <AppStatus :tone="statusTone">{{ statusMessage }}</AppStatus>
           </template>
           <template v-if="mcpRuntime.version" #description>
-            <span class="mt-1 block text-2xs text-muted"
-              >{{ automation.version }} <code>{{ mcpRuntime.version }}</code></span
+            <!-- Forevector: descriptions read at the row's own size, code at 12px, as Aura's. -->
+            <span class="block"
+              >{{ automation.version }} <code class="text-xs">{{ mcpRuntime.version }}</code></span
             >
           </template>
         </SettingsRow>
@@ -169,12 +176,10 @@ const serverSetup = useMCPServerSetup(() =>
         </SettingsRow>
         <SettingsRow :label="automation.rootDirectory">
           <template #description>
-            <code class="mt-1 block text-2xs break-all text-surface">{{
+            <code class="block text-xs break-all text-surface">{{
               mcpRootDirectory || automation.rootDirectoryDefault
             }}</code>
-            <span class="mt-1 block text-2xs leading-relaxed text-muted">{{
-              automation.rootDirectoryDescription
-            }}</span>
+            <span class="mt-1 block">{{ automation.rootDirectoryDescription }}</span>
           </template>
           <div v-if="mcpRootDirectory || isTauri()" class="flex flex-wrap justify-end gap-2">
             <AppButton

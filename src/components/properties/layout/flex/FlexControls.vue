@@ -6,12 +6,9 @@ import { useMessages } from '@open-pencil/vue/i18n'
 import { useLayoutControlsContext } from '@open-pencil/vue/primitives/LayoutControls'
 
 import IconButton from '@/components/ui/button/IconButton.vue'
-import PanelFieldGroup from '@/components/ui/panel/PanelFieldGroup.vue'
-import PanelGrid from '@/components/ui/panel/PanelGrid.vue'
 import AppSelect from '@/components/ui/select/AppSelect.vue'
 
 import LayoutAlignmentControl from '../alignment/LayoutAlignmentControl.vue'
-import ClipContentControl from '../ClipContentControl.vue'
 import PaddingControls from '../padding/PaddingControls.vue'
 import FlexGapField from './FlexGapField.vue'
 
@@ -39,50 +36,44 @@ const alignmentCells = computed(() => {
 </script>
 
 <template>
-  <!-- Forevector: Figma UI3's auto layout rows: Alignment and Gap side by side under their labels,
-  the layout's direction behind the button that ends them, then Padding and Clip content
-  (research/figma-design-panel.md at the Forevector root). -->
-  <PanelGrid
-    :columns="2"
-    class="mt-1 items-start [&>[data-slot=actions]]:mt-5 [&>[data-slot=fields]]:items-start"
-  >
-    <PanelFieldGroup :label="panels.alignment">
-      <LayoutAlignmentControl
-        data-test-id="layout-alignment-grid"
-        :label="panels.alignment"
-        :cells="alignmentCells"
-        @select="
-          (primary, counter) => ctx.setAlignment(ctx.gapAuto ? 'SPACE_BETWEEN' : primary, counter)
-        "
-      />
-    </PanelFieldGroup>
-    <PanelFieldGroup :label="panels.gap">
+  <!-- Forevector: the measured Flex block. Gap (and the cross gap when wrapping) beside the 112 x 56
+  alignment pad, the layout direction behind the sliders button in the icon column, then the
+  padding row. Clip content comes after the Absolute position row, in the Layout section. The
+  flow segments above the size row choose the direction. -->
+  <div class="grid grid-cols-[minmax(0,1fr)_auto_1.5rem] items-start gap-2">
+    <div class="flex min-w-0 flex-col gap-2">
       <FlexGapField />
       <FlexGapField v-if="ctx.node.layoutWrap === 'WRAP'" axis="counter" />
-    </PanelFieldGroup>
-    <template #actions>
-      <AppSelect
-        :label="panels.direction"
-        :model-value="ctx.layoutDirection"
-        :options="[
-          { value: 'AUTO', label: panels.auto },
-          { value: 'LTR', label: 'LTR' },
-          { value: 'RTL', label: 'RTL' }
-        ]"
-        @update:model-value="ctx.setLayoutDirection($event as LayoutDirection)"
-      >
-        <template #trigger>
-          <IconButton
-            :label="panels.direction"
-            :active="ctx.layoutDirection !== 'AUTO'"
-            data-test-id="layout-direction"
-          >
-            <icon-lucide-sliders-horizontal class="size-3.5" />
-          </IconButton>
-        </template>
-      </AppSelect>
-    </template>
-  </PanelGrid>
+    </div>
+    <LayoutAlignmentControl
+      data-test-id="layout-alignment-grid"
+      :label="panels.alignment"
+      :cells="alignmentCells"
+      @select="
+        (primary, counter) => ctx.setAlignment(ctx.gapAuto ? 'SPACE_BETWEEN' : primary, counter)
+      "
+    />
+    <AppSelect
+      :label="panels.direction"
+      :model-value="ctx.layoutDirection"
+      :options="[
+        { value: 'AUTO', label: panels.auto },
+        { value: 'LTR', label: 'LTR' },
+        { value: 'RTL', label: 'RTL' }
+      ]"
+      @update:model-value="ctx.setLayoutDirection($event as LayoutDirection)"
+    >
+      <template #trigger>
+        <IconButton
+          :label="panels.direction"
+          size="xs"
+          :active="ctx.layoutDirection !== 'AUTO'"
+          data-test-id="layout-direction"
+        >
+          <icon-lucide-sliders-horizontal class="size-3.5" />
+        </IconButton>
+      </template>
+    </AppSelect>
+  </div>
   <PaddingControls />
-  <ClipContentControl />
 </template>

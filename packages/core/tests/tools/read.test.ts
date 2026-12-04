@@ -28,6 +28,19 @@ describe('find_nodes', () => {
     expect(expectDefined(result.nodes, 'found nodes')[0].name).toBe('Button Primary')
   })
 
+  test('finds text layers by their words', () => {
+    const { figma } = setupToolTest()
+    const text = figma.createText()
+    text.name = 'Label'
+    text.characters = 'Sign IN now'
+    figma.createRectangle().name = 'Sign in button'
+
+    const tool = getTool('find_nodes')
+    const result = tool.execute(figma, { text: 'sign in' }) as ToolResult
+    expect(result.count).toBe(1)
+    expect(expectDefined(result.nodes, 'found nodes')[0].name).toBe('Label')
+  })
+
   test('finds by type', () => {
     const { figma } = setupToolTest()
     figma.createRectangle()

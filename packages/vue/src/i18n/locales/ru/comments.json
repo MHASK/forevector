@@ -23,6 +23,8 @@
   "oldestFirst": "Сначала старые",
   "empty": "Комментариев пока нет. Щёлкните по холсту, чтобы оставить комментарий.",
   "noMatches": "Нет подходящих комментариев.",
+  "emptyTitle": "Комментариев пока нет",
+  "emptyHint": "Нажмите {shortcut} и щёлкните в любом месте, чтобы оставить комментарий.",
   "replyCount": "Ответы: {count}",
   "clusterCount": "Комментарии: {count}",
   "commentDeleted": "Комментарий удалён",
@@ -32,5 +34,14 @@
   "notifyMention": "Упоминания в комментариях",
   "notifyReply": "Ответы на ваши комментарии",
   "notifyReplyHint": "Кто-то отвечает в ветке комментариев, где вы писали.",
-  "notifyTitle": "{author} · {document}"
+  "notifyTitle": "{author} · {document}",
+  "fixWithAgent": "Исправить с агентом",
+  "fixRequest": "Исправь этот комментарий: {text}",
+  "attachImage": "Прикрепить изображение",
+  "removeImage": "Удалить {name}",
+  "viewImage": "Открыть {name}",
+  "imageNumber": "Изображение {number}",
+  "imageLimit": "В комментарии может быть не больше {count} изображений.",
+  "imageTooLarge": "Это изображение слишком большое для вложения.",
+  "imageFailed": "Не удалось прикрепить это изображение."
 }

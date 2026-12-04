@@ -8,6 +8,7 @@ import {
   ContextMenuSubContent,
   ContextMenuPortal
 } from 'reka-ui'
+import { computed } from 'vue'
 import IconChevronRight from '~icons/lucide/chevron-right'
 
 import {
@@ -15,7 +16,7 @@ import {
   editorCommandMetadata,
   type EditorCommandId
 } from '@open-pencil/vue/editor/commands'
-import { useMenuModel } from '@open-pencil/vue/editor/menu-model'
+import { useMenuModel, type MenuEntry } from '@open-pencil/vue/editor/menu-model'
 import { useSelectionState } from '@open-pencil/vue/editor/selection-state'
 import { useMessages } from '@open-pencil/vue/i18n'
 import { vTestId } from '@open-pencil/vue/testing'
@@ -25,6 +26,8 @@ import type { CanvasContextTarget } from '@/app/editor/canvas/context-selection'
 import { createCanvasMenuActions } from '@/app/editor/canvas/menu/actions'
 import { useCanvasContextMenu } from '@/app/editor/canvas/menu/context'
 import { canvasMenuItemClass, canvasMenuShortcutClass } from '@/app/editor/canvas/menu/model'
+import { withRequestReviewEntry } from '@/app/forevector/reviews/canvas'
+import { restoreLayerEntries } from '@/app/forevector/versions/history/menu'
 import AppShortcutText from '@/components/ui/menu/AppShortcutText.vue'
 import { menu, useMenuUI } from '@/components/ui/menu/menu'
 import MenuScrollArea from '@/components/ui/menu/MenuScrollArea.vue'
@@ -43,6 +46,7 @@ const { menuItem } = useEditorCommands()
 const { canvasMenu } = useMenuModel()
 const t = useMessages('menu')
 const commentMessages = useMessages('comments')
+const collaboration = useMessages('collaboration')
 
 const entries = useCanvasContextMenu(
   () => ({
@@ -55,14 +59,39 @@ const entries = useCanvasContextMenu(
     editor,
     commandMenuItem: menuItem,
     layerEntries: canvasMenu.value,
-    labels: { ...t.value, hideComments: commentMessages.value.hideComments }
+    labels: {
+      ...t.value,
+      hideComments: commentMessages.value.hideComments,
+      cursorChat: collaboration.value.cursorChat
+    }
   }),
   createCanvasMenuActions(store, selectedIds)
 )
 
+// Forevector: while the version history shows an entry, "Restore this layer" (versions/history).
+// Tasks live on the Home Board only, so the menu has no Add task.
+const versionMessages = useMessages('work/versions')
+// Forevector: Request review… after Select layer, for a selection in frames (reviews/canvas).
+const reviewMessages = useMessages('reviews/editor')
+const layerMenu = computed(() =>
+  store.state.guides.selected === null
+    ? withRequestReviewEntry(
+        store,
+        entries.value,
+        selectedIds.value,
+        reviewMessages.value.requestReview
+      )
+    : entries.value
+)
+const menuEntries = computed<MenuEntry[]>(() =>
+  store.state.activeTool === 'COMMENT'
+    ? entries.value
+    : [...layerMenu.value, ...restoreLayerEntries(store, selectedIds.value, versionMessages.value)]
+)
+
 const menuCls = useMenuUI({
   content: 'min-w-56 max-w-80',
-  separator: 'my-1'
+  separator: 'ms-2'
 })
 const componentMenu = menu({ tone: 'component' })
 
@@ -80,11 +109,15 @@ function contextCommandTestId(id: EditorCommandId | undefined): string | undefin
 </script>
 
 <template>
+  <!-- Forevector: the labels carry Cursor chat's, which the empty-canvas menu offers in a room
+       (forevector/editing/canvas-menu). -->
+  <!-- Forevector: no check column here, so separators start 8 in with the item text, as the
+       measured context menu draws them, at the menu's own 6 above and below. -->
   <!-- Closing hands focus back to the canvas; when that lands just after a quick reopen, it
        must not close the new menu. Clicks outside and Escape still close it. -->
   <ContextMenuContent :class="cls.menu" :side-offset="2" align="start" @close-auto-focus.prevent>
     <MenuScrollArea>
-      <template v-for="(item, i) in entries" :key="i">
+      <template v-for="(item, i) in menuEntries" :key="i">
         <ContextMenuSeparator v-if="item.separator" :class="cls.sep" />
         <ContextMenuSub v-else-if="item.sub">
           <ContextMenuSubTrigger v-test-id="item.testId" :class="cls.item">

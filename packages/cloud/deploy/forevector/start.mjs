@@ -45,5 +45,7 @@ writeFileSync(RENDERED, render(readFileSync(TEMPLATE, 'utf8'), process.env), { m
 for (const [name, value] of Object.entries(process.env)) {
   if (value === '') Reflect.deleteProperty(process.env, name)
 }
+// The server reads TOMADORA_CLOUD_CONFIG first; OPENPENCIL_CLOUD_CONFIG serves older images.
+process.env.TOMADORA_CLOUD_CONFIG = RENDERED
 process.env.OPENPENCIL_CLOUD_CONFIG = RENDERED
 await import('/app/server.mjs')

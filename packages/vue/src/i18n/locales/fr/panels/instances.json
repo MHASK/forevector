@@ -1,0 +1,23 @@
+{
+  "swapInstance": "Remplacer l'instance",
+  "reset": "Réinitialiser",
+  "resetInstance": "Réinitialiser le remplacement d'instance",
+  "resetName": "Réinitialiser le nom",
+  "resetText": "Réinitialiser le texte",
+  "resetVisibility": "Réinitialiser la visibilité",
+  "resetLock": "Réinitialiser le verrouillage",
+  "resetLayout": "Réinitialiser la mise en page",
+  "resetAppearance": "Réinitialiser l'apparence",
+  "resetTypography": "Réinitialiser la typographie",
+  "resetFill": "Réinitialiser le remplissage",
+  "resetStroke": "Réinitialiser le contour",
+  "resetEffects": "Réinitialiser les effets",
+  "resetLayoutGuide": "Réinitialiser les repères de mise en page",
+  "editComponentDocs": "Modifier la description et le lien",
+  "descriptionPlaceholder": "Ajouter une description",
+  "documentationLink": "Lien vers la documentation",
+  "linkPlaceholder": "Ajouter un lien",
+  "showMore": "Afficher plus",
+  "showLess": "Afficher moins",
+  "createComponentOptions": "Options de création de composants"
+}

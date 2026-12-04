@@ -1,6 +1,6 @@
 # The Forevector team server's settings, for compose.yml. start.mjs fills in ${NAME} from the
 # server's environment (set them in .env) and keeps a block between "# @if NAME" and "# @end" only
-# when NAME is set. Every setting is explained in ../openpencil-cloud.example.toml.
+# when NAME is set. Every setting is explained in ../tomadora-cloud.example.toml.
 schema_version = 2
 
 [deployment]
@@ -79,6 +79,12 @@ credential_lifetime_minutes = 240
 [documents]
 retention_days = 30
 purge_grace_days = 7
+# Team files live on members' devices and sync peer to peer; this server only coordinates. Set
+# TEAM_FILE_STORAGE=on to store them here too (documents, versions, thumbnails, images, live
+# rooms' state). Off, files it stored before stay readable but take no new saves.
+# @if TEAM_FILE_STORAGE
+team_file_storage = "${TEAM_FILE_STORAGE}"
+# @end
 
 [email]
 transport = "smtp"

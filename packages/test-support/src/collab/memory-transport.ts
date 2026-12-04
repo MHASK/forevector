@@ -79,6 +79,8 @@ export function createMemoryRooms(): {
       },
       signalingConnected: () => true,
       discoveryMs: 0,
+      // Forevector: the peer's ID as the others know it, which passes are made out to.
+      selfId: self.id,
       media: {
         addTrack(track, _stream, peerId) {
           active.push({ from: self.id, to: peerId, track })

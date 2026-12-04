@@ -6,6 +6,7 @@ import IconFrame from '~icons/lucide/frame'
 import IconPenTool from '~icons/lucide/pen-tool'
 
 import { useMessages } from '@open-pencil/vue/i18n'
+import { vTestId } from '@open-pencil/vue/testing'
 
 import { OFFERED_TEMPLATES, openTemplate, type StarterTemplate } from '@/app/forevector/templates'
 import IconButton from '@/components/ui/button/IconButton.vue'
@@ -60,10 +61,12 @@ const items = computed(() => {
         v-test-id="`home-get-started-${item.id}`"
         @click="openTemplate(item.id, item.name, router)"
       >
-        <span :class="ui.starterMark()"><component :is="item.icon" class="size-5" /></span>
-        <span :class="ui.cardBody()">
-          <span :class="ui.cardTitle()">{{ item.name }}</span>
-          <span :class="ui.cardDetail()">{{ item.detail }}</span>
+        <span :class="ui.starterMark()"
+          ><component :is="item.icon" :class="ui.starterIcon()"
+        /></span>
+        <span :class="ui.starterBody()">
+          <span :class="ui.starterName()">{{ item.name }}</span>
+          <span :class="ui.starterDetail()">{{ item.detail }}</span>
         </span>
       </button>
     </div>

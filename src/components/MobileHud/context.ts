@@ -13,6 +13,7 @@ import { isCloudBinding, openCloudShare, saveDocument } from '@/app/cloud/integr
 import { DEFAULT_COLLAB_STATE, useCollabInjected } from '@/app/collab/use'
 import { saveWithFeedback } from '@/app/document/io/save/feedback'
 import { useActiveEditorStoreRef, useEditorStore } from '@/app/editor/active-store'
+import { roomShareURL } from '@/app/forevector/roles/rooms'
 import { useNotificationMessages } from '@/app/i18n/notifications'
 import { presenceOf, renameAgent as renameLocalAgent } from '@/app/presence/registry'
 import type { FollowTarget } from '@/app/presence/types'
@@ -111,7 +112,9 @@ function createMobileHudContext() {
     if (!collab) return
     const roomId = collabState.value.roomId ?? collab.shareCurrentDoc()
     if (!roomId) return
-    const sent = await send(getShareURL(roomId), store.state.documentName)
+    // Forevector: a room's link carries its access, here an edit link's.
+    const link = await roomShareURL(getShareURL(roomId), roomId, 'edit')
+    const sent = await send(link, store.state.documentName)
     if (sent === 'copied') toast.info(notifications.value.linkCopied)
   }
 

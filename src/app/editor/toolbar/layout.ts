@@ -32,7 +32,7 @@ const HIDDEN_BY_DEFAULT: readonly ToolbarEntry[] = ['STICKY', 'SHAPE_WITH_TEXT',
  */
 const FOREVECTOR_TOOLBELT: readonly (readonly ToolbarEntry[])[] = [
   ['SELECT', 'HAND', 'SCALE'],
-  ['FRAME', 'SECTION'],
+  ['FRAME', 'SECTION', 'SLICE'],
   ['RECTANGLE', 'LINE', 'ELLIPSE', 'POLYGON', 'STAR'],
   ['PEN', 'PENCIL'],
   ['TEXT'],

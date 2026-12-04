@@ -88,13 +88,13 @@ test('Paste properties reads an ordinary copy of a layer', async () => {
   await expect.poll(selectedLook).toMatchObject({ cornerRadius: 12, opacity: 0.5 })
 })
 
-test('the Copy/Paste as menu copies and pastes properties', async () => {
+// Forevector: Copy and Paste properties sit in the canvas menu itself, after the pastes.
+test('the canvas menu copies and pastes properties', async () => {
   await drawRects()
   const box = expectDefined(await editor.canvas.canvas.boundingBox(), 'canvas bounds')
   const fromMenu = async (rect: typeof SOURCE, testId: string) => {
     const { x, y } = centre(rect)
     await editor.page.mouse.click(box.x + x, box.y + y, { button: 'right' })
-    await editor.page.getByTestId('context-copy-paste-as').click({ force: true })
     await editor.page.getByTestId(testId).click()
   }
 

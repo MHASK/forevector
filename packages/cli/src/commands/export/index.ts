@@ -34,7 +34,8 @@ const FORMAT_LIST = `${FORMAT_IDS.slice(0, -1).join(', ')}, or ${FORMAT_IDS.at(-
 function formatSupportsScale(format: string): boolean {
   return io.getFormat(format.toLowerCase())?.exportOptions?.scale ?? false
 }
-const JSX_STYLES = new Set(['openpencil', 'tailwind'])
+// Forevector: the native style is `tomadora`; `openpencil` still names it for older scripts.
+const JSX_STYLES = new Set(['tomadora', 'openpencil', 'tailwind'])
 const HTML_STYLES = new Set(['inline', 'tailwind'])
 const HTML_MODES = new Set(['fragment', 'standalone'])
 const HTML_ASSETS = new Set(['inline', 'external'])
@@ -289,8 +290,8 @@ export default defineCommand({
     },
     style: {
       type: 'string',
-      description: 'JSX style: openpencil or tailwind (default: openpencil)',
-      default: 'openpencil'
+      description: 'JSX style: tomadora or tailwind (default: tomadora)',
+      default: 'tomadora'
     },
     html: {
       type: 'string',
@@ -333,8 +334,9 @@ export default defineCommand({
     },
     rules: {
       type: 'string',
+      // Forevector: names the rebranded default rules file (`storybook/rules.ts`).
       description:
-        'Storybook: rules file for which stories each component gets and its title (default: openpencil.stories.json when present)'
+        'Storybook: rules file for which stories each component gets and its title (default: tomadora.stories.json when present)'
     },
     'font-policy': {
       type: 'string',
@@ -353,7 +355,7 @@ export default defineCommand({
     }
 
     if (format === 'JSX' && !JSX_STYLES.has(args.style)) {
-      printError(`Invalid JSX style "${args.style}". Use openpencil or tailwind.`)
+      printError(`Invalid JSX style "${args.style}". Use tomadora or tailwind.`)
       process.exit(1)
     }
 

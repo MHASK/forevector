@@ -22,8 +22,13 @@ export const CLOUD_API_ERROR_STATUS = {
   library_taken: 409,
   // Forevector: an email domain another workspace on the server already claims.
   domain_taken: 409,
+  // Forevector: a project's work space past its size, or a push that writes preview images.
+  space_too_large: 413,
+  space_previews_refused: 422,
   invalid_upload: 422,
   wrong_document_kind: 422,
+  // Forevector: a write of a team file's content to a server that doesn't store team files.
+  team_storage_off: 409,
   invalid_enrollment_transition: 409,
   account_approved: 409,
   document_not_restorable: 409,
@@ -55,7 +60,9 @@ export const DOCUMENT_ERRORS = {
   document_in_trash: {},
   storage_quota_exceeded: {},
   invalid_upload: {},
-  purge_failed: {}
+  purge_failed: {},
+  // Forevector: the server doesn't store team files (`capabilities.teamFileStorage`).
+  team_storage_off: {}
 } satisfies ErrorMap
 
 /** What a library route may answer besides a document's errors. */

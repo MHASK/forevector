@@ -1,5 +1,6 @@
 //! Everything that asks the app to open something: file associations, launch arguments, and
-//! `forevector://` (or older `openpencil://`) links, queued until the frontend takes them.
+//! `tomadora://` (or older `forevector://` and `openpencil://`) links, queued until the frontend
+//! takes them.
 
 pub mod args;
 pub mod links;
@@ -114,7 +115,7 @@ pub fn queue_deep_links<R: tauri::Runtime>(app: &tauri::AppHandle<R>, urls: &[ur
     let mut files = Vec::new();
     let mut rooms = Vec::new();
     let mut cloud_links = Vec::new();
-    // Forevector: its own scheme and the old one (`links::SCHEMES`).
+    // Forevector: its own scheme and the old ones (`links::SCHEMES`).
     for url in urls.iter().filter(|url| links::is_app_scheme(url.scheme())) {
         match links::parse_deep_link(url) {
             Ok(links::DeepLink::Open(open)) => files.push(PendingOpenFile {

@@ -211,7 +211,10 @@ function shadowToken(
   // Bindings ride along so a file read back binds them where `$value` has no place for them.
   const own: Record<string, unknown> = ownBindings(graph, node, bindings)
   if (!exact) {
-    own.effects = node.effects.map((effect) => toFigmaEffect(effect))
+    // Forevector: shader effects have no place in Figma's effect list.
+    own.effects = node.effects
+      .filter((effect) => effect.type !== 'SHADER')
+      .map((effect) => toFigmaEffect(effect))
     // Their colors are the document's numbers, which a file read into another profile converts.
     own.colorSpace = graph.documentColorSpace
   }

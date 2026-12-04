@@ -46,3 +46,49 @@ export const shaderPaintSchema = v.object({
 })
 
 export type ShaderPaint = v.InferOutput<typeof shaderPaintSchema>
+
+// Forevector: shader effects (`./effects`), as `.fig` plugin data and outside input keep them.
+const shaderEffectValueSchema = v.union([
+  v.pipe(v.number(), v.finite()),
+  v.object({
+    r: v.pipe(v.number(), v.finite()),
+    g: v.pipe(v.number(), v.finite()),
+    b: v.pipe(v.number(), v.finite()),
+    a: v.pipe(v.number(), v.finite())
+  })
+])
+
+/**
+ * A shader effect's settings. A kind this build does not draw is kept as written, so a file from
+ * a newer one keeps it; settings that are neither a number nor a colour are dropped.
+ */
+export const shaderEffectParamsSchema = v.object({
+  kind: v.pipe(v.string(), v.nonEmpty(), v.maxLength(64)),
+  values: v.pipe(
+    v.record(v.string(), v.unknown()),
+    v.transform((values) =>
+      Object.fromEntries(
+        Object.entries(values).flatMap(([key, value]) => {
+          const parsed = v.safeParse(shaderEffectValueSchema, value)
+          return parsed.success ? [[key, parsed.output]] : []
+        })
+      )
+    )
+  )
+})
+
+/**
+ * A `.fig` record's note of its layer's shader effects, which Kiwi has no effect type for: each
+ * one whole, at its place among the layer's effects.
+ */
+export const shaderEffectsRecordSchema = v.object({
+  effects: v.array(
+    v.object({
+      index: v.pipe(v.number(), v.integer(), v.minValue(0)),
+      visible: v.boolean(),
+      shader: shaderEffectParamsSchema
+    })
+  )
+})
+
+export type ShaderEffectsRecord = v.InferOutput<typeof shaderEffectsRecordSchema>

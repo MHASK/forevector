@@ -137,7 +137,9 @@ export async function openCloudShareLink(link: CloudShareLink): Promise<'opened'
     setGuestLinkTab(store, { link, canEditSignedIn: resolution.linkPermission === 'edit' })
   }
   // Without a room nothing else sets the permission, and a reused tab may have been view-only.
-  store.setReadOnly(resolution.permission === 'view')
+  // Forevector: a comment link opens read-only with the Comment tool kept.
+  store.setHostRestrictions({ comments: resolution.permission === 'comment' })
+  store.setReadOnly(resolution.permission !== 'edit')
   if (!discovery.capabilities.collaboration) return 'opened'
   await joinShareRoom(store, link, client, input)
   return 'opened'

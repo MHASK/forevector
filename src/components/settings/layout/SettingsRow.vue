@@ -2,11 +2,12 @@
 import { Primitive } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 
-import { settingsTheme } from '@open-pencil/theme'
+import { useSettingsLayoutTheme } from '@/app/forevector/settings/layout'
 
 import SettingsResetButton from './SettingsResetButton.vue'
 
-const ui = tv(settingsTheme)()
+// Forevector: the Settings window lays its pages out as Aura's.
+const ui = tv(useSettingsLayoutTheme())()
 
 /**
  * One line of a `SettingsGroup`: a label, an optional description, and its control on the right.

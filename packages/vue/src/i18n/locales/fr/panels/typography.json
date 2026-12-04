@@ -51,5 +51,10 @@
   "stylisticSet": "Jeu stylistique {number}",
   "characterVariants": "Variantes de caractères",
   "characterVariant": "Variante de caractère {number}",
-  "otherFeatures": "Autres fonctionnalités"
+  "otherFeatures": "Autres fonctionnalités",
+  "textSettings": "Paramètres du texte",
+  "fontSizePresets": "Tailles de police prédéfinies",
+  "letterSpacingPresets": "Espacements des lettres prédéfinis",
+  "addUnderline": "Ajouter un soulignement",
+  "removeDecoration": "Retirer la décoration"
 }

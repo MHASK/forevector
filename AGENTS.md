@@ -41,7 +41,7 @@ This file holds the repository map and the rules that apply everywhere. Rules fo
 | `vite`                 | The app's Vite plugins, aliases, and dev server; `appSourceConfig()` lends the aliases, icons, and build constants to the docs landing                                                                               | —                                 |
 | `tests`                | Central app, integration, E2E, native, and Figma acceptance tests                                                                                                                                                    | `tests/AGENTS.md`                 |
 | `tools`, `.github`     | Private repo tooling, CI classification, releases, brand generation                                                                                                                                                  | `tools/AGENTS.md`                 |
-| `skills/open-pencil`   | Installable agent skill                                                                                                                                                                                              | `packages/core/AGENTS.md` (Tools) |
+| `skills/tomadora`      | Installable agent skill (Forevector: renamed from `skills/open-pencil`)                                                                                                                                              | `packages/core/AGENTS.md` (Tools) |
 | `assets/brand`         | Canonical brand artwork                                                                                                                                                                                              | `assets/brand/README.md`          |
 
 ## Commands

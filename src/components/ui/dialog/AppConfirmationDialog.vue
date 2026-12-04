@@ -64,36 +64,25 @@ const confirmColor = computed(() => {
 </script>
 
 <!--
-  Forevector: Figma's confirmation ("Delete …?"): 480 wide, the question as the title beside a close
-  button, what happens in plain body text, then Cancel and the action at the end of the footer.
+  Forevector: a confirmation ("Delete …?") as Aura's alert dialog (`ui/alert-dialog.tsx`): the
+  question as the title and what happens as the description under it, no close button, then
+  Cancel (outlined) and the action at the end of the footer.
 -->
 <template>
   <AppAlertDialogRoot v-model:open="open" size="md">
     <div data-slot="dialog-header" :class="cls.header">
-      <div :class="cls.heading">
-        <AlertDialogTitle data-slot="dialog-title" :class="cls.title">{{
-          heading
-        }}</AlertDialogTitle>
-      </div>
-      <AlertDialogCancel as-child>
-        <button
-          type="button"
-          data-slot="dialog-close"
-          :class="cls.close"
-          :aria-label="common.close"
-          @click="emit('cancel')"
-        >
-          <icon-lucide-x class="size-4" />
-        </button>
-      </AlertDialogCancel>
+      <AlertDialogTitle data-slot="dialog-title" :class="cls.title">{{ heading }}</AlertDialogTitle>
+      <AlertDialogDescription
+        v-if="description"
+        data-slot="dialog-description"
+        :class="cls.description"
+        >{{ description }}</AlertDialogDescription
+      >
     </div>
     <AppDialogBody
-      v-if="description || confirmText !== undefined || $slots.default"
+      v-if="confirmText !== undefined || $slots.default"
       :ui="{ body: 'flex flex-col gap-2' }"
     >
-      <AlertDialogDescription v-if="description" class="text-2xs leading-4 text-surface">{{
-        description
-      }}</AlertDialogDescription>
       <AppConfirmTextField
         v-if="confirmText !== undefined"
         :key="openings"

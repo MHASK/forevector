@@ -10,6 +10,7 @@ import { shaderOfPaint } from '@open-pencil/scene-graph/shaders'
 import { DesignTokens, type CSSModes } from '../tokens/references'
 import type { DesignDocument, DesignElement, DesignNode, DesignStyleDeclaration } from '../types'
 import {
+  addLayerFiltersCSS,
   effectsToCSS,
   letterSpacingRoomCSS,
   letterSpacingToCSS,
@@ -66,6 +67,7 @@ export interface SceneGraphToDesignOptions {
   shown?: ReadonlySet<string>
   /** Whether roots keep their place in their parents; false for roots a host places, as islands. */
   placeRoots?: boolean
+  withoutChildren?: boolean // Forevector: roots without children, for one layer's own CSS
 }
 
 /** What the canvas measures and CSS would work out differently. */
@@ -307,6 +309,8 @@ function styleFromSceneNode(
   })
   if (!shadows) addStroke(style, node, css, profile)
   Object.assign(style, effectsToCSS(node.effects, css, profile))
+  // Forevector: CSS-style layer filters join the layer blur's `filter`.
+  addLayerFiltersCSS(style, node.filters)
   // The stroke paints over the layer's inner shadows, as on the canvas.
   if (shadows?.length) style['box-shadow'] = compact([...shadows, style['box-shadow']]).join(', ')
   if (node.opacity < 1) style.opacity = css('opacity', String(node.opacity))
@@ -377,6 +381,8 @@ function styleFromTextNode(
   }
   if (node.opacity < 1) style.opacity = css('opacity', String(node.opacity))
   Object.assign(style, textEffectsToCSS(node.effects, css, profile))
+  // Forevector: CSS-style layer filters join the layer blur's `filter`.
+  addLayerFiltersCSS(style, node.filters)
   if (node.textDecoration !== 'NONE') {
     style['text-decoration-line'] =
       node.textDecoration === 'UNDERLINE' ? 'underline' : 'line-through'
@@ -397,9 +403,8 @@ function attrsForNode(
   node: SceneNode,
   includeSourceIds: boolean
 ): Record<string, string> {
-  const attrs: Record<string, string> = includeSourceIds
-    ? { 'data-open-pencil-node-id': node.id }
-    : {}
+  // Forevector: the source-id attribute carries the rebranded name.
+  const attrs: Record<string, string> = includeSourceIds ? { 'data-tomadora-node-id': node.id } : {}
   const sourceURL = imageSourceURL(node)
   if (sourceURL) attrs.src = sourceURL
   const fill = node.fills.at(0)
@@ -425,6 +430,7 @@ interface ProjectionContext {
   canvasMetrics: CanvasMetrics | undefined
   shown: ReadonlySet<string> | undefined
   placeRoots: boolean
+  withoutChildren: boolean
 }
 
 /**
@@ -504,7 +510,7 @@ function sceneNodeToDesignNode(
     if (vector) return vector
   }
 
-  const children = nodeChildren(graph, node)
+  const children = (root && context.withoutChildren ? [] : nodeChildren(graph, node))
     .map((child) => sceneNodeToDesignNode(context, child, modes, false))
     .filter((child): child is DesignNode => child !== null)
 
@@ -538,7 +544,7 @@ function projectionContext(
   graph: SceneGraph,
   { includeSourceIds = true, tokens = true, placeRoots = true, ...rest }: SceneGraphToDesignOptions
 ): ProjectionContext {
-  const { vectorElement, canvasMetrics, shown } = rest
+  const { vectorElement, canvasMetrics, shown, withoutChildren = false } = rest
   const designTokens = tokens ? new DesignTokens(graph) : undefined
   return {
     graph,
@@ -547,7 +553,8 @@ function projectionContext(
     vectorElement,
     canvasMetrics,
     shown,
-    placeRoots
+    placeRoots,
+    withoutChildren
   }
 }
 

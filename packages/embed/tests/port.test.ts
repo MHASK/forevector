@@ -31,6 +31,24 @@ describe('readEmbedderOrigin', () => {
     }
   })
 
+  // Forevector: the IDE extension's webview (`packages/ide`).
+  test("reads an editor webview's origin, and nothing more of such an address", () => {
+    const id = '1a2b3c4d-5e6f-7a8b-9c0d-ef1234567890'
+    expect(readEmbedderOrigin(`?embedder=${encodeURIComponent(`vscode-webview://${id}`)}`)).toBe(
+      `vscode-webview://${id}`
+    )
+    expect(readEmbedderOrigin(`?embedder=vscode-webview%3A%2F%2FABC123%2F`)).toBe(
+      'vscode-webview://abc123'
+    )
+    for (const after of ['/index.html', '?x=1', '#x', '.evil.example']) {
+      const given = encodeURIComponent(`vscode-webview://abc${after}`)
+      expect(readEmbedderOrigin(`?embedder=${given}`)).toBeNull()
+    }
+    for (const other of ['vscode-webview://', 'vscode-webview://me@abc', 'vscode-file://abc']) {
+      expect(readEmbedderOrigin(`?embedder=${encodeURIComponent(other)}`)).toBeNull()
+    }
+  })
+
   test('refuses a wildcard, an opaque origin, other schemes, and nothing', () => {
     for (const given of ['*', 'null', 'file%3A%2F%2F%2Ftmp', 'data%3Atext%2Fhtml%2Cx', '']) {
       expect(readEmbedderOrigin(`?embedder=${given}`)).toBeNull()

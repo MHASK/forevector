@@ -53,7 +53,8 @@ const {
   email = '',
   resent = false,
   device = null,
-  canGoBack = false
+  canGoBack = false,
+  offersOwnServer = false
 } = defineProps<{
   step: CloudConnectStep
   /** The hosted service's address, offered as the first choice. */
@@ -73,6 +74,11 @@ const {
   device?: { code: string; expiresIn: string } | null
   desktop?: boolean
   canGoBack?: boolean
+  /**
+   * Forevector: the dialog is on the team's server, and offers a company's own server as the other
+   * way in.
+   */
+  offersOwnServer?: boolean
 }>()
 
 const open = defineModel<boolean>('open', { default: false })
@@ -90,6 +96,7 @@ const emit = defineEmits<{
   forgotPassword: []
   reopenBrowser: []
   cancel: []
+  ownServer: []
 }>()
 
 const FORM_ID = 'cloud-connect-account'
@@ -204,8 +211,9 @@ function submitAccount(credentials: CloudAccountCredentials) {
           <span :class="ui.choiceMark()" aria-hidden="true" />
         </RadioGroupItem>
       </RadioGroupRoot>
+      <!-- Forevector: checking the team's server shows only that it is checking. -->
       <form
-        v-if="kind === 'self-hosted'"
+        v-if="kind === 'self-hosted' && (step === 'server' || !offersOwnServer)"
         :class="choosing ? ui.address() : ui.addressAlone()"
         novalidate
         @submit.prevent="emit('continue')"
@@ -243,7 +251,10 @@ function submitAccount(credentials: CloudAccountCredentials) {
           {{ portal.approvalDescription }}
         </p>
         <p v-if="failureMessage" :class="ui.error()" role="alert">{{ failureMessage }}</p>
-        <div v-if="step === 'sign-in' && server.methods.length" :class="ui.methods()">
+        <div
+          v-if="step === 'sign-in' && (server.methods.length || offersOwnServer)"
+          :class="ui.methods()"
+        >
           <AppButton
             v-for="method in server.methods"
             :key="method"
@@ -258,6 +269,19 @@ function submitAccount(credentials: CloudAccountCredentials) {
               <CloudProviderLogo v-else :provider="method" class="size-4" />
             </template>
             {{ methodLabel(method) }}
+          </AppButton>
+          <!-- Forevector: a company that runs its own server signs in there instead. -->
+          <AppButton
+            v-if="offersOwnServer"
+            size="md"
+            variant="outline"
+            class="w-full"
+            :disabled="busy"
+            data-test-id="cloud-connect-own-server"
+            @click="emit('ownServer')"
+          >
+            <template #leading><icon-lucide-server class="size-4" /></template>
+            {{ t.useOwnServer }}
           </AppButton>
         </div>
         <div

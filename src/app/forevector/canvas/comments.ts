@@ -1,5 +1,5 @@
 /**
- * Comments on the canvas, as OpenPencil keeps them (`CommentThread`) and Figma shows them: a pin
+ * Comments on the canvas, as the editor keeps them (`CommentThread`) and shows them: a pin
  * at a point of the page, opened into its thread, replied to and resolved. They live in the
  * project's manifest, so they travel with the project to everyone who opens it. Each change is a
  * step to undo.
@@ -10,6 +10,7 @@ import type { CommentThread } from '@open-pencil/scene-graph'
 import type { Vector } from '@open-pencil/scene-graph/primitives'
 
 import { useCollabIdentity } from '@/app/collab/identity'
+import { dropUnsent } from '@/app/forevector/comments/discard'
 
 import { currentPage, editManifest, pageId, project } from './state'
 
@@ -42,10 +43,13 @@ function findThread(id: string): CommentThread | undefined {
   return project.value?.manifest.comments?.find((thread) => thread.id === id)
 }
 
-/** Starts a comment at a point of the canvas; a click elsewhere while one is open only closes it. */
+/**
+ * Starts a comment at a point of the canvas; a click elsewhere while one is open only closes it,
+ * after asking when that would drop unsent text.
+ */
 export function placeComment(at: Vector): void {
   if (commentDraft.value || openThread.value) {
-    closeComment()
+    dropUnsent(closeComment)
     return
   }
   commentDraft.value = { x: Math.round(at.x), y: Math.round(at.y) }
@@ -118,7 +122,7 @@ export function deleteReply(id: string, replyId: string): void {
   })
 }
 
-/** Deletes a thread, kept as a tombstone, as OpenPencil keeps one. */
+/** Deletes a thread, kept as a tombstone, as the editor keeps one. */
 export function deleteComment(id: string): void {
   changeThread(id, (thread) => {
     thread.deleted = true

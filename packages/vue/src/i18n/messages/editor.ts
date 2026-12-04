@@ -21,6 +21,7 @@ export const editorMessageDefaults = {
   stickyPlaceholder: 'Type anything, @mention anyone',
   /** What an empty connector label shows on the canvas while it is typed into. */
   connectorLabelPlaceholder: 'Add text',
+  emptyCanvasHint: params('Press {shortcut} and drag to draw a frame'),
   showUI: params('Show UI ({shortcut})'),
   openChat: 'Open AI chat',
   closeChat: 'Close AI chat',

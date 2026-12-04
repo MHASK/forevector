@@ -36,5 +36,22 @@
   "chooseWhere": "اختر وجهة الطبقات في كل حالة محذوفة",
   "discardTitle": "تجاهل التغييرات على الحالات؟",
   "discardDescription": "لم تُطبَّق التغييرات التي أجريتها هنا.",
-  "discard": "تجاهل"
+  "discard": "تجاهل",
+  "changedSinceReady": "تغيّر منذ الاعتماد",
+  "approvedBy": "اعتمده {name} · {time}",
+  "someone": "شخص ما",
+  "reviewChanges": "مراجعة التغييرات",
+  "changesSinceReady": "التغييرات على {name} منذ اعتماده",
+  "changedLayers": {
+    "zero": "لم تتغير أي طبقة",
+    "one": "تغيّرت طبقة واحدة",
+    "two": "تغيّرت طبقتان",
+    "few": "تغيّرت {count} طبقات",
+    "many": "تغيّرت {count} طبقة",
+    "other": "تغيّرت {count} طبقة"
+  },
+  "noCopyKept": "لم تُحفظ نسخة من هذه الطبقة عند اعتمادها لأنها كانت كبيرة جدًا، لذا لا يمكن عرضها كما كانت.",
+  "nothingChanged": "لم يتغير شيء بداخلها منذ اعتمادها.",
+  "openBranchReview": "فتح مراجعة الفرع",
+  "markReadyAgain": "وضع علامة جاهز مجددًا"
 }

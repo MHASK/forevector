@@ -11,6 +11,7 @@ import { messageStores } from '@open-pencil/vue/i18n'
 
 import { useComments } from '@/app/comments/use'
 import type { EditorStore } from '@/app/editor/session'
+import { focusLinkedNode } from '@/app/forevector/editing/link-target'
 import { toast } from '@/app/shell/ui'
 import { openStorageDocumentInNewTab } from '@/app/tabs'
 import { IS_BROWSER } from '@/constants'
@@ -36,13 +37,16 @@ export type CloudDocumentLink = {
   server: string
   versionId: string | null
   threadId?: string | null
+  /** Forevector: a layer to select and zoom to, as `?node=…` names it (Copy link). */
+  nodeId?: string | null
 }
 
 const linkSchema = v.object({
   documentId: v.string(),
   server: v.string(),
   versionId: v.nullable(v.string()),
-  threadId: v.optional(v.nullable(v.string()), null)
+  threadId: v.optional(v.nullable(v.string()), null),
+  nodeId: v.optional(v.nullable(v.string()), null)
 })
 
 /** How long an opened document's comments may take to arrive before its thread is given up on. */
@@ -61,7 +65,8 @@ export function readCloudDocumentLink(url: URL): CloudDocumentLink | null {
     documentId: path.id,
     server: url.origin,
     versionId: url.searchParams.get('version'),
-    threadId: url.searchParams.get('comment')
+    threadId: url.searchParams.get('comment'),
+    nodeId: url.searchParams.get('node')
   }
 }
 
@@ -100,6 +105,18 @@ export function cloudVersionLinkURL(store: EditorStore, versionId: string): stri
   const target = linkTarget(store)
   if (!target) return null
   return cloudDocumentURL(target.server.url, target.binding.documentId, versionId)
+}
+
+/**
+ * Forevector: the link to copy for a layer of the Cloud document in `store`, as Figma's Copy link
+ * does: the document's own address on its server, with `?node=…` naming the layer.
+ */
+export function cloudLayerLinkURL(store: EditorStore, nodeId: string): string | null {
+  const target = linkTarget(store)
+  if (!target) return null
+  const url = new URL(cloudDocumentURL(target.server.url, target.binding.documentId))
+  url.searchParams.set('node', nodeId)
+  return url.href
 }
 
 /**
@@ -158,6 +175,8 @@ export async function openCloudDocumentLink(link: CloudDocumentLink): Promise<vo
     }
   ).catch(() => null)
   if (store && link.threadId) await openThread(link.threadId)
+  // Forevector: a link to a layer selects it and zooms to it, on its own page; one to a page opens it.
+  if (store && link.nodeId) await focusLinkedNode(store, link.nodeId)
   if (!store || !link.versionId) return
   const shown = await client.getDocumentVersion(document.id, link.versionId).catch(() => null)
   if (shown) {

@@ -25,6 +25,9 @@ export type {
   RenderChunkKind
 } from './build'
 
+/** Forevector: how many regions' searches the index keeps, every tile of a few levels in view. */
+const MAX_CACHED_SEARCHES = 2048
+
 export class RenderChunkIndex {
   private readonly tree = new RBush<RenderChunk>()
   private readonly chunks = new Map<string, RenderChunk>()
@@ -36,6 +39,12 @@ export class RenderChunkIndex {
   private cachedBounds: Pick<RenderChunk, 'minX' | 'minY' | 'maxX' | 'maxY'> | null | undefined
   /** At least the largest backdrop reach of any chunk: it only grows until the index is reset. */
   private maxBackdropReach = 0
+  /**
+   * Forevector: what `search` found over each region, by its bounds, until the chunks change. The tile
+   * planner asks for every visible tile's chunks each frame, and a tile over a zoomed-out page
+   * holds thousands, which searching and sorting again on every frame spent most of it on.
+   */
+  private readonly searches = new Map<string, readonly RenderChunk[]>()
 
   static build(
     graph: SceneGraph,
@@ -96,7 +105,14 @@ export class RenderChunkIndex {
     if (graph) this.indexDependencies(graph, chunk)
   }
 
+  /** Forgets the bounds and what searches found: chunks, their places, or their order changed. */
+  private chunksChanged(): void {
+    this.cachedBounds = undefined
+    this.searches.clear()
+  }
+
   private unregister(chunk: RenderChunk): void {
+    this.searches.clear()
     this.tree.remove(chunk)
     this.chunks.delete(chunk.id)
     this.chunkIdsByNode.get(chunk.nodeId)?.delete(chunk.id)
@@ -136,7 +152,7 @@ export class RenderChunkIndex {
       this.tree.insert(chunk)
       this.register(chunk, graph)
     }
-    if (removed.length > 0 || added.length > 0) this.cachedBounds = undefined
+    if (removed.length > 0 || added.length > 0) this.chunksChanged()
     return { removed, added }
   }
 
@@ -255,7 +271,7 @@ export class RenderChunkIndex {
       (chunk) => chunk.nodeId === nodeId || this.isUnder(graph, chunk.nodeId, nodeId)
     )
     for (const chunk of removed) this.unregister(chunk)
-    if (removed.length > 0) this.cachedBounds = undefined
+    if (removed.length > 0) this.chunksChanged()
     return removed
   }
 
@@ -282,7 +298,7 @@ export class RenderChunkIndex {
         appendAll(added, rebuilt.added)
       }
     }
-    if (removed.length > 0) this.cachedBounds = undefined
+    if (removed.length > 0) this.chunksChanged()
     return { removed, added }
   }
 
@@ -314,7 +330,7 @@ export class RenderChunkIndex {
       this.tree.insert(chunk)
       this.register(chunk, graph)
     }
-    this.cachedBounds = undefined
+    this.chunksChanged()
     return { removed, added: built }
   }
 
@@ -380,6 +396,7 @@ export class RenderChunkIndex {
       const topIndex = topIndexById.get(chunk.topId)
       if (topIndex !== undefined) chunk.painterOrder = painterOrderOf(topIndex, chunk.localOrder)
     }
+    this.searches.clear()
   }
 
   /** The world bounds all chunks lie in, or null for an empty page. */
@@ -400,8 +417,19 @@ export class RenderChunkIndex {
     return bounds
   }
 
-  search(bounds: Pick<RenderChunk, 'minX' | 'minY' | 'maxX' | 'maxY'>): RenderChunk[] {
-    return this.tree.search(bounds).sort((a, b) => a.painterOrder - b.painterOrder)
+  /** The chunks over `bounds` in draw order; the same array until the chunks change. */
+  search(bounds: Pick<RenderChunk, 'minX' | 'minY' | 'maxX' | 'maxY'>): readonly RenderChunk[] {
+    const key = `${bounds.minX},${bounds.minY},${bounds.maxX},${bounds.maxY}`
+    const cached = this.searches.get(key)
+    if (cached) return cached
+    const found = this.tree.search(bounds).sort((a, b) => a.painterOrder - b.painterOrder)
+    // The oldest region goes first: a pan leaves the tiles it passed behind.
+    if (this.searches.size >= MAX_CACHED_SEARCHES) {
+      const oldest = this.searches.keys().next().value
+      if (oldest !== undefined) this.searches.delete(oldest)
+    }
+    this.searches.set(key, found)
+    return found
   }
 
   /** The chunks whose glass or background blur reads some of `bounds` from the canvas. */
@@ -445,7 +473,7 @@ export class RenderChunkIndex {
       })
       this.maxBackdropReach = Math.max(this.maxBackdropReach, chunk.backdropReach)
       this.tree.insert(chunk)
-      this.cachedBounds = undefined
+      this.chunksChanged()
       updated++
     }
     return updated
@@ -503,7 +531,7 @@ export class RenderChunkIndex {
     this.chunkIdsByDependency.clear()
     this.dependenciesByChunk.clear()
     this.chunkIdsByTop.clear()
-    this.cachedBounds = undefined
+    this.chunksChanged()
     this.maxBackdropReach = 0
   }
 }

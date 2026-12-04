@@ -52,6 +52,17 @@ export const cloudConnectBusy = ref(false)
 /** The address a verification link went to, while the dialog waits for it to be opened. */
 export const cloudConnectEmail = ref('')
 export const cloudConnectResent = ref(false)
+/**
+ * Forevector: signing in starts on the team's server, with its providers; a company that runs its
+ * own server takes the other path, its address, and Back leads from there to the team's server.
+ */
+const TEAM_SERVER_URL = normalizeCloudServerURL(FOREVECTOR_TEAM_SERVER_URL)
+/** Forevector: whether the person chose their company's own server over the team's. */
+export const cloudConnectOwnServer = ref(false)
+/** Forevector: whether the dialog offers the person's own server as the other way in. */
+export const cloudConnectOffersOwnServer = computed(
+  () => TEAM_SERVER_URL !== null && !cloudConnectOwnServer.value
+)
 const checked = shallowRef<CheckedServer | null>(null)
 /** Kept only while waiting for the email to be verified, to finish signing in afterwards. */
 let awaitingVerification: CloudAccountCredentials | null = null
@@ -89,6 +100,8 @@ export const cloudConnectServer = computed(() => {
 export const cloudConnectCanGoBack = computed(() => {
   const step = cloudConnectStep.value
   if (step === 'sign-up' || step === 'verify') return true
+  // Forevector: the team's server is the first screen; the person's own server leads back to it.
+  if (TEAM_SERVER_URL) return step !== 'device' && cloudConnectOwnServer.value
   if (step === 'sign-in') return cloudConnectChoosing.value || cloudConnectKind.value !== 'official'
   return false
 })
@@ -106,7 +119,8 @@ async function check(url: string, kind: CloudServer['kind']): Promise<void> {
   cloudConnectStep.value = 'checking'
   cloudConnectError.value = null
   try {
-    const discovery = await discoverCloudServer(url)
+    // Forevector: the person asked, so a recent failure does not answer for the server.
+    const discovery = await discoverCloudServer(url, { now: true })
     if (attempt !== generation) return
     checked.value = { url, kind, discovery }
     cloudConnectStep.value = 'sign-in'
@@ -121,7 +135,9 @@ async function check(url: string, kind: CloudServer['kind']): Promise<void> {
  * Opens the connect dialog: on the server choice, on one kind of server Settings already chose,
  * or on signing in to a server this app knows, such as one whose sign-in expired.
  */
-export function openCloudConnect(options: { kind?: CloudServer['kind']; serverId?: string } = {}) {
+export function openCloudConnect(
+  options: { kind?: CloudServer['kind']; serverId?: string; ownServer?: boolean } = {}
+) {
   device.cancel()
   checked.value = null
   resetAttempt()
@@ -130,17 +146,27 @@ export function openCloudConnect(options: { kind?: CloudServer['kind']; serverId
   // Forevector: a hosted server kept from before is never asked again.
   const known = FOREVECTOR_SELF_HOSTED_ONLY && found?.kind === 'official' ? null : found
   if (known) {
+    cloudConnectOwnServer.value = known.url !== TEAM_SERVER_URL
     cloudConnectChoosing.value = false
     cloudConnectKind.value = known.kind
     cloudConnectAddress.value = known.kind === 'self-hosted' ? known.url : ''
     void check(known.url, known.kind)
     return
   }
+  cloudConnectOwnServer.value = options.ownServer === true
+  // Forevector: the team's server and its providers first; the address only for another server.
+  if (TEAM_SERVER_URL && !options.ownServer) {
+    cloudConnectChoosing.value = false
+    cloudConnectKind.value = 'self-hosted'
+    cloudConnectAddress.value = TEAM_SERVER_URL
+    void check(TEAM_SERVER_URL, 'self-hosted')
+    return
+  }
   // Forevector: no choice of server, only the team's own address.
   const kind = FOREVECTOR_SELF_HOSTED_ONLY ? 'self-hosted' : options.kind
   cloudConnectChoosing.value = !kind
   cloudConnectKind.value = kind ?? 'official'
-  cloudConnectAddress.value = FOREVECTOR_TEAM_SERVER_URL
+  cloudConnectAddress.value = options.ownServer ? '' : FOREVECTOR_TEAM_SERVER_URL
   if (kind === 'official') {
     void check(OFFICIAL_CLOUD_URL, 'official')
     return
@@ -154,7 +180,10 @@ export function openCloudConnect(options: { kind?: CloudServer['kind']; serverId
  * puts it on Home when it is the first), or cancels; a link alone adds no server.
  */
 export function openCloudConnectTo(url: string): void {
-  openCloudConnect({ kind: 'self-hosted' })
+  openCloudConnect({
+    kind: 'self-hosted',
+    ownServer: normalizeCloudServerURL(url) !== TEAM_SERVER_URL
+  })
   cloudConnectAddress.value = url
   void check(url, 'self-hosted')
 }
@@ -187,9 +216,34 @@ export function continueCloudConnect(): void {
   void check(url, cloudConnectKind.value)
 }
 
+/** Forevector: leaves the team's server for the address of the company's own. */
+export function chooseOwnCloudServer(): void {
+  generation++
+  device.cancel()
+  checked.value = null
+  resetAttempt()
+  cloudConnectOwnServer.value = true
+  cloudConnectKind.value = 'self-hosted'
+  cloudConnectAddress.value = ''
+  cloudConnectStep.value = 'server'
+}
+
 export function backCloudConnect(): void {
   const step = cloudConnectStep.value
   cloudConnectFailure.value = null
+  // Forevector: from the own server's address back to the team's server and its providers.
+  if (
+    TEAM_SERVER_URL &&
+    cloudConnectOwnServer.value &&
+    (step === 'server' || step === 'checking')
+  ) {
+    generation++
+    resetAttempt()
+    cloudConnectOwnServer.value = false
+    cloudConnectAddress.value = TEAM_SERVER_URL
+    void check(TEAM_SERVER_URL, 'self-hosted')
+    return
+  }
   if (step === 'sign-up' || step === 'verify') {
     awaitingVerification = null
     cloudConnectStep.value = 'sign-in'

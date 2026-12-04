@@ -21,7 +21,8 @@ use windows::Win32::UI::WindowsAndMessaging::{
     WM_NCMOUSELEAVE, WM_SYSCOMMAND, WNDCLASSW, WS_CHILD, WS_EX_NOACTIVATE, WS_VISIBLE,
 };
 
-const CLASS: PCWSTR = w!("OpenPencilSnapLayouts");
+// Forevector: the window class carries the product's name.
+const CLASS: PCWSTR = w!("TomadoraSnapLayouts");
 /// Sent to the page with `true` when the pointer comes over the button and `false` when it leaves.
 const HOVER_EVENT: &str = "snap-layouts:hover";
 

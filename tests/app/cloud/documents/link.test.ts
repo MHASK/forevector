@@ -13,11 +13,14 @@ describe('Cloud document links', () => {
       documentId: DOCUMENT,
       server: SERVER,
       versionId: null,
-      threadId: null
+      threadId: null,
+      nodeId: null
     })
     expect(readCloudDocumentLink(new URL(`${base}?version=v1`))?.versionId).toBe('v1')
     // An email about a comment links to its thread.
     expect(readCloudDocumentLink(new URL(`${base}?comment=t1`))?.threadId).toBe('t1')
+    // Forevector: Copy link names a layer to select.
+    expect(readCloudDocumentLink(new URL(`${base}?node=0%3A12`))?.nodeId).toBe('0:12')
   })
 
   test('another address or a broken escape is no link', () => {

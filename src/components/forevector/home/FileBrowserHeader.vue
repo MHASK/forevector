@@ -3,6 +3,7 @@ import { useRouter } from 'vue-router'
 
 import type { DocumentKind } from '@open-pencil/scene-graph'
 import { useMessages } from '@open-pencil/vue/i18n'
+import { vTestId } from '@open-pencil/vue/testing'
 
 import { openCanvasTab, SHOWS_TABS } from '@/app/forevector/canvas/tabs'
 import { offersKind, OFFERS_CANVAS } from '@/app/forevector/kinds'
@@ -13,9 +14,10 @@ import FileBrowserMore from './FileBrowserMore.vue'
 import { fileBrowser } from './ui'
 
 /**
- * Forevector: the file browser's header, 48px as Figma's: the page's name, Import where files
- * land (Drafts, a workspace, a project), then a pill for each kind of file Home offers to create
- * (`@/app/forevector/kinds`: Design only, for now), and More, which imports from every page.
+ * Forevector: the file browser's header, drawn as Aura's 40px page header: the page's name,
+ * Import where files land (Drafts, a workspace, a project), then a button for each kind of file
+ * Home offers to create (`@/app/forevector/kinds`: Design only, for now), and More, which imports
+ * from every page.
  */
 const {
   heading,
@@ -34,13 +36,16 @@ const {
 }>()
 const emit = defineEmits<{ 'new-document': [kind: DocumentKind]; import: [] }>()
 
-/** What Home creates, each with its kind's mark in the colour its files show. */
+/**
+ * What Home creates, each as Aura's Create: its primary button, the kind's mark in the button's
+ * own ink.
+ */
 const CREATE_CHOICES = (
   [
-    { kind: 'design', label: 'createDesign', color: 'text-primary' },
-    { kind: 'board', label: 'createBoard', color: 'text-board' },
-    { kind: 'slides', label: 'createSlides', color: 'text-slides' }
-  ] as const satisfies ReadonlyArray<{ kind: DocumentKind; label: string; color: string }>
+    { kind: 'design', label: 'createDesign' },
+    { kind: 'board', label: 'createBoard' },
+    { kind: 'slides', label: 'createSlides' }
+  ] as const satisfies ReadonlyArray<{ kind: DocumentKind; label: string }>
 ).filter((choice) => offersKind(choice.kind))
 
 const files = useMessages('files')
@@ -78,14 +83,14 @@ function openCanvas() {
       >
         <button
           type="button"
-          :class="ui.pill()"
+          :class="ui.create()"
           v-test-id="`home-new-${choice.kind}`"
           :disabled="creatingDisabled"
           @click="emit('new-document', choice.kind)"
         >
           <component
             :is="DOCUMENT_KIND_ICONS[choice.kind]"
-            :class="[ui.pillIcon(), choice.color]"
+            :class="ui.pillIcon()"
             aria-hidden="true"
           />
           {{ files[choice.label] }}

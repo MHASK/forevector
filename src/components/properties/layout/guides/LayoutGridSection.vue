@@ -9,6 +9,7 @@ import { useMessages } from '@open-pencil/vue/i18n'
 import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
 
 import ColorInput from '@/components/ColorPicker/ColorInput.vue'
+import StyleHeaderButton from '@/components/forevector/styles/StyleHeaderButton.vue'
 import NumberField from '@/components/inputs/NumberField.vue'
 import SharedStyleField from '@/components/properties/shared-style/SharedStyleField.vue'
 import IconButton from '@/components/ui/button/IconButton.vue'
@@ -189,6 +190,8 @@ function gridPattern(grid: LayoutGrid): GridPattern {
   <PanelSection :label="panels.layoutGrids" :empty="grids.length === 0">
     <SharedStyleField v-if="targets.length === 1" kind="grid" :label="panels.gridStyle" />
     <template #actions>
+      <!-- Forevector: Figma UI3's style button in the header opens the style picker. -->
+      <StyleHeaderButton v-if="targets.length === 1" kind="grid" :label="panels.gridStyle" />
       <IconButton :label="panels.addLayoutGrid" @click="add">
         <icon-lucide-plus class="size-3.5" />
       </IconButton>

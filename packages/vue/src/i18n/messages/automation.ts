@@ -38,6 +38,9 @@ export const automationMessageDefaults = {
     'Another program listens on this port. Choose another port, then restart the server.',
   mcpFailureUnknown: 'MCP server could not start',
   mcpFailureUnknownHint: 'Start it again, or check the diagnostic details below.',
+  mcpFailureEditor: 'No editor is connected to the MCP server',
+  mcpFailureEditorHint:
+    'The server runs, but this window did not connect to it. Restart the server, or reload the window.',
   mcpFailureDetails: 'Details',
   mcpFailureCopy: 'Copy details',
   localServer: 'Local server',
@@ -117,8 +120,9 @@ export const automationMessageDefaults = {
   searchTools: 'Search tools',
   readOnlyTools: 'Read-only tools',
   sideEffectTools: 'Tools with side effects',
+  // Forevector: agents that connect through `Tomadora mcp` stay connected across a restart.
   toolsRestartNotice:
-    'Restart the MCP server, then reconnect stdio clients, to apply tool availability changes.',
+    'Restart the MCP server to apply tool changes. Connected agents keep working; reconnect one only to show it the changed tool list.',
   externalRestartNotice:
     'This server is managed by another process. Restart that process to apply changes.',
   restart: 'Restart MCP server',
@@ -127,6 +131,7 @@ export const automationMessageDefaults = {
   statusIdle: 'Not initialized',
   statusStarting: 'Starting',
   statusRunning: 'Running',
+  statusRunningNoEditor: 'Running, no editor connected',
   statusStopped: 'Stopped',
   statusError: 'Error'
 } as const

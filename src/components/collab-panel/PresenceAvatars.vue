@@ -9,16 +9,19 @@ import {
   PopoverTrigger
 } from 'reka-ui'
 import { tv } from 'tailwind-variants'
+import { computed } from 'vue'
 
 import { useMessages } from '@open-pencil/vue/i18n'
 
 import type { FollowTarget } from '@/app/presence/types'
+import { useFollowCard } from '@/components/forevector/presence/follow-card'
 import AvatarStack from '@/components/presence/AvatarStack.vue'
 import PersonAvatar from '@/components/presence/PersonAvatar.vue'
 import PresenceList from '@/components/presence/PresenceList.vue'
 import { isFollowing, type PresencePersonRow } from '@/components/presence/rows'
 import AppButton from '@/components/ui/button/AppButton.vue'
 import AppPopoverRoot from '@/components/ui/overlay/AppPopoverRoot.vue'
+import Tip from '@/components/ui/overlay/Tip.vue'
 import presenceAvatarsTheme from '@/theme/collaboration/presence-avatars'
 
 const presenceAvatars = tv(presenceAvatarsTheme)
@@ -30,7 +33,9 @@ const {
   rows,
   following,
   connected = false,
-  canLeave = false
+  canLeave = false,
+  size = 'sm',
+  selfMenu = true
 } = defineProps<{
   /** Ourselves first, then everyone else in the room. */
   rows: PresencePersonRow[]
@@ -39,6 +44,9 @@ const {
   connected?: boolean
   /** Whether the self menu offers leaving the room, which a stored document's room never does. */
   canLeave?: boolean
+  /** Forevector: `xs` is the measured top bar's face stack (22px faces), in the right panel's top row. */
+  size?: 'xs' | 'sm'
+  selfMenu?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -49,7 +57,8 @@ const emit = defineEmits<{
 
 const common = useMessages('common')
 const messages = useMessages('collaboration')
-const ui = presenceAvatars()
+const ui = computed(() => presenceAvatars({ size }))
+const card = useFollowCard<number>((target) => emit('follow', target))
 
 function personTarget(clientId: number): FollowTarget {
   return { kind: 'person', clientId }
@@ -57,14 +66,33 @@ function personTarget(clientId: number): FollowTarget {
 
 function toggleFollow(clientId: number) {
   const target = personTarget(clientId)
-  emit('follow', isFollowing(following, target) ? null : target)
+  card.follow(isFollowing(following, target) ? null : target)
 }
 </script>
 
 <template>
-  <AvatarStack data-test-id="collab-avatars" :people="rows" :max="MAX_PEERS + 1">
+  <AvatarStack data-test-id="collab-avatars" :people="rows" :max="MAX_PEERS + 1" :size="size">
     <template #person="{ person }">
-      <AppPopoverRoot v-if="person.clientId === undefined">
+      <Tip
+        v-if="person.clientId === undefined && !selfMenu"
+        :label="`${person.name || common.you} (${common.youSuffix})`"
+        side="bottom"
+      >
+        <span
+          role="img"
+          data-test-id="collab-local-face"
+          :aria-label="`${person.name || common.you} (${common.youSuffix})`"
+          class="relative shrink-0 rounded-full"
+        >
+          <PersonAvatar
+            :size="size"
+            :name="person.name || common.you"
+            :color="person.color"
+            :voice="person.voice"
+          />
+        </span>
+      </Tip>
+      <AppPopoverRoot v-else-if="person.clientId === undefined">
         <PopoverTrigger as-child>
           <button
             type="button"
@@ -73,6 +101,7 @@ function toggleFollow(clientId: number) {
             :class="ui.trigger()"
           >
             <PersonAvatar
+              :size="size"
               :name="person.name || common.you"
               :color="person.color"
               :agent-count="person.agents.length"
@@ -114,7 +143,15 @@ function toggleFollow(clientId: number) {
         </PopoverPortal>
       </AppPopoverRoot>
 
-      <HoverCardRoot v-else :open-delay="250" :close-delay="150">
+      <!-- Forevector: following from a face or its card closes the card, so Escape then stops
+           following. -->
+      <HoverCardRoot
+        v-else
+        :open="card.isOpen(person.clientId)"
+        :open-delay="250"
+        :close-delay="150"
+        @update:open="card.setOpen(person.clientId, $event)"
+      >
         <HoverCardTrigger as-child>
           <button
             type="button"
@@ -129,6 +166,7 @@ function toggleFollow(clientId: number) {
             @click="toggleFollow(person.clientId)"
           >
             <PersonAvatar
+              :size="size"
               :name="person.name"
               :color="person.color"
               :agent-count="person.agents.length"
@@ -145,19 +183,16 @@ function toggleFollow(clientId: number) {
             :side-offset="8"
             align="end"
           >
-            <PresenceList
-              :rows="[person]"
-              :following="following"
-              @follow="emit('follow', $event)"
-            />
+            <PresenceList :rows="[person]" :following="following" @follow="card.follow($event)" />
           </HoverCardContent>
         </HoverCardPortal>
       </HoverCardRoot>
     </template>
 
-    <!-- Everyone, by click or keyboard: hover cards are mouse-only. -->
+    <!-- Everyone, by click or keyboard: hover cards are mouse-only. Forevector: the measured top
+         bar's faces end without a list button; it shows there only as "+N" for faces left out. -->
     <template #overflow="{ hidden }">
-      <AppPopoverRoot v-if="rows.length > 1">
+      <AppPopoverRoot v-if="rows.length > 1 && (hidden > 0 || size !== 'xs')">
         <PopoverTrigger as-child>
           <button
             type="button"

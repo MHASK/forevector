@@ -60,7 +60,17 @@ const RAW_FIELD_COVERAGE = {
     'lineHeight',
     'strokeJoin',
     'strokeWeight',
-    'textAutoResize'
+    'textAutoResize',
+    // Forevector: the Prototype tab.
+    'overlayBackgroundAppearance',
+    'overlayBackgroundInteraction',
+    'overlayPositionType',
+    'prototypeBackgroundColor',
+    'prototypeDevice',
+    'prototypeInteractions',
+    'prototypeStartingPoint',
+    'scrollBehavior',
+    'scrollDirection'
   ],
   toolEditable: [
     'componentPropDefs',
@@ -110,7 +120,6 @@ const RAW_FIELD_COVERAGE = {
     'animationPresets',
     'objectAnimations',
     'parameterConsumptionMap',
-    'prototypeInteractions',
     'prototypeStartNodeID',
     'scatterStrokeSettings',
     'slideSpeakerNotes',

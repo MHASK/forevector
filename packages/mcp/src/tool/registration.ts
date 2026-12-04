@@ -17,6 +17,7 @@ import { askPath, type PathConsent } from '#mcp/consent'
 import type { RPCJSONObject } from '#mcp/json'
 import { MAX_RESULT_BYTES, fail, ok, resultTooLargeMessage } from '#mcp/result'
 import { createDocumentKindTools } from '#mcp/tool/document-kinds'
+import { registerForevectorTools } from '#mcp/tool/forevector'
 import { readFileInput, withFileInput } from '#mcp/tool/input'
 import { createToolDescriptors, getMCPToolDefinitions } from '#mcp/tool/manifest'
 import { toolAnnotations, type ToolDescriptor, type ToolPolicy } from '#mcp/tool/metadata'
@@ -278,7 +279,8 @@ export function registerTools(mcpServer: McpServer, options: RegisterToolsOption
         })
         const res = result as { ok?: boolean; result?: unknown; target?: unknown; error?: string }
         if (res.ok === false) return fail(new Error(res.error))
-        const response: { saved: true; path?: string; target?: unknown } = { saved: true }
+        // Forevector: where a save that missed the file went, as a branch, and the note to pass on.
+        const response: Record<string, unknown> = { ...(res.result as RPCJSONObject), saved: true }
         if (safePath) response.path = safePath.resolved
         if (res.target) response.target = res.target
         return ok(response)
@@ -476,8 +478,8 @@ export function registerTools(mcpServer: McpServer, options: RegisterToolsOption
       }
     }
   )
-
-  for (const command of ['undo', 'redo'] as const) {
+  // Forevector: get_branch and list_branches, read only, go as these do (#mcp/tool/branches/specs).
+  for (const command of ['undo', 'redo', 'get_branch', 'list_branches'] as const) {
     register(
       command,
       { inputSchema: v.strictObject({ ...automationTargetSchema }) },
@@ -538,6 +540,8 @@ export function registerTools(mcpServer: McpServer, options: RegisterToolsOption
     async () => ok({ prompt: CODEGEN_PROMPT })
   )
 
+  // Forevector: Home's work tools, HTML as layers, and the design memory (#mcp/tool/forevector).
+  registerForevectorTools(register, { sendRPC, options, mcpServer, resolvedRoot, consent, agent })
   if (agentSession?.defersTools) registerCallTool(mcpServer, callable, options.onToolSettled)
   // A session starts with the tools for the kinds of document the app has open.
   void kindTools.refresh()

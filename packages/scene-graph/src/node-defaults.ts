@@ -119,6 +119,8 @@ const COLLECTION_FIELDS = [
   'fills',
   'strokes',
   'effects',
+  // Forevector: CSS-style layer filters.
+  'filters',
   'layoutGrids',
   'guides',
   'fillGeometry',
@@ -145,7 +147,9 @@ const COLLECTION_FIELDS = [
   'exportSettings',
   'pluginData',
   'pluginRelaunchData',
-  'deletedFrom'
+  'deletedFrom',
+  // Forevector: prototype interactions.
+  'reactions'
 ] as const satisfies readonly (keyof SceneNode)[]
 
 export function createDefaultNode(
@@ -173,6 +177,7 @@ export function createDefaultNode(
     fills: overrides.fills ? sharedList(overrides.fills) : defaultFills(type),
     strokes: sharedList(overrides.strokes),
     effects: sharedList(overrides.effects),
+    filters: sharedList(overrides.filters),
     layoutGrids: sharedList(overrides.layoutGrids),
     guides: sharedList(overrides.guides),
     fillStyleId: null,
@@ -296,6 +301,14 @@ export function createDefaultNode(
     motionPresets: [],
     shapeUserHeight: 0,
     shapeTruncates: false,
+    // Forevector: prototyping.
+    reactions: sharedList(overrides.reactions),
+    flowStartingPoint: null,
+    overflowDirection: 'NONE',
+    scrollBehavior: 'SCROLLS',
+    overlaySettings: null,
+    prototypeDevice: null,
+    prototypeBackground: null,
     componentId: null,
     instanceOverrides: overrides.instanceOverrides ?? createInstanceOverrideState(),
     componentPropertyDefinitions: sharedList(overrides.componentPropertyDefinitions),

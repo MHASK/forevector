@@ -3,6 +3,7 @@ import { computed } from 'vue'
 
 import { useMessages } from '@open-pencil/vue/i18n'
 
+import { useSettingsLayoutTheme, useSettingsPageTitle } from '@/app/forevector/settings/layout'
 import { AppDialogBody } from '@/components/ui/dialog'
 import AppInput from '@/components/ui/input/AppInput.vue'
 import AppSelect from '@/components/ui/select/AppSelect.vue'
@@ -17,6 +18,9 @@ const { searchLabel } = defineProps<{ searchLabel: string }>()
 const search = defineModel<string>('search', { required: true })
 const show = defineModel<CapabilityFilter>('show', { required: true })
 
+// Forevector: laid out by the settings layout theme, so the Settings window aligns it with its pages.
+const layout = useSettingsLayoutTheme().slots
+const title = useSettingsPageTitle()
 const common = useMessages('common')
 const settings = useMessages('settings')
 const showOptions = computed(() => [
@@ -28,12 +32,10 @@ const showOptions = computed(() => [
 
 <template>
   <div class="@container/capability-page flex min-h-0 min-w-0 flex-1 flex-col">
-    <div
-      class="flex shrink-0 flex-col gap-3 border-b border-border px-5 pt-4 pb-3 sm:px-6"
-      data-slot="capability-toolbar"
-    >
+    <div :class="layout.capabilityHeader" data-slot="capability-toolbar">
+      <h1 v-if="title" :class="layout.title" data-test-id="settings-page-title">{{ title }}</h1>
       <div class="flex items-start justify-between gap-4 @max-md/capability-page:flex-col">
-        <p class="max-w-prose text-xs leading-relaxed text-muted"><slot name="description" /></p>
+        <p :class="layout.capabilityDescription"><slot name="description" /></p>
         <div v-if="$slots.actions" class="flex shrink-0 items-center gap-2">
           <slot name="actions" />
         </div>
@@ -58,7 +60,7 @@ const showOptions = computed(() => [
     </div>
     <!-- Padded inside the scroll area, so the list's group rows stick to its very top. -->
     <AppDialogBody :ui="{ body: 'p-0' }">
-      <div class="flex flex-col gap-3 p-5 sm:p-6">
+      <div :class="layout.capabilityBody">
         <slot />
       </div>
     </AppDialogBody>

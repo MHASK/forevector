@@ -7,7 +7,7 @@ import {
   ListboxItem,
   ListboxRoot
 } from 'reka-ui'
-import { provide, toRef } from 'vue'
+import { provide, toRef, useTemplateRef, watch } from 'vue'
 
 import { COMMAND_PALETTE_KEY } from './context'
 import type {
@@ -32,8 +32,22 @@ const {
   resultLimit?: number
 }>()
 
-const emit = defineEmits<{ select: [item: CommandPaletteItem] }>()
+const emit = defineEmits<{ select: [item: CommandPaletteItem]; search: [term: string] }>()
 const palette = useCommandPalette(() => ({ groups, resultLimit }))
+watch(palette.searchTerm, (term) => emit('search', term))
+const listbox = useTemplateRef<{
+  highlightedElement: HTMLElement | null
+  highlightFirstItem: () => void
+}>('listbox')
+watch(
+  palette.filteredGroups,
+  () => {
+    const root = listbox.value
+    if (!root || !palette.searchTerm.value || root.highlightedElement?.isConnected) return
+    root.highlightFirstItem()
+  },
+  { flush: 'post' }
+)
 
 provide(COMMAND_PALETTE_KEY, {
   groups: toRef(() => groups),
@@ -53,7 +67,10 @@ function select(item: CommandPaletteItem) {
 </script>
 
 <template>
+  <!-- Forevector: emits `search` with what is typed, for a host's searched group (types.ts), and -->
+  <!-- highlights the first result again when results that come later leave none highlighted. -->
   <ListboxRoot
+    ref="listbox"
     v-model="palette.selectedId.value"
     :class="ui?.root"
     :data-searching="palette.searchTerm.value ? '' : undefined"

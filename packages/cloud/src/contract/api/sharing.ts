@@ -1,7 +1,7 @@
 import { oc } from '@orpc/contract'
 import * as v from 'valibot'
 
-import { collaborationTicketSchema } from '../collaboration'
+import { collaborationTicketRequestSchema, collaborationTicketSchema } from '../collaboration'
 import { documentDownloadSchema, documentImageLinkSchema } from '../documents'
 import { fileDocumentReportResponseSchema, fileDocumentReportSchema } from '../reports'
 import {
@@ -99,7 +99,13 @@ export const sharingContract = {
     .output(v.object({ accepted: acceptedInvitationSchema })),
   collaborationTicket: route
     .meta(at('POST', '/documents/{documentId}/collaboration-ticket'))
-    .input(v.object({ params: documentParamsSchema }))
+    // Forevector: the peer's key, for a room pass bound to it.
+    .input(
+      v.object({
+        params: documentParamsSchema,
+        body: v.optional(collaborationTicketRequestSchema)
+      })
+    )
     .output(ticketResultSchema)
 }
 

@@ -16,9 +16,12 @@ import { createDocumentRequests } from './documents'
 import { createImageRequests } from './images'
 import { createLibraryRequests } from './libraries'
 import { CloudAPIError } from './response'
+// Forevector: passes to the peer-to-peer rooms of a project's files.
+import { createRoomPassRequests } from './room-passes'
 import { createSharingRequests } from './sharing'
 import { createTeamRequests } from './teams'
 import { createVersionRequests } from './versions'
+import { createWorkRequests } from './work'
 import { createWorkspaceRequests } from './workspaces'
 
 export { CloudAPIError } from './response'
@@ -33,7 +36,8 @@ export type CloudRequestOptions = {
 function apiURL(baseURL: string): string {
   const url = new URL(baseURL)
   if (url.protocol !== 'https:' && url.protocol !== 'http:') {
-    throw new CloudAPIError('OpenPencil Cloud API URL must use HTTP or HTTPS', 0)
+    // Forevector: the server product's name, here and below.
+    throw new CloudAPIError('Tomadora Cloud API URL must use HTTP or HTTPS', 0)
   }
   url.pathname = url.pathname.replace(/\/$/, '')
   url.search = ''
@@ -60,7 +64,7 @@ function boundedFetch(fetch: CloudFetch = globalThis.fetch): CloudFetch {
 export function createCloudAPIClient(baseURL: string, options: CloudRequestOptions = {}) {
   // An access token goes only where nobody between can read it, as services tokens do.
   if (options.accessToken && !sendsTokenSafely(apiURL(baseURL))) {
-    throw new CloudAPIError('OpenPencil Cloud takes an access token only over HTTPS', 0)
+    throw new CloudAPIError('Tomadora Cloud takes an access token only over HTTPS', 0)
   }
   const contract = createCloudContractClient(apiURL(baseURL), {
     fetch: boundedFetch(options.fetch),
@@ -99,7 +103,11 @@ export function createCloudAPIClient(baseURL: string, options: CloudRequestOptio
     ...createSharingRequests(contract.sharing, contract.publicSharing),
     ...createCommunityRequests(contract.community),
     // Forevector: teams, projects, groups, workspace sign-in, invite links, and the audit log.
-    ...createTeamRequests(contract.teams)
+    ...createTeamRequests(contract.teams),
+    // Forevector: the server's copy of each project's work space.
+    ...createWorkRequests(contract.work),
+    // Forevector: passes to the peer-to-peer rooms of a project's files.
+    ...createRoomPassRequests(contract.roomPasses)
   }
 }
 

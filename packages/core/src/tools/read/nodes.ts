@@ -1,5 +1,6 @@
 import * as v from 'valibot'
 
+import { includesNeedle, searchNeedle } from '#core/editor/search/text'
 import type { FigmaNodeProxy } from '#core/figma-api'
 import { graphOf } from '#core/figma-api/graph'
 import type { FigmaNodeType } from '#core/figma-api/members'
@@ -184,11 +185,17 @@ export interface FindNodesResult {
 
 export const findNodes = defineTool({
   name: 'find_nodes',
-  description: 'Find nodes on the current page by name pattern and/or type.',
+  description: 'Find nodes on the current page by name pattern, text content and/or type.',
   execution: { kind: 'sync', mutation: 'none' },
   input: v.strictObject({
     name: v.optional(
       v.pipe(v.string(), v.description('Name substring to match (case-insensitive)'))
+    ),
+    text: v.optional(
+      v.pipe(
+        v.string(),
+        v.description('Substring of a text layer’s characters to match (case-insensitive)')
+      )
     ),
     type: v.optional(v.pipe(v.picklist(LAYER_TYPES), v.description('Node type filter'))),
     limit: v.optional(
@@ -199,10 +206,13 @@ export const findNodes = defineTool({
   }),
   execute: (figma, args) => {
     const page = figma.currentPage
-    const name = args.name?.toLowerCase()
+    // Forevector: the layers panel's search matches names and words the same way.
+    const name = searchNeedle(args.name ?? '')
+    const text = searchNeedle(args.text ?? '')
     const matches = page.findAll((node) => {
       if (args.type && node.type !== args.type) return false
-      if (name && !node.name.toLowerCase().includes(name)) return false
+      if (name && !includesNeedle(node.name, name)) return false
+      if (text && (node.type !== 'TEXT' || !includesNeedle(node.characters, text))) return false
       return true
     })
     const result: FindNodesResult = {

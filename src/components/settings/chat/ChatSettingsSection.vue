@@ -13,6 +13,12 @@ import {
 import { AGENT_STEP_LIMIT_MIN, AGENT_STEP_LIMIT_MAX } from '@/app/ai/reply/schema'
 import { resolveAgentStepLimit } from '@/app/ai/reply/step-limit'
 import { openToolAccessSettings } from '@/app/automation/tool-access/settings/use'
+import {
+  AGENT_RUNS_AT_ONCE_DEFAULT,
+  AGENT_RUNS_AT_ONCE_MAX,
+  AGENT_RUNS_AT_ONCE_MIN,
+  agentRunsAtOnce
+} from '@/app/forevector/work/agent/device-cap'
 import { DEFAULT_APP_PREFERENCES } from '@/app/settings/preferences/store'
 import SettingsGroup from '@/components/settings/layout/SettingsGroup.vue'
 import SettingsRow from '@/components/settings/layout/SettingsRow.vue'
@@ -26,6 +32,20 @@ import { settingsSelectUI } from '@/theme/settings/controls'
 const ai = useMessages('ai')
 const automation = useMessages('automation')
 const settings = useMessages('settings')
+const workAgent = useMessages('work/agent')
+const runsAtOnceOptions = Array.from(
+  { length: AGENT_RUNS_AT_ONCE_MAX - AGENT_RUNS_AT_ONCE_MIN + 1 },
+  (_, index) => ({
+    value: String(AGENT_RUNS_AT_ONCE_MIN + index),
+    label: String(AGENT_RUNS_AT_ONCE_MIN + index)
+  })
+)
+const runsAtOnce = computed({
+  get: () => String(agentRunsAtOnce.value),
+  set: (value: string) => {
+    agentRunsAtOnce.value = Number(value)
+  }
+})
 const stepPresets = [25, 50, 100, 200]
 const defaults = DEFAULT_APP_PREFERENCES.chat
 const defaultSteps = resolveAgentStepLimit(defaults.maxAgentSteps)
@@ -111,6 +131,22 @@ const previewOptions = computed(() => [
           :label="ai.maxAgentSteps"
           :custom-label="ai.maxAgentStepsCustom"
           :range-message="limitMessage"
+        />
+      </SettingsRow>
+      <!-- Forevector Wave 1: how many task runs this device's agent works on at once. -->
+      <SettingsRow
+        :label="workAgent.runsAtOnce"
+        :description="workAgent.runsAtOnceHint"
+        :modified="agentRunsAtOnce !== AGENT_RUNS_AT_ONCE_DEFAULT"
+        class="max-sm:flex-col max-sm:items-stretch"
+        data-test-id="settings-agent-runs-at-once"
+        @reset="agentRunsAtOnce = AGENT_RUNS_AT_ONCE_DEFAULT"
+      >
+        <AppSelect
+          v-model="runsAtOnce"
+          :label="workAgent.runsAtOnce"
+          :options="runsAtOnceOptions"
+          :ui="settingsSelectUI"
         />
       </SettingsRow>
     </SettingsGroup>

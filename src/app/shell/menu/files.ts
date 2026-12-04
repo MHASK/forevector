@@ -5,7 +5,7 @@ import { uniq } from 'es-toolkit/array'
 import { basename } from 'pathe'
 import { decode } from 'ufo'
 
-import { BUILTIN_IO_FORMATS, IORegistry } from '@open-pencil/core/io'
+import { BUILTIN_IO_FORMATS, IORegistry, TOMADORA_EXTENSION } from '@open-pencil/core/io'
 import { MAX_REMOTE_FILE_BYTES, readBoundedBody } from '@open-pencil/core/io/remote'
 import { errorMessage, isAbortError } from '@open-pencil/std/errors'
 import { anySignal } from '@open-pencil/std/timing'
@@ -16,12 +16,15 @@ import type { EditorStore } from '@/app/editor/active-store'
 import { notificationMessages } from '@/app/i18n/notifications'
 import { rememberRecentFile } from '@/app/recent-files'
 import { toast } from '@/app/shell/ui'
-import { getTabsSnapshot, openFileInNewTab, switchTab } from '@/app/tabs'
+import { getTabsSnapshot, openFileInNewTab, switchTab, type TabOpenOptions } from '@/app/tabs'
 import { findTabByFileIdentity } from '@/app/tabs/open/identity'
 import { isTauri } from '@/app/tauri/env'
 import { IS_BROWSER } from '@/constants'
 
-const io = new IORegistry(BUILTIN_IO_FORMATS)
+// Forevector: a `.tomadora` folder is a git folder's file, opened from there (app/forevector/git).
+const io = new IORegistry(
+  BUILTIN_IO_FORMATS.filter((format) => !format.extensions.includes(TOMADORA_EXTENSION))
+)
 /** HTML pages, which open as documents or are placed as layers. */
 export const DOM_DOCUMENT_EXTENSIONS = ['html', 'htm', 'xhtml'] as const
 const READABLE_DOCUMENT_EXTENSIONS = uniq([
@@ -73,7 +76,12 @@ function fileNameFromURL(url: URL): string {
 
 /** Fetches a document over HTTP and opens it in a new tab. Browser builds only. */
 /** Opens the design file at `url` in a new tab, and resolves with that tab's store. */
-export async function openBrowserFileFromURL(url: URL, init?: RequestInit): Promise<EditorStore> {
+export async function openBrowserFileFromURL(
+  url: URL,
+  init?: RequestInit,
+  // Forevector: an agent's file can open behind the tab in front (`TabOpenOptions`).
+  { activate = true }: TabOpenOptions = {}
+): Promise<EditorStore> {
   // The cap needs a controller of its own, so a caller's signal is combined with it
   // rather than replaced: dropping it would leave the caller unable to cancel.
   const controller = new AbortController()
@@ -90,7 +98,7 @@ export async function openBrowserFileFromURL(url: URL, init?: RequestInit): Prom
   const name = fileNameFromURL(url)
   assertSupportedDesignFile(name)
   const file = new File([bytes], name, { type: 'application/octet-stream' })
-  return openFileInNewTab(file, { path: url.href })
+  return openFileInNewTab(file, { path: url.href, activate })
 }
 
 function isSupportedDesignFile(fileName: string): boolean {
@@ -180,14 +188,15 @@ async function readOrPickDesignFile(path: string): Promise<{ file: File; path: s
  */
 export async function openFileFromPath(
   path: string,
-  { askAgain = false }: { askAgain?: boolean } = {}
+  // Forevector: an agent's file can open behind the tab in front (`TabOpenOptions`).
+  { askAgain = false, activate = true }: { askAgain?: boolean } & TabOpenOptions = {}
 ): Promise<EditorStore | undefined> {
   if (!isTauri()) return undefined
   const read = askAgain
     ? await readOrPickDesignFile(path)
     : { file: await readTauriDesignFile(path), path }
   if (!read) return undefined
-  const store = await openFileInNewTab(read.file, { path: read.path })
+  const store = await openFileInNewTab(read.file, { path: read.path, activate })
   rememberRecentFile(read.path, store.state.documentKind)
   return store
 }

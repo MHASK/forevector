@@ -1,3 +1,5 @@
+import { detectPlatform } from '@tanstack/hotkeys'
+
 import type { Editor } from '@open-pencil/core'
 
 import type { createGuideInput } from '#vue/canvas/guides/input'
@@ -10,7 +12,7 @@ import { cancelNodeEditDrag, handleBendHandleMove } from '#vue/canvas/vector-inp
 import { attachModifiers, handleConnectorDrawMove } from '#vue/shared/input/connector/draw'
 import { handleDrawMove } from '#vue/shared/input/draw'
 import { cancelMove, handleMoveMove } from '#vue/shared/input/move/drag'
-import { applyResize } from '#vue/shared/input/resize/apply'
+import { applyResize, type ResizeModifiers } from '#vue/shared/input/resize/apply'
 import { applySelectionResize, cancelResizeDrag } from '#vue/shared/input/resize/selection'
 import { applyScale } from '#vue/shared/input/scale'
 import { applyStickyScale } from '#vue/shared/input/sticky/scale'
@@ -132,11 +134,11 @@ export function moveCanvasDrag(
     return
   }
   if (d.type === 'resize') {
-    applyResize(d, cx, cy, e.shiftKey, editor, e.ctrlKey)
+    applyResize(d, cx, cy, e.shiftKey, editor, e.ctrlKey, resizeModifiers(e))
     return
   }
   if (d.type === 'resize-selection') {
-    applySelectionResize(d, cx, cy, e.shiftKey, editor, e.ctrlKey)
+    applySelectionResize(d, cx, cy, e.shiftKey, editor, e.ctrlKey, resizeModifiers(e))
     return
   }
 
@@ -166,7 +168,8 @@ export function moveCanvasDrag(
   }
 
   if (d.type === 'draw') {
-    handleDrawMove(d, cx, cy, e.shiftKey)
+    // Forevector: ⌥ draws from the centre, as in Figma.
+    handleDrawMove(d, cx, cy, e.shiftKey, e.altKey)
     return
   }
 
@@ -205,7 +208,16 @@ export function moveCanvasDrag(
     return
   }
 
-  transform.handleMarqueeMove(d, cx, cy)
+  // Forevector: ⌘ (Ctrl elsewhere) while dragging selects nested layers, as in Figma.
+  transform.handleMarqueeMove(d, cx, cy, { deep: e.metaKey || e.ctrlKey })
+}
+
+/**
+ * Forevector: ⌥ resizes from the centre and ⌘ (Ctrl on Windows and Linux) resizes a frame without
+ * its children, as in Figma.
+ */
+function resizeModifiers(e: MouseEvent): ResizeModifiers {
+  return { centred: e.altKey, keepsChildren: detectPlatform() === 'mac' ? e.metaKey : e.ctrlKey }
 }
 
 /** Drops what a drag showed without changing the document. */

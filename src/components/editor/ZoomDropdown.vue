@@ -9,10 +9,13 @@ import {
 import { computed, nextTick, ref, watch } from 'vue'
 
 import { resolveEditorProfile } from '@open-pencil/core'
-import { useEditorCommands } from '@open-pencil/vue/editor/commands'
+import { formatShortcut, useEditorCommands } from '@open-pencil/vue/editor/commands'
 import { useMessages } from '@open-pencil/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
+import { layoutGuidesKeys } from '@/app/forevector/editing/keys'
+import { toggleLayoutGuides } from '@/app/forevector/editing/shortcuts'
+import { ZOOM_IN_STEP, ZOOM_OUT_STEP, zoomStep } from '@/app/forevector/editing/zoom'
 import {
   setCommentsOnCanvas,
   setMinimapShown,
@@ -90,12 +93,12 @@ function toggleRemoteCursors() {
 
 function zoomIn() {
   const center = store.viewportScreenCenter()
-  store.applyZoom(-100, center.x, center.y)
+  zoomStep(store, ZOOM_IN_STEP, center.x, center.y)
 }
 
 function zoomOut() {
   const center = store.viewportScreenCenter()
-  store.applyZoom(100, center.x, center.y)
+  zoomStep(store, ZOOM_OUT_STEP, center.x, center.y)
 }
 
 const ZOOM_PRESETS = [
@@ -121,16 +124,19 @@ watch(open, (v) => {
 <template>
   <AppDropdownMenuRoot v-model:open="open">
     <DropdownMenuTrigger as-child>
-      <!-- Forevector: Figma UI3's zoom menu, a 24px button in white with its chevron. -->
+      <!-- Forevector: Aura's menu button, a ghost button with its chevron (`.ui-button`,
+      `.ui-button-ghost`; git-workflow.tsx's scope menu): 12px at weight 450, 6 between the value
+      and a 16px chevron, the hover lift, in the text colour. In the panel it is small
+      (`.ui-control-sm`: 28px, padded 10, radius 6), and the tab row gives it the link colour
+      (theme/forevector/properties-tabs.ts); in a split pane's 28px header it is extra small
+      (`.ui-control-xs`: 24px, padded 8, radius 4). -->
       <button
         data-test-id="zoom-dropdown-trigger"
-        class="flex h-6 cursor-pointer items-center gap-0.5 rounded-[0.3125rem] ps-2 pe-1 text-2xs text-surface tabular-nums hover:bg-hover data-[state=open]:bg-hover"
-        :class="paneId ? 'shrink-0' : 'ms-auto'"
+        class="flex cursor-pointer items-center gap-1.5 border border-transparent text-xs font-[450] whitespace-nowrap text-surface tabular-nums transition-[background-color,border-color] duration-150 hover:bg-hover data-[state=open]:bg-hover motion-reduce:transition-none"
+        :class="paneId ? 'h-6 shrink-0 rounded px-2' : 'ms-auto h-7 rounded-md px-2.5'"
       >
         {{ zoomPercent() }}%
-        <span class="flex size-4 items-center justify-center" aria-hidden="true">
-          <icon-lucide-chevron-down class="size-3" />
-        </span>
+        <icon-lucide-chevron-down class="size-4 shrink-0" aria-hidden="true" />
       </button>
     </DropdownMenuTrigger>
 
@@ -143,13 +149,15 @@ watch(open, (v) => {
         @escape-key-down="cancelInput"
       >
         <MenuScrollArea>
-          <div class="px-1 py-1">
+          <!-- Forevector: the zoom level is the measured elevated 24px field, 8 in from the menu
+          edges; typing into it takes the 2px focus blue outline. -->
+          <div class="px-2 py-1">
             <input
               v-if="editing"
               ref="inputRef"
               v-model="inputValue"
               data-test-id="zoom-input"
-              class="w-full rounded border border-accent bg-input px-2 py-1 text-xs text-surface outline-none"
+              class="h-6 w-full rounded-md border-0 bg-control px-1.5 text-xs text-gray-1 tabular-nums shadow-(--fv-shadow-control) outline-2 outline-ring outline-solid"
               @blur="commitInput"
               @keydown.enter="commitInput"
               @keydown.escape.stop="cancelInput"
@@ -157,7 +165,7 @@ watch(open, (v) => {
             <button
               v-else
               data-test-id="zoom-input-trigger"
-              class="w-full cursor-pointer rounded border border-border bg-input px-2 py-1 text-start text-xs text-surface hover:border-muted"
+              class="h-6 w-full cursor-pointer rounded-md border-0 bg-control px-1.5 text-start text-xs text-gray-1 tabular-nums shadow-(--fv-shadow-control) outline-hidden focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid"
               @click="startEditing"
             >
               {{ zoomPercent() }}%
@@ -166,6 +174,8 @@ watch(open, (v) => {
 
           <DropdownMenuSeparator :class="menuCls.separator" />
 
+          <!-- Forevector: Zoom in and out keep the selection in the middle while View › Preferences
+          › Zoom into selection is on (`forevector/editing/zoom`). -->
           <DropdownMenuItem :class="itemCls" @select="zoomIn">
             <span class="flex-1">{{ menuText.zoomIn }}</span>
             <AppShortcutText>{{ appMenuShortcutLabel('zoom-in') }}</AppShortcutText>
@@ -177,6 +187,17 @@ watch(open, (v) => {
           <DropdownMenuItem :class="itemCls" @select="getCommand('view.zoomFit').run()">
             <span class="flex-1">{{ commands.zoomToFit }}</span>
             <AppShortcutText>{{ appMenuShortcutLabel('view.zoomFit') }}</AppShortcutText>
+          </DropdownMenuItem>
+          <!-- Forevector: Zoom to selection after Zoom to fit, as the reference's zoom menu has it;
+          greyed with nothing selected. -->
+          <DropdownMenuItem
+            :class="itemCls"
+            data-test-id="zoom-menu-selection"
+            :disabled="!getCommand('view.zoomSelection').enabled.value"
+            @select="getCommand('view.zoomSelection').run()"
+          >
+            <span class="flex-1">{{ commands.zoomToSelection }}</span>
+            <AppShortcutText>{{ appMenuShortcutLabel('view.zoomSelection') }}</AppShortcutText>
           </DropdownMenuItem>
           <DropdownMenuItem
             v-for="preset in ZOOM_PRESETS"
@@ -214,6 +235,19 @@ watch(open, (v) => {
             />
             <span class="flex-1">{{ menuText.snapToPixelGrid }}</span>
             <AppShortcutText>{{ appMenuShortcutLabel('snap-pixel-grid') }}</AppShortcutText>
+          </DropdownMenuItem>
+          <!-- Forevector: View › Layout guides, as in Figma. -->
+          <DropdownMenuItem
+            :class="itemCls"
+            data-test-id="zoom-menu-layout-guides"
+            @select.prevent="toggleLayoutGuides(store)"
+          >
+            <icon-lucide-check
+              v-if="store.state.showLayoutGuides !== false"
+              class="absolute inset-s-2 size-3.5"
+            />
+            <span class="flex-1">{{ menuText.layoutGuides }}</span>
+            <AppShortcutText>{{ formatShortcut(layoutGuidesKeys()) }}</AppShortcutText>
           </DropdownMenuItem>
           <DropdownMenuItem v-if="offersRulers" :class="itemCls" @select.prevent="toggleRulers">
             <icon-lucide-check v-if="store.state.showRulers" class="absolute inset-s-2 size-3.5" />

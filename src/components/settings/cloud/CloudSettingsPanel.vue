@@ -18,6 +18,7 @@ import IconButton from '@/components/ui/button/IconButton.vue'
 import AppActionRow from '@/components/ui/list/AppActionRow.vue'
 import AppDropdownMenuRoot from '@/components/ui/menu/AppDropdownMenuRoot.vue'
 import { menu } from '@/components/ui/menu/menu'
+import { settingsActionRowUI } from '@/theme/forevector/settings-action-row'
 
 import type { CloudServerEntry } from './types'
 import { cloudServers } from './ui'
@@ -58,7 +59,8 @@ const title = (server: CloudServerEntry) =>
 
 <template>
   <SettingsPage>
-    <SettingsSection>
+    <!-- Forevector: Settings names this page Account, so its one section reads as the page's intro. -->
+    <SettingsSection intro>
       <template #title>{{ t.settingsTitle }}</template>
       <template #description>
         {{ servers.length ? t.settingsDescription : t.settingsEmptyDescription }}
@@ -76,8 +78,9 @@ const title = (server: CloudServerEntry) =>
 
       <!-- A campaign's note, such as what OpenPencil Cloud offers, for an install signed out. -->
       <slot name="campaign" />
+      <!-- Forevector: the two ways to add a server are open rows, as Aura's settings rows. -->
       <div v-if="!servers.length" :class="ui.choices()">
-        <AppActionRow v-if="listed" @click="emit('connect', 'official')">
+        <AppActionRow v-if="listed" :ui="settingsActionRowUI" @click="emit('connect', 'official')">
           <template #leading>
             <span :class="ui.choiceIcon()"><icon-lucide-cloud class="size-4" /></span>
           </template>
@@ -87,7 +90,7 @@ const title = (server: CloudServerEntry) =>
             ><icon-lucide-chevron-right data-direction="reading" class="size-3.5"
           /></template>
         </AppActionRow>
-        <AppActionRow @click="emit('connect', 'self-hosted')">
+        <AppActionRow :ui="settingsActionRowUI" @click="emit('connect', 'self-hosted')">
           <template #leading>
             <span :class="ui.choiceIcon()"><icon-lucide-server class="size-4" /></span>
           </template>

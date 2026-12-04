@@ -10,6 +10,7 @@ import { cloudServerHost } from '../servers/address'
 import { cloudServers, findCloudServer } from '../servers/store'
 import { cloudAPIClient, checkedCloudConnection, cloudConnection } from '../sessions/connection'
 import { CLOUD_STORAGE_PROVIDER_ID } from '../sessions/token'
+import { cloudStoresTeamFiles } from './team-storage'
 
 /**
  * The workspaces of every signed-in server, as places Save to can put a document. Servers still
@@ -20,6 +21,8 @@ export async function cloudSaveDestinations(): Promise<SaveDestination[]> {
   return cloudServers.value.flatMap((server) => {
     const connection = cloudConnection(server.id)
     if (connection.state !== 'signed-in') return []
+    // Forevector: a server that stores no team files is no place to save one.
+    if (!cloudStoresTeamFiles(server.id)) return []
     const place = { id: server.id, label: cloudServerHost(server.url) }
     const gallery = connection.discovery?.community?.workspaceId
     return connection.workspaces.map((workspace): SaveDestination => {

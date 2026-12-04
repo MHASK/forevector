@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { TreeRoot } from 'reka-ui'
-import { computed, nextTick, onScopeDispose, ref } from 'vue'
+import { computed, nextTick, onScopeDispose, reactive, ref, watch } from 'vue'
 
 import { useEditor } from '#vue/editor/context'
 import { provideLayerTree } from '#vue/primitives/LayerTree/context'
@@ -37,6 +37,20 @@ const {
   expandSelectionAncestors
 } = useLayerTreeRows(editor)
 const selectedIds = computed(() => editor.state.selectedIds)
+/**
+ * Forevector: the slot's selected ids, one set kept in step with the selection. The slot renders
+ * every visible row, so handing it each new selection drew all of them again; rows read
+ * `isSelected` from their own item, and a slot that reads this set's members still follows them.
+ */
+const slotSelectedIds = reactive(new Set<string>())
+watch(
+  selectedIds,
+  (ids) => {
+    slotSelectedIds.clear()
+    for (const id of ids) slotSelectedIds.add(id)
+  },
+  { immediate: true, flush: 'sync' }
+)
 const focused = ref(false)
 let virtualizer: LayerTreeVirtualizer | null = null
 let selectionAnchorId: string | null = null
@@ -66,12 +80,15 @@ function scrollToNode(id: string) {
   })
 }
 
-function onSelectionChanged(ids: string[]) {
-  expandSelectionAncestors(ids)
+function onSelectionChanged(ids: string[], previous: readonly string[] = []) {
+  // Forevector: a selection that only lost layers, as when someone else deletes one, opens and
+  // scrolls nothing, so the list stays where the person left it.
+  const shrank = ids.every((id) => previous.includes(id))
+  if (!shrank) expandSelectionAncestors(ids)
   if (applyingSelection) return
   const visibleIds = new Set(visibleRows.value.map((row) => row.node.id))
   selectionAnchorId = ids.find((id) => visibleIds.has(id)) ?? null
-  if (selectionAnchorId) scrollToNode(selectionAnchorId)
+  if (selectionAnchorId && !shrank) scrollToNode(selectionAnchorId)
 }
 
 const stopSelectionSync = editor.onEditorEvent('selection:changed', onSelectionChanged)
@@ -180,7 +197,7 @@ provideLayerTree({
       :visible-rows="visibleRows"
       :expanded="expanded"
       :tree-version="treeVersion"
-      :selected-ids="selectedIds"
+      :selected-ids="slotSelectedIds"
       :focused="focused"
       :dragging-id="draggingId"
       :instruction="instruction"

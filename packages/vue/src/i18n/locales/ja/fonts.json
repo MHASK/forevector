@@ -2,6 +2,21 @@
   "selectAffectedLayers": "該当レイヤーを選択",
   "affectedLayer": "1 個の該当レイヤー",
   "affectedLayerCount": "{count} 個の該当レイヤー",
+  "replaceFonts": "フォントを置換",
+  "missingFonts": "見つからないフォント",
+  "missingFontsDescription": "各フォントはファイル全体で、それを使うレイヤーとテキストスタイルのすべてで置き換えられます。",
+  "missingFont": "見つからないフォント",
+  "replacement": "置換後",
+  "missingFontLayers": {
+    "many": "{count} 個のレイヤー"
+  },
+  "missingFontStyles": {
+    "many": "{count} 個のテキストスタイル"
+  },
+  "checkingFonts": "ファイルのフォントを確認しています…",
+  "noMissingFonts": "このファイルのフォントはすべて利用できます。",
+  "replacementFamilyLabel": "{font} を置き換えるフォント",
+  "replacementStyleLabel": "{font} を置き換えるスタイル",
   "localFonts": "ローカルフォント",
   "onlineFonts": "オンラインフォント",
   "downloadedCache": "ダウンロード済みキャッシュ",
@@ -25,6 +40,8 @@
   "settingsTitle": "フォント設定",
   "issueFound": "1 個のフォントスタイルが利用できないか置き換えられています",
   "issuesFound": "{count} 個のフォントスタイルが利用できないか置き換えられています",
+  "loadingFont": "1 個のフォントを読み込み中…",
+  "loadingFonts": "{count} 個のフォントを読み込み中…",
   "retry": "フォントを再試行",
   "retrying": "再試行中…",
   "expandIssues": "フォントの問題を表示",

@@ -32,6 +32,7 @@ export async function migrateServicesDatabase(database: Kysely<ServicesDatabase>
       provider: new ServicesMigrationProvider(),
       ...SERVICES_MIGRATION_TABLES
     }),
-    'OpenPencil services database migration failed'
+    // Forevector: the product's name.
+    'Tomadora services database migration failed'
   )
 }

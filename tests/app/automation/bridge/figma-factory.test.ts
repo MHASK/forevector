@@ -8,6 +8,7 @@ import { makeFigmaFromStore } from '@/app/automation/bridge/figma-factory'
 import { createAutomationCommandHandlers } from '@/app/automation/bridge/handlers'
 import type { AutomationTarget } from '@/app/automation/bridge/target'
 import { createEditorStore, type EditorStore } from '@/app/editor/session/create'
+import { createAgentView, type AgentViewPresence } from '@/app/presence/agent-view'
 import { createTab } from '@/app/tabs'
 
 const { handleTargetCommand } = createAutomationCommandHandlers(makeFigmaFromStore)
@@ -110,10 +111,18 @@ function viewOf(tab: ReturnType<typeof createTab>) {
   return { panX, panY, zoom }
 }
 
-// Agents' `zoom_to_fit`, `set_viewport`, and `figma.viewport` moved a view of the API's own, so
-// the canvas never moved (#1390).
+// Forevector: an agent's `zoom_to_fit`, `set_viewport`, and `figma.viewport` move a view of its
+// own, which people see as its presence and follow if they choose; the canvas never moves.
 describe('figma.viewport in the app', () => {
-  test('scrollAndZoomIntoView fits the layers on the canvas', () => {
+  function agentView(tab: ReturnType<typeof createTab>) {
+    const shown: AgentViewPresence[] = []
+    const view = createAgentView(tab.store, tab.store.state.currentPageId, (presence) =>
+      shown.push(presence)
+    )
+    return { view, shown }
+  }
+
+  test("scrollAndZoomIntoView fits the layers in the agent's view, not the canvas", () => {
     const tab = shownDocument()
     const pageId = tab.store.state.currentPageId
     const frame = tab.store.graph.createNode('FRAME', pageId, {
@@ -122,28 +131,46 @@ describe('figma.viewport in the app', () => {
       width: 4000,
       height: 2400
     })
-    const figma = makeFigmaFromStore(tab.store)
+    const before = viewOf(tab)
+    const { view } = agentView(tab)
+    const figma = makeFigmaFromStore(tab.store, pageId, undefined, view)
 
     figma.viewport.scrollAndZoomIntoView([figma.wrapNode(frame.id)])
 
-    const { panX, panY, zoom } = tab.store.state
-    expect(frame.x * zoom + panX).toBeGreaterThanOrEqual(0)
-    expect((frame.x + frame.width) * zoom + panX).toBeLessThanOrEqual(1000)
-    expect(frame.y * zoom + panY).toBeGreaterThanOrEqual(0)
-    expect((frame.y + frame.height) * zoom + panY).toBeLessThanOrEqual(600)
-    expect(figma.viewport.zoom).toBe(zoom)
+    expect(viewOf(tab)).toEqual(before)
+    const { center, zoom, bounds } = figma.viewport
+    expect(center).toEqual({ x: 5000, y: 3200 })
+    expect(zoom).toBeLessThan(1)
+    expect(bounds.x).toBeLessThanOrEqual(frame.x)
+    expect(bounds.x + bounds.width).toBeGreaterThanOrEqual(frame.x + frame.width)
+    expect(view.viewport).toMatchObject({ pageId, center: { x: 5000, y: 3200 }, zoom })
   })
 
-  test('setting it centres the canvas on the point at the zoom', () => {
+  test('setting it moves the agent and what it shows, and reads back', () => {
     const tab = shownDocument()
-    const figma = makeFigmaFromStore(tab.store)
+    const pageId = tab.store.state.currentPageId
+    const before = viewOf(tab)
+    const { view, shown } = agentView(tab)
+    const figma = makeFigmaFromStore(tab.store, pageId, undefined, view)
 
     figma.viewport.zoom = 0.5
     figma.viewport.center = { x: 200, y: 100 }
 
-    expect(tab.store.state.zoom).toBe(0.5)
+    expect(viewOf(tab)).toEqual(before)
+    expect(figma.viewport.zoom).toBe(0.5)
     expect(figma.viewport.center).toEqual({ x: 200, y: 100 })
     expect(figma.viewport.bounds).toEqual({ x: -800, y: -500, width: 2000, height: 1200 })
+    expect(shown.at(-1)).toMatchObject({ cursor: { x: 200, y: 100, pageId, zoom: 0.5 } })
+  })
+
+  test('reads the person’s view until the agent moves its own', () => {
+    const tab = shownDocument()
+    tab.store.centerOn(300, 200, 2)
+    const figma = makeFigmaFromStore(tab.store)
+
+    expect(figma.viewport.center.x).toBeCloseTo(300)
+    expect(figma.viewport.center.y).toBeCloseTo(200)
+    expect(figma.viewport.zoom).toBe(2)
   })
 
   test('scrollAndZoomIntoView zooms in on small layers no further than 100%, as Figma does', () => {
@@ -159,30 +186,18 @@ describe('figma.viewport in the app', () => {
 
     figma.viewport.scrollAndZoomIntoView([figma.wrapNode(frame.id)])
 
-    expect(tab.store.state.zoom).toBe(1)
+    expect(figma.viewport.zoom).toBe(1)
   })
 
-  test('a page that is not on screen keeps its view', () => {
+  test('a page that is not on screen, or a background tab, moves no canvas', () => {
+    const background = shownDocument()
     const tab = shownDocument()
     const other = tab.store.graph.addPage('Other').id
-    const before = viewOf(tab)
-    const figma = makeFigmaFromStore(tab.store, other)
+    const before = [viewOf(tab), viewOf(background)]
 
-    expect(() => {
-      figma.viewport.zoom = 2
-    }).toThrow()
-    expect(viewOf(tab)).toEqual(before)
-  })
+    makeFigmaFromStore(tab.store, other).viewport.zoom = 2
+    makeFigmaFromStore(background.store).viewport.zoom = 2
 
-  test('a document in a background tab keeps its view', () => {
-    const background = shownDocument()
-    shownDocument()
-    const before = viewOf(background)
-    const figma = makeFigmaFromStore(background.store)
-
-    expect(() => {
-      figma.viewport.zoom = 2
-    }).toThrow()
-    expect(viewOf(background)).toEqual(before)
+    expect([viewOf(tab), viewOf(background)]).toEqual(before)
   })
 })

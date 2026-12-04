@@ -1,7 +1,7 @@
 [package]
 name = "open_pencil"
-version = "0.18.0-beta.2"
-description = "OpenPencil desktop app"
+version = "0.18.0-beta.3"
+description = "Tomadora desktop app"
 authors = ["Danila Poyarkov"]
 edition = "2021"
 license.workspace = true
@@ -29,7 +29,8 @@ tauri-build = { version = "2", features = [] }
 swift-rs = { version = "=1.0.9", features = ["build"] }
 
 [dependencies]
-tauri = { version = "2", features = ["devtools"] }
+# Forevector: `macos-proxy` sends a rendered page's connections through `network/render_proxy.rs`.
+tauri = { version = "2", features = ["devtools", "macos-proxy"] }
 tauri-plugin-opener = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
@@ -38,7 +39,8 @@ serde_json = "1"
 thiserror = "2"
 serde_with = { version = "3", default-features = false, features = ["macros"] }
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
-tokio = { version = "1", features = ["macros", "net", "sync", "time"] }
+# Forevector: `io-util` for the render proxy's copying (`network/render_proxy.rs`).
+tokio = { version = "1", features = ["macros", "net", "sync", "time", "io-util"] }
 tauri-plugin-dialog = "2.6.0"
 tauri-plugin-fs = { version = "2.4.5", features = ["watch"] }
 tauri-plugin-shell = "2"
@@ -56,6 +58,11 @@ parking_lot = "0.12"
 fontique = "0.11"
 # Lists the system fonts again when a font folder changes (`fonts/watch.rs`).
 notify = "8"
+# Forevector: files saved to a git folder are committed by libgit2, built in (`git/`). Local work
+# only: no https or ssh, since fetching and pushing go through the person's own git later.
+git2 = { version = "0.20", default-features = false, features = ["vendored-libgit2"] }
+# Forevector: a git folder's files cross to the editor as Base64 (`git/folder.rs`).
+base64 = "0.22"
 fix-path-env = { git = "https://github.com/tauri-apps/fix-path-env-rs", branch = "dev" }
 tauri-plugin-updater = "2"
 tauri-plugin-process = "2"
@@ -66,11 +73,16 @@ arboard = { version = "3.6", default-features = false }
 tauri-plugin-deep-link = "2"
 keyring = "4.1.5"
 url = "2"
+# Forevector: reads Codex's config.toml to check one-click connect changes only Tomadora's entry
+# (`agents/connect.rs`); the version the workspace already locks.
+toml = "1"
 httparse = "1"
 tauri-plugin-wdio-webdriver = { version = "1.3.0", optional = true }
 
 [dev-dependencies]
 tempfile = "3"
+# Forevector: matches the capability's denied paths as Tauri's file scope does (`git/` tests).
+glob = "0.3"
 
 [target.'cfg(target_os = "macos")'.dependencies]
 security-framework = "3"

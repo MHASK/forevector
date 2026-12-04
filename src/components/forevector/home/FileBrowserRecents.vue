@@ -30,10 +30,12 @@ import {
 } from '@/app/tabs/recovery'
 import DocumentEntry from '@/components/home/document/DocumentEntry.vue'
 import type { DocumentKindFilter } from '@/components/home/document/filter'
+import AppButton from '@/components/ui/button/AppButton.vue'
 import AppSelect from '@/components/ui/select/AppSelect.vue'
 
-import FileBrowserGetStarted from './FileBrowserGetStarted.vue'
 import FileBrowserGrid from './FileBrowserGrid.vue'
+import FileBrowserNoFiles from './FileBrowserNoFiles.vue'
+import FileBrowserNoResults from './FileBrowserNoResults.vue'
 import FileBrowserTabs from './FileBrowserTabs.vue'
 import { fileBrowser } from './ui'
 
@@ -44,7 +46,8 @@ const RECENTS_TABS: readonly RecentsTab[] = ['recent', 'shared-files', 'shared-f
  * Forevector: Recents as Figma's file browser shows it: under Recently viewed, every file opened,
  * every canvas project, and the unsaved copies left to recover, newest first; then the files and
  * the folders people shared, each under its tab, from the `shared` slot as Cloud lists them. The
- * kind of file to show and the grid or list sit on the tab row's end.
+ * kind of file to show and the grid or list sit on the tab row's end. With nothing viewed yet it
+ * offers a new design or an import, which the page around it runs.
  */
 const {
   workspace,
@@ -67,7 +70,7 @@ const {
   /** One place's files with no tabs, as this device's Drafts. */
   plain?: boolean
 }>()
-const emit = defineEmits<{ open: [document: RecentDocument] }>()
+const emit = defineEmits<{ open: [document: RecentDocument]; newDesign: []; import: [] }>()
 const view = defineModel<'grid' | 'list'>('view', { required: true })
 const kind = defineModel<DocumentKindFilter>('kind', { required: true })
 const tab = defineModel<RecentsTab>('tab', { required: true })
@@ -189,7 +192,7 @@ function remove(item: RecentsItem) {
 
 <template>
   <section>
-    <FileBrowserGetStarted v-if="!plain" />
+    <!-- No Get started strip: the tour and a first file are offered once, in the first run. -->
     <FileBrowserTabs v-model:view="view" :tabs="tabs" :active="tab" @select="select">
       <template #actions>
         <AppSelect
@@ -279,12 +282,32 @@ function remove(item: RecentsItem) {
       </template>
     </FileBrowserGrid>
 
-    <p v-else-if="!query && !listed" :class="ui.empty()">{{ files.noRecentFiles }}</p>
+    <!-- Nothing viewed yet: the first files to make, and the ways to start them. -->
+    <FileBrowserNoFiles v-else-if="!query && !listed">
+      <AppButton
+        variant="solid"
+        color="primary"
+        size="md"
+        data-test-id="home-empty-new-design"
+        @click="emit('newDesign')"
+      >
+        <template #leading><icon-lucide-plus class="size-3.5" /></template>
+        {{ files.newDesign }}
+      </AppButton>
+      <AppButton
+        variant="outline"
+        size="md"
+        data-test-id="home-empty-import"
+        @click="emit('import')"
+      >
+        {{ files.importLabel }}
+      </AppButton>
+    </FileBrowserNoFiles>
 
     <!-- What was viewed is all of another kind than the filter shows. -->
     <p v-else-if="!query" :class="ui.empty()">{{ emptyMessage }}</p>
 
     <!-- The search matches nothing, or files of another kind only. -->
-    <p v-else :class="ui.empty()">{{ files.noMatchingFiles({ query }) }}</p>
+    <FileBrowserNoResults v-else :query="query" />
   </section>
 </template>

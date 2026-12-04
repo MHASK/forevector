@@ -140,6 +140,34 @@ describe('reading token files', () => {
     expect(bundle.collections[1].modes.map((mode) => mode.name)).toEqual(['Light', 'Dark'])
   })
 
+  test("files exported under upstream's extension key read as before", () => {
+    const { bundle, plan: result } = plan(
+      files({
+        'Dark.tokens.json': {
+          'Ratio 1-5': {
+            $type: 'dimension',
+            $value: { value: 1.5, unit: 'px' },
+            $extensions: { 'dev.openpencil': { name: 'Ratio 1.5' } }
+          },
+          Fast: {
+            $type: 'duration',
+            $value: { value: 0.15, unit: 's' },
+            $extensions: { 'dev.openpencil': { unit: 'ms' } }
+          },
+          $extensions: { 'dev.openpencil': { collection: 'Theme', mode: 'Dark' } }
+        }
+      })
+    )
+
+    expect(bundle.collections.map((collection) => collection.name)).toEqual(['Theme'])
+    expect(bundle.collections[0].modes.map((mode) => mode.name)).toEqual(['Dark'])
+    const byName = Object.fromEntries(
+      result.collections[0].variables.map((variable) => [variable.name, variable])
+    )
+    expect(Object.keys(byName).sort()).toEqual(['Fast', 'Ratio 1.5'])
+    expect(byName.Fast).toMatchObject({ type: 'FLOAT', unit: 'ms' })
+  })
+
   test('a file that is not JSON is reported and the rest still read', () => {
     const bundle = readDesignTokens(
       files({ 'broken.json': '{', 'ok.tokens.json': { gap: { $type: 'number', $value: 4 } } })

@@ -57,10 +57,24 @@ export function sliderTrackBackground(
   spaces: ColorSpaces
 ): string | undefined {
   if (isSRGB(spaces)) return undefined
+  return stripBackground(color, channel, model, spaces, 'to right')
+}
+
+/**
+ * Forevector: a picker strip's background in any profile, running `direction`. Reka draws its own
+ * tracks across only, so the picker's upright hue and alpha strips always take this one.
+ */
+export function stripBackground(
+  color: RekaColor,
+  channel: ColorChannel,
+  model: RekaColorSpace,
+  spaces: ColorSpaces,
+  direction: string
+): string {
   const stops = trackColors(color, channel, model).map((stop) => ({
     color: rekaToSceneColor(stop)
   }))
-  return linearGradientCSS('to right', stops, spaces)
+  return linearGradientCSS(direction, stops, spaces)
 }
 
 /** Pixels across and down that {@link saturationBrightnessPixels} draws; the browser smooths them. */

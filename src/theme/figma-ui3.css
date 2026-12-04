@@ -1,130 +1,10 @@
 /*
- * Forevector skin: OpenPencil's theme slots set to Figma UI3's semantic values, extracted from
- * Figma's live editor stylesheet (see /tokens/figma-ui3.tokens.json at the Forevector root).
- * Unlayered, so it wins over the @theme defaults in packages/theme/src/tokens.css; keep upstream's
- * file untouched so merges from open-pencil stay clean.
+ * Forevector: the editor's structure as Figma UI3 measures it (see /tokens/figma-ui3.tokens.json at
+ * the Forevector root): which of the properties panel's controls show when. Its colours, type and
+ * elevations now come from Aura, in theme/aura.css, which this file leaves to.
  */
 :root {
-  --color-panel: #2c2c2c; /* color-bg */
-  --color-panel-secondary: #2c2c2c; /* color-bg */
-  --color-panel-field: #383838; /* color-bg-secondary */
-  --color-panel-field-hover: #444444; /* color-bg-tertiary */
-  --color-panel-focus: #0c8ce9; /* color-border-selected */
-  --color-panel-selected: #0c8ce9; /* color-bg-selected-strong */
-  --color-panel-selected-muted: #394360; /* color-bg-selected */
-  --color-canvas: #1e1e1e; /* page background default */
-  --color-border: #444444; /* color-border */
-  --color-hover: #383838; /* color-bg-hover */
-  --color-accent: #0c8ce9; /* color-bg-brand */
-  --color-primary: #7cc4f8; /* color-text-brand */
-  --color-surface: #ffffff; /* color-text */
-  --color-muted: #ffffffb2; /* color-text-secondary */
-  --color-input: #383838; /* color-bg-secondary */
-  --color-component: #d1a8ff; /* color-text-component */
-  --color-warning: #f7d15f; /* color-text-warning */
-  --color-success: #7cd797; /* color-text-success */
-  --color-error: #fca397; /* color-text-danger */
-  --color-error-fill: #e03e1a; /* color-bg-danger */
-  --color-success-fill: #198f51; /* color-bg-success */
-  --color-ruler-bg: #2c2c2c;
-  --floating-bar-shadow:
-    0px 3px 8px #00000059, 0px 1px 3px #00000080, inset 0px 0.5px 0px #ffffff14,
-    inset 0px 0px 0.5px #ffffff4d; /* elevation-200-canvas */
-  --menu-shadow:
-    0px 10px 16px #00000059, 0px 2px 5px #00000059, inset 0px 0.5px 0px #ffffff14,
-    inset 0px 0px 0.5px #ffffff4d; /* elevation-400-menu-panel */
-  /* Overlays, measured in research/figma-overlays.md. */
-  --fv-modal-shadow:
-    0px 10px 24px #00000073, 0px 3px 5px #00000059, inset 0px 0.5px 0px #ffffff14,
-    inset 0px 0px 0.5px #ffffff59; /* elevation-500-modal-window */
-  --fv-tooltip-shadow:
-    0px 5px 12px #00000059, 0px 1px 3px #00000080, inset 0px 0.5px 0px #ffffff14,
-    inset 0px 0px 0.5px #ffffff4d; /* elevation-300-tooltip */
-  --fv-toast-shadow:
-    0px 1px 3px #0006, inset 0px 0px 0.5px #ffffff4d, inset 0px 0.5px 0px #ffffff1a,
-    0px 0px 0.5px #00000080; /* elevation-100 */
-  --fv-backdrop: #00000080; /* the modal scrim */
-  --fv-menu-bg: #1e1e1e; /* color-bg-menu, dark in both themes */
-  --fv-menu-selected: #0c8ce9; /* color-bg-menu-selected */
-  --fv-menu-separator: #ffffff1a; /* the line between menu groups */
-  --fv-tooltip-bg: #1e1e1e; /* color-bg-tooltip, dark in both themes */
-  --fv-bg-disabled: #757575; /* color-bg-disabled: a disabled primary button */
-  --fv-text-ondisabled: #2c2c2c; /* color-text-ondisabled */
-}
-
-html[data-theme='light'] {
-  --color-panel: #ffffff;
-  --color-panel-secondary: #ffffff;
-  --color-panel-field: #f5f5f5;
-  --color-panel-field-hover: #e6e6e6;
-  --color-panel-focus: #0d99ff;
-  --color-panel-selected: #0d99ff;
-  --color-panel-selected-muted: #e5f4ff;
-  --color-canvas: #f5f5f5;
-  --color-border: #e6e6e6;
-  --color-hover: #f5f5f5;
-  --color-accent: #0d99ff;
-  --color-primary: #007be5;
-  --color-surface: #000000e5;
-  --color-muted: #00000080;
-  --color-input: #f5f5f5;
-  --color-component: #8638e5;
-  --color-warning: #b86200;
-  --color-success: #009951;
-  --color-error: #dc3412;
-  --color-error-fill: #f24822;
-  --color-success-fill: #14ae5c;
-  --color-ruler-bg: #ffffff;
-  --floating-bar-shadow: 0px 0px 0.5px #0000002e, 0px 3px 8px #0000001a, 0px 1px 3px #0000001a;
-  --menu-shadow: 0px 0px 0.5px #0000001f, 0px 10px 16px #0000001f, 0px 2px 5px #00000026;
-  --fv-modal-shadow: 0px 0px 0.5px #00000014, 0px 10px 24px #0000002e, 0px 2px 5px #00000026;
-  --fv-tooltip-shadow: 0px 0px 0.5px #00000026, 0px 5px 12px #00000021, 0px 1px 3px #0000001a;
-  --fv-toast-shadow: 0px 1px 3px #00000026, 0px 0px 0.5px #0000004d;
-  --fv-menu-selected: #0d99ff;
-  --fv-bg-disabled: #d9d9d9;
-  --fv-text-ondisabled: #ffffff;
-}
-
-/*
- * Figma's menus are dark in both themes (color-bg-menu #1e1e1e, white text), and the hovered item
- * takes the brand blue (color-bg-menu-selected). Scoping the theme slots to the menu restyles every
- * menu's utilities at once without touching upstream components.
- */
-[role='menu'],
-[data-surface='menu'] {
-  --color-panel: var(--fv-menu-bg);
-  --color-surface: #ffffff;
-  --color-muted: #ffffffb2;
-  --color-hover: var(--fv-menu-selected);
-  --color-border: var(--fv-menu-separator);
-  --color-panel-field: #383838; /* color-bg-menu-secondary */
-  --color-error: #ffffff; /* Figma's menus never colour a destructive item */
-  background-color: var(--fv-menu-bg);
-  color: #ffffff;
-  box-shadow: var(--menu-shadow);
-}
-[role='menu'] [data-highlighted],
-[role='menu'] [data-highlighted] *,
-[data-surface='menu'] [data-highlighted],
-[data-surface='menu'] [data-highlighted] * {
-  color: #ffffff;
-}
-
-/*
- * Home is Figma's file browser, whose selected place is its blue tint (color-bg-selected) whatever
- * accent the editor takes; the accent palette writes its own tint on <html>, which this outranks
- * inside the file browser (research/figma-home.md).
- */
-[data-file-browser] {
-  --color-panel-selected-muted: #394360;
-}
-html[data-theme='light'] [data-file-browser] {
-  --color-panel-selected-muted: #e5f4ff;
-}
-
-/* Figma UI3 sets its interface in Inter at weight 450 (tokens/figma-ui3-layout.json). */
-body {
-  font-weight: 450;
+  --fv-dino: #ef4b32; /* the dino's red: the one point in a hairline drawing */
 }
 
 /* The canvas chat's status line: its verb shimmers while the agent works (agent/AgentStatus.vue). */
@@ -138,6 +18,22 @@ body {
 }
 
 /*
+ * Aura's AsciiSpinner (`.ui-activity-loader i`, visual-refinements.css:55-65): each of its six
+ * dots pulses, a sixth of the beat after the last (components/forevector/AsciiSpinner.vue).
+ */
+@keyframes fv-activity-pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/*
  * Figma UI3 draws the right panel's icons white, secondary only for what is off or empty
  * (research/figma-design-panel.md at the Forevector root); upstream's icon buttons are secondary.
  */
@@ -147,55 +43,17 @@ body {
 }
 
 /*
- * Figma UI3 shows a field's variable button and its sizing menu (Fixed, Hug, Fill) only while the
- * field is hovered or focused; a bound variable, an open menu and a sizing other than Fixed stay
- * shown (research/figma-design-panel.md at the Forevector root).
+ * Figma UI3 shows a field's variable button only while the field is hovered or focused; a bound
+ * variable and an open menu stay shown (research/figma-design-panel.md at the Forevector root).
+ * The sizing menu's chevron (Fixed, Hug, Fill) stays shown, as the measured W and H fields have it.
  */
 [data-test-id='properties-panel']
   [data-slot='root']:not(:hover, :focus-within)
-  [data-slot='trigger'][data-state='unbound']:not([data-open]),
-[data-test-id='properties-panel']
-  [data-slot='root']:not(:hover, :focus-within)
-  [data-slot='sizing-trigger']:not([data-state='open'], :has(> span)) {
+  [data-slot='trigger'][data-state='unbound']:not([data-open]) {
   opacity: 0;
 }
 
 /* Figma UI3 reads a hugging or filling side as its value and "Hug" or "Fill", without a chevron. */
 [data-test-id='properties-panel'] [data-slot='sizing-trigger']:has(> span) > svg {
   display: none;
-}
-
-/*
- * The left pane's Pages and Layers, shared by /canvas and the Design editor
- * (theme/forevector/left-pane.ts): text at 90%, an unselected page at 85%, glyphs at 50%, a layer's
- * grey detail at 45%, hover and the shown row 5% and 10% of the text color over the panel (solid,
- * so a row's end buttons can sit on it), and the line under the pages at 7%. /canvas's pane stays
- * dark in either theme, so it takes the dark values with `data-fv-dark-pane`. Strong is the shown
- * page's name; field and focus are a field typed into a row and its ring.
- */
-:root,
-[data-fv-dark-pane] {
-  --fv-pane-text: #ffffffe6;
-  --fv-pane-text-idle: #ffffffd9;
-  --fv-pane-glyph: #ffffff80;
-  --fv-pane-detail: #ffffff73;
-  --fv-pane-hover: #373737;
-  --fv-pane-selected: #414141;
-  --fv-pane-line: #ffffff12;
-  --fv-pane-strong: #ffffff;
-  --fv-pane-field: #383838;
-  --fv-pane-focus: #0c8ce9;
-}
-
-html[data-theme='light'] {
-  --fv-pane-text: #000000e5;
-  --fv-pane-text-idle: #000000d9;
-  --fv-pane-glyph: #00000080;
-  --fv-pane-detail: #00000073;
-  --fv-pane-hover: #f2f2f2;
-  --fv-pane-selected: #e6e6e6;
-  --fv-pane-line: #00000012;
-  --fv-pane-strong: #000000;
-  --fv-pane-field: #f5f5f5;
-  --fv-pane-focus: #0d99ff;
 }

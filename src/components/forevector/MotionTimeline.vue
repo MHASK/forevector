@@ -4,6 +4,11 @@
  * playhead's time, and the timeline settings (duration and loop), then the ruler. Under it, a row
  * for each layer of the selected top-level frame that animates or is selected, and a row for each
  * of its properties: the value at the playhead, the keyframe button, and the keyframes.
+ *
+ * It is drawn as an Aura work pane on the ground colour, its top row the pane's tool strip
+ * (aura-shell `components/ui/pane-tools.css`, `.ui-pane-tools`): 32px over a 1px line, 6 in, its
+ * controls 2 apart. The ruler's times are figures in Aura's mono at 11px in the muted colour
+ * (`.ui-outline-row > small`).
  */
 import { groupBy } from 'es-toolkit'
 import { PopoverContent, PopoverPortal, PopoverTrigger } from 'reka-ui'
@@ -11,6 +16,7 @@ import { computed, ref } from 'vue'
 
 import type { Easing } from '@open-pencil/scene-graph'
 import type { KeyframeValue } from '@open-pencil/scene-graph/motion'
+import { vTestId } from '@open-pencil/vue/testing'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import {
@@ -233,15 +239,15 @@ function setLoop(mode: string) {
     data-test-id="fv-motion-timeline"
     tabindex="-1"
     :aria-label="t.timeline"
-    class="absolute inset-x-0 bottom-0 z-10 flex h-[12.5rem] flex-col border-t border-border bg-panel text-surface outline-none"
+    class="absolute inset-x-0 bottom-0 z-10 flex h-[12.5rem] flex-col border-t border-border bg-canvas text-surface outline-none"
     @keydown="onKeydown"
   >
     <div class="min-h-0 flex-1 overflow-auto">
       <!-- Time runs left to right in any reading direction, as a ruler's numbers do. -->
       <div dir="ltr" class="relative min-w-full" :style="{ width: `calc(15rem + ${laneWidth}px)` }">
-        <div class="sticky top-0 z-20 flex h-9 border-b border-border bg-panel">
+        <div class="sticky top-0 z-20 flex h-8 border-b border-border bg-canvas">
           <div
-            class="sticky inset-s-0 z-10 flex w-[15rem] shrink-0 items-center gap-1 border-e border-border bg-panel px-2"
+            class="sticky inset-s-0 z-10 flex w-[15rem] shrink-0 items-center gap-0.5 border-e border-border bg-canvas px-1.5"
           >
             <IconButton
               :label="playing ? t.pause : t.play"
@@ -265,7 +271,7 @@ function setLoop(mode: string) {
             <AppPopoverRoot>
               <Tip :label="t.settings">
                 <PopoverTrigger
-                  class="ms-auto flex size-6 cursor-pointer items-center justify-center rounded-[0.3125rem] hover:bg-hover disabled:opacity-40"
+                  class="ms-auto flex size-6 cursor-pointer items-center justify-center rounded text-muted hover:bg-hover hover:text-surface disabled:opacity-50"
                   :disabled="!rootId"
                   :aria-label="t.settings"
                   data-test-id="motion-settings"
@@ -321,7 +327,7 @@ function setLoop(mode: string) {
               <div class="absolute top-0 w-px bg-border" :class="tick.labelled ? 'h-2' : 'h-1'" />
               <span
                 v-if="tick.labelled"
-                class="absolute bottom-1.5 -translate-x-1/2 text-2xs font-medium whitespace-nowrap text-muted tabular-nums"
+                class="absolute bottom-1.5 -translate-x-1/2 font-mono text-2xs whitespace-nowrap text-muted tabular-nums"
               >
                 {{ Math.round(tick.time * 1000) }}ms
               </span>
@@ -344,7 +350,7 @@ function setLoop(mode: string) {
           <div class="flex h-8" data-test-id="motion-layer">
             <button
               type="button"
-              class="sticky inset-s-0 z-10 flex w-[15rem] shrink-0 items-center truncate border-e border-border bg-panel pe-2 text-start text-xs font-medium hover:bg-hover"
+              class="sticky inset-s-0 z-10 flex w-[15rem] shrink-0 items-center truncate border-e border-border bg-canvas pe-2 text-start text-xs font-medium hover:bg-hover"
               :class="store.state.selectedIds.has(layer.id) ? 'text-surface' : 'text-muted'"
               :style="{ paddingInlineStart: `${0.75 + layer.depth * 0.75}rem` }"
               @click="selectLayer(layer)"
@@ -369,7 +375,7 @@ function setLoop(mode: string) {
             v-test-id="`motion-property-${property.id ?? property.address}`"
           >
             <div
-              class="sticky inset-s-0 z-10 flex w-[15rem] shrink-0 items-center gap-1 border-e border-border bg-panel pe-1 text-xs"
+              class="sticky inset-s-0 z-10 flex w-[15rem] shrink-0 items-center gap-1 border-e border-border bg-canvas pe-1 text-xs"
               :style="{ paddingInlineStart: `${1.5 + layer.depth * 0.75}rem` }"
             >
               <span class="min-w-0 flex-1 truncate text-muted">{{ propertyName(property) }}</span>
@@ -411,7 +417,7 @@ function setLoop(mode: string) {
         </template>
 
         <div
-          class="pointer-events-none absolute top-9 bottom-0 z-[5] w-px bg-accent"
+          class="pointer-events-none absolute top-8 bottom-0 z-[5] w-px bg-accent"
           :style="{ left: `calc(15rem + ${x(time)}px)` }"
         />
       </div>

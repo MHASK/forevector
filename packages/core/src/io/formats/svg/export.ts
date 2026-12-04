@@ -6,7 +6,7 @@ import {
   localTransformFromWorld
 } from '@open-pencil/scene-graph/coordinate'
 import { CSS_BLEND_MODE } from '@open-pencil/scene-graph/css'
-import { drawsStroke } from '@open-pencil/scene-graph/geometry'
+import { drawsStroke, type VisualBounds } from '@open-pencil/scene-graph/geometry'
 import Matrix from '@open-pencil/scene-graph/matrix'
 
 import { isPathTextWithStrokeGeometry } from '#core/canvas/strokes/dispatch'
@@ -20,7 +20,8 @@ import {
   svgStrokeAttrs,
   withDrawnStrokes,
   type GradientBox,
-  type SVGExportContext
+  type SVGExportContext,
+  type SVGTextOutline
 } from './defs'
 import { layerEffects, withLayerEffects, type ExportEffectWarning } from './effects'
 import { round } from './paths'
@@ -303,6 +304,12 @@ export interface SVGExportOptions {
   layerIds?: boolean
   /** Size the drawing to the layers' boxes rather than to everything they draw. */
   useAbsoluteBounds?: boolean
+  /** Forevector: text as outlines, as Figma's "Outline text" writes it; `<text>` without it. */
+  textOutline?: SVGTextOutline
+  /** Forevector: Figma's "Simplify stroke", aligned strokes on boxes and ellipses without a clip. */
+  simplifyStroke?: boolean
+  /** Forevector: the area the drawing covers, such as a slice's, in place of the layers' own. */
+  bounds?: VisualBounds
 }
 
 export function renderNodesToSVG(
@@ -311,7 +318,7 @@ export function renderNodesToSVG(
   nodeIds: string[],
   options: SVGExportOptions = {}
 ): string | null {
-  const bounds = exportBounds(graph, nodeIds, options.useAbsoluteBounds)
+  const bounds = options.bounds ?? exportBounds(graph, nodeIds, options.useAbsoluteBounds)
   if (!bounds) return null
 
   const { minX, minY, maxX, maxY } = bounds
@@ -329,7 +336,9 @@ export function renderNodesToSVG(
     onWarning: options.onWarning,
     textLayout: options.textLayout,
     booleanOutlines: options.booleanOutlines,
-    layerIds: options.layerIds ? { names: new Map(), taken: new Set() } : undefined
+    layerIds: options.layerIds ? { names: new Map(), taken: new Set() } : undefined,
+    textOutline: options.textOutline,
+    simplifyStroke: options.simplifyStroke
   }
 
   const contentNodes: SVGNode[] = []

@@ -22,6 +22,8 @@ import type { DocumentKeeper, DocumentSourceAccess } from '@/app/document/io/typ
 import { createDocumentRecovery } from '@/app/document/recovery'
 import { createRecoveryCover } from '@/app/document/recovery/cover'
 import { recoveryEnabled } from '@/app/document/recovery/preferences'
+import { gitDocumentIdOf } from '@/app/forevector/git/binding'
+import { createGitFolderSave } from '@/app/forevector/git/save'
 import { storageLocationOf } from '@/app/integrations/storage/location'
 import { storageKeepsComments } from '@/app/integrations/storage/providers'
 import type { StorageDocumentBinding, StorageLocation } from '@/app/integrations/storage/types'
@@ -136,7 +138,11 @@ export function createDocumentSourceActions({
     autosaves: () => hasWritableSource() && state.autosaveEnabled
   })
 
-  const { saveFigFile, saveFigFileAs, writeFile } = createSaveActions({
+  const {
+    saveFigFile: saveFigFileToSource,
+    saveFigFileAs,
+    writeFile
+  } = createSaveActions({
     state,
     version: changes.revision,
     buildFigStream,
@@ -168,6 +174,19 @@ export function createDocumentSourceActions({
     onDownloadSuccess: (version) => recovery.markProtectedVersion(version)
   })
 
+  // Forevector: a file in a git folder saves as its folder of text files (forevector/git/save.ts).
+  const gitFolder = createGitFolderSave({
+    graph: () => editor.graph,
+    getStorageBinding,
+    setSavedVersion,
+    setLastWriteTime,
+    onWriteSuccess: (version) => recovery.markProtectedVersion(version)
+  })
+
+  function saveFigFile() {
+    return gitFolder.save(changes.revision(), true) ?? saveFigFileToSource()
+  }
+
   const autosaveFailed = createEventHook<unknown>()
   const autosave = createAutosave({
     state,
@@ -175,7 +194,11 @@ export function createDocumentSourceActions({
     getSavedVersion,
     hasWritableSource,
     saveCurrentDocument: async (version) => {
-      await saveAndTrack(async () => writeFile(await buildFigStream(), version))
+      await saveAndTrack(
+        async () =>
+          // Forevector: a git folder's autosave leaves a change made on disk alone (forevector/git).
+          (await gitFolder.save(version, false)) ?? writeFile(await buildFigStream(), version)
+      )
     },
     onFailed: (error) => void autosaveFailed.trigger(error)
   })
@@ -352,7 +375,9 @@ export function createDocumentSourceActions({
       setFilePath(null)
       setDocumentKeeper(null)
       setDownloadName(documentFileName(state.documentName, state.documentKind))
-      setStorageBinding({ ...storageLocationOf(location), documentId: createCanvasId() })
+      // Forevector: a file saved to a git folder is that folder (forevector/git/binding.ts).
+      const documentId = gitDocumentIdOf(location) ?? createCanvasId()
+      setStorageBinding({ ...storageLocationOf(location), documentId })
     })
     if (saved) {
       setSourceIdentity({ handle: null, path: null })

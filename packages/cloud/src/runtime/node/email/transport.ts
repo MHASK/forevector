@@ -1,5 +1,5 @@
 import { renderTransactionalEmail } from '#cloud/email'
-import type { TransactionalEmailTransport } from '#cloud/server/email'
+import { EMAIL_DELIVERY_ID_HEADER, type TransactionalEmailTransport } from '#cloud/server/email'
 import type { DocumentInvitationMessage, InvitationDelivery } from '#cloud/server/invitations'
 import nodemailer, { type Transporter } from 'nodemailer'
 import type Mail from 'nodemailer/lib/mailer/index.js'
@@ -10,6 +10,19 @@ export type NodemailerTransporter = {
 
 export type NodemailerTransactionalEmailTransportOptions = {
   transporter: NodemailerTransporter
+  /** The server's address, whose host names messages when their sender's address has no domain. */
+  siteURL?: string
+}
+
+/**
+ * Forevector: the domain a message's ID ends in, the sender's own as in `Name <cloud@example.com>`,
+ * else the server's host, where upstream used a domain of its own.
+ */
+function messageIdDomain(from: string, siteURL?: string): string {
+  const address = /<([^<>]*)>\s*$/.exec(from)?.[1] ?? from
+  const domain = address.slice(address.lastIndexOf('@') + 1).trim()
+  if (address.includes('@') && /^[a-z0-9.-]+$/i.test(domain)) return domain.toLowerCase()
+  return siteURL ? new URL(siteURL).hostname : 'localhost'
 }
 
 export function createNodemailerTransactionalEmailTransport(
@@ -26,7 +39,7 @@ export function createNodemailerTransactionalEmailTransport(
         html: message.html,
         text: message.text,
         headers: message.headers,
-        messageId: `<${message.deliveryId}@openpencil.cloud>`
+        messageId: `<${message.deliveryId}@${messageIdDomain(message.from, options.siteURL)}>`
       })) as { messageId?: unknown }
       if (typeof result.messageId !== 'string') {
         throw new TypeError('SMTP transport returned no message ID')
@@ -45,6 +58,8 @@ export type SMTPTransactionalEmailTransportOptions = {
   secure: boolean
   user?: string
   password?: string
+  /** The server's address, for message IDs (`messageIdDomain`). */
+  siteURL?: string
 }
 
 function createSMTPTransporter(options: SMTPTransactionalEmailTransportOptions): Transporter {
@@ -64,7 +79,8 @@ export function createSMTPTransactionalEmailTransport(
   options: SMTPTransactionalEmailTransportOptions
 ): TransactionalEmailTransport {
   return createNodemailerTransactionalEmailTransport({
-    transporter: createSMTPTransporter(options)
+    transporter: createSMTPTransporter(options),
+    siteURL: options.siteURL
   })
 }
 
@@ -98,7 +114,7 @@ export function createNodemailerInvitationDelivery(
         from: options.from,
         to: message.recipientEmail,
         ...rendered,
-        headers: { 'X-OpenPencil-Delivery-ID': message.deliveryId }
+        headers: { [EMAIL_DELIVERY_ID_HEADER]: message.deliveryId }
       })
     }
   }

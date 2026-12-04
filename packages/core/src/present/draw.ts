@@ -43,19 +43,22 @@ export function drawPresentation(r: SkiaRenderer, graph: SceneGraph, scene: Play
   const screen = r.surface.getCanvas()
   const documentSurface = documentSurfaceFor(r)
   const canvas = documentSurface?.getCanvas() ?? screen
-  canvas.clear(r.ck.BLACK)
+  // Forevector: a prototype's player sets the colour around its frames.
+  const ground = scene.background
+  canvas.clear(ground ? r.ck.Color4f(ground.r, ground.g, ground.b, ground.a) : r.ck.BLACK)
   const overlays = {
     playing: true,
     layerMotion: scene.layers,
     motion: scene.motion,
     playIslands: scene.islands
   }
-  for (const { id, frame } of scene.slides) {
+  for (const { id, frame, place: placed, size, shade } of scene.slides) {
     const slide = graph.getNode(id)
     if (!slide || frame.opacity <= 0) continue
-    const place = placeSlide(slide.width, slide.height, r.viewportWidth, r.viewportHeight)
-    const width = slide.width * place.scale
-    const height = slide.height * place.scale
+    // Forevector: a prototype's player places its frames itself and shows a device's screen.
+    const place = placed ?? placeSlide(slide.width, slide.height, r.viewportWidth, r.viewportHeight)
+    const width = (size?.width ?? slide.width) * place.scale
+    const height = (size?.height ?? slide.height) * place.scale
     canvas.save()
     canvas.scale(r.dpr, r.dpr)
     canvas.translate(place.x + frame.x * width, place.y + frame.y * height)
@@ -84,6 +87,13 @@ export function drawPresentation(r: SkiaRenderer, graph: SceneGraph, scene: Play
     if (frame.dim > 0) {
       const paint = new r.ck.Paint()
       paint.setColor(r.ck.Color4f(0, 0, 0, frame.dim))
+      canvas.drawRect(r.ck.XYWHRect(0, 0, width, height), paint)
+      paint.delete()
+    }
+    // Forevector: the colour an overlay opened over the frame washes it with.
+    if (shade && shade.a > 0) {
+      const paint = new r.ck.Paint()
+      paint.setColor(r.ck.Color4f(shade.r, shade.g, shade.b, shade.a))
       canvas.drawRect(r.ck.XYWHRect(0, 0, width, height), paint)
       paint.delete()
     }

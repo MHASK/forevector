@@ -280,5 +280,6 @@ export function designJSXProp(props: Readonly<Record<string, unknown>>, name: st
 export const DESIGN_JSX_PROPERTIES: DesignJSXPropertyDefinition[] =
   DESIGN_JSX_SUPPORTED_PROPERTY_NAMES.map((name) => ({
     name,
-    description: `OpenPencil ${name} property.`
+    // Forevector: descriptions agents read name the rebranded app.
+    description: `Tomadora ${name} property.`
   }))

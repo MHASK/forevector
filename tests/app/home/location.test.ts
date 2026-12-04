@@ -9,4 +9,10 @@ describe('Home location', () => {
     expect(homeLocation.value).toEqual(trash)
     expect(homeLocationChosen.value).toBe(true)
   })
+
+  test('keeps the Board as a place Home can show', () => {
+    const board: HomeLocation = { kind: 'board' }
+    homeLocation.value = board
+    expect(homeLocation.value).toEqual(board)
+  })
 })

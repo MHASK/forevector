@@ -56,8 +56,12 @@ const ui = homeLocationMenu()
 const menuUI = menu()
 const t = useMessages('cloud/editor')
 const teams = useMessages('cloud/teams')
+// Forevector: Home and Reviews lead the menu, as they lead the sidebar.
+const work = useMessages('work/home')
+const reviews = useMessages('reviews/home')
 const current = computed(() => {
-  if (active.kind === 'recent') return t.value.homeRecent
+  if (active.kind === 'reviews') return reviews.value.reviews
+  if (active.kind === 'recent') return work.value.home
   // Forevector: this device's drafts, from the file browser's sidebar.
   if (active.kind === 'drafts') return teams.value.drafts
   if (active.kind === 'shared') return t.value.homeSharedWithYou
@@ -72,7 +76,8 @@ const isActive = (location: HomeLocation) =>
 <template>
   <AppDropdownMenuRoot>
     <DropdownMenuTrigger :class="ui.trigger()">
-      <icon-lucide-clock v-if="active.kind === 'recent'" :class="ui.icon()" />
+      <icon-lucide-eye v-if="active.kind === 'reviews'" :class="ui.icon()" />
+      <icon-lucide-house v-else-if="active.kind === 'recent'" :class="ui.icon()" />
       <icon-lucide-users v-else-if="active.kind === 'shared'" :class="ui.icon()" />
       <icon-lucide-trash-2 v-else-if="active.kind === 'trash'" :class="ui.icon()" />
       <icon-lucide-database v-else-if="active.kind === 'storage'" :class="ui.icon()" />
@@ -91,10 +96,22 @@ const isActive = (location: HomeLocation) =>
           :class="menuUI.item({ justify: 'start' })"
           @select="emit('select', { kind: 'recent', id: 'recent' })"
         >
-          <icon-lucide-clock :class="menuUI.icon()" />
-          <span :class="ui.itemLabel()">{{ t.homeRecent }}</span>
+          <icon-lucide-house :class="menuUI.icon()" />
+          <span :class="ui.itemLabel()">{{ work.home }}</span>
           <icon-lucide-check
             v-if="isActive({ kind: 'recent', id: 'recent' })"
+            :class="ui.check()"
+          />
+        </DropdownMenuItem>
+        <!-- Forevector: Home › Reviews, after Home. -->
+        <DropdownMenuItem
+          :class="menuUI.item({ justify: 'start' })"
+          @select="emit('select', { kind: 'reviews', id: 'reviews' })"
+        >
+          <icon-lucide-eye :class="menuUI.icon()" />
+          <span :class="ui.itemLabel()">{{ reviews.reviews }}</span>
+          <icon-lucide-check
+            v-if="isActive({ kind: 'reviews', id: 'reviews' })"
             :class="ui.check()"
           />
         </DropdownMenuItem>

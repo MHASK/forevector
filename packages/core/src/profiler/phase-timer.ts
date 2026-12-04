@@ -45,7 +45,8 @@ export class PhaseTimer {
         devtools: {
           dataType: 'track-entry',
           track: 'Renderer',
-          trackGroup: 'OpenPencil',
+          // Forevector: the DevTools track group names the rebranded app.
+          trackGroup: 'Tomadora',
           color: colorForPhase(name)
         }
       }

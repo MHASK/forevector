@@ -19,6 +19,7 @@ import IconPipette from '~icons/lucide/pipette'
 import IconRows from '~icons/lucide/rows-3'
 import IconScaling from '~icons/lucide/scaling'
 import IconShapes from '~icons/lucide/shapes'
+import IconSlice from '~icons/lucide/slice'
 import IconSmile from '~icons/lucide/smile'
 import IconSpline from '~icons/lucide/spline'
 import IconSquare from '~icons/lucide/square'
@@ -59,7 +60,8 @@ export const toolIcons: Record<Tool, Component> = {
   HAND: IconHand,
   COMMENT: IconMessageCircle,
   EYEDROPPER: IconPipette,
-  SCALE: IconScaling
+  SCALE: IconScaling,
+  SLICE: IconSlice // Forevector
 }
 
 export const NODE_ICONS: Partial<Record<string, typeof IconSquare>> = {
@@ -76,7 +78,8 @@ export const NODE_ICONS: Partial<Record<string, typeof IconSquare>> = {
   RECTANGLE: IconSquare,
   STICKY: IconStickyNote,
   SPEC: IconSpec,
-  CONNECTOR: IconSpline
+  CONNECTOR: IconSpline,
+  SLICE: IconSlice // Forevector
 }
 
 export const AUTO_LAYOUT_ICONS: Partial<Record<string, typeof IconSquare>> = {

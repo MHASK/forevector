@@ -7,6 +7,11 @@ import { useMessages } from '@open-pencil/vue/i18n'
 import { useRetainedActivity } from '@open-pencil/vue/lifecycle/retention'
 
 import { useEditorStore } from '@/app/editor/active-store'
+import { exportSettingOptions } from '@/app/forevector/export/settings'
+// Forevector: a copy button in the header, Copy as from the canvas menu one click away.
+import ExportCopyMenu from '@/components/forevector/export/ExportCopyMenu.vue'
+// Forevector: an export row's settings (suffix, SVG's options), as Figma UI3's row menu.
+import ExportSettingOptions from '@/components/forevector/export/ExportSettingOptions.vue'
 import ExportScaleInput from '@/components/properties/ExportScaleInput.vue'
 import AppButton from '@/components/ui/button/AppButton.vue'
 import IconButton from '@/components/ui/button/IconButton.vue'
@@ -28,6 +33,8 @@ const {
   removeSetting,
   updateScale,
   updateFormat,
+  updateSize,
+  updateOptions,
   formatSupportsScale,
   formatOptions,
   scales,
@@ -69,7 +76,9 @@ async function doExport() {
           ? ({ scope: 'page', pageId: id } as const)
           : ({ scope: 'node', nodeId: id } as const)
       for (const setting of activeSettings.value) {
-        requests.push({ target, formatId: setting.format, options: { scale: setting.scale } })
+        // Forevector: a setting's size, suffix and SVG options, not only its scale.
+        const options = exportSettingOptions(setting, target.scope === 'node' ? node : undefined)
+        requests.push({ target, formatId: setting.format, options })
       }
     }
     // A single file downloads directly; multiple files bundle into one zip.
@@ -102,7 +111,17 @@ async function updatePreview() {
     if (node) maxW = Math.max(maxW, node.width)
   }
   const scale = maxW > 0 ? Math.min(PREVIEW_WIDTH / maxW, 2) : 1
-  const data = await editorStore.renderExportImage(ids, scale, 'PNG')
+  // Forevector: a slice draws nothing itself; its preview is its export, the area it marks.
+  const slice = ids.length === 1 ? editorStore.getNode(ids[0]) : undefined
+  const data =
+    slice?.type === 'SLICE'
+      ? await editorStore
+          .renderExportFile({ scope: 'node', nodeId: slice.id }, 'png', { scale })
+          .then(
+            (file) => new Uint8Array(file.bytes),
+            () => null
+          )
+      : await editorStore.renderExportImage(ids, scale, 'PNG')
   if (version !== previewVersion) return
   previewBlob.value = data ? new Blob([data], { type: 'image/png' }) : null
 }
@@ -123,6 +142,8 @@ watch(previewKey, updatePreview, { flush: 'post' })
 <template>
   <PanelSection :label="panels.export" :empty="activeSettings.length === 0">
     <template #actions>
+      <!-- Forevector: Copy as, before the plus that adds export rows. -->
+      <ExportCopyMenu />
       <IconButton :label="panels.addExport" @click="addSetting">
         <icon-lucide-plus class="size-3.5" />
       </IconButton>
@@ -140,11 +161,13 @@ watch(previewKey, updatePreview, { flush: 'post' })
       <div v-if="formatSupportsScale(setting.format)" class="w-24 shrink-0">
         <ExportScaleInput
           :model-value="setting.scale"
+          :size="setting.size"
           :presets="scales"
           :clamp="clampExportScale"
           :label="panels.exportScale"
           data-property="export-scale"
           @update:model-value="updateScale(index, $event)"
+          @update:size="updateSize(index, $event)"
         />
       </div>
       <AppSelect
@@ -155,6 +178,7 @@ watch(previewKey, updatePreview, { flush: 'post' })
         data-property="export-format"
         @update:model-value="updateFormat(index, $event)"
       />
+      <ExportSettingOptions :setting="setting" @update="updateOptions(index, $event)" />
       <template #rail="{ removeClass }">
         <IconButton
           :label="panels.removeExport"

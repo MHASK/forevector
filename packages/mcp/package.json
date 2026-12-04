@@ -1,6 +1,6 @@
 {
   "name": "@open-pencil/mcp",
-  "version": "0.18.0-beta.1",
+  "version": "0.18.0-beta.3",
   "mcpName": "dev.openpencil/mcp",
   "license": "Apache-2.0",
   "repository": {
@@ -11,6 +11,8 @@
   "funding": "https://ko-fi.com/dannote",
   "bin": {
     "mcp": "./dist/stdio.mjs",
+    "tomadora-mcp": "./dist/stdio.mjs",
+    "tomadora-mcp-http": "./dist/index.mjs",
     "openpencil-mcp": "./dist/stdio.mjs",
     "openpencil-mcp-http": "./dist/index.mjs"
   },

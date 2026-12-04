@@ -1,0 +1,23 @@
+{
+  "swapInstance": "Instanz austauschen",
+  "reset": "Zurücksetzen",
+  "resetInstance": "Instanzaustausch zurücksetzen",
+  "resetName": "Namen zurücksetzen",
+  "resetText": "Text zurücksetzen",
+  "resetVisibility": "Sichtbarkeit zurücksetzen",
+  "resetLock": "Sperre zurücksetzen",
+  "resetLayout": "Layout zurücksetzen",
+  "resetAppearance": "Darstellung zurücksetzen",
+  "resetTypography": "Typografie zurücksetzen",
+  "resetFill": "Füllung zurücksetzen",
+  "resetStroke": "Kontur zurücksetzen",
+  "resetEffects": "Effekte zurücksetzen",
+  "resetLayoutGuide": "Layout-Hilfslinien zurücksetzen",
+  "editComponentDocs": "Beschreibung und Link bearbeiten",
+  "descriptionPlaceholder": "Beschreibung hinzufügen",
+  "documentationLink": "Dokumentationslink",
+  "linkPlaceholder": "Link hinzufügen",
+  "showMore": "Mehr anzeigen",
+  "showLess": "Weniger anzeigen",
+  "createComponentOptions": "Optionen zum Erstellen von Komponenten"
+}

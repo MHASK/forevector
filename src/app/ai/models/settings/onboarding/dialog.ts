@@ -2,6 +2,7 @@ import { ref } from 'vue'
 
 import { aiModelSettings } from '@/app/ai/models/store'
 import { pairedWithAgent } from '@/app/cloud/integration'
+import { openSettingsDialog } from '@/app/settings/dialog'
 import { appPreferences, updateAISetupState } from '@/app/settings/preferences/store'
 
 import { isUnconfiguredModelSettings } from './apply'
@@ -17,7 +18,8 @@ export const aiSetupOffersTour = ref(true)
 export function openAISetup(entry: AISetupEntry = 'guided', offersTour = true): void {
   aiSetupEntry.value = entry
   aiSetupOffersTour.value = offersTour
-  aiSetupDialogOpen.value = true
+  // Forevector: no setup modal over the file; every "set up AI" opens Settings > AI instead.
+  openSettingsDialog('ai')
 }
 
 /** Closing guided setup in any way counts as done, so the welcome is offered only once. */

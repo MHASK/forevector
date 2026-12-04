@@ -14,7 +14,7 @@ test('a long restored conversation scrolls to its latest message on mount', asyn
   await page.getByRole('button', { name: /Restored line 0/ }).click()
   await chat.designTab.click()
   await chat.chatTab.click()
-  const viewport = page.getByTestId('chat-panel').locator('[data-reka-scroll-area-viewport]')
+  const viewport = chat.panel.locator('[data-reka-scroll-area-viewport]')
   await expect
     .poll(() =>
       viewport.evaluate((element) => ({

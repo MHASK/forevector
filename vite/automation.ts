@@ -12,8 +12,23 @@ export function localAutomationToken(command: string): string | null {
   return command === 'serve' ? devAutomationAuthToken : null
 }
 
-export function automationCORSOrigin(host: string | undefined): string {
-  return host ? `http://${host}:1420` : 'http://localhost:1420'
+/**
+ * Forevector: the port this dev server was started on (`--port N` or `--port=N`), so the MCP
+ * server accepts its own editor on any port, not only the default 1420.
+ */
+export function devServerPort(argv: readonly string[] = process.argv): number {
+  for (const [index, arg] of argv.entries()) {
+    let value: string | undefined
+    if (arg === '--port') value = argv[index + 1]
+    else if (arg.startsWith('--port=')) value = arg.slice('--port='.length)
+    const port = Number(value)
+    if (value && Number.isInteger(port) && port > 0 && port <= 65535) return port
+  }
+  return 1420
+}
+
+export function automationCORSOrigin(host: string | undefined, port = devServerPort()): string {
+  return `http://${host ?? 'localhost'}:${port}`
 }
 
 export function localAutomationRoute(host: string | undefined) {

@@ -11,6 +11,8 @@ export const cloudMessageDefaults = {
   server: 'Server',
   share: 'Share',
   viewOnly: 'View only',
+  // Forevector: someone a file is shared with to comment on.
+  commentOnly: 'Can comment',
   canEdit: 'Can edit',
   canView: 'Can view',
   roleViewer: 'Viewer',
@@ -40,6 +42,8 @@ export const cloudMessageDefaults = {
   officialDescription: params('Hosted by Tomadora · {host}'),
   selfHostedLabel: 'Your team’s server',
   selfHostedDescription: 'A self-hosted Tomadora Cloud',
+  // Forevector: the other way in, beside the team server's providers.
+  useOwnServer: 'Use your company’s server',
   serverAddress: 'Server address',
   errorInvalidAddressHeading: 'Enter the server’s web address',
   errorInvalidAddressDescription:
@@ -86,6 +90,8 @@ export const cloudMessageDefaults = {
   invitedYou: params('{name} invited you'),
   invitationEditDescription: params('To edit a document on {host}.'),
   invitationViewDescription: params('To view a document on {host}.'),
+  // Forevector: an invitation to comment on a document.
+  invitationCommentDescription: params('To comment on a document on {host}.'),
   invitationWorkspaceDescription: params('To join a workspace on {host}.'),
   joinWorkspace: 'Join workspace',
   invitationChecking: 'Checking the invitation…',
@@ -145,7 +151,10 @@ export const cloudMessageDefaults = {
   shareWhatCanTheyDo: 'What can they do',
   shareCanEdit: 'can edit',
   shareCanView: 'can view',
+  // Forevector: commenting, between viewing and editing.
+  shareCanComment: 'can comment',
   shareView: 'View',
+  shareComment: 'Comment',
   shareEdit: 'Edit',
   shareDescriptionInWorkspace: params('In {workspace} on Tomadora Cloud'),
   shareDescription: 'On Tomadora Cloud',
@@ -173,6 +182,8 @@ export const cloudMessageDefaults = {
   shareLinkSignInDetail: 'Anyone who has the link can open this file after signing in here.',
   shareLinkGuestViewDetail:
     'Anyone who has the link can view this file without signing in, and edit it after signing in here.',
+  shareLinkGuestCommentDetail:
+    'Anyone who has the link can view this file without signing in, and comment on it after signing in here.',
   shareRestrictedDetail: 'Only the people and workspace above can open this file.',
   shareRestrictedNoLinksDetail:
     'Only the people and workspace above can open this file. Links are turned off for this workspace.',
@@ -214,6 +225,8 @@ export const cloudMessageDefaults = {
 
   // Status
   statusViewOnlyDetail: 'You can look around and follow others; your changes won’t reach anyone.',
+  statusCommentOnlyDetail:
+    'You can look around, follow others, and comment; the file itself stays as it is.',
   statusStorageFull: 'Storage full',
   statusStorageFullDetail:
     'The owner of this file has used all their storage, so it’s view only until space is freed or their plan grows. It can still be opened, downloaded, and deleted.',

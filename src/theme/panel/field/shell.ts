@@ -7,11 +7,12 @@ import { panelFieldBase } from '@open-pencil/theme'
  */
 const panelFieldShellTheme = {
   slots: {
-    root: [panelFieldBase, 'flex items-center overflow-hidden text-2xs'],
+    // Forevector: the measured field's 24px prefix cell in the control-icon grey, 12/16 values.
+    root: [panelFieldBase, 'flex items-center overflow-hidden text-xs'],
     leading:
-      'flex shrink-0 items-center justify-center self-stretch px-1.25 text-muted select-none [&>*]:pointer-events-none',
-    value: 'flex min-w-0 flex-1 items-center gap-1.5 truncate text-surface',
-    trailing: 'flex shrink-0 items-center self-stretch pe-0.5'
+      'flex w-6 shrink-0 items-center justify-center self-stretch text-control-icon select-none [&_svg]:size-3 [&>*]:pointer-events-none',
+    value: 'flex min-w-0 flex-1 items-center gap-1.5 truncate text-gray-1',
+    trailing: 'flex shrink-0 items-center self-stretch'
   },
   variants: {
     /** Without a leading icon the value keeps the field's inner padding. */

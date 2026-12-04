@@ -54,6 +54,8 @@
   "chatAgentWorkingOn": "{agent} 正在处理“{page}”",
   "chatGoToPage": "转到页面",
   "connectProvider": "连接 AI 提供商以开始聊天。",
+  "connectModel": "连接 AI 模型",
+  "connectModelHelp": "代理会绘制、检查并整理你的文件。",
   "connectionTestSuccess": "连接成功。模型可访问。",
   "connectionTestMissingAPIKey": "请在测试前输入 API 密钥。",
   "connectionTestMissingSignIn": "请在测试前登录。",

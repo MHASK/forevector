@@ -1,0 +1,25 @@
+{
+  "exportSettings": "Impostazioni di esportazione",
+  "suffix": "Suffisso",
+  "suffixPlaceholder": "Nessuno",
+  "outlineText": "Converti testo in tracciati",
+  "includeId": "Includi l’attributo id",
+  "simplifyStroke": "Semplifica contorno",
+  "includeBounds": "Includi riquadro di delimitazione",
+  "dialogTitle": "Esporta",
+  "dialogDescription": "Livelli con impostazioni di esportazione, in tutte le pagine.",
+  "selectAll": "Seleziona tutto",
+  "layers": "Livelli da esportare",
+  "noLayers": "Nulla è impostato per l’esportazione",
+  "noLayersHint": "Aggiungi un’esportazione a un livello nel pannello Design e comparirà qui.",
+  "fileCount": {
+    "one": "{count} file",
+    "many": "{count} file"
+  },
+  "exportFiles": {
+    "one": "Esporta {count} file",
+    "many": "Esporta {count} file"
+  },
+  "exporting": "Esportazione in corso…",
+  "exportFailed": "L’esportazione non è stata completata. {message}"
+}

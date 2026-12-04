@@ -164,8 +164,7 @@ async function writeOutput(args: ImportArgs, title: string, { styled, graph }: R
 
 export default defineCommand({
   meta: {
-    description:
-      'Import HTML/CSS/Tailwind, from a file or a web address, into a Tomadora document'
+    description: 'Import HTML/CSS/Tailwind, from a file or a web address, into a Tomadora document'
   },
   args: {
     file: {

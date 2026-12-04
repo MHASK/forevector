@@ -6,6 +6,8 @@ import {
   type AnimatedLayer,
   type MotionTimeline
 } from '@open-pencil/scene-graph/motion'
+// Forevector: a prototype's player colours its background and overlays' shade.
+import type { Color } from '@open-pencil/scene-graph/primitives'
 import {
   layerAtRest,
   layerFrameAt,
@@ -23,15 +25,30 @@ import { easingPosition, easingSeconds, resolveMotion } from '@open-pencil/scene
 
 import { withMotionLayout } from '#core/layout/motion'
 
+/**
+ * A slide as a presentation draws it. Forevector: a prototype's player also places each frame
+ * itself (`place`, in CSS pixels, at a scale), shows only the device's screen of a taller frame
+ * (`size`, in the frame's units, from its corner), and washes the frame under an overlay (`shade`).
+ */
+export interface PlayerSlide {
+  id: string
+  frame: SlideFrame
+  place?: { x: number; y: number; scale: number }
+  size?: { width: number; height: number }
+  shade?: Color
+}
+
 /** What a presentation draws at a moment: its slides, the first drawn first, and their layers. */
 export interface PlayerScene {
-  slides: { id: string; frame: SlideFrame }[]
+  slides: PlayerSlide[]
   /** Where the animated layers of those slides are drawn, by ID. */
   layers: Map<string, LayerFrame>
   /** Layers live islands show in place of the canvas, which leaves them out. */
   islands?: ReadonlySet<string>
   /** The layers the slides' timelines animate, as they are drawn at the moment. */
   motion?: Map<string, AnimatedLayer>
+  /** Forevector: the colour around the slides, black unless a prototype sets its own. */
+  background?: Color
 }
 
 /**

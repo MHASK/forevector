@@ -7,22 +7,24 @@ export const targets = ['web', 'docs', 'desktop'] as const
 export type BrandTarget = (typeof targets)[number]
 
 export const brand = {
-  // Forevector: the Tomadora dino on a cream badge. The tile behind every app icon is the dino's
-  // red-orange, and the dark-theme badge is a step deeper so it holds against #2C2C2C chrome.
-  background: '#F15A3B',
+  // Forevector: the Tomadora dino rising from the bottom of a cream squircle. The badge is the
+  // icon, so platforms that want an opaque square get the same cream behind it.
+  background: '#FFF1DE',
+  /** The dino's red-orange, for the one place the art cannot go: the BIMI logo. */
+  accent: '#F15A3B',
   /** Monochrome mark for light interfaces. */
   darkBackground: '#1E1E1E',
   /** Monochrome mark for dark interfaces. */
   monoLight: '#FFFFFF',
   darkPalette: {
-    body: '#F3D6B4'
+    body: '#F5DFC3'
   },
   darkGridOpacity: 0.6,
-  tileInset: 64,
-  tileRadius: 200,
-  appScale: 0.82,
-  tileScale: 0.88,
-  maskableScale: 0.66,
+  /** macOS icon grid: an 824px body centered on 1024, with a soft shadow under it. */
+  tileInset: 100,
+  shadow: { offsetY: 12, blur: 14, opacity: 0.28 },
+  /** Android crops to the central 80% circle; the badge sits on the bottom edge at this size. */
+  maskableScale: 0.8,
   /** How far from the center the mark may reach in the BIMI logo, which mail apps crop to a circle. */
   bimiReach: 0.84
 } as const

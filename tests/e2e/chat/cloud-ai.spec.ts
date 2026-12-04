@@ -50,20 +50,22 @@ async function openCloudChat(
   await chat.open()
   await new CanvasHelper(page).waitForInit()
   await chat.chatTab.click()
-  await page.getByTestId('provider-setup-open-settings').click()
-  await page.locator('[data-model-id]').first().click()
-  await page.getByTestId('settings-model-provider').click()
-  await page.getByRole('option', { name: 'OpenPencil Cloud' }).click()
-  await expect(page.getByTestId('settings-cloud-ai-workspace')).toContainText('Studio')
-  await expect(page.getByTestId('settings-model-editor')).toContainText(CLOUD_AI_MODEL)
-  await page.getByLabel('Name').fill('Cloud')
-  await page.getByRole('button', { name: 'Save model' }).click()
-  await page.getByTestId('app-settings-done').click()
+  // Forevector: signed in to a server whose plan includes AI, the chat starts on its default
+  // model, paid for by that workspace, with nothing to set up.
+  await expect(chat.profileTrigger).toContainText(CLOUD_AI_MODEL)
   await chat.input.waitFor()
   return {
     chat,
     cloud,
-    credits: page.getByTestId('chat-cloud-credits'),
+    credits: chat.panel.getByTestId('chat-cloud-credits'),
+    /**
+     * The credits left once a reply has used some context: the chat's context meter then holds
+     * them in its popover, which this opens.
+     */
+    spent: async () => {
+      await chat.panel.getByTestId('chat-context-meter').click()
+      return page.getByTestId('chat-context-popover').getByTestId('chat-cloud-credits')
+    },
     toast: page.locator('[data-slot="toast"]')
   }
 }
@@ -72,22 +74,24 @@ test('a Cloud model answers through the AI service and its credits go down', asy
   page,
   baseURL
 }) => {
-  const { chat, cloud, credits } = await openCloudChat(page, baseURL, { allowance: 1000 })
+  const { chat, cloud, credits, spent } = await openCloudChat(page, baseURL, { allowance: 1000 })
   await expect(credits).toContainText('1,000')
 
   await chat.submit('Say hello')
 
   await expect(chat.assistantMessage()).toContainText(CLOUD_AI_REPLY)
-  await expect(credits).toContainText('700')
+  await expect(await spent()).toContainText('700')
   expect(cloud.unexpected).toEqual([])
 })
 
 test('a self-hosted allowance that runs out offers nothing to buy', async ({ page, baseURL }) => {
-  const { chat, credits, toast } = await openCloudChat(page, baseURL, { allowance: 300 })
+  const { chat, spent, toast } = await openCloudChat(page, baseURL, { allowance: 300 })
   await chat.submit('Say hello')
   await expect(chat.assistantMessage()).toContainText(CLOUD_AI_REPLY)
+  const credits = await spent()
   await expect(credits).toHaveText(NO_CREDITS)
   await expect(credits).not.toHaveRole('button')
+  await page.keyboard.press('Escape')
 
   await chat.submit('Say hello again')
 
@@ -96,14 +100,16 @@ test('a self-hosted allowance that runs out offers nothing to buy', async ({ pag
 })
 
 test('a Cloud that bills offers its plan once the credits run out', async ({ page, baseURL }) => {
-  const { chat, credits, toast } = await openCloudChat(page, baseURL, {
+  const { chat, spent, toast } = await openCloudChat(page, baseURL, {
     allowance: 300,
     billingURL: 'https://billing.example.com/portal'
   })
   await chat.submit('Say hello')
   await expect(chat.assistantMessage()).toContainText(CLOUD_AI_REPLY)
+  const credits = await spent()
   await expect(credits).toHaveText(NO_CREDITS)
   await expect(credits).toHaveRole('button')
+  await page.keyboard.press('Escape')
 
   await chat.submit('Say hello again')
 

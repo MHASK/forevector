@@ -68,8 +68,8 @@ const environment = {
   TURNSTILE_SECRET_KEY: 'turnstile-secret',
   GOOGLE_CLIENT_ID: 'google-public-client-id',
   GOOGLE_CLIENT_SECRET: 'google-secret',
-  OPENPENCIL_CLOUD_SMTP_USER: 'smtp-user',
-  OPENPENCIL_CLOUD_SMTP_PASSWORD: 'smtp-password',
+  TOMADORA_CLOUD_SMTP_USER: 'smtp-user',
+  TOMADORA_CLOUD_SMTP_PASSWORD: 'smtp-password',
   S3_ACCESS_KEY_ID: 'access-key',
   S3_SECRET_ACCESS_KEY: 'secret-key'
 }
@@ -372,7 +372,7 @@ provider = "posthog"
     expect(plain.usageReportToken).toBeUndefined()
     const config = parseCloudDeploymentTOML(`${minimalSource}\n[usage_report]\n`, {
       ...environment,
-      OPENPENCIL_CLOUD_USAGE_TOKEN: 'usage-token-with-at-least-32-characters'
+      TOMADORA_CLOUD_USAGE_TOKEN: 'usage-token-with-at-least-32-characters'
     })
     expect(config.usageReportToken).toBe('usage-token-with-at-least-32-characters')
     expect(() =>
@@ -383,8 +383,8 @@ provider = "posthog"
     expect(() =>
       parseCloudDeploymentTOML(`${minimalSource}\n[internal_api]\n\n[usage_report]\n`, {
         ...environment,
-        OPENPENCIL_CLOUD_SERVICE_TOKEN: same,
-        OPENPENCIL_CLOUD_USAGE_TOKEN: same
+        TOMADORA_CLOUD_SERVICE_TOKEN: same,
+        TOMADORA_CLOUD_USAGE_TOKEN: same
       })
     ).toThrow('must differ')
   })
@@ -406,8 +406,8 @@ endpoint = "https://billing.example.com"
 `
     const withSecrets = {
       ...environment,
-      OPENPENCIL_CLOUD_SERVICES_SIGNING_KEY: 'signing-key-pem',
-      OPENPENCIL_CLOUD_SERVICE_TOKEN: 'service-token-with-at-least-32-characters'
+      TOMADORA_CLOUD_SERVICES_SIGNING_KEY: 'signing-key-pem',
+      TOMADORA_CLOUD_SERVICE_TOKEN: 'service-token-with-at-least-32-characters'
     }
     const config = parseCloudDeploymentTOML(source, withSecrets)
     expect(config).toMatchObject({
@@ -430,7 +430,7 @@ endpoint = "https://billing.example.com"
     })
 
     expect(() => parseCloudDeploymentTOML(source, environment)).toThrow(
-      'OPENPENCIL_CLOUD_SERVICES_SIGNING_KEY'
+      'TOMADORA_CLOUD_SERVICES_SIGNING_KEY'
     )
     expect(() =>
       parseCloudDeploymentTOML(`${source}\n[entitlements]\nsource = "static"\n`, withSecrets)
@@ -443,8 +443,8 @@ endpoint = "https://billing.example.com"
   test("advertises the free plan billing's pricing compares with, from the default entitlements", () => {
     const withSecrets = {
       ...environment,
-      OPENPENCIL_CLOUD_SERVICES_SIGNING_KEY: 'signing-key-pem',
-      OPENPENCIL_CLOUD_SERVICE_TOKEN: 'service-token-with-at-least-32-characters'
+      TOMADORA_CLOUD_SERVICES_SIGNING_KEY: 'signing-key-pem',
+      TOMADORA_CLOUD_SERVICE_TOKEN: 'service-token-with-at-least-32-characters'
     }
     const source = (services: string) => `${minimalSource}
 [services]
@@ -546,6 +546,34 @@ services = ${services}
         CUSTOM_AUTH_SECRET: 'custom-auth-secret-at-least-32-characters'
       }).authSecret
     ).toBe('custom-auth-secret-at-least-32-characters')
+  })
+
+  test('reads secrets by Tomadora’s names first, then by upstream’s from before the rename', () => {
+    const { TOMADORA_CLOUD_SMTP_USER, TOMADORA_CLOUD_SMTP_PASSWORD, ...rest } = environment
+    const legacy = {
+      ...rest,
+      OPENPENCIL_CLOUD_SMTP_USER: TOMADORA_CLOUD_SMTP_USER,
+      OPENPENCIL_CLOUD_SMTP_PASSWORD: TOMADORA_CLOUD_SMTP_PASSWORD
+    }
+    expect(parseCloudDeploymentTOML(minimalSource, legacy)).toMatchObject({
+      smtpUser: 'smtp-user',
+      smtpPassword: 'smtp-password'
+    })
+    expect(
+      parseCloudDeploymentTOML(minimalSource, {
+        ...legacy,
+        TOMADORA_CLOUD_SMTP_USER: 'tomadora-user',
+        // Empty, as Compose passes a variable left unset: the old name's value is taken.
+        TOMADORA_CLOUD_SMTP_PASSWORD: ''
+      })
+    ).toMatchObject({ smtpUser: 'tomadora-user', smtpPassword: 'smtp-password' })
+    const services = `${minimalSource}\n[services]\nendpoint = "https://services.example.com"\n`
+    expect(
+      parseCloudDeploymentTOML(services, {
+        ...environment,
+        OPENPENCIL_CLOUD_SERVICES_SIGNING_KEY: 'signing-key-pem'
+      }).servicesSigningKey
+    ).toBe('signing-key-pem')
   })
 
   test('reports missing reference names without exposing values', () => {

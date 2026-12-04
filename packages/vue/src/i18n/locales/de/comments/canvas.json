@@ -1,0 +1,17 @@
+{
+  "leaveComment": "Kommentar hinterlassen",
+  "markResolved": "Als erledigt markieren",
+  "markUnresolved": "Als nicht erledigt markieren",
+  "threadActions": "Aktionen für den Kommentar",
+  "closeComment": "Kommentar schließen",
+  "replies": {
+    "one": "{count} Antwort",
+    "many": "{count} Antworten"
+  },
+  "discardTitle": "Änderungen verwerfen?",
+  "discardText": "Dieser Kommentar enthält nicht gesendete Änderungen. Möchtest du sie verwerfen?",
+  "keepEditing": "Weiter bearbeiten",
+  "discard": "Verwerfen",
+  "commentsHidden": "Kommentare ausgeblendet",
+  "commentsShown": "Kommentare eingeblendet"
+}

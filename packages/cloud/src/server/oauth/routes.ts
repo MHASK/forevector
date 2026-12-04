@@ -104,7 +104,8 @@ export function createOAuthRoutes(dependencies: OAuthRouteDependencies) {
     authorization_servers: [new URL(ISSUER_PATH, dependencies.publicURL).href],
     scopes_supported: [...CLOUD_OAUTH_SCOPES],
     bearer_methods_supported: ['header'],
-    resource_name: 'OpenPencil Cloud'
+    // Forevector: the server product's name.
+    resource_name: 'Tomadora Cloud'
   })
   const resourceMetadata = metadataFor(cloudAPIResource(dependencies.publicURL))
   const mcpMetadata = metadataFor(cloudMCPResource(dependencies.publicURL))

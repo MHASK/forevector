@@ -5,6 +5,7 @@ import { allRules } from '@open-pencil/core/lint'
 import { AVAILABLE_LOCALES, locale, setLocale, type Locale } from '@open-pencil/vue/i18n'
 
 import { agentStepLimitSchema } from '@/app/ai/reply/schema'
+import { applyNudgePreferences } from '@/app/forevector/settings/nudge'
 import { applySnappingPreferences, setDesignIssuesOnCanvas } from '@/app/settings/preferences/apply'
 import {
   ANIMATION_PREFERENCES,
@@ -58,6 +59,13 @@ const automationSettingsPatchSchema = v.strictObject({
           objects: optionalBooleanSchema,
           pixelGrid: optionalBooleanSchema
         })
+      ),
+      // Forevector: Nudge amount (Settings › Advanced).
+      nudge: v.optional(
+        v.strictObject({
+          small: v.optional(v.pipe(v.number(), v.finite(), v.minValue(0.01), v.maxValue(10000))),
+          big: v.optional(v.pipe(v.number(), v.finite(), v.minValue(0.01), v.maxValue(10000)))
+        })
       )
     })
   ),
@@ -91,7 +99,10 @@ export function readAutomationSettings(): AutomationSettings {
       mirrorInterface: preferences.appearance.mirrorInterface,
       accent: { ...preferences.appearance.accent }
     },
-    editing: { snapping: { ...preferences.editing.snapping } },
+    editing: {
+      snapping: { ...preferences.editing.snapping },
+      nudge: { ...preferences.editing.nudge }
+    },
     recovery: { ...preferences.recovery },
     chat: { ...preferences.chat },
     designCheck: {
@@ -123,6 +134,7 @@ export function updateAutomationSettings(input: unknown): AutomationSettings {
     chat: { ...current.chat, ...patch.chat }
   }
   if (patch.editing?.snapping) applySnappingPreferences(patch.editing.snapping)
+  if (patch.editing?.nudge) applyNudgePreferences(patch.editing.nudge)
   const { showOnCanvas, ...designCheck } = patch.designCheck ?? {}
   if (!isEmptyObject(designCheck)) updateDesignCheckPreferences(designCheck)
   // Through the menu's setter, so the native View menu checkmark follows.

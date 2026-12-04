@@ -32,5 +32,18 @@
   "chooseWhere": "Elige adónde van las capas de cada estado eliminado",
   "discardTitle": "¿Descartar los cambios en los estados?",
   "discardDescription": "Los cambios hechos aquí no se han aplicado.",
-  "discard": "Descartar"
+  "discard": "Descartar",
+  "changedSinceReady": "Cambiado desde la aprobación",
+  "approvedBy": "Aprobado por {name} · {time}",
+  "someone": "Alguien",
+  "reviewChanges": "Revisar cambios",
+  "changesSinceReady": "Cambios en {name} desde que se aprobó",
+  "changedLayers": {
+    "one": "{count} capa cambiada",
+    "many": "{count} capas cambiadas"
+  },
+  "noCopyKept": "No se guardó una copia de esta capa al aprobarla porque era demasiado grande, así que no se puede mostrar cómo era.",
+  "nothingChanged": "Nada ha cambiado dentro desde que se aprobó.",
+  "openBranchReview": "Abrir revisión de la rama",
+  "markReadyAgain": "Marcar como lista otra vez"
 }

@@ -54,6 +54,8 @@
   "chatAgentWorkingOn": "يعمل {agent} على «{page}»",
   "chatGoToPage": "الانتقال إلى الصفحة",
   "connectProvider": "اربط مزوّد ذكاء اصطناعي لبدء المحادثة.",
+  "connectModel": "اربط نموذج ذكاء اصطناعي",
+  "connectModelHelp": "يرسم الوكلاء ملفاتك ويتحقّقون منها ويرتّبونها.",
   "connectionTestSuccess": "تم الاتصال بنجاح. يمكن الوصول إلى النموذج.",
   "connectionTestMissingAPIKey": "أدخل مفتاح API قبل الاختبار.",
   "connectionTestMissingSignIn": "سجّل الدخول قبل الاختبار.",

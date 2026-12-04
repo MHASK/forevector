@@ -3,6 +3,7 @@ import type { SceneNode, SceneGraph, Fill, Stroke } from '@open-pencil/scene-gra
 import { invertGradientTransform } from '@open-pencil/scene-graph/gradient'
 import { drawnImageHash, imageFillMatrix } from '@open-pencil/scene-graph/images'
 import Matrix from '@open-pencil/scene-graph/matrix'
+import { densifyGradientStops } from '@open-pencil/scene-graph/paints'
 import { fillGeometryMatchesRegions, hasRegionFills } from '@open-pencil/scene-graph/vector-network'
 
 import { setPaintBlendMode } from '#core/canvas/blend/modes'
@@ -195,9 +196,15 @@ export function applyGradientFill(
   graph: SceneGraph,
   paint: Paint = r.fillPaint
 ): boolean {
-  const stops = fill.gradientStops
   const t = fill.gradientTransform
-  if (!stops || !t) return false
+  if (!fill.gradientStops || !t) return false
+  // Forevector: a gradient blending in OKLab or OKLCH draws with stops sampled in that space,
+  // since Skia blends only in the plain one; the sampled list is kept per stop list.
+  const stops = densifyGradientStops(
+    fill.gradientStops,
+    fill.gradientInterpolation,
+    graph.documentColorSpace
+  )
   const colors = stops.map((s) => {
     const c = drawnColor(s.color, graph)
     return r.ck.Color4f(c.r, c.g, c.b, c.a)

@@ -76,6 +76,7 @@ const snapToPixelGrid = computed({
       </SettingsRow>
     </SettingsGroup>
 
-    <p class="text-2xs text-muted">{{ settings.temporaryDisableSnappingHint }}</p>
+    <!-- Forevector: a help line under the rows, as Aura's (12px on 18px, 16px clear). -->
+    <p class="mt-4 text-xs leading-4.5 text-muted">{{ settings.temporaryDisableSnappingHint }}</p>
   </SettingsSection>
 </template>

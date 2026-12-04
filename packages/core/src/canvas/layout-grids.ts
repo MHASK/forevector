@@ -113,9 +113,27 @@ const GRID_CONTAINER_TYPES = new Set([
   'SLIDE'
 ])
 
+/** Forevector: the renderers with layout guides turned off, as Figma's View › Layout guides. */
+const guidesHidden = new WeakSet<object>()
+
+/**
+ * Forevector: shows or hides layout guides on a renderer's canvas. Guides are drawn into each
+ * layer's recorded picture, so a change records the pictures again.
+ */
+export function setLayoutGuidesShown(
+  r: Pick<SkiaRenderer, 'invalidateAllPictures'>,
+  shown: boolean
+): void {
+  if (shown !== guidesHidden.has(r)) return
+  if (shown) guidesHidden.delete(r)
+  else guidesHidden.add(r)
+  r.invalidateAllPictures()
+}
+
 export function drawLayoutGrids(r: SkiaRenderer, canvas: Canvas, node: SceneNode): void {
   // Only containers carry grids; every other layer skips the raw field read.
   if (!GRID_CONTAINER_TYPES.has(node.type)) return
+  if (guidesHidden.has(r)) return
   for (const rawGrid of rawLayoutGrids(node)) {
     const grid = gridGeometry(rawGrid)
     if (!grid) continue

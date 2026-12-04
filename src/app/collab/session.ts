@@ -9,6 +9,7 @@ import {
   openCollabRoom,
   type CollabAction,
   type JoinCollabRoom,
+  type PeerRole,
   type RoomImageStore,
   type RoomSavedCopy,
   type RoomSaves,
@@ -25,7 +26,15 @@ import { joinCollabRoom } from '@/app/collab/transport'
 import type { RemotePeer } from '@/app/collab/types'
 import { attachRoomVoice, type RoomVoice } from '@/app/collab/voice/room'
 import type { EditorStore } from '@/app/editor/active-store'
-import { setPeers } from '@/app/presence/registry'
+import { trackRoomEdits } from '@/app/forevector/activity/edits'
+import { showsChatFrom } from '@/app/forevector/presence/chat/roles'
+import type { CursorChatWire } from '@/app/forevector/presence/chat/state'
+import { resolveRoomColor, sameColor } from '@/app/forevector/presence/colors'
+import type { RoomRoleAccess } from '@/app/forevector/roles/access'
+import { applyRoomRole } from '@/app/forevector/roles/apply'
+import { connectRoomAgent } from '@/app/forevector/teammates/room-agent/link'
+import { bindRoomRole } from '@/app/forevector/teammates/room-role'
+import { setOwnerColor, setPeers } from '@/app/presence/registry'
 import { ROOM_STATUS_TICK_MS, ROOM_UNREACHABLE_MS } from '@/constants'
 
 /** Forevector: the least time between two cursor updates a tab sends its room. */
@@ -49,12 +58,27 @@ export interface RoomSession {
   readonly voice: RoomVoice
   /** Who this tab is in the room. */
   readonly identity: RoomIdentity
+  /**
+   * Forevector: the room's shared document, for records the room's members share beside the
+   * design, as the branches of the room's document (`forevector/versions/app/room-branches.ts`).
+   */
+  readonly ydoc: Y.Doc
   /** Whether the person may leave; a stored document's room stays open while its tab does. */
   readonly leavable: boolean
+  /**
+   * Forevector: this tab's role in a room whose peers check each other's passes: null until its
+   * pass arrives, and always in a room without passes, where nobody is held to a role.
+   */
+  readonly role: Readonly<Ref<PeerRole | null>>
   /** What of the room's document its stored revisions hold. */
   readonly saves: RoomSaves
   updateCursor(x: number, y: number, pageId: string): void
   updateSelection(ids: string[]): void
+  /**
+   * Forevector: this tab's cursor chat, or null for none; the room's presence carries it, nothing
+   * else (`forevector/presence/chat`).
+   */
+  updateChat(message: CursorChatWire | null): void
   /** Writes the tab's whole document into the room and makes its root the room's. */
   shareDocument(): void
   /** Whether the room holds a document yet, from any peer. */
@@ -107,6 +131,16 @@ export interface RoomSessionOptions {
   images?: RoomImageStore
   /** Whether the document's server keeps its comments, as Cloud does, so the room leaves them out. */
   commentsOnServer?: boolean
+  /**
+   * Forevector: the passes peers show each other in a room with no server between them, whose
+   * writes each peer takes only as far as the writer's role allows (`forevector/roles/`).
+   */
+  access?: RoomRoleAccess
+  /**
+   * Forevector: the most this tab does in the room, as a prototype link's viewer only views; held
+   * from the start, before any pass arrives, and in a room without passes.
+   */
+  role?: PeerRole
 }
 
 function openIndexedDBCopy(roomId: string, ydoc: Y.Doc): RoomSavedCopy {
@@ -132,7 +166,9 @@ export function openRoomSession({
   holdsDocument = false,
   leavable = true,
   images,
-  commentsOnServer = false
+  commentsOnServer = false,
+  access,
+  role: limit
 }: RoomSessionOptions): RoomSession {
   const room = openCollabRoom({
     roomId,
@@ -141,7 +177,8 @@ export function openRoomSession({
     openSavedCopy,
     holdsDocument,
     images: images ? { store: images, owner: store } : undefined,
-    commentsOnServer
+    commentsOnServer,
+    access
   })
   const { awareness, connection } = room
 
@@ -173,15 +210,49 @@ export function openRoomSession({
     savedCopyLoaded.value = room.savedCopyLoaded()
   })
 
+  // Forevector: this tab's colour in the room: its own, unless someone who came in first wears it
+  // (`forevector/presence/colors.ts`). The room's identity reads it, so everything shows the same.
+  const joinedAt = Date.now()
+  const roomColor = shallowRef(identity.color)
+  const roomIdentity: RoomIdentity = {
+    name: identity.name,
+    get color() {
+      return roomColor.value
+    }
+  }
+
   function updatePeers() {
-    const next = buildRemotePeers(awareness.getStates(), awareness.clientID)
+    // Forevector: a viewer may read cursor chat but not send it, so theirs is dropped.
+    const next = buildRemotePeers(awareness.getStates(), awareness.clientID).map((peer) =>
+      peer.chat && !showsChatFrom(connection.roleOf(connection.peerForClient(peer.clientId) ?? ''))
+        ? { ...peer, chat: undefined }
+        : peer
+    )
     peers.value = next
     setPeers(store, next)
+    const color = resolveRoomColor(
+      {
+        clientId: awareness.clientID,
+        since: joinedAt,
+        color: roomColor.value,
+        preferred: identity.color
+      },
+      next
+    )
+    if (!sameColor(color, roomColor.value)) {
+      roomColor.value = color
+      broadcastIdentity()
+      setOwnerColor(store, color)
+    }
   }
   const stopPresence = room.onPresenceChange(updatePeers)
 
   function broadcastIdentity() {
-    awareness.setLocalStateField('user', { name: identity.name.value, color: identity.color })
+    awareness.setLocalStateField('user', {
+      name: identity.name.value,
+      color: roomColor.value,
+      since: joinedAt
+    })
   }
   broadcastIdentity()
 
@@ -197,17 +268,35 @@ export function openRoomSession({
   }, tickMs)
 
   const stopNameWatch = watch(identity.name, broadcastIdentity)
+  // Forevector: the tab offers what its role allows once its pass says what that is.
+  const role = computed(() => access?.role.value ?? limit ?? null)
+  const stopRoleWatch = watch(role, (next) => applyRoomRole(store, next), { immediate: true })
+  // Forevector: agents act with the tab's role too (`forevector/teammates/role.ts`).
+  const unbindRole = bindRoomRole(store, role)
+  // Forevector: who edits which frame, for the Activity tab and the frames' editing labels.
+  const stopEditTrail = trackRoomEdits({
+    store,
+    ydoc: room.ydoc,
+    presence: () => awareness.getStates(),
+    clientId: awareness.clientID,
+    me: () => ({ name: identity.name.value, color: roomColor.value }),
+    sender: () => connection.sender(),
+    peerForClient: (clientId) => connection.peerForClient(clientId)
+  })
   const stopZoomWatch = store.onEditorEvent('viewport:changed', (viewport) => {
     const cursor = awareness.getLocalState()?.cursor as CursorState | undefined
     if (cursor) awareness.setLocalStateField('cursor', { ...cursor, zoom: viewport.zoom })
   })
-  const stopAgentSync = publishLocalAgents(store, () => awareness, identity.color)
+  // Forevector: our agents carry our name too, so the room sees whose they are.
+  const stopAgentSync = publishLocalAgents(store, () => awareness, roomColor.value, identity.name)
   // Forevector: at most 20 cursor updates a second, the first and the last always sent. Each goes
   // to every peer, some through TURN, and receivers already glide between positions.
   const publishCursor = throttle((x: number, y: number, pageId: string) => {
     awareness.setLocalStateField('cursor', { x, y, pageId, zoom: store.state.zoom })
   }, CURSOR_PUBLISH_MS)
   const stopAgentPreviews = shareAgentPreviews(store, connection)
+  // Forevector: agent sessions people share with the room (`forevector/teammates/room-agent`).
+  const stopRoomAgent = connectRoomAgent(store, connection, awareness, () => identity.name.value)
   const voice = attachRoomVoice({ awareness, peers, connection })
   let disposed = false
 
@@ -219,14 +308,19 @@ export function openRoomSession({
     status,
     hasDocument,
     voice,
-    identity,
+    identity: roomIdentity,
+    ydoc: room.ydoc,
     leavable,
+    role,
     saves: room.saves,
     updateCursor(x, y, pageId) {
       publishCursor(x, y, pageId)
     },
     updateSelection(ids) {
       awareness.setLocalStateField('selection', ids)
+    },
+    updateChat(message) {
+      awareness.setLocalStateField('chat', message)
     },
     shareDocument: () => room.shareDocument(),
     roomHasDocument: () => room.roomHasDocument(),
@@ -245,10 +339,16 @@ export function openRoomSession({
       disposed = true
       connectionTimer.pause()
       stopNameWatch()
+      stopRoleWatch()
+      unbindRole()
+      access?.dispose()
+      applyRoomRole(store, null)
+      stopEditTrail()
       stopZoomWatch()
       stopAgentSync()
       publishCursor.cancel()
       stopAgentPreviews()
+      stopRoomAgent()
       voice.dispose()
       stopChanges()
       stopPresence()

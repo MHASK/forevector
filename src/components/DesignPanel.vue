@@ -18,6 +18,13 @@ import DesignLayerTypeTitle from '@/components/forevector/design/DesignLayerType
 import DesignSelectionActions from '@/components/forevector/design/DesignSelectionActions.vue'
 import DesignStatusControl from '@/components/forevector/design/DesignStatusControl.vue'
 import DesignStylesSection from '@/components/forevector/design/DesignStylesSection.vue'
+import ComponentDocsPopover from '@/components/forevector/instances/ComponentDocsPopover.vue'
+import ComponentDocsSummary from '@/components/forevector/instances/ComponentDocsSummary.vue'
+import CreateComponentMenu from '@/components/forevector/instances/CreateComponentMenu.vue'
+import InstanceSwapPicker from '@/components/forevector/instances/InstanceSwapPicker.vue'
+import OverrideSectionMenu from '@/components/forevector/instances/OverrideSectionMenu.vue'
+import DesignUsedIn from '@/components/forevector/versions/impacts/DesignUsedIn.vue'
+import MainValueHover from '@/components/forevector/work/design/MainValueHover.vue'
 import { COMPONENT_TYPES } from '@/components/icons'
 import SpecSection from '@/components/spec/SpecSection.vue'
 import IconButton from '@/components/ui/button/IconButton.vue'
@@ -33,7 +40,6 @@ import PropertyBoundField from './properties/component-properties/PropertyBoundF
 import SlotAuthoringSection from './properties/component-properties/slot/SlotAuthoringSection.vue'
 import { usePropertyBinding } from './properties/component-properties/usePropertyBinding'
 import VariantAuthoringSection from './properties/component-properties/variant/VariantAuthoringSection.vue'
-import ConstraintsSection from './properties/constraints/ConstraintsSection.vue'
 import EffectsSection from './properties/EffectsSection.vue'
 import ExportSection from './properties/ExportSection.vue'
 import FillSection from './properties/FillSection.vue'
@@ -44,7 +50,6 @@ import LayoutSection from './properties/layout/LayoutSection.vue'
 import MaskSection from './properties/MaskSection.vue'
 import PageSection from './properties/PageSection.vue'
 import RetainedPanel from './properties/panel/RetainedPanel.vue'
-import PositionSection from './properties/PositionSection.vue'
 import ScaleSection from './properties/ScaleSection.vue'
 import SelectionColorsSection from './properties/selection/SelectionColorsSection.vue'
 import SelectionLayoutSection from './properties/selection/SelectionLayoutSection.vue'
@@ -103,57 +108,61 @@ const panels = useMessages('panels')
 </script>
 
 <template>
+  <!-- Forevector: every body scrolls 160px past its last section, as the measured panel does. -->
   <!-- Frame tool presets replace selection properties, matching Figma. -->
-  <div v-if="activeTool === 'FRAME'" class="flex-1 overflow-x-hidden overflow-y-auto pb-4">
+  <div v-if="activeTool === 'FRAME'" class="flex-1 overflow-x-hidden overflow-y-auto pb-40">
     <FramePresetsSection />
   </div>
 
   <!-- Multi-select summary -->
-  <div
-    v-else-if="multiCount > 1"
-    data-test-id="design-panel-multi"
-    class="flex-1 overflow-x-hidden overflow-y-auto pb-4"
-  >
-    <PanelHeader>
-      <template #icon>
-        <icon-lucide-layers-3 class="size-3.5" aria-hidden="true" />
+  <!-- Forevector: retained as the single selection's is, so selecting many layers again after
+  none or one updates its sections instead of building them all anew. -->
+  <RetainedPanel :active="activeTool !== 'FRAME' && multiCount > 1">
+    <div data-test-id="design-panel-multi" class="flex-1 overflow-x-hidden overflow-y-auto pb-40">
+      <PanelHeader>
+        <template #icon>
+          <icon-lucide-layers-3 class="size-3.5" aria-hidden="true" />
+        </template>
+        <span role="heading" aria-level="2">
+          {{ panels.selectedCount({ count: String(multiCount) }) }}
+        </span>
+        <template #actions>
+          <!-- Forevector: the status sits in the header, as Figma UI3's Ready for dev toggle. -->
+          <DesignStatusControl />
+          <!-- Forevector: Figma UI3's Create component options for several layers. -->
+          <CreateComponentMenu />
+          <SelectionActionsControl :show-boolean-operations="showBooleanOperations" />
+        </template>
+      </PanelHeader>
+      <ComponentPropertiesSection />
+      <!-- A deck places and sizes its slides. -->
+      <!-- Forevector: Position, Constraints and Layout are one Layout section, as measured. -->
+      <SelectionLayoutSection v-if="selectionMoves" />
+      <ScaleSection v-if="activeTool === 'SCALE'" />
+      <template v-if="freeStyle">
+        <AppearanceSection />
+        <TypographySection />
+        <FillSection />
+        <StrokeSection />
+        <EffectsSection />
+        <SelectionColorsSection />
       </template>
-      <span role="heading" aria-level="2">
-        {{ panels.selectedCount({ count: String(multiCount) }) }}
-      </span>
-      <template #actions>
-        <!-- Forevector: the status sits in the header, as Figma UI3's Ready for dev toggle. -->
-        <DesignStatusControl />
-        <SelectionActionsControl :show-boolean-operations="showBooleanOperations" />
-      </template>
-    </PanelHeader>
-    <ComponentPropertiesSection />
-    <!-- A deck places and sizes its slides. -->
-    <template v-if="selectionMoves">
-      <PositionSection />
-      <ConstraintsSection />
-      <SelectionLayoutSection />
-    </template>
-    <ScaleSection v-if="activeTool === 'SCALE'" />
-    <template v-if="freeStyle">
-      <AppearanceSection />
-      <TypographySection />
-      <FillSection />
-      <StrokeSection />
-      <EffectsSection />
-      <SelectionColorsSection />
-    </template>
-    <LayoutGridSection v-if="supportsLayoutGuides" />
-    <ExportSection />
-  </div>
+      <LayoutGridSection v-if="supportsLayoutGuides" />
+      <ExportSection />
+    </div>
+  </RetainedPanel>
 
   <!-- Single selection: retain one paused subtree while frame presets are shown. -->
   <RetainedPanel :active="activeTool !== 'FRAME' && multiCount === 1 && !!node">
     <div
       v-if="node"
       data-test-id="design-panel-single"
-      class="flex-1 overflow-x-hidden overflow-y-auto pb-4"
+      class="flex-1 overflow-x-hidden overflow-y-auto pb-40"
     >
+      <!-- Forevector: on a branch, a changed property's section says main's value on hover. -->
+      <MainValueHover />
+      <!-- Forevector: right-clicking an overridden section offers its Reset, as Figma's. -->
+      <OverrideSectionMenu />
       <!-- Forevector: Figma UI3 titles the selection by its kind ("Rectangle", "Frame ▾", whose
       menu also holds the frame's preset sizes); a component or instance keeps its name. -->
       <PanelHeader
@@ -163,9 +172,9 @@ const panels = useMessages('panels')
         <span role="heading" aria-level="2" class="min-w-0">
           <!-- A swap linked to a property shows the property in place of the layer, as Figma does. -->
           <PropertyBoundField v-if="swapLinked" field="INSTANCE_SWAP" compact />
-          <template v-else-if="isComponentType || node.type === 'INSTANCE'">{{
-            node.name
-          }}</template>
+          <!-- Forevector: an instance's name opens Figma's Swap instance menu. -->
+          <InstanceSwapPicker v-else-if="node.type === 'INSTANCE'" :node="node" />
+          <template v-else-if="isComponentType">{{ node.name }}</template>
           <DesignLayerTypeTitle
             v-else
             :node="node"
@@ -182,6 +191,11 @@ const panels = useMessages('panels')
           >
             <icon-lucide-diamond-plus class="size-3.5" />
           </IconButton>
+          <!-- Forevector: the component's description and documentation link. -->
+          <ComponentDocsPopover
+            v-if="node.type === 'COMPONENT' || node.type === 'COMPONENT_SET'"
+            :node="node"
+          />
           <PropertyBindButton v-if="node.type === 'INSTANCE'" field="INSTANCE_SWAP" />
           <TextContentControl v-if="node.type === 'TEXT'" :node-id="node.id" :text="node.text" />
           <InstanceUpdateAction
@@ -212,6 +226,8 @@ const panels = useMessages('panels')
           <DesignSelectionActions />
         </template>
       </PanelHeader>
+      <!-- Forevector: the component's description and link, an instance's from its main. -->
+      <ComponentDocsSummary v-if="isComponentType || node.type === 'INSTANCE'" :node="node" />
 
       <TextContentSection v-if="node.type === 'TEXT'" :node-id="node.id" />
       <ComponentPropertiesSection v-if="node.type === 'INSTANCE'" />
@@ -227,6 +243,8 @@ const panels = useMessages('panels')
       <ComponentPropertyListSection />
       <SlotAuthoringSection />
       <BehaviourPanel v-if="node.type === 'COMPONENT' || node.type === 'COMPONENT_SET'" />
+      <!-- Forevector: where a component is used, and a frame's outdated components (versions). -->
+      <DesignUsedIn />
 
       <!-- Forevector: a frame's presets live in the header's Frame ▾ menu, as in Figma UI3. -->
 
@@ -236,12 +254,12 @@ const panels = useMessages('panels')
       <ShapeWithTextSection />
       <ConnectorSection />
       <!-- A connector is placed and shaped by its ends, and styled by its line; a deck places its slides. -->
-      <template v-if="node.type !== 'CONNECTOR' && layerMoves(node)">
-        <PositionSection />
-        <ConstraintsSection />
-        <!-- A sticky note's size follows its text and its scale; Figma leaves W and H read-only. -->
-        <LayoutSection v-if="layerResizes(node)" />
-      </template>
+      <!-- A sticky note's size follows its text and its scale; Figma leaves W and H read-only. -->
+      <!-- Forevector: Position, Constraints and Layout are one Layout section, as measured. -->
+      <LayoutSection
+        v-if="node.type !== 'CONNECTOR' && layerMoves(node)"
+        :resizes="layerResizes(node)"
+      />
       <ScaleSection v-if="activeTool === 'SCALE'" />
       <template v-if="freeStyle">
         <AppearanceSection />
@@ -261,7 +279,7 @@ const panels = useMessages('panels')
   <div
     v-if="activeTool !== 'FRAME' && multiCount <= 1 && !node"
     data-test-id="design-panel-empty"
-    class="flex-1 overflow-x-hidden overflow-y-auto pb-4"
+    class="flex-1 overflow-x-hidden overflow-y-auto pb-40"
   >
     <!-- Forevector: Figma UI3's sections with nothing selected: Page, Styles, Export. Variables
     live under Brand in the rail, the statuses, color profile and compression in the file's menu. -->

@@ -23,7 +23,7 @@ import SegmentedControl from '@/components/ui/select/SegmentedControl.vue'
  * A noise effect's settings as Figma's panel lays them out: type, grain size, density, colours.
  * Each change carries only the value it edits, so every selected layer keeps its others.
  */
-const { effect } = defineProps<{ effect: Effect }>()
+const { effect, showDensity = true } = defineProps<{ effect: Effect; showDensity?: boolean }>()
 const emit = defineEmits<{
   scrub: [changes: EffectChange]
   commit: [changes: EffectChange]
@@ -73,7 +73,8 @@ function fraction(percent: number): number {
       disabled
     />
   </PanelFieldGroup>
-  <PanelFieldGroup :label="panels.density">
+  <!-- Forevector: the Filters row's slider can show the density instead. -->
+  <PanelFieldGroup v-if="showDensity" :label="panels.density">
     <NumberField
       suffix="%"
       :inherit-binding="false"

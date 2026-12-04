@@ -2,6 +2,7 @@
   "move": "Mover",
   "frame": "Frame",
   "section": "Seção",
+  "slice": "Fatia",
   "rectangle": "Retângulo",
   "ellipse": "Elipse",
   "line": "Linha",

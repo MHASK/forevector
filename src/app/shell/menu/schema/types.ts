@@ -26,6 +26,13 @@ export type AppMenuPaletteLabel =
   | 'exportSelectionAsPPTX'
   | 'exportSelectionAsDrawIO'
   | 'exportSelectionAsFig'
+  // Forevector: the export formats and dialog handoff adds (src/app/forevector/export/menu.ts).
+  | 'exportSelectionAsJPG'
+  | 'exportSelectionAsWebP'
+  | 'exportSelectionAsPDF'
+  | 'exportAll'
+  // Forevector: the HTML project export (src/app/forevector/export/html-project.ts).
+  | 'exportAsHTMLProject'
 
 export interface AppMenuPaletteMetadata {
   icon?: AppMenuIcon
@@ -44,7 +51,7 @@ export type AppMenuHandler = 'editor' | 'shell'
  * `self-update`: the desktop app installs its own updates, not a package manager or store;
  * `minimap`: the document in front offers a minimap, as a deck, moved slide by slide, does not;
  * `rulers`: the document in front shows rulers, as a FigJam board does not; `docs` (Forevector):
- * the build names published guides to link.
+ * the build names published guides to link; `community` (Forevector): the build names a community.
  */
 export type AppMenuFeature =
   | 'document'
@@ -55,6 +62,11 @@ export type AppMenuFeature =
   | 'minimap'
   | 'rulers'
   | 'docs'
+  | 'community'
+  // Forevector: the desktop app with a document in front, which can save to a git folder.
+  | 'git-folder'
+  // Forevector: the desktop app, which opens files kept in git folders.
+  | 'desktop'
 
 export interface AppMenuActionItem {
   type?: 'item'
@@ -69,6 +81,11 @@ export interface AppMenuActionItem {
   feature?: AppMenuFeature
   palette?: AppMenuPaletteMetadata
   sub?: AppMenuEntry[]
+  /**
+   * Forevector: always greyed out, as an item that only shows a value, such as View › Interface
+   * scale's current scale; the app sets its label (`set_native_menu_label`).
+   */
+  disabled?: boolean
 }
 
 export interface AppMenuSeparatorItem {

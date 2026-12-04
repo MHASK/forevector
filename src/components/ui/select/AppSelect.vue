@@ -8,16 +8,17 @@ import {
   SelectValue
 } from 'reka-ui'
 import { tv } from 'tailwind-variants'
-import { computed, ref, useSlots, watch } from 'vue'
+import { computed, inject, ref, useSlots, watch } from 'vue'
 
 import { useRetainedPopup } from '@open-pencil/vue/lifecycle/retention'
 
 import AppSelectContent from '@/components/ui/select/AppSelectContent.vue'
 import AppSelectItem from '@/components/ui/select/AppSelectItem.vue'
-import type {
-  AppSelectGroup,
-  AppSelectOption,
-  SelectPlacement
+import {
+  appSelectSizeKey,
+  type AppSelectGroup,
+  type AppSelectOption,
+  type SelectPlacement
 } from '@/components/ui/select/select'
 import type { ComponentUI } from '@/components/ui/types'
 import type { ControlSize } from '@/theme/control'
@@ -48,6 +49,8 @@ defineOptions({ inheritAttrs: false })
 const { options, groups, label, placeholder, displayLabel, placement, size, ui } =
   defineProps<AppSelectProps<T>>()
 const modelValue = defineModel<T>({ required: true })
+/** Forevector: a select that names no size takes its surface's, Aura's 32px in a dialog. */
+const surfaceSize = inject(appSelectSizeKey, undefined)
 const slots = useSlots()
 const styles = tv(theme)()
 const { open: popupOpen, portalActive } = useRetainedPopup()
@@ -95,14 +98,16 @@ function closePopup(): void {
       v-else
       :aria-label="label"
       v-bind="$attrs"
-      :class="styles.trigger({ size, class: ui?.trigger })"
+      :class="styles.trigger({ size: size ?? surfaceSize, class: ui?.trigger })"
     >
       <!-- An icon before the chosen option, such as the glyph its menu row shows. -->
       <slot name="leading" />
       <SelectValue :placeholder="placeholder" :class="styles.value({ class: ui?.value })">
         {{ displayLabel ?? selectedLabel ?? placeholder }}
       </SelectValue>
-      <icon-lucide-chevron-down :class="styles.chevron({ class: ui?.chevron })" />
+      <icon-lucide-chevron-down
+        :class="styles.chevron({ size: size ?? surfaceSize, class: ui?.chevron })"
+      />
     </SelectTrigger>
     <AppSelectContent v-if="portalActive" :placement="contentPlacement" :ui="contentUI">
       <template v-for="(group, index) in optionGroups" :key="index">

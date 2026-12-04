@@ -51,5 +51,10 @@
   "stylisticSet": "Conjunto estilístico {number}",
   "characterVariants": "Variantes de caractere",
   "characterVariant": "Variante de caractere {number}",
-  "otherFeatures": "Outros recursos"
+  "otherFeatures": "Outros recursos",
+  "textSettings": "Configurações de texto",
+  "fontSizePresets": "Tamanhos de fonte predefinidos",
+  "letterSpacingPresets": "Espaçamentos entre letras predefinidos",
+  "addUnderline": "Adicionar sublinhado",
+  "removeDecoration": "Remover decoração"
 }

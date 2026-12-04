@@ -33,7 +33,9 @@ function sourceByteLength(source: string): number {
 
 export async function evaluateDesignJSX(
   source: string,
-  limits: DesignJSXSandboxLimits = {}
+  limits: DesignJSXSandboxLimits = {},
+  // Forevector: one statement run before the code on its first line, as a script layer's `params`.
+  prelude = ''
 ): Promise<DesignJSXSandboxResult> {
   if (!IS_BROWSER) {
     return { ok: false, error: 'Design JSX execution requires a browser.' }
@@ -48,6 +50,11 @@ export async function evaluateDesignJSX(
     program = transformDesignJSXProgram(source)
   } catch (error) {
     return { ok: false, error: errorMessage(error) }
+  }
+  // Forevector: kept to one line, so every element keeps the line it was written on.
+  if (prelude) {
+    if (/[\n\r\u2028\u2029]/.test(prelude)) return { ok: false, error: 'Invalid prelude.' }
+    program = { ...program, code: `${prelude}${program.code}` }
   }
 
   const validationLimits = resolveDesignJSXValidationLimits(limits)

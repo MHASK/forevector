@@ -1,0 +1,23 @@
+{
+  "exportSettings": "导出设置",
+  "suffix": "后缀",
+  "suffixPlaceholder": "无",
+  "outlineText": "文字转为轮廓",
+  "includeId": "包含 id 属性",
+  "simplifyStroke": "简化描边",
+  "includeBounds": "包含边界框",
+  "dialogTitle": "导出",
+  "dialogDescription": "所有页面中带有导出设置的图层。",
+  "selectAll": "全选",
+  "layers": "要导出的图层",
+  "noLayers": "没有设置导出的内容",
+  "noLayersHint": "在设计面板中为图层添加导出，它就会显示在这里。",
+  "fileCount": {
+    "many": "{count} 个文件"
+  },
+  "exportFiles": {
+    "many": "导出 {count} 个文件"
+  },
+  "exporting": "正在导出…",
+  "exportFailed": "导出未完成。{message}"
+}

@@ -89,6 +89,28 @@ function withEmojiPaint(r: SkiaRenderer, draw: (paint: Paint) => void): void {
 }
 
 /**
+ * Forevector: draws one emoji `size` px tall on `baseline` from `x`, in its own colours, as text
+ * draws its emoji; for canvas overlays that shape their own text (cursor labels and chat).
+ */
+export function drawEmojiAt(
+  r: SkiaRenderer,
+  canvas: Canvas,
+  emoji: string,
+  x: number,
+  baseline: number,
+  size: number
+): void {
+  const image = emojiImage(r, emoji)
+  if (!image) return
+  withEmojiPaint(r, (paint) => {
+    canvas.save()
+    canvas.translate(x, baseline)
+    drawEmojiSquare(r, canvas, image, size, paint)
+    canvas.restore()
+  })
+}
+
+/**
  * Draws the emoji among a text's saved glyphs. Figma saves an emoji as a placeholder square
  * 1 em wide, from 0.07 em below the baseline, and draws the emoji's image over that square in
  * its own colours: the text's fills never reach it, while the layer's opacity does.

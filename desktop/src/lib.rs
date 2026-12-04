@@ -11,9 +11,15 @@ mod credentials;
 mod explicit_sync;
 mod files;
 mod fonts;
+// Forevector: design files saved to a git folder, committed with libgit2 (`git/`).
+mod git;
 mod host;
 mod icons;
+// Forevector: Remove background on this Mac, with Apple's Vision framework (`images/`).
+mod images;
 mod launch;
+// Forevector: `Tomadora mcp`, which MCP clients start (`main.rs`).
+pub mod mcp_stdio;
 mod menu;
 mod network;
 #[cfg(target_os = "linux")]
@@ -31,7 +37,7 @@ use launch::args;
 use menu::events::handle_menu_event;
 use menu::{
     install_app_menu, native_menu_checked, set_native_menu_checked, set_native_menu_disabled,
-    set_native_menu_features, NativeMenuInputs, NativeMenuState,
+    set_native_menu_features, set_native_menu_label, NativeMenuInputs, NativeMenuState,
 };
 use network::http::{cancel_http_request, proxy_http_request, ProxyHttpRequests};
 use std::sync::Mutex;
@@ -50,26 +56,29 @@ fn discovery_for_sandbox<R: tauri::Runtime>(
     if capabilities.host_processes {
         return;
     }
-    let paths = [
-        app.path()
-            .home_dir()
-            .ok()
-            .map(|home| home.join("Library/Application Support/OpenPencil/mcp.json")),
-        app.path()
-            .local_data_dir()
-            .ok()
-            .map(|dir| dir.join("OpenPencil/mcp.json")),
-        app.path()
-            .runtime_dir()
-            .ok()
-            .map(|dir| dir.join("openpencil/mcp.json")),
-        app.path()
-            .home_dir()
-            .ok()
-            .map(|home| home.join(".openpencil/mcp.json")),
-    ];
-    for path in paths.into_iter().flatten() {
-        let _ = app.fs_scope().allow_file(path);
+    // Forevector: the server's folder is the app's own, named for its bundle identifier, and
+    // `tomadora` on Linux; one an older server started keeps an old name
+    // (`packages/mcp/src/transport/paths.ts`).
+    for (name, unix_name) in [
+        ("com.touchstage.forevector", "tomadora"),
+        ("Tomadora", "tomadora"),
+        ("OpenPencil", "openpencil"),
+    ] {
+        let paths = [
+            app.path()
+                .home_dir()
+                .ok()
+                .map(|home| home.join("Library/Application Support").join(name)),
+            app.path().local_data_dir().ok().map(|dir| dir.join(name)),
+            app.path().runtime_dir().ok().map(|dir| dir.join(unix_name)),
+            app.path()
+                .home_dir()
+                .ok()
+                .map(|home| home.join(format!(".{unix_name}"))),
+        ];
+        for path in paths.into_iter().flatten() {
+            let _ = app.fs_scope().allow_file(path.join("mcp.json"));
+        }
     }
 }
 
@@ -143,6 +152,8 @@ pub fn run() {
         .manage(launch::PendingCloudLinks::default())
         .manage(host::HostProcesses::default())
         .manage(files::grants::FileGrants::default())
+        // Forevector: each git folder's known files and watcher (`git/`).
+        .manage(git::GitFolders::default())
         .manage(host::permission::Permissions::default())
         // A reload starts the editor afresh: the programs the old page started go with it.
         .on_page_load(|webview, payload| {
@@ -160,13 +171,36 @@ pub fn run() {
             host::host_write,
             host::host_kill,
             host::mcp_tokens,
+            // Forevector: MCP servers a person adds, approved before they run (`host/user_mcp.rs`).
+            host::user_mcp::mcp_stdio_approve,
+            host::user_mcp::mcp_stdio_forget,
+            host::user_mcp::mcp_stdio_approval,
             host::permission::permission_questions,
             host::permission::permission_answer,
+            // Forevector: the editor's chat shows agents' questions and answers them.
+            host::permission::permission_pending,
+            host::permission::permission_reply,
             files::clipboard::clipboard_image_files,
             files::clipboard::read_clipboard_image_file,
             files::fig::compress_fig_canvas,
             files::grants::allow_save_partial,
+            // Forevector: Home's Rename and Duplicate for a file on this device.
+            files::grants::allow_sibling,
             files::grants::read_document_asset,
+            // Forevector: files saved to a git folder (`git/`).
+            git::git_open,
+            git::git_init,
+            git::git_identity,
+            git::git_write_folder,
+            git::git_read_folder,
+            git::git_status,
+            git::git_commit,
+            git::git_commit_on_ref,
+            git::git_log,
+            git::git_read_tree,
+            git::git_watch,
+            git::git_unwatch,
+            git::git_place,
             #[cfg(feature = "native-test")]
             files::grants::native_test_allow_file,
             network::oauth::chatgpt_oauth_listen,
@@ -182,6 +216,11 @@ pub fn run() {
             credential_store_availability,
             credential_write,
             agents::mcp::mcp_lookup,
+            mcp_stdio::mcp_launcher,
+            // Forevector: one-click connect (Settings › AI, "Connect a terminal agent").
+            agents::connect::agent_config_preview,
+            agents::connect::agent_config_write,
+            agents::connect::open_cursor_install,
             agents::skills::skill_folders,
             agents::skills::project_skill_folders,
             agents::skills::skill_folder_file,
@@ -199,6 +238,9 @@ pub fn run() {
             read_font_file,
             icons::sf_symbols_catalogue,
             icons::sf_symbols_render,
+            // Forevector: Remove background on this Mac (`images/`).
+            images::image_remove_background,
+            images::image_remove_background_available,
             proxy_http_request,
             cancel_http_request,
             files::recent::missing_recent_files,
@@ -207,6 +249,9 @@ pub fn run() {
             set_native_menu_disabled,
             native_menu_checked,
             set_native_menu_checked,
+            // Forevector: View › Interface scale's current scale, and the scale itself.
+            set_native_menu_label,
+            system::zoom::set_interface_scale,
             launch::take_pending_open,
             launch::take_pending_rooms,
             system::env::sharing_disabled_by_env,
@@ -263,12 +308,14 @@ pub fn run() {
             let builder = builder
                 .title_bar_style(tauri::TitleBarStyle::Overlay)
                 .hidden_title(true)
-                .traffic_light_position(tauri::LogicalPosition::new(14.0, 21.0));
+                .traffic_light_position(tauri::LogicalPosition::new(12.0, 21.0));
             // On Windows it is too, ending in the page's own window buttons; Linux keeps the
             // window manager's decorations until the page's setting removes them.
             #[cfg(windows)]
             let builder = builder.decorations(false);
             let window = builder.build()?;
+            // Forevector: at the interface scale it last had, before its page paints.
+            system::zoom::restore(&window);
             #[cfg(windows)]
             app.manage(system::snap_layouts::SnapLayouts::default());
             #[cfg(target_os = "linux")]

@@ -64,7 +64,7 @@ describe('@open-pencil/dom-css runtime', () => {
     const html = String(bundle.files[0]?.content)
 
     expect(html).toContain('<!doctype html>')
-    expect(html).toContain('data-open-pencil-html="standalone"')
+    expect(html).toContain('data-tomadora-html="standalone"')
     expect(html).toContain('OpenPencil')
     expect(html).not.toContain('@tailwindcss/browser@4')
   })
@@ -119,7 +119,7 @@ describe('@open-pencil/dom-css', () => {
     const html = String(bundle.files[0]?.content)
 
     expect(html).toContain('<!doctype html>')
-    expect(html).toContain('data-open-pencil-html="standalone"')
+    expect(html).toContain('data-tomadora-html="standalone"')
     expect(html).toContain('OpenPencil')
     expect(html).not.toContain('@tailwindcss/browser@4')
   })

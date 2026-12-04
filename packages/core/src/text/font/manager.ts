@@ -63,6 +63,9 @@ export class FontManager {
   private unavailableFaces = new Map<string, FontUnavailableReason>()
   /** Faces a load looked for everywhere and found nowhere, until one of them loads after all. */
   private missingFaces = new Set<string>()
+  /** Forevector: faces drawn as missing while their load still runs, by `family|style`. */
+  private readonly deferredFaces = new Set<string>()
+  private readonly deferredListeners = new Set<() => void>()
   private supplementalFamilyData = new Map<string, ArrayBuffer[]>()
   /** The name each file of a family loaded from several files is registered under. */
   private fileFamilies = new Map<ArrayBuffer, string>()
@@ -513,7 +516,10 @@ export class FontManager {
     characters = '',
     signal?: AbortSignal
   ): Promise<ArrayBuffer | null> {
-    return withHarfBuzz(this.findFont(family, style, characters, signal))
+    // Forevector: a load that ends, found or not, settles a face drawn as missing meanwhile.
+    return withHarfBuzz(this.findFont(family, style, characters, signal)).finally(() =>
+      this.settleDeferredFace(family, style)
+    )
   }
 
   private async findFont(
@@ -561,6 +567,37 @@ export class FontManager {
    */
   isFaceMissing(family: string, style: string): boolean {
     return this.missingFaces.has(`${family}|${style}`)
+  }
+
+  /**
+   * Forevector: draws a face still loading as a missing one, its saved glyphs or the substitute,
+   * until it loads; for text that stopped waiting for it, such as a page shown before its slow
+   * fonts arrive. Loading it clears this, and text measured meanwhile is laid out again.
+   */
+  deferFace(family: string, style: string): void {
+    const key = `${family}|${style}`
+    // A face that loaded, or that a load already found nowhere, has nothing left to wait for.
+    if (this.isStyleLoaded(family, style) || this.missingFaces.has(key)) return
+    this.missingFaces.add(key)
+    this.deferredFaces.add(key)
+    for (const listener of this.deferredListeners) listener()
+  }
+
+  /** Forevector: whether a face drawn as missing is still loading, not found nowhere yet. */
+  isFaceDeferred(family: string, style: string): boolean {
+    return this.deferredFaces.has(`${family}|${style}`)
+  }
+
+  /** Forevector: calls the listener when a face starts or stops being drawn while it loads. */
+  onDeferredFacesChanged(listener: () => void): () => void {
+    this.deferredListeners.add(listener)
+    return () => this.deferredListeners.delete(listener)
+  }
+
+  /** Forevector: the face's load ended, found or not; it no longer reads as loading. */
+  settleDeferredFace(family: string, style: string): void {
+    if (!this.deferredFaces.delete(`${family}|${style}`)) return
+    for (const listener of this.deferredListeners) listener()
   }
 
   /**

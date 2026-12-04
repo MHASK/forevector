@@ -1,6 +1,8 @@
 export { createPage, createShape, createSlice } from './create/basic'
 export { createSlot, getBehaviour, setBehaviour } from './create/behaviours'
 export { combineAsVariants, createInstance, exposeInstanceSwap } from './create/components'
+// Forevector: swap and reset, as the instance menu does.
+export { resetInstanceOverrides, swapInstance } from './create/instances'
 export { fetchIconsTool, insertIcon, searchIconsTool } from './create/icons'
 export { render } from './create/render'
 export { importMermaid } from './create/mermaid'

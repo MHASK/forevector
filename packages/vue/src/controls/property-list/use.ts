@@ -76,7 +76,8 @@ export function useEditorPropertyList<K extends PropertyListKey>(propKey: K) {
     sources?: readonly (number | null)[]
   ) {
     const changes: Partial<SceneNode> = { [propKey]: value }
-    if (sources) {
+    // Forevector: filters bind no variables, so they have no bindings to move.
+    if (sources && propKey !== 'filters') {
       changes.boundVariables = listBindingsAfterEdit(node.boundVariables, propKey, sources)
       changes.variableBindingScales = listBindingsAfterEdit(
         node.variableBindingScales,

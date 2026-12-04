@@ -5,8 +5,12 @@ import { useMessages } from '@open-pencil/vue/i18n'
 
 import { useEditedTime } from '@/app/forevector/edited'
 import { useHomeStarred } from '@/app/forevector/starred'
+import { isTauri } from '@/app/tauri/env'
 import FileBrowserGrid from '@/components/forevector/home/FileBrowserGrid.vue'
+import FileBrowserNoFiles from '@/components/forevector/home/FileBrowserNoFiles.vue'
+import FileBrowserNoResults from '@/components/forevector/home/FileBrowserNoResults.vue'
 import { fileBrowser } from '@/components/forevector/home/ui'
+import type { CardMenuAction } from '@/components/home/document/card-menu'
 import DocumentEntry from '@/components/home/document/DocumentEntry.vue'
 import AppButton from '@/components/ui/button/AppButton.vue'
 import AppAlert from '@/components/ui/feedback/AppAlert.vue'
@@ -29,7 +33,8 @@ const {
   state = 'ready',
   canCreate = false,
   canDelete = false,
-  actions = []
+  actions = [],
+  query = ''
 } = defineProps<{
   heading: string
   /** The person's role in the workspace, when it is a workspace rather than a shared list. */
@@ -47,6 +52,8 @@ const {
     icon?: Component
     shown?: (document: CloudDocumentRow) => boolean
   }[]
+  /** Forevector: Home's search, which an empty list then answers. */
+  query?: string
 }>()
 
 const view = defineModel<'grid' | 'list'>('view', { default: 'grid' })
@@ -57,6 +64,7 @@ const emit = defineEmits<{
   refresh: []
   reviewConflicts: []
   action: [id: string, document: CloudDocumentRow]
+  rename: [document: CloudDocumentRow, name: string]
 }>()
 // Forevector: a file is starred on the server, from its card's star or its menu.
 const stars = useHomeStarred()
@@ -66,11 +74,26 @@ const t = useMessages('cloud/editor')
 // Forevector: files in the file browser's grid.
 const fileBrowserUI = fileBrowser()
 const files = useMessages('files')
+// Forevector: the reference's card menu (card-menu.ts), for any list that acts on its files.
+// Open in new tab opens a desktop tab, so the browser, which has none, leaves it out.
+const hidden: CardMenuAction[] = isTauri() ? [] : ['open-in-new-tab']
+function can(document: CloudDocumentRow): CardMenuAction[] {
+  const items: CardMenuAction[] = ['copy-link']
+  // A canvas project opens in the canvas, not in a tab.
+  if (document.kind !== 'canvas') items.push('open-in-new-tab')
+  if (document.permission === 'edit') items.push('rename')
+  if (canCreate) items.push('duplicate')
+  if (document.archivable) items.push('archive')
+  return items
+}
 const menu = (document: CloudDocumentRow) =>
-  canDelete
+  canCreate || canDelete || actions.length > 0
     ? {
         actions: files.value.documentActions({ name: document.name }),
-        delete: files.value.deleteDocument,
+        delete: canDelete ? files.value.deleteDocument : undefined,
+        can: can(document),
+        hidden,
+        archived: document.archived,
         items: actions.filter((action) => action.shown?.(document) ?? true)
       }
     : undefined
@@ -124,24 +147,24 @@ const metadata = (document: CloudDocumentRow) =>
       <div v-for="index in 4" :key="index" :class="fileBrowserUI.skeleton()" />
     </FileBrowserGrid>
 
-    <div v-else-if="documents.length === 0" :class="fileBrowserUI.empty()">
-      <h2 class="font-[550] text-surface">
-        {{ role ? t.homeEmptyWorkspace({ workspace: heading }) : t.homeNothingShared }}
-      </h2>
-      <p class="mt-1">
-        {{ role ? t.homeEmptyWorkspaceDescription : t.homeNothingSharedDescription }}
-      </p>
+    <!-- Forevector: the search found nothing here; or there is nothing yet, as drawings. -->
+    <FileBrowserNoResults v-else-if="documents.length === 0 && query" :query="query" />
+    <FileBrowserNoFiles
+      v-else-if="documents.length === 0"
+      :heading="role ? t.homeEmptyWorkspace({ workspace: heading }) : t.homeNothingShared"
+      :detail="role ? t.homeEmptyWorkspaceDescription : t.homeNothingSharedDescription"
+    >
       <AppButton
         v-if="canCreate"
         color="primary"
         variant="solid"
-        class="mt-3"
+        size="md"
         @click="emit('newDesign')"
       >
         <template #leading><icon-lucide-plus class="size-3.5" /></template>
         {{ t.homeNewDesign }}
       </AppButton>
-    </div>
+    </FileBrowserNoFiles>
 
     <FileBrowserGrid v-else :view="view">
       <DocumentEntry
@@ -154,10 +177,12 @@ const metadata = (document: CloudDocumentRow) =>
         :previewURL="document.previewURL"
         :menu="menu(document)"
         :starred="stars.starred(starOf(document.id))"
+        :owner="document.owner ?? null"
         @star="stars.toggle(starOf(document.id))"
         @open="emit('open', document)"
         @delete="emit('delete', document)"
         @select="(id) => emit('action', id, document)"
+        @rename="(name) => emit('rename', document, name)"
       >
         <template #status>
           <Tip v-if="document.permission === 'view'" :label="t.homeViewOnlyTip">

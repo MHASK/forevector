@@ -129,7 +129,8 @@ const PROPERTY_FIELDS: Record<ComponentPropertyReferenceField, readonly string[]
   SLOT_CONTENT: []
 }
 
-function propertyFields(node: SceneNode): Set<string> {
+// Forevector: the editor's Reset menu (`editor/components/overrides.ts`) reads these too.
+export function propertyFields(node: SceneNode): Set<string> {
   return new Set(node.componentPropertyReferences.flatMap(({ field }) => PROPERTY_FIELDS[field]))
 }
 
@@ -173,7 +174,7 @@ function differs(node: SceneNode, source: SceneNode | undefined, field: string):
  * override on the copy, and one kept on the node itself if it is an instance. Figma lists a
  * field as overridden only while it differs.
  */
-function editedFields(graph: SceneGraph, node: SceneNode, root: SceneNode): string[] {
+export function editedFields(graph: SceneGraph, node: SceneNode, root: SceneNode): string[] {
   const owner =
     node.id === root.id || !node.parentId ? undefined : findInstanceAncestor(graph, node.parentId)
   const source =

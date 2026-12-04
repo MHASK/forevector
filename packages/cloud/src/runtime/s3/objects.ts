@@ -15,12 +15,23 @@ import {
 // eslint-disable-next-line @open-pencil/structure/no-mixed-case-acronym-identifiers -- Upstream export spelling.
 import { getSignedUrl as getSignedURL } from '@aws-sdk/s3-request-presigner'
 
-const CHECKSUM_METADATA_KEY = 'openpencil-sha256'
-const READINESS_BODY = new TextEncoder().encode('openpencil-ready')
-const READINESS_CHECKSUM = 'Hq6g3mmWpyBNobXoWZIz/d0/d8KLjJyEKqNnJh6KXjA='
+/**
+ * Forevector: objects are written with `tomadora-sha256`; those written before the rename carry
+ * upstream's `openpencil-sha256`, which is still read.
+ */
+const CHECKSUM_METADATA_KEY = 'tomadora-sha256'
+const LEGACY_CHECKSUM_METADATA_KEY = 'openpencil-sha256'
+const READINESS_BODY = new TextEncoder().encode('tomadora-ready')
+// The body's SHA-256, in Base64. Forevector: upstream's value was not the digest of its body.
+const READINESS_CHECKSUM = '1PVHEwbRPk9BQWKYN+yJ09wTi02LvJkaZw+lY969fbU='
 const MULTIPART_THRESHOLD = 32 * 1024 * 1024
 const MULTIPART_PART_SIZE = 16 * 1024 * 1024
 const MAX_MULTIPART_PARTS = 10_000
+
+/** The SHA-256 an object's metadata records, under either name. */
+function metadataChecksum(metadata: Record<string, string> | undefined): string | undefined {
+  return metadata?.[CHECKSUM_METADATA_KEY] ?? metadata?.[LEGACY_CHECKSUM_METADATA_KEY]
+}
 
 type S3ErrorMetadata = {
   $metadata?: {
@@ -100,7 +111,7 @@ export function createS3ObjectStore(config: CloudServerConfig): ObjectStore {
     },
 
     async checkReadiness() {
-      const key = `.openpencil/readiness/${crypto.randomUUID()}`
+      const key = `.tomadora/readiness/${crypto.randomUUID()}`
       try {
         await client.send(
           new PutObjectCommand({
@@ -114,9 +125,7 @@ export function createS3ObjectStore(config: CloudServerConfig): ObjectStore {
           })
         )
         const object = await headObject(key)
-        const checksum = nativeSHA256
-          ? object.ChecksumSHA256
-          : object.Metadata?.[CHECKSUM_METADATA_KEY]
+        const checksum = nativeSHA256 ? object.ChecksumSHA256 : metadataChecksum(object.Metadata)
         return {
           ok: object.ContentLength === READINESS_BODY.byteLength && checksum === READINESS_CHECKSUM,
           checksumVerification: nativeSHA256 ? 'native' : 'metadata'
@@ -243,9 +252,7 @@ export function createS3ObjectStore(config: CloudServerConfig): ObjectStore {
     async head(key) {
       try {
         const object = await headObject(key)
-        const checksum = nativeSHA256
-          ? object.ChecksumSHA256
-          : object.Metadata?.[CHECKSUM_METADATA_KEY]
+        const checksum = nativeSHA256 ? object.ChecksumSHA256 : metadataChecksum(object.Metadata)
         if (object.ContentLength == null || !checksum || !object.ContentType) return null
         return {
           byteSize: object.ContentLength,

@@ -5,8 +5,10 @@ import type { ACPAgentID } from '@open-pencil/core/constants'
 
 import type { AttachmentPresentation } from '@/app/ai/attachment/presentation/types'
 import type { ToolChange } from '@/app/ai/tools/changes/types'
+import type { DocumentIdentitySource } from '@/app/document/identity'
 
-import type { ChatDocumentEditor } from './document'
+/** The editor a conversation belongs to: its document's identity and name. */
+export type ChatDocumentEditor = DocumentIdentitySource & { state: { documentName: string } }
 
 export type HistoryChat = Pick<Chat<UIMessage>, 'messages' | 'status' | 'stop'>
 
@@ -41,6 +43,11 @@ export interface HistoryRuntime<TChat extends HistoryChat> {
    * its first message. Left out, conversations are never named.
    */
   title?(messages: UIMessage[]): Promise<string | null>
+  /**
+   * Forevector: the key and name the chat's conversations go by in place of its document's, as
+   * Home's chat (`home:device`) and an agent run's (`task:<id>`) have.
+   */
+  identity?(): { id: string; name: string }
 }
 
 export interface ConversationMeta {

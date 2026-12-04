@@ -116,7 +116,8 @@ fn nearest_existing(path: &Path) -> Option<&Path> {
 /// Whether this process can create files in `dir`, checked by creating and removing one, since
 /// permission bits alone do not account for ownership, ACLs, or read-only mounts.
 fn can_write(dir: &Path) -> bool {
-    let probe = dir.join(format!(".openpencil-write-check-{}", std::process::id()));
+    // Forevector: the probe carries the product's name.
+    let probe = dir.join(format!(".tomadora-write-check-{}", std::process::id()));
     match std::fs::OpenOptions::new()
         .write(true)
         .create_new(true)

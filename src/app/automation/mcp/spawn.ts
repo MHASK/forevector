@@ -12,12 +12,7 @@ import { isTauri } from '@/app/tauri/env'
 import { startHostProgram, type HostChild, type HostClose } from '@/app/tauri/host'
 
 import { DEV_MCP_RESTART_PATH, type DevMCPConfiguration } from './dev-control'
-import {
-  computeExpectedDiscoveryPath,
-  discoveryFileExists,
-  readDiscoveryToken,
-  resolveDiscoveryPath
-} from './discovery'
+import { discoveryFileExists, readDiscoveryToken, resolveDiscoveryPath } from './discovery'
 import {
   classifySpawnFailure,
   mcpFailure,
@@ -27,12 +22,13 @@ import {
 } from './failure'
 import {
   assertCompatibleMCPVersion,
+  type AutomationHealth,
   automationHTTPURL,
+  healthWaitFailure,
   pollHealth,
   probeAutomationHealth,
   runningAutomationPort,
-  waitForHealth,
-  type AutomationHealth
+  waitForHealth
 } from './health'
 import {
   disabledMCPTools,
@@ -199,7 +195,8 @@ export async function getAutomationAuthToken(): Promise<string | null> {
 }
 
 async function readExistingServerHandle(): Promise<AutomationServerHandle | null> {
-  const expectedDiscoveryPath = await computeExpectedDiscoveryPath()
+  // Forevector: the file under the folder's current name, or one an older server keeps.
+  const expectedDiscoveryPath = await resolveDiscoveryPath()
   if (!(await discoveryFileExists(expectedDiscoveryPath))) return null
 
   const health = await readAutomationHealth()
@@ -236,7 +233,8 @@ async function configureDevMCP(): Promise<AutomationServerHandle> {
   if (!health)
     throw new MCPStartupError(
       'Development MCP server did not become healthy',
-      mcpFailure('timeout', `${automationHTTPURL()}/health`)
+      // Forevector: a server that answered says why (`healthWaitFailure`).
+      healthWaitFailure(`${automationHTTPURL()}/health`)
     )
   runtimeAutomationAuthToken = authToken
   return { disconnect: noop, authToken, managed: true }
@@ -423,7 +421,8 @@ async function launchMCPServer(timing: MCPStartupTiming): Promise<AutomationServ
   return rememberStartupError(
     new MCPStartupError(
       `MCP server did not become healthy within the startup timeout${startupStderr.trim() ? `: ${startupStderr.trim()}` : '.'}`,
-      mcpFailure('timeout', startupStderr)
+      // Forevector: a server that answered says why (`healthWaitFailure`).
+      healthWaitFailure(startupStderr)
     )
   )
 }

@@ -25,6 +25,10 @@ import CommentDeleteDialog from '@/components/comments/CommentDeleteDialog.vue'
 import EditorCanvas from '@/components/EditorCanvas.vue'
 import DesignBrandWorkspace from '@/components/forevector/design/DesignBrandWorkspace.vue'
 import DesignPanelTopBar from '@/components/forevector/design/DesignPanelTopBar.vue'
+import EmptyPageHint from '@/components/forevector/design/EmptyPageHint.vue'
+import BulkExportDialog from '@/components/forevector/export/BulkExportDialog.vue'
+import HandoffCompareDialog from '@/components/forevector/handoff/HandoffCompareDialog.vue'
+import GenerateImageDialog from '@/components/forevector/images/GenerateImageDialog.vue'
 import LayersPanel from '@/components/LayersPanel.vue'
 import MobileDrawer from '@/components/MobileDrawer.vue'
 import MobileHud from '@/components/MobileHud/MobileHud.vue'
@@ -56,23 +60,31 @@ const { width: workspaceWidth } = useElementSize(() => {
   const element: unknown = workspace.value?.$el
   return element instanceof HTMLElement ? element : null
 })
-/** The narrowest a sidebar may get at a larger interface size, in rem so it grows with it. */
+/** The narrowest a sidebar's own content may get, in rem so it grows with the interface size. */
 const MIN_SIDEBAR_REM = 15
+/** Forevector: the nav rail beside the left sidebar's content (`NavRail.vue`, `w-[3.5625rem]`). */
+const NAV_RAIL_REM = 3.5625
 const MAX_SCALED_SIDEBAR_PERCENT = 35
-// Retain usable fields at larger scales, while leaving at least 30% for the canvas.
-const sidebarMinimum = computed(() =>
-  interfaceScale.value > 1 && workspaceWidth.value > 0
-    ? Math.min(MAX_SCALED_SIDEBAR_PERCENT, (remToPx(MIN_SIDEBAR_REM) * 100) / workspaceWidth.value)
+// Forevector: each sidebar's content keeps Figma's 240px minimum at every interface size, not only
+// larger ones, so its fields never squeeze until they break; the left one also holds the nav rail.
+// A narrow window still leaves the canvas its share.
+function minimumPercent(rem: number) {
+  return workspaceWidth.value > 0
+    ? Math.min(MAX_SCALED_SIDEBAR_PERCENT, (remToPx(rem) * 100) / workspaceWidth.value)
     : 10
-)
-const sidebarMaximum = computed(() => (interfaceScale.value > 1 ? MAX_SCALED_SIDEBAR_PERCENT : 30))
+}
+const leftMinimum = computed(() => minimumPercent(MIN_SIDEBAR_REM + NAV_RAIL_REM))
+const rightMinimum = computed(() => minimumPercent(MIN_SIDEBAR_REM))
+const baseMaximum = computed(() => (interfaceScale.value > 1 ? MAX_SCALED_SIDEBAR_PERCENT : 30))
+const leftMaximum = computed(() => Math.max(leftMinimum.value, baseMaximum.value))
+const rightMaximum = computed(() => Math.max(rightMinimum.value, baseMaximum.value))
 // Constraints may temporarily widen either sidebar without changing the user's preference.
 const preferredLayout = ref(loadEditorLayout())
 const leftSize = computed(() =>
-  clamp(preferredLayout.value[0], sidebarMinimum.value, sidebarMaximum.value)
+  clamp(preferredLayout.value[0], leftMinimum.value, leftMaximum.value)
 )
 const rightSize = computed(() =>
-  clamp(preferredLayout.value[2], sidebarMinimum.value, sidebarMaximum.value)
+  clamp(preferredLayout.value[2], rightMinimum.value, rightMaximum.value)
 )
 let displayedLayout: number[] = []
 let resizing: { sidebar: 0 | 2; startSize: number } | undefined
@@ -154,8 +166,8 @@ const { pending: roomPending } = useRoomActions()
         id="layers"
         :order="0"
         :default-size="leftSize"
-        :min-size="sidebarMinimum"
-        :max-size="sidebarMaximum"
+        :min-size="leftMinimum"
+        :max-size="leftMaximum"
         class="flex"
       >
         <LayersPanel />
@@ -176,6 +188,9 @@ const { pending: roomPending } = useRoomActions()
         <SplitterPanel id="stage" :order="0" :min-size="40" class="flex">
           <div class="relative flex min-w-0 flex-1">
             <CanvasSplitRoot />
+            <!-- Forevector: a brand-new page says how to draw its first frame, in plain words; the
+                 drawing in characters that went with it is unmounted (no ASCII art in the app). -->
+            <EmptyPageHint v-if="showPanels" />
             <!-- Forevector: Brand's Variables and Styles pages cover the canvas, as on /canvas. -->
             <DesignBrandWorkspace v-if="showPanels" />
             <ActiveRoomOverlay />
@@ -235,8 +250,8 @@ const { pending: roomPending } = useRoomActions()
         id="properties"
         :order="2"
         :default-size="rightSize"
-        :min-size="sidebarMinimum"
-        :max-size="sidebarMaximum"
+        :min-size="rightMinimum"
+        :max-size="rightMaximum"
         class="flex flex-col"
       >
         <!-- Forevector: Figma's 48px row, without the avatar and Share, which live with the workspace. -->
@@ -271,4 +286,10 @@ const { pending: roomPending } = useRoomActions()
   <VariablesDialog />
   <StatusesDialog />
   <CommentDeleteDialog />
+  <!-- Forevector: Export… (⇧⌘E), every layer with export settings at once. -->
+  <BulkExportDialog />
+  <!-- Forevector: Review changes on a layer that changed since it was marked Ready for dev. -->
+  <HandoffCompareDialog />
+  <!-- Forevector: Generate image, from the canvas menu (forevector/images/generate). -->
+  <GenerateImageDialog />
 </template>

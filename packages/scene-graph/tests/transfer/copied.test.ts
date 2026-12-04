@@ -31,6 +31,39 @@ describe('remapCopiedReferences', () => {
     expect(graph.getNode(link.id)?.connectorEnd?.nodeId).toBe(instance.id)
   })
 
+  test('points a copied interaction at the copied frame, and keeps one left behind', () => {
+    const graph = new SceneGraph()
+    const page = graph.getPages()[0].id
+    const home = graph.createNode('FRAME', page, { name: 'Home' })
+    const details = graph.createNode('FRAME', page, { name: 'Details' })
+    const go = (destinationId: string) => ({
+      id: `reaction-${destinationId}`,
+      trigger: { type: 'ON_CLICK' as const, delay: 0, device: 'KEYBOARD' as const, keyCodes: [] },
+      actions: [
+        {
+          type: 'NODE' as const,
+          navigation: 'NAVIGATE' as const,
+          destinationId,
+          transition: null,
+          preserveScrollPosition: false,
+          overlayOffset: null
+        }
+      ]
+    })
+    const button = graph.createNode('RECTANGLE', home.id, {
+      reactions: [go(details.id), go(home.id)]
+    })
+    const copy = graph.cloneTree(home.id, page)
+    const buttonCopy = copy && graph.getChildren(copy.id)[0]
+    const destinations = buttonCopy?.reactions.flatMap((reaction) =>
+      reaction.actions.map((action) => (action.type === 'NODE' ? action.destinationId : null))
+    )
+    expect(destinations).toEqual([details.id, copy?.id ?? ''])
+    expect(graph.getNode(button.id)?.reactions[1].actions[0]).toMatchObject({
+      destinationId: home.id
+    })
+  })
+
   test('leaves a copy alone when no reference it holds was copied', () => {
     const graph = new SceneGraph()
     const page = graph.getPages()[0].id

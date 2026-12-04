@@ -31,6 +31,10 @@ export {
 export { fetchOfficialTour } from '../community/tour'
 export { cloudDocumentAddress } from '../documents/link'
 export { isCloudBinding } from '../documents/status'
+// Forevector: whether a team server stores team files, or only coordinates.
+export { cloudStoresTeamFiles, isCoordinationOnlyPlace } from '../documents/team-storage'
+// Forevector: passes to the peer-to-peer rooms of a project's files, from its team server.
+export { projectRoomPassSource } from '../rooms/project-pass'
 export { followWorkspaceLibraries, workspaceLibraryCatalog } from '../libraries'
 export { saveDocument } from '../drafts/save'
 export { openCloudShare } from '../sharing/dialog'
@@ -40,6 +44,20 @@ export { useHomeCloud } from '../home'
 export { createInHomeScope as createCloudDocument } from '../teams/structure'
 // Forevector: an imported document lands in the project Home shows.
 export { fileInHomeProject } from '../teams/structure'
+// Forevector: every file of the server Home shows, for Home's list and Board.
+export {
+  homeCloudFilesRevision,
+  homeCloudLocation,
+  listHomeCloudFiles,
+  listHomeCloudMembers,
+  loadHomeCloudPreview,
+  moveHomeCloudFile,
+  openHomeCloudFile,
+  type HomeCloudFile,
+  type HomeCloudMember
+} from '../home-files'
+// Forevector: the work store's link to the server's copy of each project's work space.
+export { cloudWorkLink } from '../work/link'
 export { pairedWithAgent } from '../pairing/stored'
 export { officialCloudSignedIn } from '../servers/official'
 export { openingCloudLink } from '../sessions/startup'
@@ -74,6 +92,13 @@ export {
   shownEditorStore,
   versionPreviewKey
 } from '../versions/history'
+// Forevector: the file history lists a team file's versions, opens one read-only, restores one.
+export { listVersions, restoreVersion } from '../versions/actions'
+// Forevector versions: a branch of a team file leaves its room before an edit reaches it; a merge
+// uploads main and names the version it made.
+export { leaveCloudRoom, uploadCloudDocument } from '../rooms/live'
+export { saveVersion } from '../versions/actions'
+export { versionBytes } from '../versions/bytes'
 
 /**
  * Forevector: what the canvas, which runs without the editor, needs of Cloud: live rooms that

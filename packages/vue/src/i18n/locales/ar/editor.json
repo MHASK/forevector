@@ -10,6 +10,7 @@
   "arcRatio": "النسبة",
   "stickyPlaceholder": "اكتب أي شيء، واذكر أي شخص بـ @",
   "connectorLabelPlaceholder": "إضافة نص",
+  "emptyCanvasHint": "اضغط {shortcut} واسحب لرسم إطار",
   "showUI": "إظهار الواجهة ({shortcut})",
   "openChat": "فتح محادثة الذكاء الاصطناعي",
   "closeChat": "إغلاق محادثة الذكاء الاصطناعي",

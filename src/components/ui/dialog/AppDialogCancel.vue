@@ -8,7 +8,8 @@ import AppButton from '@/components/ui/button/AppButton.vue'
 /**
  * A dialog's Cancel button: it closes the dialog through its `open` model, says Cancel unless the
  * default slot names it otherwise, and takes AppButton's props such as `size` and `disabled`.
- * Forevector: Figma's secondary button, outlined, unless a caller asks for another variant.
+ * Forevector: a ghost button, as Cancel is in the footers of Aura dialogs, unless a caller asks
+ * for another variant.
  */
 defineOptions({ inheritAttrs: false })
 const common = useMessages('common')
@@ -16,7 +17,7 @@ const common = useMessages('common')
 
 <template>
   <DialogClose as-child>
-    <AppButton variant="outline" v-bind="$attrs"
+    <AppButton variant="ghost" v-bind="$attrs"
       ><slot>{{ common.cancel }}</slot></AppButton
     >
   </DialogClose>

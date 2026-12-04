@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useElementSize, useScroll } from '@vueuse/core'
 import { isEqual } from 'es-toolkit'
-import { TreeItem, TreeVirtualizer, ContextMenuPortal } from 'reka-ui'
+import { ContextMenuPortal } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { computed, nextTick, useTemplateRef, watch } from 'vue'
 
@@ -19,7 +19,10 @@ import {
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { layerIssueMarks, showsLayerIssueMark } from '@/app/editor/design-check/layers'
+import { layerShownName, layerTextWords } from '@/app/forevector/layer-names'
 import { appPreferences } from '@/app/settings/preferences/store'
+import LayerRowItem from '@/components/forevector/layers/LayerRowItem'
+import LayerRowsVirtualizer from '@/components/forevector/layers/LayerRowsVirtualizer.vue'
 import { useScrollOverflow } from '@/components/ui/list/useScrollOverflow'
 import AppContextMenuRoot from '@/components/ui/menu/AppContextMenuRoot.vue'
 import AppContextMenuTrigger from '@/components/ui/menu/AppContextMenuTrigger.vue'
@@ -31,6 +34,7 @@ import LayerTreeNodeRow from './LayerTreeNodeRow.vue'
 import LayerTreeRenameRow from './LayerTreeRenameRow.vue'
 import LayerTreeStickyRow from './LayerTreeStickyRow.vue'
 import { type CollectionModeIds, collectionModeIds, layerAppliedModeCount } from './modes/names'
+import type { LayerTreeChrome } from './types'
 import { provideLayerTreeUI } from './ui'
 import type { LayerTreeUI } from './ui'
 import { createTextMeasure, rowsOverflow } from './width'
@@ -51,6 +55,12 @@ interface LayerTreeSlotScope {
 }
 
 defineOptions({ inheritAttrs: false })
+
+/**
+ * Forevector: rows drawn past each end of the list, against Reka's 12. Selecting a layer scrolls
+ * the list to it, and every row then drawn was built anew, a millisecond each on a large page.
+ */
+const ROWS_OVERSCAN = 4
 
 const { ui } = defineProps<{ ui?: LayerTreeUI }>()
 
@@ -138,21 +148,20 @@ function onLayerRightClick(e: MouseEvent) {
   if (!store.state.selectedIds.has(row.dataset.nodeId)) store.select([row.dataset.nodeId])
 }
 
-function layerSelectionMode(e: CustomEvent): LayerSelectionMode {
-  const mouseEvent = e.detail?.originalEvent as MouseEvent | undefined
+// Forevector: a row selects with the click or key itself (`LayerRowItem`), not Reka's event.
+function layerSelectionMode(event: KeyboardEvent | MouseEvent): LayerSelectionMode {
   return {
-    additive: !!(mouseEvent?.metaKey || mouseEvent?.ctrlKey),
-    range: !!mouseEvent?.shiftKey
+    additive: event.metaKey || event.ctrlKey,
+    range: event.shiftKey
   }
 }
 
 function onTreeSelect(
-  e: CustomEvent,
+  event: KeyboardEvent | MouseEvent,
   id: string,
   select: (id: string, selection: boolean | LayerSelectionMode) => void
 ) {
-  e.preventDefault()
-  select(id, layerSelectionMode(e))
+  select(id, layerSelectionMode(event))
 }
 
 function isLayerNode(value: unknown): value is LayerNode {
@@ -176,22 +185,33 @@ function isLayerNode(value: unknown): value is LayerNode {
 
 function toLayerNode(value: unknown): LayerNode {
   if (isLayerNode(value)) return value
-  throw new Error('[open-pencil] Invalid layer tree item')
+  throw new Error('[tomadora] Invalid layer tree item')
 }
 
 function layerTextContent(value: unknown): string {
   return toLayerNode(value).name
 }
 
-function chrome(scope: Omit<LayerTreeSlotScope, 'actions'>) {
-  return {
-    draggingId: scope.draggingId,
-    instruction: scope.instruction,
-    instructionTargetId: scope.instructionTargetId,
-    focused: scope.focused,
-    indent: indent.value
+/**
+ * Forevector: the rows' chrome is one object for as long as its values hold. A new one on each
+ * draw drew every row again as the list scrolled, as it does to show a selected layer.
+ */
+function chromeOf() {
+  let last: LayerTreeChrome | undefined
+  return (scope: Omit<LayerTreeSlotScope, 'actions'>): LayerTreeChrome => {
+    const next = {
+      draggingId: scope.draggingId,
+      instruction: scope.instruction,
+      instructionTargetId: scope.instructionTargetId,
+      focused: scope.focused,
+      indent: indent.value
+    }
+    if (!last || !isEqual(last, next)) last = next
+    return last
   }
 }
+const chrome = chromeOf()
+const stickyChrome = chromeOf()
 
 const modeIds = computed<CollectionModeIds>((previous) => {
   void store.state.sceneVersion
@@ -228,7 +248,16 @@ const rowsWidth = computed(() => {
     {
       modeCount: (row) => layerAppliedModeCount(row.node.variableModes, collections),
       showsIssue: (row, expanded) => showsLayerIssueMark(marks?.get(row.node.id), expanded),
-      buttonsAlwaysShown: (row) => row.node.locked || !row.node.visible
+      buttonsAlwaysShown: (row) => row.node.locked || !row.node.visible,
+      // Forevector: a text row's words give way, so only the name it shows needs room.
+      shownName: (row) => {
+        const scene = store.graph.getNode(row.node.id)
+        return layerShownName(
+          row.node.name,
+          layerTextWords(row.node.type, scene?.text),
+          scene?.autoRename
+        )
+      }
     },
     measureText
   )
@@ -311,28 +340,26 @@ function onFocusOut(event: FocusEvent, actions: LayerTreeRootActions) {
             data-slot="viewport"
             :class="styles.viewport({ class: ui?.viewport })"
           >
-            <TreeVirtualizer
+            <!-- Forevector: rows keyed by layer, so those a selection moves are kept, each a light
+            tree item (`LayerRowItem`); a comment inside the slot would make each row a fragment. -->
+            <LayerRowsVirtualizer
               v-slot="{ item, virtualizer }"
               :key="rowHeight"
               :style="{ minWidth: rowsWidth }"
-              :estimate-size="rowHeight"
+              :row-height="rowHeight"
+              :overscan="ROWS_OVERSCAN"
               :text-content="layerTextContent"
             >
               <template
                 v-if="registerVirtualizer(scope.actions, virtualizer, () => scope.visibleRows)"
               >
-                <TreeItem
+                <LayerRowItem
                   v-slot="{ isExpanded }"
                   v-bind="item.bind"
-                  as-child
+                  :has-children="item.hasChildren"
                   @select="
-                    (e: CustomEvent) =>
-                      onTreeSelect(e, toLayerNode(item.value).id, scope.actions.select)
-                  "
-                  @toggle="
-                    (e: CustomEvent) => {
-                      if (e.detail.originalEvent?.type === 'click') e.preventDefault()
-                    }
+                    (event: KeyboardEvent | MouseEvent) =>
+                      onTreeSelect(event, toLayerNode(item.value).id, scope.actions.select)
                   "
                 >
                   <LayerTreeItem
@@ -378,13 +405,13 @@ function onFocusOut(event: FocusEvent, actions: LayerTreeRootActions) {
                       @rename-start="rename.start"
                     />
                   </LayerTreeItem>
-                </TreeItem>
+                </LayerRowItem>
               </template>
-            </TreeVirtualizer>
+            </LayerRowsVirtualizer>
           </div>
           <LayerTreeStickyRow
             :scroll-top="scrollTop"
-            :chrome="chrome({ ...scope, instruction: null, instructionTargetId: null })"
+            :chrome="stickyChrome({ ...scope, instruction: null, instructionTargetId: null })"
             @rename-start="renamePinned"
           />
         </div>

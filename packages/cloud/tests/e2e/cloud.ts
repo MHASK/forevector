@@ -103,7 +103,8 @@ try {
     name: 'E2E.fig'
   })
 
-  const firstBytes = new TextEncoder().encode('OpenPencil Cloud full-stack E2E revision one')
+  // Forevector: Tomadora's names.
+  const firstBytes = new TextEncoder().encode('Tomadora Cloud full-stack E2E revision one')
   const firstChecksum = checksum(firstBytes)
   const firstUpload = await client.createUpload(document.id, {
     baseRevisionId: null,
