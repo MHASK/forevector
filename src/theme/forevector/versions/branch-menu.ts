@@ -6,7 +6,9 @@
  * Beside it, once the branch the tab shows was closed or merged, a quiet "Back to main" in the
  * same muted text, which only moves the view when pressed.
  * A row is Aura's branch row: a 14px glyph set 3 down, a check on the line the tab is on, the name
- * 13/20 mono, a "Current" mark, and a 12/16 muted detail line under it; rows align to their top.
+ * 13/20 mono, and a 12/16 muted detail line under it; rows align to their top. The check says which
+ * branch is current, with no "Current" chip beside the name (user: no chips or badges); "Current"
+ * is read out to screen readers only.
  */
 import { focusStyles } from '@open-pencil/theme'
 
@@ -28,7 +30,6 @@ export default {
     rowMain: 'flex min-w-0 flex-1 flex-col gap-0.5',
     rowLine: 'flex min-w-0 items-center gap-2',
     rowName: 'min-w-0 truncate font-mono text-[0.8125rem] leading-5',
-    rowCurrent: 'shrink-0 rounded bg-hover px-1.5 text-[0.6875rem] leading-4 text-muted',
     rowDetail: 'flex min-w-0 items-center gap-1.5 text-xs leading-4 text-muted',
     rowDetailText: 'min-w-0 truncate',
     action: 'items-start',

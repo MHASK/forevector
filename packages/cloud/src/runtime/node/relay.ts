@@ -24,7 +24,8 @@ function bytes(data: RawData): Uint8Array {
  */
 export function attachCollaborationRelay(
   server: Pick<Server, 'on' | 'off'>,
-  relay: CollaborationRelay,
+  // Forevector: the relay, or the Node server's worker thread running it (`relay-thread.ts`).
+  relay: Pick<CollaborationRelay, 'connect' | 'close'>,
   maximumMessageBytes: number,
   pairing?: AgentPairingHub,
   signaling?: PeerSignalingHub

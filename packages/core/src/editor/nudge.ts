@@ -188,12 +188,15 @@ export function createNudgeActions(ctx: EditorContext) {
       }
     }
 
-    for (const id of nudged) {
-      const node = ctx.graph.getNode(id)
-      if (!node) continue
-      ctx.graph.updateNode(id, ctx.constrainMove(node, { x: node.x + dx, y: node.y + dy }))
-      ctx.runLayoutForNode(id)
-    }
+    // Forevector: the nudged layers are laid out once, not around each in turn.
+    ctx.deferringLayout(() => {
+      for (const id of nudged) {
+        const node = ctx.graph.getNode(id)
+        if (!node) continue
+        ctx.graph.updateNode(id, ctx.constrainMove(node, { x: node.x + dx, y: node.y + dy }))
+        ctx.runLayoutForNode(id)
+      }
+    })
 
     if (nudgeCommitTimer) clearTimeout(nudgeCommitTimer)
     nudgeCommitTimer = setTimeout(commitNudge, NUDGE_COMMIT_DELAY)

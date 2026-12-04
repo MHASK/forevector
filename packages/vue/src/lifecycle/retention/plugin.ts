@@ -1,6 +1,7 @@
 import { getCurrentScope, nextTick, onActivated, onBeforeUnmount, onDeactivated } from 'vue'
 import type { Plugin } from 'vue'
 
+import { registerPanelScope } from './canvas-first'
 import { installRetainedScopes, useRetainedActivity } from './context'
 import { holdDrawingWhileAway } from './hold'
 
@@ -20,6 +21,8 @@ export function createRetainedScopePlugin(): Plugin {
           if (!active || !scope) return
           // Forevector: what the panel last drew stays while it is put away (`hold.ts`).
           const held = holdDrawingWhileAway(active)
+          // Forevector: paused while the canvas shows a press first (`canvas-first.ts`).
+          const unregister = registerPanelScope(scope, active)
           let generation = 0
           onDeactivated(() => {
             held?.putAway()
@@ -36,6 +39,7 @@ export function createRetainedScopePlugin(): Plugin {
           })
           onBeforeUnmount(() => {
             generation++
+            unregister()
           })
         }
       })

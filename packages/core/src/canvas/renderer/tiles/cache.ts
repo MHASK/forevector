@@ -94,6 +94,8 @@ export class TileImageCache {
   private clock = 0
   /** Levels whose evictions the controller counts: those its current plan still needs. */
   private watchedLevels: ReadonlySet<number> = new Set()
+  /** Forevector: the page those levels are of; another page's tiles kept to show again are not. */
+  private watchedPage: string | null = null
   private watchedEvictions = 0
 
   constructor(maxBytes = DEFAULT_MAX_TILE_BYTES) {
@@ -102,7 +104,12 @@ export class TileImageCache {
       // An empty tile weighs one byte: the cache refuses weightless entries.
       weight: (entry) => Math.max(1, entry.bytes),
       dispose: (entry, _id, reason) => {
-        if (reason === 'evict' && this.watchedLevels.has(entry.key.level)) this.watchedEvictions++
+        if (
+          reason === 'evict' &&
+          this.watchedLevels.has(entry.key.level) &&
+          (this.watchedPage === null || entry.key.pageId === this.watchedPage)
+        )
+          this.watchedEvictions++
         this.forgetLevelEntry(entry)
         entry.image?.delete()
       }
@@ -118,9 +125,10 @@ export class TileImageCache {
     if (bytes !== this.entries.capacity) this.entries.resize(bytes)
   }
 
-  /** Counts evictions of tiles at `levels` from now on. */
-  watchLevels(levels: ReadonlySet<number>): void {
+  /** Counts evictions of tiles at `levels` from now on, of `pageId` alone when given. */
+  watchLevels(levels: ReadonlySet<number>, pageId: string | null = null): void {
     this.watchedLevels = levels
+    this.watchedPage = pageId
   }
 
   /** Evictions of watched levels since the last call. */
@@ -285,6 +293,36 @@ export class TileImageCache {
     return invalidated
   }
 
+  /**
+   * Forevector: `invalidateBounds` under each of `bounds`, in one pass over the tiles; a gesture
+   * marks hundreds of bounds a frame, which a pass each spent most of the frame on.
+   */
+  invalidateBoundsList(
+    pageId: string,
+    bounds: readonly TileWorldBounds[],
+    contentGeneration: number
+  ): number {
+    let invalidated = 0
+    for (const entry of this.entries.values()) {
+      if (entry.key.pageId !== pageId) continue
+      const size = tileWorldSize(entry.key.level)
+      const minX = entry.key.x * size
+      const minY = entry.key.y * size
+      const touched = bounds.some(
+        (area) =>
+          minX < area.maxX && minY < area.maxY && minX + size > area.minX && minY + size > area.minY
+      )
+      if (!touched) {
+        if (!entry.outdated) entry.contentGeneration = contentGeneration
+        continue
+      }
+      entry.contentGeneration = contentGeneration - 1
+      entry.outdated = true
+      invalidated++
+    }
+    return invalidated
+  }
+
   /** Marks every tile current but the outdated ones, which stay due until replaced. */
   advanceGeneration(contentGeneration: number): void {
     for (const entry of this.entries.values()) {
@@ -294,6 +332,14 @@ export class TileImageCache {
 
   clear(): void {
     this.entries.clear()
+  }
+
+  /** Forevector: drops the tiles of `pageId`, a page whose content is no longer kept. */
+  dropPage(pageId: string): void {
+    const levels = this.entriesByLevel.get(pageId)
+    if (!levels) return
+    const ids = [...levels.values()].flatMap((tiles) => [...tiles.keys()])
+    for (const id of ids) this.entries.delete(id)
   }
 
   size(): number {

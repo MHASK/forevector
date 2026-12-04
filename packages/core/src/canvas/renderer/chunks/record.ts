@@ -53,14 +53,14 @@ function clipAncestor(r: SkiaRenderer, canvas: Canvas, graph: SceneGraph, node: 
   if (inverse) canvas.concat(inverse)
 }
 
-function drawChunkContent(
+/** Forevector: clips a world-space canvas as the layers around a chunk of `context` clip it. */
+export function clipToChunkContext(
   r: SkiaRenderer,
   canvas: Canvas,
   graph: SceneGraph,
-  chunk: RenderChunk
+  context: RenderChunk['context']
 ): void {
-  canvas.save()
-  const { clipRect } = chunk.context
+  const { clipRect } = context
   if (clipRect) {
     canvas.clipRect(
       r.ltrb(clipRect.minX, clipRect.minY, clipRect.maxX, clipRect.maxY),
@@ -68,10 +68,20 @@ function drawChunkContent(
       true
     )
   }
-  for (const ancestorId of chunk.context.ancestorClipIds) {
+  for (const ancestorId of context.ancestorClipIds) {
     const ancestor = graph.getNode(ancestorId)
     if (ancestor) clipAncestor(r, canvas, graph, ancestor)
   }
+}
+
+function drawChunkContent(
+  r: SkiaRenderer,
+  canvas: Canvas,
+  graph: SceneGraph,
+  chunk: RenderChunk
+): void {
+  canvas.save()
+  clipToChunkContext(r, canvas, graph, chunk.context)
   canvas.concat(chunk.context.parentTransform)
   if (chunk.kind === 'self') r.renderNodeSelf(canvas, graph, chunk.nodeId)
   else r.renderNode(canvas, graph, chunk.nodeId, {}, 0, 0, chunk.context.parentTransform)

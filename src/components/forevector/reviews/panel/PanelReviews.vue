@@ -2,8 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { computed, shallowRef } from 'vue'
 
-import type { CommentReview, CommentThread } from '@open-pencil/scene-graph'
-import { isReviewThread, reviewState } from '@open-pencil/scene-graph/comments'
+import { reviewState } from '@open-pencil/scene-graph/comments'
 import { useMessages } from '@open-pencil/vue/i18n'
 import { vTestId } from '@open-pencil/vue/testing'
 
@@ -11,34 +10,23 @@ import { useComments } from '@/app/comments/use'
 import { useEditorStore } from '@/app/editor/active-store'
 import { myReviewerIn } from '@/app/forevector/reviews/actions'
 import type { PanelReview } from '@/app/forevector/reviews/panel'
-import { reviewListStatus } from '@/app/forevector/reviews/view'
+import { pageReviews, reviewListStatus, type ReviewThread } from '@/app/forevector/reviews/view'
 import { useReviewColors } from '@/components/forevector/reviews/editor/faces'
 import ReviewFace from '@/components/forevector/reviews/editor/ReviewFace.vue'
 import ReviewSection from '@/components/forevector/reviews/editor/ReviewSection.vue'
 import panelTheme from '@/theme/forevector/reviews/panel'
 
-type ReviewThread = CommentThread & { review: CommentReview }
-
 const { review } = defineProps<{ review: PanelReview }>()
 
 const t = useMessages('reviews/panel')
 const editorText = useMessages('reviews/editor')
+const commentText = useMessages('comments/panel')
 const ui = tv(panelTheme)()
 const store = useEditorStore()
 const comments = useComments()
 const chosen = shallowRef<string | null>(null)
 
-const threads = computed(() =>
-  comments.threads.value
-    .filter(
-      (thread): thread is ReviewThread =>
-        isReviewThread(thread) &&
-        !thread.deleted &&
-        !thread.resolved &&
-        thread.review.pageId === store.state.currentPageId
-    )
-    .toSorted((a, b) => a.review.number - b.review.number)
-)
+const threads = computed(() => pageReviews(comments.threads.value, store.state.currentPageId))
 const shown = computed(() => {
   const ids = [chosen.value, review.review.value?.threadId]
   for (const id of ids) {
@@ -52,6 +40,7 @@ const { faceColor } = useReviewColors(shown)
 function status(thread: ReviewThread): string {
   const state = reviewState(thread)
   if (!state) return ''
+  if (thread.resolved && state.phase !== 'approved') return commentText.value.reviewClosed
   const where = reviewListStatus(state, myReviewerIn(store, thread)?.id ?? null)
   if (where.kind === 'reopened') return editorText.value.reopened
   if (where.kind === 'waitingForYou') return t.value.needsYou

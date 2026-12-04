@@ -99,6 +99,8 @@ export class FontManager {
   >()
   /** Layers kept off the canvas while their fonts are prepared, by graph, with how many hold each. */
   private blockedNodes = new WeakMap<SceneGraph, Map<string, number>>()
+  /** Forevector: the blocked layers the canvas left out of a drawing, which must draw again. */
+  private leftOutNodes = new WeakMap<SceneGraph, Set<string>>()
   private fontProvider: TypefaceFontProvider | null = null
   private fontProviders = new Set<TypefaceFontProvider>()
   private providerCanvasKits = new WeakMap<TypefaceFontProvider, CanvasKit>()
@@ -111,7 +113,7 @@ export class FontManager {
   private webFonts = new WebFontResolver()
   private readonly faceListeners = new Set<(family: string, style: string) => void>()
   private readonly unblockListeners = new Set<
-    (graph: SceneGraph, nodeIds: readonly string[]) => void
+    (graph: SceneGraph, nodeIds: readonly string[], leftOut: readonly string[]) => void
   >()
   private readonly bundled = new BundledFonts()
   private readonly localFonts = new LocalFonts()
@@ -228,20 +230,41 @@ export class FontManager {
       if (holds > 1) blocked.set(nodeId, holds - 1)
       else if (blocked.delete(nodeId)) shown.push(nodeId)
     }
-    if (shown.length > 0) for (const listener of this.unblockListeners) listener(graph, shown)
+    if (shown.length === 0) return
+    // Forevector: of those, the ones a drawing left out, the only ones to draw again.
+    const leftOutNodes = this.leftOutNodes.get(graph)
+    const leftOut = leftOutNodes ? shown.filter((nodeId) => leftOutNodes.delete(nodeId)) : []
+    for (const listener of this.unblockListeners) listener(graph, shown, leftOut)
   }
 
   /**
    * Calls the listener with the layers of `graph` whose last block ended, which the canvas left
    * out while blocked and draws again now.
    */
-  onNodesUnblocked(listener: (graph: SceneGraph, nodeIds: readonly string[]) => void): () => void {
+  onNodesUnblocked(
+    listener: (graph: SceneGraph, nodeIds: readonly string[], leftOut: readonly string[]) => void
+  ): () => void {
     this.unblockListeners.add(listener)
     return () => this.unblockListeners.delete(listener)
   }
 
   isNodeBlocked(graph: SceneGraph, nodeId: string): boolean {
     return this.blockedNodes.get(graph)?.has(nodeId) ?? false
+  }
+
+  /**
+   * Forevector: whether the canvas leaves `nodeId` out of what it draws now, blocked on its
+   * fonts; one left out is reported when unblocked, so only what was drawn without it draws again.
+   */
+  leavesOutBlockedNode(graph: SceneGraph, nodeId: string): boolean {
+    if (!this.isNodeBlocked(graph, nodeId)) return false
+    let leftOut = this.leftOutNodes.get(graph)
+    if (!leftOut) {
+      leftOut = new Set()
+      this.leftOutNodes.set(graph, leftOut)
+    }
+    leftOut.add(nodeId)
+    return true
   }
 
   localAccessState(): LocalFontAccessState {

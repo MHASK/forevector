@@ -8,7 +8,7 @@ import {
   type SceneMutationImpact
 } from '@open-pencil/scene-graph/mutation-impact'
 
-import { computeAllLayouts, computeLayoutsAround } from '#core/layout'
+import { computeAllLayouts, computeLayoutsAround, computeLayoutsAroundEach } from '#core/layout'
 
 export interface MutationWithLayout<T> {
   result: T
@@ -17,8 +17,32 @@ export interface MutationWithLayout<T> {
 }
 
 export function createLayoutRunner(getGraph: () => SceneGraph) {
+  /** Forevector: the layers laid out when `deferringLayout`'s edit ends. */
+  let deferred: Set<string> | null = null
+
   function runLayoutForNode(id: string) {
+    if (deferred) {
+      deferred.add(id)
+      return
+    }
     computeLayoutsAround(getGraph(), id)
+  }
+
+  /**
+   * Forevector: runs `edit` and lays out what it asked to once, at its end, rather than at each
+   * ask. A resize commits every layer its frame's constraints placed, and laid out around each
+   * in turn, a board of a thousand layers was laid out a thousand times.
+   */
+  function deferringLayout<T>(edit: () => T): T {
+    if (deferred) return edit()
+    const ids = new Set<string>()
+    deferred = ids
+    try {
+      return edit()
+    } finally {
+      deferred = null
+      computeLayoutsAroundEach(getGraph(), ids)
+    }
   }
 
   /**
@@ -28,9 +52,12 @@ export function createLayoutRunner(getGraph: () => SceneGraph) {
    */
   function runLayoutForParents(parentIds: Iterable<string>) {
     const graph = getGraph()
-    for (const id of uniq([...parentIds])) {
-      if (graph.getNode(id)?.layoutMode !== 'NONE') runLayoutForNode(id)
-    }
+    // Forevector: each parent, and each frame around them, once.
+    deferringLayout(() => {
+      for (const id of uniq([...parentIds])) {
+        if (graph.getNode(id)?.layoutMode !== 'NONE') runLayoutForNode(id)
+      }
+    })
   }
 
   function compactLayoutScope(impact: SceneMutationImpact): string[] {
@@ -75,7 +102,10 @@ export function createLayoutRunner(getGraph: () => SceneGraph) {
    */
   function runLayoutForImpact(impact: SceneMutationImpact): boolean {
     const scopeIds = compactLayoutScope(impact)
-    for (const id of scopeIds) runLayoutForNode(id)
+    // Forevector: the frames around the scopes once, not once per scope inside them.
+    deferringLayout(() => {
+      for (const id of scopeIds) runLayoutForNode(id)
+    })
     routeConnectors(impact)
     return scopeIds.length > 0
   }
@@ -104,5 +134,11 @@ export function createLayoutRunner(getGraph: () => SceneGraph) {
     })
   }
 
-  return { runLayoutForNode, runLayoutForParents, runLayoutForImpact, runMutationWithLayout }
+  return {
+    runLayoutForNode,
+    runLayoutForParents,
+    runLayoutForImpact,
+    runMutationWithLayout,
+    deferringLayout
+  }
 }

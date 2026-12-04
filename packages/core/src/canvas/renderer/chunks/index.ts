@@ -45,6 +45,8 @@ export class RenderChunkIndex {
    * holds thousands, which searching and sorting again on every frame spent most of it on.
    */
   private readonly searches = new Map<string, readonly RenderChunk[]>()
+  /** Forevector: chunks the tiles leave out, drawn over them while a drag lifts them. */
+  private excluded: ReadonlySet<string> | null = null
 
   static build(
     graph: SceneGraph,
@@ -417,12 +419,23 @@ export class RenderChunkIndex {
     return bounds
   }
 
+  /** Forevector: leaves `chunkIds` out of every search until set again; null leaves none out. */
+  setExcluded(chunkIds: ReadonlySet<string> | null): void {
+    if (chunkIds === this.excluded) return
+    this.excluded = chunkIds
+    this.searches.clear()
+  }
+
   /** The chunks over `bounds` in draw order; the same array until the chunks change. */
   search(bounds: Pick<RenderChunk, 'minX' | 'minY' | 'maxX' | 'maxY'>): readonly RenderChunk[] {
     const key = `${bounds.minX},${bounds.minY},${bounds.maxX},${bounds.maxY}`
     const cached = this.searches.get(key)
     if (cached) return cached
-    const found = this.tree.search(bounds).sort((a, b) => a.painterOrder - b.painterOrder)
+    const excluded = this.excluded
+    const found = this.tree
+      .search(bounds)
+      .filter((chunk) => !excluded?.has(chunk.id))
+      .sort((a, b) => a.painterOrder - b.painterOrder)
     // The oldest region goes first: a pan leaves the tiles it passed behind.
     if (this.searches.size >= MAX_CACHED_SEARCHES) {
       const oldest = this.searches.keys().next().value
@@ -524,6 +537,11 @@ export class RenderChunkIndex {
     return this.chunks.size
   }
 
+  /** Forevector: the id of every chunk, so a page no longer kept lets go of their pictures. */
+  chunkIds(): IterableIterator<string> {
+    return this.chunks.keys()
+  }
+
   dispose(): void {
     this.tree.clear()
     this.chunks.clear()
@@ -537,5 +555,5 @@ export class RenderChunkIndex {
 }
 
 export { RenderChunkPictureCache } from './cache'
-export { drawRenderChunkDirect, recordRenderChunk } from './record'
+export { clipToChunkContext, drawRenderChunkDirect, recordRenderChunk } from './record'
 export type { RecordedRenderChunk } from './record'

@@ -1,7 +1,7 @@
 import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
 import { flowChildren } from '@open-pencil/scene-graph/layout'
 
-import { keepsSavedLayout } from './derived'
+import { fitDuringFlexBuild, keepsSavedLayout } from './derived'
 
 /**
  * Whether the sizes children were saved with, with the parent's padding and gaps, add up to the
@@ -38,14 +38,14 @@ export function derivedMainAxisFitsParent(
   axis: 'width' | 'height'
 ): boolean {
   if (!keepsSavedLayout(graph, parent)) return false
-  const children = flowChildren(graph, parent)
-  if (children.length === 0) return false
-
-  const sizes = children.map((candidate) => candidate.derivedLayout?.[axis])
-  return (
-    sizesFitParent(parent, children.length, sizes, axis) &&
-    child.derivedLayout?.[axis] !== undefined
-  )
+  // Forevector: the same for every child of `parent`, so read once per flex tree build.
+  const fits = fitDuringFlexBuild(`main:${axis}:${parent.id}`, () => {
+    const children = flowChildren(graph, parent)
+    if (children.length === 0) return false
+    const sizes = children.map((candidate) => candidate.derivedLayout?.[axis])
+    return sizesFitParent(parent, children.length, sizes, axis)
+  })
+  return fits && child.derivedLayout?.[axis] !== undefined
 }
 
 /**
@@ -61,10 +61,13 @@ export function derivedGrowingLeafFitsParent(
   if (child.type !== 'TEXT' || child.layoutGrow <= 0 || child.derivedLayout?.[axis] === undefined) {
     return false
   }
-  const children = flowChildren(graph, parent)
-  const sizes = children.map((candidate) => {
-    if (candidate.layoutGrow > 0) return candidate.derivedLayout?.[axis]
-    return axis === 'width' ? candidate.width : candidate.height
+  // Forevector: the same for every growing text in `parent`, so read once per flex tree build.
+  return fitDuringFlexBuild(`grow:${axis}:${parent.id}`, () => {
+    const children = flowChildren(graph, parent)
+    const sizes = children.map((candidate) => {
+      if (candidate.layoutGrow > 0) return candidate.derivedLayout?.[axis]
+      return axis === 'width' ? candidate.width : candidate.height
+    })
+    return sizesFitParent(parent, children.length, sizes, axis)
   })
-  return sizesFitParent(parent, children.length, sizes, axis)
 }

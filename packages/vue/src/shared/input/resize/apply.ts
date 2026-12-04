@@ -556,12 +556,15 @@ function commitResizeGeometry(d: DragResize, editor: Editor) {
       RECT_FIELDS.filter((key) => finalChanges[key] !== d.origRect[key]),
       [...finalChildren.keys()],
       () => {
-        editor.graph.preserveSourceMetadataDuring(() => {
-          editor.updateNode(d.nodeId, finalChanges)
-          for (const [childId, final] of finalChildren) {
-            editor.updateNode(childId, final)
-          }
-        })
+        // Forevector: laid out once, not once around each layer the resize placed.
+        editor.deferringLayout(() =>
+          editor.graph.preserveSourceMetadataDuring(() => {
+            editor.updateNode(d.nodeId, finalChanges)
+            for (const [childId, final] of finalChildren) {
+              editor.updateNode(childId, final)
+            }
+          })
+        )
       }
     )
     clearResizedRawGeometry(editor, d.nodeId)

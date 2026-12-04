@@ -1,11 +1,11 @@
 {
   "name": "@open-pencil/mcp",
-  "version": "0.18.0-beta.4",
+  "version": "0.18.0-beta.5",
   "mcpName": "dev.openpencil/mcp",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/open-pencil/open-pencil.git",
+    "url": "git+https://github.com/MHASK/forevector.git",
     "directory": "packages/mcp"
   },
   "funding": "https://ko-fi.com/dannote",

@@ -9,12 +9,9 @@ import {
   loadServicesSigningKey,
   createCloudAuthenticationRuntime,
   createAgentPairingHub,
-  createCollaborationRelay,
-  createCollaborationStateStore,
   cleanupPassOptions,
   createCleanupServices,
   createConfiguredCloudPolicy,
-  relayDocumentLookups,
   reportCloudError,
   startCleanupWorker,
   startTransactionalEmailWorker,
@@ -24,8 +21,6 @@ import {
 } from '#cloud/server'
 import { createPeerSignalingHub, verifySignalingCredentials } from '#cloud/server/collaboration'
 import { environmentValue } from '#cloud/server/config/environment'
-// Forevector: rooms save nothing on a server that doesn't store team files.
-import { readOnlyCollaborationStateStore } from '#cloud/server/documents/storage'
 import { fetchClientMetadataResource } from '@better-auth/cimd/node'
 
 import { MAX_COLLAB_MESSAGE_BYTES } from '@open-pencil/collab'
@@ -33,8 +28,13 @@ import { MAX_COLLAB_MESSAGE_BYTES } from '@open-pencil/collab'
 import { migratedNodeCloudDatabase } from './bootstrap'
 import { loadNodeCloudServerConfig } from './config'
 import { createNodeTransactionalEmailRuntime } from './email/runtime'
+import { watchEventLoop } from './event-loop'
 import { listen } from './listen'
+import { internalMetrics, internalMetricsAddress, listenInternalMetrics } from './metrics'
 import { attachCollaborationRelay } from './relay'
+import { createRoomActivity, ROOM_TRAFFIC_LOG_MS } from './relay-activity'
+import type { NodeRelaySetupData } from './relay-resources'
+import { startRelayThread } from './relay-thread'
 import { proxyRequestId } from './request-id'
 import { developmentSiteFiles, nodeSiteFiles } from './site'
 
@@ -136,20 +136,31 @@ async function startConfiguredServer(
         maximumAnswerBytes: MAX_COLLAB_MESSAGE_BYTES
       })
     : undefined
-  const relay = createCollaborationRelay({
-    authSecret: config.authSecret,
-    store: config.teamFileStorage
-      ? createCollaborationStateStore(database, objects)
-      : readOnlyCollaborationStateStore(createCollaborationStateStore(database, objects)),
-    maximumMessageBytes: config.technicalLimits.maximumCollaborationMessageBytes,
-    maximumConnectionsPerRoom: config.technicalLimits.maximumConnectionsPerRoom,
+  // Forevector: how late the main thread's event loop runs, logged when it lags.
+  const eventLoop = watchEventLoop({ source: 'server' })
+  // Forevector: rooms' joins, departures, and traffic, as counts, for logs and internal metrics.
+  const activity = createRoomActivity({ log: config.collaborationActivityLogs })
+  const trafficSummaries = setInterval(() => activity.summarize(), ROOM_TRAFFIC_LOG_MS)
+  trafficSummaries.unref()
+  // Forevector: the relay runs on a worker thread, with its own database pool and object store,
+  // built from the same configuration (`relay-resources.ts`): a large room's work there never
+  // holds the main thread's event loop, which serves sessions, the API, and the workers.
+  const relay = await startRelayThread({
+    workerData: { setupData: { environment: { ...environment } } satisfies NodeRelaySetupData },
+    activity,
     onError: (message, error, { userId, ...resources } = {}) =>
       void reportCloudError(reportError, message, error, {
         source: 'relay',
         resources,
         ...(userId && { userId })
-      }),
-    ...relayDocumentLookups(database, policy, config.deployment)
+      })
+  }).catch(async (error: unknown) => {
+    eventLoop.stop()
+    clearInterval(trafficSummaries)
+    await cleanup?.stop()
+    await cleanupDatabase?.destroy()
+    await database.destroy()
+    throw error
   })
   const app = createCloudApp({
     config,
@@ -210,11 +221,25 @@ async function startConfiguredServer(
     pairing,
     signaling
   )
+  // Forevector: internal metrics on a listener the public address never reaches (`metrics.ts`).
+  const metricsAddress = internalMetricsAddress(environment)
+  const metrics = metricsAddress
+    ? await listenInternalMetrics(metricsAddress, () =>
+        internalMetrics({
+          eventLoop: () => eventLoop.last(),
+          relay: () => relay.status(),
+          rooms: () => activity.snapshot()
+        })
+      )
+    : null
   return {
     app,
     database,
     url: server.url,
     async stop() {
+      await metrics?.close()
+      clearInterval(trafficSummaries)
+      eventLoop.stop()
       await relayListener.close()
       await server.close()
       await cleanup?.stop()

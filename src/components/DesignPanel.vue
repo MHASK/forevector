@@ -8,6 +8,7 @@ import { useEditorCommands } from '@open-pencil/vue/editor/commands'
 import { useSelectionState } from '@open-pencil/vue/editor/selection-state'
 import { useMessages } from '@open-pencil/vue/i18n'
 import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
+import { afterCanvasFrame } from '@open-pencil/vue/lifecycle/retention'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { openLibraryReview, useLibraryService } from '@/app/libraries'
@@ -63,7 +64,9 @@ import SlideSizeSection from './slides/SlideSizeSection.vue'
 const store = useEditorStore()
 const libraryService = useLibraryService()
 const activeTool = computed(() => store.state.activeTool)
-const { selectedNode: node, selectedCount: multiCount } = useSelectionState()
+const { selectedNode, selectedCount } = useSelectionState()
+const node = afterCanvasFrame(selectedNode)
+const multiCount = afterCanvasFrame(selectedCount)
 const swapBinding = usePropertyBinding('INSTANCE_SWAP')
 const swapLinked = computed(() => !!swapBinding.definition.value)
 const showBooleanOperations = computed(() => multiCount.value >= 2)
@@ -108,6 +111,8 @@ const panels = useMessages('panels')
 </script>
 
 <template>
+  <!-- Forevector: the panel follows a press on the canvas once the canvas shows it
+  (`afterCanvasFrame`). -->
   <!-- Forevector: every body scrolls 160px past its last section, as the measured panel does. -->
   <!-- Frame tool presets replace selection properties, matching Figma. -->
   <div v-if="activeTool === 'FRAME'" class="flex-1 overflow-x-hidden overflow-y-auto pb-40">

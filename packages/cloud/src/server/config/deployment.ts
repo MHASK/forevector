@@ -237,6 +237,9 @@ export function parseCloudDeploymentConfig(
     s3KmsKeyId: config.object_storage.kms_key_id,
     s3DeletedPrefix: config.object_storage.deleted_prefix,
     relayURL: config.collaboration.relay_url,
+    // Forevector: the room ceiling and activity logs of `[collaboration]`.
+    collaborationMaximumRoomBytes: config.collaboration.maximum_room_bytes,
+    collaborationActivityLogs: config.collaboration.activity_logs,
     peerToPeer: peerToPeerConfig(config, environment),
     staticEntitlements: staticEntitlements(config),
     defaultEntitlements: defaultEntitlements(config),

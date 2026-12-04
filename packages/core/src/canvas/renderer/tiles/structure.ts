@@ -1,5 +1,3 @@
-import { compact } from 'es-toolkit'
-
 import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
 import { appendAll } from '@open-pencil/std/arrays'
 
@@ -14,7 +12,8 @@ import type { TileImageCache } from './cache'
 import type { TileWorldBounds } from './geometry'
 
 /** Structural changes a frame applies one subtree at a time; more rebuild the whole page. */
-const MAX_INCREMENTAL_STRUCTURE_CHANGES = 32
+// Forevector: exported, so a page shown before drops its index past it (`./parked`).
+export const MAX_INCREMENTAL_STRUCTURE_CHANGES = 32
 
 /**
  * A layer that changed, with where it was drawn before the change: the bounds of the chunks that
@@ -25,6 +24,8 @@ export interface PendingInvalidation {
   nodeId: string
   previousBounds: TileWorldBounds[]
   layerOnly: boolean
+  /** Forevector: the change redraws the layer's own chunks, not the chunks of layers inside it. */
+  ownChunksOnly?: boolean
 }
 
 /** A layer added, removed, or moved, with the parent that reported it. */
@@ -63,20 +64,95 @@ export function applyInvalidations(
   page: PageTiles,
   graph: SceneGraph,
   invalidations: readonly PendingInvalidation[],
-  contentGeneration: number
+  contentGeneration: number,
+  /** Forevector: chunks lifted over the tiles, which keep their pictures until they land. */
+  lifted?: ReadonlySet<string>
 ): void {
   const { index, pictureCache, tileCache } = page
   tileCache.advanceGeneration(contentGeneration)
+  // Forevector: a resize or a drag changes hundreds of layers a frame, most of them in the same
+  // few chunks. Each chunk is updated once, not once per layer in it, and the tiles are marked in
+  // one pass over the cache, under each distinct bounds, or under the chunks' own bounds when the
+  // layers' are too many to test one by one.
+  const chunks = new Map<string, RenderChunk>()
+  /** The chunks a layer's change redraws whole, rather than where the layer is. */
+  const whole = new Set<RenderChunk>()
   for (const invalidation of invalidations) {
-    const before = invalidation.previousBounds
-    const chunks = index.getChunksDependingOnNode(invalidation.nodeId)
-    for (const chunk of chunks) pictureCache.invalidate(chunk.id)
-    for (const chunk of chunks) index.updateNode(graph, chunk.nodeId)
-    const after = invalidation.layerOnly
-      ? compact([subtreeBounds(graph, invalidation.nodeId)])
+    const reached = invalidation.ownChunksOnly
+      ? index.getChunksForNode(invalidation.nodeId)
       : index.getChunksDependingOnNode(invalidation.nodeId)
-    for (const bounds of [...before, ...after]) invalidateTiles(page, bounds, contentGeneration)
+    for (const chunk of reached) {
+      if (lifted?.has(chunk.id)) continue
+      chunks.set(chunk.id, chunk)
+      if (!invalidation.layerOnly) whole.add(chunk)
+    }
   }
+  const chunkBefore = [...chunks.values()].map(({ minX, minY, maxX, maxY }) => ({
+    minX,
+    minY,
+    maxX,
+    maxY
+  }))
+  const updated = new Set<string>()
+  for (const chunk of chunks.values()) {
+    pictureCache.invalidate(chunk.id)
+    if (updated.has(chunk.nodeId)) continue
+    updated.add(chunk.nodeId)
+    index.updateNode(graph, chunk.nodeId)
+  }
+  const bounds = new DistinctBounds()
+  for (const invalidation of invalidations) {
+    for (const before of invalidation.previousBounds) bounds.add(before)
+    if (!invalidation.layerOnly) continue
+    const after = subtreeBounds(graph, invalidation.nodeId)
+    if (after) bounds.add(after)
+  }
+  for (const chunk of whole) bounds.add(chunk)
+  if (bounds.size <= MAX_DISTINCT_INVALIDATED_BOUNDS) {
+    invalidateAllTiles(page, bounds.list(), contentGeneration)
+    return
+  }
+  // The chunks, before the change and after it, cover every layer drawn in them.
+  const coarse = new DistinctBounds()
+  for (const before of chunkBefore) coarse.add(before)
+  for (const chunk of chunks.values()) coarse.add(chunk)
+  invalidateAllTiles(page, coarse.list(), contentGeneration)
+}
+
+/** Forevector: past this many bounds a frame, the tiles are marked under the chunks' instead. */
+const MAX_DISTINCT_INVALIDATED_BOUNDS = 64
+
+/** Forevector: bounds, each kept once. */
+class DistinctBounds {
+  private readonly byKey = new Map<string, TileWorldBounds>()
+
+  get size(): number {
+    return this.byKey.size
+  }
+
+  add({ minX, minY, maxX, maxY }: TileWorldBounds): void {
+    const key = `${minX},${minY},${maxX},${maxY}`
+    if (!this.byKey.has(key)) this.byKey.set(key, { minX, minY, maxX, maxY })
+  }
+
+  list(): TileWorldBounds[] {
+    return [...this.byKey.values()]
+  }
+}
+
+/** Forevector: `invalidateTiles` for many bounds, in one pass over the cache. */
+export function invalidateAllTiles(
+  page: PageTiles,
+  bounds: readonly TileWorldBounds[],
+  contentGeneration: number
+): void {
+  if (bounds.length === 0) return
+  const reached = new DistinctBounds()
+  for (const area of bounds) {
+    reached.add(area)
+    for (const chunk of page.index.backdropsReaching(area)) reached.add(chunk)
+  }
+  page.tileCache.invalidateBoundsList(page.pageId, reached.list(), contentGeneration)
 }
 
 /**

@@ -240,6 +240,51 @@ describe("a group's constraints in the panel", () => {
     }
   })
 
+  test('an edit to a layer in a selected group, or to a selected layer, shows', () => {
+    const editor = createEditor()
+    const frame = editor.graph.createNode('FRAME', editor.state.currentPageId)
+    const group = editor.graph.createNode('GROUP', frame.id)
+    const inner = editor.graph.createNode('GROUP', group.id)
+    const a = editor.graph.createNode('RECTANGLE', inner.id)
+    const b = editor.graph.createNode('RECTANGLE', frame.id)
+    editor.select([group.id])
+    const { control, unmount } = mountConstraints(editor)
+    try {
+      expect(control.vertical.value).toBe('MIN')
+      editor.graph.updateNode(a.id, { verticalConstraint: 'MAX' })
+      expect(control.vertical.value).toBe('MAX')
+
+      editor.select([b.id])
+      expect(control.vertical.value).toBe('MIN')
+      editor.graph.updateNode(b.id, { verticalConstraint: 'CENTER' })
+      expect(control.vertical.value).toBe('CENTER')
+    } finally {
+      unmount()
+    }
+  })
+
+  test('edits to the layers of a large selection do not rebuild it for each', () => {
+    const editor = createEditor()
+    const frame = editor.graph.createNode('FRAME', editor.state.currentPageId)
+    const ids = Array.from({ length: 200 }, () => editor.graph.createNode('RECTANGLE', frame.id).id)
+    editor.select(ids)
+    const { control, unmount } = mountConstraints(editor)
+    const read = editor.getSelectedNodes.bind(editor)
+    let reads = 0
+    editor.getSelectedNodes = () => {
+      reads++
+      return read()
+    }
+    try {
+      expect(control.active.value).toBe(true)
+      reads = 0
+      for (const id of ids) editor.graph.updateNode(id, { x: 5 })
+      expect(reads).toBeLessThan(5)
+    } finally {
+      unmount()
+    }
+  })
+
   test('a layer in a group shows its own', () => {
     const editor = createEditor()
     const frame = editor.graph.createNode('FRAME', editor.state.currentPageId)

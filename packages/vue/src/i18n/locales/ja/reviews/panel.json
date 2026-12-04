@@ -33,8 +33,6 @@
   "resolve": "解決",
   "askAgain": "再依頼",
   "approve": "承認",
-  "merge": "マージ",
-  "mergeIntoMain": "メインにマージ",
   "share": "共有",
   "requestReview": "レビューを依頼",
   "openReview": "レビュー #{number} を開く",

@@ -84,10 +84,13 @@ export function useSelectionLayout() {
   const clipsContent = computed(() => shared(containers.value.map((node) => node.clipsContent)))
 
   function setTextResize(mode: TextResizeMode) {
-    editor.undo.runBatch('Set text resizing', () => {
-      for (const node of texts.value)
-        editor.updateNodeWithUndo(node.id, { textAutoResize: TEXT_AUTO_RESIZE[mode] })
-    })
+    // Forevector: the texts are laid out once, not around each in turn.
+    editor.undo.runBatch('Set text resizing', () =>
+      editor.deferringLayout(() => {
+        for (const node of texts.value)
+          editor.updateNodeWithUndo(node.id, { textAutoResize: TEXT_AUTO_RESIZE[mode] })
+      })
+    )
   }
 
   function setLayoutMode(mode: LayoutMode) {

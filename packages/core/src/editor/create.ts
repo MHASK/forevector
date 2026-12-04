@@ -123,18 +123,19 @@ export function createEditor(options?: EditorOptions) {
     emitEditorEvent('font:loaded', family, style)
   )
   // Text blocked while its fonts were prepared is missing from the tiles drawn meanwhile.
-  const stopUnblockEvents = fontManager.onNodesUnblocked((graph, nodeIds) => {
-    if (graph !== _graph) return
-    for (const renderer of _renderers) for (const id of nodeIds) renderer.redrawNode(id, graph)
+  // Forevector: only text a drawing left out; a page prepared before it shows has none.
+  const stopUnblockEvents = fontManager.onNodesUnblocked((graph, _nodeIds, leftOut) => {
+    if (graph !== _graph || leftOut.length === 0) return
+    for (const renderer of _renderers) for (const id of leftOut) renderer.redrawNode(id, graph)
     requestRender()
   })
 
   void prefetchFigmaSchema()
 
   const graphReads = createGraphReadActions(() => _graph)
-  const { runLayoutForNode, runLayoutForParents, runMutationWithLayout } = createLayoutRunner(
-    () => _graph
-  )
+  // Forevector: the context takes the layout runner whole, `deferringLayout` with it.
+  const layoutRunner = createLayoutRunner(() => _graph)
+  const { runLayoutForNode, runMutationWithLayout, deferringLayout } = layoutRunner
   const pendingTextLayout = createPendingTextLayout({
     getGraph: () => _graph,
     getRenderer: canvas.getRenderer,
@@ -196,9 +197,7 @@ export function createEditor(options?: EditorOptions) {
     setSelectedIds,
     setActiveTool,
     setNavigationPhase,
-    runLayoutForNode,
-    runLayoutForParents,
-    runMutationWithLayout,
+    ...layoutRunner,
     subscribeToGraph
   }
 
@@ -402,6 +401,7 @@ export function createEditor(options?: EditorOptions) {
     // Graph reads
     runLayoutForNode,
     runMutationWithLayout,
+    deferringLayout,
     ...graphReads,
 
     // Lifecycle

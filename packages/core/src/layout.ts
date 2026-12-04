@@ -13,7 +13,7 @@ import {
   setCrossAxisSizing,
   setMainAxisSizing
 } from './layout/axis-sizing'
-import { usesDetachedDerivedLayout } from './layout/derived'
+import { duringFlexBuild, usesDetachedDerivedLayout } from './layout/derived'
 import { applyEffectiveGeneratedTextLayout } from './layout/effective-generated-text'
 import { derivedMainAxisFitsParent } from './layout/fills-parent'
 import { insertFlowBox, setFlexFlow, setFlowEdges } from './layout/flow-edges'
@@ -71,10 +71,11 @@ function computeLayoutInternal(graph: SceneGraph, frameId: string): void {
   fitShapeWithTextFrame(graph, frame)
 
   const rootDirection = resolveComputedLayoutDirection(graph, frame)
+  // Forevector: a build reads each frame's flow once (`duringFlexBuild`).
   const root =
     frame.layoutMode === 'GRID'
       ? buildGridTree(graph, frame, rootDirection)
-      : buildFlexTree(graph, frame, rootDirection)
+      : duringFlexBuild(() => buildFlexTree(graph, frame, rootDirection))
   computeBoxes(root)
   applyComputedLayout(graph, frame, root, computeLayoutInternal)
 }
@@ -101,6 +102,41 @@ export function computeLayoutsAround(graph: SceneGraph, id: string): void {
     if (parent.layoutMode !== 'NONE') computeLayout(graph, parent.id)
     parent = parent.parentId ? graph.getNode(parent.parentId) : undefined
   }
+}
+
+/**
+ * Forevector: `computeLayoutsAround` each of `ids`, laying out each layer and each auto layout
+ * around them once; a layer inside another of them is laid out with it, and the frames around
+ * them are laid out after all of them, the deepest first.
+ */
+export function computeLayoutsAroundEach(graph: SceneGraph, ids: Iterable<string>): void {
+  const all = new Set(ids)
+  const depths = new Map<string, number>()
+  for (const id of all) {
+    const node = graph.getNode(id)
+    if (!node) continue
+    let inside = false
+    for (
+      let parentId = node.parentId;
+      parentId;
+      parentId = graph.getNode(parentId)?.parentId ?? null
+    ) {
+      if (all.has(parentId)) {
+        inside = true
+        break
+      }
+    }
+    if (inside) continue
+    computeAllLayouts(graph, id)
+    for (let parent = node.parentId ? graph.getNode(node.parentId) : undefined; parent;) {
+      if (parent.layoutMode !== 'NONE' && !depths.has(parent.id)) {
+        depths.set(parent.id, depthOf(graph, parent))
+      }
+      parent = parent.parentId ? graph.getNode(parent.parentId) : undefined
+    }
+  }
+  const frames = [...depths].sort(([, a], [, b]) => b - a).map(([id]) => id)
+  for (const id of frames) computeLayout(graph, id)
 }
 
 /**

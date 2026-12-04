@@ -27,6 +27,8 @@ export interface DesignElementMode {
 export interface DesignDocument {
   type: 'document'
   children: DesignNode[]
+  /** Forevector: the `<body>` tag's attributes, which a fragment parse drops, so `body.cls` selectors still match. */
+  bodyAttributes?: Record<string, string>
   stylesheets?: DesignStyleSheet[]
   /**
    * The `@font-face` rules of the page's stylesheets, linked and imported ones included, for a

@@ -22,6 +22,7 @@ import PrototypePanel from '@/components/forevector/prototype/PrototypePanel.vue
 // Forevector: the review header over the tabs, and the Changes, Reviews and Checks tabs it decides on.
 import PanelChanges from '@/components/forevector/reviews/panel/PanelChanges.vue'
 import PanelChecks from '@/components/forevector/reviews/panel/PanelChecks.vue'
+import PanelFooter from '@/components/forevector/reviews/panel/PanelFooter.vue'
 import PanelHeader from '@/components/forevector/reviews/panel/PanelHeader.vue'
 import PanelReviews from '@/components/forevector/reviews/panel/PanelReviews.vue'
 import FileHistoryPanel from '@/components/forevector/versions/history/FileHistoryPanel.vue'
@@ -286,5 +287,8 @@ watch(panelTab, async (tab) => {
         <CodePanel :active="panelTab === DEV_CODE_TAB" />
       </TabsContent>
     </TabsRoot>
+    <!-- Forevector: the review's actions at the sidebar's foot, on the tabs that read a review
+         (reviews/header.ts, footerActions); the header above says where things stand. -->
+    <PanelFooter v-if="!commenting && !history" :review="reviewPanel" :tab="panelTab" />
   </aside>
 </template>

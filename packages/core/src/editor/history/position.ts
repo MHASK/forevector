@@ -36,7 +36,10 @@ export function commitPositionChange(
   label: string,
   originals: Map<string, Vector>
 ): void {
-  for (const id of originals.keys()) ctx.runLayoutForNode(id)
+  // Forevector: the layers aligned, distributed, or tidied are laid out once, not around each.
+  ctx.deferringLayout(() => {
+    for (const id of originals.keys()) ctx.runLayoutForNode(id)
+  })
   const finals = collectNodePositions(ctx, originals.keys())
   const moved = [...finals].some(([id, place]) => {
     const before = originals.get(id)
@@ -46,9 +49,11 @@ export function commitPositionChange(
 }
 
 function applyPositions(ctx: EditorContext, positions: Map<string, Vector>): void {
-  for (const [id, pos] of positions) {
-    // Positions only, whatever else a caller's map carries.
-    ctx.graph.updateNode(id, { x: pos.x, y: pos.y })
-    ctx.runLayoutForNode(id)
-  }
+  ctx.deferringLayout(() => {
+    for (const [id, pos] of positions) {
+      // Positions only, whatever else a caller's map carries.
+      ctx.graph.updateNode(id, { x: pos.x, y: pos.y })
+      ctx.runLayoutForNode(id)
+    }
+  })
 }

@@ -19,7 +19,10 @@ export const workVersionsMessageDefaults = {
   startTasks: 'Start a task',
   reviewChanges: 'Review changes',
   requestReview: 'Request review',
-  mergeIntoMain: 'Merge into main',
+  /** At the branch menu's top; opens the Review screen, whose Merge opens the merge dialog. */
+  mergeIntoMain: 'Merge into main…',
+  /** At the branch menu's top while the branch clashes with main; opens the Review screen. */
+  resolveConflicts: 'Resolve conflicts…',
   closeBranch: 'Close branch',
   blockNotOpen: 'Already merged or closed',
   blockAgent: 'Agents don’t merge',

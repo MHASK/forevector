@@ -27,6 +27,8 @@ test('text held back while its fonts were prepared is drawn again once the last 
   const { editor, redrawNode, text } = setup()
   fontManager.blockNodesUntilFontsResolve(editor.graph, [text.id])
   fontManager.blockNodesUntilFontsResolve(editor.graph, [text.id])
+  // A drawing meanwhile left it out.
+  expect(fontManager.leavesOutBlockedNode(editor.graph, text.id)).toBe(true)
 
   fontManager.unblockNodes(editor.graph, [text.id])
   expect(redrawNode).not.toHaveBeenCalled()
@@ -35,10 +37,20 @@ test('text held back while its fonts were prepared is drawn again once the last 
   expect(redrawNode.mock.calls).toEqual([[text.id, editor.graph]])
 })
 
+// Forevector: a page prepared before it shows, as on a switch back, drew nothing without it.
+test('text held back while nothing drew it is not drawn again', () => {
+  const { editor, redrawNode, text } = setup()
+  fontManager.blockNodesUntilFontsResolve(editor.graph, [text.id])
+  fontManager.unblockNodes(editor.graph, [text.id])
+  expect(redrawNode).not.toHaveBeenCalled()
+  expect(fontManager.leavesOutBlockedNode(editor.graph, text.id)).toBe(false)
+})
+
 test('text of another document is left to that document’s renderers', () => {
   const { redrawNode } = setup()
   const other = new SceneGraph()
   fontManager.blockNodesUntilFontsResolve(other, ['elsewhere'])
+  fontManager.leavesOutBlockedNode(other, 'elsewhere')
   fontManager.unblockNodes(other, ['elsewhere'])
   expect(redrawNode).not.toHaveBeenCalled()
 })
@@ -48,6 +60,7 @@ test('a disposed editor no longer redraws', () => {
   editors.splice(editors.indexOf(editor), 1)
   editor.dispose()
   fontManager.blockNodesUntilFontsResolve(editor.graph, [text.id])
+  fontManager.leavesOutBlockedNode(editor.graph, text.id)
   fontManager.unblockNodes(editor.graph, [text.id])
   expect(redrawNode).not.toHaveBeenCalled()
 })

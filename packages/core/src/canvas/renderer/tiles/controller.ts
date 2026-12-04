@@ -15,7 +15,9 @@ import {
 } from './cache'
 import { TilePageContent } from './content'
 import { TileCostModel } from './cost'
+import { emptyFrameResult, TileFrameReport, type TiledSceneFrameResult } from './frame-report'
 import { exactTileLevel, type TileKey, tileLevel, type TileWorldBounds } from './geometry'
+import { TileLiftControl } from './lift-control'
 import { drawnInParts, TileParts } from './parts'
 import { type TilePlan, planTiles, type TilePlanOptions } from './planner'
 import { drawPresentation, resolveVisible, type VisiblePresentation } from './presentation'
@@ -27,12 +29,7 @@ import {
   recordTilePictures,
   tileJobResult
 } from './render'
-import {
-  emptyTileSchedulerMetrics,
-  TileScheduler,
-  type TileJob,
-  type TileSchedulerMetrics
-} from './scheduler'
+import { TileScheduler, type TileJob } from './scheduler'
 import {
   addBackgroundStages,
   dropBackgroundStages,
@@ -40,7 +37,6 @@ import {
   tileStageLevels
 } from './stages'
 import { TileSurfacePool } from './surface-pool'
-import { emitTileCoverageComplete, emitTileFrameTrace } from './telemetry'
 
 const TILE_FRAME_BUDGET_MS = 8
 /** Tile work per frame while the viewport moves, leaving the rest to input and presentation. */
@@ -61,24 +57,7 @@ function isVisibleJob(job: TileJob): boolean {
   return job.priority !== 'overscan'
 }
 
-export interface TiledSceneFrameResult {
-  /** Every visible tile exists at the current level. */
-  covered: boolean
-  /** Visible tiles are still outstanding: settlement waits for this. */
-  pending: boolean
-  /**
-   * Work beyond the visible tiles remains, the overscan ring, the page copy, the pyramid, or
-   * the backdrop ring, which only proceeds in frames, so the caller should keep scheduling them.
-   */
-  backgroundPending: boolean
-  metrics: TileSchedulerMetrics
-  /** Tiles of other levels drawn, scaled, where the current level has none yet. */
-  fallbackTileCount: number
-  /** Visible tile areas no level covers; they show the page colour until their tiles render. */
-  uncoveredAreaCount: number
-  /** Those of the uncovered areas that lie over the page's content rather than empty canvas. */
-  uncoveredContentAreaCount: number
-}
+export type { TiledSceneFrameResult } from './frame-report'
 
 export interface TiledSceneControllerOptions {
   /** The clock the scheduler's deadline and the tile cost model share. */
@@ -105,7 +84,8 @@ export class TiledSceneController {
   private navigationGeneration = -1
   private navigationActive = false
   private cancelledJobs = 0
-  private lastCoveredGeneration = ''
+  /** Forevector: the frame's trace and result (`./frame-report`). */
+  private readonly frameReport = new TileFrameReport()
   private lastLevel: number | null = null
   /**
    * The level whose visible tiles have all been presented at once. Another level's tiles are
@@ -132,7 +112,8 @@ export class TiledSceneController {
   private readonly scheduler: TileScheduler
   private readonly costs = new TileCostModel()
   private readonly content: TilePageContent
-
+  /** Forevector: the layers a drag lifts over the tiles (`./lift-control`). */
+  private readonly lift: TileLiftControl
   constructor(options: TiledSceneControllerOptions = {}) {
     this.now = options.now ?? rendererNow
     this.tileCacheBudget = options.tileCacheBudget ?? viewportTileCacheBudget
@@ -142,10 +123,29 @@ export class TiledSceneController {
       maximumJobsPerFrame: MAXIMUM_TILE_JOBS_PER_FRAME
     })
     this.content = new TilePageContent(this.now, this.pictureCache, this.tileCache)
+    this.lift = new TileLiftControl(this.content, this.pictureCache, () => {
+      this.cancelledJobs += this.scheduler.clear() + this.parts.drop()
+    })
   }
 
-  invalidateNode(nodeId: string, graph?: SceneGraph): void {
-    this.content.invalidateNode(nodeId, graph)
+  /** Forevector: what layers lifted over the tiles drew, which a test or a bench reads. */
+  get liftStats() {
+    return this.lift.stats
+  }
+
+  /**
+   * Forevector: holds the layers `ids` from the next frame, as a drag that moves, resizes, or
+   * rotates them is pressed, lifts them over the tiles as they first change, and lands them with
+   * null as it ends (`./lifted`).
+   */
+  liftLayers(ids: ReadonlySet<string> | null): void {
+    this.lift.hold(ids)
+  }
+
+  /** Forevector: `changedKeys`, when known, lets a container's own change keep its contents'. */
+  invalidateNode(nodeId: string, graph?: SceneGraph, changedKeys?: readonly string[]): void {
+    this.lift.changed(nodeId)
+    this.content.invalidateNode(nodeId, graph, changedKeys)
   }
 
   /**
@@ -160,6 +160,7 @@ export class TiledSceneController {
       return
     }
     this.content.invalidateStructure(nodeId, parentId)
+    this.lift.structureChanged()
   }
 
   /**
@@ -214,6 +215,7 @@ export class TiledSceneController {
       this.dotGrid = renderer.pageDotGrid
       this.pageColor = pageColor
     }
+    this.lift.land()
     this.prepareGeneration(renderer, graph, contentGeneration, navigationGeneration)
     const viewport = {
       minX: -renderer.panX / renderer.zoom,
@@ -222,7 +224,7 @@ export class TiledSceneController {
       maxY: (-renderer.panY + renderer.viewportHeight) / renderer.zoom
     }
     const index = this.content.index
-    if (!index || !renderer.pageId) return this.emptyResult()
+    if (!index || !renderer.pageId) return emptyFrameResult()
 
     // A zoom in motion changes the exact level every frame, and a tile rendered at it is obsolete
     // within a few frames, so while the level moves the frame renders the quantized step at or
@@ -235,6 +237,8 @@ export class TiledSceneController {
     const renderLevel = zooming ? tileLevel(scale) : level
     if (level !== this.lastLevel || this.navigationActive) this.backgroundSaturated = false
     this.lastLevel = level
+    const heldBefore = this.lift.held
+    this.lift.plan(renderer, graph, index, level, contentGeneration)
     this.viewportBytes = viewportTileBytes(
       renderer.viewportWidth * renderer.dpr,
       renderer.viewportHeight * renderer.dpr
@@ -291,45 +295,20 @@ export class TiledSceneController {
     )
     canvas.scale(renderer.zoom, renderer.zoom)
     drawPresentation(renderer, canvas, presentation)
+    this.lift.draw(renderer, canvas, graph, viewport, level, visible, contentGeneration, heldBefore)
     canvas.restore()
 
-    const covered = presentation.exact.length === visible.length
-    emitTileFrameTrace({
+    return this.frameReport.report(this.tileCache, {
+      level,
       contentGeneration,
+      navigationGeneration,
+      navigationActive: this.navigationActive,
       metrics,
-      tileCacheBytes: this.tileCache.byteSize(),
-      tileCacheEntries: this.tileCache.size(),
-      visibleTileCount: visible.length,
-      presentedTileCount: presentation.exact.length,
-      fallbackTileCount: presentation.fallback.length,
-      uncoveredAreaCount: presentation.uncovered,
-      uncoveredContentAreaCount: presentation.uncoveredContent,
-      covered
+      visible,
+      next,
+      presentation,
+      backgroundQueued: this.scheduler.pending() > 0 || this.backgroundWaiting
     })
-    const settledGenerationKey = `${navigationGeneration}:${contentGeneration}`
-    if (covered && !this.navigationActive && this.lastCoveredGeneration !== settledGenerationKey) {
-      this.lastCoveredGeneration = settledGenerationKey
-      emitTileCoverageComplete(
-        level,
-        contentGeneration,
-        navigationGeneration,
-        this.tileCache.size(),
-        this.tileCache.byteSize()
-      )
-    }
-    const visiblePending = next.visible.some(
-      ({ tile }) => tile?.contentGeneration !== contentGeneration
-    )
-    return {
-      covered,
-      pending: visiblePending || !covered,
-      backgroundPending:
-        !this.navigationActive && (this.scheduler.pending() > 0 || this.backgroundWaiting),
-      metrics,
-      fallbackTileCount: presentation.fallback.length,
-      uncoveredAreaCount: presentation.uncovered,
-      uncoveredContentAreaCount: presentation.uncoveredContent
-    }
   }
 
   /**
@@ -354,8 +333,9 @@ export class TiledSceneController {
 
   invalidate(): void {
     this.cancelledJobs += this.scheduler.clear() + this.parts.drop()
+    this.lift.drop()
     this.content.reset()
-    this.lastCoveredGeneration = ''
+    this.frameReport.reset()
     this.lastLevel = null
     this.committedLevel = null
     this.backgroundWaiting = false
@@ -366,6 +346,23 @@ export class TiledSceneController {
 
   private redrawFromScratch(): void {
     this.invalidate()
+    this.decodedPreviewKeys.clear()
+    this.startRecordingPass()
+  }
+
+  /**
+   * Forevector: another page shows. The work queued for the last one goes, but the pictures and
+   * tiles stay cached: the page left is kept to show again, and a page shown before shows what it
+   * kept at once, drawing again only what changed since.
+   */
+  private showAnotherPage(): void {
+    this.cancelledJobs += this.scheduler.clear() + this.parts.drop()
+    this.lift.drop()
+    this.frameReport.reset()
+    this.lastLevel = null
+    this.committedLevel = null
+    this.backgroundWaiting = false
+    this.backgroundSaturated = false
     this.decodedPreviewKeys.clear()
     this.startRecordingPass()
   }
@@ -398,7 +395,7 @@ export class TiledSceneController {
     // Forevector: the index only places chunks on tiles, so its text bounds need no shaping.
     withEstimatedTextInk(() =>
       this.content.sync(graph, renderer.pageId, contentGeneration, {
-        pageSwitched: () => this.redrawFromScratch(),
+        pageSwitched: () => this.showAnotherPage(),
         tooManyStructureChanges: () => this.invalidate()
       })
     )
@@ -470,7 +467,7 @@ export class TiledSceneController {
     const background = !this.navigationActive && !this.backgroundSaturated && quiet
     this.backgroundWaiting = !this.navigationActive && !this.backgroundSaturated && !quiet
     if (background) addBackgroundStages(planOptions, stages)
-    this.tileCache.watchLevels(plannedTileLevels(level, stages))
+    this.tileCache.watchLevels(plannedTileLevels(level, stages), pageId)
     return { planOptions, background }
   }
 
@@ -584,17 +581,5 @@ export class TiledSceneController {
   /** Whether the cache holds a fresh tile for `key`. */
   isRendered(key: TileKey): boolean {
     return this.tileCache.getIfPresent(key)?.contentGeneration === this.content.generation
-  }
-
-  private emptyResult(): TiledSceneFrameResult {
-    return {
-      covered: false,
-      pending: false,
-      backgroundPending: false,
-      metrics: emptyTileSchedulerMetrics(),
-      fallbackTileCount: 0,
-      uncoveredAreaCount: 1,
-      uncoveredContentAreaCount: 1
-    }
   }
 }

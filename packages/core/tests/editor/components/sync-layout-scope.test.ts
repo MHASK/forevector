@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { computeAllLayouts } from '@open-pencil/core/layout'
+import { layOutScopesOnce } from '@open-pencil/core/layout'
 import { SceneGraph } from '@open-pencil/scene-graph'
 import { expectDefined } from '@open-pencil/test-support/assert'
 
@@ -49,15 +49,25 @@ function createGraph() {
 }
 
 describe('component sync layout scope', () => {
-  test('recomputes only the pages that changed, including cross-page instances', async () => {
-    const { graph, componentPage, instancePage, unrelatedPage, label } = createGraph()
-    const scopes: (string | undefined)[] = []
+  // Forevector: a component edit lays out the component and its instances, not their pages.
+  test('lays out only the component and its instances, including cross-page ones', async () => {
+    const {
+      graph,
+      componentPage,
+      instancePage,
+      unrelatedPage,
+      unrelated,
+      component,
+      instance,
+      label
+    } = createGraph()
+    const scopes: string[] = []
     const { scheduleComponentSync } = createComponentSyncScheduler(
       () => graph,
       () => undefined,
-      (innerGraph, scopeId) => {
-        scopes.push(scopeId)
-        computeAllLayouts(innerGraph, scopeId)
+      (innerGraph, scopeIds) => {
+        for (const id of scopeIds) scopes.push(id)
+        layOutScopesOnce(innerGraph, scopeIds)
       }
     )
 
@@ -65,20 +75,44 @@ describe('component sync layout scope', () => {
     scheduleComponentSync(label.id)
 
     await Promise.resolve()
-    expect([...scopes].sort()).toEqual([componentPage.id, instancePage.id].sort())
-    expect(scopes).not.toContain(unrelatedPage.id)
-    expect(scopes).not.toContain(undefined)
+    expect([...scopes].sort()).toEqual([component.id, instance.id].sort())
+    for (const pageId of [componentPage.id, instancePage.id, unrelatedPage.id, unrelated.id])
+      expect(scopes).not.toContain(pageId)
+  })
+
+  test('an instance in an auto layout frame resizes the frame around it', async () => {
+    const { graph, component, instancePage } = createGraph()
+    const row = graph.createNode('FRAME', instancePage.id, {
+      name: 'Row',
+      layoutMode: 'HORIZONTAL',
+      primaryAxisSizing: 'HUG',
+      counterAxisSizing: 'HUG',
+      itemSpacing: 0
+    })
+    const nested = expectDefined(graph.createInstance(component.id, row.id), 'nested instance')
+    layOutScopesOnce(graph, [row.id])
+    const { scheduleComponentSync } = createComponentSyncScheduler(
+      () => graph,
+      () => undefined
+    )
+
+    graph.updateNode(component.id, { width: 320 })
+    scheduleComponentSync(component.id)
+
+    await Promise.resolve()
+    expect(graph.getNode(nested.id)?.width).toBe(320)
+    expect(graph.getNode(row.id)?.width).toBe(320)
   })
 
   test('an edit outside any component does no layout work', async () => {
     const { graph, unrelated } = createGraph()
-    const scopes: (string | undefined)[] = []
+    const scopes: string[] = []
     const { scheduleComponentSync } = createComponentSyncScheduler(
       () => graph,
       () => undefined,
-      (innerGraph, scopeId) => {
-        scopes.push(scopeId)
-        computeAllLayouts(innerGraph, scopeId)
+      (innerGraph, scopeIds) => {
+        for (const id of scopeIds) scopes.push(id)
+        layOutScopesOnce(innerGraph, scopeIds)
       }
     )
 
@@ -91,13 +125,13 @@ describe('component sync layout scope', () => {
 
   test('layout writing its own results schedules no sync', async () => {
     const { graph, label } = createGraph()
-    const scopes: (string | undefined)[] = []
+    const scopes: string[] = []
     const { scheduleComponentSync } = createComponentSyncScheduler(
       () => graph,
       () => undefined,
-      (innerGraph, scopeId) => {
-        scopes.push(scopeId)
-        computeAllLayouts(innerGraph, scopeId)
+      (innerGraph, scopeIds) => {
+        for (const id of scopeIds) scopes.push(id)
+        layOutScopesOnce(innerGraph, scopeIds)
       }
     )
 
@@ -115,7 +149,7 @@ describe('component sync layout scope', () => {
     const { scheduleComponentSync } = createComponentSyncScheduler(
       () => graph,
       () => undefined,
-      computeAllLayouts
+      layOutScopesOnce
     )
 
     // Widen the component's padding, which moves its label; the instance must follow.

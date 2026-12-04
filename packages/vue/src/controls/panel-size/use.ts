@@ -128,9 +128,12 @@ export function usePanelSize(editor: Editor) {
     interrupted = false
     const current = end()
     if (current.length === 0) return
-    editor.undo.runBatch('Resize', () => {
-      for (const edit of current) commitResizePreview(edit, editor)
-    })
+    // Forevector: the layers are laid out once, not around each and each layer it placed.
+    editor.undo.runBatch('Resize', () =>
+      editor.deferringLayout(() => {
+        for (const edit of current) commitResizePreview(edit, editor)
+      })
+    )
   }
 
   function cancel() {

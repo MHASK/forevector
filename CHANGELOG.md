@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+## 0.18.0-beta.5 — 2026-12-04
+
+Dragging and resizing stay fast on large files, and branch actions moved into the layers panel.
+
+### Changed
+
+- Merge into main… and Resolve conflicts… are in the layers panel's branch menu. The properties header shows the branch's status only, and review actions sit in a footer on the Changes and Checks tabs.
+
+### Fixed
+
+- Dragging and resizing on large files is faster. Resizing six layers at once takes about 10 ms a frame instead of 32, and dragging a frame with 4,800 layers about 5 ms instead of 32. A drag starts about 4 ms after you press instead of 25.
+- Finishing a big resize takes under a second instead of 42, and nudging 1,500 selected layers takes 0.06 s instead of 30.
+- Each auto layout frame lays out once per edit, including undo, paste, align, and edits in the properties panel.
+- Reviews: the status is right after changes were requested, the Changes count matches its list, the Reviews list matches its count, and a branch made before main was edited compares and merges.
+- HTML import keeps the classes and attributes on `<body>`.
+- A team server runs live collaboration on a thread of its own, so a busy room no longer holds up sign-in and file requests, and it tries a database connection that timed out once more.
+- Package details point to Tomadora's repository.
+
 ## 0.18.0-beta.4 — 2026-12-04
 
 Big team files open again, and setting up or joining a workspace takes a full page instead of a dialog.

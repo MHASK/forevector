@@ -238,10 +238,18 @@ function layoutOf(node: HTMLEngineNode): DesignLayout | undefined {
   return layout
 }
 
-function documentHTML(body: string, cssText: string): string {
+function documentHTML(
+  body: string,
+  cssText: string,
+  bodyAttributes: Record<string, string> = {}
+): string {
+  // Forevector: the body keeps the page's attributes, so `body.cls` selectors still match.
+  const attrs = Object.entries(bodyAttributes)
+    .map(([k, v]) => ` ${k}="${v.replaceAll('&', '&amp;').replaceAll('"', '&quot;')}"`)
+    .join('')
   // `</style` would end the stylesheet early.
   const css = cssText.replaceAll(/<\/style/gi, '<\\/style')
-  return `<!doctype html><html><head><style>${css}</style></head><body>${body}</body></html>`
+  return `<!doctype html><html><head><style>${css}</style></head><body${attrs}>${body}</body></html>`
 }
 
 /**
@@ -449,7 +457,7 @@ export function createHTMLEngineRuntime(options: HTMLEngineRuntimeOptions = {}):
       const fetch = keepingFetch(options.fetch, answered)
       const body = serializeHTML(document)
       const pageFetch = fontFaceFetch(laidOut, cssText, { ...options, fetch })
-      const capture = await laidOut.layout(documentHTML(body, cssText), {
+      const capture = await laidOut.layout(documentHTML(body, cssText, document.bodyAttributes), {
         rootAttributes: compute.rootAttributes,
         baseURL: options.baseURL,
         viewport: compute.viewport ?? DEFAULT_VIEWPORT,

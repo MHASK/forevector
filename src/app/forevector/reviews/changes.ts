@@ -55,11 +55,22 @@ function rowOf(piece: Piece): ChangedLayerRow {
   return { id: piece.id, name: piece.name, nodeType: piece.nodeType, change: changeOf(piece) }
 }
 
+const isListed = (piece: Piece) => LAYER_KINDS.has(piece.kind) && piece.frameId !== null
+
+/**
+ * How many layers `framesOfPieces` lists for `pieces`: one per layer on the canvas, a frame's own
+ * change included. A count of a branch's changes reads this, so it agrees with the Changes tab;
+ * the engine's churn counts property lines instead, several to a layer.
+ */
+export function changedLayerCount(pieces: readonly Piece[]): number {
+  return pieces.filter(isListed).length
+}
+
 /** Pieces on the canvas, by the frame they are in, in the order the diff lists frames. */
 export function framesOfPieces(pieces: readonly Piece[]): ChangedFrame[] {
   const frames = new Map<string, { name: string; rows: ChangedLayerRow[]; self: boolean }>()
   for (const piece of pieces) {
-    if (!LAYER_KINDS.has(piece.kind) || piece.frameId === null) continue
+    if (!isListed(piece) || piece.frameId === null) continue
     const entry = frames.get(piece.frameId) ?? { name: '', rows: [], self: false }
     if (piece.id === piece.frameId) {
       entry.name = piece.name

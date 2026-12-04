@@ -156,8 +156,10 @@ export function createPageActions(ctx: EditorContext, drawing?: PageDrawing) {
   ): Promise<void> {
     const childIds = rootIds.flatMap((id) => ctx.graph.getChildren(id).map((node) => node.id))
     const graph = ctx.graph
+    // Forevector: true until the fonts are known not to have changed, as on a page shown before.
+    let fontsChanged = true
     try {
-      await prepareGraphFonts(ctx.graph, childIds, {
+      const prepared = await prepareGraphFonts(ctx.graph, childIds, {
         loadFont: ctx.loadFont,
         hide: true,
         signal: options.signal,
@@ -174,8 +176,10 @@ export function createPageActions(ctx: EditorContext, drawing?: PageDrawing) {
             return undefined
           })
       })
+      fontsChanged = prepared.changed
     } finally {
-      ctx.getRenderer()?.invalidateAllPictures()
+      // Forevector: pictures drawn with the fonts there are still hold when none came in.
+      if (fontsChanged) ctx.getRenderer()?.invalidateAllPictures()
     }
   }
 

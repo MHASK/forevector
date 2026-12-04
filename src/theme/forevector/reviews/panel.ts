@@ -1,11 +1,5 @@
 import { focusStyles } from '@open-pencil/theme'
 
-/** A 24px action: Aura's Button with its 12px icon 6 from the word, 12/12 at weight 500. */
-const action = [
-  'flex h-6 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border-0 px-2 text-xs leading-3 font-medium whitespace-nowrap select-none [&_svg]:size-3',
-  focusStyles.ring
-]
-
 /** The pill's halves: Aura's outline xs buttons, 24 tall on the input border, overlapping by 1. */
 const pillPart = [
   'flex h-6 cursor-pointer items-center border border-input-border bg-transparent text-xs text-gray-1 hover:bg-ghost-hover',
@@ -17,9 +11,12 @@ const pillPart = [
  * (design-review/panel2.py; Aura `workflow-patterns.css:76-123`, `details-panel.css:8-59`,
  * `pr-document.css`, `details-checks.css`, `interface.css:1000-1012`):
  *
- * - **Header** (`row`): 40 tall over the separator, 8 in, its parts 8 apart: the `#12 ↗` pill, the
- *   title at 12/500 (muted states in gray-2) filling the row, then one 24px action, primary on
- *   the strong fill or outlined as the Share button is.
+ * - **Header** (`row`): 40 tall over the separator, 8 in, its parts 8 apart: the `#12 ↗` pill and
+ *   the title at 12/500 (muted states in gray-2) filling the row. No action: each lives in its
+ *   home (`reviews/header.ts`).
+ * - **Footer** (`footer`): the review's actions pinned to the sidebar's foot, as the Reviews
+ *   tab's reply box sits at its own: padded 8 over a hairline, the 32px decision buttons 8 apart
+ *   (`reviews/editor.ts`, `askForChanges` and `approve`).
  * - **Tabs** (`tabCount`): a count 6 after its tab's label, in gray-2.
  * - **Checks** (`checks*`): padded 12 16 16, 8 apart; the title 13/18 semibold; the facts in a
  *   72px term column of 28px rows; the note at 12/1.55 in gray-2; "Status", then 32px rows, 10
@@ -51,10 +48,10 @@ export default {
     titleText: 'min-w-0 truncate text-xs font-medium text-gray-1',
     titleMuted: 'min-w-0 truncate text-xs font-medium text-gray-2',
     titleChevron: 'size-3 shrink-0 text-gray-2',
-    primary: [action, 'bg-button-strong text-on-button-strong'],
-    outline: [action, 'bg-control text-gray-1 shadow-(--fv-shadow-control)'],
     choice: 'justify-start gap-1.5',
     choiceNumber: 'text-gray-2',
+
+    footer: 'flex shrink-0 gap-2 border-t border-separator p-2',
 
     tabCount: 'ms-1.5 text-gray-2',
 

@@ -43,8 +43,6 @@
   "resolve": "Rozwiąż",
   "askAgain": "Poproś ponownie",
   "approve": "Zaakceptuj",
-  "merge": "Scal",
-  "mergeIntoMain": "Scal do main",
   "share": "Udostępnij",
   "requestReview": "Poproś o recenzję",
   "openReview": "Otwórz recenzję nr {number}",

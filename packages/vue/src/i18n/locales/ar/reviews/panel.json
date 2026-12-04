@@ -58,8 +58,6 @@
   "resolve": "حلّ",
   "askAgain": "اطلب مجددًا",
   "approve": "موافقة",
-  "merge": "دمج",
-  "mergeIntoMain": "دمج في main",
   "share": "مشاركة",
   "requestReview": "طلب مراجعة",
   "openReview": "فتح المراجعة #{number}",

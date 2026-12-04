@@ -17,8 +17,9 @@
  *   this device is not in it (`room-branches.ts`).
  *
  * Main is read from its open tab when there is one, else from where it lives: its file, its stored
- * copy, or a draft's recovery copy. A merge saves main where it lives and names a Cloud main's
- * version.
+ * copy, or a draft's recovery copy, which branching keeps and a branch's base puts back when a
+ * draft branched before it was ever edited has none (`draft-main.ts`). A merge saves main where it
+ * lives and names a Cloud main's version.
  */
 import { readFile as tauriRead } from '@tauri-apps/plugin-fs'
 import * as v from 'valibot'
@@ -35,6 +36,7 @@ import {
 import { generateRoomId } from '@/app/collab/awareness'
 import { joinRoom, shareDocument } from '@/app/collab/rooms'
 import { rememberFileIdentity } from '@/app/document/identity'
+import { recoverySessionId } from '@/app/document/recovery/session'
 import { getRecoveryStore } from '@/app/document/recovery/store'
 import type { EditorStore } from '@/app/editor/session'
 import { fileHandleOf, isFileHandleKey } from '@/app/forevector/file-handle-ids'
@@ -46,6 +48,7 @@ import { taskFileKey } from '@/app/forevector/work/tasks/view/target'
 import { useWorkStore } from '@/app/forevector/work/use'
 import { storageLocationOf } from '@/app/integrations/storage/location'
 import type { StorageLocation } from '@/app/integrations/storage/types'
+import { createCanvasId } from '@/app/storage/id'
 import { getLocalCanvasStore } from '@/app/storage/local-store'
 import {
   getTabForStore,
@@ -61,6 +64,7 @@ import { isTauri } from '@/app/tauri/env'
 
 import type { BranchDocuments, DocumentBytes, MainForMerge } from '../lifecycle'
 import { branchesOf } from '../model'
+import { snapshotStore } from '../snapshots'
 import type { Branch, BranchId, DocPlace } from '../types'
 import {
   branchOfDeviceCopyKey,
@@ -68,6 +72,7 @@ import {
   deviceCopyKey,
   deviceCopyKeeper
 } from './device-copies'
+import { draftMainCopy, draftRecoveryId, keepDraftMain, type DraftMainDeps } from './draft-main'
 import { withMainWrites } from './hold'
 import { holdRoom, markOwnRoom, peerRoomOf, withRoom } from './room-branches'
 import {
@@ -99,7 +104,6 @@ function placeOf(store: EditorStore): DocPlace | null {
 }
 
 const storedKeySchema = v.pipe(v.string(), v.parseJson(), v.tuple([v.string(), v.string()]))
-const RECOVERY_PREFIX = 'recovery:'
 
 /** A `storage:[provider,id]` key's provider and document id, or null for another key. */
 function storedKeyParts(fileKey: string): { providerId: string; documentId: string } | null {
@@ -113,9 +117,14 @@ function storedDocumentId(fileKey: string): string {
   return storedKeyParts(fileKey)?.documentId ?? fileKey
 }
 
-/** A draft's recovery copy id from its file key, `recovery:<id>`, or null for another key. */
-function draftRecoveryId(fileKey: string): string | null {
-  return fileKey.startsWith(RECOVERY_PREFIX) ? fileKey.slice(RECOVERY_PREFIX.length) : null
+/** Where a draft main's copy is read and kept on this device. */
+function draftDeps(): DraftMainDeps {
+  return {
+    recovery: getRecoveryStore(),
+    snapshots: snapshotStore(),
+    branches: () => branchesOf(useWorkStore().snapshot.value).values(),
+    sessionId: recoverySessionId
+  }
 }
 
 /**
@@ -176,6 +185,12 @@ function fileLabel(fileKey: string): string {
   return ''
 }
 
+/** A draft main's copy, put back from a branch's base when the draft has none (`draft-main.ts`). */
+function draftCopy(fileKey: string) {
+  const name = mainSourceOf(fileKey)?.name || fileLabel(fileKey) || 'Untitled'
+  return draftMainCopy(draftDeps(), fileKey, name)
+}
+
 /** Main's bytes from where it lives, with no tab open on it. */
 async function storedMainBytes(fileKey: string): Promise<DocumentBytes> {
   const source = mainSourceOf(fileKey)
@@ -193,9 +208,8 @@ async function storedMainBytes(fileKey: string): Promise<DocumentBytes> {
     return { bytes: new Uint8Array(await file.arrayBuffer()), name, kind: 'design' }
   }
   // A draft lives in its recovery copy.
-  const draft = draftRecoveryId(fileKey)
-  if (draft) {
-    const copy = await getRecoveryStore().read(draft)
+  if (draftRecoveryId(fileKey)) {
+    const copy = await draftCopy(fileKey)
     if (copy) return { bytes: copy.figBytes, name: copy.documentName, kind: 'design' }
     throw new Error('This draft is no longer on this device')
   }
@@ -209,12 +223,33 @@ async function storedMainBytes(fileKey: string): Promise<DocumentBytes> {
   throw new Error('Open the file first: this device holds no copy of it')
 }
 
+/**
+ * Gives a reused tab, an untouched draft's, a recovery id of its own, leaving the draft's copy
+ * where it is: a draft branched as it stood is that copy, main, which its branch compares with,
+ * merges into and opens again.
+ */
+async function releaseDraftCopy(store: EditorStore): Promise<void> {
+  const recovery = getRecoveryStore()
+  const id = store.getRecoveryId()
+  const [kept, cover] = await Promise.all([recovery.read(id), recovery.readCover(id)])
+  await store.adoptRecoverySnapshot(createCanvasId())
+  if (!kept) return
+  await recovery.write({
+    id,
+    sessionId: kept.sessionId,
+    documentName: kept.documentName,
+    figBytes: kept.figBytes,
+    cover
+  })
+}
+
 /** Opens a device copy in a tab that saves back to it. */
 async function openDeviceCopy(branch: Branch): Promise<EditorStore> {
   const copy = await deviceCopies().get(branch.id)
   if (!copy) throw new Error('This device does not hold the branch’s copy')
   const graph = await readFigBytes(copy.bytes, copy.name)
-  const { store } = reusableTabStore()
+  const { store, created } = reusableTabStore()
+  if (!created) await releaseDraftCopy(store)
   store.state.documentName = copy.name
   await showImportedGraph(store, graph, () => {
     keepAsDeviceCopy(store, branch.id)
@@ -317,6 +352,7 @@ async function openMainTab(fileKey: string): Promise<EditorStore> {
   // A draft opens from its recovery copy, which stays in Drafts while its branch is worked on.
   const draft = draftRecoveryId(fileKey)
   if (draft) {
+    if (!(await draftCopy(fileKey))) throw new Error('This draft is no longer on this device')
     await restoreRecoverySnapshot(draft)
     const restored = tabOfDraft(draft)
     if (!restored) throw new Error('The draft could not be opened')
@@ -344,6 +380,8 @@ export const appBranchDocuments: BranchDocuments = {
   },
 
   async createBranchDocument(branch, main) {
+    // A draft keeps main as it is here as its copy, which it has none of until it changed.
+    await keepDraftMain(draftDeps(), branch.fileKey, main)
     const mainTab = tabShowingMain(branch.fileKey)
     const stored = mainTab ? placeOf(mainTab) : null
     // A server that stores no team files takes no branch either: it stays a device copy.

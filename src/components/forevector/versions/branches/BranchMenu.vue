@@ -1,16 +1,5 @@
 <script setup lang="ts">
 import { compact } from 'es-toolkit'
-/**
- * Forevector: the file's branch menu in the file header, after Aura's branch switcher. The button
- * names the line the tab is on, main or a branch; the menu lists main and the file's open branches,
- * the person's own first, each with its task and stage, and switches the tab's view by opening
- * that line's document. "New branch…" names a task and starts its branch; the file's not-started
- * tasks can start theirs. On a branch: Review changes, Request review, Merge into main (once a
- * person approved its latest round) and Close branch. A branch shared in a room of its own says
- * so to whoever would join it; in a peer-to-peer room, the branches its members made are listed
- * too, each joined live, and in a branch's room its main row goes back to main's room. Once the branch in front was closed or merged, a quiet "Back to
- * main" sits beside the button; nothing moves the view until it is pressed.
- */
 import {
   DropdownMenuContent,
   DropdownMenuItem,
@@ -28,6 +17,8 @@ import { vTestId } from '@open-pencil/vue/testing'
 
 import { joinRoom } from '@/app/collab/rooms'
 import { useEditorStore } from '@/app/editor/active-store'
+import { branchActions, type BranchActionId } from '@/app/forevector/reviews/header'
+import { branchClashesRef } from '@/app/forevector/reviews/header-facts'
 import { branches } from '@/app/forevector/versions/app'
 import { quickTaskTitle } from '@/app/forevector/versions/app/auto'
 import { useBranchMenu } from '@/app/forevector/versions/app/menu'
@@ -49,7 +40,8 @@ import branchMenuTheme from '@/theme/forevector/versions/branch-menu'
 const store = useEditorStore()
 const work = useWorkStore()
 const t = useMessages('work/versions')
-const state = useBranchMenu(store, work)
+const clashes = branchClashesRef(store)
+const state = useBranchMenu(store, work, () => clashes.value)
 const ui = tv(branchMenuTheme)()
 const menuCls = useMenuUI({ content: ui.content() })
 const itemCls = menuItem({ justify: 'start' })
@@ -70,10 +62,18 @@ const blockNames = computed<Record<MergeBlock, string>>(() => ({
   'changes-requested': t.value.blockChangesRequested,
   conflicts: t.value.blockConflicts
 }))
-const mergeBlocked = computed(() => {
-  const first = state.value.blocks[0]
-  return first ? blockNames.value[first] : null
-})
+const actions = computed(() =>
+  branchActions({
+    open: working.value !== null,
+    canEdit: state.value.canEdit,
+    clashes: clashes.value,
+    blocks: state.value.blocks
+  })
+)
+const actionLabels = computed<Record<BranchActionId, string>>(() => ({
+  resolve: t.value.resolveConflicts,
+  'merge-into-main': t.value.mergeIntoMain
+}))
 
 /**
  * A chosen entry runs once the menu has closed and given focus back, as the file menu's do, so a
@@ -178,18 +178,6 @@ function requestReview(branch: Branch) {
   })
 }
 
-function merge(branch: Branch) {
-  choose(async () => {
-    const outcome = await branches.mergeBranch(branch.id)
-    if (outcome.merged) {
-      toast.info(t.value.merged({ branch: branch.name }))
-      return
-    }
-    const block = outcome.blocks[0]
-    toast.error(block ? blockNames.value[block] : t.value.mergeRefused)
-  })
-}
-
 function close(branch: Branch) {
   choose(async () => {
     await branches.closeTaskBranch(branch.id)
@@ -217,6 +205,19 @@ function backToMain() {
 </script>
 
 <template>
+  <!-- Forevector: the file's branch menu in the file header, after Aura's branch switcher. The
+       button names the line the tab is on, main or a branch; the menu lists main and the file's
+       open branches, the person's own first, each with its task and stage, and switches the tab's
+       view by opening that line's document. On an open branch, the branch's own actions come
+       first, as Figma's branch menu has them (reviews/header.ts, branchActions): Resolve
+       conflicts while it clashes with main, and Merge into main, disabled with the reason while
+       this person may not merge; each opens the Review screen, where the merge dialog is. Then
+       the branches; "New branch…" names a task and starts its branch, and the file's not-started
+       tasks can start theirs. On a branch: Review changes, Request review and Close branch. A
+       branch shared in a room of its own says so to whoever would join it; in a peer-to-peer
+       room, the branches its members made are listed too, each joined live, and in a branch's
+       room its main row goes back to main's room. Once the branch in front was closed or merged,
+       a quiet "Back to main" sits beside the button; nothing moves the view until it is pressed. -->
   <AppDropdownMenuRoot v-if="state.fileKey" :open="open" @update:open="onOpenChange">
     <DropdownMenuTrigger
       data-test-id="fv-branch-menu"
@@ -235,6 +236,26 @@ function backToMain() {
         @close-auto-focus="runChosen"
       >
         <MenuScrollArea>
+          <template v-if="working && actions.length">
+            <DropdownMenuItem
+              v-for="action in actions"
+              :key="action.id"
+              v-test-id="action.id === 'resolve' ? 'fv-branch-resolve' : 'fv-branch-merge'"
+              :class="actionCls"
+              :disabled="action.blocked !== null"
+              @select="review(working)"
+            >
+              <icon-lucide-git-compare-arrows v-if="action.id === 'resolve'" />
+              <icon-lucide-git-merge v-else />
+              <span :class="ui.actionMain()">
+                <span>{{ actionLabels[action.id] }}</span>
+                <span v-if="action.blocked" :class="ui.actionDetail()">
+                  {{ blockNames[action.blocked] }}
+                </span>
+              </span>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator :class="menuCls.separator" />
+          </template>
           <DropdownMenuLabel :class="menuCls.label">{{ t.branchesTitle }}</DropdownMenuLabel>
           <DropdownMenuItem data-test-id="fv-branch-main" :class="rowCls" @select="switchTo(null)">
             <icon-lucide-check v-if="!onBranch" data-current :class="ui.rowIcon()" />
@@ -242,7 +263,7 @@ function backToMain() {
             <span :class="ui.rowMain()">
               <span :class="ui.rowLine()">
                 <span :class="ui.rowName()">{{ MAIN_NAME }}</span>
-                <span v-if="!onBranch" :class="ui.rowCurrent()">{{ t.current }}</span>
+                <span v-if="!onBranch" class="sr-only">{{ t.current }}</span>
               </span>
               <span :class="ui.rowDetail()">
                 <span :class="ui.rowDetailText()">{{
@@ -263,7 +284,7 @@ function backToMain() {
             <span :class="ui.rowMain()">
               <span :class="ui.rowLine()">
                 <span :class="ui.rowName()">{{ row.branch.name }}</span>
-                <span v-if="row.current" :class="ui.rowCurrent()">{{ t.current }}</span>
+                <span v-if="row.current" class="sr-only">{{ t.current }}</span>
               </span>
               <span :class="ui.rowDetail()">
                 <WorkStageIcon :stage="row.stage" />
@@ -285,7 +306,7 @@ function backToMain() {
             <span :class="ui.rowMain()">
               <span :class="ui.rowLine()">
                 <span :class="ui.rowName()">{{ state.roomCurrent.name }}</span>
-                <span :class="ui.rowCurrent()">{{ t.current }}</span>
+                <span class="sr-only">{{ t.current }}</span>
               </span>
               <span :class="ui.rowDetail()">
                 <WorkStageIcon :stage="state.roomCurrent.stage" />
@@ -361,18 +382,6 @@ function backToMain() {
             >
               <icon-lucide-git-pull-request-arrow />
               <span class="flex-1">{{ t.requestReview }}</span>
-            </DropdownMenuItem>
-            <DropdownMenuItem
-              data-test-id="fv-branch-merge"
-              :class="actionCls"
-              :disabled="mergeBlocked !== null"
-              @select="merge(working)"
-            >
-              <icon-lucide-git-merge />
-              <span :class="ui.actionMain()">
-                <span>{{ t.mergeIntoMain }}</span>
-                <span v-if="mergeBlocked" :class="ui.actionDetail()">{{ mergeBlocked }}</span>
-              </span>
             </DropdownMenuItem>
             <DropdownMenuItem
               data-test-id="fv-branch-close"

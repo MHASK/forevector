@@ -207,6 +207,8 @@ export const READ_ONLY_ACTIONS: ReadonlySet<string> = new Set([
   'requestRender',
   'requestRepaint',
   'runLayoutForNode',
+  // Forevector: what it runs is checked as it runs.
+  'deferringLayout',
   'setCanvasKit',
   'setNavigationPhase',
   'setHostRestrictions',

@@ -391,6 +391,8 @@ export function render(
 
       p.beginPhase('render:scene')
       if (layer === 'scene' && !requiresUncachedSceneRender) {
+        // Forevector: the layers a drag moves, resizes, or rotates draw over the tiles meanwhile.
+        r.tiledScene.liftLayers(overlays.transforming ? selectedIds : null)
         // The scene layer is tiles, idle or moving; the whole-scene picture serves one canvas.
         const tiled = r.tiledScene.renderFrame(
           r,

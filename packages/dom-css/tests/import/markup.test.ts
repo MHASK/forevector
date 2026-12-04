@@ -58,4 +58,24 @@ describe('parseHTMLDocument', () => {
 
     expect(tags(div)).toEqual(['div', 'svg', 'clipPath', 'rect', 'linearGradient'])
   })
+
+  it("keeps the body's attributes, which a fragment parse drops, as the parser reads them", () => {
+    const document = parseHTMLDocument(
+      '<!doctype html><html><head></head><body class="theme-dark" data-mode=compact data-note="a &amp; b > c" hidden><p>Hi</p></body></html>'
+    )
+
+    expect(document.bodyAttributes).toEqual({
+      class: 'theme-dark',
+      'data-mode': 'compact',
+      'data-note': 'a & b > c',
+      hidden: ''
+    })
+    expect(
+      document.children.map((child) => (child.type === 'element' ? child.tagName : child.text))
+    ).toEqual(['p'])
+  })
+
+  it('gives a fragment without a body no body attributes', () => {
+    expect(parseHTMLDocument('<p>Hi</p>')).not.toHaveProperty('bodyAttributes')
+  })
 })

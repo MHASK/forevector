@@ -28,8 +28,49 @@ function graphState<T>(states: WeakMap<SceneGraph, T>, graph: SceneGraph, create
   return state
 }
 
+/**
+ * Forevector: what building one frame's flex tree reads again for every child and does not change:
+ * each frame's flow, whether it changed, and whether saved sizes fill a parent. Read afresh for
+ * every child, a frame of a few hundred layers took a quarter of a second to lay out.
+ */
+interface FlexBuildMemo {
+  flows: Map<string, SceneNode[]>
+  changed: Map<string, boolean>
+  fits: Map<string, boolean>
+}
+let flexBuildMemo: FlexBuildMemo | null = null
+
+/** Forevector: runs `build`, a flex tree's build, reading each frame's flow once. */
+export function duringFlexBuild<T>(build: () => T): T {
+  if (flexBuildMemo) return build()
+  flexBuildMemo = { flows: new Map(), changed: new Map(), fits: new Map() }
+  try {
+    return build()
+  } finally {
+    flexBuildMemo = null
+  }
+}
+
+/** Forevector: `compute` once per key while a flex tree is built, every time otherwise. */
+export function fitDuringFlexBuild(key: string, compute: () => boolean): boolean {
+  const fits = flexBuildMemo?.fits
+  if (!fits) return compute()
+  let value = fits.get(key)
+  if (value === undefined) {
+    value = compute()
+    fits.set(key, value)
+  }
+  return value
+}
+
 function flowOf(graph: SceneGraph, node: SceneNode): SceneNode[] {
-  return graph.getChildren(node.id).filter((child) => child.layoutPositioning !== 'ABSOLUTE')
+  const flows = flexBuildMemo?.flows
+  let flow = flows?.get(node.id)
+  if (!flow) {
+    flow = graph.getChildren(node.id).filter((child) => child.layoutPositioning !== 'ABSOLUTE')
+    flows?.set(node.id, flow)
+  }
+  return flow
 }
 
 /**
@@ -37,7 +78,16 @@ function flowOf(graph: SceneGraph, node: SceneNode): SceneNode[] {
  * comparing the layers in a frame's flow, in order, with those layout first saw. A layer that
  * ignores auto layout, or stops ignoring it, leaves or joins the flow.
  */
-function flowChanged(graph: SceneGraph, node: SceneNode, flow = flowOf(graph, node)): boolean {
+function flowChanged(graph: SceneGraph, node: SceneNode, flow?: SceneNode[]): boolean {
+  const memo = flexBuildMemo?.changed
+  const known = memo?.get(node.id)
+  if (known !== undefined) return known
+  const changed = flowChangedNow(graph, node, flow ?? flowOf(graph, node))
+  memo?.set(node.id, changed)
+  return changed
+}
+
+function flowChangedNow(graph: SceneGraph, node: SceneNode, flow: SceneNode[]): boolean {
   const seen = graphState(savedFlows, graph, () => new Map<string, string>())
   const ids = flow.map((child) => child.id).join(',')
   const saved = seen.get(node.id)

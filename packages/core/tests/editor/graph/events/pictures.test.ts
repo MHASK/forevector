@@ -107,7 +107,8 @@ describe('graph event picture invalidation integration', () => {
       ]
     })
 
-    expect(renderer.tiledScene.invalidateNode).toHaveBeenCalledWith(node.id, graph)
+    // Forevector: with the fields changed, so a container's own change keeps its contents'.
+    expect(renderer.tiledScene.invalidateNode).toHaveBeenCalledWith(node.id, graph, ['effects'])
   })
 
   test('reparenting invalidates the moved subtree root', () => {

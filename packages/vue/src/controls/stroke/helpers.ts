@@ -82,7 +82,8 @@ export function createStrokeGeometryActions(
 
   function runForSelection(label: string, action: (node: SceneNode) => void) {
     const selected = nodes.value
-    const run = () => selected.forEach(action)
+    // Forevector: the layers are laid out once, not around each in turn.
+    const run = () => editor.deferringLayout(() => selected.forEach(action))
     if (selected.length > 1) editor.undo.runBatch(label, run)
     else run()
   }
@@ -140,12 +141,15 @@ function alignOf(node: SceneNode): Stroke['align'] {
 
 /** Changes every node's stroke alignment, including the one a node without strokes keeps. */
 export function updateAlign(editor: Editor, nodes: readonly SceneNode[], align: Stroke['align']) {
-  editor.undo.runBatch('Change stroke align', () => {
-    for (const node of nodes) {
-      const strokes = node.strokes.map((stroke) => ({ ...stroke, align }))
-      editor.updateNodeWithUndo(node.id, { strokes, strokeAlign: align }, 'Change stroke align')
-    }
-  })
+  // Forevector: the layers are laid out once, not around each in turn.
+  editor.undo.runBatch('Change stroke align', () =>
+    editor.deferringLayout(() => {
+      for (const node of nodes) {
+        const strokes = node.strokes.map((stroke) => ({ ...stroke, align }))
+        editor.updateNodeWithUndo(node.id, { strokes, strokeAlign: align }, 'Change stroke align')
+      }
+    })
+  )
 }
 
 /** The alignment the nodes share, MIXED when they differ, as Figma's Position field shows. */
@@ -256,9 +260,11 @@ export function createStrokeSideActions(editor: Editor, sideMenuOpen: Ref<boolea
       CUSTOM: 'Custom stroke sides'
     }
     const label = labels[side] ?? `Stroke ${side.toLowerCase()} only`
-    editor.undo.runBatch(label, () => {
-      for (const node of nodes) editor.updateNodeWithUndo(node.id, sideChanges(side, node), label)
-    })
+    editor.undo.runBatch(label, () =>
+      editor.deferringLayout(() => {
+        for (const node of nodes) editor.updateNodeWithUndo(node.id, sideChanges(side, node), label)
+      })
+    )
     sideMenuOpen.value = false
   }
 
@@ -268,10 +274,12 @@ export function createStrokeSideActions(editor: Editor, sideMenuOpen: Ref<boolea
     nodes: readonly SceneNode[]
   ) {
     const key = borderKey(side)
-    editor.undo.runBatch('Change stroke weight', () => {
-      for (const node of nodes)
-        editor.updateNodeWithUndo(node.id, { [key]: value }, 'Change stroke weight')
-    })
+    editor.undo.runBatch('Change stroke weight', () =>
+      editor.deferringLayout(() => {
+        for (const node of nodes)
+          editor.updateNodeWithUndo(node.id, { [key]: value }, 'Change stroke weight')
+      })
+    )
   }
 
   return { selectSide, updateBorderWeight }

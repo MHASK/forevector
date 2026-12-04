@@ -7,6 +7,7 @@ import {
   isConstraintEligible,
   sharedConstraint
 } from '@open-pencil/scene-graph/constraints'
+import { FITTED_CONTAINER_TYPES } from '@open-pencil/scene-graph/node-defaults'
 
 import {
   toggleConstraintPin,
@@ -33,9 +34,21 @@ export function useConstraints() {
       (layer) => layer.id
     )
   })
-  const layerIds = computed(() => new Set(layers.value.map((layer) => layer.id)))
+  // Forevector: read from the graph, not from `layers`: the selection behind it is rebuilt after
+  // every edit, so reading it here cost a copy of the whole selection per edited layer, seconds
+  // for an edit to a large selection. A selected layer refreshes with the selection itself.
+  function inSelectedGroup(id: string): boolean {
+    let parentId = store.graph.getNode(id)?.parentId
+    while (parentId) {
+      const parent = store.graph.getNode(parentId)
+      if (!parent || !FITTED_CONTAINER_TYPES.has(parent.type)) return false
+      if (store.state.selectedIds.has(parentId)) return true
+      parentId = parent.parentId
+    }
+    return false
+  }
   useEditorEvent('node:updated', (id) => {
-    if (layerIds.value.has(id)) revision.value++
+    if (inSelectedGroup(id)) revision.value++
   })
   const horizontal = computed<ConstraintValue>(
     () => sharedConstraint(layers.value, 'horizontalConstraint') ?? MIXED
@@ -48,11 +61,13 @@ export function useConstraints() {
     if (!active.value) return
     const key = axis === 'horizontal' ? 'horizontalConstraint' : 'verticalConstraint'
     const targets = layers.value
-    const apply = () => {
-      for (const layer of targets) {
-        store.updateNodeWithUndo(layer.id, { [key]: value }, `Change ${axis} constraint`)
-      }
-    }
+    // Forevector: the layers are laid out once, not around each in turn.
+    const apply = () =>
+      store.deferringLayout(() => {
+        for (const layer of targets) {
+          store.updateNodeWithUndo(layer.id, { [key]: value }, `Change ${axis} constraint`)
+        }
+      })
     if (targets.length > 1) store.undo.runBatch(`Change ${axis} constraint`, apply)
     else apply()
   }

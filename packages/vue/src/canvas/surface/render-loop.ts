@@ -11,6 +11,8 @@ type RenderLoopOptions = {
 type EditorRenderScheduler = {
   schedule: (callback: () => void) => void
   cancel: (callback: () => void) => void
+  /** Forevector: runs `callback` at the next frame, before the frame draws. */
+  scheduleFirst: (callback: () => void) => void
 }
 
 const renderSchedulers = new WeakMap<Editor, EditorRenderScheduler>()
@@ -21,8 +23,14 @@ function getRenderScheduler(editor: Editor): EditorRenderScheduler {
 
   let frameId: number | null = null
   const callbacks = new Set<() => void>()
+  const firstCallbacks = new Set<() => void>()
 
   function flush() {
+    // Forevector: input held for the frame applies first, so the frame draws it; what it asks
+    // to draw joins this frame, as the frame is still scheduled meanwhile.
+    const first = [...firstCallbacks]
+    firstCallbacks.clear()
+    for (const callback of first) callback()
     frameId = null
     const pending = [...callbacks]
     callbacks.clear()
@@ -37,15 +45,33 @@ function getRenderScheduler(editor: Editor): EditorRenderScheduler {
     },
     cancel(callback: () => void) {
       callbacks.delete(callback)
-      if (callbacks.size === 0 && frameId !== null) {
+      firstCallbacks.delete(callback)
+      if (callbacks.size === 0 && firstCallbacks.size === 0 && frameId !== null) {
         cancelAnimationFrame(frameId)
         frameId = null
       }
+    },
+    scheduleFirst(callback: () => void) {
+      firstCallbacks.add(callback)
+      if (frameId !== null) return
+      frameId = requestAnimationFrame(flush)
     }
   }
 
   renderSchedulers.set(editor, scheduler)
   return scheduler
+}
+
+/**
+ * Forevector: runs `callback` at the editor's next frame, before its canvases draw, so input that
+ * waits for the frame is drawn by it. `cancelBeforeNextFrame` takes it back.
+ */
+export function runBeforeNextFrame(editor: Editor, callback: () => void): void {
+  getRenderScheduler(editor).scheduleFirst(callback)
+}
+
+export function cancelBeforeNextFrame(editor: Editor, callback: () => void): void {
+  getRenderScheduler(editor).cancel(callback)
 }
 
 function shouldScheduleForSelection(layer: CanvasRenderLayer | undefined) {

@@ -267,4 +267,30 @@ describe('selected-node preview projections', () => {
       fixture.dispose()
     }
   })
+
+  test('is one state for every control that reads it, kept until the last lets go', () => {
+    const fixture = setup()
+    const { editor, first } = fixture
+    const firstControl = effectScope()
+    const secondControl = effectScope()
+    try {
+      const a = firstControl.run(() => useSelectedNodeState(editor))
+      const b = secondControl.run(() => useSelectedNodeState(editor))
+      expect(a?.nodes).toBe(b?.nodes)
+      expect(a?.node.value).toBe(b?.node.value)
+      firstControl.stop()
+      editor.graph.updateNodePreview(first.id, { x: 80 })
+      // Previews show at the next frame, or at once without frames.
+      expect(b?.node.value?.x).toBe(80)
+      secondControl.stop()
+      editor.graph.updateNodePreview(first.id, { x: 90 })
+      expect(b?.node.value?.x).toBe(80)
+      const c = effectScope().run(() => useSelectedNodeState(editor))
+      expect(c?.nodes).not.toBe(b?.nodes)
+    } finally {
+      firstControl.stop()
+      secondControl.stop()
+      fixture.dispose()
+    }
+  })
 })

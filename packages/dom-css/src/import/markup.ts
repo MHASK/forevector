@@ -2,7 +2,7 @@ import { parseStyleAttribute } from '#dom-css/import/attributes/style'
 import { INLINE_TAGS } from '#dom-css/import/flow'
 import { joinAdjacentText } from '#dom-css/import/text/adjacent'
 import type { DesignDocument, DesignElement, DesignNode } from '#dom-css/types'
-import { html, parseFragment, type DefaultTreeAdapterTypes } from 'parse5'
+import { html, parse, parseFragment, type DefaultTreeAdapterTypes } from 'parse5'
 
 function attrsToRecord(attrs: DefaultTreeAdapterTypes.Element['attrs']): Record<string, string> {
   const result: Record<string, string> = {}
@@ -85,8 +85,32 @@ function childToDesignNode(
  */
 export function parseHTMLDocument(html: string): DesignDocument {
   const fragment = parseFragment(html)
+  // Forevector: a fragment parse drops <body>; keep its attributes for the engine's document.
+  const bodyAttributes = bodyAttributesOf(html)
   return {
     type: 'document',
-    children: childrenToDesignNodes(fragment.childNodes, false)
+    children: childrenToDesignNodes(fragment.childNodes, false),
+    ...(Object.keys(bodyAttributes).length > 0 ? { bodyAttributes } : {})
   }
+}
+
+function elementChild(
+  node: DefaultTreeAdapterTypes.ParentNode | undefined,
+  tagName: string
+): DefaultTreeAdapterTypes.Element | undefined {
+  return node?.childNodes.find(
+    (child): child is DefaultTreeAdapterTypes.Element =>
+      'tagName' in child && child.tagName === tagName
+  )
+}
+
+/**
+ * The `<body>` start tag's attributes, read by the parser from that tag alone, so values come
+ * decoded, as an element's do, and a quoted `>` stays in its value.
+ */
+function bodyAttributesOf(source: string): Record<string, string> {
+  const tag = /<body\b(?:[^>"']|"[^"]*"|'[^']*')*>/i.exec(source)
+  if (!tag) return {}
+  const body = elementChild(elementChild(parse(tag[0]), 'html'), 'body')
+  return body ? attrsToRecord(body.attrs) : {}
 }

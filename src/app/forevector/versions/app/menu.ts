@@ -2,14 +2,17 @@
  * Forevector: what the file header's branch menu shows for a tab (`BranchMenu.vue`): the line the
  * tab is on, main or a branch; the file's open branches, the person's own first, each with its
  * task and stage; the file's tasks that could start a branch; and why the branch in front cannot
- * merge yet, if it cannot. In a peer-to-peer room, also the branches the room lists that this
- * device does not hold, to join live, and the branch a branch's room is (`room-branches.ts`).
- * Whether the tab is in any room, where main is edited live by everyone there (`auto.ts`).
+ * merge yet, if it cannot, its clashes with main counted, and whether this person may edit it, for
+ * the actions at the menu's top (`branchActions` in `reviews/header.ts`). In a peer-to-peer room,
+ * also the branches the room lists that this device does not hold, to join live, and the branch a
+ * branch's room is (`room-branches.ts`). Whether the tab is in any room, where main is edited live
+ * by everyone there (`auto.ts`).
  */
 import { computed, type ComputedRef } from 'vue'
 
 import { roomForStore } from '@/app/collab/rooms'
 import type { EditorStore } from '@/app/editor/session'
+import { agentRole } from '@/app/forevector/teammates/role'
 import { STATUS_STAGE } from '@/app/forevector/work/model'
 import type { FileKey, Stage, Task, WorkStore } from '@/app/forevector/work/types'
 
@@ -34,8 +37,10 @@ export interface BranchMenuState {
   readonly rows: readonly BranchRow[]
   /** The file's tasks with no open branch and not ended, which Start would branch. */
   readonly startable: readonly Task[]
-  /** Why the branch in front cannot be merged by this person now. */
+  /** Why the branch in front cannot be merged by this person now, its clashes with main counted. */
   readonly blocks: readonly MergeBlock[]
+  /** Whether this person may edit the tab's document, so resolve and merge. */
+  readonly canEdit: boolean
   /** Open branches main's room lists that this device does not hold, each joined live. */
   readonly roomRows: readonly RoomBranch[]
   /** The branch the tab's room is, when the tab joined a branch's room this device does not hold. */
@@ -55,7 +60,12 @@ function startableTasks(work: WorkStore, fileKey: FileKey): Task[] {
     .toSorted((a, b) => b.createdAt - a.createdAt)
 }
 
-export function useBranchMenu(store: EditorStore, work: WorkStore): ComputedRef<BranchMenuState> {
+/** The branch menu's state for `store`; `clashes` is how many layers its branch clashes on. */
+export function useBranchMenu(
+  store: EditorStore,
+  work: WorkStore,
+  clashes: () => number = () => 0
+): ComputedRef<BranchMenuState> {
   return computed(() => {
     // The tab's identity is read from its source, which the name changes with.
     void store.state.documentName
@@ -70,6 +80,7 @@ export function useBranchMenu(store: EditorStore, work: WorkStore): ComputedRef<
         rows: [],
         startable: [],
         blocks: [],
+        canEdit: agentRole(store) === 'edit',
         roomRows: [],
         roomCurrent: null,
         shared: roomForStore(store) !== undefined
@@ -105,7 +116,8 @@ export function useBranchMenu(store: EditorStore, work: WorkStore): ComputedRef<
       current,
       rows,
       startable: roomCurrent ? [] : startableTasks(work, fileKey),
-      blocks: current ? mergeBlocks(current, { kind: 'person' }, 0, me) : [],
+      blocks: current ? mergeBlocks(current, { kind: 'person' }, clashes(), me) : [],
+      canEdit: agentRole(store) === 'edit',
       roomRows,
       roomCurrent,
       shared: roomForStore(store) !== undefined

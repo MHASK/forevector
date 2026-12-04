@@ -169,7 +169,10 @@ export function commitSelectionResize(dragState: DragResizeSelection, editor: Ed
   const d = toRaw(dragState)
   editor.undo.runBatch('Resize', () => {
     // Each commit records a layer's new box and any angle or flip it took, in this one step.
-    for (const { drag } of d.members) commitResizePreview(drag, editor, { fitGroups: false })
+    // Forevector: laid out once at the end, not around each member and each layer it placed.
+    editor.deferringLayout(() => {
+      for (const { drag } of d.members) commitResizePreview(drag, editor, { fitGroups: false })
+    })
     const parentIds = compact(
       d.members.map(({ drag }) => editor.graph.getNode(drag.nodeId)?.parentId)
     )

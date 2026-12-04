@@ -33,6 +33,18 @@ function metadataChecksum(metadata: Record<string, string> | undefined): string 
   return metadata?.[CHECKSUM_METADATA_KEY] ?? metadata?.[LEGACY_CHECKSUM_METADATA_KEY]
 }
 
+/**
+ * Forevector: the object's whole SHA-256 as S3 verified it, if S3 has one. A multipart object has
+ * none: S3 keeps only a checksum of its parts' checksums (`<digest>-<parts>`, `COMPOSITE`), and
+ * nothing when its parts went up without one, as the editor's presigned parts do. Its checksum is
+ * then the one its metadata records, which the server set when it began the upload.
+ */
+function wholeObjectSHA256(object: { ChecksumSHA256?: string; ChecksumType?: string }) {
+  const checksum = object.ChecksumSHA256
+  if (!checksum || object.ChecksumType === 'COMPOSITE' || /-\d+$/.test(checksum)) return undefined
+  return checksum
+}
+
 type S3ErrorMetadata = {
   $metadata?: {
     httpStatusCode?: number
@@ -252,12 +264,15 @@ export function createS3ObjectStore(config: CloudServerConfig): ObjectStore {
     async head(key) {
       try {
         const object = await headObject(key)
-        const checksum = nativeSHA256 ? object.ChecksumSHA256 : metadataChecksum(object.Metadata)
+        // Forevector: a multipart upload (past `MULTIPART_THRESHOLD`) has no whole SHA-256 in S3,
+        // so native mode reads its metadata's, and says so, rather than finding none.
+        const native = nativeSHA256 ? wholeObjectSHA256(object) : undefined
+        const checksum = native ?? metadataChecksum(object.Metadata)
         if (object.ContentLength == null || !checksum || !object.ContentType) return null
         return {
           byteSize: object.ContentLength,
           checksum,
-          checksumVerification: nativeSHA256 ? 'native' : 'metadata',
+          checksumVerification: native ? 'native' : 'metadata',
           contentType: object.ContentType
         }
       } catch (error) {

@@ -110,7 +110,8 @@ function invalidateRenderersForChange(
     if (Object.keys(changes).some((key) => TILED_CHUNK_TOPOLOGY_KEYS.has(key as keyof SceneNode))) {
       renderer.tiledScene.invalidateStructure(id, graph.getNode(id)?.parentId ?? null)
     } else {
-      renderer.tiledScene.invalidateNode(id, graph)
+      // Forevector: the fields changed, so a container's own change keeps its contents' pictures.
+      renderer.tiledScene.invalidateNode(id, graph, Object.keys(changes))
     }
   }
 }

@@ -281,14 +281,17 @@ function landingsOf(d: DragMove, editor: Editor): Landings {
 }
 
 function applyFinalPositions(d: DragMove, editor: Editor, landings: Landings) {
-  for (const [id, orig] of d.originals) {
-    // A refused landing, or an axis the policy leaves out, stays where it was.
-    const landing = landings.get(id)
-    const position = { x: landing?.x ?? orig.x, y: landing?.y ?? orig.y }
-    // Laying out now would snap the layer back into its slot before it leaves the frame.
-    if (isLeavingAutoLayout(d, id, editor)) editor.graph.updateNode(id, position)
-    else editor.updateNode(id, position)
-  }
+  // Forevector: the moved layers are laid out once, not around each one in turn.
+  editor.deferringLayout(() => {
+    for (const [id, orig] of d.originals) {
+      // A refused landing, or an axis the policy leaves out, stays where it was.
+      const landing = landings.get(id)
+      const position = { x: landing?.x ?? orig.x, y: landing?.y ?? orig.y }
+      // Laying out now would snap the layer back into its slot before it leaves the frame.
+      if (isLeavingAutoLayout(d, id, editor)) editor.graph.updateNode(id, position)
+      else editor.updateNode(id, position)
+    }
+  })
 }
 
 /** Closes the gaps moved layers leave in auto layout frames. */

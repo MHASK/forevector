@@ -1,8 +1,8 @@
 /**
  * Forevector: the right panel's review state for the tab in front (user, 2026-12-04: "Reviews"):
  * the header's decision on its facts (`header.ts`, `header-facts.ts`), the Checks tab's rows, the
- * review the title picked, and what each action does. The header and the Changes, Reviews and
- * Checks tabs read the one instance the panel makes.
+ * review the title picked, and what each action does. The header, the Changes, Reviews and
+ * Checks tabs, and the footer under them read the one instance the panel makes.
  */
 import { computed, type ComputedRef, type ShallowRef } from 'vue'
 import type { Router } from 'vue-router'
@@ -23,6 +23,7 @@ import {
   panelHeader,
   pickedReview,
   type CheckRow,
+  type FooterActionId,
   type HeaderActionId,
   type HeaderFacts,
   type HeaderReview,
@@ -45,7 +46,7 @@ export interface PanelReview {
   /** The branch the tab shows, if it shows one. */
   readonly branch: ComputedRef<Branch | null>
   pick(threadId: string): void
-  act(action: HeaderActionId): void
+  act(action: HeaderActionId | FooterActionId): void
   seeChanges(): void
   /** Goes to Home › Reviews. */
   openInHome(router: Router): void
@@ -76,12 +77,13 @@ export function usePanelReview(store: () => EditorStore): PanelReview {
     return tab.graph.getChildren(tab.state.currentPageId).map((node) => node.id)
   }
 
-  function act(action: HeaderActionId) {
+  function act(action: HeaderActionId | FooterActionId) {
     const tab = store()
     const threadId = review.value?.threadId
     if (action === 'share') askShare()
     else if (action === 'request-review') openReviewRequest(tab, framesToAsk(tab))
     else if (action === 'approve' && threadId) decide(tab, threadId, 'approved')
+    else if (action === 'ask-for-changes' && threadId) decide(tab, threadId, 'changes')
     else if (action === 'ask-again' && threadId) askAgain(tab, threadId)
     else if (branch.value) openReview(branch.value.id)
   }

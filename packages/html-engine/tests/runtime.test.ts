@@ -405,6 +405,28 @@ describe('the HTML engine runtime', () => {
     expect(families.toSorted()).toEqual(['Brand', 'Brand Alias'])
   })
 
+  test("keeps the body's attributes, so selectors on the body still match", async () => {
+    const document = await styled(
+      `<!doctype html><html><head><style>
+        body.theme-dark p { color: #cc0000 }
+        body[data-mode="compact"] p { width: 120px }
+        body[data-note='say "hi" & go'] p { height: 30px }
+      </style></head>
+      <body class="theme-dark" data-mode="compact" data-note="say &quot;hi&quot; &amp; go"><p id="p">Words</p></body></html>`
+    )
+
+    expect(document.bodyAttributes).toEqual({
+      class: 'theme-dark',
+      'data-mode': 'compact',
+      'data-note': 'say "hi" & go'
+    })
+    expect(elementById(document, 'p').computedStyle).toMatchObject({
+      color: 'rgb(204, 0, 0)',
+      width: '120px',
+      height: '30px'
+    })
+  })
+
   test('leaves layout out unless asked', async () => {
     const document = await htmlToDesignDocument('<div id="box"></div>', {
       runtime: createHTMLEngineRuntime()

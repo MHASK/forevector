@@ -2,19 +2,20 @@
  * Forevector: what the editor shows of a review (user, 2026-12-04: "Reviews"), worked out apart
  * from the components that show it: the frames a selection asks about, where the canvas menu puts
  * Request review…, a review thread as its messages and steps in order, where a review stands for
- * one person in the comments list, the colour each face is drawn in, and whom the request popover
- * offers as someone types.
+ * one person in the comments list, which reviews the panel's Reviews tab lists, the colour each
+ * face is drawn in, and whom the request popover offers as someone types.
  */
 import type {
   CommentImage,
   CommentReply,
+  CommentReview,
   CommentReviewer,
   CommentReviewEvent,
   CommentThread,
   SceneGraph,
   SceneNode
 } from '@open-pencil/scene-graph'
-import type { ReviewState } from '@open-pencil/scene-graph/comments'
+import { isReviewThread, type ReviewState } from '@open-pencil/scene-graph/comments'
 import type { Color } from '@open-pencil/scene-graph/primitives'
 import type { MenuEntry } from '@open-pencil/vue/editor/menu-model'
 
@@ -175,6 +176,22 @@ export function reviewListStatus(state: ReviewState, me: string | null): ReviewL
   if (mine?.status === 'waiting') return { kind: 'waitingForYou' }
   if (state.reviewers.some((reviewer) => reviewer.status === 'changes')) return { kind: 'changes' }
   return { kind: 'approved', approved: state.approved, total: state.total }
+}
+
+/** A comment thread that is a review. */
+export type ReviewThread = CommentThread & { review: CommentReview }
+
+/**
+ * The reviews the right panel's Reviews tab lists for a page, by number: every review on it,
+ * open, approved or closed (an approval closes its thread too), never a deleted one. The tab's
+ * count is the same list's length (`header.ts`, `listed`), so the two agree.
+ */
+export function pageReviews(threads: readonly CommentThread[], pageId: string): ReviewThread[] {
+  return threads
+    .filter(
+      (thread): thread is ReviewThread => isReviewThread(thread) && thread.review.pageId === pageId
+    )
+    .toSorted((a, b) => a.review.number - b.review.number)
 }
 
 /** A name with the colour it was last seen in, as threads and the room keep them. */

@@ -4,7 +4,7 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/open-pencil/open-pencil.git",
+    "url": "git+https://github.com/MHASK/forevector.git",
     "directory": "packages/fig"
   },
   "funding": "https://ko-fi.com/dannote",

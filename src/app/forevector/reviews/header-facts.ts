@@ -1,20 +1,17 @@
 /**
  * Forevector: the facts the right panel's header decides on (`header.ts`), read from the tab in
- * front: its room, its branch, the people and agents in it, and the reviews on its page. Layer
- * counts read the reviews' kept frames against the document, so they follow edits a moment later
- * rather than on every keystroke; a branch's clashes with main come from the versions engine's
- * comparison, read in the background.
+ * front: its room, its branch and where its review round stands, the people and agents in it, and
+ * the reviews on its page. Layer counts read the reviews' kept frames against the document, so
+ * they follow edits a moment later rather than on every keystroke. A branch's layers changed and
+ * its clashes with main come from the versions engine's comparison, the one its Changes tab lists,
+ * read in the background; the clashes are kept per document for the branch menu too
+ * (`branchClashesRef`), which offers Resolve conflicts and holds Merge into main back on them.
  */
 import { watchDebounced } from '@vueuse/core'
 import { computed, onScopeDispose, shallowRef, watch, type ComputedRef, type ShallowRef } from 'vue'
 
 import type { CommentReview, CommentThread } from '@open-pencil/scene-graph'
-import {
-  approvalIsCurrent,
-  isReviewThread,
-  openedIsCurrent,
-  reviewState
-} from '@open-pencil/scene-graph/comments'
+import { approvalIsCurrent, openedIsCurrent, reviewState } from '@open-pencil/scene-graph/comments'
 
 import { isCloudBinding } from '@/app/cloud/integration'
 import { roomForStore } from '@/app/collab/rooms'
@@ -29,14 +26,17 @@ import { branches } from '@/app/forevector/versions/app'
 import { branchShownIn } from '@/app/forevector/versions/app/tabs'
 import { branchesOf, mergeBlocks } from '@/app/forevector/versions/model'
 import { conflictPieces } from '@/app/forevector/versions/review/notes'
-import type { Branch } from '@/app/forevector/versions/types'
+import { personName, useSpaceMembers } from '@/app/forevector/versions/review/people'
+import type { Branch, Review } from '@/app/forevector/versions/types'
 import { useWorkStore } from '@/app/forevector/work/use'
 import { presenceOf } from '@/app/presence/registry'
 
 import { isMine, myReviewerIn } from './actions'
 import { changedLayers } from './baseline'
-import type { HeaderBranch, HeaderFacts, HeaderReview } from './header'
+import { changedLayerCount } from './changes'
+import { headerRound, type HeaderBranch, type HeaderFacts, type HeaderReview } from './header'
 import { canReview, myName, reviewerLabel } from './people'
+import { pageReviews } from './view'
 
 /** How long edits settle before the counts are read again. */
 const COUNT_SETTLE_MS = 300
@@ -54,6 +54,22 @@ export function pickedReviewRef(store: Pick<EditorStore, 'state'>): ShallowRef<s
     pickedByDocument.set(store.state, picked)
   }
   return picked
+}
+
+/** Layers the branch a document shows clashes with main on, per document, as last compared. */
+const clashesByDocument = new WeakMap<object, ShallowRef<number>>()
+
+/**
+ * How many layers the branch `store`'s document shows clashes with main on: the header's facts
+ * compare and write it, the branch menu reads it.
+ */
+export function branchClashesRef(store: Pick<EditorStore, 'state'>): ShallowRef<number> {
+  let clashes = clashesByDocument.get(store.state)
+  if (!clashes) {
+    clashes = shallowRef(0)
+    clashesByDocument.set(store.state, clashes)
+  }
+  return clashes
 }
 
 /** Layers of a review's frames changed since it started: from its round's start, else approval. */
@@ -127,14 +143,20 @@ function framesSinceApproval(
   return [...frames].filter((id) => store.graph.getNode(id) !== undefined)
 }
 
-function branchFacts(branch: Branch, clashes: number): HeaderBranch {
+function branchFacts(
+  branch: Branch,
+  clashes: number,
+  layers: number | null,
+  nameOf: (review: Review) => string
+): HeaderBranch {
   const churn = branch.churn
-  const edits = churn ? churn.added + churn.removed : 0
+  const viewer = useWorkStore().actor.user
   return {
-    edits: edits || (branch.edited ? 1 : 0),
-    rounds: branch.rounds.length,
+    edited: Boolean(branch.edited) || (churn ? churn.added + churn.removed > 0 : false),
+    edits: layers,
+    round: headerRound(branch, viewer, nameOf),
     clashes,
-    canMerge: mergeBlocks(branch, { kind: 'person' }, 0, useWorkStore().actor.user).length === 0
+    canMerge: mergeBlocks(branch, { kind: 'person' }, 0, viewer).length === 0
   }
 }
 
@@ -162,23 +184,30 @@ export interface PanelHeaderFacts {
 export function usePanelHeaderFacts(store: () => EditorStore): PanelHeaderFacts {
   const work = useWorkStore()
   const comments = useComments()
-  const clashes = shallowRef(0)
+  const clashes = computed(() => branchClashesRef(store()))
+  const layers = shallowRef<number | null>(null)
   const changedFrames = shallowRef<readonly string[]>([])
 
   const branch = computed(() => {
     const id = branchShownIn(store())
     return id ? (branchesOf(work.snapshot.value).get(id) ?? null) : null
   })
+  const members = useSpaceMembers(
+    computed(() => (branch.value ? work.snapshot.value.spaces.get(branch.value.space) : null))
+  )
+  const nameOf = (review: Review) =>
+    personName(review.by, review.author, {
+      me: work.actor.user,
+      you: myName(store()),
+      members: members.value
+    })
 
   function read(): HeaderFacts {
     const tab = store()
     const room = roomForStore(tab)
     const binding = tab.getStorageBinding()
     const pageId = tab.state.currentPageId
-    const reviews = comments.threads.value.filter(
-      (thread): thread is CommentThread & { review: CommentReview } =>
-        isReviewThread(thread) && thread.review.pageId === pageId
-    )
+    const reviews = pageReviews(comments.threads.value, pageId)
     const onBranch = branch.value?.state === 'open' ? branch.value : null
     const open = reviews.flatMap((thread) => {
       const phase = reviewState(thread)?.phase
@@ -194,12 +223,12 @@ export function usePanelHeaderFacts(store: () => EditorStore): PanelHeaderFacts 
     return {
       known: room ? room.hasDocument.value : true,
       working: workingAgent(tab),
-      branch: onBranch ? branchFacts(onBranch, clashes.value) : null,
+      branch: onBranch ? branchFacts(onBranch, clashes.value.value, layers.value, nameOf) : null,
       shared: room !== undefined || isCloudBinding(binding) || isGitBinding(binding),
       canReview: canReview(tab),
       canEdit: role === 'edit',
       reviews: open,
-      everReviewed: reviews.length > 0,
+      listed: reviews.length,
       picked: pickedReviewRef(tab).value,
       sinceApproval: frames.length
     }
@@ -223,7 +252,9 @@ export function usePanelHeaderFacts(store: () => EditorStore): PanelHeaderFacts 
       presence.agents.value,
       presence.peers.value,
       pickedReviewRef(tab).value,
-      clashes.value,
+      clashes.value.value,
+      layers.value,
+      members.value,
       myName(tab)
     ]
   }, refresh)
@@ -231,6 +262,13 @@ export function usePanelHeaderFacts(store: () => EditorStore): PanelHeaderFacts 
     debounce: COUNT_SETTLE_MS,
     maxWait: COUNT_SETTLE_MS * 4
   })
+
+  watch(
+    () => branch.value?.id,
+    () => {
+      layers.value = null
+    }
+  )
 
   let comparing = 0
   watchDebounced(
@@ -242,16 +280,23 @@ export function usePanelHeaderFacts(store: () => EditorStore): PanelHeaderFacts 
     },
     async (key) => {
       const shown = branch.value
+      const kept = clashes.value
       const ticket = ++comparing
       if (!key || !shown) {
-        clashes.value = 0
+        kept.value = 0
+        layers.value = null
         return
       }
       const counted = await branches
         .compareBranch(shown.id)
-        .then((comparison) => conflictPieces(comparison.changes).length)
-        .catch(() => 0)
-      if (ticket === comparing) clashes.value = counted
+        .then((comparison) => ({
+          clashes: conflictPieces(comparison.changes).length,
+          layers: changedLayerCount(comparison.changes.pieces)
+        }))
+        .catch(() => ({ clashes: 0, layers: null }))
+      if (ticket !== comparing) return
+      kept.value = counted.clashes
+      layers.value = counted.layers
     },
     { debounce: CLASH_SETTLE_MS, immediate: true }
   )

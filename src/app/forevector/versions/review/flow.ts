@@ -60,7 +60,7 @@ export function reviewerKey(review: Pick<Review, 'by' | 'author'>): string {
 }
 
 /** The newest approval or change request each reviewer gave on `round`. */
-function newestVerdicts(reviews: readonly Review[], round: number): Review[] {
+export function newestVerdicts(reviews: readonly Review[], round: number): Review[] {
   const newest = new Map<string, Review>()
   for (const review of reviews) {
     if (review.verdict === 'comment' || review.round !== round) continue

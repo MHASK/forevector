@@ -239,7 +239,7 @@ export function useOnboardingTeam(): OnboardingTeam {
 }
 
 export const cloudInvitationOpen = ref(false)
-export async function acceptCloudInvitation(): Promise<void> {}
+export const acceptCloudInvitation = (): Promise<void> => Promise.resolve()
 export const dismissCloudInvitation = noop
 
 // Forevector: without Cloud, no layer has a team server's link, Share, or sync state.

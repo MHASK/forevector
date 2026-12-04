@@ -33,8 +33,6 @@
   "resolve": "解决",
   "askAgain": "再次请求",
   "approve": "批准",
-  "merge": "合并",
-  "mergeIntoMain": "合并到主线",
   "share": "共享",
   "requestReview": "请求评审",
   "openReview": "打开评审 #{number}",

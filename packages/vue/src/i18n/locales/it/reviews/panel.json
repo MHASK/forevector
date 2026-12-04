@@ -38,8 +38,6 @@
   "resolve": "Risolvi",
   "askAgain": "Chiedi di nuovo",
   "approve": "Approva",
-  "merge": "Unisci",
-  "mergeIntoMain": "Unisci in main",
   "share": "Condividi",
   "requestReview": "Richiedi revisione",
   "openReview": "Apri la revisione n. {number}",

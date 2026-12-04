@@ -38,8 +38,6 @@
   "resolve": "Résoudre",
   "askAgain": "Redemander",
   "approve": "Approuver",
-  "merge": "Fusionner",
-  "mergeIntoMain": "Fusionner dans main",
   "share": "Partager",
   "requestReview": "Demander une revue",
   "openReview": "Ouvrir la revue n° {number}",

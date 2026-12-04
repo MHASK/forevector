@@ -59,6 +59,39 @@ function undoneFields(changes: Partial<SceneNode>): (keyof SceneNode)[] {
     : keys
 }
 
+/**
+ * Forevector: fields layout never reads: how a layer paints, and its name. Changing a fill on a
+ * thousand selected layers laid out around each of them.
+ */
+const PAINT_ONLY_FIELDS: ReadonlySet<string> = new Set([
+  'name',
+  'locked',
+  'fills',
+  'opacity',
+  'blendMode',
+  'effects',
+  'isMask',
+  'maskType',
+  'clipsContent',
+  'cornerRadius',
+  'topLeftRadius',
+  'topRightRadius',
+  'bottomLeftRadius',
+  'bottomRightRadius',
+  'independentCorners',
+  'cornerSmoothing',
+  'strokeCap',
+  'strokeJoin',
+  'strokeMiterLimit',
+  'dashPattern',
+  'exportSettings'
+])
+
+function changesOnlyPaint(changes: Partial<SceneNode>): boolean {
+  const keys = Object.keys(changes)
+  return keys.length > 0 && keys.every((key) => PAINT_ONLY_FIELDS.has(key))
+}
+
 function changesMoreThanModes(changes: Partial<SceneNode>): boolean {
   return Object.keys(changes).some((key) => key !== 'variableModes')
 }
@@ -75,7 +108,8 @@ export function createNodeActions(ctx: EditorContext) {
     if (changes.variableModes) reconcileVariableLayouts(ctx.graph, { subtrees: [id] })
     if (changes.visible !== undefined) refitGroupsAroundLayers(ctx, [id])
     if (changes.booleanOperation !== undefined) refitContainers(ctx, [id])
-    if (changesMoreThanModes(changes)) {
+    // Forevector: paint, such as a fill or a corner radius, moves and sizes nothing.
+    if (changesMoreThanModes(changes) && !changesOnlyPaint(changes)) {
       ctx.runLayoutForNode(id)
     }
   }

@@ -262,6 +262,10 @@ export const cloudDeploymentConfigSchema = v.strictObject({
       relay_url: v.optional(urlSchema),
       maximum_message_bytes: v.optional(positiveIntegerSchema),
       maximum_connections_per_room: v.optional(positiveIntegerSchema),
+      // Forevector: the most one room's document may hold, and whether rooms' joins,
+      // departures, and traffic are logged as counts (on unless set to false).
+      maximum_room_bytes: v.optional(positiveIntegerSchema),
+      activity_logs: v.optional(v.boolean(), true),
       // Forevector: peer-to-peer rooms meet through this server and relay through its TURN.
       peer_to_peer: v.optional(peerToPeerSchema)
     }),

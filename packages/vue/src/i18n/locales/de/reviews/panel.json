@@ -38,8 +38,6 @@
   "resolve": "Auflösen",
   "askAgain": "Erneut anfragen",
   "approve": "Freigeben",
-  "merge": "Zusammenführen",
-  "mergeIntoMain": "In main zusammenführen",
   "share": "Teilen",
   "requestReview": "Überprüfung anfragen",
   "openReview": "Überprüfung #{number} öffnen",

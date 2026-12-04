@@ -17,6 +17,7 @@ import {
   type CanvasDragMoveContext
 } from '#vue/canvas/pointer/drag'
 import { createCanvasPointer } from '#vue/canvas/pointer/use'
+import { cancelBeforeNextFrame, runBeforeNextFrame } from '#vue/canvas/surface/render-loop'
 import { createTextEditInput } from '#vue/canvas/text-edit/input'
 import { hoverCanvasTool, pressCanvasTool } from '#vue/canvas/tools/input'
 import type { CanvasToolContext, CanvasToolPointer } from '#vue/canvas/tools/registry'
@@ -24,6 +25,7 @@ import { createCanvasTransformInput } from '#vue/canvas/transform/input'
 import { finishMarquee } from '#vue/canvas/transform/marquee'
 import { commitRotationDrag } from '#vue/canvas/transform/rotation'
 import { handleNodeEditPointerUp, updateNodeEditHover } from '#vue/canvas/vector-input/input'
+import { drawPanelsAfterNextFrame } from '#vue/lifecycle/retention/canvas-first'
 import { resolveAutoLayoutHover } from '#vue/shared/input/auto-layout/hover'
 import { createClickCounter } from '#vue/shared/input/click-count'
 import { refreshConnectorDrag } from '#vue/shared/input/connector/draw'
@@ -256,6 +258,8 @@ export function useCanvasInput(
   function onMouseDown(e: MouseEvent) {
     onActivate?.()
     if (!isEnabled()) return
+    // Forevector: the canvas shows the press before the panels draw for it.
+    drawPanelsAfterNextFrame()
     // A canvas that only pans, as a preview's does, leaves its controls to the islands above it.
     const panOnly = profile().pointer === 'pan'
     if (panOnly && e.button === 0 && editor.state.activeTool !== 'HAND') {
@@ -319,10 +323,34 @@ export function useCanvasInput(
       }
     }
 
-    if (drag.value) moveCanvasDrag(drag.value, e, () => getCoords(e), dragMoveContext)
+    if (!drag.value) return
+    // Forevector: a drag that moves, resizes, or rotates layers follows the pointer once a frame,
+    // to where it is when the frame starts: the pointer reports more often than frames draw, and
+    // each report moved every layer in the selection and all inside them.
+    if (TRANSFORMING_DRAGS.has(drag.value.type)) {
+      const queued = pendingDragMove !== null
+      pendingDragMove = e
+      if (!queued) runBeforeNextFrame(editor, applyPendingDragMove)
+      return
+    }
+    moveCanvasDrag(drag.value, e, () => getCoords(e), dragMoveContext)
+  }
+
+  /** Forevector: the latest pointer report of a transforming drag, until the frame applies it. */
+  let pendingDragMove: MouseEvent | null = null
+
+  function applyPendingDragMove() {
+    const e = pendingDragMove
+    pendingDragMove = null
+    if (e && drag.value) moveCanvasDrag(drag.value, e, () => getCoords(e), dragMoveContext)
   }
 
   function onMouseUp() {
+    // Forevector: the gesture ends where the pointer last was.
+    if (pendingDragMove) {
+      cancelBeforeNextFrame(editor, applyPendingDragMove)
+      applyPendingDragMove()
+    }
     if (!drag.value) return
     const d = drag.value
 
@@ -360,6 +388,8 @@ export function useCanvasInput(
   }
 
   function cancelPointerInteraction() {
+    pendingDragMove = null
+    cancelBeforeNextFrame(editor, applyPendingDragMove)
     const d = drag.value
     // Cleared first: ending a preview fires events whose listeners cancel again.
     drag.value = null

@@ -683,7 +683,7 @@
     },
     "packages/mcp": {
       "name": "@open-pencil/mcp",
-      "version": "0.18.0-beta.4",
+      "version": "0.18.0-beta.5",
       "bin": {
         "mcp": "./dist/stdio.mjs",
         "tomadora-mcp": "./dist/stdio.mjs",

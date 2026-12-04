@@ -17,7 +17,7 @@ import { layerImageHashes } from '@open-pencil/scene-graph/transfer'
 import { keepPastedBoundPaints, type AppliedBoundPaints } from '@open-pencil/scene-graph/variables'
 
 import { prepareClipboardImport } from '#core/clipboard/fig-import'
-import { computeAllLayouts } from '#core/layout'
+import { computeAllLayouts, computeLayoutsAroundEach } from '#core/layout'
 
 import { createClipboardAssetActions } from './clipboard/assets'
 import type { ClipboardSnapshot } from './clipboard/copy'
@@ -154,6 +154,29 @@ export function createClipboardActions(
     }
   }
 
+  /** Forevector: the parents of `ids` now. */
+  function parentsOf(ids: readonly string[]): string[] {
+    return uniq(ids.flatMap((id) => ctx.graph.getNode(id)?.parentId ?? []))
+  }
+
+  /**
+   * Forevector: lays out the pasted layers, and the auto layouts they joined with the frames
+   * around them, rather than their whole page, which on a large page took longer than the paste.
+   */
+  function layOutPasted(created: readonly string[], parentIds: readonly string[]) {
+    const scope = [
+      ...created,
+      ...parentIds.filter((id) => {
+        const parent = ctx.graph.getNode(id)
+        return parent !== undefined && parent.type !== 'CANVAS' && parent.layoutMode !== 'NONE'
+      })
+    ]
+    computeLayoutsAroundEach(
+      ctx.graph,
+      scope.filter((id) => ctx.graph.getNode(id))
+    )
+  }
+
   function pushCreatedNodesUndo(
     created: string[],
     prevSelection: Set<string>,
@@ -162,19 +185,23 @@ export function createClipboardActions(
   ) {
     const allNodes = collectSubtrees(ctx.graph, created)
     const pageId = ctx.state.currentPageId
+    const parents = parentsOf(created)
     operation?.capture()
     ctx.undo.push({
       label,
       forward: () => {
         if (operation) operation.redo()
         else recreateSnapshots(ctx, allNodes, pageId)
-        computeAllLayouts(ctx.graph, pageId)
+        // Forevector: the pasted layers and the frames they joined, not the whole page.
+        if (operation) computeAllLayouts(ctx.graph, pageId)
+        else layOutPasted(created, parents)
         ctx.setSelectedIds(new Set(created))
       },
       inverse: () => {
         if (operation) operation.undo()
         else deleteIds(ctx, created)
-        computeAllLayouts(ctx.graph, pageId)
+        if (operation) computeAllLayouts(ctx.graph, pageId)
+        else layOutPasted([], parents)
         ctx.setSelectedIds(prevSelection)
       }
     })
@@ -248,7 +275,7 @@ export function createClipboardActions(
             )
             placeOverTargets(ctx, created, overTargets)
           } else placementActions.placeForeignPaste(created, pasteTarget, cursorPos)
-          computeAllLayouts(ctx.graph, ctx.state.currentPageId)
+          layOutPasted(created, parentsOf(created))
           ctx.setSelectedIds(new Set(created))
           pushCreatedNodesUndo(created, prevSelection, 'Paste', operation)
         }
@@ -346,7 +373,7 @@ export function createClipboardActions(
     else if (cursorPos) placementActions.centerNodesAtCanvasPoint(created, cursorPos)
     else if (returningTo === pasteTarget) placementActions.placeReturned(created)
     else placementActions.placePasted(created, placement, pasteTarget, requestedTarget)
-    computeAllLayouts(ctx.graph, ctx.state.currentPageId)
+    layOutPasted(created, parentsOf(created))
     ctx.setSelectedIds(new Set(created))
 
     pushCreatedNodesUndo(created, prevSelection)

@@ -43,8 +43,6 @@
   "resolve": "Разрешить",
   "askAgain": "Запросить снова",
   "approve": "Одобрить",
-  "merge": "Слить",
-  "mergeIntoMain": "Слить в main",
   "share": "Поделиться",
   "requestReview": "Запросить ревью",
   "openReview": "Открыть ревью №{number}",

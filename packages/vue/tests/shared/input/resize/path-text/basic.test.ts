@@ -189,6 +189,7 @@ describe('resize scales path-text stroke geometry and glyphs', () => {
       renderer: null,
       requestRepaint: () => undefined,
       updateNode: (id: string, changes: Partial<SceneNode>) => graph.updateNode(id, changes),
+      deferringLayout: <T>(edit: () => T) => edit(),
       commitGroupResize: noopCommitGroupResize,
       commitResize: noopCommitResize
     } as Editor

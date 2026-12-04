@@ -238,13 +238,14 @@ export function createUndoActions(ctx: EditorContext) {
   }
 
   function undoAction(validateEnteredContainer: () => void) {
-    ctx.undo.undo()
+    // Forevector: a step of many layers is laid out once, not once per layer it puts back.
+    ctx.deferringLayout(() => ctx.undo.undo())
     validateEnteredContainer()
     ctx.requestRender()
   }
 
   function redoAction(validateEnteredContainer: () => void) {
-    ctx.undo.redo()
+    ctx.deferringLayout(() => ctx.undo.redo())
     validateEnteredContainer()
     ctx.requestRender()
   }

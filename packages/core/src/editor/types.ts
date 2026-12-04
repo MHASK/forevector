@@ -461,6 +461,8 @@ export interface EditorContext {
   setActiveTool: (tool: Tool) => void
   setNavigationPhase: (phase: NavigationPhase, inputAt?: number) => void
   runLayoutForNode: (id: string) => void
+  /** Forevector: runs `edit`, laying out what it asks to once, at its end. */
+  deferringLayout: <T>(edit: () => T) => T
   runLayoutForParents: (parentIds: Iterable<string>) => void
   runMutationWithLayout: <T>(
     operation: () => T | Promise<T>,

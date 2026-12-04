@@ -53,8 +53,8 @@ function hintOf(header: PanelHeader): string | undefined {
   if (header.state === 'reopened') {
     return m.changedAfterApprovalBy({ layers: m.layers(title.layers ?? 0), by: title.by ?? '' })
   }
-  if (header.state === 'new-changes')
-    return m.newChangesHint({ layers: m.layers(title.layers ?? 0) })
+  if (header.state === 'new-changes' && title.layers !== undefined)
+    return m.newChangesHint({ layers: m.layers(title.layers) })
   if (header.state === 'device-only') return m.deviceOnlyHint
   return undefined
 }
@@ -68,24 +68,10 @@ const title = computed(() =>
   header.value.switcher ? t.value.reviewsOnPage(header.value.switcher) : titleOf(header.value)
 )
 const hint = computed(() => hintOf(header.value))
-const actionLabels = computed(() => ({
-  resolve: t.value.resolve,
-  'ask-again': t.value.askAgain,
-  approve: t.value.approve,
-  merge: t.value.merge,
-  'merge-into-main': t.value.mergeIntoMain,
-  share: t.value.share,
-  'request-review': t.value.requestReview
-}))
 </script>
 
 <template>
-  <div
-    :class="ui.row()"
-    data-test-id="panel-header"
-    :data-state="header.state"
-    :data-action="header.action?.id"
-  >
+  <div :class="ui.row()" data-test-id="panel-header" :data-state="header.state">
     <div v-if="header.review" :class="ui.pill()">
       <button
         type="button"
@@ -132,22 +118,5 @@ const actionLabels = computed(() => ({
         <span :class="header.muted ? ui.titleMuted() : ui.titleText()">{{ title }}</span>
       </span>
     </Tip>
-    <button
-      v-if="header.action"
-      type="button"
-      :class="header.action.kind === 'primary' ? ui.primary() : ui.outline()"
-      data-test-id="panel-header-action"
-      @click="review.act(header.action.id)"
-    >
-      <icon-lucide-git-merge
-        v-if="['resolve', 'merge', 'merge-into-main'].includes(header.action.id)"
-        aria-hidden="true"
-      />
-      <icon-lucide-rotate-ccw v-else-if="header.action.id === 'ask-again'" aria-hidden="true" />
-      <icon-lucide-check v-else-if="header.action.id === 'approve'" aria-hidden="true" />
-      <icon-lucide-share v-else-if="header.action.id === 'share'" aria-hidden="true" />
-      <icon-lucide-eye v-else aria-hidden="true" />
-      {{ actionLabels[header.action.id] }}
-    </button>
   </div>
 </template>

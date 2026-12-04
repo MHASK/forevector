@@ -198,6 +198,17 @@ const rawCloudServerConfigSchema = v.object({
    * code keeps upstream's stored documents unless it says otherwise.
    */
   teamFileStorage: v.optional(v.boolean(), true),
+  /**
+   * Forevector: the most a collaboration room's document may hold on a runtime that sets no lower
+   * ceiling of its own (`[collaboration] maximum_room_bytes`); the Node server's default bounds
+   * its relay worker's memory (`src/runtime/node/relay-resources.ts`).
+   */
+  collaborationMaximumRoomBytes: v.optional(v.pipe(v.number(), v.integer(), v.minValue(1))),
+  /**
+   * Forevector: whether the relay logs rooms' joins, departures, and traffic, as counts only
+   * (`[collaboration] activity_logs`, on unless turned off).
+   */
+  collaborationActivityLogs: v.optional(v.boolean(), true),
   /** The OpenPencil services editors reach with tokens this server signs; see `src/contract/services.ts`. */
   servicesEndpoint: v.optional(httpURLSchema),
   /** The PKCS #8 PEM of the P-256 key that signs service tokens. */

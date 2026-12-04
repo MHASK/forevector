@@ -1,6 +1,6 @@
 import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
 
-import { computeAllLayouts } from '#core/layout'
+import { layOutScopesOnce } from '#core/layout'
 
 const isComponent = (node: SceneNode) => node.type === 'COMPONENT'
 
@@ -42,45 +42,43 @@ export function componentSyncOrder(graph: SceneGraph, seeds: Set<string>): strin
  * first, and returns those components. A removed layer is found through the parent it left.
  */
 export function syncComponentsHolding(graph: SceneGraph, ids: Iterable<string>): Set<string> {
+  return new Set(syncComponentOrderHolding(graph, ids))
+}
+
+/** Forevector: as `syncComponentsHolding`, returning every component synced, inner ones first. */
+function syncComponentOrderHolding(graph: SceneGraph, ids: Iterable<string>): string[] {
   const componentIds = new Set<string>()
   for (const id of ids) {
     const component = graph.closest(id, isComponent)
     if (component) componentIds.add(component.id)
   }
-  graph.syncInstancesTogether(componentSyncOrder(graph, componentIds))
-  return componentIds
+  if (componentIds.size === 0) return []
+  const order = componentSyncOrder(graph, componentIds)
+  graph.syncInstancesTogether(order)
+  return order
 }
 
-type ComputeLayouts = (graph: SceneGraph, scopeId?: string) => void
+/** Lays out the layers under each scope, then the auto layouts around them once, deepest first. */
+type LayOutScopes = (graph: SceneGraph, scopeIds: readonly string[]) => void
 
 /**
- * Only the pages that actually changed need layout work: the edited subtrees, the components
- * they belong to, and every instance of those components, which may sit on another page.
+ * Forevector: what a component edit lays out: each component synced and every instance of it,
+ * wherever it sits, with the auto layouts around them. Laying out their whole pages instead made
+ * each keystroke in a component's text lay out every layer of a large page again.
  */
-function affectedPageIds(
-  graph: SceneGraph,
-  editedIds: Iterable<string>,
-  componentIds: Iterable<string>
-): Set<string> {
-  const pageIds = new Set<string>()
-  const addPageOf = (nodeId: string) => {
-    // Layout recomputation is scoped to pages.
-    const pageId = graph.pageOf(nodeId)
-    if (pageId) pageIds.add(pageId)
-  }
-
-  for (const id of editedIds) addPageOf(id)
+function componentLayoutScopes(graph: SceneGraph, componentIds: readonly string[]): string[] {
+  const scopes: string[] = []
   for (const componentId of componentIds) {
-    addPageOf(componentId)
-    for (const instance of graph.getInstances(componentId)) addPageOf(instance.id)
+    scopes.push(componentId)
+    for (const instance of graph.getInstances(componentId)) scopes.push(instance.id)
   }
-  return pageIds
+  return scopes
 }
 
 export function createComponentSyncScheduler(
   getGraph: () => SceneGraph,
   requestRender: () => void,
-  computeLayouts: ComputeLayouts = computeAllLayouts
+  layOutScopes: LayOutScopes = layOutScopesOnce
 ) {
   let pendingComponentSync: Set<string> | null = null
   let isFlushingComponentSync = false
@@ -93,11 +91,9 @@ export function createComponentSyncScheduler(
     isFlushingComponentSync = true
     try {
       const graph = getGraph()
-      const componentIds = syncComponentsHolding(graph, ids)
-      if (componentIds.size > 0) {
-        const pageIds = affectedPageIds(graph, ids, componentIds)
-        if (pageIds.size === 0) computeLayouts(graph)
-        else for (const pageId of pageIds) computeLayouts(graph, pageId)
+      const componentIds = syncComponentOrderHolding(graph, ids)
+      if (componentIds.length > 0) {
+        layOutScopes(graph, componentLayoutScopes(graph, componentIds))
         requestRender()
       }
     } finally {
