@@ -14,7 +14,7 @@
  */
 import { createHash } from 'node:crypto'
 import { createReadStream, existsSync } from 'node:fs'
-import { access, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { access, copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { homedir, tmpdir } from 'node:os'
 import { basename, join } from 'node:path'
 import { parseArgs } from 'node:util'
@@ -39,6 +39,7 @@ import {
   expandHome,
   feedURL,
   macAssets,
+  macDownloads,
   notarySubmissionSchema,
   passwordPath,
   releaseConfigSchema,
@@ -432,7 +433,10 @@ await writeFile(
     2
   )}\n`
 )
-const files = [dmg, archive, `${archive}.sig`, latest]
+// Fixed-name copies of the disk image for download links (`macDownloads`).
+const downloads = macDownloads(productName, target).map((name) => join(out, name))
+for (const path of downloads) await copyFile(dmg, path)
+const files = [dmg, archive, `${archive}.sig`, latest, ...downloads]
 const sums = join(out, 'SHA256SUMS')
 const lines = await Promise.all(
   files.map(async (path) => `${await sha256(path)}  ${basename(path)}`)
@@ -496,6 +500,8 @@ if (published.version !== version) {
 }
 await rm(scratch, { recursive: true, force: true })
 console.log(`\nReleased ${productName} ${version}. Installed apps offer it at their next check.`)
-console.log(
-  `Download: https://github.com/${config.repository}/releases/download/${tag}/${assets.dmg}`
-)
+for (const path of downloads) {
+  console.log(
+    `Download: https://github.com/${config.repository}/releases/latest/download/${basename(path)}`
+  )
+}

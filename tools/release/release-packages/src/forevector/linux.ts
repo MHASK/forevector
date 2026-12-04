@@ -42,7 +42,14 @@ import {
 } from '@open-pencil/package-artifacts-tools'
 
 import { cargoVersion, feedURL, releaseConfigSchema, releaseTag, type UpdaterFeed } from './feed.ts'
-import { LINUX_TARGET, linuxAssets, linuxPlatforms, withLinux, withSums } from './linux-feed.ts'
+import {
+  LINUX_TARGET,
+  linuxAssets,
+  linuxDownloads,
+  linuxPlatforms,
+  withLinux,
+  withSums
+} from './linux-feed.ts'
 import {
   MCP_SERVER_NAME,
   mcpServerBuildCommand,
@@ -60,6 +67,8 @@ const { positionals, values: options } = parseArgs({
 })
 const [command] = positionals
 
+/** How many times, 30 s apart, the published feed is read again before giving up. */
+const FEED_ATTEMPTS = 20
 const BUILD_TIMEOUT_MS = 180 * 60_000
 const UPLOAD_TIMEOUT_MS = 30 * 60_000
 
@@ -323,7 +332,18 @@ async function publish(dir: string) {
     scratch
   ])
   const merged = await writeFeed(dir, join(scratch, 'latest.json'))
-  const files = [assets.deb, assets.appImage, `${assets.deb}.sig`, `${assets.appImage}.sig`]
+  // Fixed-name copies for download links (`linuxDownloads`), uploaded with the bundles.
+  const downloads = linuxDownloads(productName)
+  await copyFile(join(dir, assets.deb), join(dir, downloads.deb))
+  await copyFile(join(dir, assets.appImage), join(dir, downloads.appImage))
+  const files = [
+    assets.deb,
+    assets.appImage,
+    `${assets.deb}.sig`,
+    `${assets.appImage}.sig`,
+    downloads.deb,
+    downloads.appImage
+  ]
   const lines = await Promise.all(
     [...files, 'latest.json'].map(async (name) => `${await sha256(join(dir, name))}  ${name}`)
   )
@@ -361,18 +381,28 @@ async function publish(dir: string) {
   )
 
   step('Checking the feed as installed apps read it')
-  const response = await fetch(feed, { redirect: 'follow' })
-  const published = v.parse(feedSchema, await response.json())
-  for (const platform of Object.keys(merged.platforms)) {
-    if (published.version !== version || !published.platforms[platform]) {
-      throw new Error(`${feed} does not offer ${version} for ${platform} yet`)
-    }
+  // GitHub's download CDN serves the previous latest.json for a few minutes after an upload.
+  const missing = async () => {
+    const response = await fetch(feed, { redirect: 'follow', cache: 'no-store' })
+    const published = v.parse(feedSchema, await response.json())
+    return Object.keys(merged.platforms).filter(
+      (platform) => published.version !== version || !published.platforms[platform]
+    )
+  }
+  let absent = await missing()
+  for (let attempt = 1; absent.length > 0 && attempt <= FEED_ATTEMPTS; attempt++) {
+    console.log(`The feed does not offer ${absent.join(', ')} yet; checking again in 30 s`)
+    await new Promise((resolve) => setTimeout(resolve, 30_000))
+    absent = await missing()
+  }
+  if (absent.length > 0) {
+    throw new Error(`${feed} does not offer ${version} for ${absent.join(', ')} yet`)
   }
   await rm(scratch, { recursive: true, force: true })
   console.log(`\nAdded Linux to ${productName} ${version}.`)
-  for (const name of [assets.deb, assets.appImage]) {
+  for (const name of [downloads.deb, downloads.appImage]) {
     console.log(
-      `Download: https://github.com/${config.repository}/releases/download/${tag}/${name}`
+      `Download: https://github.com/${config.repository}/releases/latest/download/${name}`
     )
   }
 }

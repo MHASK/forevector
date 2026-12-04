@@ -61,6 +61,17 @@ export function macAssets(productName: string, version: string, target: MacTarge
   }
 }
 
+/**
+ * Copies of the disk image under names without the version, so download buttons can link
+ * `releases/latest/download/<name>` and always get the newest build. A universal image serves
+ * both architectures' links.
+ */
+export function macDownloads(productName: string, target: MacTarget): string[] {
+  return target === 'universal-apple-darwin'
+    ? [`${productName}-mac-arm64.dmg`, `${productName}-mac-x64.dmg`]
+    : [`${productName}-mac-arm64.dmg`]
+}
+
 export interface UpdaterFeed {
   version: string
   notes: string

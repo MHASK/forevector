@@ -1,7 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 
-import { updaterFeed } from '#release/forevector/feed'
-import { linuxAssets, linuxPlatforms, withLinux, withSums } from '#release/forevector/linux-feed'
+import { macDownloads, updaterFeed } from '#release/forevector/feed'
+import {
+  linuxAssets,
+  linuxDownloads,
+  linuxPlatforms,
+  withLinux,
+  withSums
+} from '#release/forevector/linux-feed'
 
 const repository = 'MHASK/forevector'
 const version = '0.18.0-beta.3'
@@ -42,6 +48,18 @@ describe('the Linux release', () => {
     })
     expect(feed.platforms['linux-x86_64-deb']?.url).toEndWith('_amd64.deb')
     expect(feed.platforms['linux-x86_64-deb']?.signature).toBe('deb-signature')
+  })
+
+  test('names download copies without the version, for latest/download links', () => {
+    expect(linuxDownloads('Tomadora')).toEqual({
+      deb: 'Tomadora-linux-amd64.deb',
+      appImage: 'Tomadora-linux-x86_64.AppImage'
+    })
+    expect(macDownloads('Tomadora', 'aarch64-apple-darwin')).toEqual(['Tomadora-mac-arm64.dmg'])
+    expect(macDownloads('Tomadora', 'universal-apple-darwin')).toEqual([
+      'Tomadora-mac-arm64.dmg',
+      'Tomadora-mac-x64.dmg'
+    ])
   })
 
   test('refuses a feed for another version', () => {

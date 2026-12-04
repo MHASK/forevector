@@ -18,6 +18,17 @@ export function linuxAssets(productName: string, version: string) {
 export type LinuxAssets = ReturnType<typeof linuxAssets>
 
 /**
+ * Copies of the bundles under names without the version, so download buttons can link
+ * `releases/latest/download/<name>` and always get the newest build.
+ */
+export function linuxDownloads(productName: string): LinuxAssets {
+  return {
+    deb: `${productName}-linux-amd64.deb`,
+    appImage: `${productName}-linux-x86_64.AppImage`
+  }
+}
+
+/**
  * The updater looks for `linux-x86_64-<installer>` first and `linux-x86_64` after it, and installs
  * what it downloads the way the running app was installed: an AppImage replaces itself, and a .deb
  * install takes only a .deb (`dpkg -i`), refusing anything else. So the .deb has its own entry,
