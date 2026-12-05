@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
+import { createEditor } from '@onnich/core'
 import {
   boundEndpoint,
   buildConnectorSublayers,
   connectorSublayers
-} from '@open-pencil/scene-graph/connectors'
-import { figJamColor } from '@open-pencil/scene-graph/figjam'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@onnich/scene-graph/connectors'
+import { figJamColor } from '@onnich/scene-graph/figjam'
+import { expectDefined } from '@onnich/test-support/assert'
 
 function setup() {
   const editor = createEditor()

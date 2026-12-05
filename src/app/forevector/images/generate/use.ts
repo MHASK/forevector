@@ -1,12 +1,12 @@
 /**
- * Forevector: what the Generate image dialog shows and does: the prompt, the service and whether
+ * What the Generate image dialog shows and does: the prompt, the service and whether
  * it has a key, the picture's shape with the brand kit's ratios first, and the generation itself,
  * which a Cancel or a closed dialog stops waiting for.
  */
 import { computed, ref, shallowRef, watch } from 'vue'
 
-import { IMAGE_ASPECTS, nearestImageAspect, type ImageAspect } from '@open-pencil/core/tools'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { IMAGE_ASPECTS, nearestImageAspect, type ImageAspect } from '@onnich/core/tools'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import { system } from '@/app/forevector/canvas/brand/system'

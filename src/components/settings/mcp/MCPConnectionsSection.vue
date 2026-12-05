@@ -2,7 +2,7 @@
 import { AlertDialogAction, AlertDialogCancel } from 'reka-ui'
 import { computed, ref, useTemplateRef, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { mcpConnectionSettings } from '@/app/integrations/mcp'
 import { useMCPConnectionForm } from '@/app/integrations/mcp/settings/form'
@@ -124,7 +124,7 @@ async function remove() {
               {{ automation.addConnection }}
             </AppButton>
           </template>
-          <!-- Forevector: open rows, as Aura's settings rows. -->
+          <!-- Open rows, as Aura's settings rows. -->
           <div v-if="mcpConnectionSettings.connections.length" class="flex flex-col">
             <AppActionRow
               v-for="item in mcpConnectionSettings.connections"
@@ -144,7 +144,7 @@ async function remove() {
           </div>
           <AppPlaceholder v-else size="compact" :fill="false" :label="automation.noConnections" />
         </SettingsSection>
-        <!-- Forevector: servers that run on this computer, which only the desktop app starts. -->
+        <!-- Servers that run on this computer, which only the desktop app starts. -->
         <MCPStdioSection v-if="isTauri()" />
       </div>
     </SettingsPage>

@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor, isEmptyDocumentChange } from '@open-pencil/core'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { ALL_TOOLS } from '@open-pencil/core/tools'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor, isEmptyDocumentChange } from '@onnich/core'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { ALL_TOOLS } from '@onnich/core/tools'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { captureDocumentChange } from '#core/editor/history/document-change'
 

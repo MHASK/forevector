@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { renderNodesToPPTX } from '@open-pencil/core/io'
-import type { Fill, SceneNode, Stroke } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { renderNodesToPPTX } from '@onnich/core/io'
+import type { Fill, SceneNode, Stroke } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import {
   makeGraph,

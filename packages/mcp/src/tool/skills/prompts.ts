@@ -1,13 +1,13 @@
 /**
- * Forevector: the app's skills as MCP prompts and resources, so every agent gets the skills the
+ * The app's skills as MCP prompts and resources, so every agent gets the skills the
  * app's own chat has, uploaded, shared by the team, in a folder or built in, with the person's
  * switches applied. The app is the source: the server asks it over the bridge (`get_skills`,
  * `get_skill`, `get_skill_file`, in the app's `src/app/forevector/skills/agents.ts`). When the app
  * does not answer (closed, or no file open), the server reads the agents' skills folders from
  * disk itself (`./disk.ts`) and each prompt's description says so.
  *
- * Resources: each skill's SKILL.md and files (`tomadora://skills/<name>/<path>`), the open file's
- * design memory (`tomadora://design-memory`) and the team's brand guide (`tomadora://brand`).
+ * Resources: each skill's SKILL.md and files (`onnich://skills/<name>/<path>`), the open file's
+ * design memory (`onnich://design-memory`) and the team's brand guide (`onnich://brand`).
  * The lists are read again every minute once a client has listed them, and a change is announced
  * with `list_changed`.
  */
@@ -24,15 +24,15 @@ import {
 } from '@modelcontextprotocol/server'
 import * as v from 'valibot'
 
-import { errorMessage } from '@open-pencil/std/errors'
-import { isRecord } from '@open-pencil/std/records'
+import { errorMessage } from '@onnich/std/errors'
+import { isRecord } from '@onnich/std/records'
 
 import { sendCommand, type RPCSender } from '#mcp/tool/rpc'
 import { readDiskSkillFile, readDiskSkills, type DiskSkill } from '#mcp/tool/skills/disk'
 
-export const SKILL_URI_PREFIX = 'tomadora://skills/'
-export const DESIGN_MEMORY_URI = 'tomadora://design-memory'
-export const BRAND_URI = 'tomadora://brand'
+export const SKILL_URI_PREFIX = 'onnich://skills/'
+export const DESIGN_MEMORY_URI = 'onnich://design-memory'
+export const BRAND_URI = 'onnich://brand'
 
 /** How often a client's lists are read again to announce a change. */
 export const SKILLS_POLL_MS = 60_000
@@ -89,7 +89,7 @@ export function skillFileText(skill: { name: string; description: string; instru
   return `---\nname: ${skill.name}\ndescription: ${JSON.stringify(skill.description)}\n---\n\n${skill.instructions.trim()}\n`
 }
 
-const DISK_NOTE = 'Read from disk: Tomadora did not answer, so its own and team skills are missing.'
+const DISK_NOTE = 'Read from disk: Onnich did not answer, so its own and team skills are missing.'
 
 /** The text a prompt sends: the request, then the skill's instructions and where its files are. */
 export function skillPromptText(
@@ -182,7 +182,7 @@ export function createSkillServer(options: SkillServerOptions) {
         name: 'design-memory',
         title: 'Design memory',
         description:
-          'The open file’s design memory in Tomadora: the rules and style references agents follow.',
+          'The open file’s design memory in Onnich: the rules and style references agents follow.',
         mimeType: 'application/json'
       },
       {
@@ -243,7 +243,7 @@ export function createSkillServer(options: SkillServerOptions) {
       } catch (error) {
         throw new ResourceNotFoundError(
           uri,
-          `Open a file in Tomadora to read its design memory (${errorMessage(error)}).`
+          `Open a file in Onnich to read its design memory (${errorMessage(error)}).`
         )
       }
     }
@@ -259,7 +259,7 @@ export function createSkillServer(options: SkillServerOptions) {
         const text = typeof brand === 'string' && brand ? brand : 'The team has no brand guide yet.'
         return { contents: [{ uri, mimeType: 'text/markdown', text }] }
       } catch (error) {
-        throw new ResourceNotFoundError(uri, `Tomadora did not answer (${errorMessage(error)}).`)
+        throw new ResourceNotFoundError(uri, `Onnich did not answer (${errorMessage(error)}).`)
       }
     }
     const skill = parseSkillURI(uri)

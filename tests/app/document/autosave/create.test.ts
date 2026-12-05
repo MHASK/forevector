@@ -2,7 +2,7 @@ import { describe, expect, jest, test } from 'bun:test'
 
 import { nextTick, reactive, ref } from 'vue'
 
-import { createDeferred } from '@open-pencil/std/async'
+import { createDeferred } from '@onnich/std/async'
 
 import { createAutosave } from '@/app/document/autosave/create'
 
@@ -300,6 +300,40 @@ describe('document autosave', () => {
       expect(warnings).toBe(1)
     } finally {
       warn.mockRestore()
+      jest.useRealTimers()
+    }
+  })
+
+  test('saves after edits once input stops, the document as it is by then', async () => {
+    jest.useFakeTimers()
+    try {
+      const versions: number[] = []
+      const state = reactive({ autosaveEnabled: true, roomKeepsEdits: false })
+      const version = ref(0)
+      let inputStopped = createDeferred<undefined>()
+      const autosave = createAutosave({
+        state,
+        version: () => version.value,
+        getSavedVersion: () => versions.at(-1) ?? 0,
+        hasWritableSource: () => true,
+        saveCurrentDocument: async (saved) => {
+          versions.push(saved)
+        },
+        whenInputStops: () => inputStopped.promise
+      })
+      version.value = 1
+      await nextTick()
+      jest.advanceTimersByTime(3_000)
+      await Promise.resolve()
+      // A press goes on: the save waits, and an edit made meanwhile is saved with it.
+      expect(versions).toEqual([])
+      version.value = 2
+      inputStopped.resolve(undefined)
+      inputStopped = createDeferred<undefined>()
+      for (let step = 0; step < 5; step++) await Promise.resolve()
+      expect(versions).toEqual([2])
+      autosave.disposeAutosave()
+    } finally {
       jest.useRealTimers()
     }
   })

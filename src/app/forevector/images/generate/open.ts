@@ -1,10 +1,10 @@
 /**
- * Forevector: what the canvas menu needs of Generate image: whether to offer it, and opening its
+ * What the canvas menu needs of Generate image: whether to offer it, and opening its
  * dialog. It stays light, as the editor loads it with the menu: the services, keys, and brand
  * guidance load with the dialog.
  */
-import { canFillWithGeneratedImage } from '@open-pencil/core/tools'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import { canFillWithGeneratedImage } from '@onnich/core/tools'
+import type { SceneNode } from '@onnich/scene-graph'
 
 import type { EditorStore } from '@/app/editor/active-store'
 

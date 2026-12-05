@@ -36,7 +36,7 @@
   "stdioEnabled": "Używaj tego serwera",
   "stdioContinue": "Dalej",
   "stdioApproveTitle": "Zezwolić na uruchomienie tego polecenia?",
-  "stdioApproveDescription": "Tomadora uruchamia ten program, gdy model potrzebuje jego narzędzi, z twoim dostępem do tego komputera. Zezwól tylko, jeśli mu ufasz.",
+  "stdioApproveDescription": "Onnich uruchamia ten program, gdy model potrzebuje jego narzędzi, z twoim dostępem do tego komputera. Zezwól tylko, jeśli mu ufasz.",
   "stdioApproveVariables": "Z ustawionymi {names}.",
   "stdioAllow": "Zezwól",
   "stdioBack": "Wstecz",

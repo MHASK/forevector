@@ -1,4 +1,4 @@
-# Forevector: the services a team server needs while you develop it, with the server itself run
+# The services a team server needs while you develop it, with the server itself run
 # from source by dev.ts (so a code change restarts it) rather than from an image.
 #
 #   bun packages/cloud/deploy/forevector/dev.ts up     # services, then the server and its pages

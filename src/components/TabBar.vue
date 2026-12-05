@@ -4,7 +4,7 @@ import { TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { computed, shallowRef, useTemplateRef, watch, type ComponentPublicInstance } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   TAB_CLOSE_MIN_WIDTH_PX,
@@ -129,7 +129,7 @@ function onClose(e: MouseEvent, tabId: string) {
 </script>
 
 <template>
-  <!-- Forevector: Figma desktop's tab strip (theme/forevector/tab-bar.ts, app/forevector/tab-strip.ts):
+  <!-- Figma desktop's tab strip (theme/forevector/tab-bar.ts, app/forevector/tab-strip.ts):
        the window buttons' own room, Home as its house alone, flat equal tabs with separators, and
        widths that stay put while the pointer is on the strip, so closing tab after tab keeps the
        next close button under it. -->
@@ -180,7 +180,7 @@ function onClose(e: MouseEvent, tabId: string) {
             <icon-lucide-house v-if="tab.isHome" :class="styles.homeIcon()" />
             <template v-else>
               <span :class="tabStyles(tab).icon()">
-                <!-- Forevector: an artboard canvas project, marked as Home's Canvas button is. -->
+                <!-- An artboard canvas project, marked as Home's Canvas button is. -->
                 <icon-lucide-frame v-if="tab.isCanvas" :class="styles.glyph()" />
                 <PreparationIndicator
                   v-else-if="tab.isPreparing"
@@ -244,7 +244,7 @@ function onClose(e: MouseEvent, tabId: string) {
         <icon-lucide-plus :class="styles.newIcon()" />
       </button>
     </Tip>
-    <!-- Forevector: the window buttons in the measured panel look, as the strip (theme/forevector/chrome.css). -->
+    <!-- The window buttons in the measured panel look, as the strip (theme/forevector/chrome.css). -->
     <WindowControls
       v-if="titleBar === 'window-controls' && windowButtonsShown"
       data-fv-chrome

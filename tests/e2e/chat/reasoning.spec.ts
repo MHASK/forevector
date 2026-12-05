@@ -6,7 +6,7 @@ test('expand while thinking auto-collapses but preserves manual opening', async 
   page
 }) => {
   await chat.openModelSettings()
-  // Forevector: chat options sit in the AI page's Advanced.
+  // Chat options sit in the AI page's Advanced.
   await chat.showModelList()
   await page.getByRole('combobox', { name: 'Reasoning display' }).click()
   await page.getByRole('option', { name: 'Expand while thinking', exact: true }).click()
@@ -70,7 +70,7 @@ test('reasoning preferences use AI settings and persist across reload', async ({
   page
 }) => {
   await chat.openModelSettings()
-  // Forevector: chat options sit in the AI page's Advanced.
+  // Chat options sit in the AI page's Advanced.
   await chat.showModelList()
   const display = page.getByRole('combobox', { name: 'Reasoning display' })
   await expect(display).toContainText('Collapsed by default')
@@ -93,7 +93,7 @@ test('reasoning preferences use AI settings and persist across reload', async ({
   await page.reload()
   await chat.chatTab.click()
   await chat.openModelSettings()
-  // Forevector: chat options sit in the AI page's Advanced.
+  // Chat options sit in the AI page's Advanced.
   await chat.showModelList()
   await expect(display).toContainText('Expanded by default')
 })

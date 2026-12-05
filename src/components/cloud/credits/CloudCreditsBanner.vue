@@ -3,9 +3,9 @@ import { useLocalStorage } from '@vueuse/core'
 import { withQuery } from 'ufo'
 import { computed, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
-import { useCloudCreditStanding } from '@/app/ai/providers/openpencil/standing'
+import { useCloudCreditStanding } from '@/app/ai/providers/onnich/standing'
 import { cloudBillingURL } from '@/app/cloud/integration'
 import { useDateFormat } from '@/app/i18n/date'
 import { openExternalLink } from '@/app/shell/ui'
@@ -31,10 +31,7 @@ const message = computed(() => {
 })
 // Each account and workspace has dismissals of its own. An undated dismissal has no next month
 // to end it, so each recovery the wallet confirms starts a new period for it instead.
-const recoveries = useLocalStorage<Record<string, number>>(
-  'open-pencil:cloud-credits-recoveries',
-  {}
-)
+const recoveries = useLocalStorage<Record<string, number>>('onnich:cloud-credits-recoveries', {})
 watch(healthy, (now, before) => {
   if (!now || before || !scope.value) return
   recoveries.value = {
@@ -45,7 +42,7 @@ watch(healthy, (now, before) => {
 const dismissal = computed(() => {
   if (!standing.value || !scope.value) return ''
   const period = renewsAt.value ?? `undated-${recoveries.value[scope.value] ?? 0}`
-  return `open-pencil:cloud-credits-${standing.value}:${scope.value}:${period}`
+  return `onnich:cloud-credits-${standing.value}:${scope.value}:${period}`
 })
 // The plan page opens billing at once, where credits are bought. Credits come from the owner's
 // account, so anyone else is asked to go to the owner instead of buying into their own, and

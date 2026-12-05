@@ -8,7 +8,7 @@ import {
   tokenNumberToCSS,
   variableCSSNames,
   variableUnit
-} from '@open-pencil/dom-css/export'
+} from '@onnich/dom-css/export'
 import type {
   Easing,
   SceneGraph,
@@ -18,10 +18,10 @@ import type {
   VariableValue,
   VariableFormula,
   VariableLiteral
-} from '@open-pencil/scene-graph'
-import { colorToHex } from '@open-pencil/scene-graph/color'
-import { parseCSSTime } from '@open-pencil/scene-graph/css'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph'
+import { colorToHex } from '@onnich/scene-graph/color'
+import { parseCSSTime } from '@onnich/scene-graph/css'
+import type { Color } from '@onnich/scene-graph/primitives'
 import {
   easingText,
   formulaTypeOf,
@@ -30,8 +30,8 @@ import {
   tokenNumberInUnit,
   variableValueReferences,
   printFormula
-} from '@open-pencil/scene-graph/variables'
-import { fuzzyFilter } from '@open-pencil/vue/shared/search'
+} from '@onnich/scene-graph/variables'
+import { fuzzyFilter } from '@onnich/vue/shared/search'
 
 /** One mode's value as the stylesheet writes it, with what the panel previews beside it. */
 export interface TokenModeValue {
@@ -48,7 +48,7 @@ export interface TokenModeValue {
   result?: string
   /** A CSS expression written instead of the stored number, such as `clamp(…)`. */
   expression?: string
-  /** A function from the file OpenPencil cannot evaluate, such as `VAR_MODE_LOOKUP`. */
+  /** A function from the file Onnich cannot evaluate, such as `VAR_MODE_LOOKUP`. */
   unsupported?: string
 }
 

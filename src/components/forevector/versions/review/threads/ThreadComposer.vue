@@ -3,8 +3,8 @@ import { matchesKeyboardEvent } from '@tanstack/hotkeys'
 import { tv } from 'tailwind-variants'
 import { computed, onMounted, ref, shallowRef, useTemplateRef } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { errorMessage } from '@onnich/std/errors'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { reviewActions } from '@/app/forevector/versions/review/actions'
 import { useReviewSession } from '@/app/forevector/versions/review/session'
@@ -14,7 +14,7 @@ import AppTextarea from '@/components/ui/input/AppTextarea.vue'
 import threadsTheme from '@/theme/forevector/versions/review/threads'
 
 /**
- * Forevector: a new comment pinned to a screen, Aura's inline comment form
+ * A new comment pinned to a screen, Aura's inline comment form
  * (`.ui-diff-review-comment`): what it is on, and the comment. ⌘Return sends it; Escape or Cancel
  * drops it.
  */

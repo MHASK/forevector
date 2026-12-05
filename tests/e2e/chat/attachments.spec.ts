@@ -9,7 +9,7 @@ test('Add context mentions the selected layers, which history shows', async ({
   configuredChat: chat
 }) => {
   const nodeId = await chat.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.onnich?.getStore?.()
     if (!store) throw new Error('Store not available')
     // Filled, so it draws: a layer with nothing to draw sends no preview.
     const node = store.graph.createNode('RECTANGLE', store.state.currentPageId, {
@@ -65,7 +65,7 @@ test('sent images and text appear immediately in history', async ({ configuredCh
 
 test('a mentioned layer sends with an image', async ({ configuredChat: chat }) => {
   await chat.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.onnich?.getStore?.()
     if (!store) throw new Error('Store not available')
     const node = store.graph.createNode('RECTANGLE', store.state.currentPageId, { name: 'Card' })
     store.select([node.id])

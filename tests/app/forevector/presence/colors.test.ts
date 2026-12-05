@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { readableForeground } from '@open-pencil/scene-graph/color'
+import { readableForeground } from '@onnich/scene-graph/color'
 
 import {
   paletteColor,

@@ -1,11 +1,7 @@
 import * as v from 'valibot'
 
-import type { FeedbackClient } from '@open-pencil/feedback/client'
-import {
-  reportReceiptSchema,
-  type Report,
-  type ReportReceipt
-} from '@open-pencil/feedback/contract'
+import type { FeedbackClient } from '@onnich/feedback/client'
+import { reportReceiptSchema, type Report, type ReportReceipt } from '@onnich/feedback/contract'
 
 import { feedback } from '@/app/feedback/client'
 

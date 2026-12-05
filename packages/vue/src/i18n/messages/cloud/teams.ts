@@ -1,7 +1,7 @@
 import { count, params } from '@nanostores/i18n'
 
 /**
- * Forevector: copy for a Cloud workspace's teams, projects, and groups in the editor's Home, who
+ * Copy for a Cloud workspace's teams, projects, and groups in the editor's Home, who
  * holds which role in them, and the workspace settings its administrators keep.
  */
 export const cloudTeamsMessageDefaults = {
@@ -63,13 +63,13 @@ export const cloudTeamsMessageDefaults = {
     'A project that still holds files can’t be deleted: move or delete those files first.',
 
   // Moving
-  // Forevector: Figma's Move file wording.
+  // Figma's Move file wording.
   moveHeading: params('Move file {name}'),
   moveCurrentLocation: 'Current location',
   moveDescription: 'Everyone with a role in the project can reach the file there.',
   moveDestination: 'Destination',
   moveNoProjects: 'There is no project you can add files to yet.',
-  // Forevector: saving a canvas project to a team server.
+  // Saving a canvas project to a team server.
   saveToTeamHeading: 'Save to team',
   saveToTeamDescription:
     'Everyone with a role in the project can open the canvas there and work on it together.',

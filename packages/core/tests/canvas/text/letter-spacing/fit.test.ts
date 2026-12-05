@@ -23,9 +23,9 @@ import {
   type Props
 } from '#core-tests/helpers/text/letter-spacing'
 
-import type { CharacterStyleOverride, StyleRun, TextLength } from '@open-pencil/scene-graph'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { CharacterStyleOverride, StyleRun, TextLength } from '@onnich/scene-graph'
+import { maxOf, minOf } from '@onnich/std/arrays'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { measureTextAsDrawn } from '#core/canvas/text'
 import type { TextLayout } from '#core/canvas/text/layout'

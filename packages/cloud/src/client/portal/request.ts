@@ -15,7 +15,7 @@ import { ValidationError } from '@orpc/contract'
 import { hc } from 'hono/client'
 import * as v from 'valibot'
 
-import { anySignal, DEADLINE_MS } from '@open-pencil/std/timing'
+import { anySignal, DEADLINE_MS } from '@onnich/std/timing'
 
 export type CloudPortalAPIErrorKind =
   | 'authentication-required'

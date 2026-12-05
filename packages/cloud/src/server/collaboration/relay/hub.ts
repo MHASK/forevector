@@ -3,12 +3,12 @@ import {
   type AgentToolOutcome,
   RELAY_CLOSE,
   type RelayServerFrame,
-  VIEWER_PRESENCE_CHANNELS as PRESENCE // Forevector: canvas pointers, which viewers send too.
+  VIEWER_PRESENCE_CHANNELS as PRESENCE // Canvas pointers, which viewers send too.
 } from '#cloud/contract'
 import { logCloud, loggedError } from '#cloud/server/logging'
 
-import { COLLAB_ACTIONS, MAX_COLLAB_MESSAGE_BYTES, RELAY_SERVER_PEER } from '@open-pencil/collab'
-import { DEADLINE_MS, SECOND_MS } from '@open-pencil/std/timing'
+import { COLLAB_ACTIONS, MAX_COLLAB_MESSAGE_BYTES, RELAY_SERVER_PEER } from '@onnich/collab'
+import { DEADLINE_MS, SECOND_MS } from '@onnich/std/timing'
 
 import { createAgentToolCalls, mayHostTools, toolRequest } from './agent-tools'
 import type { RelayAuthorization } from './authorize'
@@ -258,7 +258,7 @@ export function createCollaborationRelay(options: CollaborationRelayOptions) {
     target: string | null,
     payload: Uint8Array
   ) {
-    const readOnly = peer.authorization.permission !== 'edit' // Forevector: commenters too.
+    const readOnly = peer.authorization.permission !== 'edit' // Commenters too.
     if (readOnly && !VIEWER_ACTIONS.has(namespace)) return
     // Only the server says the history or the comments changed.
     if (namespace === COLLAB_ACTIONS.versions || namespace === COLLAB_ACTIONS.comments) return

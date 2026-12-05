@@ -1,5 +1,5 @@
 /**
- * Forevector: a prototype's connections on the canvas, in the accent colour where Figma draws its
+ * A prototype's connections on the canvas, in the accent colour where Figma draws its
  * blue: 2px curves with a filled arrowhead, faded to 40% while other layers are selected. A
  * flow's name sits beside its first frame's top corner, outside it, so the frame's own name
  * keeps its place; in the accent with a play mark, as plain text on the canvas. The connect

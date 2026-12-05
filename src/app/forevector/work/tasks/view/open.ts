@@ -1,5 +1,5 @@
 /**
- * Forevector: opening what a task points at. The file comes to the front, from its open tab or
+ * Opening what a task points at. The file comes to the front, from its open tab or
  * from the recent files, then the page shows and the frame is selected and zoomed to, as a chat
  * reference opens (`src/app/ai/chat/references/resolve.ts`).
  */
@@ -41,7 +41,7 @@ function recentOf(fileKey: FileKey): RecentDocument | undefined {
 }
 
 /**
- * Forevector: a file the browser opened from a handle, listed in Home's Recents under its key
+ * A file the browser opened from a handle, listed in Home's Recents under its key
  * (`file:<uuid>`), which its tab goes by too (`@/app/document/identity`).
  */
 function recentHandleOf(fileKey: FileKey): RecentFileHandle | undefined {

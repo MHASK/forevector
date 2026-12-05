@@ -1,5 +1,5 @@
 /**
- * Forevector: what the Review screen reads off a change set (plans: `diff.md`, Simplified for
+ * What the Review screen reads off a change set (plans: `diff.md`, Simplified for
  * design):
  * - the two comparisons it shows: the whole branch against main, and "Since my last review", from
  *   the round the viewer last reviewed to the branch now;

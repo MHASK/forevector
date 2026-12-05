@@ -2,7 +2,7 @@
 import { useDevicePixelRatio } from '@vueuse/core'
 import { computed, nextTick, ref, watch } from 'vue'
 
-import { SECTION_TITLE_FONT_FAMILY } from '@open-pencil/core/constants'
+import { SECTION_TITLE_FONT_FAMILY } from '@onnich/core/constants'
 
 /** The label's text box in screen pixels, as the canvas draws it. */
 export interface InlineLabelMetrics {
@@ -42,7 +42,7 @@ const font = computed(() => {
   if (variant !== 'section') return box
   return {
     ...box,
-    fontFamily: `'${SECTION_TITLE_FONT_FAMILY}', 'OpenPencil Interface', Inter, sans-serif`,
+    fontFamily: `'${SECTION_TITLE_FONT_FAMILY}', 'Onnich Interface', Inter, sans-serif`,
     transform: `translateY(${1 / pixelRatio.value}px)`
   }
 })

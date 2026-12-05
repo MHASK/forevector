@@ -1,5 +1,5 @@
 /**
- * Forevector: the desktop window's interface scale, Figma's View › Interface scale. It is the
+ * The desktop window's interface scale, Figma's View › Interface scale. It is the
  * webview's own zoom (`desktop/src/system/zoom.rs`), as a browser zooms a page, so CSS pixels,
  * pointer positions, and the device pixel ratio stay in step, and the canvas maps the pointer and
  * sizes its bitmap from them as before; a CSS `zoom` on the page would not keep them so in WebKit.

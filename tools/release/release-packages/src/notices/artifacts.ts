@@ -22,12 +22,12 @@ export interface NoticedArtifact {
    */
   directory: string
   notices: string
-  /** Forevector: crates whose license metadata leaves out code they compile in. */
+  /** Crates whose license metadata leaves out code they compile in. */
   clarify?: readonly CrateClarification[]
 }
 
 /**
- * Forevector: a crate whose declared license leaves out what it compiles into the binary, such as
+ * A crate whose declared license leaves out what it compiles into the binary, such as
  * a vendored C library, stated as cargo-about's `clarify`: the license as compiled, and each file
  * that says so, checked against its SHA-256 so a changed file fails the notices rather than
  * shipping unread. `accepted` are licenses accepted for this crate alone, beyond `cargo deny`'s.
@@ -41,7 +41,7 @@ export interface CrateClarification {
 }
 
 /**
- * Forevector: `libgit2-sys` declares only its bindings' `MIT OR Apache-2.0`, but builds the
+ * `libgit2-sys` declares only its bindings' `MIT OR Apache-2.0`, but builds the
  * vendored libgit2 into the desktop app (`desktop/src/git/`), which is GPL-2.0 with the linking
  * exception: its COPYING ships beside the bindings' license.
  */
@@ -84,7 +84,7 @@ export const NOTICED_ARTIFACTS: readonly NoticedArtifact[] = [
     notices: 'wasm/THIRD-PARTY-NOTICES.md'
   },
   {
-    name: 'OpenPencil desktop app',
+    name: 'Onnich desktop app',
     manifest: 'desktop/Cargo.toml',
     deny: 'desktop/deny.toml',
     targets: desktopTargets,

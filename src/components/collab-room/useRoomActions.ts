@@ -1,7 +1,7 @@
 import { computed } from 'vue'
 
-import { showsRoomDocument, type PendingRoomStatus } from '@open-pencil/collab'
-import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
+import { showsRoomDocument, type PendingRoomStatus } from '@onnich/collab'
+import { useViewportKind } from '@onnich/vue/editor/viewport-kind'
 
 import { roomLinkURL } from '@/app/collab/room/links'
 import { DEFAULT_COLLAB_STATE, useCollabInjected } from '@/app/collab/use'
@@ -31,7 +31,7 @@ export function useRoomActions() {
   const desktopLink = computed(() => {
     const roomId = state.value.roomId
     if (!roomId || !IS_BROWSER || IS_TAURI || isMobile.value) return null
-    // Forevector: a desktop link names only the room, so it cannot carry a link's access.
+    // A desktop link names only the room, so it cannot carry a link's access.
     if (roomLinkKind(roomId) === 'link') return null
     return roomLinkURL(roomId)
   })

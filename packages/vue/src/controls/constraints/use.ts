@@ -1,13 +1,13 @@
 import { uniqBy } from 'es-toolkit/array'
 import { computed, shallowRef } from 'vue'
 
-import type { ConstraintType } from '@open-pencil/scene-graph'
+import type { ConstraintType } from '@onnich/scene-graph'
 import {
   constraintLayers,
   isConstraintEligible,
   sharedConstraint
-} from '@open-pencil/scene-graph/constraints'
-import { FITTED_CONTAINER_TYPES } from '@open-pencil/scene-graph/node-defaults'
+} from '@onnich/scene-graph/constraints'
+import { FITTED_CONTAINER_TYPES } from '@onnich/scene-graph/node-defaults'
 
 import {
   toggleConstraintPin,
@@ -34,7 +34,7 @@ export function useConstraints() {
       (layer) => layer.id
     )
   })
-  // Forevector: read from the graph, not from `layers`: the selection behind it is rebuilt after
+  // Read from the graph, not from `layers`: the selection behind it is rebuilt after
   // every edit, so reading it here cost a copy of the whole selection per edited layer, seconds
   // for an edit to a large selection. A selected layer refreshes with the selection itself.
   function inSelectedGroup(id: string): boolean {
@@ -61,7 +61,7 @@ export function useConstraints() {
     if (!active.value) return
     const key = axis === 'horizontal' ? 'horizontalConstraint' : 'verticalConstraint'
     const targets = layers.value
-    // Forevector: the layers are laid out once, not around each in turn.
+    // The layers are laid out once, not around each in turn.
     const apply = () =>
       store.deferringLayout(() => {
         for (const layer of targets) {

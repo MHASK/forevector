@@ -4,14 +4,14 @@ import { normalizeFigFragment } from '#fig/document/fragment'
 import { generationOverridesOf } from '#fig/node-change/generated/records'
 import { nodeChangeToProps, sceneNodeToKiwi } from '#fig/node-change/index'
 
-import { materializeDocument } from '@open-pencil/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { createShapeWithText, shapeWithTextLabel } from '@open-pencil/scene-graph/generated'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { shapeWithTextLabelBox } from '@open-pencil/scene-graph/shape-with-text'
-import { percentLength } from '@open-pencil/scene-graph/text'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { materializeDocument } from '@onnich/fig'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { createShapeWithText, shapeWithTextLabel } from '@onnich/scene-graph/generated'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { shapeWithTextLabelBox } from '@onnich/scene-graph/shape-with-text'
+import { percentLength } from '@onnich/scene-graph/text'
+import { expectDefined } from '@onnich/test-support/assert'
 
 const guid = (localID: number) => ({ sessionID: 0, localID })
 const slot = (localID: number) => ({ guids: [{ sessionID: 40_000_000, localID }] })

@@ -1,14 +1,14 @@
 import { tv } from 'tailwind-variants'
 import type { InjectionKey } from 'vue'
 
-import { inputTheme } from '@open-pencil/theme'
+import { inputTheme } from '@onnich/theme'
 
 /**
- * Forevector: Aura's text field, ported from `.ui-input` in aura-shell's interface.css, over
- * upstream's: a transparent well in a 1px `--ui-input` edge, radius 6, 14/20 text padded 12 at 32
+ * Aura's text field, ported from `.ui-input` in aura-shell's interface.css, over
+ * `inputTheme`: a transparent well in a 1px `--ui-input` edge, radius 6, 14/20 text padded 12 at 32
  * tall (`.ui-input-small`: 12px at 28); focus turns the edge to `--ui-ring` with 1px of it outside;
  * an invalid field's edge is `--ui-red`; placeholders are muted. Later classes win, so these follow
- * upstream's own.
+ * `inputTheme`'s own.
  */
 export const auraInputTheme = {
   ...inputTheme,
@@ -21,7 +21,7 @@ export const auraInputTheme = {
         'rounded-md border-input-border bg-transparent placeholder:text-muted hover:border-input-border focus:border-ring focus:ring-1 focus:ring-ring disabled:opacity-50'
       ]
     },
-    // Forevector: Aura's field (`.ui-input`, interface.css:303) is 32 tall, padded 12, 14/20; its
+    // Aura's field (`.ui-input`, interface.css:303) is 32 tall, padded 12, 14/20; its
     // small one (`.ui-input-small`) only drops to 28 and 12px. The 24px one is the editor's own.
     size: {
       xs: 'h-6 px-2 text-xs',
@@ -33,7 +33,7 @@ export const auraInputTheme = {
 }
 
 /**
- * Forevector: the size a text field takes when it names none. Dialogs set Aura's 32px (`md`), the
+ * The size a text field takes when it names none. Dialogs set Aura's 32px (`md`), the
  * size of `.ui-input` beside their 32px buttons.
  */
 export const appInputSizeKey: InjectionKey<'xs' | 'sm' | 'md' | 'lg'> = Symbol('app-input-size')

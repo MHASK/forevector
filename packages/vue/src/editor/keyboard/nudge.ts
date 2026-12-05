@@ -1,8 +1,8 @@
 import { useEventListener } from '@vueuse/core'
 
-import { DEFAULT_NUDGE_PREFERENCES, gridNudge, resolveEditorProfile } from '@open-pencil/core'
-import type { Editor } from '@open-pencil/core'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import { DEFAULT_NUDGE_PREFERENCES, gridNudge, resolveEditorProfile } from '@onnich/core'
+import type { Editor } from '@onnich/core'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import type { OpenOverlays } from '#vue/lifecycle/overlays'
 
@@ -58,7 +58,7 @@ export function bindNudgeKeys(
       const nudge = gridNudge(selectionOrigin(store), { x, y }, profile.snapGrid)
       store.nudgeSelected(nudge.x, nudge.y)
     } else {
-      // Forevector: the nudge amounts from Settings, 1 and 10 unless changed.
+      // The nudge amounts from Settings, 1 and 10 unless changed.
       const { small, big } = store.state.nudgePreferences ?? DEFAULT_NUDGE_PREFERENCES
       const step = e.shiftKey ? big : small
       store.nudgeSelected(x * step, y * step)

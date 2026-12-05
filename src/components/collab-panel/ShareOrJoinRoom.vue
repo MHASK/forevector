@@ -12,7 +12,7 @@ const JOIN_ERROR_ID = 'collab-join-error'
 </script>
 
 <template>
-  <!-- Forevector: before a room, Share's frame holds Share live as its high-contrast button, then
+  <!-- Before a room, Share's frame holds Share live as its high-contrast button, then
        a field to join a room by its link, and a footnote when there is something to say. -->
   <button
     type="button"

@@ -7,8 +7,8 @@ import {
   type WorkspaceAuditAction,
   type WorkspaceAuditEvent,
   type WorkspaceAuditTargetKind
-} from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { AuditFilter } from '@/app/cloud/teams/admin'
 import { useDateFormat } from '@/app/i18n/date'
@@ -19,7 +19,7 @@ import AppSelect from '@/components/ui/select/AppSelect.vue'
 import { cloudTeams } from './ui'
 
 /**
- * Forevector: a workspace's audit log, newest first: who changed what, on which target, what it
+ * A workspace's audit log, newest first: who changed what, on which target, what it
  * was before and after, and when; filtered by kind of change or of target.
  */
 const ANY = 'any'

@@ -8,8 +8,8 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed, ref } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import type { TaskCard } from '@/app/forevector/versions/board/card'
 import { STAGES } from '@/app/forevector/work/model'
@@ -31,7 +31,7 @@ import { useStageNames } from './stages'
 import type { BoardCard, BoardCards } from './useBoardCards'
 
 /**
- * Forevector: one stage's column on the Board, Aura's (aura-shell
+ * One stage's column on the Board, Aura's (aura-shell
  * `components/ui/workspace-dashboard.tsx:116-207`): the stage's glyph, name and count and a + that
  * makes a task in it, its task cards newest first, ten until "Show N more", and while a card is
  * carried over it the outline saying where it goes. A card shows its task's details on a click or

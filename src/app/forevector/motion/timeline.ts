@@ -3,10 +3,10 @@
  * each of Figma's top-level frames owns one, and a row for each layer in it that animates or is
  * selected, with a row for each property it keyframes.
  */
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { hasKeyframes } from '@open-pencil/scene-graph/motion'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { hasKeyframes } from '@onnich/scene-graph/motion'
 
-import { MOTION_PROPERTIES, motionProperty } from './keyframes'
+import { MOTION_PROPERTIES, motionProperty, trackOf } from './keyframes'
 
 /** The layers that own a timeline when they sit right on the page. */
 const TIMELINE_OWNERS: ReadonlySet<SceneNode['type']> = new Set(['FRAME', 'COMPONENT', 'INSTANCE'])
@@ -44,7 +44,7 @@ function layerProperties(node: SceneNode, selected: boolean): TimelineProperty[]
   const own = MOTION_PROPERTIES.filter(
     (property) =>
       (selected && (property.id !== 'fill' || node.fills.length > 0)) ||
-      (node.keyframeTracks[property.address]?.keyframes.length ?? 0) > 0
+      (trackOf(node, property.address)?.keyframes.length ?? 0) > 0
   ).map((property) => ({ address: property.address, id: property.id }))
   const brought = Object.entries(node.keyframeTracks)
     .filter(([address, track]) => !motionProperty(address) && track.keyframes.length > 0)

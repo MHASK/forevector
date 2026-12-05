@@ -7,8 +7,8 @@ import { PopoverClose, PopoverContent, PopoverPortal } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { SharedStyleKind } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { SharedStyleKind } from '@onnich/scene-graph'
+import { useMessages } from '@onnich/vue/i18n'
 
 import IconButton from '@/components/ui/button/IconButton.vue'
 import { useInlineSide } from '@/components/ui/direction/inline-side'

@@ -2,9 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import { pageId, rect } from '#core-tests/helpers/layout'
 
-import { computeLayout } from '@open-pencil/core/layout'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { computeLayout } from '@onnich/core/layout'
+import { SceneGraph } from '@onnich/scene-graph'
+import { getNodeOrThrow } from '@onnich/test-support/assert'
 
 describe('layout mode NONE', () => {
   test('computeLayout does nothing for NONE layout', () => {

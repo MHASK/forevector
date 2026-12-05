@@ -3,8 +3,8 @@ import { useClipboard } from '@vueuse/core'
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { PeerRole } from '@open-pencil/collab'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { PeerRole } from '@onnich/collab'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useRoomShareLink } from '@/app/forevector/roles/share'
 import { useLinkCopiedNotice } from '@/components/forevector/share/copied'
@@ -50,7 +50,7 @@ async function copyLink() {
 </script>
 
 <template>
-  <!-- Forevector: Share's access field, which lists the link's roles for the room key's holder. -->
+  <!-- Share's access field, which lists the link's roles for the room key's holder. -->
   <AppSelect
     v-if="options.length > 1"
     v-model="role"

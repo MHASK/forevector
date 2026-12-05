@@ -1,9 +1,5 @@
-import {
-  createDefaultEditorState,
-  type EditorState,
-  type SwitchPageOptions
-} from '@open-pencil/core'
-import type { ColorProfile } from '@open-pencil/scene-graph'
+import { createDefaultEditorState, type EditorState, type SwitchPageOptions } from '@onnich/core'
+import type { ColorProfile } from '@onnich/scene-graph'
 
 import type { EditorPreparation, EditorPreparationHandle } from '@/app/editor/preparation/types'
 import { appPreferences } from '@/app/settings/preferences/store'
@@ -15,10 +11,10 @@ export function createInitialAppEditorState(pageId: string): AppEditorState {
     // New pages and sections take their colors from the interface theme, as in Figma.
     theme: resolvedAppTheme.value,
     snappingPreferences: { ...appPreferences.value.editing.snapping },
-    // Forevector: the nudge amounts from Settings › Advanced.
+    // The nudge amounts from Settings › Advanced.
     nudgePreferences: { ...appPreferences.value.editing.nudge },
     showUI: true,
-    // Forevector: rulers start hidden, as in Figma (Shift+R shows them).
+    // Rulers start hidden, as in Figma (Shift+R shows them).
     showRulers: false,
     showRemoteCursors: true,
     activeRibbonTab: 'panels',

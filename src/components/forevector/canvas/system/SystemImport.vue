@@ -6,7 +6,7 @@
  */
 import { shallowRef, useTemplateRef } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@onnich/std/errors'
 
 import { editTokens } from '@/app/forevector/canvas/brand/token/store'
 import {

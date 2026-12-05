@@ -36,7 +36,7 @@
   "stdioEnabled": "Diesen Server verwenden",
   "stdioContinue": "Weiter",
   "stdioApproveTitle": "Diesen Befehl ausführen lassen?",
-  "stdioApproveDescription": "Tomadora startet dieses Programm, wenn ein Modell seine Werkzeuge braucht, mit deinem Zugriff auf diesen Computer. Erlaube es nur, wenn du ihm vertraust.",
+  "stdioApproveDescription": "Onnich startet dieses Programm, wenn ein Modell seine Werkzeuge braucht, mit deinem Zugriff auf diesen Computer. Erlaube es nur, wenn du ihm vertraust.",
   "stdioApproveVariables": "Mit {names} gesetzt.",
   "stdioAllow": "Erlauben",
   "stdioBack": "Zurück",

@@ -1,11 +1,11 @@
 import { afterAll, describe, expect, test } from 'bun:test'
 
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { convertFills, convertStrokes } from '@open-pencil/fig/node-change'
-import type { Paint } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SkiaRenderer } from '@onnich/core/canvas'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import { convertFills, convertStrokes } from '@onnich/fig/node-change'
+import type { Paint } from '@onnich/kiwi/fig/codec'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 const SIZE = 4
 

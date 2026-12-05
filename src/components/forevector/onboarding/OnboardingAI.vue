@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, shallowRef } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { localMCPAvailable } from '@/app/automation/mcp/runtime'
 import type { AIConnectState } from '@/app/forevector/ai/connect'
@@ -14,7 +14,7 @@ import OnboardingHeader from './OnboardingHeader.vue'
 import { onboarding } from './ui'
 
 /**
- * Forevector: the AI step, around builder AI's shared AIConnect (onboarding-exports.md § AI): the
+ * The AI step, around builder AI's shared AIConnect (onboarding-exports.md § AI): the
  * step's title over the rows, and under them Continue without AI, or Continue once something is
  * connected, with a line naming what was connected. On the desktop a terminal agent can take this
  * app's own MCP server instead.

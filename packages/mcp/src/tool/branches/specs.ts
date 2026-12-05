@@ -1,5 +1,5 @@
 /**
- * Forevector: the tools an agent reads which line a document's tab is on with, so it can tell the
+ * The tools an agent reads which line a document's tab is on with, so it can tell the
  * person where its work went. Editing a file starts a branch of it (user, 2026-12-04: branch on
  * every file, the file on disk too): saves go to the branch, and the file changes only when a
  * person merges it. Both only read; there is no merge tool, as agents never merge. Nothing here

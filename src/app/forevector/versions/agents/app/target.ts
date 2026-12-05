@@ -1,5 +1,5 @@
 /**
- * Forevector: what an agent run edits, by its mode (`../mode.ts`), opened without moving the
+ * What an agent run edits, by its mode (`../mode.ts`), opened without moving the
  * person's tab, page, viewport or selection:
  *
  * - Live: the task's branch document, the one the person works in (made, as a person's, when the

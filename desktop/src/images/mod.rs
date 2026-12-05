@@ -1,4 +1,4 @@
-//! Forevector: Remove background on this Mac. The Swift library in `swift/vision-mask` asks
+//! Remove background on this Mac. The Swift library in `swift/vision-mask` asks
 //! Apple's Vision framework for the image's subject and makes everything else transparent, on the
 //! device, with no network. Other systems answer that it is unavailable, and the editor offers the
 //! person's own fal or Recraft key instead (`src/app/forevector/images/background`).

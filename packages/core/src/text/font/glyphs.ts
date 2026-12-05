@@ -1,5 +1,5 @@
-import type { FontVariation } from '@open-pencil/scene-graph'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
+import type { FontVariation } from '@onnich/scene-graph'
+import type { VisualBounds } from '@onnich/scene-graph/geometry'
 
 import { fontManager } from '#core/text/font/manager'
 
@@ -352,6 +352,11 @@ export interface GlyphOutlineSource {
   extents(glyphId: number, fontSize: number): VisualBounds | null
   /** The cap height at the font's axes, in ems; HarfBuzz measures `H` when no table declares it. */
   capHeight(): number
+  /**
+   * The font file at its axes, the same number for every source made from them, so a
+   * renderer that keeps glyphs by font shares them across paragraphs.
+   */
+  readonly fontId?: number
 }
 
 /**
@@ -403,7 +408,9 @@ function outlineSource(
       glyphId < parsed.glyphCount ? glyphCommands(parsed, instance, glyphId, fontSize) : null,
     extents: (glyphId, fontSize) =>
       glyphId < parsed.glyphCount ? glyphBox(parsed, instance, glyphId, fontSize) : null,
-    capHeight: () => instanceCapHeight(parsed, instance)
+    capHeight: () => instanceCapHeight(parsed, instance),
+    // An instance's id is unique to its font file and axes.
+    fontId: instance.id
   }
 }
 

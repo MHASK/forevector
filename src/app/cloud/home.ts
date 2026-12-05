@@ -1,8 +1,8 @@
 import { joinURL } from 'ufo'
 import { computed } from 'vue'
 
-import type { WorkspaceSummary } from '@open-pencil/cloud/contract'
-import { useAutoRefresh } from '@open-pencil/vue/shared/refresh'
+import type { WorkspaceSummary } from '@onnich/cloud/contract'
+import { useAutoRefresh } from '@onnich/vue/shared/refresh'
 
 import { openExternalLink } from '@/app/shell/ui'
 import { IS_CLOUD_SITE } from '@/constants'

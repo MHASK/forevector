@@ -1,13 +1,13 @@
-import type { Effect, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { getNodeLocalMatrix } from '@open-pencil/scene-graph/coordinate'
-import { nodeHasRadius, nodeHasSmoothCorners } from '@open-pencil/scene-graph/corners'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
-import { isVisibleMask } from '@open-pencil/scene-graph/masks'
-import type { Mat3 } from '@open-pencil/scene-graph/matrix'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import { clipsChildren } from '@open-pencil/scene-graph/node-defaults'
-import { hasDrawnLayerFilter } from '@open-pencil/scene-graph/paints'
-import { hasDrawnShaderEffect } from '@open-pencil/scene-graph/shaders'
+import type { Effect, SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { getNodeLocalMatrix } from '@onnich/scene-graph/coordinate'
+import { nodeHasRadius, nodeHasSmoothCorners } from '@onnich/scene-graph/corners'
+import type { VisualBounds } from '@onnich/scene-graph/geometry'
+import { isVisibleMask } from '@onnich/scene-graph/masks'
+import type { Mat3 } from '@onnich/scene-graph/matrix'
+import Matrix from '@onnich/scene-graph/matrix'
+import { clipsChildren } from '@onnich/scene-graph/node-defaults'
+import { hasDrawnLayerFilter } from '@onnich/scene-graph/paints'
+import { hasDrawnShaderEffect } from '@onnich/scene-graph/shaders'
 
 import {
   backdropReach,
@@ -86,7 +86,7 @@ export function nodeRequiresAtomicChunk(graph: SceneGraph, node: SceneNode): boo
           effect.type === 'TEXTURE' ||
           effect.type === 'NOISE')
     ) ||
-    // Forevector: CSS-style filters and shader effects run on what the layer and its children
+    // CSS-style filters and shader effects run on what the layer and its children
     // draw together.
     hasDrawnLayerFilter(node.filters) ||
     hasDrawnShaderEffect(node.effects)
@@ -236,9 +236,66 @@ export function countDescendants(graph: SceneGraph, nodeIds: string[]) {
 }
 
 /**
- * The chunks of `rootId`'s subtree in draw order, each numbered by `order` from its position in
- * that order; `topId` is the page child the subtree lies under.
+ * The chunks of `rootId`'s subtree in draw order, each numbered by its position in that order;
+ * `topId` is the page child the subtree lies under. Built a layer at a time (`step`),
+ * so a page's index can be built over frames (`./stepped`).
  */
+export class SubtreeChunks {
+  readonly chunks: RenderChunk[] = []
+  private position = 0
+  private readonly stack: string[]
+
+  constructor(
+    private readonly graph: SceneGraph,
+    rootId: string,
+    private readonly topId: string,
+    private readonly topIndex: number,
+    private readonly counts: Map<string, number>
+  ) {
+    this.stack = [rootId]
+  }
+
+  get done(): boolean {
+    return this.stack.length === 0
+  }
+
+  /** Takes the next layer in draw order: its chunk, and its children when it splits. */
+  step(): void {
+    const { graph, counts } = this
+    const nodeId = this.stack.pop()
+    if (!nodeId) return
+    const node = graph.getNode(nodeId)
+    if (!node?.visible) return
+    const descendantCount = counts.get(nodeId) ?? 1
+    const split = shouldSplit(graph, node, descendantCount)
+    const kind: RenderChunkKind = split ? 'self' : 'subtree'
+    const bounds = indexableChunkBounds(graph, node, kind)
+    if (bounds) {
+      const nodeCount = split ? 1 : descendantCount
+      this.chunks.push({
+        id: `${nodeId}:${kind}`,
+        nodeId,
+        kind,
+        context: chunkContext(graph, node),
+        interruptible: split || !nodeRequiresAtomicChunk(graph, node),
+        painterOrder: painterOrderOf(this.topIndex, this.position),
+        topId: this.topId,
+        localOrder: this.position++,
+        ...bounds,
+        nodeCount,
+        estimatedCost: estimateCost(nodeCount, node),
+        backdropReach: backdropReach(graph, node, !split)
+      })
+    }
+    if (!split) return
+    for (let childIndex = node.childIds.length - 1; childIndex >= 0; childIndex--) {
+      const childId = node.childIds[childIndex]
+      if (childId) this.stack.push(childId)
+    }
+  }
+}
+
+/** The chunks of `rootId`'s subtree in draw order, built at once (`SubtreeChunks`). */
 export function buildChunks(
   graph: SceneGraph,
   rootId: string,
@@ -246,40 +303,7 @@ export function buildChunks(
   topIndex: number,
   counts: Map<string, number>
 ) {
-  const chunks: RenderChunk[] = []
-  let position = 0
-  const stack = [rootId]
-  while (stack.length > 0) {
-    const nodeId = stack.pop()
-    if (!nodeId) continue
-    const node = graph.getNode(nodeId)
-    if (!node?.visible) continue
-    const descendantCount = counts.get(nodeId) ?? 1
-    const split = shouldSplit(graph, node, descendantCount)
-    const kind: RenderChunkKind = split ? 'self' : 'subtree'
-    const bounds = indexableChunkBounds(graph, node, kind)
-    if (bounds) {
-      const nodeCount = split ? 1 : descendantCount
-      chunks.push({
-        id: `${nodeId}:${kind}`,
-        nodeId,
-        kind,
-        context: chunkContext(graph, node),
-        interruptible: split || !nodeRequiresAtomicChunk(graph, node),
-        painterOrder: painterOrderOf(topIndex, position),
-        topId,
-        localOrder: position++,
-        ...bounds,
-        nodeCount,
-        estimatedCost: estimateCost(nodeCount, node),
-        backdropReach: backdropReach(graph, node, !split)
-      })
-    }
-    if (!split) continue
-    for (let childIndex = node.childIds.length - 1; childIndex >= 0; childIndex--) {
-      const childId = node.childIds[childIndex]
-      if (childId) stack.push(childId)
-    }
-  }
-  return chunks
+  const subtree = new SubtreeChunks(graph, rootId, topId, topIndex, counts)
+  while (!subtree.done) subtree.step()
+  return subtree.chunks
 }

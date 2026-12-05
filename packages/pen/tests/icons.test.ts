@@ -1,15 +1,15 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { PenNode } from '@open-pencil/pen'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { withIconTint } from '@open-pencil/scene-graph/icons'
+import type { PenNode } from '@onnich/pen'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { withIconTint } from '@onnich/scene-graph/icons'
 import {
   hasInstanceOverride,
   instanceMainComponent,
   syncInstance
-} from '@open-pencil/scene-graph/instances'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+} from '@onnich/scene-graph/instances'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { expectDefined, getNodeOrThrow } from '@onnich/test-support/assert'
 
 import { parseDocument } from './helpers/document'
 import { lightDark, SEMANTIC_THEMES } from './helpers/themes'

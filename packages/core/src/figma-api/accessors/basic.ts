@@ -1,23 +1,23 @@
 import * as v from 'valibot'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { getAxisAlignedWorldBounds, getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import { TRANSFORM_FIELDS as NODE_TRANSFORM_FIELDS } from '@open-pencil/scene-graph/fields'
-import { computeAccurateBounds, visualBoundsToRect } from '@open-pencil/scene-graph/geometry'
-import { findInstanceAncestor, recordInstanceOverride } from '@open-pencil/scene-graph/instances'
-import { recapturedAspectRatio } from '@open-pencil/scene-graph/layout'
-import type { Mat3 } from '@open-pencil/scene-graph/matrix'
-import { FITTED_CONTAINER_TYPES } from '@open-pencil/scene-graph/node-defaults'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { getAxisAlignedWorldBounds, getWorldMatrix } from '@onnich/scene-graph/coordinate'
+import { TRANSFORM_FIELDS as NODE_TRANSFORM_FIELDS } from '@onnich/scene-graph/fields'
+import { computeAccurateBounds, visualBoundsToRect } from '@onnich/scene-graph/geometry'
+import { findInstanceAncestor, recordInstanceOverride } from '@onnich/scene-graph/instances'
+import { recapturedAspectRatio } from '@onnich/scene-graph/layout'
+import type { Mat3 } from '@onnich/scene-graph/matrix'
+import { FITTED_CONTAINER_TYPES } from '@onnich/scene-graph/node-defaults'
+import type { Rect } from '@onnich/scene-graph/primitives'
 import {
   computeConstrainedResizeChanges,
   createResizeSnapshot,
   scaledGeometryChanges,
   type ResizeSnapshot
-} from '@open-pencil/scene-graph/resize'
-import { rescaleNodeTree } from '@open-pencil/scene-graph/scaling'
-import { slotPropertyId } from '@open-pencil/scene-graph/slots'
-import { renameChanges } from '@open-pencil/scene-graph/text'
+} from '@onnich/scene-graph/resize'
+import { rescaleNodeTree } from '@onnich/scene-graph/scaling'
+import { slotPropertyId } from '@onnich/scene-graph/slots'
+import { renameChanges } from '@onnich/scene-graph/text'
 
 import { assertNodeEditable } from '#core/editor/capabilities'
 import {

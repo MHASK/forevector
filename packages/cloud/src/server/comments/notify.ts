@@ -8,7 +8,7 @@ import { textContent } from 'comark/utils'
 import { uniq } from 'es-toolkit'
 import type { Kysely, Transaction } from 'kysely'
 
-import { DAY_MS } from '@open-pencil/std/timing'
+import { DAY_MS } from '@onnich/std/timing'
 
 /**
  * How many comment emails one person's comments may send in a day, and how many one account may

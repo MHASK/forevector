@@ -1,14 +1,14 @@
 import { sumBy } from 'es-toolkit/math'
 
-import type { Fill, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { Fill, SceneGraph, SceneNode } from '@onnich/scene-graph'
 import {
   colorToSRGBHex,
   compositeOver,
   contrastRatio,
   convertColor
-} from '@open-pencil/scene-graph/color'
-import { counterAxisSpacingOf } from '@open-pencil/scene-graph/layout'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph/color'
+import { counterAxisSpacingOf } from '@onnich/scene-graph/layout'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import type { DescribeIssue } from './issues'
 import { CONTAINER_TYPES, findAncestorBackground } from './shared'

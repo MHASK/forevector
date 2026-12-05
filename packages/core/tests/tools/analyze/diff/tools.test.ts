@@ -1,11 +1,11 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { ALL_TOOLS, diffDocuments } from '@open-pencil/core/tools'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
-import { registerTestFont } from '@open-pencil/test-support/fonts/bundled'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { ALL_TOOLS, diffDocuments } from '@onnich/core/tools'
+import { SceneGraph } from '@onnich/scene-graph'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { expectDefined, getNodeOrThrow } from '@onnich/test-support/assert'
+import { registerTestFont } from '@onnich/test-support/fonts/bundled'
 beforeAll(() => registerTestFont())
 
 type DiffResult = { diff?: string | null; message?: string; error?: string }

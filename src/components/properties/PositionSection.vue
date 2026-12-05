@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { useEditorCommands } from '@open-pencil/vue/editor/commands'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { PositionControlsRoot } from '@open-pencil/vue/primitives/PositionControls'
+import { useEditorCommands } from '@onnich/vue/editor/commands'
+import { useMessages } from '@onnich/vue/i18n'
+import { PositionControlsRoot } from '@onnich/vue/primitives/PositionControls'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import NumberField from '@/components/inputs/NumberField.vue'
@@ -43,7 +43,7 @@ function handleAlign(
       actions
     }"
   >
-    <!-- Forevector: the measured Layout block. The six alignment buttons and More actions sit in
+    <!-- The measured Layout block. The six alignment buttons and More actions sit in
     the section head; X, Y and the angle share one row of three, and rotate 90 degrees is the angle
     field's end cell. The flips join the aspect lock beside W and H (layout/size/SizeControls). -->
     <PanelSection v-if="active" :label="panels.position">

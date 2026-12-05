@@ -2,8 +2,8 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { acpPermissionOptionTestId, vTestId } from '@open-pencil/vue/testing'
+import { useMessages } from '@onnich/vue/i18n'
+import { acpPermissionOptionTestId, vTestId } from '@onnich/vue/testing'
 
 import { ALLOW_MODE, type PermissionQuestion } from '@/app/shell/permission/questions'
 import { summarizeToolCall } from '@/app/shell/permission/tool-call'
@@ -27,7 +27,7 @@ const emit = defineEmits<{
 const ui = tv(permissionStyles)()
 const ai = useMessages('ai')
 const t = useMessages('permission')
-// Forevector: a step an agent working on Home's files and tasks asks about.
+// A step an agent working on Home's files and tasks asks about.
 const work = useMessages('work/agent')
 
 const toolCall = computed(() => (question.kind === 'tool' ? question.params.toolCall : null))
@@ -111,7 +111,7 @@ const otherAllowOptions = computed(() => allowOptions.value.slice(1))
             {{ t.modeRequest({ agent: question.agent, mode: question.mode }) }}
           </p>
         </template>
-        <!-- Forevector: the editor words the question in the agent's name; the lines name what it touches. -->
+        <!-- The editor words the question in the agent's name; the lines name what it touches. -->
         <template v-else-if="question.kind === 'work'">
           <h1 :class="ui.title()">{{ work.approvalTitle }}</h1>
           <p :class="ui.subtitle()">{{ question.action }}</p>
@@ -167,7 +167,7 @@ const otherAllowOptions = computed(() => allowOptions.value.slice(1))
             {{ mainOption.name }}
           </AppButton>
         </template>
-        <!-- Forevector: a work step is allowed or refused, as a file is. -->
+        <!-- A work step is allowed or refused, as a file is. -->
         <template v-else-if="question.kind === 'work'">
           <AppButton color="neutral" variant="ghost" @click="emit('answer', null)">
             {{ work.approvalRefuse }}

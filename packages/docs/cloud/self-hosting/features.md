@@ -1,6 +1,6 @@
 ---
 title: Access and Features
-description: Choose who can use a self-hosted OpenPencil Cloud server and how, and turn on embedding, connected apps, and a community gallery.
+description: Choose who can use a self-hosted Onnich Cloud server and how, and turn on embedding, connected apps, and a community gallery.
 ---
 
 # Access and Features
@@ -31,7 +31,7 @@ Only `/embed/…` pages may be framed; every other page of the server refuses to
 
 ## Your Name on the Server's Pages
 
-The server's public pages, such as its community gallery, carry your name rather than OpenPencil's: the bar shows the server's address, the gallery, and help, and the footer your legal links with a small "Powered by OpenPencil". Name the server, add your logo, and point help at your own page under `[deployment.branding]`:
+The server's public pages, such as its community gallery, carry your name rather than Onnich's: the bar shows the server's address, the gallery, and help, and the footer your legal links with a small "Powered by Onnich". Name the server, add your logo, and point help at your own page under `[deployment.branding]`:
 
 ```toml
 [deployment.branding]
@@ -40,7 +40,7 @@ logo_url = "https://acme.example/logo.svg"
 help_url = "https://intranet.acme.example/design-help"
 ```
 
-Without `help_url`, help goes to the OpenPencil documentation. The addresses must be `http` or `https`.
+Without `help_url`, help goes to the Onnich documentation. The addresses must be `http` or `https`.
 
 ## Editor Versions
 

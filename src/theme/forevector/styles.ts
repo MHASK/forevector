@@ -1,5 +1,5 @@
 /**
- * Forevector: making and managing local styles, laid out as Figma UI3's style picker, style
+ * Making and managing local styles, laid out as Figma UI3's style picker, style
  * editor and Local styles list (research/figma-variables-libraries.md §3 at the Forevector root),
  * in Aura's colours. A style row is 30 tall with its 16px swatch or "Ag" 8 before the name; a
  * folder's rows sit in 24 more; the editor is 304 wide, its fields the panel's 24.

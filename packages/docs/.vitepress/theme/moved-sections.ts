@@ -7,7 +7,7 @@ const URL_SCHEME = Object.fromEntries(
 )
 
 /**
- * Sections that moved to pages of their own when OpenPencil Cloud got its own section. The server
+ * Sections that moved to pages of their own when Onnich Cloud got its own section. The server
  * redirects the old pages (`public/_redirects`) and the browser keeps the `#section`, which the
  * new page doesn't have, so the first load sends it on to where that section lives now.
  */
@@ -150,7 +150,7 @@ const MOVED_SECTIONS: Record<string, Record<string, string>> = {
     'how-it-works': '/user-guide/collaboration#where-the-file-lives',
     tips: '/user-guide/collaboration#share-a-file'
   },
-  // Was /user-guide/openpencil-cloud.
+  // Was /user-guide/onnich-cloud.
   '/cloud/': {
     'connect-a-server': '/cloud/connect',
     'your-account': '/cloud/account',

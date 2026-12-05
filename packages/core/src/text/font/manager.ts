@@ -2,15 +2,15 @@
 
 import { uniq } from 'es-toolkit/array'
 
-import type { CanvasKit, TypefaceFontProvider } from '@open-pencil/canvaskit'
-import type { FontVariation, SceneGraph } from '@open-pencil/scene-graph'
+import type { CanvasKit, TypefaceFontProvider } from '@onnich/canvaskit'
+import type { FontVariation, SceneGraph } from '@onnich/scene-graph'
 import {
   faceLoadKey,
   namesWeight,
   normalizeFontFamily,
   parseFontStyle
-} from '@open-pencil/scene-graph/font-style'
-import { DEADLINE_MS, withDeadline } from '@open-pencil/std/timing'
+} from '@onnich/scene-graph/font-style'
+import { DEADLINE_MS, withDeadline } from '@onnich/std/timing'
 
 import { DEFAULT_FONT_FAMILY, IS_BROWSER } from '#core/constants'
 import {
@@ -63,7 +63,7 @@ export class FontManager {
   private unavailableFaces = new Map<string, FontUnavailableReason>()
   /** Faces a load looked for everywhere and found nowhere, until one of them loads after all. */
   private missingFaces = new Set<string>()
-  /** Forevector: faces drawn as missing while their load still runs, by `family|style`. */
+  /** Faces drawn as missing while their load still runs, by `family|style`. */
   private readonly deferredFaces = new Set<string>()
   private readonly deferredListeners = new Set<() => void>()
   private supplementalFamilyData = new Map<string, ArrayBuffer[]>()
@@ -99,7 +99,7 @@ export class FontManager {
   >()
   /** Layers kept off the canvas while their fonts are prepared, by graph, with how many hold each. */
   private blockedNodes = new WeakMap<SceneGraph, Map<string, number>>()
-  /** Forevector: the blocked layers the canvas left out of a drawing, which must draw again. */
+  /** The blocked layers the canvas left out of a drawing, which must draw again. */
   private leftOutNodes = new WeakMap<SceneGraph, Set<string>>()
   private fontProvider: TypefaceFontProvider | null = null
   private fontProviders = new Set<TypefaceFontProvider>()
@@ -231,7 +231,7 @@ export class FontManager {
       else if (blocked.delete(nodeId)) shown.push(nodeId)
     }
     if (shown.length === 0) return
-    // Forevector: of those, the ones a drawing left out, the only ones to draw again.
+    // Of those, the ones a drawing left out, the only ones to draw again.
     const leftOutNodes = this.leftOutNodes.get(graph)
     const leftOut = leftOutNodes ? shown.filter((nodeId) => leftOutNodes.delete(nodeId)) : []
     for (const listener of this.unblockListeners) listener(graph, shown, leftOut)
@@ -253,7 +253,7 @@ export class FontManager {
   }
 
   /**
-   * Forevector: whether the canvas leaves `nodeId` out of what it draws now, blocked on its
+   * Whether the canvas leaves `nodeId` out of what it draws now, blocked on its
    * fonts; one left out is reported when unblocked, so only what was drawn without it draws again.
    */
   leavesOutBlockedNode(graph: SceneGraph, nodeId: string): boolean {
@@ -284,7 +284,7 @@ export class FontManager {
     this.hostFontRequests.clear()
   }
 
-  /** Lets a host that bundles `@open-pencil/core/assets` itself say where each file ended up. */
+  /** Lets a host that bundles `@onnich/core/assets` itself say where each file ended up. */
   setBundledFontLocator(locate: BundledFontLocator | null): void {
     this.bundled.setLocator(locate)
   }
@@ -539,7 +539,7 @@ export class FontManager {
     characters = '',
     signal?: AbortSignal
   ): Promise<ArrayBuffer | null> {
-    // Forevector: a load that ends, found or not, settles a face drawn as missing meanwhile.
+    // A load that ends, found or not, settles a face drawn as missing meanwhile.
     return withHarfBuzz(this.findFont(family, style, characters, signal)).finally(() =>
       this.settleDeferredFace(family, style)
     )
@@ -593,7 +593,7 @@ export class FontManager {
   }
 
   /**
-   * Forevector: draws a face still loading as a missing one, its saved glyphs or the substitute,
+   * Draws a face still loading as a missing one, its saved glyphs or the substitute,
    * until it loads; for text that stopped waiting for it, such as a page shown before its slow
    * fonts arrive. Loading it clears this, and text measured meanwhile is laid out again.
    */
@@ -606,18 +606,18 @@ export class FontManager {
     for (const listener of this.deferredListeners) listener()
   }
 
-  /** Forevector: whether a face drawn as missing is still loading, not found nowhere yet. */
+  /** Whether a face drawn as missing is still loading, not found nowhere yet. */
   isFaceDeferred(family: string, style: string): boolean {
     return this.deferredFaces.has(`${family}|${style}`)
   }
 
-  /** Forevector: calls the listener when a face starts or stops being drawn while it loads. */
+  /** Calls the listener when a face starts or stops being drawn while it loads. */
   onDeferredFacesChanged(listener: () => void): () => void {
     this.deferredListeners.add(listener)
     return () => this.deferredListeners.delete(listener)
   }
 
-  /** Forevector: the face's load ended, found or not; it no longer reads as loading. */
+  /** The face's load ended, found or not; it no longer reads as loading. */
   settleDeferredFace(family: string, style: string): void {
     if (!this.deferredFaces.delete(`${family}|${style}`)) return
     for (const listener of this.deferredListeners) listener()

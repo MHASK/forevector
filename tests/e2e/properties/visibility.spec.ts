@@ -1,4 +1,4 @@
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { expect, test, useEditorSetup } from '#tests/e2e/fixtures'
 import { propertyItems, propertySection } from '#tests/helpers/properties'
@@ -93,8 +93,8 @@ test('multi-selection list add is one undo step', async () => {
 
   const strokeCounts = () =>
     editor.page.evaluate(() => {
-      const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      const store = window.onnich?.getStore?.()
+      if (!store) throw new Error('Onnich store not initialized')
       return [...store.state.selectedIds].map((id) => store.getNode(id)?.strokes.length ?? -1)
     })
 

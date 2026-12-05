@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 
 import { toRaw } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   INTERFACE_SCALE_CURRENT_ID,

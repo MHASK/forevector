@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { renderNodesToSVG, renderSVGNode } from '@open-pencil/core/io/formats/svg'
-import { parsePenFile } from '@open-pencil/pen'
-import { SceneGraph, type Stroke } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { renderNodesToSVG, renderSVGNode } from '@onnich/core/io/formats/svg'
+import { parsePenFile } from '@onnich/pen'
+import { SceneGraph, type Stroke } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { renderNodeSVGElement } from '#core/io/formats/svg/export'
 

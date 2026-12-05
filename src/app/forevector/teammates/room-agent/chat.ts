@@ -1,5 +1,5 @@
 /**
- * Forevector: the room's shared agent sessions as conversations of the chat panel
+ * The room's shared agent sessions as conversations of the chat panel
  * (`src/components/chat/ChatPanel.vue`): the one this app shares and each one a peer shares, listed
  * with the panel's conversations and opened in its place, read and prompted there
  * (`src/components/forevector/teammates/RoomAgentChat.vue`). The rules are the session's own:
@@ -8,7 +8,7 @@
  */
 import { computed, shallowRef, type ShallowRef } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useActiveEditorStoreRef, type EditorStore } from '@/app/editor/active-store'
 

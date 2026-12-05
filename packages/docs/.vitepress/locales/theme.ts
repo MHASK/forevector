@@ -4,7 +4,8 @@ import { developersSidebar, docsSidebar, sectionMatch } from '#docs/sidebars.ts'
 import type { DefaultTheme } from 'vitepress'
 
 /** The same edit link as the English pages; a locale's own config replaces the root's. */
-const EDIT_PATTERN = 'https://github.com/open-pencil/open-pencil/edit/master/packages/docs/:path'
+// Onnich's repository.
+const EDIT_PATTERN = 'https://github.com/MHASK/forevector/edit/main/packages/docs/:path'
 
 export const localeThemeConfig = (
   prefix: string,

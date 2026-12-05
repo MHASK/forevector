@@ -1,8 +1,8 @@
 import { shallowRef, watch } from 'vue'
 
-import { createCloudAPIClient, downloadCloudDocument } from '@open-pencil/cloud/client'
-import { cloudCommunityPath, parseCloudLinkPath } from '@open-pencil/cloud/contract'
-import { messageStores } from '@open-pencil/vue/i18n'
+import { createCloudAPIClient, downloadCloudDocument } from '@onnich/cloud/client'
+import { cloudCommunityPath, parseCloudLinkPath } from '@onnich/cloud/contract'
+import { messageStores } from '@onnich/vue/i18n'
 
 import type { EditorStore } from '@/app/editor/session'
 import { storageFetch } from '@/app/integrations/storage/s3/fetch'

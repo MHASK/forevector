@@ -1,8 +1,8 @@
-import type { NodeType, SceneNode } from '@open-pencil/scene-graph'
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
+import type { NodeType, SceneNode } from '@onnich/scene-graph'
+import { createDefaultNode } from '@onnich/scene-graph/node-defaults'
 
 /**
- * Forevector: a layer as a page load sends it: the fields a new layer of its type would not
+ * A layer as a page load sends it: the fields a new layer of its type would not
  * start with. Creating it with `createNodeWithId` fills the rest back in, so it makes the same
  * layer while the worker copies, and this thread reads, about a tenth of the fields.
  */
@@ -75,4 +75,52 @@ export function sentLayer(node: SceneNode): SentLayer {
       Reflect.set(sent, key, value)
   }
   return sent
+}
+
+/**
+ * About how many values copying `layer` to another thread visits: its fields and, two levels
+ * down, the items of the lists and records they hold. A long text's glyphs or a drawn shape's
+ * points take as long to copy as hundreds of plain layers, so pieces of a page load are cut by it.
+ */
+export function sentLayerWeight(layer: SentLayer): number {
+  let weight = 0
+  for (const value of Object.values(layer)) weight += 1 + valuesIn(value, 2)
+  return weight
+}
+
+function valuesIn(value: unknown, depth: number): number {
+  if (depth === 0 || value === null || typeof value !== 'object' || ArrayBuffer.isView(value))
+    return 0
+  const items: Iterable<unknown> =
+    Array.isArray(value) || value instanceof Map || value instanceof Set
+      ? value.values()
+      : Object.values(value)
+  let count = 0
+  for (const item of items) count += 1 + valuesIn(item, depth - 1)
+  return count
+}
+
+/**
+ * `created` as a page load sends it, in pieces of at most `maxLayers` layers whose weights
+ * (`sentLayerWeight`) add up to at most `maxWeight`; a layer heavier than that goes alone.
+ */
+export function* sentPieces(
+  created: Iterable<readonly [string, SceneNode]>,
+  maxLayers: number,
+  maxWeight: number
+): Generator<SentLayer[]> {
+  let piece: SentLayer[] = []
+  let weight = 0
+  for (const [, node] of created) {
+    const layer = sentLayer(node)
+    const layerWeight = sentLayerWeight(layer)
+    if (piece.length > 0 && (piece.length >= maxLayers || weight + layerWeight > maxWeight)) {
+      yield piece
+      piece = []
+      weight = 0
+    }
+    piece.push(layer)
+    weight += layerWeight
+  }
+  if (piece.length > 0) yield piece
 }

@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode, VariableModeMap } from '@open-pencil/scene-graph'
-import { isRecord } from '@open-pencil/std/records'
+import type { SceneGraph, SceneNode, VariableModeMap } from '@onnich/scene-graph'
+import { isRecord } from '@onnich/std/records'
 
 import { prepareScalarBindings } from '../overrides/scalar-bindings'
 import { isVariable } from '../variables'

@@ -1,4 +1,4 @@
-import type { OpenPencilWindowAPI } from './app/browser-bridge'
+import type { OnnichWindowAPI } from './app/browser-bridge'
 
 export {}
 
@@ -20,13 +20,13 @@ declare global {
   }
 
   interface Window {
-    openPencil?: OpenPencilWindowAPI
-    /** Forevector: the same object as `openPencil`, under the product's name. */
-    tomadora?: OpenPencilWindowAPI
+    onnich?: OnnichWindowAPI
+    /** The scripting object under the names it had before. */
+    tomadora?: OnnichWindowAPI
     showOpenFilePicker?(options?: FilePickerOptions): Promise<FileSystemFileHandle[]>
     showSaveFilePicker?(options?: FilePickerOptions): Promise<FileSystemFileHandle>
     mockWindowOpen?(url: string): void
     /** Defined by the desktop shell; read through `src/app/tauri/capabilities.ts`. */
-    readonly __OPENPENCIL_DESKTOP_CAPABILITIES__?: unknown
+    readonly __ONNICH_DESKTOP_CAPABILITIES__?: unknown
   }
 }

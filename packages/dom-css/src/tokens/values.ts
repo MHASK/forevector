@@ -1,11 +1,11 @@
-import type { Easing, Spring, TokenUnit, Variable, VariableScope } from '@open-pencil/scene-graph'
+import type { Easing, Spring, TokenUnit, Variable, VariableScope } from '@onnich/scene-graph'
 import {
   easingBezier,
   easingSpring,
   springPosition,
   springSettleTime,
   tokenNumberInUnit
-} from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/variables'
 
 import { variableNamespace } from './names'
 

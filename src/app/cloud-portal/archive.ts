@@ -5,9 +5,9 @@ import {
   createCloudAPIClient,
   downloadCloudDocument,
   downloadCloudImage
-} from '@open-pencil/cloud/client'
-import type { CloudAccountDeletion, CloudDocumentKind } from '@open-pencil/cloud/contract'
-import { isAbortError } from '@open-pencil/std/errors'
+} from '@onnich/cloud/client'
+import type { CloudAccountDeletion, CloudDocumentKind } from '@onnich/cloud/contract'
+import { isAbortError } from '@onnich/std/errors'
 
 import { withCloudComments } from '@/app/cloud/comments/file'
 import { bundleExportFiles, createZipEntryNamer } from '@/app/document/export/zip'
@@ -34,7 +34,7 @@ const EXTENSIONS = {
   design: 'fig',
   board: 'jam',
   slides: 'deck',
-  // Forevector: a canvas project's stored bundle, gzipped JSON (`src/app/cloud/canvas/bundle.ts`).
+  // A canvas project's stored bundle, gzipped JSON (`src/app/cloud/canvas/bundle.ts`).
   canvas: 'fvcanvas'
 } as const satisfies Record<CloudDocumentKind, string>
 
@@ -121,7 +121,7 @@ export async function saveAccountArchive(
       client.getDocument(document.id),
       client.documentComments(document.id).list()
     ])
-    // Forevector: a canvas project leaves as its stored bundle; its pictures stay on the server.
+    // A canvas project leaves as its stored bundle; its pictures stay on the server.
     if (stored.document.kind === 'canvas') {
       const bundle = await downloadCloudImage(stored, objectFetch, options.signal)
       return { bytes: bundle, fileName: documentFileName(document.name, 'canvas') }

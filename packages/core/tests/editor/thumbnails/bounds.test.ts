@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@onnich/scene-graph'
 
 import { RenderedBoundsCache } from '#core/canvas/renderer/visual-bounds'
 import { layerThumbnailBounds } from '#core/editor/thumbnails/bounds'

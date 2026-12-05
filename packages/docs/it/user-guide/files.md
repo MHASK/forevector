@@ -6,7 +6,7 @@ description: Apri documenti e pagine web, inserisci file e salva il tuo lavoro.
 
 # Aprire e salvare
 
-OpenPencil apre e salva i file `.fig`, lo stesso formato usato da Figma. Apre anche pagine web e i file `.pen` di pen.dev.
+Onnich apre e salva i file `.fig`, lo stesso formato usato da Figma. Apre anche pagine web e i file `.pen` di pen.dev.
 
 ## Aprire un documento
 
@@ -52,6 +52,6 @@ I file più piccoli richiedono più tempo per il salvataggio. **Veloce** salva c
 
 ## Recuperare il lavoro non salvato
 
-OpenPencil conserva una copia dei documenti che non hai mai salvato su file, anche dopo che ne hai chiuso le schede. La pagina iniziale le elenca in **Lavoro non salvato**: aprine una per continuare a lavorarci, o scegli **Scarta** per eliminare la copia.
+Onnich conserva una copia dei documenti che non hai mai salvato su file, anche dopo che ne hai chiuso le schede. La pagina iniziale le elenca in **Lavoro non salvato**: aprine una per continuare a lavorarci, o scegli **Scarta** per eliminare la copia.
 
 Le copie restano su questo computer, in questo browser o in questa app, e non sostituiscono il salvataggio. Per smettere di conservarle, disattiva **Conserva automaticamente il lavoro non salvato** in **Impostazioni → Generali → Ripristino**.

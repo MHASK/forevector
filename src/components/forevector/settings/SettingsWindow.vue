@@ -9,10 +9,10 @@ import IconCpu from '~icons/lucide/cpu'
 import IconShield from '~icons/lucide/shield'
 import IconSlidersHorizontal from '~icons/lucide/sliders-horizontal'
 
-import { formatShortcutKeys } from '@open-pencil/vue/editor/commands'
-import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { formatShortcutKeys } from '@onnich/vue/editor/commands'
+import { useViewportKind } from '@onnich/vue/editor/viewport-kind'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { CLOUD_INCLUDED, homeCloudAccount } from '@/app/cloud/integration'
 import { nativeSizePx } from '@/app/forevector/interface-scale/native-size'
@@ -65,7 +65,7 @@ import settingsAuraTheme from '@/theme/forevector/settings-aura'
 import settingsWindowTheme from '@/theme/forevector/settings-window'
 
 /**
- * Forevector: Settings as a page over the whole window, laid out as Aura's settings
+ * Settings as a page over the whole window, laid out as Aura's settings
  * (`settings-layout.tsx`): down the side, Back, the account, a search that narrows the list to the
  * pages it matches, and four pages in named groups with their rarer ones under them; beside it a
  * toolbar over the open page, titled, its rows laid out as Aura's. The pages themselves, and
@@ -461,7 +461,7 @@ provideSettingsPageTitle(
                 class="flex min-h-0 min-w-0 flex-1 flex-col"
                 data-test-id="settings-ai-panel"
               >
-                <!-- Forevector: Settings > AI as Aura's Agents page; the models list is in its Advanced. -->
+                <!-- Settings > AI as Aura's Agents page; the models list is in its Advanced. -->
                 <AISettingsPage>
                   <template #campaign><CampaignNoteHost placement="settings-models" /></template>
                   <ChatSettingsSection />

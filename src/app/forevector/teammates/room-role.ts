@@ -1,11 +1,11 @@
 /**
- * Forevector: the role each tab's room pass gives it (`forevector/roles/access.ts`, as the room
+ * The role each tab's room pass gives it (`forevector/roles/access.ts`, as the room
  * session's `role`), for its agents (`./role.ts`). The session binds it here while the tab is in
  * the room, so agents read it without importing the rooms, which import the editor's tabs.
  */
 import type { Ref } from 'vue'
 
-import type { PeerRole } from '@open-pencil/collab'
+import type { PeerRole } from '@onnich/collab'
 
 import type { EditorStore } from '@/app/editor/active-store'
 

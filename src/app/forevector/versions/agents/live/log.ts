@@ -1,5 +1,5 @@
 /**
- * Forevector: a Live run's edit log (Agent modes, Live). The agent edits the document the person
+ * A Live run's edit log (Agent modes, Live). The agent edits the document the person
  * is in, like a teammate; every one of its edits is attributed to the run, and each piece it
  * touched (a layer, variable or collection) can go back to how the run first found it, alone or
  * all together, afterwards.
@@ -12,8 +12,8 @@
  */
 import { isEqual } from 'es-toolkit'
 
-import type { DocumentChange } from '@open-pencil/core'
-import type { SceneGraph, SceneNode, Variable, VariableCollection } from '@open-pencil/scene-graph'
+import type { DocumentChange } from '@onnich/core'
+import type { SceneGraph, SceneNode, Variable, VariableCollection } from '@onnich/scene-graph'
 
 import { encodedEqual, entryOf } from '@/app/forevector/versions/engine/codec'
 import { defaultNodeOf, storedFields } from '@/app/forevector/versions/engine/snapshot'

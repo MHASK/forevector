@@ -1,5 +1,5 @@
 {
-  "name": "@open-pencil/scene-graph",
+  "name": "@onnich/scene-graph",
   "version": "0.18.0-beta.1",
   "license": "Apache-2.0",
   "repository": {
@@ -7,7 +7,6 @@
     "url": "git+https://github.com/MHASK/forevector.git",
     "directory": "packages/scene-graph"
   },
-  "funding": "https://ko-fi.com/dannote",
   "files": [
     "dist",
     "src",
@@ -243,6 +242,12 @@
       "import": "./dist/mutation-impact.js",
       "default": "./dist/mutation-impact.js"
     },
+    "./node-versions": {
+      "types": "./dist/node-versions.d.ts",
+      "bun": "./src/node-versions.ts",
+      "import": "./dist/node-versions.js",
+      "default": "./dist/node-versions.js"
+    },
     "./node-defaults": {
       "types": "./dist/node-defaults.d.ts",
       "bun": "./src/node-defaults.ts",
@@ -458,7 +463,7 @@
   },
   "dependencies": {
     "@noble/hashes": "^2.4.0",
-    "@open-pencil/std": "workspace:*",
+    "@onnich/std": "workspace:*",
     "bidi-js": "^1.1.0",
     "culori": "^4.0.2",
     "es-toolkit": "^1.52.0",
@@ -471,8 +476,8 @@
     "valibot": "^1.5.0"
   },
   "devDependencies": {
-    "@open-pencil/package-artifacts-tools": "workspace:*",
-    "@open-pencil/test-support": "workspace:*",
+    "@onnich/package-artifacts-tools": "workspace:*",
+    "@onnich/test-support": "workspace:*",
     "@types/bun": "^1.3.14",
     "@types/culori": "^4.0.1",
     "tsdown": "^0.22.14",

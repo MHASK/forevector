@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import { hexColor, toolDriver } from './tool-driver'
 
@@ -35,8 +35,8 @@ export function stickyDriver(page: () => Page) {
     /** Setup: notes centred on page points, for specs whose subject is how notes look. */
     add(notes: StickyNoteSetup[]) {
       return page().evaluate((specs) => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        const store = window.onnich?.getStore?.()
+        if (!store) throw new Error('Onnich store not initialized')
         for (const spec of specs) {
           const note = store.createStickyNote(store.state.currentPageId, spec)
           const [body, author] = store.graph.getChildren(note.id)

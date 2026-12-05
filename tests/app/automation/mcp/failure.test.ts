@@ -10,7 +10,7 @@ describe('restartFixesMCPFailure', () => {
     ['malformed', true],
     ['unreachable', true],
     ['unknown', true],
-    // Installing or updating fixes these, and restarts the server itself.
+    // The app's own release fixes these, or quitting the other copy of the app that runs a server.
     ['not-installed', false],
     ['outdated', false],
     // The system refuses the command; restarting would fail the same way.

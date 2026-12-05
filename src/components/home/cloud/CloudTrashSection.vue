@@ -2,9 +2,9 @@
 import { useAsyncState, useNow } from '@vueuse/core'
 import { computed, ref, shallowRef, watch } from 'vue'
 
-import type { TrashedDocument } from '@open-pencil/cloud/contract'
-import { DAY_MS } from '@open-pencil/std/timing'
-import { useMessages, useLocale } from '@open-pencil/vue/i18n'
+import type { TrashedDocument } from '@onnich/cloud/contract'
+import { DAY_MS } from '@onnich/std/timing'
+import { useMessages, useLocale } from '@onnich/vue/i18n'
 
 import { findCloudServer } from '@/app/cloud/servers/store'
 import { cloudAPIClient, cloudConnection } from '@/app/cloud/sessions/connection'

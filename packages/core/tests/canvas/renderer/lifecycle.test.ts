@@ -1,8 +1,8 @@
 import { expect, test, mock, spyOn } from 'bun:test'
 
-import type { Font, Paint, Surface } from '@open-pencil/canvaskit'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { Font, Paint, Surface } from '@onnich/canvaskit'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { SkiaRenderer } from '#core/canvas'
 import { createImageFilterCache, createMaskFilterCache } from '#core/canvas/effects'

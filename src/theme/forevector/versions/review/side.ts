@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: the Review screen's right column, Notes over the Conversation (plans: `diff.md`,
+ * The Review screen's right column, Notes over the Conversation (plans: `diff.md`,
  * Simplified for design), in Aura's pull request parts (aura-shell `ui/pr-overview.css`
  * `.ui-pr-activity*`, `ui/conflicts.css`, `ui/pr-thread.css`):
  * - `column`, `head`, `title`, `count`: 360 wide, after a line; its 40px bar naming it 12px/600.

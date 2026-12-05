@@ -1,12 +1,12 @@
 /**
- * Forevector: the desktop app's record of approved stdio MCP servers
+ * The desktop app's record of approved stdio MCP servers
  * (`desktop/src/host/user_mcp.rs`): approve one after the person allowed its command line,
  * forget one they removed, and read what one was approved as.
  */
 import { invoke } from '@tauri-apps/api/core'
 import * as v from 'valibot'
 
-import { IS_TAURI } from '@open-pencil/core/constants'
+import { IS_TAURI } from '@onnich/core/constants'
 
 import type { MCPStdioApproval, MCPStdioServerID } from './types'
 

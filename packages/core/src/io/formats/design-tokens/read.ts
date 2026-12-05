@@ -2,7 +2,7 @@ import { isPlainObject } from 'es-toolkit/predicate'
 import { basename, dirname, join, normalize } from 'pathe'
 import * as v from 'valibot'
 
-import { appendAll } from '@open-pencil/std/arrays'
+import { appendAll } from '@onnich/std/arrays'
 
 import { pathName } from './paths'
 import { ownExtension } from './types'
@@ -17,7 +17,7 @@ export interface DesignTokenSourceFile {
 export interface ReadToken {
   /** Placed path, `$root` included, as references name it. */
   path: string[]
-  /** Layer-panel name: the original OpenPencil kept, or the path joined with `/`. */
+  /** Layer-panel name: the original Onnich kept, or the path joined with `/`. */
   name: string
   type: string | undefined
   value: unknown
@@ -97,9 +97,9 @@ function extensionsOf(node: Record<string, unknown>): Record<string, unknown> {
   return isPlainObject(node.$extensions) ? node.$extensions : {}
 }
 
-/** The collection and mode a file says it holds, which OpenPencil writes into each mode file. */
+/** The collection and mode a file says it holds, which Onnich writes into each mode file. */
 function modeInfo(parsed: Record<string, unknown> | undefined) {
-  // Forevector: our own key or upstream's (`ownExtension`).
+  // Our own key or the older one (`ownExtension`).
   const own = v.safeParse(modeExtensionSchema, parsed && ownExtension(extensionsOf(parsed)))
   return own.success ? own.output : {}
 }
@@ -334,7 +334,7 @@ function splitComposites(collections: readonly ReadCollection[]) {
 
 /**
  * Reads token files into collections and modes. A resolver document, a Tokens Studio `$themes`
- * file, or OpenPencil's mode extension says how files combine; otherwise each file is a mode of a
+ * file, or Onnich's mode extension says how files combine; otherwise each file is a mode of a
  * collection named after its folder, as Figma imports one mode per file.
  */
 export function readDesignTokens(files: readonly DesignTokenSourceFile[]): DesignTokenBundle {

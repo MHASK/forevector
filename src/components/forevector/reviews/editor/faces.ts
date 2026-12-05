@@ -1,7 +1,7 @@
 import { computed, toValue, type MaybeRefOrGetter } from 'vue'
 
-import type { CommentReviewer, CommentThread } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { CommentReviewer, CommentThread } from '@onnich/scene-graph'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import { useCollabIdentity } from '@/app/collab/identity'
 import { roomForStore } from '@/app/collab/rooms'
@@ -12,7 +12,7 @@ import { presenceOf } from '@/app/presence/registry'
 import { PEER_COLORS } from '@/constants'
 
 /**
- * Forevector: the colour each face of a review is drawn in: the one its thread recorded for the
+ * The colour each face of a review is drawn in: the one its thread recorded for the
  * name, else the room's for a person here now, yours for you, else one the name always picks. An
  * agent's face is on its owner's colour.
  */

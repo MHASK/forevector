@@ -1,4 +1,4 @@
-// Forevector: Cloud lists canvas projects beside the editor's files.
+// Cloud lists canvas projects beside the editor's files.
 import type { ListedDocumentKind } from '@/components/document/kinds'
 
 /** A place the home tab lists documents from. */
@@ -9,7 +9,7 @@ export type HomeCloudAccount = {
   name: string
   email: string
   image?: string | null
-  /** The Cloud server's host, such as `cloud.openpencil.dev`. */
+  /** The Cloud server's host, such as `onnich.com`. */
   host: string
 }
 
@@ -30,25 +30,25 @@ export type CloudDocumentRow = {
   kind?: ListedDocumentKind
   previewURL?: string | null
   editedAt: string
-  /** Forevector: when it changed, for the file browser to say it as Figma's does. */
+  /** When it changed, for the file browser to say it as Figma's does. */
   updatedAt?: string
   editedBy?: string
   sync: CloudSyncState
   /** Shared beyond the workspace, with people or a link. */
   shared?: boolean
-  /** Forevector: `comment` too. */
+  /** `comment` too. */
   permission: 'edit' | 'comment' | 'view'
   /** The library the document is published as in its workspace. */
   libraryName?: string
-  /** Forevector: the project it is filed under, null for a draft. */
+  /** The project it is filed under, null for a draft. */
   projectId?: string | null
-  /** Forevector: whether its library reaches the whole workspace rather than its team. */
+  /** Whether its library reaches the whole workspace rather than its team. */
   libraryWorkspaceWide?: boolean
-  /** Forevector: who made it, whose face its card shows; null when Cloud does not say. */
+  /** Who made it, whose face its card shows; null when Cloud does not say. */
   owner?: { id: string; name: string; image?: string | null } | null
-  /** Forevector: whether Home's archive holds it, the mark its list's "Hiding archived" reads. */
+  /** Whether Home's archive holds it, the mark its list's "Hiding archived" reads. */
   archived?: boolean
-  /** Forevector: whether the person may archive it here. */
+  /** Whether the person may archive it here. */
   archivable?: boolean
 }
 
@@ -65,7 +65,7 @@ export type CloudTrashRow = {
   canPurge: boolean
 }
 
-/** Forevector: a project as Home shows it, a folder of files as Figma's file browser draws one. */
+/** A project as Home shows it, a folder of files as Figma's file browser draws one. */
 export type CloudProjectCard = {
   id: string
   name: string

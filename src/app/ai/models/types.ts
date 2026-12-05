@@ -1,4 +1,4 @@
-import type { AIProviderID } from '@open-pencil/core/constants'
+import type { AIProviderID } from '@onnich/core/constants'
 
 import type { AgentChoices } from '@/app/ai/agents/acp/options'
 
@@ -48,7 +48,7 @@ export type AIModelConnection = {
   customBaseURL: string
   customAPIType: 'completions' | 'responses'
   credentialProfileId: string
-  /** The Home Cloud workspace whose plan pays for an `openpencil` connection. */
+  /** The Home Cloud workspace whose plan pays for an `onnich` connection. */
   cloudWorkspaceId?: string
 }
 

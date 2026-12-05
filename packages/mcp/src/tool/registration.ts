@@ -10,8 +10,8 @@ import type {
 } from '@modelcontextprotocol/server'
 import * as v from 'valibot'
 
-import { CODEGEN_PROMPT, toolInputFor } from '@open-pencil/core/tools'
-import { DOCUMENT_KINDS, type DocumentKind } from '@open-pencil/scene-graph'
+import { CODEGEN_PROMPT, toolInputFor } from '@onnich/core/tools'
+import { DOCUMENT_KINDS, type DocumentKind } from '@onnich/scene-graph'
 
 import { askPath, type PathConsent } from '#mcp/consent'
 import type { RPCJSONObject } from '#mcp/json'
@@ -54,11 +54,11 @@ export type MCPAgentKind = (typeof MCP_AGENT_KINDS)[number]
 export interface MCPAgentSession {
   id: string
   kind: MCPAgentKind
-  /** The app chat the session belongs to, from its `x-openpencil-chat` header. */
+  /** The app chat the session belongs to, from its `MCP_CHAT_HEADER` header. */
   chat?: string
   /**
    * Whether the client loads tools only up to a total schema size, from its
-   * `x-openpencil-defers-tools` header: the session gets `call_mcp_tool`, and tool schemas
+   * `MCP_DEFERS_TOOLS_HEADER` header: the session gets `call_mcp_tool`, and tool schemas
    * leave out `document_id` and `page_id`, since its calls go to its chat's document.
    */
   defersTools?: boolean
@@ -124,7 +124,7 @@ export function registerTools(mcpServer: McpServer, options: RegisterToolsOption
         description: toolOptions.description ?? descriptor.description,
         inputSchema: toolInputSchema(toolOptions.inputSchema, toolOptions.advertised),
         annotations: toolAnnotations(descriptor.effect),
-        _meta: { 'openpencil/capabilities': descriptor.capabilities }
+        _meta: { 'onnich/capabilities': descriptor.capabilities }
       },
       async (args, context) => {
         try {
@@ -279,7 +279,7 @@ export function registerTools(mcpServer: McpServer, options: RegisterToolsOption
         })
         const res = result as { ok?: boolean; result?: unknown; target?: unknown; error?: string }
         if (res.ok === false) return fail(new Error(res.error))
-        // Forevector: where a save that missed the file went, as a branch, and the note to pass on.
+        // Where a save that missed the file went, as a branch, and the note to pass on.
         const response: Record<string, unknown> = { ...(res.result as RPCJSONObject), saved: true }
         if (safePath) response.path = safePath.resolved
         if (res.target) response.target = res.target
@@ -478,7 +478,7 @@ export function registerTools(mcpServer: McpServer, options: RegisterToolsOption
       }
     }
   )
-  // Forevector: get_branch and list_branches, read only, go as these do (#mcp/tool/branches/specs).
+  // Get_branch and list_branches, read only, go as these do (#mcp/tool/branches/specs).
   for (const command of ['undo', 'redo', 'get_branch', 'list_branches'] as const) {
     register(
       command,
@@ -540,7 +540,7 @@ export function registerTools(mcpServer: McpServer, options: RegisterToolsOption
     async () => ok({ prompt: CODEGEN_PROMPT })
   )
 
-  // Forevector: Home's work tools, HTML as layers, and the design memory (#mcp/tool/forevector).
+  // Home's work tools, HTML as layers, and the design memory (#mcp/tool/forevector).
   registerForevectorTools(register, { sendRPC, options, mcpServer, resolvedRoot, consent, agent })
   if (agentSession?.defersTools) registerCallTool(mcpServer, callable, options.onToolSettled)
   // A session starts with the tools for the kinds of document the app has open.
@@ -554,7 +554,7 @@ interface CallableTool {
 }
 
 const callToolInputSchema = v.strictObject({
-  toolName: v.pipe(v.string(), v.description('The Tomadora tool, such as create_shape')),
+  toolName: v.pipe(v.string(), v.description('The Onnich tool, such as create_shape')),
   arguments: v.optional(
     v.pipe(v.record(v.string(), v.unknown()), v.description('The arguments its schema describes'))
   )
@@ -574,14 +574,14 @@ function registerCallTool(
     'call_mcp_tool',
     {
       description:
-        'Call a Tomadora tool by name, with the arguments its schema describes. Use it for the Tomadora tools that are not loaded as functions.',
+        'Call a Onnich tool by name, with the arguments its schema describes. Use it for the Onnich tools that are not loaded as functions.',
       inputSchema: toolInputSchema(callToolInputSchema),
       annotations: toolAnnotations('write')
     },
     async ({ toolName, arguments: args = {} }, context) => {
       try {
         const tool = callable.get(toolName)
-        if (!tool) return fail(new Error(`No Tomadora tool named "${toolName}"`))
+        if (!tool) return fail(new Error(`No Onnich tool named "${toolName}"`))
         const parsed = v.safeParse(tool.input, args)
         if (!parsed.success) {
           return fail(

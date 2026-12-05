@@ -1,4 +1,4 @@
-import type { DocumentKind } from '@open-pencil/scene-graph'
+import type { DocumentKind } from '@onnich/scene-graph'
 
 /**
  * The kinds of file Forevector offers to make: Design only, for now. Boards and slides come back

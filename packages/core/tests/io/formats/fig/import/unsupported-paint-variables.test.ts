@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test'
 
-import { materializeDocument } from '@open-pencil/fig'
-import type { NodeChange, VariableAnyValue } from '@open-pencil/kiwi/fig/codec'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import { materializeDocument } from '@onnich/fig'
+import type { NodeChange, VariableAnyValue } from '@onnich/kiwi/fig/codec'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { guid } from '@onnich/test-support/fig/guid'
 
 import { readerSessionOptions, type FigReaderDiagnostic } from '#core/kiwi/fig/session/options'
 
@@ -11,7 +11,7 @@ import { readerSessionOptions, type FigReaderDiagnostic } from '#core/kiwi/fig/s
  * A `Color Scheme` collection with Light and Dark modes, a COLOR variable, and one PAINT
  * variable, as Apple's iOS and iPadOS 27 UI Kit has it: `Fill Variables/Alert/...`
  * variables whose `variableResolvedType` is PAINT, with a full paint (including its blend
- * mode) per mode. See https://github.com/open-pencil/open-pencil/issues/2261
+ * mode) per mode.
  *
  * The records are materialized directly, which is where the reader session's options decide
  * whether the document opens.

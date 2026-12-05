@@ -2,8 +2,8 @@
 import { tv } from 'tailwind-variants'
 import { computed, ref } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { errorMessage } from '@onnich/std/errors'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { branches } from '@/app/forevector/versions/app'
 import { runNextAction } from '@/app/forevector/versions/board/actions'
@@ -22,7 +22,7 @@ import detailTheme from '@/theme/forevector/work/tasks/detail'
 import { useStageNames } from '../board/stages'
 
 /**
- * Forevector: the branch a task owns, in its detail (plans: `versions-build.md`): its name, its
+ * The branch a task owns, in its detail (plans: `versions-build.md`): its name, its
  * stage, its churn, its review rounds and the latest verdicts, and what can be done with it: open
  * it, read its changes in review, merge it once a person approved its latest round with nothing
  * asked or in conflict (`mergeBlocks`), the reasons it cannot merge said under the button. Its one

@@ -1,5 +1,5 @@
 /**
- * Every Cloud component the rest of the app shows. A build with `VITE_OPENPENCIL_CLOUD=off`
+ * Every Cloud component the rest of the app shows. A build with `VITE_ONNICH_CLOUD=off`
  * resolves this module to `./off`, where each renders nothing, so Cloud's components stay out of
  * that build; components outside Cloud's folders import Cloud only from here.
  */
@@ -18,10 +18,12 @@ export { default as CloudDocumentStatusHost } from '../status/CloudDocumentStatu
 export { default as CloudReportButton } from '../report/CloudReportButton.vue'
 export { default as CloudVersionDialog } from '../versions/CloudVersionDialog.vue'
 export { default as CloudVersionHistory } from '../versions/CloudVersionHistory.vue'
-// Forevector: a workspace's teams and projects in Home's sidebar.
+// A workspace's places, teams and projects, and switcher items in Home's sidebar.
 export { default as CloudWorkspaceTree } from '../teams/CloudWorkspaceTree.vue'
-// Forevector: sharing and saving a canvas project on a team server, outside the editor.
+export { default as CloudWorkspacePlaces } from '../teams/CloudWorkspacePlaces.vue'
+export { default as CloudWorkspaceMenu } from '../teams/CloudWorkspaceMenu.vue'
+// Sharing and saving a canvas project on a team server, outside the editor.
 export { default as CloudDocumentShareDialog } from '../canvas/CloudDocumentShareDialog.vue'
 export { default as CloudSaveToTeamDialog } from '../canvas/CloudSaveToTeamDialog.vue'
-// Forevector: the first run's sign-in step, which signs in to a team server.
+// The first run's sign-in step, which signs in to a team server.
 export { default as CloudOnboardingSignIn } from '@/components/forevector/onboarding/OnboardingSignIn.vue'

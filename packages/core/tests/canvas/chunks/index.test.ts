@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { noise, texture } from '@open-pencil/design-jsx'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { noise, texture } from '@onnich/design-jsx'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { RenderChunkIndex } from '#core/canvas/renderer/chunks'
 

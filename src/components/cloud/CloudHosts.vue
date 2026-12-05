@@ -7,7 +7,7 @@ import CloudDraftSaveHost from './draft/CloudDraftSaveHost.vue'
 import CloudInvitationHost from './invitation/CloudInvitationHost.vue'
 import CloudReportHost from './report/CloudReportHost.vue'
 import CloudShareHost from './share/CloudShareHost.vue'
-// Forevector: teams, projects, groups, and workspace settings.
+// Teams, projects, groups, and workspace settings.
 import CloudTeamsHost from './teams/CloudTeamsHost.vue'
 
 /**
@@ -22,7 +22,7 @@ import CloudTeamsHost from './teams/CloudTeamsHost.vue'
   <CloudInvitationHost />
   <CloudShareHost />
   <CloudReportHost />
-  <!-- Forevector: setting up, joining, and managing a workspace happen in full-window pages, not dialogs. -->
+  <!-- Setting up, joining, and managing a workspace happen in full-window pages, not dialogs. -->
   <WorkspaceSetupHost />
   <WorkspaceWindow />
   <CloudTeamsHost />

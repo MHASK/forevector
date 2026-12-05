@@ -1,12 +1,12 @@
 import { parseColor } from '../color'
 import type { SceneGraph } from '../graph'
 import { readPluginData, withPluginData } from '../plugin-data/field'
-import { OPEN_PENCIL_PLUGIN_DATA } from '../plugin-data/fields'
+import { ONNICH_PLUGIN_DATA } from '../plugin-data/fields'
 import type { SceneNode } from '../types'
 import { effectiveStatus } from './node'
 import type { FigmaDevStatus, StatusState, StatusWorkflow } from './schema'
 
-const { statuses } = OPEN_PENCIL_PLUGIN_DATA
+const { statuses } = ONNICH_PLUGIN_DATA
 
 /**
  * The states Figma shows, by fixed id. Teams rename them as they like, but a `.fig` file's
@@ -30,7 +30,7 @@ const COMPLETED: StatusState = {
 }
 
 /**
- * Forevector: what a Ready for dev layer shows once someone edits it after it was approved
+ * What a Ready for dev layer shows once someone edits it after it was approved
  * (`src/app/forevector/handoff/`). No workflow lists it, so no menu offers it, yet it reads back in
  * every document, as Figma's own states do.
  */
@@ -100,7 +100,7 @@ export function findStatusState(
   return (
     workflow.states.find((state) => state.id === stateId) ??
     STATUS_WORKFLOW_PRESETS.handoff.states.find((state) => state.id === stateId) ??
-    // Forevector: Changed since ready, which no workflow lists.
+    // Changed since ready, which no workflow lists.
     (stateId === CHANGED_SINCE_READY.id ? CHANGED_SINCE_READY : undefined)
   )
 }

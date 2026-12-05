@@ -1,8 +1,8 @@
 import { useTimeoutFn } from '@vueuse/core'
 import { computed, onScopeDispose, shallowRef, watch } from 'vue'
 
-import { isLayerSearchQuery, type LayerSearchQuery } from '@open-pencil/core'
-import { isAbortError } from '@open-pencil/std/errors'
+import { isLayerSearchQuery, type LayerSearchQuery } from '@onnich/core'
+import { isAbortError } from '@onnich/std/errors'
 
 import {
   runLayerSearch,
@@ -13,7 +13,7 @@ import {
 import { layerSearchState } from './state'
 
 /**
- * Forevector: runs a document's layer search while it is open: again a moment after each change
+ * Runs a document's layer search while it is open: again a moment after each change
  * to what is asked, and quietly after each edit to the document, so the results keep up with it
  * without flickering, and never while a key is being typed.
  */

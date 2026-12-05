@@ -4,7 +4,7 @@ import { DialogTitle } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { computed, watch } from 'vue'
 
-import { MINUTE_MS } from '@open-pencil/std/timing'
+import { MINUTE_MS } from '@onnich/std/timing'
 
 import type { TaskPerson } from '@/app/forevector/work/tasks/view/people'
 import type { TaskId } from '@/app/forevector/work/types'
@@ -52,7 +52,7 @@ const open = computed({
 </script>
 
 <template>
-  <!-- Forevector: a Board card's task details over the window, as Aura's Tasks board opens a card
+  <!-- A Board card's task details over the window, as Aura's Tasks board opens a card
        (aura-shell components/TasksBoard.tsx:752-795, components/tasks/TaskDetailPane.tsx). -->
   <AppDialogRoot
     v-model:open="open"

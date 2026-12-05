@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
+import { SceneGraph, type Fill } from '@onnich/scene-graph'
 
 import { FigmaAPI } from '#core/figma-api'
 

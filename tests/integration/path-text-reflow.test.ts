@@ -1,18 +1,18 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { Editor } from '@open-pencil/core'
-import { parseFigBuffer } from '@open-pencil/fig'
+import type { Editor } from '@onnich/core'
+import { parseFigBuffer } from '@onnich/fig'
 import {
   SceneGraph,
   type Fill,
   type SceneNode,
   type Stroke,
   type VectorNetwork
-} from '@open-pencil/scene-graph'
-import { copyGeometryPaths, copyStrokes } from '@open-pencil/scene-graph/copy'
-import type { ResizeSnapshot } from '@open-pencil/scene-graph/resize'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { uint8ArrayToArrayBuffer } from '@open-pencil/test-support/paths'
+} from '@onnich/scene-graph'
+import { copyGeometryPaths, copyStrokes } from '@onnich/scene-graph/copy'
+import type { ResizeSnapshot } from '@onnich/scene-graph/resize'
+import { expectDefined } from '@onnich/test-support/assert'
+import { uint8ArrayToArrayBuffer } from '@onnich/test-support/paths'
 
 import { exportFigFile } from '#core/io/formats/fig/export'
 import { getTextPathData, layoutPathTextFromAdvances } from '#core/text/path'
@@ -143,7 +143,8 @@ describe('group resize reflows path text instead of squashing it', () => {
       requestRepaint: () => undefined,
       updateNode: (id: string, changes: Partial<SceneNode>) => graph.updateNode(id, changes),
       commitResize: noopCommitResize,
-      commitGroupResize: noopCommitGroupResize
+      commitGroupResize: noopCommitGroupResize,
+      deferringLayout: (edit) => edit()
     } as Editor
 
     const origChild: ResizeSnapshot = {
@@ -266,7 +267,8 @@ describe('direct (non-group) resize reflows path text instead of squashing it', 
       requestRepaint: () => undefined,
       updateNode: (id: string, changes: Partial<SceneNode>) => graph.updateNode(id, changes),
       commitResize: noopCommitResize,
-      commitGroupResize: noopCommitGroupResize
+      commitGroupResize: noopCommitGroupResize,
+      deferringLayout: (edit) => edit()
     } as Editor
 
     const drag: DragResize = {
@@ -395,7 +397,8 @@ describe('resize + export integration: real commit path clears stale raw payload
       requestRepaint: () => undefined,
       updateNode: (id: string, changes: Partial<SceneNode>) => graph.updateNode(id, changes),
       commitResize: noopCommitResize,
-      commitGroupResize: noopCommitGroupResize
+      commitGroupResize: noopCommitGroupResize,
+      deferringLayout: (edit) => edit()
     } as Editor
 
     const drag: DragResize = {

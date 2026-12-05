@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { stillFrameEncoding, stillFramePixels } from '@open-pencil/scene-graph/paints'
+import { stillFrameEncoding, stillFramePixels } from '@onnich/scene-graph/paints'
 
 /** RGBA pixels with every alpha set to `alpha`. */
 function pixels(count: number, alpha: number): Uint8ClampedArray {

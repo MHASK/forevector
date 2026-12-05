@@ -5,9 +5,9 @@ import {
   parseFigFile,
   populateAllFigPages,
   populateFigPage
-} from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
+} from '@onnich/core/io/formats/fig'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
 
 import {
   figArchive,

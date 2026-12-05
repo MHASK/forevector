@@ -1,5 +1,5 @@
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { DocumentKind, EnabledLibraryBinding, SceneNode } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@onnich/scene-graph'
+import type { DocumentKind, EnabledLibraryBinding, SceneNode } from '@onnich/scene-graph'
 
 import type { PortableSceneGraphData } from '#core/kiwi/fig/parse/portable-data'
 
@@ -55,13 +55,19 @@ export function serializedSceneGraphTransferList(data: SerializedSceneGraph): Tr
  * Clone the graph state that page population may mutate while retaining immutable imported
  * resources by reference. Population replaces node fields and mutates child ID arrays, but only
  * reads image bytes, variables, source changes, GUID mappings, blobs, and schema bytes.
+ *
+ * `shareLayers` keeps the graph's own layer objects, for a copy that nothing
+ * populates and whose writes read its layers and write nothing to them (`export/patch/fields.ts`).
  */
-export function cloneSceneGraphForFigExport(graph: SceneGraph): SceneGraph {
+export function cloneSceneGraphForFigExport(
+  graph: SceneGraph,
+  { shareLayers = false }: { shareLayers?: boolean } = {}
+): SceneGraph {
   const cloned = new SceneGraph()
   cloned.rootId = graph.rootId
-  cloned.nodes = new Map(
-    [...graph.nodes].map(([id, node]) => [id, { ...node, childIds: [...node.childIds] }])
-  )
+  cloned.nodes = shareLayers
+    ? new Map(graph.nodes)
+    : new Map([...graph.nodes].map(([id, node]) => [id, { ...node, childIds: [...node.childIds] }]))
   cloned.images = new Map(graph.images)
   cloned.variables = new Map(graph.variables)
   cloned.variableCollections = new Map(graph.variableCollections)

@@ -69,11 +69,11 @@ export function createWorkspaceRequests(
     async getUsage(workspaceId: string): Promise<WorkspaceUsage> {
       return (await documents.usage({ params: { workspaceId } })).usage
     },
-    /** Forevector: invitations waiting for the signed-in account, addressed to its email. */
+    /** Invitations waiting for the signed-in account, addressed to its email. */
     async listPendingWorkspaceInvitations(): Promise<PendingWorkspaceInvitation[]> {
       return (await contract.pendingInvitations()).invitations
     },
-    /** Forevector: joins the workspace of an invitation waiting for the signed-in account. */
+    /** Joins the workspace of an invitation waiting for the signed-in account. */
     acceptPendingWorkspaceInvitation(invitationId: string): Promise<JoinedWorkspace> {
       return contract.acceptPendingInvitation({ params: { invitationId } })
     }

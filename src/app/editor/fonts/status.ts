@@ -1,9 +1,9 @@
 import { computed, onScopeDispose, ref } from 'vue'
 
-import { computeAllLayouts } from '@open-pencil/core/layout'
-import { DocumentFontUses, fontManager, fontResolver } from '@open-pencil/core/text'
-import { errorMessage } from '@open-pencil/std/errors'
-import { useEditorEvent } from '@open-pencil/vue/editor/events'
+import { computeAllLayouts } from '@onnich/core/layout'
+import { DocumentFontUses, fontManager, fontResolver } from '@onnich/core/text'
+import { errorMessage } from '@onnich/std/errors'
+import { useEditorEvent } from '@onnich/vue/editor/events'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { loadFont, onInstalledFontsChanged, requestLocalFontAccess } from '@/app/editor/fonts'
@@ -34,7 +34,7 @@ export function useDocumentFontStatus() {
   useEditorEvent('font:resolution-changed', refresh)
   // Fonts a paste or script loads reach no resolver, so their arrival refreshes the status too.
   useEditorEvent('font:loaded', refresh)
-  // Forevector: a face a page stopped waiting for reads as loading until its load ends.
+  // A face a page stopped waiting for reads as loading until its load ends.
   onScopeDispose(fontManager.onDeferredFacesChanged(refresh))
   useEditorEvent('graph:replaced', rebuild)
   useEditorEvent('page:changed', rebuild)

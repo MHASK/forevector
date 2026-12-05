@@ -1,6 +1,6 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { Fill, SceneNode } from '@open-pencil/scene-graph'
-import { isLayerContainer } from '@open-pencil/scene-graph/node-defaults'
+import type { Canvas } from '@onnich/canvaskit'
+import type { Fill, SceneNode } from '@onnich/scene-graph'
+import { isLayerContainer } from '@onnich/scene-graph/node-defaults'
 
 import { hasImageAdjustments } from '#core/canvas/images/adjustments'
 import { isRecordingPatternTile } from '#core/canvas/patterns/tiles'
@@ -65,7 +65,7 @@ export function drawShapeThroughNodePicture(
     return
   }
   const cached = r.nodePictures.get(node.id)
-  // Forevector: a picture of text drawn unshaped holds only for tiles coarser than it says.
+  // A picture of text drawn unshaped holds only for tiles coarser than it says.
   if (
     cached &&
     cached.fontGeneration === r.fontGeneration &&

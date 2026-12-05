@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { CommentReply, CommentThread } from '@open-pencil/scene-graph'
+import type { CommentReply, CommentThread } from '@onnich/scene-graph'
 
 import {
   commentReadKey,

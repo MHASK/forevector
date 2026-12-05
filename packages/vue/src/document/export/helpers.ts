@@ -3,20 +3,20 @@ import { isEqual } from 'es-toolkit/predicate'
 import { computed } from 'vue'
 import type { ComputedRef } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
-import { BUILTIN_IO_FORMATS, IORegistry, type BuiltinIOFormatId } from '@open-pencil/core/io'
-import type { ExportSetting, ExportSize, PluginDataEntry } from '@open-pencil/scene-graph'
+import type { Editor } from '@onnich/core'
+import { BUILTIN_IO_FORMATS, IORegistry, type BuiltinIOFormatId } from '@onnich/core/io'
+import type { ExportSetting, ExportSize, PluginDataEntry } from '@onnich/scene-graph'
 import {
   compactExportSetting,
   EXPORT_FORMAT_IDS,
   type ExportFormatId
-} from '@open-pencil/scene-graph/export-format'
+} from '@onnich/scene-graph/export-format'
 import {
   MAX_EXPORT_SCALE,
   MIN_EXPORT_SCALE,
   clampExportScale
-} from '@open-pencil/scene-graph/export-scale'
-import { OPEN_PENCIL_PLUGIN_DATA, withPluginData } from '@open-pencil/scene-graph/plugin-data'
+} from '@onnich/scene-graph/export-scale'
+import { ONNICH_PLUGIN_DATA, withPluginData } from '@onnich/scene-graph/plugin-data'
 
 import { useSceneComputed } from '#vue/internal/scene-computed/use'
 
@@ -141,7 +141,7 @@ function syncExportSettingsPluginData(
 ): PluginDataEntry[] {
   return withPluginData(
     pluginData,
-    OPEN_PENCIL_PLUGIN_DATA.exportSettings,
+    ONNICH_PLUGIN_DATA.exportSettings,
     settings.length > 0 ? settings : undefined
   )
 }
@@ -199,7 +199,7 @@ export function createExportSettingActions(editor: Editor, targetIds: ComputedRe
   }
 
   /**
-   * Forevector: a fixed width or height in place of the scale, as Figma's `512w` and `64h`;
+   * A fixed width or height in place of the scale, as Figma's `512w` and `64h`;
    * undefined goes back to the scale.
    */
   function updateSize(index: number, size: ExportSize | undefined) {
@@ -211,7 +211,7 @@ export function createExportSettingActions(editor: Editor, targetIds: ComputedRe
     )
   }
 
-  /** Forevector: the setting's other options, such as its suffix and SVG's; defaults left out. */
+  /** The setting's other options, such as its suffix and SVG's; defaults left out. */
   function updateOptions(
     index: number,
     options: Partial<Omit<ExportSetting, 'scale' | 'format' | 'size'>>

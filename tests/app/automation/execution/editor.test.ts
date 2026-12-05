@@ -1,9 +1,9 @@
 import 'fake-indexeddb/auto'
 import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
 
-import { fontManager } from '@open-pencil/core/text'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createDeferred } from '@open-pencil/std/async'
+import { fontManager } from '@onnich/core/text'
+import { SceneGraph } from '@onnich/scene-graph'
+import { createDeferred } from '@onnich/std/async'
 
 import { executeWithDocumentUndo } from '@/app/automation/execution/editor'
 import { createEditorStore, type EditorStore } from '@/app/editor/session/create'

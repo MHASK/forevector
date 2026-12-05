@@ -1,22 +1,22 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createDocumentGraph } from '@open-pencil/core'
+import { createDocumentGraph } from '@onnich/core'
 import {
   createSlidePlayer,
   presentedFrames,
   presentedSlides,
   timelinePosition
-} from '@open-pencil/core/present'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import type { MotionTimeline } from '@open-pencil/scene-graph/motion'
+} from '@onnich/core/present'
+import type { SceneGraph } from '@onnich/scene-graph'
+import type { MotionTimeline } from '@onnich/scene-graph/motion'
 import {
   createSlide,
   defaultLayerAnimation,
   defaultSlideTransition,
   slideRows,
   type SlideTransition
-} from '@open-pencil/scene-graph/slides'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/slides'
+import { easingPreset } from '@onnich/scene-graph/variables'
 
 /** A deck of four slides, the third skipped; the first holds a title and a box. */
 function deck() {

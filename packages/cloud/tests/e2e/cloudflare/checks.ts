@@ -17,8 +17,8 @@ import { createCollaborationTicketService, createDocumentSharingService } from '
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client'
 import * as Y from 'yjs'
 
-import { COLLAB_ACTIONS, MAX_COLLAB_MESSAGE_BYTES, RELAY_SERVER_PEER } from '@open-pencil/collab'
-import { decodeAutomationMessage, encodeAutomationMessage } from '@open-pencil/collab/automation'
+import { COLLAB_ACTIONS, MAX_COLLAB_MESSAGE_BYTES, RELAY_SERVER_PEER } from '@onnich/collab'
+import { decodeAutomationMessage, encodeAutomationMessage } from '@onnich/collab/automation'
 
 // Checks a running Cloud Worker (see run.ts): the API, the editor, and the portal answer, and the relay's
 // Durable Object admits ticket holders, keeps the room, and saves it to PostgreSQL, and an agent's
@@ -143,15 +143,15 @@ async function seed(database: ReturnType<typeof createPostgresCloudDatabase>) {
   return documentId
 }
 
-// Forevector: Tomadora's names.
-for (const path of ['/health', '/ready', '/.well-known/tomadora', '/.well-known/openpencil']) {
+// Onnich's names.
+for (const path of ['/health', '/ready', '/.well-known/tomadora']) {
   const response = await fetch(`${base}${path}`)
   check(response.ok, `${path} answered HTTP ${response.status}`)
 }
 for (const [path, title] of [
-  ['/auth/sign-in', 'Tomadora'],
-  ['/', 'Tomadora'],
-  ['/documents/missing', 'Tomadora']
+  ['/auth/sign-in', 'Onnich'],
+  ['/', 'Onnich'],
+  ['/documents/missing', 'Onnich']
 ]) {
   const page = await fetch(`${base}${path}`, { headers: { Accept: 'text/html' } })
   check(

@@ -8,13 +8,13 @@ import type {
   WorkspaceAuditTargetKind,
   WorkspaceRole,
   WorkspaceSignIn
-} from '@open-pencil/cloud/contract'
+} from '@onnich/cloud/contract'
 
 import { loadWorkspaceBrowser } from './browser'
 import { teamClient, teamDialog, teamFailureOf, type TeamClient, type WorkspaceRef } from './client'
 
 /**
- * Forevector: a workspace's settings for its administrators: the email domains whose people join
+ * A workspace's settings for its administrators: the email domains whose people join
  * by signing in, the invite links open now, and the audit log of what changed.
  */
 

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { limitToSelection } from '@/app/automation/bridge/selection-scope'
 import { createEditorStore, type EditorStore } from '@/app/editor/session'

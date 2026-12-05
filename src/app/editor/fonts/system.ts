@@ -10,8 +10,8 @@ import {
   loadInstalledFace,
   readInstalledFaces,
   type SfntFace
-} from '@open-pencil/core/text'
-import { normalizeFontFamily } from '@open-pencil/scene-graph/font-style'
+} from '@onnich/core/text'
+import { normalizeFontFamily } from '@onnich/scene-graph/font-style'
 
 /** A font file the platform lists, as `desktop/src/fonts/catalog.rs` lists it. */
 interface FontFile {

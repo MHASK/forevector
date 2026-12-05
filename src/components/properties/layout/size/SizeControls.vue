@@ -2,9 +2,9 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { usePosition } from '@open-pencil/vue/controls/position'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useLayoutControlsContext } from '@open-pencil/vue/primitives/LayoutControls'
+import { usePosition } from '@onnich/vue/controls/position'
+import { useMessages } from '@onnich/vue/i18n'
+import { useLayoutControlsContext } from '@onnich/vue/primitives/LayoutControls'
 
 import SizeAxisField from '@/components/properties/layout/size/SizeAxisField.vue'
 import SizeLimitField from '@/components/properties/layout/size/SizeLimitField.vue'
@@ -55,7 +55,7 @@ const visibleSizeLimits = computed(() =>
 </script>
 
 <template>
-  <!-- Forevector: W and H take two of the measured three columns; the third is one joined group of
+  <!-- W and H take two of the measured three columns; the third is one joined group of
   the aspect lock and the flips (they were the rotation row ends before). -->
   <PanelGrid :columns="3">
     <SizeAxisField axis="width" icon="W" :label="panels.width" />

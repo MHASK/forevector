@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: the measured ghost icon button: no fill, radius 6, its icon in the text around it
+ * The measured ghost icon button: no fill, radius 6, its icon in the text around it
  * (gray-2, gray-1 under the pointer), the ghost wash under the pointer and the pressed wash while
  * pressed or open. An on toggle stands up as a selected segment does: the toggle fill and shadow.
  */

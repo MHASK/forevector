@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { fontManager } from '@open-pencil/core/text'
+import { createEditor } from '@onnich/core'
+import { fontManager } from '@onnich/core/text'
 
 test('tells listeners each face that loads, however it was asked for', async () => {
   const editor = createEditor()

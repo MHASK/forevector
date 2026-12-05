@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { effectScope, nextTick } from 'vue'
 
-import type { AccountEntitlements } from '@open-pencil/cloud/contract'
+import type { AccountEntitlements } from '@onnich/cloud/contract'
 
 import {
   portalPlan,

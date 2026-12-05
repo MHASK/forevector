@@ -2,13 +2,13 @@ import {
   throughCommunityRoute,
   type CloudAPIClient,
   type CloudObjectFetch
-} from '@open-pencil/cloud/client'
+} from '@onnich/cloud/client'
 import type {
   ComponentLibraryRevision,
   LibraryCatalog,
   LibrarySummary,
   PublishLibraryInput
-} from '@open-pencil/core/library'
+} from '@onnich/core/library'
 
 import { cloudLibrarySummary, readCloudLibraryRevision } from './cloud'
 

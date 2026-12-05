@@ -4,10 +4,10 @@ import { join } from 'node:path'
 import { toUint8Array } from 'js-base64'
 import * as v from 'valibot'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import { expectDefined } from '@onnich/test-support/assert'
+import { FIXTURES } from '@onnich/test-support/paths'
 
 import {
   savedDecoratedGlyphs,

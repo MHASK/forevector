@@ -1,11 +1,11 @@
 /**
- * Forevector: Settings › MCP's servers on this computer: which ones the desktop app approved as
+ * Settings › MCP's servers on this computer: which ones the desktop app approved as
  * they stand, and the dialog that adds or edits one. Saving goes through an approval step that
  * shows the exact command line, unless the command line and variables are the ones approved.
  */
 import { computed, ref, shallowRef, watch } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@onnich/std/errors'
 
 import { commandLine } from './command-line'
 import { readMCPStdioApproval } from './native'

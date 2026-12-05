@@ -1,5 +1,5 @@
 /**
- * Forevector: a work store kept in memory on this device alone, with no sync and nothing saved.
+ * A work store kept in memory on this device alone, with no sync and nothing saved.
  * It stands in for the synced store until that replaces it (`setWorkStore`), and tests and stories
  * fill it with what they show. It keeps every rule of the `WorkStore` contract that needs no
  * second copy: stamps, history and its caps, handles, and runs and their claims. `as` writes the
@@ -11,7 +11,7 @@ import { isEqual } from 'es-toolkit'
 import { shallowRef } from 'vue'
 import * as Y from 'yjs'
 
-// Forevector versions: branch records, kept in a Yjs document per space as the synced store does.
+// Versions: branch records, kept in a Yjs document per space as the synced store does.
 import {
   readReviewSummaries,
   writeReviewSummaries,
@@ -337,7 +337,7 @@ export function createMemoryWorkStore(options: MemoryWorkStoreOptions = {}): Mem
           run: null,
           activity: [{ kind: 'created', ...at }],
           branch: null,
-          // Forevector versions: a direction's exploration task.
+          // Versions: a direction's exploration task.
           parent: task.parent ?? null
         })
         done({ tasks: [id] })

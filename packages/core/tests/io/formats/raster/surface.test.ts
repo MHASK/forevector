@@ -1,8 +1,8 @@
 import { afterAll, describe, expect, test } from 'bun:test'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { SceneGraph, type ColorProfile } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import { SceneGraph, type ColorProfile } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { skColorSpace } from '#core/canvas/renderer/colors'
 import { SkiaRenderer } from '#core/canvas/renderer/skia'

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
- * One toolbar group with a flyout, as OpenPencil's `ToolFlyout` draws it (its theme, button and
- * menu parts), for the canvas's tools, which include the slice that OpenPencil's editor lacks.
+ * One toolbar group with a flyout, as Onnich's `ToolFlyout` draws it (its theme, button and
+ * menu parts), for the canvas's tools, which include the slice that Onnich's editor lacks.
  */
 import {
   DropdownMenuContent,
@@ -16,7 +16,7 @@ import { tv } from 'tailwind-variants'
 import { computed, type Component } from 'vue'
 import IconChevronDown from '~icons/lucide/chevron-down'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { CanvasTool, CanvasToolGroup } from '@/app/forevector/canvas/tools'
 import ToolButton from '@/components/toolbar/ToolButton.vue'

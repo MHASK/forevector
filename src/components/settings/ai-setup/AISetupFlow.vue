@@ -2,13 +2,13 @@
 import { tv } from 'tailwind-variants'
 import { computed, ref, useTemplateRef } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { designModelConnection } from '@/app/ai/models'
 import type { AISetupEntry } from '@/app/ai/models/settings/onboarding/dialog'
 import type { OnboardingAccess } from '@/app/ai/models/settings/onboarding/plan'
 import { AI_SETUP_STEPS, useAIOnboarding } from '@/app/ai/models/settings/onboarding/use'
-import { OPENPENCIL_AI_PROVIDER } from '@/app/ai/providers/openpencil/provider'
+import { ONNICH_AI_PROVIDER } from '@/app/ai/providers/onnich/provider'
 import { canRunHostProcesses } from '@/app/tauri/capabilities'
 import { isTauri } from '@/app/tauri/env'
 import SettingsSaveFeedback from '@/components/settings/layout/SettingsSaveFeedback.vue'
@@ -64,9 +64,7 @@ const {
 const { isRecommended } = roles
 const phase = ref<'welcome' | 'wizard' | 'saved'>(entry === 'welcome' ? 'welcome' : 'wizard')
 // The welcome opens before sign-in, and signing in to Cloud sets AI up while it shows.
-const cloudReady = computed(
-  () => designModelConnection.value?.providerID === OPENPENCIL_AI_PROVIDER
-)
+const cloudReady = computed(() => designModelConnection.value?.providerID === ONNICH_AI_PROVIDER)
 
 const goals = computed(() => [
   {
@@ -107,7 +105,7 @@ const header = computed(() => {
 
 /** Runs in the click handler, so the browser allows the sign-in popup. */
 function signIn(providerID: OnboardingAccess): void {
-  onboarding.signIn(providerID, { keyLabel: 'Tomadora' })
+  onboarding.signIn(providerID, { keyLabel: 'Onnich' })
 }
 
 function back(): void {
@@ -209,7 +207,6 @@ async function finish(): Promise<void> {
           :sign-in-status="onboarding.signInStatus(providerID)"
           :server-vision="answers.serverVision ?? false"
           :agent-setup="onboarding.agentSetup(providerID)"
-          :pi-setup="onboarding.piSetup(providerID)"
           :recommended="!answers.access.includes(providerID)"
           :disabled="busy"
           @update="onboarding.updateConnection(providerID, $event)"
@@ -221,7 +218,6 @@ async function finish(): Promise<void> {
           @server-vision="answers.serverVision = $event"
           @check-agent="onboarding.refreshAgents()"
           @install-agent="onboarding.installAgent(providerID)"
-          @install-bridge="onboarding.setupCanvasBridge()"
           @sign-in-agent="onboarding.signInAgent(providerID)"
           @cancel-agent-sign-in="onboarding.cancelAgentSignIn(providerID)"
           @submit-agent-sign-in-code="onboarding.submitAgentSignInCode(providerID, $event)"

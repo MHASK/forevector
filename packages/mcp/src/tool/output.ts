@@ -6,7 +6,7 @@ import { compact } from 'es-toolkit/array'
 import { omit } from 'es-toolkit/object'
 import { toUint8Array } from 'js-base64'
 
-import { MAX_REMOTE_FILE_BYTES } from '@open-pencil/core/io/remote'
+import { MAX_REMOTE_FILE_BYTES } from '@onnich/core/io/remote'
 
 import { ok } from '#mcp/result'
 import type { MCPResult } from '#mcp/result'
@@ -85,7 +85,7 @@ function assertNarrowRoot(rootPath: string, original: string): void {
   if (normalized === '/' || normalized === osSep || normalized === parsedRoot) {
     throw new Error(
       `Root path is too broad: "${original}" (resolved to "${normalized}"). ` +
-        'Specify a narrower OPENPENCIL_MCP_ROOT directory.'
+        'Specify a narrower ONNICH_MCP_ROOT directory.'
     )
   }
 }

@@ -1,5 +1,5 @@
-import type { Editor, ShapeHandleHover } from '@open-pencil/core'
-import { HANDLE_HALF_SIZE } from '@open-pencil/core/constants'
+import type { Editor, ShapeHandleHover } from '@onnich/core'
+import { HANDLE_HALF_SIZE } from '@onnich/core/constants'
 import {
   arcChanges,
   cornerRadiusAtPoint,
@@ -12,9 +12,9 @@ import {
   shapeHandleLayout,
   starRatioAtPoint,
   type ShapeHandleKind
-} from '@open-pencil/core/geometry'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/core/geometry'
+import type { SceneNode } from '@onnich/scene-graph'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import { messageStores } from '#vue/i18n'
 import { isPastPointerDragThreshold } from '#vue/shared/input/drag-threshold'

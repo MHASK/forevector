@@ -2,16 +2,16 @@ import {
   publishCloudLibrary,
   type CloudAPIClient,
   type CloudObjectFetch
-} from '@open-pencil/cloud/client'
-import { DOCUMENT_VERSION_NAME_MAX_LENGTH } from '@open-pencil/cloud/contract'
-import { parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { fittedLayerRenderer, headlessRenderNodes } from '@open-pencil/core/io/formats/raster'
+} from '@onnich/cloud/client'
+import { DOCUMENT_VERSION_NAME_MAX_LENGTH } from '@onnich/cloud/contract'
+import { parseFigFile } from '@onnich/core/io/formats/fig'
+import { fittedLayerRenderer, headlessRenderNodes } from '@onnich/core/io/formats/raster'
 import {
   createLibraryRevision,
   encodeStoredLibraryRevision,
   ensureLibraryAssetKeys,
   LIBRARY_THUMBNAIL_SIZE
-} from '@open-pencil/core/library'
+} from '@onnich/core/library'
 
 /** What publishing a library needs of the API client, so tests can pass a fake one. */
 export type LibraryClient = Pick<

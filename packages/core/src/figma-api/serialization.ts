@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { figmaTextAutoResize } from '@open-pencil/scene-graph/text'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { figmaTextAutoResize } from '@onnich/scene-graph/text'
 
 import { figmaNodeType } from './accessors/basic'
 import { pluginChildren } from './accessors/sticky'
@@ -37,7 +37,7 @@ function appendTextProps(obj: Record<string, unknown>, n: SceneNode): void {
   if (n.maxLines != null) obj.maxLines = n.maxLines
 }
 
-/** Forevector: the style references a layer can have, as Figma's plugin API names them. */
+/** The style references a layer can have, as Figma's plugin API names them. */
 const STYLE_ID_FIELDS = [
   'fillStyleId',
   'strokeStyleId',
@@ -47,7 +47,7 @@ const STYLE_ID_FIELDS = [
 ] as const
 
 /**
- * Forevector: the styles the layer uses, each by its ID, so an agent can tell a styled layer from
+ * The styles the layer uses, each by its ID, so an agent can tell a styled layer from
  * one with the same values typed in. A text whose characters use several reads `mixed`.
  */
 function appendStyleIds(obj: Record<string, unknown>, proxy: object): void {

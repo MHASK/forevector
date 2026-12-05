@@ -11,6 +11,8 @@ import { offeredTool } from './views'
  * canvas versions a canvas draws by, live edits, navigation, the selection, and the active tool.
  * Each change bumps its version or emits its event, so views never compare state themselves.
  */
+const NO_IDS: ReadonlySet<string> = new Set()
+
 export function createEditorSignals(state: EditorState) {
   const events: Emitter<EditorEvents> = createNanoEvents()
   const interactiveEdits = new Set<symbol>()
@@ -77,13 +79,20 @@ export function createEditorSignals(state: EditorState) {
     })
   }
 
-  /** Track an actual live edit independently of history batching. Release is idempotent. */
-  function beginInteractiveEdit() {
+  /**
+   * Track an actual live edit independently of history batching. Release is idempotent.
+   * `ids` are the layers it edits, as far as known; an edit may add more to the set
+   * while it runs. Its start and end go out as `interactive-edit:began` and `:ended`.
+   */
+  function beginInteractiveEdit(ids: ReadonlySet<string> = NO_IDS) {
     const token = Symbol('interactive-edit')
     interactiveEdits.add(token)
+    events.emit('interactive-edit:began', ids)
     requestRepaint()
     return () => {
-      if (interactiveEdits.delete(token)) requestRepaint()
+      if (!interactiveEdits.delete(token)) return
+      events.emit('interactive-edit:ended', ids)
+      requestRepaint()
     }
   }
 

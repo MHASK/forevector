@@ -2,7 +2,7 @@
 import { useSettingsLayoutTheme, useSettingsPageTitle } from '@/app/forevector/settings/layout'
 import { AppDialogBody, AppDialogFooter } from '@/components/ui/dialog'
 
-// Forevector: the Settings window pads its pages as Aura's, and a page opens on its own title,
+// The Settings window pads its pages as Aura's, and a page opens on its own title,
 // which scrolls away with it.
 const layout = useSettingsLayoutTheme().slots
 const title = useSettingsPageTitle()

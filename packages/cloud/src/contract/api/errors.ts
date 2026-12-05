@@ -20,15 +20,19 @@ export const CLOUD_API_ERROR_STATUS = {
   already_member: 409,
   slug_conflict: 409,
   library_taken: 409,
-  // Forevector: an email domain another workspace on the server already claims.
+  // An email domain another workspace on the server already claims.
   domain_taken: 409,
-  // Forevector: a project's work space past its size, or a push that writes preview images.
+  // A project's work space past its size, or a push that writes preview images.
   space_too_large: 413,
   space_previews_refused: 422,
   invalid_upload: 422,
   wrong_document_kind: 422,
-  // Forevector: a write of a team file's content to a server that doesn't store team files.
+  // A write of a team file's content to a server that doesn't store team files.
   team_storage_off: 409,
+  // A file whose live room uses a newer room protocol than the editor opens with, and
+  // a move to a protocol the server doesn't allow yet (`room-protocol.ts`).
+  room_protocol_outdated: 426,
+  room_protocol_unavailable: 409,
   invalid_enrollment_transition: 409,
   account_approved: 409,
   document_not_restorable: 409,
@@ -61,8 +65,10 @@ export const DOCUMENT_ERRORS = {
   storage_quota_exceeded: {},
   invalid_upload: {},
   purge_failed: {},
-  // Forevector: the server doesn't store team files (`capabilities.teamFileStorage`).
-  team_storage_off: {}
+  // The server doesn't store team files (`capabilities.teamFileStorage`).
+  team_storage_off: {},
+  // The file's room uses a newer room protocol than the editor (`room-protocol.ts`).
+  room_protocol_outdated: {}
 } satisfies ErrorMap
 
 /** What a library route may answer besides a document's errors. */
@@ -77,7 +83,9 @@ export const SHARE_ERRORS = {
   unauthorized: {},
   forbidden: {},
   rate_limited: {},
-  invitation_delivery_failed: {}
+  invitation_delivery_failed: {},
+  // The file's room uses a newer room protocol than the editor (`room-protocol.ts`).
+  room_protocol_outdated: {}
 } satisfies ErrorMap
 
 /** What a workspace route may answer besides its result. */

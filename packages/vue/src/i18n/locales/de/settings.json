@@ -74,7 +74,7 @@
   "animationsSystem": "Systemeinstellung",
   "animationsOff": "Aus",
   "windowFrame": "Titelleiste",
-  "windowFrameDescription": "Kompakt zeigt die Tabs in der Titelleiste, mit den eigenen Fensterknöpfen von Tomadora.",
+  "windowFrameDescription": "Kompakt zeigt die Tabs in der Titelleiste, mit den eigenen Fensterknöpfen von Onnich.",
   "windowFrameCompact": "Kompakt",
   "windowFrameSystem": "System",
   "accentColor": "Akzentfarbe",
@@ -133,5 +133,11 @@
   "nudgeAmount": "Verschiebeweite",
   "nudgeAmountDescription": "Wie weit die Pfeiltasten eine Auswahl verschieben.",
   "smallNudge": "Kleiner Schritt",
-  "bigNudge": "Großer Schritt"
+  "bigNudge": "Großer Schritt",
+  "renderer": "Renderer",
+  "rendererDescription": "Wie die Arbeitsfläche auf diesem Gerät gezeichnet wird. GPU ist bei großen Dateien schneller.",
+  "rendererAuto": "Automatisch",
+  "rendererGpu": "GPU (Beta)",
+  "rendererClassic": "Klassisch",
+  "rendererGpuUnavailable": "GPU braucht WebGPU oder WebGL 2, was dieses Gerät nicht hat; die Arbeitsfläche nutzt daher Klassisch."
 }

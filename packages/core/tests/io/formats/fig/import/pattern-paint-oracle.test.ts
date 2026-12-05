@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 
 import * as v from 'valibot'
 
-import { repoPath } from '@open-pencil/test-support/paths'
+import { repoPath } from '@onnich/test-support/paths'
 
 const oracleVectorSchema = v.object({ x: v.number(), y: v.number() })
 
@@ -55,8 +55,8 @@ const paintOracleSchema = v.pipe(
           pairedRowCount: v.number(),
           avgDeltaY: v.number(),
           avgDeltaFirstX: v.number(),
-          missingOpenPencilRows: v.number(),
-          extraOpenPencilRows: v.number()
+          missingOnnichRows: v.number(),
+          extraOnnichRows: v.number()
         })
       )
     }),

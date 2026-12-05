@@ -1,7 +1,7 @@
-import type { Canvas, CanvasKit } from '@open-pencil/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { toExtendedSRGB } from '@open-pencil/scene-graph/color'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
+import type { Canvas, CanvasKit } from '@onnich/canvaskit'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { toExtendedSRGB } from '@onnich/scene-graph/color'
+import type { VisualBounds } from '@onnich/scene-graph/geometry'
 
 import type { SkiaRenderer } from '#core/canvas'
 import { computeContentBounds } from '#core/canvas/renderer/visual-bounds'
@@ -9,7 +9,7 @@ import { getPageColor } from '#core/figma-api/page-backgrounds'
 import { extractExportGraph } from '#core/io/subgraph'
 
 import { prepareSelectionRenderGraph } from './render'
-import { renderToBytes } from './surface'
+import { renderToBytes, type RasterTarget } from './surface'
 
 export interface ThumbnailFrame {
   /** The page content the thumbnail shows. */
@@ -162,6 +162,23 @@ function drawFrame(
   frame: ThumbnailFrame,
   nodeIds: readonly string[] | undefined
 ): Uint8Array<ArrayBuffer> | null {
+  const target = frameTarget(ck, graph, pageId, frame, nodeIds)
+  return target ? renderToBytes(ck, renderer, target, THUMBNAIL_ENCODING) : null
+}
+
+export const THUMBNAIL_ENCODING = { format: 'PNG', quality: 100 } as const
+
+/**
+ * What drawing `frame` of the page draws: its own background, and only `nodeIds`
+ * when given; null when they cannot be drawn alone.
+ */
+export function frameTarget(
+  ck: CanvasKit,
+  graph: SceneGraph,
+  pageId: string,
+  frame: ThumbnailFrame,
+  nodeIds: readonly string[] | undefined
+): RasterTarget | null {
   const { bounds, scale, width: pixelW, height: pixelH } = frame
   // The page's own background, which the editor's page colour matches only while it is open.
   const background = toExtendedSRGB(getPageColor(graph.getNode(pageId)), graph.documentColorSpace)
@@ -170,7 +187,7 @@ function drawFrame(
   const drawn = nodeIds ? selectionRenderGraph(graph, nodeIds) : { graph, pageId }
   if (!drawn) return null
 
-  const target = {
+  return {
     graph: drawn.graph,
     pageId: drawn.pageId,
     width: pixelW,
@@ -181,7 +198,6 @@ function drawFrame(
       canvas.scale(scale, scale)
     }
   }
-  return renderToBytes(ck, renderer, target, { format: 'PNG', quality: 100 })
 }
 
 /** A copy of `graph` whose page holds only `nodeIds`, placed where they are, to draw them alone. */

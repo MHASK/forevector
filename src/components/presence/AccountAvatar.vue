@@ -9,7 +9,7 @@ import { avatar } from './ui'
 /**
  * An account's picture, such as one its sign-in provider gave it, or else its initials on a color
  * that stays the same for that account. A picture that fails to load falls back to the initials.
- * Forevector: also at xs, the 22px face of a row in Share.
+ * Also at xs, the 22px face of a row in Share.
  */
 const {
   id,

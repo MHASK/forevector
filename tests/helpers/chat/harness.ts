@@ -4,7 +4,7 @@ export class ChatHarness {
   constructor(readonly page: Page) {}
 
   /**
-   * The editor's chat, in the left pane. Forevector: Home's agent pane, kept alive behind the
+   * The editor's chat, in the left pane. Home's agent pane, kept alive behind the
    * editor, holds a chat panel of its own, so the chat is read inside the editor's left pane.
    */
   get panel() {
@@ -15,7 +15,7 @@ export class ChatHarness {
     return this.panel.getByRole('textbox', { name: 'Describe a change' })
   }
 
-  /** Forevector: the chat is the nav rail's Agents view, not a right-panel tab. */
+  /** The chat is the nav rail's Agents view, not a right-panel tab. */
   get chatTab() {
     return this.page.getByTestId('fv-rail-agents')
   }

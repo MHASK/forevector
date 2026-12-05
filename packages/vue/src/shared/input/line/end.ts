@@ -1,6 +1,6 @@
-import type { Editor } from '@open-pencil/core'
-import { isLineLike, lineWorldEnds, TRANSFORM_ZONE, type LineEnd } from '@open-pencil/core/geometry'
-import { layerRotates } from '@open-pencil/scene-graph/generated'
+import type { Editor } from '@onnich/core'
+import { isLineLike, lineWorldEnds, TRANSFORM_ZONE, type LineEnd } from '@onnich/core/geometry'
+import { layerRotates } from '@onnich/scene-graph/generated'
 
 import type { DragState } from '#vue/shared/input/types'
 

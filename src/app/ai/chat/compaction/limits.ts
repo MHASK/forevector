@@ -2,7 +2,7 @@ import { computedAsync } from '@vueuse/core'
 import type { UIMessage } from 'ai'
 import { computed, type Ref } from 'vue'
 
-import { providerKind, type AIProviderID } from '@open-pencil/core/constants'
+import { providerKind, type AIProviderID } from '@onnich/core/constants'
 
 import { contextTokensOf, usageOf } from '@/app/ai/chat/metadata'
 import { resolveModelsDevModel } from '@/app/ai/models/catalog'
@@ -10,8 +10,8 @@ import { resolveLanguageModelID } from '@/app/ai/models/language-model'
 import { resolveProviderModel } from '@/app/ai/models/reasoning/floors'
 import { designModelConnection, designModelProfile } from '@/app/ai/models/store'
 import type { ResolvedAIModelRole } from '@/app/ai/models/types'
-import { cloudContextWindow } from '@/app/ai/providers/openpencil/context'
-import { OPENPENCIL_AI_PROVIDER } from '@/app/ai/providers/openpencil/provider'
+import { cloudContextWindow } from '@/app/ai/providers/onnich/context'
+import { ONNICH_AI_PROVIDER } from '@/app/ai/providers/onnich/provider'
 
 import { compactionOf, messagesSinceCompaction } from './marker'
 
@@ -27,7 +27,7 @@ async function contextWindowOf(
   modelID: string,
   cloudWorkspaceId: string | undefined
 ): Promise<number | undefined> {
-  if (providerID === OPENPENCIL_AI_PROVIDER) {
+  if (providerID === ONNICH_AI_PROVIDER) {
     return cloudWorkspaceId ? cloudContextWindow(cloudWorkspaceId, modelID) : undefined
   }
   const listed = await resolveProviderModel(providerID, modelID)

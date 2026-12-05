@@ -1,5 +1,5 @@
 /**
- * Forevector: pictures drawn in characters. A frame is a grid of cells, each a character and an
+ * Pictures drawn in characters. A frame is a grid of cells, each a character and an
  * ink, plus a few labels set larger so they stay readable over a fine grid. Frames are pure
  * functions of time in seconds and of the grid's size, so a picture draws as finely as the room it
  * has allows, and a still frame for reduced motion is the same function at a chosen time.

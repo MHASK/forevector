@@ -1,6 +1,6 @@
-import type { GUID } from '@open-pencil/kiwi/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
+import type { GUID } from '@onnich/kiwi/fig'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { guidToString } from '@onnich/kiwi/fig/guid'
 
 const VARIABLE_TYPES = new Set(['VARIABLE', 'VARIABLE_SET'])
 

@@ -3,8 +3,8 @@ import { createColumnHelper } from '@tanstack/vue-table'
 import { compact } from 'es-toolkit'
 import { computed, h, ref } from 'vue'
 
-import type { CloudAdminReportFilter } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { CloudAdminReportFilter } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   usePortalList,

@@ -7,8 +7,8 @@ export const ROOM_LINKS_EVENT = 'open-room-links'
 const TAKE_PENDING_ROOMS = 'take_pending_rooms'
 
 export function roomLinkURL(roomId: string): string {
-  // Forevector: `forevector://`, which every released desktop answers to; `tomadora://` is new in
-  // 0.18.0-beta.3, so links served from the web switch to it once older desktops have updated.
+  // `forevector://`, which every released desktop answers to; links switch to `onnich://` once
+  // every desktop in use answers to it.
   return `forevector://join?room=${encodeURIComponent(roomId)}`
 }
 

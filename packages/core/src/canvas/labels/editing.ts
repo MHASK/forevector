@@ -1,6 +1,6 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Canvas } from '@onnich/canvaskit'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import { presenceStyle } from '#core/canvas/presence/style'
 import { drawNameTab, measureNameTab, type TabLook } from '#core/canvas/presence/tab'
@@ -9,7 +9,7 @@ import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 import type { LabelLayout } from './layout'
 
 /*
- * Forevector: who is editing inside a top-level frame. The frame takes a hairline in the first
+ * Who is editing inside a top-level frame. The frame takes a hairline in the first
  * editor's colour, and their names sit as tabs on its top edge at the right end of its title row,
  * in the cursor labels' family (`canvas/presence/`), clear of the frame's name on the left. The
  * app says who edits where (`setFrameEditors`); core only draws them, and leaves out the tabs

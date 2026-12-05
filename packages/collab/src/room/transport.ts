@@ -30,7 +30,7 @@ export interface CollabRoomTransport {
   /** Null where the transport carries no media, so people can be in a call but not heard. */
   readonly media: CollabMediaTransport | null
   /**
-   * Forevector: this peer's own ID, as the others know it, where the transport names it; a
+   * This peer's own ID, as the others know it, where the transport names it; a
    * peer's pass is made out to the one it is shown to (`access.ts`).
    */
   readonly selfId?: string

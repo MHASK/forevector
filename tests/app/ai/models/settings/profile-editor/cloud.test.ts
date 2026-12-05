@@ -2,14 +2,14 @@ import { afterEach, describe, expect, test } from 'bun:test'
 
 import { effectScope, nextTick, reactive, ref, type EffectScope } from 'vue'
 
-import type { ServiceCatalog } from '@open-pencil/cloud/contract'
-import { createDeferred, type Deferred } from '@open-pencil/std/async'
+import type { ServiceCatalog } from '@onnich/cloud/contract'
+import { createDeferred, type Deferred } from '@onnich/std/async'
 
 import { useCloudModelSelection } from '@/app/ai/models/settings/profile-editor/cloud'
 import { createModelProfileDraft } from '@/app/ai/models/store'
 import type { AIModelProfileDraft } from '@/app/ai/models/types'
-import { OPENPENCIL_AI_PROVIDER } from '@/app/ai/providers/openpencil/provider'
-import type { CloudAISource } from '@/app/ai/providers/openpencil/source'
+import { ONNICH_AI_PROVIDER } from '@/app/ai/providers/onnich/provider'
+import type { CloudAISource } from '@/app/ai/providers/onnich/source'
 import type { CloudAIWorkspace } from '@/app/cloud/integration'
 
 const ALICE = 'home:alice'
@@ -63,7 +63,7 @@ afterEach(() => {
 
 function select(source: CloudAISource) {
   const draft = reactive(createModelProfileDraft())
-  draft.providerID = OPENPENCIL_AI_PROVIDER
+  draft.providerID = ONNICH_AI_PROVIDER
   return selectDraft(draft, source)
 }
 
@@ -192,7 +192,7 @@ describe('useCloudModelSelection', () => {
   test('keeps a catalog failure for a saved workspace when the list arrives later', async () => {
     const home = homeCloud()
     const draft = reactive(createModelProfileDraft())
-    draft.providerID = OPENPENCIL_AI_PROVIDER
+    draft.providerID = ONNICH_AI_PROVIDER
     draft.cloudWorkspaceId = 'team'
     const editor = selectDraft(draft, home.source)
     home.catalogAnswers[0]?.reject(new Error('offline'))

@@ -4,7 +4,7 @@ import type { VisiblePresentation } from './presentation'
 import { emptyTileSchedulerMetrics, type TileSchedulerMetrics } from './scheduler'
 import { emitTileCoverageComplete, emitTileFrameTrace } from './telemetry'
 
-/** Forevector: what a tiled frame reports, apart from the controller that draws it. */
+/** What a tiled frame reports, apart from the controller that draws it. */
 
 export interface TiledSceneFrameResult {
   /** Every visible tile exists at the current level. */
@@ -25,10 +25,11 @@ export interface TiledSceneFrameResult {
   uncoveredContentAreaCount: number
 }
 
-export function emptyFrameResult(): TiledSceneFrameResult {
+/** A frame with nothing to show; `pending` while what it shows is still being made ready. */
+export function emptyFrameResult(pending = false): TiledSceneFrameResult {
   return {
     covered: false,
-    pending: false,
+    pending,
     backgroundPending: false,
     metrics: emptyTileSchedulerMetrics(),
     fallbackTileCount: 0,

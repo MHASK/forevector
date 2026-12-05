@@ -2,7 +2,7 @@
 import { templateRef } from '@vueuse/core'
 import { ref } from 'vue'
 
-import type { GradientStop } from '@open-pencil/scene-graph'
+import type { GradientStop } from '@onnich/scene-graph'
 
 const { stops, ui } = defineProps<{
   stops: GradientStop[]
@@ -80,7 +80,7 @@ defineExpose({ barRef })
 </script>
 
 <template>
-  <!-- Forevector: a press on the bar itself adds a stop there and drags it; a stop dragged well off
+  <!-- A press on the bar itself adds a stop there and drags it; a stop dragged well off
   the bar, above or below, is removed while more than two remain. -->
   <div
     ref="barRef"

@@ -1,5 +1,5 @@
 /**
- * The clipboard format a capture is written in, as Tomadora reads it
+ * The clipboard format a capture is written in, as Onnich reads it
  * (`src/app/forevector/capture/clipboard.ts`): the marker first, then a page whose head holds a
  * `<meta name="tomadora-capture">` describing the capture and a `<base>` naming where it came
  * from, and whose elements carry their computed styles inline. A test keeps both sides equal.

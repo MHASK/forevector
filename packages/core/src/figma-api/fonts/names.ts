@@ -1,7 +1,7 @@
 import type { Font, FontName, FontNameInput } from '@figma/plugin-typings/plugin-api-standalone'
 
-import type { FontVariation } from '@open-pencil/scene-graph'
-import { parseFontStyle } from '@open-pencil/scene-graph/font-style'
+import type { FontVariation } from '@onnich/scene-graph'
+import { parseFontStyle } from '@onnich/scene-graph/font-style'
 
 import {
   checkedVariation,

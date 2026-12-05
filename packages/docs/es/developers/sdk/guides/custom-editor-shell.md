@@ -5,15 +5,15 @@ description: Crear una interfaz con provideEditor, CanvasRoot, Menús, Paneles y
 
 # Interfaz de edición propia
 
-Una aplicación de OpenPencil basada en Vue suele tener tres capas:
+Una aplicación de Onnich basada en Vue suele tener tres capas:
 
-1. `@open-pencil/core` crea el Editor;
-2. `@open-pencil/vue` lo conecta con composables y componentes sin estilos de Vue;
+1. `@onnich/core` crea el Editor;
+2. `@onnich/vue` lo conecta con composables y componentes sin estilos de Vue;
 3. la aplicación define disposición, estilos y comportamiento específico del producto.
 
 ## Casos de uso
 
-La aplicación de OpenPencil es solo una interfaz posible. El SDK permite crear un editor integrado en otro producto, una herramienta interna para recursos, un editor de plantillas, una interfaz de anotación o un editor especializado con asistencia de AI.
+La aplicación de Onnich es solo una interfaz posible. El SDK permite crear un editor integrado en otro producto, una herramienta interna para recursos, un editor de plantillas, una interfaz de anotación o un editor especializado con asistencia de AI.
 
 ## Estructura recomendada
 
@@ -29,12 +29,12 @@ Una interfaz habitual:
 
 ```vue
 <script setup lang="ts">
-import { createEditor } from '@open-pencil/core'
-import { provideEditor } from '@open-pencil/vue'
-import { CanvasRoot, CanvasSurface } from '@open-pencil/vue/canvas'
-import { ToolbarRoot } from '@open-pencil/vue/primitives/Toolbar'
-import { PageListRoot } from '@open-pencil/vue/primitives/PageList'
-import { LayerTreeRoot } from '@open-pencil/vue/primitives/LayerTree'
+import { createEditor } from '@onnich/core'
+import { provideEditor } from '@onnich/vue'
+import { CanvasRoot, CanvasSurface } from '@onnich/vue/canvas'
+import { ToolbarRoot } from '@onnich/vue/primitives/Toolbar'
+import { PageListRoot } from '@onnich/vue/primitives/PageList'
+import { LayerTreeRoot } from '@onnich/vue/primitives/LayerTree'
 
 const editor = createEditor({ width: 1440, height: 900 })
 provideEditor(editor)

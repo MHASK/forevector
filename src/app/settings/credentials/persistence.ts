@@ -1,4 +1,4 @@
-import { AI_PROVIDERS, providerKind } from '@open-pencil/core/constants'
+import { AI_PROVIDERS, providerKind } from '@onnich/core/constants'
 
 import { aiModelSettings, modelConnectionCredentialRef } from '@/app/ai/models'
 import { TURN_CREDENTIAL } from '@/app/collab/transport/turn-credential'
@@ -41,7 +41,7 @@ export function appCredentialRefs(): CredentialRef[] {
       mcpConnectionCredentialRef(connection.id)
     ),
     ...storageCredentials,
-    // Forevector: the TURN password for live sharing.
+    // The TURN password for live sharing.
     TURN_CREDENTIAL
   ])
 }

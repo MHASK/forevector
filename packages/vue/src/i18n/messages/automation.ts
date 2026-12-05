@@ -7,19 +7,17 @@ export const automationMessageDefaults = {
     'Choose tools advertised by the local server to connected agents and clients.',
   aiToolsNotice:
     'Changes apply to your next message. Tool switches are not a sandbox: enabled script tools can still perform other design operations.',
-  mcpFailureNotInstalled: 'MCP server is not installed',
+  mcpFailureNotInstalled: 'This build of Onnich doesn’t include the MCP server',
   mcpFailureNotInstalledHint:
-    'To keep the Tomadora download small, the MCP server is installed separately.',
-  mcpFailureOutdated: 'MCP server does not match this version of Tomadora',
+    'Released versions of Onnich come with it. Install the latest release, then restart Onnich.',
+  mcpFailureOutdated: 'MCP server does not match this version of Onnich',
   mcpFailureOutdatedHint: params(
-    'The installed MCP server is {running}, and this version of Tomadora needs {version}. The server is installed separately to keep the download small, so it does not update with the app.'
+    'The running MCP server is {running}, and this version of Onnich needs {version}. It may belong to another copy of Onnich: quit that copy, then restart Onnich.'
   ),
-  mcpInstallByHand: 'Install it from a terminal, or copy a prompt that asks your agent to do it.',
   mcpCopyAgentPrompt: 'Copy prompt for your agent',
-  mcpUpdating: 'Updating…',
-  mcpFailurePermission: 'Tomadora cannot start the MCP server',
+  mcpFailurePermission: 'Onnich cannot start the MCP server',
   mcpFailurePermissionHint:
-    'The system denied the command. Reinstall Tomadora with its shell permissions, or start the server manually.',
+    'The system denied the command. Reinstall Onnich with its shell permissions, or start the server manually.',
   mcpFailureExited: 'MCP server stopped during startup',
   mcpFailureExitedHint: 'The process exited before it became ready.',
   mcpFailureTimeout: 'MCP server did not respond in time',
@@ -45,21 +43,21 @@ export const automationMessageDefaults = {
   mcpFailureCopy: 'Copy details',
   localServer: 'Local server',
   localServerDesktopOnly:
-    'The local MCP server runs with the Tomadora desktop app. In the browser, use WebMCP below.',
+    'The local MCP server runs with the Onnich desktop app. In the browser, use WebMCP below.',
   agentPairing: 'Agent in this browser',
   agentPairingDescription:
-    'Let a coding agent such as Claude Code, Codex, or Cursor design in Tomadora in this browser, without an account. It works on the documents you have open, and you watch it work.',
+    'Let a coding agent such as Claude Code, Codex, or Cursor design in Onnich in this browser, without an account. It works on the documents you have open, and you watch it work.',
   agentPairingConnect: 'Connect an agent',
   agentPairingDisconnect: 'Disconnect',
   agentPairingConnecting: 'Connecting…',
   agentPairingWaiting: 'Waiting for your agent',
   agentPairingWorking: 'Your agent is working in this browser',
-  agentPairingFailed: 'Tomadora Cloud refused the connection. Connect again.',
+  agentPairingFailed: 'Onnich Cloud refused the connection. Connect again.',
   agentPairingInstructions: 'Paste into your agent',
   agentPairingClaudeCode: 'Or run in a terminal, for Claude Code',
   agentPairingConfig: 'Or add to an MCP configuration, as in Cursor',
   agentPairingNote:
-    'Anyone with this connection can change the designs open in this browser. It pauses while Tomadora is closed and ends when you disconnect. Changes to local designs stay on this device until you save them; changes to Cloud documents reach everyone in them at once.',
+    'Anyone with this connection can change the designs open in this browser. It pauses while Onnich is closed and ends when you disconnect. Changes to local designs stay on this device until you save them; changes to Cloud documents reach everyone in them at once.',
   agentPairingSignIn:
     'Add to your agent, for Claude Code, then sign in from it and choose Use without an account',
   webmcpDescription:
@@ -82,8 +80,8 @@ export const automationMessageDefaults = {
   addServerConnection: 'Add MCP connection',
   editConnection: 'Edit MCP connection',
   connectionName: 'Connection name',
-  connectionNameHint: 'Use a unique name, up to 80 characters. The name open-pencil is reserved.',
-  connectionNameInvalid: 'Choose a unique name of at most 80 characters, other than open-pencil.',
+  connectionNameHint: 'Use a unique name, up to 80 characters. The name onnich is reserved.',
+  connectionNameInvalid: 'Choose a unique name of at most 80 characters, other than onnich.',
   serverURLHint:
     'The server must support Streamable HTTP. Use HTTPS. HTTP is allowed only for localhost or a loopback address. Do not include credentials in the URL.',
   serverURL: 'MCP server URL',
@@ -120,7 +118,7 @@ export const automationMessageDefaults = {
   searchTools: 'Search tools',
   readOnlyTools: 'Read-only tools',
   sideEffectTools: 'Tools with side effects',
-  // Forevector: agents that connect through `Tomadora mcp` stay connected across a restart.
+  // Agents that connect through `Onnich mcp` stay connected across a restart.
   toolsRestartNotice:
     'Restart the MCP server to apply tool changes. Connected agents keep working; reconnect one only to show it the changed tool list.',
   externalRestartNotice:

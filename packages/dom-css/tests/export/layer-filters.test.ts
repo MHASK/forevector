@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { sceneNodeToDesignDocument } from '@open-pencil/dom-css/export'
-import { SceneGraph, type Effect, type LayerFilter, type SceneNode } from '@open-pencil/scene-graph'
+import { sceneNodeToDesignDocument } from '@onnich/dom-css/export'
+import { SceneGraph, type Effect, type LayerFilter, type SceneNode } from '@onnich/scene-graph'
 
-// Forevector: CSS-style layer filters export as CSS's own filter functions.
+// CSS-style layer filters export as CSS's own filter functions.
 
 function style(type: SceneNode['type'], filters: LayerFilter[], effects: Effect[] = []) {
   const graph = new SceneGraph()

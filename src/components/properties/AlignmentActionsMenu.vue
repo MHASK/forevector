@@ -15,10 +15,10 @@ import {
   formatShortcut,
   useEditorCommands,
   type EditorCommandId
-} from '@open-pencil/vue/editor/commands'
-import { AUTO_ARRANGE_GROUPS } from '@open-pencil/vue/editor/menu-model'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useRetainedPopup } from '@open-pencil/vue/lifecycle/retention'
+} from '@onnich/vue/editor/commands'
+import { AUTO_ARRANGE_GROUPS } from '@onnich/vue/editor/menu-model'
+import { useMessages } from '@onnich/vue/i18n'
+import { useRetainedPopup } from '@onnich/vue/lifecycle/retention'
 
 import IconButton from '@/components/ui/button/IconButton.vue'
 import AppDropdownMenuRoot from '@/components/ui/menu/AppDropdownMenuRoot.vue'

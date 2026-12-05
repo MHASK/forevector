@@ -6,7 +6,7 @@ description: Abre documentos y páginas web, coloca archivos y guarda tu trabajo
 
 # Abrir y guardar
 
-OpenPencil abre y guarda archivos `.fig`, el mismo formato que usa Figma. También abre páginas web y archivos `.pen` de pen.dev.
+Onnich abre y guarda archivos `.fig`, el mismo formato que usa Figma. También abre páginas web y archivos `.pen` de pen.dev.
 
 ## Abrir un documento
 
@@ -52,6 +52,6 @@ Los archivos más pequeños tardan más en guardarse. **Rápida** guarda como lo
 
 ## Recuperar el trabajo sin guardar
 
-OpenPencil guarda una copia de los documentos que nunca guardaste en un archivo, incluso después de cerrar sus pestañas. Inicio las muestra en **Trabajo sin guardar**: abre una para seguir trabajando en ella, o elige **Descartar** para eliminar la copia.
+Onnich guarda una copia de los documentos que nunca guardaste en un archivo, incluso después de cerrar sus pestañas. Inicio las muestra en **Trabajo sin guardar**: abre una para seguir trabajando en ella, o elige **Descartar** para eliminar la copia.
 
 Las copias se quedan en este ordenador, en este navegador o en esta app, y no sustituyen a guardar. Para dejar de conservarlas, desactiva **Conservar automáticamente el trabajo no guardado** en **Ajustes → General → Recuperación**.

@@ -6,7 +6,7 @@ import * as v from 'valibot'
  * holds no editor, so a call goes through the document's collaboration room to an editor tab of
  * the person whose token made it, which runs the tool as it runs a local MCP server's calls, and
  * its edits reach everyone in the room as that person's. The room's `agent-tools` channel carries
- * the local MCP server's own messages (`@open-pencil/collab/automation`), a call as a `tool`
+ * the local MCP server's own messages (`@onnich/collab/automation`), a call as a `tool`
  * request.
  */
 

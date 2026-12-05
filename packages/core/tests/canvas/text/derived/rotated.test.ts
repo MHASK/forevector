@@ -7,9 +7,9 @@ import {
   squareCommandsBlob
 } from '#core-tests/canvas/text/derived/helpers'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { hasRotatedDerivedGlyphs } from '#core/canvas/text/derived'

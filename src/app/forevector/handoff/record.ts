@@ -1,5 +1,5 @@
 /**
- * Forevector: Ready for dev that keeps itself honest (plans: `doop-feature-audit.md`, Dev handoff).
+ * Ready for dev that keeps itself honest (plans: `doop-feature-audit.md`, Dev handoff).
  * Marking a frame or section Ready for dev stores, on that layer, who approved it, when, a key of
  * what it held, and a copy of its layers. Its status is a layer field and the record plugin data,
  * so both live in the document and travel with it, to every peer of its room too. An edit inside
@@ -13,18 +13,18 @@ import { deflateSync, inflateSync, strFromU8, strToU8 } from 'fflate'
 import { fromUint8Array, isValid, toUint8Array } from 'js-base64'
 import * as v from 'valibot'
 
-import { SceneGraph, type PluginDataEntry, type SceneNode } from '@open-pencil/scene-graph'
+import { SceneGraph, type PluginDataEntry, type SceneNode } from '@onnich/scene-graph'
 import {
   jsonPluginDataField,
   readPluginData,
   withPluginData,
   withoutPluginData
-} from '@open-pencil/scene-graph/plugin-data'
+} from '@onnich/scene-graph/plugin-data'
 import {
   CHANGED_SINCE_READY,
   effectiveStatus,
   FIGMA_STATUS_STATE_IDS
-} from '@open-pencil/scene-graph/statuses'
+} from '@onnich/scene-graph/statuses'
 
 import { isPropertyField } from '@/app/forevector/versions/engine/fields'
 import { materializeNode, storedFields } from '@/app/forevector/versions/engine/snapshot'

@@ -381,7 +381,7 @@ export interface NodeChange {
   prototypeStartNodeID?: GUID
   prototypeInteractions?: unknown[]
   transitionInfo?: unknown
-  // Forevector: the prototype fields Tomadora reads into its model (`node-change/prototype`).
+  // The prototype fields Onnich reads into its model (`node-change/prototype`).
   prototypeStartingPoint?: { name?: string; description?: string; position?: string }
   scrollDirection?: string
   scrollBehavior?: string

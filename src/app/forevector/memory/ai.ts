@@ -1,5 +1,5 @@
 /**
- * Forevector: the design memory as the app's own agent has it. Its instructions carry the memory
+ * The design memory as the app's own agent has it. Its instructions carry the memory
  * on every message (`designMemoryPrompt`), so it has no tool to read it; it suggests rules with the
  * same `suggest_design_rule` outside agents call over MCP, with the same description and input
  * (`packages/mcp/src/tool/memory/specs.ts`, kept equal by a test).

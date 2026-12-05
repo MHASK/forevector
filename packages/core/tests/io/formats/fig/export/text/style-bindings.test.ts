@@ -1,10 +1,10 @@
 import { beforeAll, expect, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { reconcileVariableBindings } from '@open-pencil/scene-graph/variables'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { parseFigBuffer } from '@onnich/fig'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph } from '@onnich/scene-graph'
+import { reconcileVariableBindings } from '@onnich/scene-graph/variables'
 
 beforeAll(async () => {
   await initCodec()

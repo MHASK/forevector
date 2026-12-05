@@ -39,11 +39,14 @@ body {
 html:has(#app:empty) {
   overscroll-behavior-x: none;
 }
+/* The mark in the splash's text color, the mark's own shape masking it. */
 #boot-splash::before {
   content: '';
   width: 40px;
   height: 40px;
-  background: url('/brand/app-icon.svg') center / contain no-repeat;
+  background: rgb(var(--loader-fg));
+  -webkit-mask: url('/brand/mark-mono.svg') center / contain no-repeat;
+  mask: url('/brand/mark-mono.svg') center / contain no-repeat;
 }
 #boot-splash .bar {
   position: absolute;

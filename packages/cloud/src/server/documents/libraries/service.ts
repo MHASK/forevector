@@ -48,7 +48,7 @@ export const LIBRARY_COLUMNS = [
 ] as const
 
 /**
- * A version's library as Cloud lists it, or not found for a version that holds none. Forevector:
+ * A version's library as Cloud lists it, or not found for a version that holds none.
  * `workspaceWide` says whether the whole workspace sees it, or only its document's team.
  */
 export function libraryOf(row: LibraryRow, available = true, workspaceWide = true): CloudLibrary {
@@ -129,7 +129,7 @@ export function createDocumentLibraries(
   }
 ) {
   /**
-   * Forevector: the person's access across a workspace they belong to, which says whose libraries
+   * The person's access across a workspace they belong to, which says whose libraries
    * they see: a team's only its members do, unless it is shared with the whole workspace.
    */
   async function requireMember(userId: string, workspaceId: string): Promise<WorkspaceAccess> {

@@ -6,14 +6,14 @@ import {
   createLibraryRevision,
   librarySummary,
   storedLibraryLatestManifestSchema
-} from '@open-pencil/core/library'
+} from '@onnich/core/library'
 import type {
   ComponentLibraryRevision,
   LibraryCatalog,
   LibrarySummary,
   PublishLibraryInput,
   StoredLibraryLatestManifest
-} from '@open-pencil/core/library'
+} from '@onnich/core/library'
 
 import type { LibraryObjectStore } from '@/app/integrations/storage'
 

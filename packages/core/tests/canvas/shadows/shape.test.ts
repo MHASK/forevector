@@ -2,17 +2,17 @@ import { afterAll, describe, expect, test } from 'bun:test'
 
 import { expectFigmaRow, renderRow, type FigmaRowScene } from '#core-tests/helpers/figma-rows'
 
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
+import { SkiaRenderer } from '@onnich/core/canvas'
+import { getCanvasKit } from '@onnich/core/canvaskit'
 import {
   SceneGraph,
   type Effect,
   type Fill,
   type VectorNetwork,
   type VectorSegment
-} from '@open-pencil/scene-graph'
-import { maxOf } from '@open-pencil/std/arrays'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@onnich/scene-graph'
+import { maxOf } from '@onnich/std/arrays'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { isolatesInnerShadows } from '#core/canvas/shadows/render'
 

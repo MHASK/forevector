@@ -1,7 +1,7 @@
 import type { Chat } from '@ai-sdk/vue'
 import type { UIMessage } from 'ai'
 
-import type { ACPAgentID } from '@open-pencil/core/constants'
+import type { ACPAgentID } from '@onnich/core/constants'
 
 import type { AttachmentPresentation } from '@/app/ai/attachment/presentation/types'
 import type { ToolChange } from '@/app/ai/tools/changes/types'
@@ -44,7 +44,7 @@ export interface HistoryRuntime<TChat extends HistoryChat> {
    */
   title?(messages: UIMessage[]): Promise<string | null>
   /**
-   * Forevector: the key and name the chat's conversations go by in place of its document's, as
+   * The key and name the chat's conversations go by in place of its document's, as
    * Home's chat (`home:device`) and an agent run's (`task:<id>`) have.
    */
   identity?(): { id: string; name: string }

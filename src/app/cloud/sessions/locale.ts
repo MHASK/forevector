@@ -1,5 +1,5 @@
-import type { CloudPortalClient } from '@open-pencil/cloud/client'
-import { locale } from '@open-pencil/vue/i18n'
+import type { CloudPortalClient } from '@onnich/cloud/client'
+import { locale } from '@onnich/vue/i18n'
 
 /** The app's language, as a tag; Cloud writes email in it, or the nearest language it has. */
 export function cloudLocale(): string {

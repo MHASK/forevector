@@ -9,9 +9,9 @@ import { SliderRoot, SliderThumb, SliderTrack } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { computed, shallowRef, useTemplateRef, watch } from 'vue'
 
-import type { Fill, ImageScaleMode } from '@open-pencil/scene-graph'
-import { coverImageTransform, IMPORTABLE_VIDEO_TYPES } from '@open-pencil/scene-graph/images'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { Fill, ImageScaleMode } from '@onnich/scene-graph'
+import { coverImageTransform, IMPORTABLE_VIDEO_TYPES } from '@onnich/scene-graph/images'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { fvMessages } from '@/app/forevector/messages'

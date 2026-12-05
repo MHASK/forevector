@@ -1,5 +1,5 @@
-import { createCloudAPIClient, type CloudFetch } from '@open-pencil/cloud/client'
-import type { LibraryCatalog } from '@open-pencil/core/library'
+import { createCloudAPIClient, type CloudFetch } from '@onnich/cloud/client'
+import type { LibraryCatalog } from '@onnich/core/library'
 
 import type { EditorStore } from '@/app/editor/session'
 import { storageFetch } from '@/app/integrations/storage/s3/fetch'
@@ -59,7 +59,7 @@ const communityFetch: CloudFetch = (input, init) =>
 export function communityLibraryCatalog(): LibraryCatalog {
   return new CommunityLibraryCatalog({
     async connect() {
-      // Forevector: the hosted server's gallery is never asked.
+      // The hosted server's gallery is never asked.
       if (FOREVECTOR_SELF_HOSTED_ONLY) return null
       const discovery = await discoverCloudServer(OFFICIAL_CLOUD_URL)
       if (!discovery.community) return null

@@ -3,12 +3,12 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 import { encodeArchive } from '#core-tests/helpers/fig/archive'
 import { recordsOf } from '#core-tests/helpers/fig/patch'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { initCodec, type NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type PrototypeReaction, type SceneNode } from '@open-pencil/scene-graph'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { parseFigBuffer } from '@onnich/fig'
+import { initCodec, type NodeChange } from '@onnich/kiwi/fig/codec'
+import { SceneGraph, type PrototypeReaction, type SceneNode } from '@onnich/scene-graph'
+import { easingPreset } from '@onnich/scene-graph/variables'
+import { expectDefined } from '@onnich/test-support/assert'
 
 /** An interaction as a file keeps it: the fields these tests change, and the rest as they are. */
 interface InteractionRecord {
@@ -21,7 +21,7 @@ interface ActionRecord {
 
 beforeAll(initCodec)
 
-// Forevector: prototypes are model fields now; a file keeps them through open and save.
+// Prototypes are model fields now; a file keeps them through open and save.
 
 function layer(graph: SceneGraph, name: string): SceneNode {
   return expectDefined(
@@ -210,7 +210,7 @@ describe('prototype round trip', () => {
     expect(click.actions[0].navigationType).toBe('NAVIGATE')
   })
 
-  test('what Tomadora does not run survives an edit to the interactions beside it', async () => {
+  test('what Onnich does not run survives an edit to the interactions beside it', async () => {
     // A Figma file: the button also sets a variable on press and plays a video on click.
     const parsed = parseFigBuffer((await exportFigFile(prototype())).slice().buffer)
     const button = expectDefined(
@@ -251,7 +251,7 @@ describe('prototype round trip', () => {
       savedPrototype(figma).Button
     )
 
-    // Editing the hover interaction keeps the variable action, the fields Tomadora does not
+    // Editing the hover interaction keeps the variable action, the fields Onnich does not
     // model, and the interaction whose trigger it does not run.
     const graph = await reopen(figma)
     const buttonNode = layer(graph, 'Button')

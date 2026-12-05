@@ -1,7 +1,7 @@
 import { message } from '@tauri-apps/plugin-dialog'
 import type { MessageDialogOptions, MessageDialogResult } from '@tauri-apps/plugin-dialog'
 
-import { messageStores } from '@open-pencil/vue/i18n'
+import { messageStores } from '@onnich/vue/i18n'
 
 import type { CloseChoice } from './controller'
 
@@ -14,7 +14,7 @@ export type NativeMessageDialog = (
 export async function chooseNativeDocumentClose(
   documentName: string,
   show: NativeMessageDialog = message,
-  // Forevector: a line about the document, as a branch's work not yet merged (close-note.ts).
+  // A line about the document, as a branch's work not yet merged (close-note.ts).
   note: string | null = null
 ): Promise<CloseChoice> {
   const files = messageStores.files.get()

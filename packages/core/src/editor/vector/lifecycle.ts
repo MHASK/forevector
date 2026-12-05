@@ -1,11 +1,8 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import { cloneVectorNetwork } from '@open-pencil/scene-graph/copy'
-import { slotScope } from '@open-pencil/scene-graph/slots'
-import {
-  transformVectorNetwork,
-  vectorNetworksEqual
-} from '@open-pencil/scene-graph/vector-network'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { getWorldMatrix } from '@onnich/scene-graph/coordinate'
+import { cloneVectorNetwork } from '@onnich/scene-graph/copy'
+import { slotScope } from '@onnich/scene-graph/slots'
+import { transformVectorNetwork, vectorNetworksEqual } from '@onnich/scene-graph/vector-network'
 
 import { getNodeEditCapability } from '#core/editor/capabilities'
 import type { EditorContext } from '#core/editor/types'

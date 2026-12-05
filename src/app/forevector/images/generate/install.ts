@@ -1,7 +1,7 @@
-import { setImageGenerator } from '@open-pencil/core/tools'
+import { setImageGenerator } from '@onnich/core/tools'
 
 /**
- * Forevector: gives agents' `generate_image` the person's chosen image service and key. The
+ * Gives agents' `generate_image` the person's chosen image service and key. The
  * generator loads on the first call, so neither the editor nor the app's start waits on the
  * services, keys, and models it reads.
  */

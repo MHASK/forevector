@@ -12,11 +12,11 @@ export const POSTGRES_STATEMENT_TIMEOUT_MS = 30_000
 export const POSTGRES_CONNECTION_TIMEOUT_MS = 10_000
 
 /**
- * Forevector: how long an idle connection stays open before the pool closes it. Opening one is the
+ * How long an idle connection stays open before the pool closes it. Opening one is the
  * step a busy event loop can fail (its timer fires before the handshake's replies are read), so
  * connections a request reuses outlast the gaps between requests and the email worker's polls.
  */
 export const POSTGRES_IDLE_TIMEOUT_MS = 60_000
 
-/** Forevector: when TCP starts probing an idle connection, so one a network dropped is noticed. */
+/** When TCP starts probing an idle connection, so one a network dropped is noticed. */
 export const POSTGRES_KEEPALIVE_DELAY_MS = 30_000

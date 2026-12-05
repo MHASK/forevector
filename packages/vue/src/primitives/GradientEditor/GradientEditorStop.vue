@@ -2,7 +2,7 @@
 import { Primitive } from 'reka-ui'
 import { computed } from 'vue'
 
-import { colorToHexRaw } from '@open-pencil/scene-graph/color'
+import { colorToHexRaw } from '@onnich/scene-graph/color'
 
 import { useColorCSS } from '#vue/controls/color-model/space'
 import type {

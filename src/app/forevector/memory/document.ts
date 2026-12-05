@@ -1,14 +1,14 @@
 /**
- * Forevector: the design memory of an open document (`./model.ts`), read from its document node
+ * The design memory of an open document (`./model.ts`), read from its document node
  * and changed there. A change is a document change, so the file asks to be saved and a room
  * shares it, but not an undo step, as comments are not: undoing a layer edit never takes back a
- * rule (`withLiveComments` in `@open-pencil/scene-graph/comments`). A read-only document, such as
+ * rule (`withLiveComments` in `@onnich/scene-graph/comments`). A read-only document, such as
  * a viewer's, keeps its memory as it is.
  */
 import { omit } from 'es-toolkit'
 
-import type { PluginDataEntry, SceneNode } from '@open-pencil/scene-graph'
-import { randomHex } from '@open-pencil/std/random'
+import type { PluginDataEntry, SceneNode } from '@onnich/scene-graph'
+import { randomHex } from '@onnich/std/random'
 
 import type { EditorStore } from '@/app/editor/active-store'
 

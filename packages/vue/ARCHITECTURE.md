@@ -1,4 +1,4 @@
-# @open-pencil/vue architecture
+# @onnich/vue architecture
 
 ## Folder conventions
 

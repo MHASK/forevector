@@ -1,17 +1,17 @@
 import { describe, expect, test } from 'bun:test'
 import { join } from 'node:path'
 
-import { readHTMLDocument } from '@open-pencil/core/io/formats/html/import'
-import { sceneGraphFromStyledHTML } from '@open-pencil/core/io/formats/html/layers'
+import { readHTMLDocument } from '@onnich/core/io/formats/html/import'
+import { sceneGraphFromStyledHTML } from '@onnich/core/io/formats/html/layers'
 import type {
   DesignElement,
   DesignLayout,
   DesignNode,
   DesignStyleDeclaration
-} from '@open-pencil/dom-css'
-import { svgDataURL } from '@open-pencil/scene-graph/images'
-import { layoutSizing } from '@open-pencil/scene-graph/layout'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+} from '@onnich/dom-css'
+import { svgDataURL } from '@onnich/scene-graph/images'
+import { layoutSizing } from '@onnich/scene-graph/layout'
+import { FIXTURES } from '@onnich/test-support/paths'
 
 import { fontManager } from '#core/text/font/manager'
 
@@ -268,7 +268,7 @@ describe('lists', () => {
 
 describe('fonts of HTML styled in a browser', () => {
   test('sets text in the first family of its list there is a font for', async () => {
-    const family = 'OpenPencil Stack Test'
+    const family = 'Onnich Stack Test'
     const font = await Bun.file(join(FIXTURES, 'fonts', 'InterVariable-Latin.ttf')).arrayBuffer()
     await fontManager.markLoaded(family, 'Regular', font)
     // A browser on a system with neither of the first two falls through to the third.

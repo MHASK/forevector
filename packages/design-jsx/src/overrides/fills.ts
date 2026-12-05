@@ -1,15 +1,11 @@
 import * as v from 'valibot'
 
-import type { ColorProfile, Fill, GradientTransform, SceneNode } from '@open-pencil/scene-graph'
-import { colorToFill } from '@open-pencil/scene-graph/color'
-import { withMeshPaints, type MeshGradient, type MeshPaint } from '@open-pencil/scene-graph/mesh'
-import { paintTransformSchema } from '@open-pencil/scene-graph/paints'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import {
-  withShaderPaints,
-  type ShaderPaint,
-  type ShaderPreset
-} from '@open-pencil/scene-graph/shaders'
+import type { ColorProfile, Fill, GradientTransform, SceneNode } from '@onnich/scene-graph'
+import { colorToFill } from '@onnich/scene-graph/color'
+import { withMeshPaints, type MeshGradient, type MeshPaint } from '@onnich/scene-graph/mesh'
+import { paintTransformSchema } from '@onnich/scene-graph/paints'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { withShaderPaints, type ShaderPaint, type ShaderPreset } from '@onnich/scene-graph/shaders'
 
 export function isColor(value: unknown): value is Color {
   return (

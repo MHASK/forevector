@@ -1,5 +1,5 @@
-import { Frame, Instance, shader } from '@open-pencil/design-jsx'
-import type { ShaderPreset } from '@open-pencil/scene-graph/shaders'
+import { Frame, Instance, shader } from '@onnich/design-jsx'
+import type { ShaderPreset } from '@onnich/scene-graph/shaders'
 
 import { TOUR_KEYS } from '../callout'
 import { previewButton } from '../chrome'

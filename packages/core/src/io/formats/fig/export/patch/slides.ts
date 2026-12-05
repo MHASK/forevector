@@ -1,6 +1,6 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { DECK_TYPES } from '@open-pencil/scene-graph/generated'
-import { slideRows, slideSettings } from '@open-pencil/scene-graph/slides'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { DECK_TYPES } from '@onnich/scene-graph/generated'
+import { slideRows, slideSettings } from '@onnich/scene-graph/slides'
 
 import { archiveBaseline, type ArchiveChangeSummary } from '#core/kiwi/fig/session/archive/changes'
 

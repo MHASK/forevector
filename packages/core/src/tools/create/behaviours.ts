@@ -1,8 +1,8 @@
 import * as v from 'valibot'
 
-import { behaviourSpecSchema } from '@open-pencil/scene-graph/behaviours'
+import { behaviourSpecSchema } from '@onnich/scene-graph/behaviours'
 
-import { OpenPencilAPI } from '#core/openpencil-api'
+import { OnnichAPI } from '#core/onnich-api'
 import { defineTool, toolFailure } from '#core/tools/schema'
 
 export const setBehaviour = defineTool({
@@ -28,9 +28,9 @@ export const setBehaviour = defineTool({
   }),
   execute: (figma, { id, behaviour }) => {
     try {
-      const openpencil = new OpenPencilAPI(figma)
-      if (behaviour) return openpencil.setBehaviour(id, behaviour).toJSON()
-      openpencil.getBehaviour(id)?.remove()
+      const onnich = new OnnichAPI(figma)
+      if (behaviour) return onnich.setBehaviour(id, behaviour).toJSON()
+      onnich.getBehaviour(id)?.remove()
       return { ok: true }
     } catch (error) {
       return toolFailure(error)
@@ -49,7 +49,7 @@ export const createSlot = defineTool({
   }),
   execute: (figma, { id }) => {
     try {
-      return { slot: new OpenPencilAPI(figma).createSlot(id) }
+      return { slot: new OnnichAPI(figma).createSlot(id) }
     } catch (error) {
       return toolFailure(error)
     }
@@ -67,10 +67,10 @@ export const getBehaviour = defineTool({
     id: v.optional(v.pipe(v.string(), v.description('Component, set, or variant ID')))
   }),
   execute: (figma, { id }) => {
-    const openpencil = new OpenPencilAPI(figma)
-    if (!id) return { kinds: openpencil.behaviourKinds }
+    const onnich = new OnnichAPI(figma)
+    if (!id) return { kinds: onnich.behaviourKinds }
     try {
-      return openpencil.getBehaviour(id)?.toJSON() ?? { behaviour: null }
+      return onnich.getBehaviour(id)?.toJSON() ?? { behaviour: null }
     } catch (error) {
       return toolFailure(error)
     }

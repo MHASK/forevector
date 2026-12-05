@@ -1,7 +1,7 @@
-import { Frame, Instance, Text, linearGradient, type TreeNode } from '@open-pencil/design-jsx'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { createComponentPropertyId } from '@open-pencil/scene-graph/components'
-import { createSlotProperty, updateSlotProperty } from '@open-pencil/scene-graph/slots'
+import { Frame, Instance, Text, linearGradient, type TreeNode } from '@onnich/design-jsx'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { createComponentPropertyId } from '@onnich/scene-graph/components'
+import { createSlotProperty, updateSlotProperty } from '@onnich/scene-graph/slots'
 
 import { slotRow } from '../chrome'
 import { Icon } from '../elements'

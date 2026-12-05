@@ -4,9 +4,9 @@ import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 import type { VNode } from 'vue'
 
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { useColorSpaces, type OkHCLControls } from '@open-pencil/vue/controls/color-model'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { useColorSpaces, type OkHCLControls } from '@onnich/vue/controls/color-model'
+import { useMessages } from '@onnich/vue/i18n'
 
 import ColorAreaControl from '@/components/color-picker-panel/ColorAreaControl.vue'
 import { provideColorPickerPanel } from '@/components/color-picker-panel/context'
@@ -60,7 +60,7 @@ const panels = useMessages('panels')
 </script>
 
 <template>
-  <!-- Forevector: the measured picker. The strip names the profile the colour is kept in (or holds
+  <!-- The measured picker. The strip names the profile the colour is kept in (or holds
   the paint types a fill picker passes), with the eyedropper, the hue options menu and close at its
   end; the body has the area and its strips, then the comparison, the model rows and the value. -->
   <div :class="styles.root()" data-test-id="color-picker-panel">

@@ -1,4 +1,4 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@onnich/scene-graph'
 import {
   createSlide,
   createSlideGrid,
@@ -7,7 +7,7 @@ import {
   renumberSlides,
   slideSettings,
   type SlidePlacement
-} from '@open-pencil/scene-graph/slides'
+} from '@onnich/scene-graph/slides'
 
 import { restoreSubtree, snapshotSubtree } from '#core/editor/history/subtree'
 import type { EditorContext } from '#core/editor/types'

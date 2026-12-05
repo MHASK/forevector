@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: the layers panel's search, in the pane's own parts (theme/forevector/left-pane.ts):
+ * The layers panel's search, in the pane's own parts (theme/forevector/left-pane.ts):
  * the field is the measured elevated control (24 tall, radius 6, the control wash under its shadow
  * stack, a 2px focus outline), the buttons beside it the group header's 24px ghost buttons, and a
  * result is a layer row, 28 tall and full width, its glyph and name as the layers list draws them.

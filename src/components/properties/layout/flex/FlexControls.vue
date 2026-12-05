@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { LayoutDirection } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useLayoutControlsContext } from '@open-pencil/vue/primitives/LayoutControls'
+import type { LayoutDirection } from '@onnich/scene-graph'
+import { useMessages } from '@onnich/vue/i18n'
+import { useLayoutControlsContext } from '@onnich/vue/primitives/LayoutControls'
 
 import IconButton from '@/components/ui/button/IconButton.vue'
 import AppSelect from '@/components/ui/select/AppSelect.vue'
@@ -36,7 +36,7 @@ const alignmentCells = computed(() => {
 </script>
 
 <template>
-  <!-- Forevector: the measured Flex block. Gap (and the cross gap when wrapping) beside the 112 x 56
+  <!-- The measured Flex block. Gap (and the cross gap when wrapping) beside the 112 x 56
   alignment pad, the layout direction behind the sliders button in the icon column, then the
   padding row. Clip content comes after the Absolute position row, in the Layout section. The
   flow segments above the size row choose the direction. -->

@@ -2,9 +2,9 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { CommentThread } from '@open-pencil/scene-graph'
-import { commentListText, liveReplies } from '@open-pencil/scene-graph/comments'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { CommentThread } from '@onnich/scene-graph'
+import { commentListText, liveReplies } from '@onnich/scene-graph/comments'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { agentLogoNamed } from '@/app/forevector/ai/agent-logo'
 import { initials } from '@/app/presence/initials'
@@ -20,7 +20,7 @@ import { useCommentAuthor } from './author'
 
 /**
  * A thread in the comments list: who started it, when, and how it starts.
- * Forevector: Paper's row (spec §1.2): a 16px face and the name, the unread dot, and the row's
+ * Paper's row (spec §1.2): a 16px face and the name, the unread dot, and the row's
  * buttons always shown on its first line; the time under it; the comment with its line breaks,
  * three lines at most; then how many replies. A review shows its number before the time, its eye
  * on the face, and where it stands in its replies line (lead decisions 2 and 9).
@@ -61,7 +61,7 @@ const replies = computed(() => liveReplies(thread))
     <button type="button" :class="ui.rowButton()" @click="emit('select')">
       <span :class="ui.head()">
         <span :class="ui.line()">
-          <!-- Forevector: an agent's face shows its AI system's logo, a review's its eye. -->
+          <!-- An agent's face shows its AI system's logo, a review's its eye. -->
           <span :class="ui.face()">
             <span
               :class="ui.avatar()"
@@ -88,7 +88,7 @@ const replies = computed(() => liveReplies(thread))
       </span>
       <span :class="ui.body()">
         <span v-if="body" :class="ui.text()">{{ body }}</span>
-        <!-- Forevector: a review's replies line says where it stands for you. -->
+        <!-- A review's replies line says where it stands for you. -->
         <ReviewListFoot v-if="thread.review" :thread="thread" :class="ui.replies()" />
         <span v-else-if="replies.length" :class="ui.replies()">
           {{ text.replies(replies.length) }}

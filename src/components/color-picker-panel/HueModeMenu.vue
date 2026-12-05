@@ -10,8 +10,8 @@ import {
 } from 'reka-ui'
 import { computed } from 'vue'
 
-import { HUE_CHANGE_MODES, type HueChangeMode } from '@open-pencil/vue/controls/color-model'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { HUE_CHANGE_MODES, type HueChangeMode } from '@onnich/vue/controls/color-model'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { hueChangeMode } from '@/components/color-picker-panel/hue-mode'
 import IconButton from '@/components/ui/button/IconButton.vue'
@@ -38,7 +38,7 @@ const mode = computed({
 </script>
 
 <template>
-  <!-- Forevector: the picker's options, what a hue change does to a colour the new hue cannot
+  <!-- The picker's options, what a hue change does to a colour the new hue cannot
   show; the choice holds in every picker for the session. -->
   <AppDropdownMenuRoot>
     <DropdownMenuTrigger as-child>

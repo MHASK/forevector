@@ -1,4 +1,4 @@
-import { useEditorKeyboard, type EditorShortcut } from '@open-pencil/vue/editor/keyboard'
+import { useEditorKeyboard, type EditorShortcut } from '@onnich/vue/editor/keyboard'
 
 import { isCloudBinding } from '@/app/cloud/integration'
 import {
@@ -50,13 +50,13 @@ export function appShortcuts(options: KeyboardShortcutOptions): EditorShortcut[]
       keys: menuKeys('paste-properties'),
       run: () => void pasteClipboardProperties(store)
     },
-    // Forevector: ⇧⌘E opens Export…, every layer with export settings, as in Figma.
+    // ⇧⌘E opens Export…, every layer with export settings, as in Figma.
     {
       id: 'export-all',
       keys: menuKeys('export-all'),
       run: () => openBulkExport(store)
     },
-    // Forevector: ⇧D goes into Dev Mode and back, as in Figma.
+    // ⇧D goes into Dev Mode and back, as in Figma.
     { id: 'toggle-dev-mode', keys: DEV_MODE_SHORTCUT, run: toggleDevMode },
     {
       id: 'save-as',
@@ -68,7 +68,7 @@ export function appShortcuts(options: KeyboardShortcutOptions): EditorShortcut[]
       id: 'save-version',
       keys: menuKeys('save-version'),
       run: () => {
-        // Forevector: a file in a git folder commits its versions (forevector/git/version.ts).
+        // A file in a git folder commits its versions (forevector/git/version.ts).
         if (isCloudBinding(store.getStorageBinding()) || commitsVersions(store)) {
           openSaveVersion(store)
         }
@@ -111,7 +111,7 @@ export function appShortcuts(options: KeyboardShortcutOptions): EditorShortcut[]
       }
     },
     { id: 'toggle-ai', keys: menuKeys('toggle-ai'), run: actions.toggleAI },
-    // Forevector: ⇧C says "Comments hidden" or "Comments shown" (forevector/comments/visibility.ts).
+    // ⇧C says "Comments hidden" or "Comments shown" (forevector/comments/visibility.ts).
     {
       id: 'toggle-comments',
       keys: menuKeys('view-comments'),
@@ -151,23 +151,23 @@ export function appShortcuts(options: KeyboardShortcutOptions): EditorShortcut[]
     },
     { id: 'open-file', keys: menuKeys('open'), run: options.openFileDialog },
     // An open comment card takes Escape first; with none open the editor's Escape runs.
-    // Forevector: one step per press: "Discard changes?" for unsent text, then the card, then the
+    // One step per press: "Discard changes?" for unsent text, then the card, then the
     // comments search, then the Comment tool, keeping the selection (forevector/comments/escape.ts).
     ...commentEscapeShortcuts(store),
-    // Forevector: then Escape stops following, before the editor's clears the selection.
+    // Then Escape stops following, before the editor's clears the selection.
     ...followShortcuts(),
-    // Forevector: Find and replace, in the layers panel (forevector/search).
+    // Find and replace, in the layers panel (forevector/search).
     { id: 'find', keys: 'Mod+F', run: () => openLayerSearch(store) },
-    // Forevector: Resize to fit, Paste over selection, Paste to replace, Collapse layers, Layout
+    // Resize to fit, Paste over selection, Paste to replace, Collapse layers, Layout
     // guides, and Copy link (forevector/editing).
     ...editingShortcuts(store),
-    // Forevector: Text › Strikethrough, Alignment and Adjust, and Object › Swap fill and stroke,
+    // Text › Strikethrough, Alignment and Adjust, and Object › Swap fill and stroke,
     // Remove auto layout and Unlock all (forevector/text, forevector/editing).
     ...textShortcuts(store),
     ...objectShortcuts(store),
-    // Forevector: `/` opens cursor chat in a room (forevector/presence/chat).
+    // `/` opens cursor chat in a room (forevector/presence/chat).
     ...cursorChatShortcuts(),
-    // Forevector: the desktop window's interface scale, last so its keys go first: ⌘+, ⌘− and ⌘0
+    // The desktop window's interface scale, last so its keys go first: ⌘+, ⌘− and ⌘0
     // where no canvas takes them, and View › Interface scale's (forevector/interface-scale).
     ...interfaceScaleShortcuts()
   ]
@@ -175,6 +175,6 @@ export function appShortcuts(options: KeyboardShortcutOptions): EditorShortcut[]
 
 /** The editor's keyboard from the SDK, with the app's own keys added. */
 export function registerKeyboardShortcuts(options: KeyboardShortcutOptions) {
-  // Forevector: Motion mode's timeline keeps Delete and Space for its keyframes and playback.
+  // Motion mode's timeline keeps Delete and Space for its keyframes and playback.
   useEditorKeyboard({ shortcuts: appShortcuts(options), ignore: motionTimelineHoldsKey })
 }

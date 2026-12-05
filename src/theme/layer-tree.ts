@@ -1,4 +1,4 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 const layerTreeTheme = {
   slots: {
@@ -25,7 +25,7 @@ const layerTreeTheme = {
     // While they show, they sit on the row's own background so a long name runs under them.
     // While the rows run past the panel's edge, names and badges fade out at the edge, or just
     // before this part while it shows, as a cut name fades.
-    // Forevector: Aura's hover and selection are translucent lifts (`--ui-hover`), so this part and
+    // Aura's hover and selection are translucent lifts (`--ui-hover`), so this part and
     // its fade lay the row's colour over the panel to stay opaque, and the fade is a mask.
     trailing: [
       'sticky inset-e-0 flex shrink-0 items-center gap-(--layer-row-gap) pe-(--layer-row-gap) [&_[data-issue-severity]]:size-(--layer-row-issue-mark)',

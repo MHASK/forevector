@@ -1,4 +1,4 @@
-// Forevector: the collections beside the token list in the measured pane rows: 28 tall, 12px gray-1,
+// The collections beside the token list in the measured pane rows: 28 tall, 12px gray-1,
 // captions 12px weight 500 in gray-2, the ghost wash under the pointer, the shown one on the
 // selected row grey.
 export default {

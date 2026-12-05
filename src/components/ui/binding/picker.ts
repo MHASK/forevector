@@ -1,5 +1,5 @@
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import type { BindingState } from '@open-pencil/vue/controls/binding-provider'
+import type { Color } from '@onnich/scene-graph/primitives'
+import type { BindingState } from '@onnich/vue/controls/binding-provider'
 
 import type { BindingFieldUI } from './ui'
 

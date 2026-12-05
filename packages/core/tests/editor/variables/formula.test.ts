@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { layerDependencies } from '@open-pencil/scene-graph/transfer'
-import { parseVariableFormula } from '@open-pencil/scene-graph/variables'
+import { createEditor } from '@onnich/core'
+import { SceneGraph } from '@onnich/scene-graph'
+import { layerDependencies } from '@onnich/scene-graph/transfer'
+import { parseVariableFormula } from '@onnich/scene-graph/variables'
 
 import {
   captureClipboardVariables,

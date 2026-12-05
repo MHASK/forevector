@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { ACP_AGENTS } from '@open-pencil/core/constants'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { ACP_AGENTS } from '@onnich/core/constants'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import type { AgentAccount } from '@/app/ai/agents/setup/accounts'
 import { codingAgentDetection, piDetection } from '@/app/ai/agents/setup/detection'
@@ -43,11 +43,8 @@ function setup(overrides: Partial<AgentSetupState>): AgentSetupState {
     scanning: false,
     detected: null,
     bridge: true,
-    bridgeOutdated: false,
-    bridgeCommand: '',
     npm: true,
     installingAgent: false,
-    installingBridge: false,
     error: null,
     ...overrides
   }
@@ -98,26 +95,12 @@ describe('piDetection', () => {
   const pi = (overrides: Partial<PiSetupState>): PiSetupState => ({
     supported: true,
     checked: true,
-    scanning: false,
     companion: false,
-    companionOutdated: false,
-    companionCommand: '',
-    bridge: true,
-    bridgeOutdated: false,
-    bridgeCommand: '',
-    npm: true,
-    installingCompanion: false,
-    installingBridge: false,
-    defaultModel: null,
-    error: null,
     ...overrides
   })
 
-  test('reports Pi’s sign-ins without naming its default model as an account', () => {
-    expect(piDetection(pi({ signedIn: true, defaultModel: 'openai-codex/gpt-6' }))).toEqual({
-      state: 'signed-in',
-      account: null
-    })
+  test('finds Pi only in a build that bundles its harness', () => {
+    expect(piDetection(pi({ checked: false }))).toEqual({ state: 'checking' })
     expect(piDetection(pi({ companion: true }))).toEqual({ state: 'found' })
     expect(piDetection(pi({}))).toEqual({ state: 'not-found' })
   })

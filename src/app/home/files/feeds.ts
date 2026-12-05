@@ -1,11 +1,11 @@
 /**
- * Forevector: what Home's files are read with beside the device's own lists: the server's files,
+ * What Home's files are read with beside the device's own lists: the server's files,
  * its teammates and who of them is online, and the pictures the work store keeps.
  */
 import { computedAsync } from '@vueuse/core'
 import { computed, onScopeDispose, watch, type Ref } from 'vue'
 
-import { useDocumentWorkspace } from '@open-pencil/vue/document/workspace'
+import { useDocumentWorkspace } from '@onnich/vue/document/workspace'
 
 import {
   homeCloudFilesRevision,

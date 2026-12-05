@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useAgentAsks } from '@/app/forevector/asks/asks'
 import { asksAt, inlineCalls, type AskPlace } from '@/app/forevector/asks/placement'
@@ -13,7 +13,7 @@ import askTheme from '@/theme/forevector/asks/card'
 import AgentAskCard from './AgentAskCard.vue'
 
 /**
- * Forevector: the agents' questions a chat shows over its composer: those whose call no
+ * The agents' questions a chat shows over its composer: those whose call no
  * transcript on screen shows: in the editor's chat while a file is in front, the canvas's chat
  * while an artboard canvas is, and Home's agent pane otherwise (`asks/placement.ts`). `front`
  * names what is in front where the active tab does not, as the web's canvas page, which has none.

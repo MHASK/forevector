@@ -9,7 +9,7 @@ import { createTab, getActiveTabId, getTabById } from '@/app/tabs'
 import { request, settle, useAutomationHandlerGlobals } from '#tests/helpers/automation/handlers'
 
 /**
- * Forevector: an outside agent over MCP works in a view of its own. Its page switches,
+ * An outside agent over MCP works in a view of its own. Its page switches,
  * selections, scrolling, and the documents it activates, opens, or makes never move the
  * person's tab, page, selection, or viewport; they show as its presence.
  */

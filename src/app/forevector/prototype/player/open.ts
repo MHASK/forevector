@@ -1,13 +1,13 @@
 import { shallowRef } from 'vue'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import type { EditorStore } from '@/app/editor/active-store'
 
 import { flowsOn, topLevelFrameOf, topLevelFrames } from '../model'
 
 /**
- * Forevector: the prototype player over the editor, open or not, and the frame it starts from.
+ * The prototype player over the editor, open or not, and the frame it starts from.
  * Opening it changes nothing in the document or the editor's view.
  */
 export interface PlayerRequest {

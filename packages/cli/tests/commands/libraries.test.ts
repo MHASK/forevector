@@ -6,15 +6,15 @@ import { join } from 'node:path'
 import { runCLI } from '#cli-tests/helpers/run'
 import * as v from 'valibot'
 
-import { FileSystemLibraryCatalog } from '@open-pencil/cli/library'
-import { isLibraryComponentAsset } from '@open-pencil/core/library'
+import { FileSystemLibraryCatalog } from '@onnich/cli/library'
+import { isLibraryComponentAsset } from '@onnich/core/library'
 
 setDefaultTimeout(60_000)
 const librarySchema = v.object({ latestRevisionId: v.string() })
 
 describe('libraries CLI', () => {
   test('publishes components that have no asset key yet, saving the keys it gives only with --write', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'open-pencil-libraries-cli-'))
+    const dir = await mkdtemp(join(tmpdir(), 'onnich-libraries-cli-'))
     const authored = join(dir, 'library.pen')
     const source = join(dir, 'library.fig')
     const catalog = join(dir, 'catalog')

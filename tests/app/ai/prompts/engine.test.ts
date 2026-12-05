@@ -12,11 +12,8 @@ import {
   renderPrompt,
   templatePlace
 } from '@/app/ai/prompts/engine'
-import {
-  appPreferences,
-  DEFAULT_APP_PREFERENCES,
-  updatePromptPreferences
-} from '@/app/settings/preferences/store'
+import { updatePromptPreferences } from '@/app/settings/preferences/prompts'
+import { appPreferences, DEFAULT_APP_PREFERENCES } from '@/app/settings/preferences/store'
 
 afterEach(() => {
   updatePromptPreferences(structuredClone(DEFAULT_APP_PREFERENCES.prompts))

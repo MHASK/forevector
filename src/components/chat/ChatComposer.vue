@@ -5,8 +5,8 @@ import { TooltipProvider } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { computed, useId, useTemplateRef } from 'vue'
 
-import { formatShortcut } from '@open-pencil/vue/editor/commands'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { formatShortcut } from '@onnich/vue/editor/commands'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useComposerMemory } from '@/app/forevector/chat/composer/memory'
 import { CHAT_COMPOSER_KEYS } from '@/components/chat/composer/keys'
@@ -17,7 +17,7 @@ import Tip from '@/components/ui/overlay/Tip.vue'
 import composerTheme from '@/theme/forevector/chat/composer'
 
 /**
- * The chat's message box. Forevector: Aura's composer (aura-shell `components/ui/composer.tsx`,
+ * The chat's message box. Aura's composer (aura-shell `components/ui/composer.tsx`,
  * styled by `interface.css` 1111-1380 and `patterns.css` 135-300): one rounded box on the
  * composer's ground, the message field across its top, and a row pinned 12 in from its bottom
  * corners with the model and its effort on the start side and, on the end side, the tools, the ＋

@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { parseAgentLogo } from '@open-pencil/core/canvas'
-import { ACP_AGENTS, AI_PROVIDERS } from '@open-pencil/core/constants'
+import { parseAgentLogo } from '@onnich/core/canvas'
+import { ACP_AGENTS, AI_PROVIDERS } from '@onnich/core/constants'
 
 import {
   AI_LOGOS,

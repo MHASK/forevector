@@ -1,5 +1,5 @@
 /** The fonts, words, shapes, paints and effects the large benchmark document is built from. */
-import type { Effect, Fill, SceneNode } from '@open-pencil/scene-graph'
+import type { Effect, Fill, SceneNode } from '@onnich/scene-graph'
 
 /** The families the text is set in, and where a machine may find each. */
 export const LARGE_DOCUMENT_FONTS = [

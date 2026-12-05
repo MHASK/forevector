@@ -8,9 +8,9 @@ import {
 } from 'reka-ui'
 import { computed, nextTick, ref, watch } from 'vue'
 
-import { resolveEditorProfile } from '@open-pencil/core'
-import { formatShortcut, useEditorCommands } from '@open-pencil/vue/editor/commands'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { resolveEditorProfile } from '@onnich/core'
+import { formatShortcut, useEditorCommands } from '@onnich/vue/editor/commands'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { layoutGuidesKeys } from '@/app/forevector/editing/keys'
@@ -124,7 +124,7 @@ watch(open, (v) => {
 <template>
   <AppDropdownMenuRoot v-model:open="open">
     <DropdownMenuTrigger as-child>
-      <!-- Forevector: Aura's menu button, a ghost button with its chevron (`.ui-button`,
+      <!-- Aura's menu button, a ghost button with its chevron (`.ui-button`,
       `.ui-button-ghost`; git-workflow.tsx's scope menu): 12px at weight 450, 6 between the value
       and a 16px chevron, the hover lift, in the text colour. In the panel it is small
       (`.ui-control-sm`: 28px, padded 10, radius 6), and the tab row gives it the link colour
@@ -149,7 +149,7 @@ watch(open, (v) => {
         @escape-key-down="cancelInput"
       >
         <MenuScrollArea>
-          <!-- Forevector: the zoom level is the measured elevated 24px field, 8 in from the menu
+          <!-- The zoom level is the measured elevated 24px field, 8 in from the menu
           edges; typing into it takes the 2px focus blue outline. -->
           <div class="px-2 py-1">
             <input
@@ -174,7 +174,7 @@ watch(open, (v) => {
 
           <DropdownMenuSeparator :class="menuCls.separator" />
 
-          <!-- Forevector: Zoom in and out keep the selection in the middle while View › Preferences
+          <!-- Zoom in and out keep the selection in the middle while View › Preferences
           › Zoom into selection is on (`forevector/editing/zoom`). -->
           <DropdownMenuItem :class="itemCls" @select="zoomIn">
             <span class="flex-1">{{ menuText.zoomIn }}</span>
@@ -188,7 +188,7 @@ watch(open, (v) => {
             <span class="flex-1">{{ commands.zoomToFit }}</span>
             <AppShortcutText>{{ appMenuShortcutLabel('view.zoomFit') }}</AppShortcutText>
           </DropdownMenuItem>
-          <!-- Forevector: Zoom to selection after Zoom to fit, as the reference's zoom menu has it;
+          <!-- Zoom to selection after Zoom to fit, as the reference's zoom menu has it;
           greyed with nothing selected. -->
           <DropdownMenuItem
             :class="itemCls"
@@ -236,7 +236,7 @@ watch(open, (v) => {
             <span class="flex-1">{{ menuText.snapToPixelGrid }}</span>
             <AppShortcutText>{{ appMenuShortcutLabel('snap-pixel-grid') }}</AppShortcutText>
           </DropdownMenuItem>
-          <!-- Forevector: View › Layout guides, as in Figma. -->
+          <!-- View › Layout guides, as in Figma. -->
           <DropdownMenuItem
             :class="itemCls"
             data-test-id="zoom-menu-layout-guides"

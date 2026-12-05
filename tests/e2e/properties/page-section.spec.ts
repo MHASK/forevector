@@ -5,8 +5,8 @@ const editor = useEditorSetup()
 
 function pageColor() {
   return editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     return store.state.pageColor
   })
 }

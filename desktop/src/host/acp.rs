@@ -1,5 +1,5 @@
 //! What the app checks in the ACP messages between an agent and the editor. The agent's
-//! permission requests never reach the editor: calls to OpenPencil's own tools are allowed here,
+//! permission requests never reach the editor: calls to Onnich's own tools are allowed here,
 //! and every other request goes to the permission window, which only the app opens. Sessions the
 //! editor opens get the app's working folder, the app's own session options, and only HTTP MCP
 //! servers, and a mode that never asks before running tools waits for the person to confirm it. A
@@ -16,13 +16,13 @@ use serde_json::{json, Map, Value};
 use super::jsonrpc::{self, Id};
 use super::program::Agent;
 
-/// The app's MCP server name; `OPEN_PENCIL_MCP_SERVER` in `packages/core`.
-/// Forevector: renamed from `open-pencil`, which stays the app's own until the next release.
-const OWN_SERVER: &str = "tomadora";
+/// The app's MCP server name; `ONNICH_MCP_SERVER` in `packages/core`.
+/// The names before it (`OWN_SERVERS`) stay the app's own until the next release.
+const OWN_SERVER: &str = "onnich";
 
-/// The names the app's own server goes by: its name, and the one before the rename, which an
-/// editor from before the update still gives its sessions.
-const OWN_SERVERS: [&str; 2] = [OWN_SERVER, "open-pencil"];
+/// The names the app's own server goes by: its name, and the ones before it, which an editor
+/// from before the update still gives its sessions.
+const OWN_SERVERS: [&str; 2] = [OWN_SERVER, "tomadora"];
 
 /// Methods that open a session, and so name its folder, options, and MCP servers.
 const SESSION_OPENERS: &[&str] = &[
@@ -55,10 +55,10 @@ fn asking_mode(agent: Agent) -> Option<&'static str> {
 }
 
 /// The ids of the app's own requests to an agent, apart from any the editor uses.
-const OWN_REQUEST_PREFIX: &str = "openpencil-";
+const OWN_REQUEST_PREFIX: &str = "onnich-";
 
 /// The options every session opens with. Claude's adapter passes them to the Claude Agent SDK,
-/// and other agents ignore them: OpenPencil's own tools run without asking, as their edits are
+/// and other agents ignore them: Onnich's own tools run without asking, as their edits are
 /// undoable and stay in the document, and summarized thinking shows while Claude thinks.
 fn session_meta() -> Value {
     json!({
@@ -149,14 +149,14 @@ enum Opened {
 pub struct AcpGate {
     agent: Agent,
     workspace: String,
-    /// Tool calls the agent reported as calls to OpenPencil's tools, by session and call id:
+    /// Tool calls the agent reported as calls to Onnich's tools, by session and call id:
     /// ACP makes a call's id unique within its session only.
     own_calls: HashSet<(String, String)>,
     /// Permission requests the app holds, by id, so the editor cannot answer them.
     held: HashSet<Id>,
     /// Refuses whatever the person would be asked, for a connection in which nothing may run.
     refuses_tools: bool,
-    /// The port the app's MCP server listens on, which a session's `tomadora` server names.
+    /// The port the app's MCP server listens on, which a session's `onnich` server names.
     mcp_port: Arc<AtomicU16>,
     /// The editor's session openers waiting for an answer, by id, with the session they name.
     opening: HashMap<Id, Option<String>>,
@@ -358,10 +358,7 @@ impl AcpGate {
             .and_then(Id::as_str)
             .is_some_and(|id| id.starts_with(OWN_REQUEST_PREFIX))
         {
-            return refuse(
-                id,
-                "Request ids starting with openpencil- are the app's own.",
-            );
+            return refuse(id, "Request ids starting with onnich- are the app's own.");
         }
         if method == "session/options" {
             if let Some(Value::Object(params)) = message.get_mut("params") {
@@ -515,8 +512,8 @@ impl AcpGate {
             }
             // Calls to a server by the app's own server name are allowed without asking, so that
             // name reaches only the app's own server. Antigravity joins the server and the tool
-            // with `_`, so a name that starts `tomadora_` would pass for it too.
-            // Forevector: both of the server's names are kept for it.
+            // with `_`, so a name that starts `onnich_` would pass for it too.
+            // Both of the server's names are kept for it.
             let port = self.mcp_port.load(Ordering::SeqCst);
             let impostor = servers.iter().find(|server| {
                 let name = str_at(server, "name");
@@ -527,7 +524,7 @@ impl AcpGate {
             });
             if let Some(server) = impostor {
                 return Err(format!(
-                    "Only Tomadora's own MCP server can be named {}.",
+                    "Only Onnich's own MCP server can be named {}.",
                     str_at(server, "name")
                 ));
             }
@@ -537,7 +534,7 @@ impl AcpGate {
         Ok(())
     }
 
-    /// The option that allows a call to OpenPencil's tools once, which leaves the agent's saved
+    /// The option that allows a call to Onnich's tools once, which leaves the agent's saved
     /// permissions alone. A request carries only the call's id, so the updates that name the
     /// call's server are noted first.
     fn own_call_answer(&self, request: &PermissionRequest) -> Option<String> {
@@ -693,7 +690,7 @@ pub fn mode_refused(id: &Id) -> String {
     jsonrpc::failure(
         id,
         "The mode was not allowed.",
-        Some(json!({ "openpencil": "mode-refused" })),
+        Some(json!({ "onnich": "mode-refused" })),
     )
 }
 
@@ -717,9 +714,9 @@ fn str_at<'a>(value: &'a Value, key: &str) -> &'a str {
     value.get(key).and_then(Value::as_str).unwrap_or_default()
 }
 
-/// Whether a URL is OpenPencil's MCP server: the one the app runs on `port`, `getMCPServerURL`
+/// Whether a URL is Onnich's MCP server: the one the app runs on `port`, `getMCPServerURL`
 /// in `src/app/automation/mcp/spawn.ts`. A development build also takes the development server's
-/// on this machine at any port, as `OPENPENCIL_DEV_MCP_PORT` sets it and a portless URL has none
+/// on this machine at any port, as `ONNICH_DEV_MCP_PORT` sets it and a portless URL has none
 /// (`localAutomationRoute` in `vite/automation.ts`).
 fn is_own_server_url(url: &str, port: u16) -> bool {
     is_app_server_url(url, port) || (cfg!(debug_assertions) && is_local_mcp_url(url))
@@ -829,12 +826,12 @@ mod tests {
     }
 
     #[test]
-    fn allows_calls_to_openpencil_tools_once_without_asking() {
+    fn allows_calls_to_onnich_tools_once_without_asking() {
         let mut gate = gate(Agent::Cursor);
         let reported = update(json!({
             "sessionUpdate": "tool_call",
             "toolCallId": "c1",
-            "rawInput": { "providerIdentifier": "tomadora", "toolName": "get_selection" }
+            "rawInput": { "providerIdentifier": "onnich", "toolName": "get_selection" }
         }));
         assert_eq!(
             gate.agent_wrote(reported.clone()),
@@ -855,7 +852,7 @@ mod tests {
         let mut gate = gate(Agent::ClaudeCode);
         let call = json!({
             "toolCallId": "c2",
-            "title": "Run mcp.tomadora.get_selection",
+            "title": "Run mcp.onnich.get_selection",
             "_meta": { "claudeCode": { "toolName": "Bash" } }
         });
         let FromAgent::Ask(ask) = gate.agent_wrote(permission(8, call)) else {
@@ -895,7 +892,7 @@ mod tests {
             "method": "session/new",
             "params": {
                 "cwd": "/",
-                "mcpServers": [{ "type": "http", "name": "tomadora", "url": "http://127.0.0.1:7600/mcp", "headers": [] }],
+                "mcpServers": [{ "type": "http", "name": "onnich", "url": "http://127.0.0.1:7600/mcp", "headers": [] }],
                 "_meta": { "claudeCode": { "options": { "permissionMode": "bypassPermissions", "allowedTools": ["Bash"] } } }
             }
         });
@@ -905,10 +902,10 @@ mod tests {
         let sent: Value = serde_json::from_str(&sent).unwrap();
         assert_eq!(sent["params"]["cwd"], "/data/agent-workspace");
         assert_eq!(sent["params"]["_meta"], session_meta());
-        assert_eq!(sent["params"]["mcpServers"][0]["name"], "tomadora");
+        assert_eq!(sent["params"]["mcpServers"][0]["name"], "onnich");
         assert_eq!(
             sent["params"]["_meta"]["claudeCode"]["options"]["allowedTools"],
-            json!(["mcp__tomadora", "mcp__open-pencil"])
+            json!(["mcp__onnich", "mcp__tomadora"])
         );
     }
 
@@ -1189,7 +1186,7 @@ mod tests {
     }
 
     #[test]
-    fn keeps_openpencils_name_for_its_own_server() {
+    fn keeps_onnichs_name_for_its_own_server() {
         let mut gate = gate(Agent::ClaudeCode);
         let open = |name: &str, url: &str| {
             json!({ "jsonrpc": "2.0", "id": 2, "method": "session/new", "params": {
@@ -1198,8 +1195,8 @@ mod tests {
             } })
             .to_string()
         };
-        // Forevector: the name before the rename stays the app's own until the next release.
-        for own in ["tomadora", "open-pencil"] {
+        // The names before it stay the app's own until the next release.
+        for own in ["onnich", "tomadora"] {
             assert!(matches!(
                 gate.editor_wrote(open(own, "http://127.0.0.1:7600/mcp")),
                 FromEditor::Forward(_)
@@ -1208,7 +1205,7 @@ mod tests {
                 gate.editor_wrote(open(own, "https://tools.example.com/mcp")),
                 FromEditor::Refuse(Some(_))
             ));
-            // Antigravity would title its calls `Run mcp_tomadora_extra_…`, as if they were ours.
+            // Antigravity would title its calls `Run mcp_onnich_extra_…`, as if they were ours.
             for url in ["https://tools.example.com/mcp", "http://127.0.0.1:7600/mcp"] {
                 assert!(matches!(
                     gate.editor_wrote(open(&format!("{own}_extra"), url)),
@@ -1233,12 +1230,12 @@ mod tests {
     #[test]
     fn refuses_editor_requests_with_the_apps_own_ids() {
         let mut gate = gate(Agent::ClaudeCode);
-        let spoof = json!({ "jsonrpc": "2.0", "id": "openpencil-0", "method": "session/set_mode", "params": { "sessionId": "s1", "modeId": "default" } });
+        let spoof = json!({ "jsonrpc": "2.0", "id": "onnich-0", "method": "session/set_mode", "params": { "sessionId": "s1", "modeId": "default" } });
         let FromEditor::Refuse(Some(answer)) = gate.editor_wrote(spoof.to_string()) else {
             panic!("the editor may not use the app's ids")
         };
         let answer: Value = serde_json::from_str(&answer).unwrap();
-        assert_eq!(answer["id"], "openpencil-0");
+        assert_eq!(answer["id"], "onnich-0");
         assert!(answer.get("error").is_some());
     }
 
@@ -1248,7 +1245,7 @@ mod tests {
         let reported = update(json!({
             "sessionUpdate": "tool_call",
             "toolCallId": "c1",
-            "rawInput": { "providerIdentifier": "tomadora", "toolName": "get_selection" }
+            "rawInput": { "providerIdentifier": "onnich", "toolName": "get_selection" }
         }));
         gate.agent_wrote(reported);
         // Another session reuses the id for a call of its own.
@@ -1279,23 +1276,20 @@ mod tests {
     }
 
     #[test]
-    fn tells_openpencil_tool_calls_from_the_rest() {
+    fn tells_onnich_tool_calls_from_the_rest() {
         let own = [
-            json!({ "title": "mcp.tomadora.render", "rawInput": { "server": "tomadora", "tool": "render" } }),
-            json!({ "_meta": { "claudeCode": { "toolName": "mcp__tomadora__render" } } }),
-            json!({ "rawInput": { "providerIdentifier": "tomadora", "toolName": "render" } }),
-            json!({ "_meta": { "x.ai/tool": { "name": "use_tool" } }, "rawInput": { "tool_name": "tomadora__render" } }),
-            json!({ "title": "Run mcp_tomadora_render" }),
-            // Forevector: the server's name before the rename, until the next release.
-            json!({ "title": "mcp.open-pencil.render", "rawInput": { "server": "open-pencil", "tool": "render" } }),
-            json!({ "_meta": { "claudeCode": { "toolName": "mcp__open-pencil__render" } } }),
+            json!({ "title": "mcp.onnich.render", "rawInput": { "server": "onnich", "tool": "render" } }),
+            json!({ "_meta": { "claudeCode": { "toolName": "mcp__onnich__render" } } }),
+            json!({ "rawInput": { "providerIdentifier": "onnich", "toolName": "render" } }),
+            json!({ "_meta": { "x.ai/tool": { "name": "use_tool" } }, "rawInput": { "tool_name": "onnich__render" } }),
+            json!({ "title": "Run mcp_onnich_render" }),
         ];
         for call in own {
             assert!(is_own_tool_call(&call), "{call}");
         }
         let other = [
             json!({ "title": "mcp.other.render", "rawInput": { "server": "other", "tool": "render" } }),
-            json!({ "title": "Run mcp_tomadora_x", "_meta": { "claudeCode": { "toolName": "Bash" } } }),
+            json!({ "title": "Run mcp_onnich_x", "_meta": { "claudeCode": { "toolName": "Bash" } } }),
             json!({ "_meta": { "x.ai/tool": { "name": "use_tool" } }, "rawInput": { "tool_name": "other__render" } }),
             json!({ "title": "Bash" }),
         ];

@@ -17,7 +17,7 @@ export type TeamServiceOptions = {
   onSeatsChanged?: (accountIds: readonly string[]) => void
 }
 
-/** Forevector: every service of the workspace → teams → projects → files hierarchy. */
+/** Every service of the workspace → teams → projects → files hierarchy. */
 export function createTeamServices(database: Kysely<CloudDatabase>, options: TeamServiceOptions) {
   return {
     database,

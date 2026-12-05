@@ -5,8 +5,8 @@ import { join } from 'node:path'
 
 import type { WebSocket } from 'ws'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { startServer, type ServerHandle } from '#mcp/server'
 import { parseDiscoveryInfo } from '#mcp/transport/discovery'
@@ -27,7 +27,7 @@ import {
 } from '../helpers/server'
 
 const isUnix = process.platform !== 'win32'
-const SOCKET_DIR = join(tmpdir(), `openpencil-test-server-${process.pid}`)
+const SOCKET_DIR = join(tmpdir(), `onnich-test-server-${process.pid}`)
 const SOCKET_PATH = isUnix ? join(SOCKET_DIR, 'mcp.sock') : null
 const TEST_AUTH_TOKEN = 'test-auth-token'
 let testCounter = 0
@@ -370,7 +370,7 @@ describe('MCP WebSocket stdio bridge routing', () => {
       expect(response.type).toBe('response')
       expect(response.id).toBe('stdio-no-app')
       expect(response.ok).toBe(false)
-      expect(response.error).toContain('Tomadora app is not connected')
+      expect(response.error).toContain('Onnich app is not connected')
     } finally {
       clientWs?.close()
       await handle.close()

@@ -1,4 +1,4 @@
-// Forevector: who is in which collaboration room and how much they edit, read on the main thread
+// Who is in which collaboration room and how much they edit, read on the main thread
 // from the relay's socket traffic as it passes to and from the relay worker. It reads only frame
 // headers and the ticket's claims, never a document's content, and logs and reports counts: no
 // names, emails, or user IDs. The relay itself verifies tickets; a peer counts here once the relay
@@ -7,7 +7,7 @@ import { logCloud, type CloudLogFields } from '#cloud/server/logging'
 import { decodeJwt } from 'jose'
 import * as decoding from 'lib0/decoding'
 
-import { COLLAB_ACTIONS } from '@open-pencil/collab'
+import { COLLAB_ACTIONS } from '@onnich/collab'
 
 // The relay's frame tags (`src/contract/relay.ts`).
 const CLIENT_AUTH = 0

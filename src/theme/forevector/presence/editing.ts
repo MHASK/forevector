@@ -1,5 +1,5 @@
 /**
- * Forevector: who is editing inside a frame, after its name in the Layers panel: small faces in
+ * Who is editing inside a frame, after its name in the Layers panel: small faces in
  * their colours, lit in the canvas's bevel (set inline, with the panel-coloured ring that parts
  * two faces), showing initials, or on a rounded square for an agent the logo of the AI system it
  * is (`forevector/ai/agent-logo.ts`), or the app's agent mark for one not known, the

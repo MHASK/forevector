@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'bun:test'
 
-import type { DesignElement } from '@open-pencil/dom-css'
-import { designDocumentToSceneGraph } from '@open-pencil/dom-css/scene-graph'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { pixelLength } from '@open-pencil/scene-graph/text'
+import type { DesignElement } from '@onnich/dom-css'
+import { designDocumentToSceneGraph } from '@onnich/dom-css/scene-graph'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { pixelLength } from '@onnich/scene-graph/text'
 import {
   DOM_CSS_COLORS,
   expectElement,
   expectFrame,
   exportedFirstLayer,
   firstLayer
-} from '@open-pencil/test-support/dom-css'
+} from '@onnich/test-support/dom-css'
 
 function createStyleRoundTripGraph() {
   return designDocumentToSceneGraph({
@@ -110,7 +110,7 @@ function expectStyleRoundTripHTML(graph: SceneGraph) {
   expectRoundTripHeadingStyle(expectElement(roundTripPanel.children[0]))
 }
 
-describe('@open-pencil/dom-css style round trip', () => {
+describe('@onnich/dom-css style round trip', () => {
   it('leaves out a border with widths but no style, as CSS draws none', () => {
     const graph = designDocumentToSceneGraph({
       type: 'document',

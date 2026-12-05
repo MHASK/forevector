@@ -1,12 +1,12 @@
-import type { Canvas, Color } from '@open-pencil/canvaskit'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { Canvas, Color } from '@onnich/canvaskit'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 
 import type { LabelLayout } from './layout'
 
 /**
- * Forevector: a short note after a top-level frame's name and status, where Dev Mode's status
+ * A short note after a top-level frame's name and status, where Dev Mode's status
  * sits: the number of the open task on it and its stage's glyph (`#4 ◐`). The app says what a
  * frame's note is (`setFrameNotes`); core only draws it, in the name's own colour, and leaves it
  * out when the frame is too narrow to hold it after the name.

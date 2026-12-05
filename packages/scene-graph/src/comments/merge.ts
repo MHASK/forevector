@@ -3,10 +3,10 @@ import { uniq } from 'es-toolkit'
 import type { CommentReaction, CommentReply, CommentThread } from '../types'
 import { byCreatedAt } from './threads'
 
-/** Forevector: where one person stands on one emoji in one copy: reacting or not, and since when. */
+/** Where one person stands on one emoji in one copy: reacting or not, and since when. */
 type ReactionMark = { on: boolean; at: string }
 
-/** Forevector: each person one copy knows about for an emoji, with where they stand. */
+/** Each person one copy knows about for an emoji, with where they stand. */
 function reactionMarks(reaction: CommentReaction | undefined): Map<string, ReactionMark> {
   const marks = new Map<string, ReactionMark>()
   if (!reaction) return marks
@@ -15,7 +15,7 @@ function reactionMarks(reaction: CommentReaction | undefined): Map<string, React
   return marks
 }
 
-/** Forevector: the later of two marks; at the same time, reacting wins, as joining copies does. */
+/** The later of two marks; at the same time, reacting wins, as joining copies does. */
 function laterMark(
   first: ReactionMark | undefined,
   second: ReactionMark | undefined
@@ -27,7 +27,7 @@ function laterMark(
 }
 
 /**
- * Forevector: two copies of a message's reactions as one. Each person's last change to each emoji
+ * Two copies of a message's reactions as one. Each person's last change to each emoji
  * wins, so a reaction added in one copy and another taken back in the other both hold; emoji keep
  * the first copy's order, then the second's new ones.
  */
@@ -52,7 +52,7 @@ export function mergeReactions(
   })
 }
 
-/** Forevector: whether `local` holds a reaction change `remote` has not seen. */
+/** Whether `local` holds a reaction change `remote` has not seen. */
 function hasNewerReactions(
   local: readonly CommentReaction[] | undefined,
   remote: readonly CommentReaction[] | undefined
@@ -70,7 +70,7 @@ function hasNewerReactions(
 type CommentMessage = Pick<CommentReply, 'text' | 'editedAt' | 'reactions'>
 
 /**
- * Forevector: `base` with the text of whichever copy was edited last (`preferred`'s when neither
+ * `base` with the text of whichever copy was edited last (`preferred`'s when neither
  * was edited later) and the reactions of both.
  */
 function withMergedMessage<T extends CommentMessage>(
@@ -88,7 +88,7 @@ function withMergedMessage<T extends CommentMessage>(
   return next
 }
 
-/** Forevector: whether `local` holds a later edit of a message, or a reaction change, than `remote`. */
+/** Whether `local` holds a later edit of a message, or a reaction change, than `remote`. */
 function hasNewerMessage(local: CommentMessage, remote: CommentMessage): boolean {
   return (
     (local.editedAt ?? '') > (remote.editedAt ?? '') ||
@@ -118,7 +118,7 @@ function mergeReplies(first: CommentReply[], second: CommentReply[]): CommentRep
 /**
  * Two copies of a document's comments become one. Nothing is lost: threads and replies are
  * joined by id, and for a thread both copies changed, the newer edit wins while replies from
- * both are kept. Deleted threads and replies stay deleted. Forevector: a message's text is the
+ * both are kept. Deleted threads and replies stay deleted. A message's text is the
  * one edited last, and reactions merge person by person.
  */
 export function mergeCommentThreads(
@@ -153,7 +153,7 @@ export function mergeCommentThreads(
 
 /**
  * Whether `local` holds anything `remote` lacks: a thread or reply it does not have, a newer edit,
- * or a deletion. Merging is then needed; otherwise `remote` already says everything. Forevector:
+ * or a deletion. Merging is then needed; otherwise `remote` already says everything.
  * also a later edit of a message's text, or a reaction change, which do not need a newer thread.
  */
 export function hasNewerComments(

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@onnich/scene-graph'
 
 import { parseRoomInput } from '@/app/collab/room/id'
 import {
@@ -15,12 +15,12 @@ const ROOM = 'abcdefghij0123456789abcdefghij01'
 
 describe('prototype links', () => {
   test('a link names its room, page and frame, and reads back', () => {
-    const url = prototypeLinkURL('https://tomadora.com/', {
+    const url = prototypeLinkURL('https://onnich.com/', {
       roomId: ROOM,
       pageId: '0:1',
       startId: '12:34'
     })
-    expect(url).toBe(`https://tomadora.com/proto/${ROOM}?page=0%3A1&start=12%3A34`)
+    expect(url).toBe(`https://onnich.com/proto/${ROOM}?page=0%3A1&start=12%3A34`)
     expect(parsePrototypeLink(url)).toEqual({ roomId: ROOM, pageId: '0:1', startId: '12:34' })
     expect(parsePrototypeLink(`/proto/${ROOM}/`)).toEqual({
       roomId: ROOM,
@@ -30,9 +30,9 @@ describe('prototype links', () => {
   })
 
   test('only a room ID makes a link, and a room link stays a room link', () => {
-    expect(parsePrototypeLink('https://tomadora.com/proto/not-a-room')).toBeNull()
-    expect(parsePrototypeLink(`https://tomadora.com/rooms/${ROOM}`)).toBeNull()
-    expect(parseRoomInput(`https://tomadora.com/proto/${ROOM}`)).toBeNull()
+    expect(parsePrototypeLink('https://onnich.com/proto/not-a-room')).toBeNull()
+    expect(parsePrototypeLink(`https://onnich.com/rooms/${ROOM}`)).toBeNull()
+    expect(parseRoomInput(`https://onnich.com/proto/${ROOM}`)).toBeNull()
     expect(prototypeLinkFromRoute(ROOM, { page: ['0:1', '0:2'], start: '' })).toEqual({
       roomId: ROOM,
       pageId: '0:1',

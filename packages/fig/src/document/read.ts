@@ -1,7 +1,7 @@
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import { deduplicateNodeChangePluginData } from '@open-pencil/kiwi/fig/parse'
-import { decodeWhole } from '@open-pencil/kiwi/schema-runtime'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { guidToString } from '@onnich/kiwi/fig/guid'
+import { deduplicateNodeChangePluginData } from '@onnich/kiwi/fig/parse'
+import { decodeWhole } from '@onnich/kiwi/schema-runtime'
 
 import { parseFigBuffer } from '../archive'
 import {
@@ -99,7 +99,7 @@ export function createArchiveDocumentReader(bytes: ArrayBuffer, pageIds?: Readon
     kind: parsed.kind,
     reader: createScopedReader(records, pageIds, liveStyleIds(records.records)),
     blobs: parsed.blobs,
-    // Forevector: a video paint's clip is kept with the images, as the document keeps it.
+    // A video paint's clip is kept with the images, as the document keeps it.
     images: [...parsed.images, ...parsed.videos],
     /** The archive's record headers, which carry the identities patching numbers from. */
     records: parsed.nodeChanges
@@ -363,7 +363,7 @@ interface SharedReaderState {
   componentSetVariants: ReadonlyMap<string, readonly string[]>
 }
 
-/** OpenPencil marks its sets in plugin data, which a header leaves out, so a candidate is read whole. */
+/** Onnich marks its sets in plugin data, which a header leaves out, so a candidate is read whole. */
 function indexComponentSets(records: ReaderRecords): Map<string, string[]> {
   const wholeRecord = records.scope()
   return indexComponentSetVariants(

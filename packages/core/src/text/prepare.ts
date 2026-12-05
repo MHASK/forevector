@@ -1,9 +1,9 @@
 import { uniq, uniqBy } from 'es-toolkit'
 import { limitAsync } from 'es-toolkit/promise'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { faceLoadKey } from '@open-pencil/scene-graph/font-style'
-import { sleep } from '@open-pencil/std/timing'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { faceLoadKey } from '@onnich/scene-graph/font-style'
+import { sleep } from '@onnich/std/timing'
 
 import { DEFAULT_FONT_FAMILY } from '#core/constants'
 import {
@@ -85,7 +85,7 @@ export interface PrepareGraphFontsOptions {
    */
   treatUnknownCoverageAsMissing?: boolean
   /**
-   * Forevector: how long to wait for the fonts before the text goes on without the faces still
+   * How long to wait for the fonts before the text goes on without the faces still
    * loading. Those draw as missing faces do, from saved glyphs or the substitute, and load on;
    * `onLateFonts` learns when they are in. Without it, the wait has no bound.
    */
@@ -113,7 +113,7 @@ export async function prepareTextFonts(
   const generationBefore = fontManager.generation()
   const loading = prepareAllTextFonts(nodes, options)
   if (options.waitMs === undefined) return loading
-  // Forevector: the text stops waiting once `waitMs` pass, so one unreachable provider cannot
+  // The text stops waiting once `waitMs` pass, so one unreachable provider cannot
   // keep a page from opening; the faces not in yet draw as missing until they arrive.
   const timer = new AbortController()
   const settled = await Promise.race([

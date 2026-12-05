@@ -1,7 +1,7 @@
-import type { Fill, NodeType, SceneNode, WindingRule } from '@open-pencil/scene-graph'
-import { getNodeLocalMatrix } from '@open-pencil/scene-graph/coordinate'
-import { fitEnclosingGroups } from '@open-pencil/scene-graph/group-bounds'
-import { listBindingsAfterEdit } from '@open-pencil/scene-graph/variables'
+import type { Fill, NodeType, SceneNode, WindingRule } from '@onnich/scene-graph'
+import { getNodeLocalMatrix } from '@onnich/scene-graph/coordinate'
+import { fitEnclosingGroups } from '@onnich/scene-graph/group-bounds'
+import { listBindingsAfterEdit } from '@onnich/scene-graph/variables'
 
 import { styleLinks } from './assets'
 import { lookup } from './enums'

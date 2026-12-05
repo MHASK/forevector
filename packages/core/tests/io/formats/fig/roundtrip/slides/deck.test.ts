@@ -6,9 +6,9 @@ import { isEqual } from 'es-toolkit/predicate'
 import { unzipSync } from 'fflate'
 import * as v from 'valibot'
 
-import { createDocumentGraph } from '@open-pencil/core'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import { createDocumentGraph } from '@onnich/core'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 import {
   createSlide,
   createSlideGrid,
@@ -19,8 +19,8 @@ import {
   slideRows,
   slideSettings,
   type SlideTransition
-} from '@open-pencil/scene-graph/slides'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/slides'
+import { easingPreset } from '@onnich/scene-graph/variables'
 
 const SMART: SlideTransition = {
   style: 'SMART_ANIMATE',

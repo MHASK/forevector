@@ -1,14 +1,15 @@
 import { compact } from 'es-toolkit/array'
 import { isEqual } from 'es-toolkit/predicate'
 
-import type { ColorProfile, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { readIcon } from '@open-pencil/scene-graph/icons'
-import { imageDataURL } from '@open-pencil/scene-graph/images'
-import { heldHugAxes, layoutSizingInParent } from '@open-pencil/scene-graph/layout'
-import { shaderOfPaint } from '@open-pencil/scene-graph/shaders'
+import type { ColorProfile, SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { readIcon } from '@onnich/scene-graph/icons'
+import { imageDataURL } from '@onnich/scene-graph/images'
+import { heldHugAxes, layoutSizingInParent } from '@onnich/scene-graph/layout'
+import { shaderOfPaint } from '@onnich/scene-graph/shaders'
 
 import { DesignTokens, type CSSModes } from '../tokens/references'
 import type { DesignDocument, DesignElement, DesignNode, DesignStyleDeclaration } from '../types'
+import { attrsForNode, tagNameForNode } from './attributes'
 import {
   addLayerFiltersCSS,
   effectsToCSS,
@@ -45,9 +46,6 @@ import {
   uniformLetterSpacing
 } from './text'
 
-const DOM_CSS_PLUGIN_ID = 'open-pencil-dom-css'
-const IMAGE_SOURCE_URL_KEY = 'image-source-url'
-
 /**
  * Draws a vector-shaped layer as an inline `<svg>` element sized to the layer, from the
  * engine's own SVG export. dom-css cannot depend on that engine, so it comes in as an option.
@@ -67,7 +65,7 @@ export interface SceneGraphToDesignOptions {
   shown?: ReadonlySet<string>
   /** Whether roots keep their place in their parents; false for roots a host places, as islands. */
   placeRoots?: boolean
-  withoutChildren?: boolean // Forevector: roots without children, for one layer's own CSS
+  withoutChildren?: boolean // Roots without children, for one layer's own CSS
 }
 
 /** What the canvas measures and CSS would work out differently. */
@@ -309,7 +307,7 @@ function styleFromSceneNode(
   })
   if (!shadows) addStroke(style, node, css, profile)
   Object.assign(style, effectsToCSS(node.effects, css, profile))
-  // Forevector: CSS-style layer filters join the layer blur's `filter`.
+  // CSS-style layer filters join the layer blur's `filter`.
   addLayerFiltersCSS(style, node.filters)
   // The stroke paints over the layer's inner shadows, as on the canvas.
   if (shadows?.length) style['box-shadow'] = compact([...shadows, style['box-shadow']]).join(', ')
@@ -381,7 +379,7 @@ function styleFromTextNode(
   }
   if (node.opacity < 1) style.opacity = css('opacity', String(node.opacity))
   Object.assign(style, textEffectsToCSS(node.effects, css, profile))
-  // Forevector: CSS-style layer filters join the layer blur's `filter`.
+  // CSS-style layer filters join the layer blur's `filter`.
   addLayerFiltersCSS(style, node.filters)
   if (node.textDecoration !== 'NONE') {
     style['text-decoration-line'] =
@@ -390,36 +388,6 @@ function styleFromTextNode(
   addTextCase(style, node)
   addTextLines(style, node)
   return style
-}
-
-function imageSourceURL(node: SceneNode): string | undefined {
-  return node.pluginData.find(
-    (entry) => entry.pluginId === DOM_CSS_PLUGIN_ID && entry.key === IMAGE_SOURCE_URL_KEY
-  )?.value
-}
-
-function attrsForNode(
-  graph: SceneGraph,
-  node: SceneNode,
-  includeSourceIds: boolean
-): Record<string, string> {
-  // Forevector: the source-id attribute carries the rebranded name.
-  const attrs: Record<string, string> = includeSourceIds ? { 'data-tomadora-node-id': node.id } : {}
-  const sourceURL = imageSourceURL(node)
-  if (sourceURL) attrs.src = sourceURL
-  const fill = node.fills.at(0)
-  if (fill?.type !== 'IMAGE' || !fill.imageHash || shaderOfPaint(node, fill)) return attrs
-  const bytes = graph.images.get(fill.imageHash)
-  if (!bytes) return attrs
-  return { ...attrs, src: imageDataURL(bytes) }
-}
-
-function tagNameForNode(node: SceneNode): string {
-  if (node.type === 'SECTION') return 'section'
-  const fill = node.fills.at(0)
-  const image = fill?.type === 'IMAGE' && !shaderOfPaint(node, fill)
-  if ((image || imageSourceURL(node)) && node.childIds.length === 0) return 'img'
-  return 'div'
 }
 
 interface ProjectionContext {

@@ -1,8 +1,8 @@
 import { type ComputedRef, type InjectionKey, type Ref, inject, provide } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import type { ShapeWithTextType } from '@open-pencil/scene-graph/shape-with-text'
+import type { Editor } from '@onnich/core'
+import type { SceneNode } from '@onnich/scene-graph'
+import type { ShapeWithTextType } from '@onnich/scene-graph/shape-with-text'
 
 /** What a shape layer's row draws as its icon: its outline in its box, turned and reflected. */
 export const LAYER_OUTLINE_FIELDS = [
@@ -42,7 +42,7 @@ export interface LayerNode {
   outline?: LayerOutline
   /** Whether the layer shows an image, which its row marks in place of the outline. */
   image?: boolean
-  /** Forevector: whether the layer plays a video, which its row marks as Figma's Video/GIF icon. */
+  /** Whether the layer plays a video, which its row marks as Figma's Video/GIF icon. */
   video?: boolean
   /** Whether the layer masks the layers above it. */
   mask?: boolean
@@ -106,7 +106,7 @@ export function provideLayerTree(ctx: LayerTreeContext) {
 
 export function useLayerTree(): LayerTreeContext {
   const ctx = inject(LAYER_TREE_KEY)
-  // Forevector: messages carry the rebranded prefix.
-  if (!ctx) throw new Error('[tomadora] useLayerTree() called outside <LayerTreeRoot>')
+  // Messages carry the rebranded prefix.
+  if (!ctx) throw new Error('[onnich] useLayerTree() called outside <LayerTreeRoot>')
   return ctx
 }

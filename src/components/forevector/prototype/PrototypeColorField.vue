@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import ColorPicker from '@/components/ColorPicker/ColorPicker.vue'
 import PaintField from '@/components/inputs/PaintField.vue'
@@ -10,7 +10,7 @@ import FillSwatchTrigger from '@/components/ui/paint/FillSwatchTrigger.vue'
 import { solidFill } from '@/components/ui/paint/swatch-trigger'
 
 /**
- * Forevector: a colour with its opacity, as the page's background field shows one: the swatch
+ * A colour with its opacity, as the page's background field shows one: the swatch
  * opens the picker, the hex and opacity are typed. Dragging in the picker previews; letting go
  * ends one edit.
  */

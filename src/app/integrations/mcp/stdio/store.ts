@@ -1,5 +1,5 @@
 /**
- * Forevector: the stdio MCP servers a person added (`./types.ts`), kept in this device's storage
+ * The stdio MCP servers a person added (`./types.ts`), kept in this device's storage
  * without their variables' values. Saving one asks the desktop app to approve its command line
  * first (`./native.ts`): the person sees it in the approval dialog and allows it, and only then
  * is the server kept, so nothing runs that was not approved.
@@ -9,7 +9,7 @@ import { isEqual } from 'es-toolkit'
 import * as v from 'valibot'
 import { computed, ref } from 'vue'
 
-import { IS_BROWSER, OPEN_PENCIL_MCP_SERVER } from '@open-pencil/core/constants'
+import { IS_BROWSER, ONNICH_MCP_SERVER } from '@onnich/core/constants'
 
 import { mcpConnectionSettings } from '../store'
 import { EnvNameError, parseEnv, quoteArg, splitArgs } from './command-line'
@@ -22,7 +22,7 @@ import type {
   MCPStdioSettings
 } from './types'
 
-const STORAGE_KEY = 'tomadora:mcp-stdio-servers'
+const STORAGE_KEY = 'onnich:mcp-stdio-servers'
 export const MCP_STDIO_NAME_MAX_LENGTH = 80
 const ID_PATTERN = /^mcps-[a-z0-9._-]{1,60}$/
 
@@ -71,7 +71,7 @@ export const enabledMCPStdioServers = computed(() =>
 /** Whether `name` names no other server, of either kind, nor the app's own. */
 export function isMCPServerNameFree(name: string, id: MCPStdioServerID | null): boolean {
   const lower = name.trim().toLowerCase()
-  if (lower === OPEN_PENCIL_MCP_SERVER || lower === 'tomadora' || lower === 'open-pencil') {
+  if (lower === ONNICH_MCP_SERVER || lower === 'tomadora') {
     return false
   }
   return (

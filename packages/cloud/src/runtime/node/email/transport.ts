@@ -15,8 +15,8 @@ export type NodemailerTransactionalEmailTransportOptions = {
 }
 
 /**
- * Forevector: the domain a message's ID ends in, the sender's own as in `Name <cloud@example.com>`,
- * else the server's host, where upstream used a domain of its own.
+ * The domain a message's ID ends in, the sender's own as in `Name <cloud@example.com>`,
+ * else the server's host.
  */
 function messageIdDomain(from: string, siteURL?: string): string {
   const address = /<([^<>]*)>\s*$/.exec(from)?.[1] ?? from
@@ -106,7 +106,7 @@ export function createNodemailerInvitationDelivery(
           }
         },
         message.locale,
-        // Forevector: the invitation names the server it comes from, which its link opens.
+        // The invitation names the server it comes from, which its link opens.
         new URL(message.acceptanceURL).origin
       )
       await transport.send({

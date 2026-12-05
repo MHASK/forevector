@@ -1,5 +1,5 @@
 /**
- * Forevector: a project space's peer-to-peer sync. A project's editors meet in one room
+ * A project space's peer-to-peer sync. A project's editors meet in one room
  * (`fv:space:<projectId>:<epoch>`, its password the room key only editors get from the server)
  * and sync the space over the same protocol a file's room uses (`connectCollabRoom`). The space's
  * previews travel in the same room on channels of their own, and never reach the server.
@@ -17,7 +17,7 @@ import {
   connectCollabRoom,
   type CollabRoomConnection,
   type CollabRoomTransport
-} from '@open-pencil/collab'
+} from '@onnich/collab'
 
 import type { WorkActor } from '../types'
 

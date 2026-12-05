@@ -1,17 +1,17 @@
 import { mapValues } from 'es-toolkit'
 import * as v from 'valibot'
 
-import { tryParseColor } from '@open-pencil/scene-graph/color'
-import { STICKY_COLORS } from '@open-pencil/scene-graph/generated'
+import { tryParseColor } from '@onnich/scene-graph/color'
+import { STICKY_COLORS } from '@onnich/scene-graph/generated'
 import {
   clampLayoutLength,
   MAX_GRID_LINE,
   MAX_GRID_SPAN,
   MAX_GRID_TRACKS,
   MAX_LAYOUT_LENGTH
-} from '@open-pencil/scene-graph/layout'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { MAX_SPEC_SOURCE_LENGTH } from '@open-pencil/scene-graph/specs'
+} from '@onnich/scene-graph/layout'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { MAX_SPEC_SOURCE_LENGTH } from '@onnich/scene-graph/specs'
 
 import {
   CONNECTOR_LINE,

@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: Aura's dialog, ported from `.ui-dialog-*` in aura-shell's `components/ui/interface.css`
+ * Aura's dialog, ported from `.ui-dialog-*` in aura-shell's `components/ui/interface.css`
  * (`ui/dialog.tsx`, `ui/alert-dialog.tsx`). A #0008 scrim (`.ui-dialog-overlay`, no blur); the card
  * (`.ui-dialog-content`) centred, min(512px, 100vw - 32px) wide and at most 100dvh - 32px tall, on
  * the sheet colour (`--ui-sheet`) with a 1px `--ui-border` edge, radius 8 and 0 16px 48px #0004,

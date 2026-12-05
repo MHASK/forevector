@@ -2,9 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import { unzipSync } from 'fflate'
 
-import { createDocumentGraph } from '@open-pencil/core'
-import { getPageBackgrounds } from '@open-pencil/core/figma-api'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
+import { createDocumentGraph } from '@onnich/core'
+import { getPageBackgrounds } from '@onnich/core/figma-api'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
 
 describe('FigJam boards', () => {
   test('a board saves as a .jam canvas and opens as a board again', async () => {

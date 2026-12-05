@@ -1,4 +1,4 @@
-/** Forevector: the team, project, group, or workspace is not there, or not for this person. */
+/** The team, project, group, or workspace is not there, or not for this person. */
 export class TeamNotFoundError extends Error {
   constructor() {
     super('Not found')

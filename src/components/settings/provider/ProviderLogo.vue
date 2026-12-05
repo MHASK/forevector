@@ -18,6 +18,6 @@ const logo = computed(() => {
 </script>
 
 <template>
-  <!-- Forevector: the logo comes from the table agents' presence shares (`forevector/ai/agent-logo.ts`). -->
+  <!-- The logo comes from the table agents' presence shares (`forevector/ai/agent-logo.ts`). -->
   <component :is="logo" class="size-4 shrink-0" aria-hidden="true" data-slot="provider-logo" />
 </template>

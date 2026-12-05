@@ -1,8 +1,4 @@
-import {
-  faceStyleKey,
-  parseFontStyle,
-  type FontFamilyStyle
-} from '@open-pencil/scene-graph/font-style'
+import { faceStyleKey, parseFontStyle, type FontFamilyStyle } from '@onnich/scene-graph/font-style'
 
 import { fontManager } from '#core/text/font/manager'
 import { fontFaceName } from '#core/text/font/variation'

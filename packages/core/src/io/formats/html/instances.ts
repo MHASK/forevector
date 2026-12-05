@@ -1,12 +1,12 @@
 import { difference, isEqual, omit, pick, sortBy } from 'es-toolkit'
 
-import type { DesignElement } from '@open-pencil/dom-css'
-import { COMPONENT_ATTRIBUTES, type LayerSources } from '@open-pencil/dom-css/scene-graph'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { AUTO_LAYOUT_FIELDS, TEXT_STYLE_FIELDS } from '@open-pencil/scene-graph/fields'
-import { recordInstanceOverride } from '@open-pencil/scene-graph/instances'
-import { layoutSizing } from '@open-pencil/scene-graph/layout'
-import { parseVariantName } from '@open-pencil/scene-graph/variant-name'
+import type { DesignElement } from '@onnich/dom-css'
+import { COMPONENT_ATTRIBUTES, type LayerSources } from '@onnich/dom-css/scene-graph'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { AUTO_LAYOUT_FIELDS, TEXT_STYLE_FIELDS } from '@onnich/scene-graph/fields'
+import { recordInstanceOverride } from '@onnich/scene-graph/instances'
+import { layoutSizing } from '@onnich/scene-graph/layout'
+import { parseVariantName } from '@onnich/scene-graph/variant-name'
 
 /**
  * What a layer looks like and how it lays out what it holds, apart from its text and its size,

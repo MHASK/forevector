@@ -3,8 +3,8 @@ import { useLocalStorage } from '@vueuse/core'
 import { useRouter } from 'vue-router'
 import IconFolder from '~icons/lucide/folder'
 
-import { errorMessage } from '@open-pencil/std/errors'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { errorMessage } from '@onnich/std/errors'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useHomeStarred } from '@/app/forevector/starred'
 import { starredKind, type StarredEntry } from '@/app/forevector/starred/items'
@@ -17,7 +17,7 @@ import IconButton from '@/components/ui/button/IconButton.vue'
 import { fileBrowser } from './ui'
 
 /**
- * Forevector: the sidebar's Starred, as Figma's: a section that folds, listing the starred files
+ * The sidebar's Starred, as Figma's: a section that folds, listing the starred files
  * and projects newest star first, each opening where it lives; a star on its row takes it off.
  * It folds as Aura's sidebar groups do, from its title row with the chevron at the row's end.
  */

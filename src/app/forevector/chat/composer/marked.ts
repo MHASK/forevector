@@ -1,5 +1,5 @@
 /**
- * Forevector: which letters of a suggestion's name the typed text matched, as Aura's composer
+ * Which letters of a suggestion's name the typed text matched, as Aura's composer
  * marks them (aura-shell `components/ui/composerSuggestions.tsx`, `matchedLetters` and `Marked`):
  * the first run that holds the query whole, else each letter in order. The matched letters stay
  * full strength and the rest dim, so the eye lands on why the row is there.

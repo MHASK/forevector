@@ -8,8 +8,8 @@ import {
   polygonCorners,
   polygonOutline,
   type PolygonOutlineCommand
-} from '@open-pencil/scene-graph/polygon'
-import { minOf } from '@open-pencil/std/arrays'
+} from '@onnich/scene-graph/polygon'
+import { minOf } from '@onnich/std/arrays'
 
 // Outlines Figma desktop gives as `fillGeometry` for polygons and stars, recorded on 2026-10-10.
 const oracleSchema = v.object({

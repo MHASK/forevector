@@ -1,5 +1,5 @@
 /**
- * Forevector: what a tab whose file is in a git folder keeps while it is open: the repository and
+ * What a tab whose file is in a git folder keeps while it is open: the repository and
  * branch it is in (for the file header), whether the folder matches its last commit, outside
  * changes to the folder, the checkpoint clock, and who edited since the last commit. A session
  * starts when a tab's binding becomes a git folder and stops when it no longer is or the tab
@@ -7,7 +7,7 @@
  */
 import { shallowRef, watch } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@onnich/std/errors'
 
 import { roomForStore } from '@/app/collab/rooms'
 import type { EditorStore } from '@/app/editor/session'

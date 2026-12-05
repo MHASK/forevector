@@ -19,11 +19,11 @@
     "paths": {
       "#cloud/*": ["./src/*"],
       "#cloud-tests/*": ["./tests/*"],
-      "@open-pencil/cloud/contract": ["./src/contract/index.ts"],
-      "@open-pencil/cloud/client": ["./src/client/index.ts"],
-      "@open-pencil/cloud/email": ["./src/email/index.ts"],
-      "@open-pencil/cloud/runtime/node": ["./src/runtime/node/index.ts"],
-      "@open-pencil/cloud/server": ["./src/server/index.ts"]
+      "@onnich/cloud/contract": ["./src/contract/index.ts"],
+      "@onnich/cloud/client": ["./src/client/index.ts"],
+      "@onnich/cloud/email": ["./src/email/index.ts"],
+      "@onnich/cloud/runtime/node": ["./src/runtime/node/index.ts"],
+      "@onnich/cloud/server": ["./src/server/index.ts"]
     }
   },
   "include": ["src/**/*.ts", "tests/**/*.ts", "deploy/**/*.ts"],
@@ -33,7 +33,6 @@
     "src/runtime/cloudflare",
     "tests/runtime/cloudflare/relay",
     "deploy/cloudflare",
-    "deploy/openpencil",
     "deploy/generated"
   ]
 }

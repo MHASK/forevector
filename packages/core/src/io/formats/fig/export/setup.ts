@@ -1,4 +1,4 @@
-import { figArchiveMetaJSON, type FigUnreadVariable } from '@open-pencil/fig'
+import { figArchiveMetaJSON, type FigUnreadVariable } from '@onnich/fig'
 import {
   applyVariableModes,
   buildComponentPropIndex,
@@ -12,21 +12,20 @@ import {
   savedPropertyCopyIds,
   serializePagePrototype,
   videoReferenceNames
-} from '@open-pencil/fig/node-change'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString, stringToGuid } from '@open-pencil/kiwi/fig/guid'
-import type { PluginDataEntry, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+} from '@onnich/fig/node-change'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { guidToString, stringToGuid } from '@onnich/kiwi/fig/guid'
+import type { PluginDataEntry, SceneGraph, SceneNode } from '@onnich/scene-graph'
 import {
   mapTransitionVariables,
   readBehaviour,
   renameBehaviourProperties,
   withBehaviour
-} from '@open-pencil/scene-graph/behaviours'
-import { hasMotion } from '@open-pencil/scene-graph/motion'
-import { orderKeyBetween, siblingOrderKeys } from '@open-pencil/scene-graph/order-keys'
-import type { GUID } from '@open-pencil/scene-graph/primitives'
-import { ownsSlotContent } from '@open-pencil/scene-graph/slots'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@onnich/scene-graph/behaviours'
+import { hasMotion } from '@onnich/scene-graph/motion'
+import { orderKeyBetween, siblingOrderKeys } from '@onnich/scene-graph/order-keys'
+import type { GUID } from '@onnich/scene-graph/primitives'
+import { ownsSlotContent } from '@onnich/scene-graph/slots'
 
 import { CANVAS_BG_COLOR } from '#core/constants'
 import { getPageColor } from '#core/figma-api/page-backgrounds'
@@ -34,6 +33,7 @@ import { applyDocumentPluginData } from '#core/io/formats/fig/document-metadata'
 import { documentThumbnailSubject, figThumbnailPageId } from '#core/io/formats/fig/thumbnail-page'
 import { settleFontDigestMap } from '#core/kiwi/fig/node-change/serialize'
 
+import { WHOLE_WRITE, type ExportPace } from './pace'
 import { renderFigThumbnail, type FigThumbnailOptions } from './thumbnail'
 import { assignVariableGuid, assignVariableGuids } from './variables'
 
@@ -99,16 +99,27 @@ function assignOwnLayerGuids(
  * variants' copies of their sets' properties are saved under.
  */
 export function firstUnclaimedLocalId(graph: SceneGraph, reservedIds: Iterable<string>): number {
-  const ids = [...reservedIds, ...savedPropertyCopyIds(graph), ...graph.variables.keys()]
-  for (const node of graph.nodes.values()) ids.push(node.source.id || node.id)
-  for (const [collectionId, collection] of graph.variableCollections)
-    appendAll(ids, [collectionId, ...collection.modes.map((mode) => mode.modeId)])
+  // Read as it is walked, without a list of every layer's ID first.
   let last = 0
-  for (const id of ids) {
+  const claim = (id: string) => {
     const guid = parseGuidOrNull(id)
     if (guid && guid.sessionID <= 1) last = Math.max(last, guid.localID)
   }
+  for (const id of reservedIds) claim(id)
+  for (const id of savedPropertyCopyIds(graph)) claim(id)
+  for (const id of graph.variables.keys()) claim(id)
+  for (const node of graph.nodes.values()) claim(node.source.id || node.id)
+  for (const [collectionId, collection] of graph.variableCollections) {
+    claim(collectionId)
+    for (const mode of collection.modes) claim(mode.modeId)
+  }
   return last + 1
+}
+
+/** Whether any layer passes `test`, without a list of every layer first. */
+function anyNode(graph: SceneGraph, test: (node: SceneNode) => boolean): boolean {
+  for (const node of graph.nodes.values()) if (test(node)) return true
+  return false
 }
 
 /** The layer that keeps each GUID as its `source.id`, by GUID. */
@@ -269,16 +280,16 @@ function buildCanvasEntries(
       backgroundEnabled: true
     })
     applyImportedCanvasFields(page, canvasNc)
-    // Forevector: the page's prototype device and background.
+    // The page's prototype device and background.
     serializePagePrototype(page, canvasNc)
     if (page.internalOnly) canvasNc.internalOnly = true
     canvasEntries.push({ page, canvasGuid, canvasNc })
   }
 
-  const hasSharedStyles = [...graph.nodes.values()].some((node) => node.sharedStyleType !== null)
-  const hasSlotContent = [...graph.nodes.values()].some((node) => ownsSlotContent(graph, node))
+  const hasSharedStyles = anyNode(graph, (node) => node.sharedStyleType !== null)
+  const hasSlotContent = anyNode(graph, (node) => ownsSlotContent(graph, node))
   // A layer's tracks and presets are written on the internal canvas.
-  const writesMotion = [...graph.nodes.values()].some(hasMotion)
+  const writesMotion = anyNode(graph, hasMotion)
   const hasVariables = graph.variableCollections.size > 0 || keepsUnreadRecords
   if (
     (hasVariables || hasSharedStyles || hasSlotContent || writesMotion) &&
@@ -347,11 +358,15 @@ export interface FigExportSetupOptions {
   unreadVariables?: readonly FigUnreadVariable[]
   /** Leaves the document's comments out of its record. */
   withoutComments?: boolean
+  /** Gives way to the editor between the walks over the document (`pace.ts`). */
+  pace?: ExportPace
 }
 
 /**
  * The shared state of one write. The last await before the records: after it every record comes
  * from one synchronous pass over the document, and the font digests cover what that pass reads.
+ * A write that gives way between passes (`options.pace`) starts over when the
+ * document changed meanwhile, so the same holds for it.
  */
 export async function prepareFigExport(
   graph: SceneGraph,
@@ -359,6 +374,8 @@ export async function prepareFigExport(
   options: FigExportSetupOptions = {}
 ): Promise<FigExportSetup> {
   const fontDigestMap = await settleFontDigestMap(graph)
+  const { pace = WHOLE_WRITE } = options
+  await pace.check()
   const docGuid = { sessionID: 0, localID: 0 }
   const localIdCounter = { value: 2 }
 
@@ -381,9 +398,12 @@ export async function prepareFigExport(
   const propertyIdToGuid = new Map<string, GUID>()
 
   const nodeSourceGuidValues = layerSourceGuids(graph)
+  await pace.check()
   const sourceOwners = layerSourceOwners(graph)
   const archiveRecordIds = new Set(options.archiveRecordIds)
+  await pace.check()
   const propertyIds = collectComponentPropertyIds(graph)
+  await pace.check()
   // Before any canvas, variable or layer takes a counter GUID, so none collides with a reserved one.
   localIdCounter.value = Math.max(
     localIdCounter.value,
@@ -401,6 +421,7 @@ export async function prepareFigExport(
     sourceOwners,
     !!options.unreadVariables?.length
   )
+  await pace.check()
   // Archive records keep their GUIDs: claim them before any copy that kept one can.
   for (const [guid, nodeId] of options.recordOwners ?? []) {
     if (nodeIdToGuid.has(nodeId) || !graph.nodes.has(nodeId)) continue
@@ -408,6 +429,7 @@ export async function prepareFigExport(
     assignedGuidValues.add(guid)
   }
 
+  await pace.check()
   // Assign variable GUIDs AFTER canvas entries so that source.id-derived
   // canvas GUIDs don't collide with generated variable GUIDs.
   const archived = options.archiveResourceIds
@@ -438,8 +460,12 @@ export async function prepareFigExport(
     const node = graph.getNode(page.id)
     if (node) applyVariableModes({ graph, varIdToGuid, modeIdToGuid }, node, canvasNc)
   }
+  await pace.check()
   const pluginDataOverrides = renamedBehaviourPluginData(graph, propertyIdToGuid, varIdToGuid)
+  await pace.check()
   assignOwnLayerGuids(graph, sourceOwners, nodeIdToGuid, assignedGuidValues)
+  await pace.check()
+  const componentPropertyDefinitionsById = buildComponentPropIndex(graph)
 
   return {
     graph,
@@ -460,7 +486,7 @@ export async function prepareFigExport(
     fontDigestMap,
     glyphBlobMap: new Map(),
     blobIndexByHex: new Map(),
-    componentPropertyDefinitionsById: buildComponentPropIndex(graph),
+    componentPropertyDefinitionsById,
     pluginDataOverrides,
     recordOwners: options.recordOwners
   }
@@ -501,6 +527,12 @@ export interface FigFileExtrasOptions extends FigThumbnailOptions {
    * Cloud does; the file is then never the opened archive as it was.
    */
   withoutComments?: boolean
+  /**
+   * Each layer's place among its siblings, by its ID, written as its position, as a
+   * room's resolved tree keys it, so a file a room bakes holds the room's order keys exactly.
+   * Layers it leaves out keep the positions they would have.
+   */
+  positions?: ReadonlyMap<string, string>
 }
 
 /**
@@ -511,7 +543,7 @@ export async function figFileExtras(
   graph: SceneGraph,
   imageNames: ReadonlyMap<string, string>,
   options: FigFileExtrasOptions,
-  /** Forevector: the images that are video clips, which go under `videos/`. */
+  /** The images that are video clips, which go under `videos/`. */
   clips: ReadonlySet<string> = new Set()
 ): Promise<FigFileExtras> {
   // Internal pages hold library data, not anything a person drew, so the thumbnail skips them.
@@ -535,7 +567,7 @@ export async function figFileExtras(
 }
 
 /**
- * Forevector: the thumbnail, metadata and images a patched `.fig` writes, its new clips under
+ * The thumbnail, metadata and images a patched `.fig` writes, its new clips under
  * `videos/`, and the entry names the archive already holds, which a patch leaves as they are: its
  * images, and its clips, which the archive lists among its image hashes.
  */

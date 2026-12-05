@@ -1,7 +1,7 @@
-import type { PeerRole } from '@open-pencil/collab'
+import type { PeerRole } from '@onnich/collab'
 
 /*
- * Forevector: who may chat at their cursor, by the room roles (`forevector/roles/`). Someone who
+ * Who may chat at their cursor, by the room roles (`forevector/roles/`). Someone who
  * may comment or edit can send; someone who may only view reads others' messages but sends none,
  * and the others drop any a viewer's changed client sends anyway. A room without passes holds
  * nobody to a role, so everyone there may chat.

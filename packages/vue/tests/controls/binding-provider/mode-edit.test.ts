@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
+import { createEditor } from '@onnich/core'
 
 import { prepareModeEdit } from '#vue/controls/binding-provider/mode-edit'
-import { createOpenPencilBindingProvider } from '#vue/controls/binding-provider/open-pencil'
+import { createOnnichBindingProvider } from '#vue/controls/binding-provider/onnich'
 import { prepareBindingEdits } from '#vue/controls/binding-provider/prepare-edits'
 import { resolveEffectiveBindingValue } from '#vue/controls/binding-provider/resolution'
 
@@ -47,7 +47,7 @@ test('prepared edits retain modes after targets change and undo atomically', () 
   const b = editor.graph.createNode('FRAME', page.id, {
     variableModes: { [collection.id]: 'alternate' }
   })
-  const provider = createOpenPencilBindingProvider(editor, {
+  const provider = createOnnichBindingProvider(editor, {
     types: ['FLOAT'],
     resolve: (e, id, target) =>
       target
@@ -96,7 +96,7 @@ test('binding resolution uses node modes and reports mixed resolved values', () 
     variableModes: { [collection.id]: 'large' }
   })
   const targets = [a, b].map((node) => ({ nodeId: node.id, path: 'width' }))
-  const provider = createOpenPencilBindingProvider(editor, {
+  const provider = createOnnichBindingProvider(editor, {
     types: ['FLOAT'],
     prepareEdit: (e, id, target) =>
       prepareModeEdit(e, id, target, () => e.graph.resolveNumberVariableForNode(target.nodeId, id)),

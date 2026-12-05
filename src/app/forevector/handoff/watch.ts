@@ -1,5 +1,5 @@
 /**
- * Forevector: keeps Ready for dev honest in each open document (`record.ts`). It answers the
+ * Keeps Ready for dev honest in each open document (`record.ts`). It answers the
  * person's own edits, an agent's run in the tab included, the way a host answers an edit: by
  * joining the edit's undo step, so undo and redo take both back together.
  *
@@ -14,9 +14,9 @@
  */
 import { computed, effectScope, watch } from 'vue'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { STATUS_NODE_TYPES } from '@open-pencil/scene-graph/statuses'
-import type { UndoEntry } from '@open-pencil/scene-graph/undo'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { STATUS_NODE_TYPES } from '@onnich/scene-graph/statuses'
+import type { UndoEntry } from '@onnich/scene-graph/undo'
 
 import { useCollabIdentity } from '@/app/collab/identity'
 import type { EditorStore } from '@/app/editor/session'

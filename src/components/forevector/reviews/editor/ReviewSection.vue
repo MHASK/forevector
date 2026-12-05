@@ -2,8 +2,8 @@
 import { tv } from 'tailwind-variants'
 import { computed, ref, useTemplateRef } from 'vue'
 
-import type { CommentThread } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { CommentThread } from '@onnich/scene-graph'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useComments } from '@/app/comments/use'
 import type { CommentImageDraft } from '@/app/forevector/comments/images'
@@ -39,7 +39,7 @@ defineExpose({ focus: () => composer.value?.focus() })
 
 <template>
   <div :class="ui.section()" data-test-id="review-section" :data-thread-id="thread.id">
-    <!-- Forevector: a review's body, without a card around it, for the thread card on the canvas
+    <!-- A review's body, without a card around it, for the thread card on the canvas
          and the right panel's Reviews tab: what it covers, who reviews, the thread with its steps,
          the reply box and the decisions. -->
     <div :class="ui.head()">

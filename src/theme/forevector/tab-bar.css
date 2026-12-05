@@ -1,5 +1,5 @@
 /*
- * Forevector: the desktop window's tab strip, measured from Figma's desktop app (scratchpad
+ * The desktop window's tab strip, measured from Figma's desktop app (scratchpad
  * plans/desktop-tabs-spec.md). Only what the existing tokens lack is here; the rest maps onto them
  * (theme/forevector/tab-bar.ts): lines gray-5, ink gray-2 and gray-1, a tab under the pointer the
  * ghost hover, the tab in front the panels' grey, its icon the accent.

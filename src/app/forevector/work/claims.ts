@@ -1,5 +1,5 @@
 /**
- * Forevector: taking a run its runner left while the team server is out of reach. Each claimer
+ * Taking a run its runner left while the team server is out of reach. Each claimer
  * writes a claim into the space and waits `CLAIM_SETTLE_MS` for its peers' claims; then every
  * copy agrees on one winner, the earliest claim, then the lower user id, then device. Only the
  * winner writes the take; a loser drops its run before making any edit.

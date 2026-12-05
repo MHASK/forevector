@@ -1,4 +1,4 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 import { motionStyles } from '@/theme/motion/styles'
 import { floatingSurface } from '@/theme/overlay'
@@ -20,7 +20,7 @@ export default {
   variants: {
     size: {
       /**
-       * Forevector: beside Aura's face stack, "+N" is plain 12px text in the muted colour 4 after
+       * Beside Aura's face stack, "+N" is plain 12px text in the muted colour 4 after
        * the faces (`.ui-assignee-stack-more`); as a button it takes the ghost hover lift.
        */
       xs: {

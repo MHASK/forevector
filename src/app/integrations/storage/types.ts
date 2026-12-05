@@ -1,6 +1,7 @@
-import type { CloudTransferProgress } from '@open-pencil/cloud/client'
-import type { SkiaRenderer } from '@open-pencil/core/canvas'
-import type { DocumentKind, SceneGraph } from '@open-pencil/scene-graph'
+import type { CloudTransferProgress } from '@onnich/cloud/client'
+import type { SkiaRenderer } from '@onnich/core/canvas'
+import type { RasterSlices } from '@onnich/core/io/formats/raster'
+import type { DocumentKind, SceneGraph } from '@onnich/scene-graph'
 
 import type { CredentialResolver } from '@/app/settings/credentials/types'
 
@@ -44,12 +45,12 @@ export type StorageDocument = StorageDocumentMetadata & {
   /** The library the document was published as, when the provider keeps libraries. */
   library?: {
     name: string
-    /** Forevector: whether the whole workspace sees it, rather than its team alone. */
+    /** Whether the whole workspace sees it, rather than its team alone. */
     workspaceWide?: boolean
   } | null
-  /** Forevector: the Cloud project the document is filed under; null or absent for a draft. */
+  /** The Cloud project the document is filed under; null or absent for a draft. */
   projectId?: string | null
-  /** Forevector: who made it, by user id, when the provider says. */
+  /** Who made it, by user id, when the provider says. */
   createdBy?: string
 }
 
@@ -71,13 +72,14 @@ export type StoragePutOptions = {
 
 /**
  * Draws a cover of `graph` with `renderer`, starting from `pageId`, the page in view; null when
- * there is nothing to draw.
+ * there is nothing to draw. Drawn over `slices` of the main thread.
  */
 export type StorageCoverDrawer = (
   graph: SceneGraph,
   renderer: SkiaRenderer,
-  pageId: string
-) => Uint8Array | null
+  pageId: string,
+  slices: RasterSlices
+) => Promise<Uint8Array | null>
 
 export type StoragePutResult = {
   /** The revision the write created, or null when the provider does not track revisions. */

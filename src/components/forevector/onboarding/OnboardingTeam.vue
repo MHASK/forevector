@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, shallowRef, useId } from 'vue'
 
-import type { PendingWorkspaceInvitation } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import type { PendingWorkspaceInvitation } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import type { HomeCloudWorkspace } from '@/app/cloud/home'
 import type { OnboardingTeam } from '@/app/forevector/onboarding/team'
@@ -17,7 +17,7 @@ import OnboardingRow from './OnboardingRow.vue'
 import { onboarding } from './ui'
 
 /**
- * Forevector: the team step. Invitations to teams waiting for the account, each joined with a
+ * The team step. Invitations to teams waiting for the account, each joined with a
  * press; then the person's teams, each with their part in it and how many people are in it;
  * choosing one opens Home on it. Under them, a name and Create make a new one.
  */

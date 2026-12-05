@@ -13,8 +13,8 @@ import type {
   TextLength,
   TextParagraphSpacingField,
   TextParagraphStyle
-} from '@open-pencil/scene-graph'
-import { recordInstanceOverride } from '@open-pencil/scene-graph/instances'
+} from '@onnich/scene-graph'
+import { recordInstanceOverride } from '@onnich/scene-graph/instances'
 import {
   MAX_LIST_INDENTATION,
   paragraphIndexAt,
@@ -28,7 +28,7 @@ import {
   withIndentation,
   withListType,
   withParagraphSpacing
-} from '@open-pencil/scene-graph/text'
+} from '@onnich/scene-graph/text'
 
 import { lengthOrAuto, letterSpacingLength } from '#core/figma-api/accessors/text/values'
 import { assertTextFontsLoaded } from '#core/figma-api/fonts/loaded'
@@ -51,7 +51,7 @@ export type FigmaLetterSpacing = LetterSpacing
 
 /**
  * Accepts Figma's object, kept in its unit so a percent follows the font size as in Figma, or a
- * bare number of pixels or `null` for automatic, as earlier OpenPencil scripts wrote it.
+ * bare number of pixels or `null` for automatic, as earlier Onnich scripts wrote it.
  */
 export function lineHeightValue(value: unknown): TextLength | null {
   if (value === null) return null

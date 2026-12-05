@@ -5,8 +5,8 @@ import IconMotion from '~icons/lucide/diamond'
 import IconDraw from '~icons/lucide/signature'
 import IconDesign from '~icons/lucide/square-mouse-pointer'
 
-import { focusStyles } from '@open-pencil/theme'
-import { vTestId } from '@open-pencil/vue/testing'
+import { focusStyles } from '@onnich/theme'
+import { vTestId } from '@onnich/vue/testing'
 
 import { fvMessages as t } from '@/app/forevector/messages'
 import {

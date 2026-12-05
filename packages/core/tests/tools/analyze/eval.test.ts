@@ -2,8 +2,8 @@ import { expect, test } from 'bun:test'
 
 import { toolModelMessageSchema } from 'ai'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { SceneGraph } from '@onnich/scene-graph'
 
 import { evalCode } from '#core/tools/analyze/eval'
 
@@ -37,10 +37,8 @@ test('a script result makes a tool message the AI SDK accepts in the next prompt
   expect(toolModelMessageSchema.safeParse(message).success).toBe(true)
 })
 
-test('a script reaches the app API as `tomadora`, and as `openpencil` for older scripts', async () => {
-  expect(await run('return tomadora === openpencil && typeof tomadora.setBehaviour')).toBe(
-    'function'
-  )
+test('a script reaches the app API as `onnich`, and under its earlier names', async () => {
+  expect(await run('return onnich === tomadora && typeof onnich.setBehaviour')).toBe('function')
 })
 
 test('reports a script with no result, keeps a null one, and describes a function', async () => {

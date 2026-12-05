@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { firstPageId, makeSceneGraph } from '@open-pencil/test-support/scene'
+import { firstPageId, makeSceneGraph } from '@onnich/test-support/scene'
 
 import type { FocusStore } from '@/app/editor/selection/focus'
 import { focusLinkedName, focusLinkedNode } from '@/app/forevector/editing/link-target'

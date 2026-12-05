@@ -1,6 +1,6 @@
 import jsep from 'jsep'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@onnich/std/errors'
 
 /**
  * Arithmetic expression evaluator for the `calc` tool.

@@ -1,14 +1,14 @@
 import { computedAsync } from '@vueuse/core'
 import { computed, ref, toValue, watch, type MaybeRefOrGetter } from 'vue'
 
-import type { PeerRole } from '@open-pencil/collab'
+import type { PeerRole } from '@onnich/collab'
 
 import { getShareURL } from '@/constants'
 
 import { roomCapability, roomLinkKind, roomShareURL } from './rooms'
 
 /*
- * Forevector: the link Share shows for a live room, and what it lets people do. Whoever holds the
+ * The link Share shows for a live room, and what it lets people do. Whoever holds the
  * room key chooses the role, edit, comment, or view, and gets that role's link; whoever came in by
  * a comment or view link passes on their own; a project file's link lets in its project's people,
  * as their roles allow; a room from before links carried access lets anyone edit.

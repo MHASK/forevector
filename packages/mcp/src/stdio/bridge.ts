@@ -16,8 +16,8 @@ type StdioRPCBridgeOptions = {
 }
 
 const DISCONNECTED_MESSAGE =
-  'Tomadora app is not connected. ' +
-  'STOP and tell the user: "The Tomadora desktop app is not running or no document is open. ' +
+  'Onnich app is not connected. ' +
+  'STOP and tell the user: "The Onnich desktop app is not running or no document is open. ' +
   'Please start the app and open a document, then try again." ' +
   'Do NOT attempt to start the app yourself or retry automatically.'
 
@@ -51,7 +51,7 @@ export function createStdioRPCBridge({
   // Socket path resolution has two tiers:
   //   Explicit: socketPathOverride parameter — authoritative pin, never
   //             overwritten by discovery during reconnect.
-  //   Hint:     OPENPENCIL_MCP_SOCKET env var — resolved through
+  //   Hint:     ONNICH_MCP_SOCKET env var — resolved through
   //             getSocketPath() and readDiscoveryFile(); NOT treated as
   //             explicit, so the bridge can pick up a changed path from the
   //             discovery file after a server restart.
@@ -136,7 +136,7 @@ export function createStdioRPCBridge({
     method: string,
     path: string,
     body?: Record<string, unknown>,
-    // Forevector: the server's own deadline for this request (`rpcDeadlines`).
+    // The server's own deadline for this request (`rpcDeadlines`).
     serverDeadlineMs = SERVER_RPC_DEADLINE_MS
   ): Promise<{ status: number; data: unknown; req: ClientRequest }> {
     return new Promise((resolve, reject) => {
@@ -311,7 +311,7 @@ export function createStdioRPCBridge({
     // completes and we're still not ready.
     const awaitReady = async (): Promise<void> => {
       if (!ready && connectPromise) await connectPromise
-      if (authFailure) throw new Error('Unauthorized: check OPENPENCIL_MCP_AUTH_TOKEN')
+      if (authFailure) throw new Error('Unauthorized: check ONNICH_MCP_AUTH_TOKEN')
       if (!ready) throw new Error(DISCONNECTED_MESSAGE)
     }
 
@@ -406,7 +406,7 @@ export function createStdioRPCBridge({
                   ready = false
                   settled = true
                   scheduleReconnect()
-                  reject(new Error('Unauthorized: check OPENPENCIL_MCP_AUTH_TOKEN'))
+                  reject(new Error('Unauthorized: check ONNICH_MCP_AUTH_TOKEN'))
                   return undefined
                 }
 

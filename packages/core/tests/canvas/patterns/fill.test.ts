@@ -16,11 +16,11 @@ import {
   solid
 } from '#core-tests/helpers/patterns'
 
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { appendAll } from '@open-pencil/std/arrays'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SkiaRenderer } from '@onnich/core/canvas'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import { appendAll } from '@onnich/std/arrays'
+import { expectDefined } from '@onnich/test-support/assert'
 
 const SURFACE = 100
 

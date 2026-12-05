@@ -1,12 +1,12 @@
 import { partition } from 'es-toolkit'
 
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@onnich/core'
 import {
   SPEC_BLOCK_TYPES,
   specComponents,
   type SpecBlockType,
   type SpecInsertion
-} from '@open-pencil/core/specs'
+} from '@onnich/core/specs'
 
 import type { MessagesOf } from '#vue/i18n'
 import { fuzzySearch } from '#vue/shared/search/fuzzy'

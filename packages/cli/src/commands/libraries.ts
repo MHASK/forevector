@@ -2,8 +2,8 @@ import { extname, resolve } from 'node:path'
 
 import { defineCommand } from 'citty'
 
-import { fittedLayerRenderer, headlessRenderNodes } from '@open-pencil/core/io/formats/raster'
-import { ensureLibraryAssetKeys, LIBRARY_THUMBNAIL_SIZE } from '@open-pencil/core/library'
+import { fittedLayerRenderer, headlessRenderNodes } from '@onnich/core/io/formats/raster'
+import { ensureLibraryAssetKeys, LIBRARY_THUMBNAIL_SIZE } from '@onnich/core/library'
 
 import { bold, dim, fmtList, ok, printError } from '#cli/format'
 import { loadDocument, populateWholeDocument, writeFigDocument } from '#cli/headless'

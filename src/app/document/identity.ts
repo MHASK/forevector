@@ -1,4 +1,4 @@
-// Forevector: moved from the chat's history (`src/app/ai/chat/history/document.ts`), since Home's
+// Moved from the chat's history (`src/app/ai/chat/history/document.ts`), since Home's
 // Board and tasks key files the same way the chat keys its conversations.
 import { shallowRef } from 'vue'
 
@@ -27,7 +27,7 @@ export interface LegacyFileHandleIds extends FileHandleIds {
 const RECOVERY_PREFIX = 'recovery:'
 
 /**
- * Forevector: the one key every side gives a file opened from a handle, Home's Recents', the
+ * The one key every side gives a file opened from a handle, Home's Recents', the
  * editor's, tasks' and the chat's: `file:<uuid>` (`@/app/forevector/file-handle-ids`).
  */
 let fileKeys: FileHandleIds = { resolveFile: fileHandleKey }
@@ -83,7 +83,7 @@ const migrated = new WeakSet<FileSystemFileHandle>()
 async function moveLegacy(handle: FileSystemFileHandle, key: string, legacy: LegacyFileHandleIds) {
   if (migrated.has(handle)) return
   migrated.add(handle)
-  // Forevector: an older id never kept a file in private storage, and the chat must not keep its
+  // An older id never kept a file in private storage, and the chat must not keep its
   // handle, which Chromium cannot read back in a private window (`file-handle-ids.ts`).
   if (await privatePathOf(handle)) return
   const old = await legacy.resolveFile(handle)

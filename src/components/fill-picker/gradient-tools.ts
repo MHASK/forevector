@@ -1,9 +1,9 @@
-import type { GradientStop, GradientTransform } from '@open-pencil/scene-graph'
-import { gradientPoint, invertGradientTransform } from '@open-pencil/scene-graph/gradient'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { GradientStop, GradientTransform } from '@onnich/scene-graph'
+import { gradientPoint, invertGradientTransform } from '@onnich/scene-graph/gradient'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 /**
- * Forevector: the gradient maker's actions on a paint's stops and transform. Angles are read in
+ * The gradient maker's actions on a paint's stops and transform. Angles are read in
  * the layer's unit square: 0 runs left to right, 90 top to bottom, as the canvas handles turn.
  */
 

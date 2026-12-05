@@ -1,4 +1,4 @@
-//! Forevector: a design file saved to a git folder, `<Name>.tomadora/`, written and committed
+//! A design file saved to a git folder, `<Name>.tomadora/`, written and committed
 //! here with libgit2 (plan: `git-storage.md`, phase 1). The editor hands over the folder's files;
 //! this module writes them, commits only that folder, and reads its history back.
 //!
@@ -37,13 +37,13 @@ use tauri_plugin_fs::FsExt;
 pub enum GitError {
     #[error("Only the editor reaches git folders.")]
     NotEditor,
-    #[error("Tomadora was not given this folder: {0}")]
+    #[error("Onnich was not given this folder: {0}")]
     NotGranted(String),
-    #[error("The path is not a Tomadora folder: its name must end in .tomadora.")]
-    NotTomadoraFolder,
+    #[error("The path is not a Onnich folder: its name must end in .tomadora.")]
+    NotOnnichFolder,
     #[error("The path must be a whole path, from the top of the disk.")]
     NotAbsolute,
-    #[error("Tomadora never reads or writes inside a .git folder.")]
+    #[error("Onnich never reads or writes inside a .git folder.")]
     InsideGitFolder,
     #[error("The folder is not in a git repository.")]
     NotInRepo,
@@ -53,7 +53,7 @@ pub enum GitError {
     Bare,
     #[error("The folder is not inside the repository's working folder.")]
     OutsideRepo,
-    #[error("\"{0}\" is a link, which Tomadora does not follow in a git folder.")]
+    #[error("\"{0}\" is a link, which Onnich does not follow in a git folder.")]
     Link(String),
     #[error("\"{0}\" is not a file path inside the folder.")]
     BadPath(String),
@@ -81,16 +81,16 @@ pub enum GitError {
     Revision(String),
     #[error("The folder is not in the repository at {0}.")]
     NotAtRevision(String),
-    #[error("\"{0}\" is not a branch Tomadora commits to: use refs/heads/tomadora/… or refs/heads/agents/….")]
+    #[error("\"{0}\" is not a branch Onnich commits to: use refs/heads/tomadora/… or refs/heads/agents/….")]
     BadRef(String),
-    #[error("\"{0}\" is the branch checked out now; Tomadora commits to it only from the folder.")]
+    #[error("\"{0}\" is the branch checked out now; Onnich commits to it only from the folder.")]
     CheckedOutRef(String),
     #[error("Could not read or write the folder: {0}")]
     Io(String),
-    /// Forevector: Home's Rename or Duplicate named a folder that is there already.
+    /// Home's Rename or Duplicate named a folder that is there already.
     #[error("\"{0}\" is taken: choose another name.")]
     Taken(String),
-    /// Forevector: Home's Rename or Duplicate was given a name no folder can have.
+    /// Home's Rename or Duplicate was given a name no folder can have.
     #[error("\"{0}\" cannot name a folder.")]
     BadName(String),
     #[error("Git could not do it: {0}")]
@@ -187,7 +187,7 @@ pub struct GitCommitResult {
     pub skipped: bool,
 }
 
-/// Forevector: where Home's Rename or Duplicate put a folder, and the commit that recorded it.
+/// Where Home's Rename or Duplicate put a folder, and the commit that recorded it.
 #[derive(Debug, Clone, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct GitPlaced {
@@ -365,7 +365,7 @@ pub async fn git_commit<R: Runtime>(
     .await
 }
 
-/// Commits `files` as the folder on a Tomadora branch, without touching the checkout.
+/// Commits `files` as the folder on a Onnich branch, without touching the checkout.
 #[tauri::command]
 pub async fn git_commit_on_ref<R: Runtime>(
     app: AppHandle<R>,
@@ -450,7 +450,7 @@ pub async fn git_unwatch<R: Runtime>(
     .await
 }
 
-/// Forevector: Home's Rename and Duplicate for a file in a git folder. Moves the folder to `name`
+/// Home's Rename and Duplicate for a file in a git folder. Moves the folder to `name`
 /// beside it, or with `keep` writes a copy of its files there, then commits that as one change:
 /// the new folder added and, for a rename, the old one removed. The new folder is given to the
 /// editor with its subfolders. A failed commit puts the folder back, or takes the copy away.

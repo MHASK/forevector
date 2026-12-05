@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { computed, reactive, watch } from 'vue'
 
-import { isNumberRange, type BehaviourKind } from '@open-pencil/scene-graph/behaviours'
+import { isNumberRange, type BehaviourKind } from '@onnich/scene-graph/behaviours'
 import type {
   BehaviourBooleanControl,
   BehaviourNumberControl,
   BehaviourPartControl,
   BehaviourValueControl
-} from '@open-pencil/vue/controls/behaviour'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@onnich/vue/controls/behaviour'
+import { useMessages } from '@onnich/vue/i18n'
 
 import NumberField from '@/components/inputs/NumberField.vue'
 import PanelFieldGroup from '@/components/ui/panel/PanelFieldGroup.vue'

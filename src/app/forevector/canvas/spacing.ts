@@ -103,7 +103,6 @@ function gapBands(element: HTMLElement, style: CSSStyleDeclaration): Band[] {
   for (let index = 1; index < children.length; index++) {
     const before = children[index - 1]
     const after = children[index]
-    if (!before || !after) continue
     const start = row ? before.x + before.w : before.y + before.h
     const end = row ? after.x : after.y
     const value = Math.round(end - start)

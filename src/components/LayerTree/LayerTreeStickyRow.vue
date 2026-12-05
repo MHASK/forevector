@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { stickyTopLevelRow, useLayerTree } from '@open-pencil/vue/primitives/LayerTree'
+import { stickyTopLevelRow, useLayerTree } from '@onnich/vue/primitives/LayerTree'
 
 import type { LayerIssueMark } from '@/app/editor/design-check/layers'
 
@@ -56,7 +56,7 @@ function select(event: MouseEvent) {
 </script>
 
 <template>
-  <!-- Forevector: opaque on the panel with no rule, as Aura pins a sidebar group's caption
+  <!-- Opaque on the panel with no rule, as Aura pins a sidebar group's caption
        (app-navigation.css:130-139). -->
   <div
     v-if="pinned && actions"

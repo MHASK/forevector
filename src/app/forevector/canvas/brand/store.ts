@@ -6,9 +6,9 @@
 import { useIntervalFn } from '@vueuse/core'
 import { shallowRef, watch } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@onnich/std/errors'
 
-import { canWrite, fileTimes, readFile, writeFile } from '../files'
+import { canWrite, fileTimes, readFile, writeFile, type ProjectSource } from '../files'
 import { project, scan } from '../state'
 import { BRAND_FILE, emptyBrand, parseBrand, type BrandKit, type TaskKind } from './schema'
 
@@ -100,15 +100,18 @@ export function startBrand(fromCanvas: boolean): void {
   void saveBrand()
 }
 
+/** Loads the brand again when its file changed on disk, unless this tab is saving it by then. */
+async function reloadIfChanged(source: ProjectSource): Promise<void> {
+  const time = (await fileTimes(source, [BRAND_FILE])).get(BRAND_FILE)
+  if (time !== undefined && time !== modified && !saving) await loadBrand()
+}
+
 /** Keeps the kit in step with the open project and with `brand.json` on disk. */
 export function useBrandSync(): void {
   watch(project, () => void loadBrand(), { immediate: true })
   useIntervalFn(() => {
     const current = project.value
     if (!current || !canWrite(current.source) || saving) return
-    void (async () => {
-      const time = (await fileTimes(current.source, [BRAND_FILE])).get(BRAND_FILE)
-      if (time !== undefined && time !== modified && !saving) await loadBrand()
-    })()
+    void reloadIfChanged(current.source)
   }, WATCH_INTERVAL_MS)
 }

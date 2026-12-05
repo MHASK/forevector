@@ -32,7 +32,7 @@ export const statusMessageDefaults = {
   discardTitle: 'Discard changes to statuses?',
   discardDescription: 'The changes you made here have not been applied.',
   discard: 'Discard',
-  // Forevector: who approved Ready for dev, and Review changes (src/app/forevector/handoff/).
+  // Who approved Ready for dev, and Review changes (src/app/forevector/handoff/).
   changedSinceReady: 'Changed since ready',
   approvedBy: params('Approved by {name} · {time}'),
   someone: 'Someone',

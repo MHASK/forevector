@@ -138,9 +138,31 @@ describe('project rooms', () => {
       projectId,
       key: 'TOM'
     })
-    const branch = (room: string, mainRoom: string | null, spaceId: string) =>
-      ({ id: `b-${room}`, space: spaceId, room, mainRoom }) as unknown as Branch
-    const snapshot = {
+    const branch = (room: string, mainRoom: string | null, spaceId: string): Branch => ({
+      id: `b-${room}`,
+      space: spaceId,
+      taskId: `t-${room}`,
+      fileKey: `f-${room}`,
+      docKey: null,
+      docPlace: null,
+      room,
+      mainRoom,
+      name: room,
+      createdBy: 'me',
+      createdAt: 0,
+      updatedAt: 0,
+      author: { kind: 'person' },
+      base: null,
+      state: 'open',
+      edited: null,
+      churn: null,
+      rounds: [],
+      reviews: [],
+      threads: [],
+      merged: null,
+      closed: null
+    })
+    const snapshot: WorkSnapshot = {
       spaces: new Map([
         ['s1', space('s1', 'project-1')],
         ['s2', space('s2', null)]
@@ -151,7 +173,7 @@ describe('project rooms', () => {
         ['b1', branch('r'.repeat(32), 'm'.repeat(32), 's1')],
         ['b2', branch('d'.repeat(32), null, 's2')]
       ])
-    } as unknown as WorkSnapshot
+    }
     const project = { serverId: 'server-1', projectId: 'project-1' }
     expect(teamRoomOf('r'.repeat(32), snapshot)).toEqual(project)
     expect(teamRoomOf('m'.repeat(32), snapshot)).toEqual(project)

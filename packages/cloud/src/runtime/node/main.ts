@@ -3,15 +3,14 @@ import dedent from 'dedent'
 
 import { startNodeCloudServer } from './server'
 
-// Forevector: Tomadora's names, and its repository in place of upstream's guide.
 if (process.argv.includes('--help') || process.argv.includes('-h')) {
   console.log(dedent`
-    Usage: tomadora-cloud
+    Usage: onnich-cloud
 
-    Runs Tomadora Cloud. Settings come from the environment:
-      TOMADORA_CLOUD_CONFIG    the deployment TOML file (required)
-      TOMADORA_CLOUD_SITE_DIR  the editor and portal build to serve
-      TOMADORA_CLOUD_DEV_SITE_URL
+    Runs Onnich Cloud. Settings come from the environment:
+      ONNICH_CLOUD_CONFIG    the deployment TOML file (required)
+      ONNICH_CLOUD_SITE_DIR  the editor and portal build to serve
+      ONNICH_CLOUD_DEV_SITE_URL
                                a Vite dev server to serve them from instead (cloud:dev)
       PORT, HOST               where to listen (default 8787 on 0.0.0.0)
     plus the secrets the TOML names. See https://github.com/MHASK/forevector
@@ -20,7 +19,7 @@ if (process.argv.includes('--help') || process.argv.includes('-h')) {
 }
 
 const cloud = await startNodeCloudServer()
-console.log(`Tomadora Cloud listening on ${cloud.url}`)
+console.log(`Onnich Cloud listening on ${cloud.url}`)
 
 function shutdown() {
   void cloud.stop().then(() => process.exit(0))

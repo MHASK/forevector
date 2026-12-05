@@ -1,7 +1,7 @@
 import { params } from '@nanostores/i18n'
 
 /**
- * Forevector: what every agent shares: skills from more places (the team's, Codex's, Cursor's and
+ * What every agent shares: skills from more places (the team's, Codex's, Cursor's and
  * the design skills the app ships) in Settings › Skills, and MCP servers that run on this
  * computer in Settings › MCP.
  */
@@ -55,7 +55,7 @@ export const aiExtensionsMessageDefaults = {
   stdioContinue: 'Continue',
   stdioApproveTitle: 'Allow this command to run?',
   stdioApproveDescription:
-    'Tomadora starts this program when a model needs its tools, with your access to this computer. Allow it only if you trust it.',
+    'Onnich starts this program when a model needs its tools, with your access to this computer. Allow it only if you trust it.',
   /** Under the command line: the variables it runs with, by name. */
   stdioApproveVariables: params('With {names} set.'),
   stdioAllow: 'Allow',

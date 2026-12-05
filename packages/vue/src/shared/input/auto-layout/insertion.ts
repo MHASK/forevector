@@ -1,7 +1,7 @@
-import type { Editor } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { resolveNodeLayoutDirection } from '@open-pencil/scene-graph/text/direction'
+import type { Editor } from '@onnich/core'
+import type { SceneNode } from '@onnich/scene-graph'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import { resolveNodeLayoutDirection } from '@onnich/scene-graph/text/direction'
 
 import type { DragMove } from '#vue/shared/input/types'
 

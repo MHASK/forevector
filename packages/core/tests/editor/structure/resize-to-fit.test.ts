@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { createEditor, type Editor } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { getAxisAlignedWorldBounds } from '@open-pencil/scene-graph/coordinate'
+import { createEditor, type Editor } from '@onnich/core'
+import type { SceneNode } from '@onnich/scene-graph'
+import { getAxisAlignedWorldBounds } from '@onnich/scene-graph/coordinate'
 
 let editor: Editor
 

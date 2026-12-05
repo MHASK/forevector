@@ -1,7 +1,7 @@
-import { createDocumentGraph } from '@open-pencil/core'
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { computeAllLayouts } from '@open-pencil/core/layout'
-import { prepareGraphFonts } from '@open-pencil/core/text'
+import { createDocumentGraph } from '@onnich/core'
+import { exportFigFile } from '@onnich/core/io/formats/fig'
+import { computeAllLayouts } from '@onnich/core/layout'
+import { prepareGraphFonts } from '@onnich/core/text'
 
 import { withMeasuredText, withMeasuringRenderer } from '../build'
 import { createDeck } from './slides'

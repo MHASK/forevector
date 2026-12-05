@@ -15,15 +15,12 @@ import IconVariables from '~icons/lucide/variable'
 import IconZoomIn from '~icons/lucide/zoom-in'
 import IconZoomOut from '~icons/lucide/zoom-out'
 
-import type { BuiltinIOFormatId } from '@open-pencil/core/io'
-import { formatShortcutKeys, useEditorCommands } from '@open-pencil/vue/editor/commands'
-import type { MenuEntry } from '@open-pencil/vue/editor/menu-model'
-import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
-import { useMessages, useLocale } from '@open-pencil/vue/i18n'
-import type {
-  CommandPaletteGroup,
-  CommandPaletteItem
-} from '@open-pencil/vue/primitives/CommandPalette'
+import type { BuiltinIOFormatId } from '@onnich/core/io'
+import { formatShortcutKeys, useEditorCommands } from '@onnich/vue/editor/commands'
+import type { MenuEntry } from '@onnich/vue/editor/menu-model'
+import { useViewportKind } from '@onnich/vue/editor/viewport-kind'
+import { useMessages, useLocale } from '@onnich/vue/i18n'
+import type { CommandPaletteGroup, CommandPaletteItem } from '@onnich/vue/primitives/CommandPalette'
 
 import { createPlaceMenuActions } from '@/app/document/io/place'
 import { useEditorStore } from '@/app/editor/active-store'
@@ -119,14 +116,14 @@ export function useAppMenu() {
     'new-tab': 'newTab',
     open: 'open',
     'open-url': 'openURL',
-    // Forevector: forevector/git/open.ts.
+    // Forevector/git/open.ts.
     'open-git': 'openGitFolder',
     place: 'place',
-    // Forevector: the tour item opens the welcome file.
+    // The tour item opens the welcome file.
     'open-tour': 'openWelcomeFile',
     diagnostics: 'diagnostics',
     'report-problem': 'reportProblem',
-    'support-openpencil': 'supportOpenPencil',
+    'support-onnich': 'supportOnnich',
     'help-docs': 'documentation',
     'help-shortcuts': 'keyboardShortcuts',
     'help-whats-new': 'whatsNew',
@@ -136,12 +133,12 @@ export function useAppMenu() {
     save: 'save',
     'save-as': 'saveAs',
     'save-to': 'saveTo',
-    // Forevector: forevector/git/open.ts.
+    // Forevector/git/open.ts.
     'save-to-git': 'saveToGitFolder',
     'save-version': 'saveToVersionHistory',
     'version-history': 'showVersionHistory',
     'export-selection': 'exportSelection',
-    // Forevector: Export… and Edit > Copy as (src/app/forevector/export/menu.ts).
+    // Export… and Edit > Copy as (src/app/forevector/export/menu.ts).
     'export-all': 'exportAll',
     'export-html-project': 'htmlProject',
     'copy-as': 'copyAs',
@@ -178,7 +175,7 @@ export function useAppMenu() {
     'snap-geometry': 'snapToGeometry',
     'snap-objects': 'snapToObjects',
     'snap-pixel-grid': 'snapToPixelGrid',
-    // Forevector: View › Layout guides, and View › Preferences › Zoom into selection and Nudge
+    // View › Layout guides, and View › Preferences › Zoom into selection and Nudge
     // amount….
     'view-layout-guides': 'layoutGuides',
     'zoom-into-selection': 'zoomIntoSelection',
@@ -206,11 +203,11 @@ export function useAppMenu() {
     'arrange.align-top': 'arrangeAlignTop',
     'arrange.align-middle': 'arrangeAlignMiddle',
     'arrange.align-bottom': 'arrangeAlignBottom',
-    // Forevector: Text › Strikethrough, Alignment, Adjust; Object › Unlock all, Swap fill and
+    // Text › Strikethrough, Alignment, Adjust; Object › Unlock all, Swap fill and
     // stroke, Remove auto layout.
     ...TEXT_MENU_LABEL_KEYS,
     ...OBJECT_MENU_LABEL_KEYS,
-    // Forevector: View › Interface scale, in the desktop app.
+    // View › Interface scale, in the desktop app.
     ...INTERFACE_SCALE_MENU_LABEL_KEYS
   }
 
@@ -278,7 +275,7 @@ export function useAppMenu() {
         return store.state.snappingPreferences.objects
       case 'snap-pixel-grid':
         return store.state.snappingPreferences.pixelGrid
-      // Forevector: View › Layout guides and View › Preferences › Zoom into selection.
+      // View › Layout guides and View › Preferences › Zoom into selection.
       case 'view-layout-guides':
         return store.state.showLayoutGuides !== false
       case 'zoom-into-selection':
@@ -326,7 +323,7 @@ export function useAppMenu() {
         return (value: boolean) => setSnappingPreference('objects', value)
       case 'snap-pixel-grid':
         return (value: boolean) => setSnappingPreference('pixelGrid', value)
-      // Forevector: View › Layout guides and View › Preferences › Zoom into selection.
+      // View › Layout guides and View › Preferences › Zoom into selection.
       case 'view-layout-guides':
         return (value: boolean) => {
           if ((store.state.showLayoutGuides !== false) !== value) itemAction(item)?.()
@@ -353,7 +350,7 @@ export function useAppMenu() {
       case 'paste-properties':
         return store.state.selectedIds.size === 0
       default:
-        // Forevector: the added Text and Object items wait for something to act on.
+        // The added Text and Object items wait for something to act on.
         return textMenuItemDisabled(store, item.id) ?? objectMenuItemDisabled(store, item.id)
     }
   }
@@ -381,7 +378,7 @@ export function useAppMenu() {
       return { label: menuLabel(entry), sub: languageMenu.value }
     }
 
-    // Forevector: View › Interface scale's first item shows the scale.
+    // View › Interface scale's first item shows the scale.
     if (entry.id === INTERFACE_SCALE_CURRENT_ID) return interfaceScaleCurrentEntry(locale.value)
 
     if (entry.id === 'selection.moveToPage') {

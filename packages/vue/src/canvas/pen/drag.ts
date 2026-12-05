@@ -1,6 +1,6 @@
-import type { Editor } from '@open-pencil/core'
-import { PEN_CLOSE_MIN_POINTS } from '@open-pencil/core/constants'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Editor } from '@onnich/core'
+import { PEN_CLOSE_MIN_POINTS } from '@onnich/core/constants'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import { isPastPointerDragThreshold } from '#vue/shared/input/drag-threshold'
 import type { DragState } from '#vue/shared/input/types'

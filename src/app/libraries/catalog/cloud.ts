@@ -5,25 +5,25 @@ import {
   publishCloudLibrary,
   type CloudAPIClient,
   type CloudObjectFetch
-} from '@open-pencil/cloud/client'
+} from '@onnich/cloud/client'
 import {
   DOCUMENT_VERSION_DESCRIPTION_MAX_LENGTH,
   DOCUMENT_VERSION_NAME_MAX_LENGTH,
   type CloudLibrary,
   type CloudLibraryDownload
-} from '@open-pencil/cloud/contract'
+} from '@onnich/cloud/contract'
 import {
   assertPublishesOnLatest,
   createLibraryRevision,
   LibraryRevisionConflictError,
   LibraryRevisionIntegrityError
-} from '@open-pencil/core/library'
+} from '@onnich/core/library'
 import type {
   ComponentLibraryRevision,
   LibraryCatalog,
   LibrarySummary,
   PublishLibraryInput
-} from '@open-pencil/core/library'
+} from '@onnich/core/library'
 
 import { decodeLibraryRevisionFile, encodeLibraryRevisionFile } from './file'
 

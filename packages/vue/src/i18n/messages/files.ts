@@ -38,11 +38,11 @@ export const filesMessageDefaults = {
     'The site refused the app’s request for this page. The desktop app may open it by loading the page with its scripts running.',
   openURLRenderRefused:
     'The site refused the app’s request for this page, and loading it in the app’s browser failed too.',
-  openURLPDF: 'This address holds a PDF, which Tomadora cannot open yet.',
-  // Forevector: a web address on the local network, refused (src/app/forevector/import-url/).
+  openURLPDF: 'This address holds a PDF, which Onnich cannot open yet.',
+  // A web address on the local network, refused (src/app/forevector/import-url/).
   openURLPrivate:
     'Only public web addresses open here, or this computer’s own (localhost), not others on its network.',
-  openURLUnsupported: 'This address holds a file Tomadora cannot open.',
+  openURLUnsupported: 'This address holds a file Onnich cannot open.',
   newTab: 'New tab',
   home: 'Home',
   closeTab: params('Close {name}'),
@@ -65,7 +65,7 @@ export const filesMessageDefaults = {
   noHTMLToPasteAsLayers: 'The clipboard has no HTML to paste as layers.',
   htmlPasteEmpty: 'The HTML has nothing to show as layers.',
   htmlPasteFailed: params('Could not paste the HTML as layers. {error}'),
-  // Forevector: a pasted web address, imported as layers; the HTML project export.
+  // A pasted web address, imported as layers; the HTML project export.
   pastedWebAddress: 'Pasted the address as text.',
   importWebPage: 'Import page',
   importingWebPage: params('Loading {name}…'),
@@ -103,7 +103,7 @@ export const filesMessageDefaults = {
   deleteDocumentDescription:
     'The document is deleted for everyone who can open it. This can’t be undone.',
   deleteDocumentFailed: params('Couldn’t delete “{name}”. Try again.'),
-  // Forevector: Home laid out as Figma's file browser.
+  // Home laid out as Figma's file browser.
   recents: 'Recents',
   recentlyViewed: 'Recently viewed',
   createCanvas: 'Canvas',
@@ -124,7 +124,6 @@ export const filesMessageDefaults = {
   thisDevice: 'This device',
   community: 'Community',
   searchPlaceholder: 'Search',
-  allFolders: 'All folders',
   columnLastViewed: 'Last viewed',
   columnLocation: 'Location',
   viewedAgo: params('Viewed {time}'),
@@ -137,14 +136,14 @@ export const filesMessageDefaults = {
   getStartedTourDetail: 'Learn the editor in a guided file',
   getStartedSample: 'Sample canvas',
   getStartedSampleDetail: 'Two screens to explore on the canvas',
-  // Forevector: the first-run screens.
-  onboardingSetUp: 'Set up Tomadora',
+  // The first-run screens.
+  onboardingSetUp: 'Set up Onnich',
   onboardingSteps: 'Setup steps',
   onboardingStepSignIn: 'Sign in',
   onboardingStepTeam: 'Team',
   onboardingStepAI: 'AI',
   onboardingStepStart: 'Start',
-  onboardingWelcome: 'Welcome to Tomadora',
+  onboardingWelcome: 'Welcome to Onnich',
   onboardingSignInDetail: params(
     'Sign in to {host} to work with your team. Your files stay on your devices.'
   ),
@@ -205,7 +204,7 @@ export const filesMessageDefaults = {
   importFilter: '.fig, .sketch, and other design files',
   importProgress: params('Importing “{name}”…'),
   importCount: params('{done} of {total}'),
-  importUnreadable: 'Tomadora can’t read this kind of file.',
+  importUnreadable: 'Onnich can’t read this kind of file.',
   importUploadFailed: 'The upload didn’t finish.',
   importFileFailed: params('Couldn’t import “{name}”: {error}'),
   importDrop: 'Drop files to import',
@@ -225,13 +224,13 @@ export const filesMessageDefaults = {
   saveAsPrompt: 'Save as:',
   browserFileAPINotSupported:
     "Your browser doesn't support the local file API. Files will be downloaded instead of saved in place.",
-  // Forevector: Home's empty places, lost pages, and the status line's words.
+  // Home's empty places, lost pages, and the status line's words.
   noFilesDetail: 'Drop a file here, or start a new design.',
   noMatchingFilesDetail: 'Try another word, or check the spelling.',
   inviteTeamTitle: 'Invite your team',
   inviteTeamDetail: 'People you invite edit with you, live.',
   lostPageTitle: 'This page fell off the canvas.',
-  lostPageDetail: 'Nothing in Tomadora lives at this address.',
+  lostPageDetail: 'Nothing in Onnich lives at this address.',
   statusLineOffline: 'offline',
   statusLineAllSaved: 'all saved',
   statusLineUnsavedFiles: count({ one: '{count} file unsaved', many: '{count} files unsaved' }),
@@ -241,7 +240,7 @@ export const filesMessageDefaults = {
   }),
   statusLineSyncing: 'syncing',
   statusLineSyncFailed: 'sync failed',
-  // Forevector: a file card's menu, in the reference's order (paper-capture § 20).
+  // A file card's menu, in the reference's order (paper-capture § 20).
   cardOpen: 'Open',
   cardOpenInNewTab: 'Open in new tab',
   cardCopyLink: 'Copy link',

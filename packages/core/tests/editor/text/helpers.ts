@@ -1,10 +1,10 @@
 import { afterEach } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor } from '@onnich/core'
+import { SkiaRenderer } from '@onnich/core/canvas'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import type { SceneNode } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 /**
  * Editors editing "Hello world" with "world" selected, each with a renderer that has its fonts,

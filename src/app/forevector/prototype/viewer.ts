@@ -1,5 +1,5 @@
 /**
- * Forevector: opening and copying prototype links (`link.ts`). Opening joins the link's room in a
+ * Opening and copying prototype links (`link.ts`). Opening joins the link's room in a
  * tab of its own, read-only when that tab is new, as a person only viewing the prototype needs; a
  * tab already in the room stays as it was. Once the file has come from the room's people, the
  * prototype plays from the link's frame. Copying puts the file in a room first when it is in none,
@@ -66,7 +66,7 @@ export function openPrototypeLink(
   options: OpenPrototypeLinkOptions
 ): RoomSession | null {
   const already = roomById(link.roomId) !== undefined
-  // Forevector: the viewer joins with the view role, so where peers check passes, the others take
+  // The viewer joins with the view role, so where peers check passes, the others take
   // nothing it might send.
   const session = joinRoom(link.roomId, { tabName: options.tabName, role: 'view' })
   if (!session) return null
@@ -108,7 +108,7 @@ export async function prototypeLinkFor(
     session = roomForStore(store) ?? shareDocument(store)
   }
   const link = { roomId: session.roomId, pageId: start.pageId, startId: start.startId }
-  // Forevector: the link carries a view pass where the room takes passes from its links.
+  // The link carries a view pass where the room takes passes from its links.
   const url = await roomShareURL(prototypeLinkURL(linkOrigin(), link), session.roomId, 'view')
   return { ok: true, url }
 }

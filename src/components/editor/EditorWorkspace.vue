@@ -5,9 +5,9 @@ import { SplitterGroup, SplitterPanel, SplitterResizeHandle } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { computed, ref, useTemplateRef } from 'vue'
 
-import { resolveEditorProfile } from '@open-pencil/core'
-import { formatShortcut } from '@open-pencil/vue/editor/commands'
-import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
+import { resolveEditorProfile } from '@onnich/core'
+import { formatShortcut } from '@onnich/vue/editor/commands'
+import { useViewportKind } from '@onnich/vue/editor/viewport-kind'
 
 import { floatingChatOpen } from '@/app/ai/chat/panel'
 import { provideTabEditorStore } from '@/app/editor/active-store'
@@ -62,10 +62,10 @@ const { width: workspaceWidth } = useElementSize(() => {
 })
 /** The narrowest a sidebar's own content may get, in rem so it grows with the interface size. */
 const MIN_SIDEBAR_REM = 15
-/** Forevector: the nav rail beside the left sidebar's content (`NavRail.vue`, `w-[3.5625rem]`). */
+/** The nav rail beside the left sidebar's content (`NavRail.vue`, `w-[3.5625rem]`). */
 const NAV_RAIL_REM = 3.5625
 const MAX_SCALED_SIDEBAR_PERCENT = 35
-// Forevector: each sidebar's content keeps Figma's 240px minimum at every interface size, not only
+// Each sidebar's content keeps Figma's 240px minimum at every interface size, not only
 // larger ones, so its fields never squeeze until they break; the left one also holds the nav rail.
 // A narrow window still leaves the canvas its share.
 function minimumPercent(rem: number) {
@@ -188,10 +188,10 @@ const { pending: roomPending } = useRoomActions()
         <SplitterPanel id="stage" :order="0" :min-size="40" class="flex">
           <div class="relative flex min-w-0 flex-1">
             <CanvasSplitRoot />
-            <!-- Forevector: a brand-new page says how to draw its first frame, in plain words; the
+            <!-- A brand-new page says how to draw its first frame, in plain words; the
                  drawing in characters that went with it is unmounted (no ASCII art in the app). -->
             <EmptyPageHint v-if="showPanels" />
-            <!-- Forevector: Brand's Variables and Styles pages cover the canvas, as on /canvas. -->
+            <!-- Brand's Variables and Styles pages cover the canvas, as on /canvas. -->
             <DesignBrandWorkspace v-if="showPanels" />
             <ActiveRoomOverlay />
             <EditorToolbar v-if="showPanels || (toolsStay && !canvasAlone)" />
@@ -254,7 +254,7 @@ const { pending: roomPending } = useRoomActions()
         :max-size="rightMaximum"
         class="flex flex-col"
       >
-        <!-- Forevector: Figma's 48px row, without the avatar and Share, which live with the workspace. -->
+        <!-- Figma's 48px row, without the avatar and Share, which live with the workspace. -->
         <DesignPanelTopBar />
         <PropertiesPanel />
       </SplitterPanel>
@@ -286,10 +286,10 @@ const { pending: roomPending } = useRoomActions()
   <VariablesDialog />
   <StatusesDialog />
   <CommentDeleteDialog />
-  <!-- Forevector: Export… (⇧⌘E), every layer with export settings at once. -->
+  <!-- Export… (⇧⌘E), every layer with export settings at once. -->
   <BulkExportDialog />
-  <!-- Forevector: Review changes on a layer that changed since it was marked Ready for dev. -->
+  <!-- Review changes on a layer that changed since it was marked Ready for dev. -->
   <HandoffCompareDialog />
-  <!-- Forevector: Generate image, from the canvas menu (forevector/images/generate). -->
+  <!-- Generate image, from the canvas menu (forevector/images/generate). -->
   <GenerateImageDialog />
 </template>

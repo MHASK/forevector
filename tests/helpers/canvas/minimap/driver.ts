@@ -19,9 +19,9 @@ export function minimapDriver(page: () => Page) {
     /** The page point at the centre of the canvas. */
     viewCenter() {
       return page().evaluate(() => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.onnich?.getStore?.()
         const area = document.querySelector('[data-test-id="canvas-area"]')
-        if (!store || !area) throw new Error('OpenPencil canvas not initialized')
+        if (!store || !area) throw new Error('Onnich canvas not initialized')
         const { panX, panY, zoom } = store.state
         return {
           x: (area.clientWidth / 2 - panX) / zoom,
@@ -32,7 +32,7 @@ export function minimapDriver(page: () => Page) {
 
     /** Turns the open document into a deck. */
     makeDeck() {
-      return page().evaluate(() => window.openPencil?.getStore?.().setDocumentKind('slides'))
+      return page().evaluate(() => window.onnich?.getStore?.().setDocumentKind('slides'))
     }
   }
 }

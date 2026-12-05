@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { includedStrokeWeights, primaryAxisSpacingOf } from '@open-pencil/scene-graph/layout'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { includedStrokeWeights, primaryAxisSpacingOf } from '@onnich/scene-graph/layout'
 
 import type { DesignStyleDeclaration } from '../types'
 import { borderWidths } from './css'

@@ -6,29 +6,19 @@ import type {
   GlassEffectParams,
   LayerFilterType,
   ShaderEffectKind
-} from '@open-pencil/scene-graph'
-import { colorToHexRaw } from '@open-pencil/scene-graph/color'
-import { UNSET_GLASS } from '@open-pencil/scene-graph/constants'
-import { createLayerFilter, LAYER_FILTER_SPECS } from '@open-pencil/scene-graph/paints'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { createShaderEffect } from '@open-pencil/scene-graph/shaders'
-import type { EffectBindingProperty } from '@open-pencil/scene-graph/variables'
-import {
-  useColorBindingProvider,
-  type BindingTarget
-} from '@open-pencil/vue/controls/binding-provider'
-import {
-  type BlurKind,
-  type EffectChange,
-  useEffectsControls
-} from '@open-pencil/vue/controls/effects'
-import { useEditorPropertyList } from '@open-pencil/vue/controls/property-list'
-import { useMessages } from '@open-pencil/vue/i18n'
-import {
-  BindableValueRoot,
-  type BindableValueActions
-} from '@open-pencil/vue/primitives/BindableValue'
-import { PropertyListRoot as FilterListRoot } from '@open-pencil/vue/primitives/PropertyList'
+} from '@onnich/scene-graph'
+import { colorToHexRaw } from '@onnich/scene-graph/color'
+import { UNSET_GLASS } from '@onnich/scene-graph/constants'
+import { createLayerFilter, LAYER_FILTER_SPECS } from '@onnich/scene-graph/paints'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { createShaderEffect } from '@onnich/scene-graph/shaders'
+import type { EffectBindingProperty } from '@onnich/scene-graph/variables'
+import { useColorBindingProvider, type BindingTarget } from '@onnich/vue/controls/binding-provider'
+import { type BlurKind, type EffectChange, useEffectsControls } from '@onnich/vue/controls/effects'
+import { useEditorPropertyList } from '@onnich/vue/controls/property-list'
+import { useMessages } from '@onnich/vue/i18n'
+import { BindableValueRoot, type BindableValueActions } from '@onnich/vue/primitives/BindableValue'
+import { PropertyListRoot as FilterListRoot } from '@onnich/vue/primitives/PropertyList'
 
 import ColorPicker from '@/components/ColorPicker/ColorPicker.vue'
 import ValueSlider from '@/components/forevector/design/ValueSlider.vue'
@@ -221,7 +211,7 @@ function commitFilter(index: number, type: LayerFilterType, shown: number) {
     prop-key="effects"
     :label="panels.effects"
   >
-    <!-- Forevector: effects split as the measured reference splits them. Shadow and Inner shadow
+    <!-- Effects split as the measured reference splits them. Shadow and Inner shadow
     list their shadows, X | Y | blur on the eye and remove rail, then the colour row, with spread,
     blend, and the type behind the settings button; Filters lists the blurs, glass, noise,
     texture, and shader effects beside the CSS-style layer filters, each a select, then a slider
@@ -513,7 +503,7 @@ function commitFilter(index: number, type: LayerFilterType, shown: number) {
           @remove="effectsCtx.adjustExpandedAfterRemove(index)"
         >
           <div class="flex min-w-0 flex-1 items-center gap-1.5">
-            <!-- Forevector: a shader effect's settings show under it, so its icon opens nothing. -->
+            <!-- A shader effect's settings show under it, so its icon opens nothing. -->
             <span
               v-if="effect.type === 'SHADER'"
               :class="effectPreviewButton"

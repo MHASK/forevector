@@ -8,7 +8,7 @@ const { payload } = defineProps<{ payload: DocumentInvitationEmailPayload }>()
 
 const { t, dateTime } = useEmailLocalization()
 const names = { inviter: payload.inviterName ?? t.someone, document: payload.documentName }
-// Forevector: an invitation to comment says so.
+// An invitation to comment says so.
 const messages = {
   edit: t.documentInvitationEdit,
   comment: t.documentInvitationComment,

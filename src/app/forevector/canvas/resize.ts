@@ -4,7 +4,7 @@
  * and height (and a place, when it is placed absolutely); in a stack it stops growing and
  * shrinking with it, as Figma's sizing turns Fixed. The drag is one step to undo.
  */
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import type { Rect } from './state'
 
@@ -72,8 +72,8 @@ export function elementResizer(element: HTMLElement | SVGElement): (rect: Rect) 
   const start = element.getBoundingClientRect()
   const contentBox = style?.boxSizing === 'content-box'
   const extra = {
-    w: contentBox && style ? start.width - px(style.width) : 0,
-    h: contentBox && style ? start.height - px(style.height) : 0
+    w: contentBox ? start.width - px(style.width) : 0,
+    h: contentBox ? start.height - px(style.height) : 0
   }
   const placed = style?.position === 'absolute' || style?.position === 'fixed'
   const origin = { x: px(style?.left ?? ''), y: px(style?.top ?? '') }
@@ -167,8 +167,8 @@ export function turnedResizer(element: HTMLElement | SVGElement, turn: Turn): (n
   const style = element.ownerDocument.defaultView?.getComputedStyle(element)
   const contentBox = style?.boxSizing === 'content-box'
   const extra = {
-    w: contentBox && style ? turn.w - px(style.width) : 0,
-    h: contentBox && style ? turn.h - px(style.height) : 0
+    w: contentBox ? turn.w - px(style.width) : 0,
+    h: contentBox ? turn.h - px(style.height) : 0
   }
   const placed = style?.position === 'absolute' || style?.position === 'fixed'
   const origin = { x: px(style?.left ?? ''), y: px(style?.top ?? '') }

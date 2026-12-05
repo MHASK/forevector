@@ -2,7 +2,7 @@ import type { Fetcher } from '@cloudflare/workers-types/index'
 import type { CalendarDate } from '@internationalized/date'
 import * as v from 'valibot'
 
-import { DEADLINE_MS } from '@open-pencil/std/timing'
+import { DEADLINE_MS } from '@onnich/std/timing'
 
 /** The longest range Cloud's internal API answers for in one request. */
 export const CLOUD_USAGE_MAX_DAYS = 400
@@ -40,8 +40,9 @@ export async function fetchCloudUsage(
 ): Promise<CloudUsage> {
   const query = new URLSearchParams({ start: start.toString(), end: end.toString() })
   // The binding reaches the Worker directly; the host only has to be one Cloud serves.
+  // Onnich's server host.
   const response = await cloud.fetch(
-    `https://cloud.openpencil.dev/api/internal/usage/daily?${query.toString()}`,
+    `https://onnich.com/api/internal/usage/daily?${query.toString()}`,
     {
       headers: { Authorization: `Bearer ${token}` },
       signal: AbortSignal.timeout(DEADLINE_MS.slowRequest)

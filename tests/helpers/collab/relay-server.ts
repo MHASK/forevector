@@ -1,13 +1,13 @@
 import { createServer } from 'node:http'
 
-import { createCloudRelayJoin } from '@open-pencil/cloud/client'
-import { RELAY_PATH, type DocumentPermission } from '@open-pencil/cloud/contract'
-import { attachCollaborationRelay } from '@open-pencil/cloud/runtime/node'
+import { createCloudRelayJoin } from '@onnich/cloud/client'
+import { RELAY_PATH, type DocumentPermission } from '@onnich/cloud/contract'
+import { attachCollaborationRelay } from '@onnich/cloud/runtime/node'
 import {
   createCollaborationRelay,
   signCollaborationTicket,
   type CollaborationStateStore
-} from '@open-pencil/cloud/server'
+} from '@onnich/cloud/server'
 
 const AUTH_SECRET = 'relay-integration-secret-at-least-32-characters'
 

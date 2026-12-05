@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef, watch } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { errorMessage } from '@onnich/std/errors'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import {

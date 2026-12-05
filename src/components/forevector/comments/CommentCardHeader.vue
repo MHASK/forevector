@@ -2,7 +2,7 @@
 import { DropdownMenuContent, DropdownMenuPortal, DropdownMenuTrigger } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import IconButton from '@/components/ui/button/IconButton.vue'
 import AppDropdownMenuRoot from '@/components/ui/menu/AppDropdownMenuRoot.vue'
@@ -30,7 +30,7 @@ const menuCls = useMenuUI({ content: 'z-[110] min-w-40' })
 </script>
 
 <template>
-  <!-- Forevector: a comment card's 32px header: an optional label, then Mark as resolved, the
+  <!-- A comment card's 32px header: an optional label, then Mark as resolved, the
        thread's actions and Close, 24px each at the end. -->
   <header :class="ui.header()" data-slot="comment-card-header">
     <div :class="ui.headerLabel()"><slot name="label" /></div>

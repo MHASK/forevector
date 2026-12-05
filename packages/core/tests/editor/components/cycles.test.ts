@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor } from '@onnich/core'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { expectDefined } from '@onnich/test-support/assert'
 
 /** Button holds an Inner frame; Card shows a Button. */
 function setup() {

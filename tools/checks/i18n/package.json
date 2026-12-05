@@ -1,12 +1,12 @@
 {
-  "name": "@open-pencil/i18n-tools",
+  "name": "@onnich/i18n-tools",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "bun test tests"
   },
   "dependencies": {
-    "@open-pencil/cloud": "workspace:*",
+    "@onnich/cloud": "workspace:*",
     "es-toolkit": "^1.52.0"
   }
 }

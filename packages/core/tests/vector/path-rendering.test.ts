@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import { vectorNetworkToPath } from '@open-pencil/core/vector'
-import type { VectorNetwork } from '@open-pencil/scene-graph'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import type { CanvasKit } from '@onnich/canvaskit'
+import { vectorNetworkToPath } from '@onnich/core/vector'
+import type { VectorNetwork } from '@onnich/scene-graph'
+import { asDouble } from '@onnich/test-support/doubles'
 interface RecordedPath {
   operations: string[]
   fillType: number | null

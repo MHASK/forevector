@@ -1,9 +1,9 @@
 import { isEqual } from 'es-toolkit/predicate'
 import type * as Y from 'yjs'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { siblingOrderKeys } from '@open-pencil/scene-graph/order-keys'
-import { appendAll } from '@open-pencil/std/arrays'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { siblingOrderKeys } from '@onnich/scene-graph/order-keys'
+import { appendAll } from '@onnich/std/arrays'
 
 import { LayerTree, type TreeMove } from '../tree/layer-tree'
 import {
@@ -303,7 +303,8 @@ function adoptRoot(shared: SharedTree, graph: SceneGraph, meta: YMeta): void {
   graph.rootId = rootId
 }
 
-function applyMoves(graph: SceneGraph, moves: TreeMove[], touched: Set<string>): void {
+/** Exported for rooms that hold edits over a base (`overlay/sync.ts`). */
+export function applyMoves(graph: SceneGraph, moves: TreeMove[], touched: Set<string>): void {
   const pending = new Map<string, string>()
   for (const move of moves) {
     if (move.to === null) pending.delete(move.layerId)
@@ -334,7 +335,8 @@ function applyMoves(graph: SceneGraph, moves: TreeMove[], touched: Set<string>):
   }
 }
 
-function sortChildren(graph: SceneGraph, tree: LayerTree, parentId: string): void {
+/** Exported for rooms that hold edits over a base (`overlay/sync.ts`). */
+export function sortChildren(graph: SceneGraph, tree: LayerTree, parentId: string): void {
   const parent = graph.getNode(parentId)
   if (!parent) return
   const shared = tree.childrenOf(parentId).filter((id) => graph.getNode(id)?.parentId === parentId)

@@ -5,8 +5,8 @@ import type {
   NoiseEffectParams,
   ShaderEffectKind,
   TextureEffectParams
-} from '@open-pencil/scene-graph'
-import { parseColor } from '@open-pencil/scene-graph/color'
+} from '@onnich/scene-graph'
+import { parseColor } from '@onnich/scene-graph/color'
 import {
   BLACK,
   DEFAULT_GLASS,
@@ -14,14 +14,14 @@ import {
   DEFAULT_NOISE_COLOR,
   DEFAULT_TEXTURE,
   TRANSPARENT
-} from '@open-pencil/scene-graph/constants'
-import type { Color, Vector } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph/constants'
+import type { Color, Vector } from '@onnich/scene-graph/primitives'
 import {
   createShaderEffect,
   isShaderEffectKind,
   SHADER_EFFECT_KINDS,
   SHADER_EFFECT_SPECS
-} from '@open-pencil/scene-graph/shaders'
+} from '@onnich/scene-graph/shaders'
 
 export type EffectColor = string | Color
 
@@ -230,7 +230,7 @@ export function texture(options: TextureEffectOptions = {}): Effect {
 }
 
 /**
- * Forevector: a shader effect's settings, by the names its kind gives them, such as
+ * A shader effect's settings, by the names its kind gives them, such as
  * `{ size: 12 }` for a pixelate; a colour as a CSS string or `{ r, g, b, a }`.
  */
 export interface ShaderEffectOptions {
@@ -239,13 +239,15 @@ export interface ShaderEffectOptions {
 }
 
 /**
- * Forevector: an effect that runs the layer's pixels through a shader, such as
+ * An effect that runs the layer's pixels through a shader, such as
  * `shaderEffect('PIXELATE', { size: 12 })`: one of PIXELATE, HALFTONE, DITHER,
  * CHROMATIC_ABERRATION, POSTERIZE, DUOTONE, VIGNETTE, WAVE, or SCANLINES.
  */
 export function shaderEffect(kind: ShaderEffectKind, options: ShaderEffectOptions = {}): Effect {
   if (!isShaderEffectKind(kind)) {
-    throw new Error(`shaderEffect() takes one of ${SHADER_EFFECT_KINDS.join(', ')}, not ${kind}`)
+    throw new Error(
+      `shaderEffect() takes one of ${SHADER_EFFECT_KINDS.join(', ')}, not ${String(kind)}`
+    )
   }
   const effect = createShaderEffect(kind)
   const values = { ...effect.shader?.values }

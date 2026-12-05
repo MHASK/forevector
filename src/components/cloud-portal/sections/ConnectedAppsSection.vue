@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { CloudAppConnection } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { CloudAppConnection } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { appHost, scopeAccess } from '@/app/cloud-portal/apps'
 import { usePortal } from '@/app/cloud-portal/context'

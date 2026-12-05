@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { captureTouchedCheckpoint } from '@open-pencil/scene-graph/checkpoint'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { captureTouchedCheckpoint } from '@onnich/scene-graph/checkpoint'
 
 import type { Editor } from '#core/editor/create'
 import { layerEditRefusal } from '#core/editor/read-only'

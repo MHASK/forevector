@@ -9,7 +9,7 @@ import type { Page } from '@playwright/test'
 async function openAccount(page: Page, section: string) {
   await page.goto(`${CLOUD_ORIGIN}/account`)
   await page
-    .getByRole('navigation', { name: 'OpenPencil Cloud' })
+    .getByRole('navigation', { name: 'Onnich Cloud' })
     .getByRole('button', { name: section })
     .click()
   await settle(page)

@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 
-import { renderNodesToSVG } from '@open-pencil/core/io/formats/svg'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { createShapeWithText } from '@open-pencil/scene-graph/generated'
-import { outlineSVGPath } from '@open-pencil/scene-graph/paths'
-import { shapeWithTextGeometry } from '@open-pencil/scene-graph/shape-with-text'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { renderNodesToSVG } from '@onnich/core/io/formats/svg'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import { createShapeWithText } from '@onnich/scene-graph/generated'
+import { outlineSVGPath } from '@onnich/scene-graph/paths'
+import { shapeWithTextGeometry } from '@onnich/scene-graph/shape-with-text'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { BLACK_STROKE, solid } from './helpers'
 

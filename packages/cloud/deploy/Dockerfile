@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
-# Tomadora Cloud: the server and the editor and pages it serves. Build from the repository root,
+# Onnich Cloud: the server and the editor and pages it serves. Build from the repository root,
 # with the HTML engine's WebAssembly module built first, which needs Rust (the image has none):
-#   bun run --filter @open-pencil/html-engine build:wasm
+#   bun run --filter @onnich/html-engine build:wasm
 #   docker build -f packages/cloud/deploy/Dockerfile -t tomadora-cloud .
 # The image also runs the services server: `docker run … tomadora-cloud node services.mjs`.
 
@@ -14,19 +14,19 @@ FROM --platform=$BUILDPLATFORM mcr.microsoft.com/playwright:v1.63.0-noble@sha256
 COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
 RUN ln -s /usr/local/bin/bun /usr/local/bin/bunx
 WORKDIR /src
-# Tomadora: the package builds' type bundling outgrows Node's default heap on a Docker Desktop VM.
+# Onnich: the package builds' type bundling outgrows Node's default heap on a Docker Desktop VM.
 ENV NODE_OPTIONS=--max-old-space-size=6144
 # The context carries the HTML engine's WebAssembly module, built beforehand (above).
 COPY . .
 RUN bun install --frozen-lockfile
 RUN bun run build:packages
 RUN bun run build:cloud
-RUN bun --filter @open-pencil/cloud build:standalone
+RUN bun --filter @onnich/cloud build:standalone
 
 FROM node:26-trixie-slim@sha256:e6bedef217677b276c591795e169840edd9096dbf13f29df8ef8d1856b8820bc
-# Forevector: the server reads TOMADORA_CLOUD_SITE_DIR, and upstream's OPENPENCIL_CLOUD_SITE_DIR.
+# The server also reads the site directory's variable under its older name.
 ENV NODE_ENV=production \
-    TOMADORA_CLOUD_SITE_DIR=/app/site \
+    ONNICH_CLOUD_SITE_DIR=/app/site \
     HOST=0.0.0.0 \
     PORT=8787
 WORKDIR /app

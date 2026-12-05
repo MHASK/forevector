@@ -5,14 +5,14 @@ import {
   type CloudAPIClient,
   downloadCloudDocument,
   readCloudRevisionRange
-} from '@open-pencil/cloud/client'
+} from '@onnich/cloud/client'
 import {
   CLOUD_DOCUMENT_NAME_MAX_LENGTH,
   storesFigFiles,
   type DocumentSummary
-} from '@open-pencil/cloud/contract'
-import { extractFigThumbnailFromReader, figArchiveKind } from '@open-pencil/fig'
-import { errorMessage } from '@open-pencil/std/errors'
+} from '@onnich/cloud/contract'
+import { extractFigThumbnailFromReader, figArchiveKind } from '@onnich/fig'
+import { errorMessage } from '@onnich/std/errors'
 
 import {
   cloudStoresTeamFiles,
@@ -102,7 +102,7 @@ export function createCloudStorageAdapter(
         const workspaces = await (await client()).listWorkspaces()
         const found = workspaces.workspaces.some((workspace) => workspace.id === workspaceId())
         return found
-          ? { ok: true, message: 'Connected to Tomadora Cloud.' }
+          ? { ok: true, message: 'Connected to Onnich Cloud.' }
           : { ok: false, message: 'This workspace is no longer available.' }
       } catch (error) {
         return { ok: false, message: errorMessage(error) }
@@ -111,7 +111,7 @@ export function createCloudStorageAdapter(
 
     async listDocuments() {
       const listed = await (await client()).listDocuments(workspaceId())
-      // Forevector: canvas projects open in the canvas, never as files this storage syncs.
+      // Canvas projects open in the canvas, never as files this storage syncs.
       const documents = listed.filter(
         (document): document is DocumentSummary & { kind: 'design' | 'board' | 'slides' } =>
           storesFigFiles(document.kind)
@@ -123,12 +123,12 @@ export function createCloudStorageAdapter(
         updatedAt: document.updatedAt,
         metadataAuthoritative: true,
         revision: document.currentRevisionId,
-        // Forevector: where the document is filed, and who sees its library.
+        // Where the document is filed, and who sees its library.
         library: document.library
           ? { name: document.library.name, workspaceWide: document.libraryWorkspaceWide ?? true }
           : null,
         projectId: document.projectId ?? null,
-        // Forevector: who made it, whose face its card shows.
+        // Who made it, whose face its card shows.
         createdBy: document.createdBy
       }))
     },
@@ -145,7 +145,7 @@ export function createCloudStorageAdapter(
 
     async putDocument(id, bytes, metadata, onProgress, options) {
       const cloud = await client()
-      // Forevector: a server that stores no team files takes no saves; the file stays on this
+      // A server that stores no team files takes no saves; the file stays on this
       // device, and its save waits rather than retrying.
       if (!cloudStoresTeamFiles(serverId)) throw new StorageUnavailableError(teamStorageOffText())
       const baseRevision = options?.baseRevision ?? null
@@ -159,7 +159,7 @@ export function createCloudStorageAdapter(
           if (error instanceof CloudAPIError && error.code === 'document_in_trash') {
             throw new StorageDocumentInTrashError('This file is in Cloud Trash')
           }
-          // Forevector: the server stopped storing team files since this app last asked.
+          // The server stopped storing team files since this app last asked.
           if (isTeamStorageOff(error)) throw new StorageUnavailableError(teamStorageOffText())
           throw error
         })

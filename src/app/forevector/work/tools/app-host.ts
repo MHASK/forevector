@@ -1,11 +1,11 @@
 /**
- * Forevector: the work tools' host in the app: the files this device knows (open tabs and recent
+ * The work tools' host in the app: the files this device knows (open tabs and recent
  * files, keyed as the Tasks tab keys them, `tasks/view/target.ts`), opening and making them in a
  * tab in front or behind, the brand guide, and handing a task to this device's agent.
  */
 import * as v from 'valibot'
 
-import type { DocumentKind } from '@open-pencil/scene-graph'
+import type { DocumentKind } from '@onnich/scene-graph'
 
 import { CLOUD_STORAGE_PROVIDER_ID } from '@/app/cloud/integration'
 import type { EditorStore } from '@/app/editor/session'
@@ -182,7 +182,7 @@ export const appWorkHost: WorkHost = {
     const { startAgentRun } = await import('@/app/forevector/work/agent/runs')
     return startAgentRun(task, { note })
   },
-  // Forevector versions: agents outside the app on a task (`versions/agents/app/outside.ts`).
+  // Versions: agents outside the app on a task (`versions/agents/app/outside.ts`).
   claimTask: async (task, caller, options) => {
     const { claimForOutsideAgent } = await import('@/app/forevector/versions/agents/app/outside')
     return claimForOutsideAgent(task, caller, options)

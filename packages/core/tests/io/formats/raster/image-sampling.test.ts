@@ -1,11 +1,11 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { renderNodesToImage } from '@open-pencil/core/io/formats/raster'
-import { SceneGraph, type Fill, type SceneNode } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { CanvasKit } from '@onnich/canvaskit'
+import { SkiaRenderer } from '@onnich/core/canvas'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import { renderNodesToImage } from '@onnich/core/io/formats/raster'
+import { SceneGraph, type Fill, type SceneNode } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 let ck: CanvasKit
 

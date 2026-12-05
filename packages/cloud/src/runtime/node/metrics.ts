@@ -1,4 +1,4 @@
-// Forevector: the server's internal metrics, served on a listener of their own that the public
+// The server's internal metrics, served on a listener of their own that the public
 // address never reaches. Bound to loopback by default, which in the compose file's shared network
 // namespace only the server's own containers reach (`docker exec forevector-network-1 wget -qO-
 // http://127.0.0.1:8789/internal/metrics`), while the proxy in front forwards only the server's
@@ -57,15 +57,15 @@ export function internalMetrics(
 }
 
 /**
- * Where the metrics listen: `TOMADORA_CLOUD_METRICS_PORT` (`off` for nowhere), else
- * `INTERNAL_METRICS_PORT`, on `TOMADORA_CLOUD_METRICS_HOST`, else loopback.
+ * Where the metrics listen: `ONNICH_CLOUD_METRICS_PORT` (`off` for nowhere), else
+ * `INTERNAL_METRICS_PORT`, on `ONNICH_CLOUD_METRICS_HOST`, else loopback.
  */
 export function internalMetricsAddress(environment: Readonly<Record<string, string | undefined>>) {
-  const port = environmentValue(environment, 'TOMADORA_CLOUD_METRICS_PORT')
+  const port = environmentValue(environment, 'ONNICH_CLOUD_METRICS_PORT')
   if (port === 'off') return null
   return {
     port: port ? Number(port) : INTERNAL_METRICS_PORT,
-    host: environmentValue(environment, 'TOMADORA_CLOUD_METRICS_HOST') ?? INTERNAL_METRICS_HOST
+    host: environmentValue(environment, 'ONNICH_CLOUD_METRICS_HOST') ?? INTERNAL_METRICS_HOST
   }
 }
 

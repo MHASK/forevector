@@ -1,7 +1,7 @@
 import * as v from 'valibot'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { newStrokeGeometry } from '@open-pencil/scene-graph/node-defaults'
+import type { SceneNode } from '@onnich/scene-graph'
+import { newStrokeGeometry } from '@onnich/scene-graph/node-defaults'
 
 import {
   assertProxyEditable,

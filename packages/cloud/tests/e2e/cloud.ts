@@ -30,13 +30,13 @@ const config = parseCloudServerConfig({
   publicURL: 'http://localhost:8787',
   databaseURL:
     process.env.DATABASE_URL ??
-    'postgresql://openpencil:openpencil-development-password@localhost:54329/openpencil',
+    'postgresql://onnich:onnich-development-password@localhost:54329/onnich',
   authSecret: 'full-stack-e2e-secret-at-least-32-characters',
   s3Endpoint: process.env.S3_ENDPOINT ?? 'http://localhost:8333',
   s3Region: process.env.S3_REGION ?? 'us-east-1',
-  s3Bucket: process.env.S3_BUCKET ?? 'openpencil',
-  s3AccessKeyId: process.env.S3_ACCESS_KEY_ID ?? 'openpencil',
-  s3SecretAccessKey: process.env.S3_SECRET_ACCESS_KEY ?? 'openpencil-development-secret',
+  s3Bucket: process.env.S3_BUCKET ?? 'onnich',
+  s3AccessKeyId: process.env.S3_ACCESS_KEY_ID ?? 'onnich',
+  s3SecretAccessKey: process.env.S3_SECRET_ACCESS_KEY ?? 'onnich-development-secret',
   s3ForcePathStyle: true,
   s3ChecksumVerification: 'metadata'
 })
@@ -103,8 +103,8 @@ try {
     name: 'E2E.fig'
   })
 
-  // Forevector: Tomadora's names.
-  const firstBytes = new TextEncoder().encode('Tomadora Cloud full-stack E2E revision one')
+  // Onnich's names.
+  const firstBytes = new TextEncoder().encode('Onnich Cloud full-stack E2E revision one')
   const firstChecksum = checksum(firstBytes)
   const firstUpload = await client.createUpload(document.id, {
     baseRevisionId: null,

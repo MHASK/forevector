@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import { hasInstanceOverride } from '@open-pencil/scene-graph/instances'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import { createResizeSnapshot } from '@open-pencil/scene-graph/resize'
+import { createEditor } from '@onnich/core'
+import type { SceneNode } from '@onnich/scene-graph'
+import { getWorldMatrix } from '@onnich/scene-graph/coordinate'
+import { hasInstanceOverride } from '@onnich/scene-graph/instances'
+import Matrix from '@onnich/scene-graph/matrix'
+import { createResizeSnapshot } from '@onnich/scene-graph/resize'
 
 import {
   applyResize,

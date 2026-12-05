@@ -2,9 +2,9 @@
 import { tv } from 'tailwind-variants'
 import { computed, shallowRef } from 'vue'
 
-import { reviewState } from '@open-pencil/scene-graph/comments'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { reviewState } from '@onnich/scene-graph/comments'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { useComments } from '@/app/comments/use'
 import { useEditorStore } from '@/app/editor/active-store'

@@ -3,9 +3,9 @@ import { templateRef } from '@vueuse/core'
 import { nextTick, watch } from 'vue'
 import { useRouter } from 'vue-router'
 
-import type { DocumentKind } from '@open-pencil/scene-graph'
-import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { DocumentKind } from '@onnich/scene-graph'
+import { useViewportKind } from '@onnich/vue/editor/viewport-kind'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { OFFERS_CANVAS, offersKind } from '@/app/forevector/kinds'
 import { openFileDialog } from '@/app/shell/menu/use'
@@ -31,7 +31,7 @@ const ALL_CHOICES = [
   { kind: 'board', label: 'createBoard', icon: DOCUMENT_KIND_ICONS.board },
   { kind: 'slides', label: 'createSlides', icon: DOCUMENT_KIND_ICONS.slides }
 ] as const satisfies ReadonlyArray<{ kind: DocumentKind; label: string; icon: unknown }>
-// Forevector: only the kinds offered for now (src/app/forevector/kinds.ts).
+// Only the kinds offered for now (src/app/forevector/kinds.ts).
 const CREATE_CHOICES = ALL_CHOICES.filter((choice) => offersKind(choice.kind))
 const query = defineModel<string>({ required: true })
 const menu = useMessages('menu')
@@ -113,7 +113,7 @@ watch(
           {{ files[choice.label] }}
         </AppButton>
       </Tip>
-      <!-- Forevector: the artboard canvas, for HTML artboard projects, while it is offered. -->
+      <!-- The artboard canvas, for HTML artboard projects, while it is offered. -->
       <AppButton
         v-if="OFFERS_CANVAS"
         :size="isTouch ? 'lg' : 'md'"

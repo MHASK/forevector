@@ -1,9 +1,9 @@
 /**
- * Forevector: the engine as the branch lifecycle calls it (`engine/`, built by the engine's own
+ * The engine as the branch lifecycle calls it (`engine/`, built by the engine's own
  * builder), behind one small port so tests can give a fake. The lifecycle never looks inside a
  * change set beyond its totals and a plan's unresolved conflicts.
  */
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import { diffThreeWay } from './engine/diff'
 import { applyMerge, planMerge } from './engine/merge'

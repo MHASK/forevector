@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { recordInstanceOverride } from '@open-pencil/scene-graph/instances'
-import { reconcileVariableBindings } from '@open-pencil/scene-graph/variables'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph } from '@onnich/scene-graph'
+import { recordInstanceOverride } from '@onnich/scene-graph/instances'
+import { reconcileVariableBindings } from '@onnich/scene-graph/variables'
+import { expectDefined } from '@onnich/test-support/assert'
 
 /** A component whose layers bind text and visibility, with one instance in another mode. */
 function instanceInAnotherMode() {

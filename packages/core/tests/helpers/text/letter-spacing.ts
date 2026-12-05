@@ -1,10 +1,10 @@
 import { expect } from 'bun:test'
 
-import type { CanvasKit, ShapedLine, TypefaceFontProvider } from '@open-pencil/canvaskit'
-import { SceneGraph, type SceneNode, type TextLength } from '@open-pencil/scene-graph'
-import { textLengthPixels } from '@open-pencil/scene-graph/text'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { CanvasKit, ShapedLine, TypefaceFontProvider } from '@onnich/canvaskit'
+import { SceneGraph, type SceneNode, type TextLength } from '@onnich/scene-graph'
+import { textLengthPixels } from '@onnich/scene-graph/text'
+import { maxOf, minOf } from '@onnich/std/arrays'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import type { TextLayout } from '#core/canvas/text/layout'
 import { buildParagraph } from '#core/canvas/text/layout/build'

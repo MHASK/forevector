@@ -11,9 +11,9 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed, nextTick, shallowRef, useTemplateRef } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { errorMessage } from '@onnich/std/errors'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { joinRoom } from '@/app/collab/rooms'
 import { useEditorStore } from '@/app/editor/active-store'
@@ -205,7 +205,7 @@ function backToMain() {
 </script>
 
 <template>
-  <!-- Forevector: the file's branch menu in the file header, after Aura's branch switcher. The
+  <!-- The file's branch menu in the file header, after Aura's branch switcher. The
        button names the line the tab is on, main or a branch; the menu lists main and the file's
        open branches, the person's own first, each with its task and stage, and switches the tab's
        view by opening that line's document. On an open branch, the branch's own actions come

@@ -6,13 +6,8 @@ import {
 } from 'reka-ui'
 import { h, type VNode } from 'vue'
 
-import {
-  booleanOf,
-  INPUT_RESET,
-  type ControlModel,
-  type ControlRole
-} from '@open-pencil/dom-css/export'
-import { numberSettings } from '@open-pencil/scene-graph/behaviours'
+import { booleanOf, INPUT_RESET, type ControlModel, type ControlRole } from '@onnich/dom-css/export'
+import { numberSettings } from '@onnich/scene-graph/behaviours'
 
 import type { ElementOverride, IslandRenderContext } from '#vue/canvas/islands/render'
 

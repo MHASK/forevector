@@ -5,7 +5,7 @@ import { ContextMenuPortal } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { computed, nextTick, useTemplateRef, watch } from 'vue'
 
-import { useInlineRename } from '@open-pencil/vue/editor/inline-rename'
+import { useInlineRename } from '@onnich/vue/editor/inline-rename'
 import {
   LayerTreeRoot,
   LayerTreeItem,
@@ -15,7 +15,7 @@ import {
   type LayerRow,
   type LayerSelectionMode,
   type LayerTreeVirtualizer
-} from '@open-pencil/vue/primitives/LayerTree'
+} from '@onnich/vue/primitives/LayerTree'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { layerIssueMarks, showsLayerIssueMark } from '@/app/editor/design-check/layers'
@@ -57,7 +57,7 @@ interface LayerTreeSlotScope {
 defineOptions({ inheritAttrs: false })
 
 /**
- * Forevector: rows drawn past each end of the list, against Reka's 12. Selecting a layer scrolls
+ * Rows drawn past each end of the list, against Reka's 12. Selecting a layer scrolls
  * the list to it, and every row then drawn was built anew, a millisecond each on a large page.
  */
 const ROWS_OVERSCAN = 4
@@ -148,7 +148,7 @@ function onLayerRightClick(e: MouseEvent) {
   if (!store.state.selectedIds.has(row.dataset.nodeId)) store.select([row.dataset.nodeId])
 }
 
-// Forevector: a row selects with the click or key itself (`LayerRowItem`), not Reka's event.
+// A row selects with the click or key itself (`LayerRowItem`), not Reka's event.
 function layerSelectionMode(event: KeyboardEvent | MouseEvent): LayerSelectionMode {
   return {
     additive: event.metaKey || event.ctrlKey,
@@ -185,7 +185,7 @@ function isLayerNode(value: unknown): value is LayerNode {
 
 function toLayerNode(value: unknown): LayerNode {
   if (isLayerNode(value)) return value
-  throw new Error('[tomadora] Invalid layer tree item')
+  throw new Error('[onnich] Invalid layer tree item')
 }
 
 function layerTextContent(value: unknown): string {
@@ -193,7 +193,7 @@ function layerTextContent(value: unknown): string {
 }
 
 /**
- * Forevector: the rows' chrome is one object for as long as its values hold. A new one on each
+ * The rows' chrome is one object for as long as its values hold. A new one on each
  * draw drew every row again as the list scrolled, as it does to show a selected layer.
  */
 function chromeOf() {
@@ -249,7 +249,7 @@ const rowsWidth = computed(() => {
       modeCount: (row) => layerAppliedModeCount(row.node.variableModes, collections),
       showsIssue: (row, expanded) => showsLayerIssueMark(marks?.get(row.node.id), expanded),
       buttonsAlwaysShown: (row) => row.node.locked || !row.node.visible,
-      // Forevector: a text row's words give way, so only the name it shows needs room.
+      // A text row's words give way, so only the name it shows needs room.
       shownName: (row) => {
         const scene = store.graph.getNode(row.node.id)
         return layerShownName(
@@ -340,7 +340,7 @@ function onFocusOut(event: FocusEvent, actions: LayerTreeRootActions) {
             data-slot="viewport"
             :class="styles.viewport({ class: ui?.viewport })"
           >
-            <!-- Forevector: rows keyed by layer, so those a selection moves are kept, each a light
+            <!-- Rows keyed by layer, so those a selection moves are kept, each a light
             tree item (`LayerRowItem`); a comment inside the slot would make each row a fragment. -->
             <LayerRowsVirtualizer
               v-slot="{ item, virtualizer }"

@@ -1,7 +1,7 @@
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { internalCanvas, newSharedStyleId } from '@open-pencil/scene-graph/shared-styles'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import { createDefaultNode } from '@onnich/scene-graph/node-defaults'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { internalCanvas, newSharedStyleId } from '@onnich/scene-graph/shared-styles'
 
 /** A solid fill of `color`, as a style or a layer carries one. */
 export function solidFill(color: Color) {
@@ -42,7 +42,7 @@ export function addLibraryFillStyle(
 export const LIBRARY_RED: Color = { r: 1, g: 0, b: 0, a: 1 }
 
 /**
- * A document as OpenPencil 0.17 saved one after the same library style and variable were pasted
+ * A document as Onnich 0.17 saved one after the same library style and variable were pasted
  * into it twice (#2441): each paste brought its own copy of the style, the variable, and its
  * collection, all keeping the library's key and version. Layers `Pasted 0`/`1` use the styles,
  * `Bound 0`/`1` the variables.

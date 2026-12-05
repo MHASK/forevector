@@ -3,17 +3,17 @@ import { matchesKeyboardEvent, type HotkeyChord } from '@tanstack/hotkeys'
 import { tv } from 'tailwind-variants'
 import { computed, ref, useTemplateRef } from 'vue'
 
-import type { CubicBezier, Easing } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { CubicBezier, Easing } from '@onnich/scene-graph'
+import type { Vector } from '@onnich/scene-graph/primitives'
 import {
   bounceForOvershoot,
   easingBezier,
   easingSpring,
   springBounce,
   springWithBounce
-} from '@open-pencil/scene-graph/variables'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+} from '@onnich/scene-graph/variables'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { maskIcon } from '@/components/icons/mask'
 import theme from '@/theme/variables/easing'

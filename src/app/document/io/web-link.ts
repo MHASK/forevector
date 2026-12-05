@@ -1,12 +1,12 @@
-// https://app.openpencil.dev/?file=<https url>&node=<name> — the browser twin of the
-// desktop `openpencil://open` link. The desktop variant resolves a repo-relative path
+// https://onnich.com/?file=<https url>&node=<name> — the browser twin of the
+// desktop `onnich://open` link. The desktop variant resolves a repo-relative path
 // against open tabs; the web app has no filesystem, so `file` is an absolute `https:`
 // URL the browser fetches cross-origin, without credentials and without following a
 // redirect. Nothing else is reachable: no `http:`, no `file:`, no extension other than a
 // document's own: .pen, .fig, a board's .jam, or a deck's .deck.
 import { omit } from 'es-toolkit'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@onnich/std/errors'
 
 import { clamp, searchLinkedNode } from '@/app/document/io/deep-link'
 import { notificationMessages } from '@/app/i18n/notifications'

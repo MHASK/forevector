@@ -1,5 +1,5 @@
-import { resolveEditorProfile, type Editor } from '@open-pencil/core'
-import { layerResizes, layerRotates } from '@open-pencil/scene-graph/generated'
+import { resolveEditorProfile, type Editor } from '@onnich/core'
+import { layerResizes, layerRotates } from '@onnich/scene-graph/generated'
 
 import { connectorLineCursor } from '#vue/shared/input/connector/line'
 import {

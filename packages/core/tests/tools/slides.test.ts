@@ -2,9 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import * as v from 'valibot'
 
-import { createDocumentGraph } from '@open-pencil/core'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { slideRows } from '@open-pencil/scene-graph/slides'
+import { createDocumentGraph } from '@onnich/core'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { slideRows } from '@onnich/scene-graph/slides'
 
 import { createSlides, getDeck, moveSlides, setAnimations, setSlides } from '#core/tools/slides'
 

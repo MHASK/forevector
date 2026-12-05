@@ -1,4 +1,4 @@
-import type { JoinCollabRoom } from '@open-pencil/collab'
+import type { JoinCollabRoom } from '@onnich/collab'
 
 import { appRuntimeConfig } from '@/app/runtime/config'
 
@@ -12,7 +12,7 @@ function usesTestTransport(): boolean {
 }
 
 /**
- * Forevector: where rooms would meet now, or null when nowhere is set up. The test transport
+ * Where rooms would meet now, or null when nowhere is set up. The test transport
  * always can; otherwise a team server, the person's own settings, or their opt-in to public
  * servers must say where.
  */
@@ -21,7 +21,7 @@ export async function peerTransportSource(): Promise<PeerTransportSource | 'test
   return (await resolvePeerTransport())?.source ?? null
 }
 
-// Forevector: Trystero joins once the team server's or the person's settings are known.
+// Trystero joins once the team server's or the person's settings are known.
 export const joinCollabRoom: JoinCollabRoom = (roomId) =>
   usesTestTransport()
     ? joinTestCollabRoom(roomId)

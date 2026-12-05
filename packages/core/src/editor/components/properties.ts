@@ -1,4 +1,4 @@
-import type { ComponentPropertyDefinition, SceneNode } from '@open-pencil/scene-graph'
+import type { ComponentPropertyDefinition, SceneNode } from '@onnich/scene-graph'
 import {
   applyComponentPropertyValue,
   componentPropertyDefinitions,
@@ -6,12 +6,12 @@ import {
   recordAssignmentOverride,
   resolveComponentPropertyValue,
   type ComponentPropertyTarget
-} from '@open-pencil/scene-graph/components'
-import { findInstanceAncestor } from '@open-pencil/scene-graph/instances'
+} from '@onnich/scene-graph/components'
+import { findInstanceAncestor } from '@onnich/scene-graph/instances'
 import {
   cloneInstanceOverrideState,
   setInstanceOverride
-} from '@open-pencil/scene-graph/instances/overrides'
+} from '@onnich/scene-graph/instances/overrides'
 
 import { assertNodeEditable } from '#core/editor/capabilities'
 import type { EditorContext } from '#core/editor/types'

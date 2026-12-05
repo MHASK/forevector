@@ -1,5 +1,5 @@
 /**
- * Forevector: branches, the change sets tasks own (plans: `scratchpad/plans/versions-build.md`,
+ * Branches, the change sets tasks own (plans: `scratchpad/plans/versions-build.md`,
  * `diff.md`). The records are the contract the branch menu, the review screens, the Board and the
  * agents build on.
  *

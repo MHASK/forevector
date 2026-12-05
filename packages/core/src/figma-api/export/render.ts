@@ -1,14 +1,9 @@
-import type {
-  ColorProfile,
-  ExportColorProfile,
-  SceneGraph,
-  SceneNode
-} from '@open-pencil/scene-graph'
+import type { ColorProfile, ExportColorProfile, SceneGraph, SceneNode } from '@onnich/scene-graph'
 import {
   isValidExportScale,
   MAX_EXPORT_SCALE,
   MIN_EXPORT_SCALE
-} from '@open-pencil/scene-graph/export-scale'
+} from '@onnich/scene-graph/export-scale'
 
 import type { SkiaRenderer } from '#core/canvas'
 import { flushPendingLayout } from '#core/figma-api/pending-layout'
@@ -79,10 +74,10 @@ export async function exportLayer(
       return pdf.data
     }
     case 'JSON_REST_V1':
-      // Forevector: errors scripts see name the rebranded app.
-      throw new Error('in exportAsync: Tomadora does not export JSON_REST_V1')
+      // Errors scripts see name the rebranded app.
+      throw new Error('in exportAsync: Onnich does not export JSON_REST_V1')
     default:
-      // Figma's words for a layer with nothing animated, which no OpenPencil layer has.
+      // Figma's words for a layer with nothing animated, which no Onnich layer has.
       throw new Error('Cannot export node as video')
   }
 }

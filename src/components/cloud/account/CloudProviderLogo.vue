@@ -4,7 +4,7 @@ import IconApple from '~icons/ai/apple'
 import IconGithub from '~icons/ai/github'
 import IconGoogle from '~icons/ai/google'
 
-import type { CloudSocialProvider } from '@open-pencil/cloud/contract'
+import type { CloudSocialProvider } from '@onnich/cloud/contract'
 
 /** A sign-in provider's mark, drawn in `currentColor`: the one place a new provider's logo goes. */
 const { provider } = defineProps<{ provider: CloudSocialProvider }>()

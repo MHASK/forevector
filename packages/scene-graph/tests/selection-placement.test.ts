@@ -1,15 +1,15 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@onnich/scene-graph'
 import {
   getAxisAlignedWorldBounds,
   getWorldMatrix,
   placeInResizedBounds,
   placeRotatedAbout,
   selectionPlacement
-} from '@open-pencil/scene-graph/coordinate'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph/coordinate'
+import Matrix from '@onnich/scene-graph/matrix'
+import type { Rect } from '@onnich/scene-graph/primitives'
 
 function expectRect(actual: Rect, expected: Rect) {
   expect(actual.x).toBeCloseTo(expected.x, 6)

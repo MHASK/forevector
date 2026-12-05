@@ -1,17 +1,17 @@
 import { afterAll, describe, expect, test } from 'bun:test'
 
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
+import { SkiaRenderer } from '@onnich/core/canvas'
+import { getCanvasKit } from '@onnich/core/canvaskit'
 import {
   type DerivedTextGlyph,
   type Effect,
   type Fill,
   SceneGraph,
   type SceneNode
-} from '@open-pencil/scene-graph'
-import { textVerticalOffset } from '@open-pencil/scene-graph/text'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { repoPath } from '@open-pencil/test-support/paths'
+} from '@onnich/scene-graph'
+import { textVerticalOffset } from '@onnich/scene-graph/text'
+import { expectDefined } from '@onnich/test-support/assert'
+import { repoPath } from '@onnich/test-support/paths'
 
 import { buildParagraph } from '#core/canvas/text'
 import { savedTextInk } from '#core/canvas/text/ink-bounds'

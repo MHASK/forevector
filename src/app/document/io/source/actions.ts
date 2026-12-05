@@ -1,11 +1,11 @@
 import { createEventHook } from '@vueuse/core'
 
-import type { Editor, EditorState } from '@open-pencil/core'
+import type { Editor, EditorState } from '@onnich/core'
 import {
   exportFigFile,
   exportFigFileStream,
   madeDuplicateResourcesLocal
-} from '@open-pencil/core/io/formats/fig'
+} from '@onnich/core/io/formats/fig'
 
 import { createAutosave } from '@/app/document/autosave'
 import { createDocumentChanges } from '@/app/document/io/changes'
@@ -22,6 +22,7 @@ import type { DocumentKeeper, DocumentSourceAccess } from '@/app/document/io/typ
 import { createDocumentRecovery } from '@/app/document/recovery'
 import { createRecoveryCover } from '@/app/document/recovery/cover'
 import { recoveryEnabled } from '@/app/document/recovery/preferences'
+import { coverSlices } from '@/app/forevector/covers/slices'
 import { gitDocumentIdOf } from '@/app/forevector/git/binding'
 import { createGitFolderSave } from '@/app/forevector/git/save'
 import { storageLocationOf } from '@/app/integrations/storage/location'
@@ -85,11 +86,15 @@ export function createDocumentSourceActions({
     return saved
   }
 
+  // Covers and file previews are drawn over slices of the main thread.
+  const slices = coverSlices(editor)
+
   function figExportOptions() {
     const renderer = getRenderer()
     return {
       ck: renderer?.ck,
       renderer: renderer ?? undefined,
+      slices,
       pageId: state.currentPageId,
       documentName: state.documentName
     }
@@ -114,13 +119,14 @@ export function createDocumentSourceActions({
     const renderer = getRenderer()
     if (!path || !renderer || !isFigArchiveName(path)) return
     if (changes.revision() !== version) return
-    void cacheRecentFileCover(path, editor.graph, renderer).catch((error: unknown) => {
+    void cacheRecentFileCover(path, editor.graph, renderer, slices).catch((error: unknown) => {
       console.warn('[Recent files] Could not cache the preview after saving', error)
     })
   }
 
   function buildRecoveryFigFile() {
     return exportFigFile(editor.graph, {
+      slices,
       pageId: state.currentPageId,
       documentName: state.documentName
     })
@@ -131,11 +137,13 @@ export function createDocumentSourceActions({
     version: changes.revision,
     isEnabled: () => recoveryEnabled.value,
     buildFigFile: buildRecoveryFigFile,
-    buildCover: createRecoveryCover(editor, () => {
+    buildCover: createRecoveryCover(editor, async () => {
       const renderer = getRenderer()
-      return renderer ? drawHomeCardCover(editor.graph, renderer) : null
+      return renderer ? drawHomeCardCover(editor.graph, renderer, slices) : null
     }),
-    autosaves: () => hasWritableSource() && state.autosaveEnabled
+    autosaves: () => hasWritableSource() && state.autosaveEnabled,
+    // Copies and automatic saves wait for input to stop (`coverSlices`).
+    whenInputStops: () => slices.next()
   })
 
   const {
@@ -160,9 +168,9 @@ export function createDocumentSourceActions({
     setSourceIdentity,
     setSavedVersion,
     setLastWriteTime,
-    buildCover: (draw) => {
+    buildCover: async (draw) => {
       const renderer = getRenderer()
-      return renderer ? draw(editor.graph, renderer, state.currentPageId) : null
+      return renderer ? draw(editor.graph, renderer, state.currentPageId, slices) : null
     },
     startWatchingFile: () => {
       void startWatchingFile()
@@ -174,7 +182,7 @@ export function createDocumentSourceActions({
     onDownloadSuccess: (version) => recovery.markProtectedVersion(version)
   })
 
-  // Forevector: a file in a git folder saves as its folder of text files (forevector/git/save.ts).
+  // A file in a git folder saves as its folder of text files (forevector/git/save.ts).
   const gitFolder = createGitFolderSave({
     graph: () => editor.graph,
     getStorageBinding,
@@ -196,11 +204,12 @@ export function createDocumentSourceActions({
     saveCurrentDocument: async (version) => {
       await saveAndTrack(
         async () =>
-          // Forevector: a git folder's autosave leaves a change made on disk alone (forevector/git).
+          // A git folder's autosave leaves a change made on disk alone (forevector/git).
           (await gitFolder.save(version, false)) ?? writeFile(await buildFigStream(), version)
       )
     },
-    onFailed: (error) => void autosaveFailed.trigger(error)
+    onFailed: (error) => void autosaveFailed.trigger(error),
+    whenInputStops: () => slices.next()
   })
 
   function markDocumentSaved() {
@@ -209,7 +218,7 @@ export function createDocumentSourceActions({
   }
 
   /**
-   * Marks a document just opened as saved, unless opening repaired it, as a file OpenPencil 0.17
+   * Marks a document just opened as saved, unless opening repaired it, as a file Onnich 0.17
    * saved with a library resource pasted twice: that repair is a change the file does not have
    * yet, which an autosave or the next save writes. Remove the repair check in 0.19.
    */
@@ -375,7 +384,7 @@ export function createDocumentSourceActions({
       setFilePath(null)
       setDocumentKeeper(null)
       setDownloadName(documentFileName(state.documentName, state.documentKind))
-      // Forevector: a file saved to a git folder is that folder (forevector/git/binding.ts).
+      // A file saved to a git folder is that folder (forevector/git/binding.ts).
       const documentId = gitDocumentIdOf(location) ?? createCanvasId()
       setStorageBinding({ ...storageLocationOf(location), documentId })
     })

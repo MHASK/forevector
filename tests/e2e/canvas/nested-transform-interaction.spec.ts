@@ -1,7 +1,7 @@
-import { ROTATION_HANDLE_DISTANCE } from '@open-pencil/core/constants'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { applyFixtureTransform, nestedGeometryData } from '@open-pencil/test-support/geometry'
+import { ROTATION_HANDLE_DISTANCE } from '@onnich/core/constants'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import { expectDefined } from '@onnich/test-support/assert'
+import { applyFixtureTransform, nestedGeometryData } from '@onnich/test-support/geometry'
 
 import { expect, test, useEditorSetupWithClear } from '#tests/e2e/fixtures'
 const editor = useEditorSetupWithClear('/?test&no-chrome&no-rulers')
@@ -11,7 +11,7 @@ for (const flipX of [false, true]) {
     test(`nested rotation, labels and cancellation (flipX=${flipX}, flipY=${flipY})`, async () => {
       const data = nestedGeometryData(flipX, flipY)
       const id = await editor.page.evaluate((fixture) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.onnich?.getStore?.()
         if (!store) throw new Error('Editor unavailable')
         const s = fixture.section
         const sectionId = store.createShape('SECTION', s.x, s.y, s.width, s.height)
@@ -41,7 +41,7 @@ for (const flipX of [false, true]) {
         'canvas bounds'
       )
       const viewport = await editor.page.evaluate(() => {
-        const state = window.openPencil?.getStore?.().state
+        const state = window.onnich?.getStore?.().state
         if (!state) throw new Error('Editor unavailable')
         return { zoom: state.zoom, panX: state.panX, panY: state.panY }
       })
@@ -75,7 +75,7 @@ for (const flipX of [false, true]) {
         await move(end, 8)
         await editor.canvas.waitForRender()
         const held = await editor.page.evaluate((nodeId) => {
-          const store = window.openPencil?.getStore?.()
+          const store = window.onnich?.getStore?.()
           return {
             rotation: store?.graph.getNode(nodeId)?.rotation,
             preview: store?.state.rotationPreview
@@ -92,11 +92,11 @@ for (const flipX of [false, true]) {
         await editor.page.keyboard.press('Escape')
         await editor.canvas.waitForRender()
         expect(
-          await editor.page.evaluate(() => window.openPencil?.getStore?.().state.rotationPreview)
+          await editor.page.evaluate(() => window.onnich?.getStore?.().state.rotationPreview)
         ).toBeNull()
         expect(
           await editor.page.evaluate(() => [
-            ...(window.openPencil?.getStore?.().state.selectedIds ?? [])
+            ...(window.onnich?.getStore?.().state.selectedIds ?? [])
           ])
         ).toEqual([id])
         await editor.page.mouse.up()
@@ -108,7 +108,7 @@ for (const flipX of [false, true]) {
         await move(end, 8)
         const committedAngle = expectDefined(
           await editor.page.evaluate(
-            () => window.openPencil?.getStore?.().state.rotationPreview?.angle
+            () => window.onnich?.getStore?.().state.rotationPreview?.angle
           ),
           'preview angle'
         )
@@ -116,21 +116,21 @@ for (const flipX of [false, true]) {
         await editor.canvas.waitForRender()
         expect(
           await editor.page.evaluate(
-            (nodeId) => window.openPencil?.getStore?.().graph.getNode(nodeId)?.rotation,
+            (nodeId) => window.onnich?.getStore?.().graph.getNode(nodeId)?.rotation,
             id
           )
         ).toBe(committedAngle)
-        await editor.page.evaluate(() => window.openPencil?.getStore?.().undoAction())
+        await editor.page.evaluate(() => window.onnich?.getStore?.().undoAction())
         expect(
           await editor.page.evaluate(
-            (nodeId) => window.openPencil?.getStore?.().graph.getNode(nodeId)?.rotation,
+            (nodeId) => window.onnich?.getStore?.().graph.getNode(nodeId)?.rotation,
             id
           )
         ).toBe(data.frame.rotation)
-        await editor.page.evaluate(() => window.openPencil?.getStore?.().redoAction())
+        await editor.page.evaluate(() => window.onnich?.getStore?.().redoAction())
         expect(
           await editor.page.evaluate(
-            (nodeId) => window.openPencil?.getStore?.().graph.getNode(nodeId)?.rotation,
+            (nodeId) => window.onnich?.getStore?.().graph.getNode(nodeId)?.rotation,
             id
           )
         ).toBe(committedAngle)

@@ -1,5 +1,5 @@
 /**
- * Forevector: how the Tasks tab sorts, after Aura's `applyOrder` (aura-shell
+ * How the Tasks tab sorts, after Aura's `applyOrder` (aura-shell
  * `components/tasks/taskFilters.ts:84-128`) and its Sort menu (`TasksFilterBar.tsx:56-63`): by
  * last update, creation, priority (urgent first when ascending) or title, ties broken by creation.
  * Aura's due date and estimate have no counterpart.

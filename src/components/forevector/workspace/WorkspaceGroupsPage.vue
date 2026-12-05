@@ -1,12 +1,12 @@
 <!--
-  Forevector: the workspace's Groups page, which give many people a role at once on teams,
+  The workspace's Groups page, which give many people a role at once on teams,
   projects, and files: the groups beside the open one and who is in it. Everyone sees them; the
   workspace's administrators make, rename, fill, and delete them.
 -->
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { teamFailureText } from '@/app/cloud/teams/client'
 import {

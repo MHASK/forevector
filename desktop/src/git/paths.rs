@@ -6,7 +6,7 @@ use std::path::{Component, Path, PathBuf};
 
 use super::GitError;
 
-/// A Tomadora git folder's name ends in this.
+/// A Onnich git folder's name ends in this.
 pub const FOLDER_SUFFIX: &str = ".tomadora";
 /// A file being written, before it is moved over the file.
 pub const SAVING_SUFFIX: &str = ".saving";
@@ -50,7 +50,7 @@ pub fn check_folder_name(dir: &Path) -> Result<(), GitError> {
     if named {
         Ok(())
     } else {
-        Err(GitError::NotTomadoraFolder)
+        Err(GitError::NotOnnichFolder)
     }
 }
 
@@ -117,7 +117,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn takes_only_tomadora_folders_outside_git() {
+    fn takes_only_onnich_folders_outside_git() {
         assert!(check_folder_name(Path::new("/repo/designs/Checkout.tomadora")).is_ok());
         assert!(check_folder_name(Path::new("/repo/designs/Checkout.TOMADORA")).is_ok());
         for refused in [

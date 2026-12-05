@@ -32,7 +32,7 @@ describe('teams and projects', () => {
 
       // An open team's files every member may view.
       expect(await listed(bob)).toEqual(['Logo', 'Sketch'])
-      // Forevector: viewing a workspace or team file includes commenting on it, as in Figma.
+      // Viewing a workspace or team file includes commenting on it, as in Figma.
       expect(await accessOf(bob, filed)).toMatchObject({
         permission: 'comment',
         canManageSharing: false
@@ -90,7 +90,7 @@ describe('teams and projects', () => {
         params: { teamId: team.id, userId: vic.userId },
         body: { role: 'admin' }
       })
-      // Forevector: viewing a workspace or team file includes commenting on it, as in Figma.
+      // Viewing a workspace or team file includes commenting on it, as in Figma.
       expect(await accessOf(vic, filed)).toEqual({
         permission: 'comment',
         canManageSharing: false,
@@ -210,7 +210,7 @@ describe('teams and projects', () => {
         params: { projectId: icons.id, groupId: group.id },
         body: { role: 'editor' }
       })
-      // Forevector: viewing a workspace or team file includes commenting on it, as in Figma.
+      // Viewing a workspace or team file includes commenting on it, as in Figma.
       expect(await accessOf(vic, icon)).toMatchObject({
         permission: 'comment'
       })

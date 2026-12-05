@@ -16,13 +16,13 @@ import {
   useTooltipWarmth
 } from '@/components/ui/overlay/tooltip'
 
-// Forevector: Aura's tooltip opens after 250ms and sits 4 from its control (`ui/tooltip.tsx`).
+// Aura's tooltip opens after 250ms and sits 4 from its control (`ui/tooltip.tsx`).
 const TOOLTIP_OPEN_DELAY_MS = 250
 const TOOLTIP_SIDE_OFFSET = 4
 const TOOLTIP_VIEWPORT_PADDING = 8
-const TOOLTIP_CLAIM_EVENT = 'open-pencil:tooltip-claim'
+const TOOLTIP_CLAIM_EVENT = 'onnich:tooltip-claim'
 
-// Forevector: tooltips show at once, without a fade or zoom, as Aura's do.
+// Tooltips show at once, without a fade or zoom, as Aura's do.
 const cls = useTooltipUI()
 const lastClosedAt = useTooltipWarmth()
 
@@ -31,7 +31,7 @@ const {
   side = 'top',
   disabled = false,
   truncated = false,
-  lazy = false,
+  lazy = true,
   label
 } = defineProps<{
   asChild?: boolean
@@ -44,8 +44,9 @@ const {
    */
   truncated?: boolean
   /**
-   * Forevector: set up its positioning, timer and listeners when first pointed at or focused,
-   * for a control repeated down a long list, such as a layer row's buttons.
+   * Set up its positioning, timer and listeners when first pointed at or focused, as
+   * every tooltip is unless this is false. Set up with their controls, the tooltips of the first
+   * selection's properties panel took about 4 ms of its 30 ms build.
    */
   lazy?: boolean
 }>()
@@ -63,7 +64,7 @@ const anchor = computed(() => {
 const content = shallowRef<HTMLElement>()
 const open = ref(false)
 
-/** Forevector: the tooltip's working parts, set up with it or, when lazy, on first use. */
+/** The tooltip's working parts, set up with it or, when lazy, on first use. */
 function setUpTooltip() {
   const { floatingStyles } = useFloating(anchor, content, {
     open,
@@ -184,7 +185,7 @@ onDeactivated(hide)
 </script>
 
 <template>
-  <!-- Forevector: a lazy tooltip's wrapper is the span Primitive draws, without its component. -->
+  <!-- A lazy tooltip's wrapper is the span Primitive draws, without its component. -->
   <span
     v-if="lazy && !asChild"
     :ref="setTrigger"

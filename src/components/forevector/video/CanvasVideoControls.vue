@@ -6,7 +6,7 @@
  */
 import { computed } from 'vue'
 
-import { worldRectToScreen, type ViewportTransform } from '@open-pencil/core/geometry'
+import { worldRectToScreen, type ViewportTransform } from '@onnich/core/geometry'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { fvMessages } from '@/app/forevector/messages'

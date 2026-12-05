@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useDesignPromptSetting } from '@/app/ai/prompts/settings/use'
 import SettingsPage from '@/components/settings/layout/SettingsPage.vue'
@@ -15,7 +15,7 @@ import PromptTemplateSection from './PromptTemplateSection.vue'
 
 /**
  * The prompts a person can write their own of: the Design agent's instructions, added to
- * OpenPencil's or in their place, and the Knap templates for reviews, chat titles, and
+ * Onnich's or in their place, and the Knap templates for reviews, chat titles, and
  * compaction summaries.
  */
 const ai = useMessages('ai')

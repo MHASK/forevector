@@ -3,8 +3,8 @@
  * component, or HTML with its stylesheet, copied to the clipboard. The canvas menu's Copy as and
  * the Export section's copy button both copy through here; neither writes code of its own.
  */
-import type { ComponentStyling } from '@open-pencil/dom-css/export'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { ComponentStyling } from '@onnich/dom-css/export'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import type { AsyncCodeSource } from '@/app/code/generated'
 import { copyPendingText } from '@/app/editor/clipboard/text'

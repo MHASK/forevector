@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Tomadora Capture"
+    "message": "Onnich Capture"
   },
   "extDescription": {
-    "message": "Web ページ全体または一部をコピーして、編集できるレイヤーとして Tomadora に貼り付けます。データがこのコンピューターの外に出ることはありません。"
+    "message": "Web ページ全体または一部をコピーして、編集できるレイヤーとして Onnich に貼り付けます。データがこのコンピューターの外に出ることはありません。"
   },
   "actionTitle": {
-    "message": "このページを Tomadora 用にコピー"
+    "message": "このページを Onnich 用にコピー"
   },
   "commandCapturePage": {
     "message": "ページ全体をコピー"
@@ -21,7 +21,7 @@
     "message": "要素を選ぶ"
   },
   "popupHint": {
-    "message": "そのあと Tomadora のファイルに貼り付けます。"
+    "message": "そのあと Onnich のファイルに貼り付けます。"
   },
   "popupPrivacy": {
     "message": "データがこのコンピューターの外に出ることはありません。"
@@ -30,7 +30,7 @@
     "message": "コピーしています…"
   },
   "statusCopied": {
-    "message": "コピーしました。Tomadora のファイルに貼り付けてください。"
+    "message": "コピーしました。Onnich のファイルに貼り付けてください。"
   },
   "statusTooLarge": {
     "message": "このページは大きすぎてコピーできません（15 MB 超）。一部を選んでください。"

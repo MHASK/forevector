@@ -7,7 +7,7 @@ import {
   DropdownMenuTrigger
 } from 'reka-ui'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import AccountAvatar from '@/components/presence/AccountAvatar.vue'
 import SettingsGroup from '@/components/settings/layout/SettingsGroup.vue'
@@ -59,7 +59,7 @@ const title = (server: CloudServerEntry) =>
 
 <template>
   <SettingsPage>
-    <!-- Forevector: Settings names this page Account, so its one section reads as the page's intro. -->
+    <!-- Settings names this page Account, so its one section reads as the page's intro. -->
     <SettingsSection intro>
       <template #title>{{ t.settingsTitle }}</template>
       <template #description>
@@ -76,9 +76,9 @@ const title = (server: CloudServerEntry) =>
         </AppButton>
       </template>
 
-      <!-- A campaign's note, such as what OpenPencil Cloud offers, for an install signed out. -->
+      <!-- A campaign's note, such as what Onnich Cloud offers, for an install signed out. -->
       <slot name="campaign" />
-      <!-- Forevector: the two ways to add a server are open rows, as Aura's settings rows. -->
+      <!-- The two ways to add a server are open rows, as Aura's settings rows. -->
       <div v-if="!servers.length" :class="ui.choices()">
         <AppActionRow v-if="listed" :ui="settingsActionRowUI" @click="emit('connect', 'official')">
           <template #leading>

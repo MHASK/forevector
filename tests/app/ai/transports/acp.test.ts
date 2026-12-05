@@ -2,15 +2,16 @@ import { expect, test } from 'bun:test'
 
 import type { SessionConfigOption, SessionUpdate } from '@agentclientprotocol/sdk/unstable'
 
-import { ACP_AGENTS } from '@open-pencil/core/constants'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { ACP_AGENTS } from '@onnich/core/constants'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import type { AgentChoices } from '@/app/ai/agents/acp/options'
 import { SUBAGENT_PART, subagentTranscript } from '@/app/ai/chat/subagents'
 import { systemPrompt } from '@/app/ai/chat/system-prompt'
 import { restAgents, withSubagent } from '@/app/automation/agents'
 import { diagnosticErrorDetails, diagnostics } from '@/app/diagnostics'
-import { DEFAULT_APP_PREFERENCES, updatePromptPreferences } from '@/app/settings/preferences/store'
+import { updatePromptPreferences } from '@/app/settings/preferences/prompts'
+import { DEFAULT_APP_PREFERENCES } from '@/app/settings/preferences/store'
 
 import {
   codex,
@@ -270,7 +271,7 @@ test('a subagent’s work is known by its session and kept in its own transcript
   const toolCall = (toolCallId: string): SessionUpdate => ({
     sessionUpdate: 'tool_call',
     toolCallId,
-    title: 'mcp__open-pencil__create_shape',
+    title: 'mcp__onnich__create_shape',
     status: 'pending'
   })
   const agents = fakeAgents({
@@ -291,7 +292,7 @@ test('a subagent’s work is known by its session and kept in its own transcript
     ]
   })
   const { transport: chat } = transport(agents)
-  /** The subagent of a call, as OpenPencil's MCP server sees it; `linkTools` names the chat. */
+  /** The subagent of a call, as Onnich's MCP server sees it; `linkTools` names the chat. */
   const subagentOf = (call: string) =>
     withSubagent({ session: 'session-1', kind: 'acp', chat: 'chat', call }).subagent
   try {
@@ -460,7 +461,7 @@ test('an option change the reply stopped waiting for is asked again once the cha
   await chat.destroy()
 })
 
-test('the chat hears of a mode the agent left while OpenPencil’s tools connected', async () => {
+test('the chat hears of a mode the agent left while Onnich’s tools connected', async () => {
   const agents = fakeAgents({
     configOptions: MODE_OPTIONS,
     startupOptions: [SANDBOX_OPTION, collaborationOption('default')]
@@ -473,7 +474,7 @@ test('the chat hears of a mode the agent left while OpenPencil’s tools connect
   await chat.destroy()
 })
 
-test('a session reports the options its agent changed while OpenPencil’s tools connected', async () => {
+test('a session reports the options its agent changed while Onnich’s tools connected', async () => {
   const startupOptions = [{ ...EFFORT_OPTION, currentValue: 'ultra' }]
   const agents = fakeAgents({ configOptions: [EFFORT_OPTION], startupOptions })
   const { transport: chat, offered } = transport(agents)

@@ -8,7 +8,7 @@ import {
 } from '#cloud/server/db'
 import type { Kysely, Transaction } from 'kysely'
 
-import { backoffDelay, HOUR_MS, SECOND_MS, type Backoff } from '@open-pencil/std/timing'
+import { backoffDelay, HOUR_MS, SECOND_MS, type Backoff } from '@onnich/std/timing'
 
 import { decryptTransactionalEmailPayload, encryptTransactionalEmailPayload } from './crypto'
 import type {
@@ -21,8 +21,7 @@ import type {
 
 const DEFAULT_MAXIMUM_ATTEMPTS = 5
 /**
- * The header naming each email's delivery, so a provider's logs lead back to it. Forevector:
- * renamed from upstream's `X-OpenPencil-Delivery-ID`, which nothing reads.
+ * The header naming each email's delivery, so a provider's logs lead back to it.
  */
 export const EMAIL_DELIVERY_ID_HEADER = 'X-Tomadora-Delivery-ID'
 /** Mail is retried patiently: a provider that refused it is rarely back within seconds. */
@@ -94,7 +93,7 @@ export function createTransactionalEmailService(
     /** Where replies go; mail clients answer `from` without it. */
     replyTo?: string
     transport?: TransactionalEmailTransport
-    /** Forevector: the server's address, which its emails name and link to. */
+    /** The server's address, which its emails name and link to. */
     publicURL?: string
   }
 ): TransactionalEmailService {

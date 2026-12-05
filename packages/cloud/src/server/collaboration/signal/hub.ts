@@ -18,7 +18,7 @@ import {
 } from './packets'
 
 /*
- * Forevector: the signalling broker peer-to-peer rooms meet through when a team server is
+ * The signalling broker peer-to-peer rooms meet through when a team server is
  * connected, in place of public MQTT brokers. It relays announcements and WebRTC offers between
  * peers on exact topics and keeps nothing: no retained messages, no sessions, no log. Like the
  * relay, it is runtime-neutral and keeps no timer; a runtime hands it sockets.

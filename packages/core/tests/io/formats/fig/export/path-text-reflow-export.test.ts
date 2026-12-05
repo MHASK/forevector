@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { parseFigBuffer } from '@open-pencil/fig'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { loadFigFixture } from '@open-pencil/test-support/fig/fixtures'
-import { uint8ArrayToArrayBuffer } from '@open-pencil/test-support/paths'
+import { parseFigBuffer } from '@onnich/fig'
+import { expectDefined } from '@onnich/test-support/assert'
+import { loadFigFixture } from '@onnich/test-support/fig/fixtures'
+import { uint8ArrayToArrayBuffer } from '@onnich/test-support/paths'
 
 import { exportFigFile } from '#core/io/formats/fig/export'
 import { calibratePathTextLayout, getTextPathData, reflowPathTextGlyphs } from '#core/text/path'

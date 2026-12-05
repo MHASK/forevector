@@ -1,5 +1,5 @@
 /**
- * Forevector: the `work` command, how MCP clients and the CLI reach Home's work tools
+ * The `work` command, how MCP clients and the CLI reach Home's work tools
  * (`src/app/forevector/work/tools/catalog.ts`). Its arguments are `{ name, args }` with one of:
  *
  * - `check: true`: what the call would ask the person, `{ approval }` (null when it asks
@@ -57,7 +57,7 @@ export function createWorkHandler(options: WorkHandlerOptions = {}) {
       return { ok: false, error: `Invalid work command:\n${v.summarize(parsed.issues)}` }
     }
     const { name, args: toolArgs, check, approved, agent } = parsed.output
-    // Forevector versions: an MCP session outside the app may claim a task (`claim_task`).
+    // Versions: an MCP session outside the app may claim a task (`claim_task`).
     const session = readAgentSession(agent)
     const caller =
       session?.kind === 'mcp' && session.chat === undefined

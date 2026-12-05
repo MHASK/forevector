@@ -3,14 +3,14 @@ import * as v from 'valibot'
 import { computed, ref, shallowRef } from 'vue'
 import type { Router } from 'vue-router'
 
-import { CloudAPIError, createCloudAPIClient } from '@open-pencil/cloud/client'
+import { CloudAPIError, createCloudAPIClient } from '@onnich/cloud/client'
 import {
   cloudDesktopLinkURL,
   type AcceptedInvitation,
   type InvitationPreview
-} from '@open-pencil/cloud/contract'
+} from '@onnich/cloud/contract'
 
-// Forevector: a workspace joined from its invitation joins its open teams too.
+// A workspace joined from its invitation joins its open teams too.
 import { joinOpenTeams } from '@/app/forevector/workspace-setup/join'
 import { openHomeLocation } from '@/app/shell/menu/navigation'
 import { openStorageDocumentInNewTab } from '@/app/tabs'
@@ -45,7 +45,7 @@ type PendingInvitation = v.InferOutput<typeof pendingSchema>
  * sign-in pages, and cleared once accepted or dismissed.
  */
 const stored = IS_BROWSER
-  ? useSessionStorage<string | null>('open-pencil:cloud-invitation', null)
+  ? useSessionStorage<string | null>('onnich:cloud-invitation', null)
   : ref<string | null>(null)
 const pending = computed<PendingInvitation | null>(() => {
   const parsed = v.safeParse(v.pipe(v.string(), v.parseJson(), pendingSchema), stored.value ?? '')
@@ -112,7 +112,7 @@ export async function checkCloudInvitation(): Promise<void> {
 /** Opens an invitation link: `/invitations/:id#token` on its server. */
 export function beginCloudInvitation(id: string, server: string, token: string): void {
   stored.value = JSON.stringify({ id, server, token } satisfies PendingInvitation)
-  // Forevector: a document's or a workspace's invitation opens in its own place, so the one
+  // A document's or a workspace's invitation opens in its own place, so the one
   // before must not stand in for this one while it is read.
   cloudInvitationPreview.value = null
   cloudInvitationOpen.value = true
@@ -173,7 +173,7 @@ export async function acceptCloudInvitation(router: Router): Promise<void> {
   }
   dismissCloudInvitation()
   if (accepted.kind === 'workspace') {
-    // Forevector: the open teams too, so the invitation's role reaches their projects' files.
+    // The open teams too, so the invitation's role reaches their projects' files.
     await joinOpenTeams(server.id, accepted.workspaceId)
     await refreshCloudConnection(server)
     showCloudServerOnHome(server.id)
@@ -181,7 +181,7 @@ export async function acceptCloudInvitation(router: Router): Promise<void> {
     return
   }
   const { document } = await client.getDocument(accepted.grant.documentId)
-  // Forevector: a canvas project opens in the canvas, as its links do, not in an editor tab.
+  // A canvas project opens in the canvas, as its links do, not in an editor tab.
   if (document.kind === 'canvas') {
     await router.push(cloudCanvasPath({ server: server.url, documentId: document.id }))
     return

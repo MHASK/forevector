@@ -54,7 +54,7 @@ export const OBJECT_MENU: AppMenuGroupSchema = {
       label: 'Lock/Unlock',
       command: 'selection.toggleLock'
     },
-    // Forevector: Unlock all, beside Lock/Unlock as in Figma (forevector/editing/object-menu.ts).
+    // Unlock all, beside Lock/Unlock as in Figma (forevector/editing/object-menu.ts).
     UNLOCK_ALL_ITEM,
     { type: 'separator' },
     {
@@ -98,7 +98,7 @@ export const OBJECT_MENU: AppMenuGroupSchema = {
       label: 'Outline stroke',
       command: 'selection.outlineStroke'
     },
-    // Forevector: Swap fill and stroke and Remove auto layout, with Figma's keys.
+    // Swap fill and stroke and Remove auto layout, with Figma's keys.
     SWAP_FILL_STROKE_ITEM,
     REMOVE_AUTO_LAYOUT_ITEM,
     { type: 'separator' },

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { IMAGE_PROVIDER_DEFINITIONS } from '@/app/forevector/images/generate/providers'
 import { useImageGenerationSettings } from '@/app/forevector/images/generate/settings'
@@ -53,7 +53,7 @@ async function save() {
 </script>
 
 <template>
-  <!-- Forevector: Image generation's settings: the service, Google's model, then the key. OpenAI
+  <!-- Image generation's settings: the service, Google's model, then the key. OpenAI
   and Google use the key their Models connection holds; Recraft and fal.ai share vectorization's
   key. -->
   <form

@@ -7,13 +7,8 @@ import { cloudBillingDiscoverySchema } from './billing'
 import { cloudServicesDiscoverySchema } from './services'
 
 export const CLOUD_PROTOCOL_VERSION = '1' as const
-/**
- * Forevector: where a server describes itself. Servers also answer at upstream's
- * `LEGACY_CLOUD_DISCOVERY_PATH`, where desktop apps from before the rename ask, and editors ask
- * there when a server from before the rename has no Tomadora address.
- */
+/** Where a server describes itself. */
 export const CLOUD_DISCOVERY_PATH = '/.well-known/tomadora' as const
-export const LEGACY_CLOUD_DISCOVERY_PATH = '/.well-known/openpencil' as const
 
 export const cloudDeploymentSchema = v.picklist(['official', 'self-hosted'])
 export type CloudDeployment = v.InferOutput<typeof cloudDeploymentSchema>
@@ -72,12 +67,17 @@ export const cloudCapabilitiesSchema = v.object({
    */
   agents: v.optional(v.boolean(), false),
   /**
-   * Forevector: whether the server stores team files: documents, their versions, thumbnails,
+   * Whether the server stores team files: documents, their versions, thumbnails,
    * images, and live rooms' state. Without it the server only coordinates (sign-in, projects,
    * membership, signalling): team files live on members' devices and sync peer to peer, and files
    * it stored before stay readable but take no new writes. Servers before it store them.
    */
-  teamFileStorage: v.optional(v.boolean(), true)
+  teamFileStorage: v.optional(v.boolean(), true),
+  /**
+   * The latest room protocol the server moves team files' rooms to
+   * (`room-protocol.ts`); left out, as servers before it do, it is 1.
+   */
+  roomProtocol: v.optional(v.picklist([1, 2]))
 })
 export type CloudCapabilities = v.InferOutput<typeof cloudCapabilitiesSchema>
 
@@ -108,12 +108,8 @@ function isSemVer(value: string): boolean {
  * The header desktop editors send with each request, naming their version, so a server can refuse
  * an editor older than its `minimumEditorVersion`. Browser editors leave it out: the server serves
  * them, and an older server's CORS rules would refuse a header they don't list.
- *
- * Forevector: renamed; servers still read upstream's `LEGACY_CLOUD_EDITOR_VERSION_HEADER`, which
- * desktop apps from before the rename send.
  */
 export const CLOUD_EDITOR_VERSION_HEADER = 'X-Tomadora-Editor-Version' as const
-export const LEGACY_CLOUD_EDITOR_VERSION_HEADER = 'X-OpenPencil-Editor-Version' as const
 
 /**
  * Whether `version` is `minimum` or later, in SemVer order: a pre-release comes before its

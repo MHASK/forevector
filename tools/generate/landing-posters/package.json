@@ -1,5 +1,5 @@
 {
-  "name": "@open-pencil/landing-posters-tools",
+  "name": "@onnich/landing-posters-tools",
   "private": true,
   "type": "module",
   "imports": {
@@ -12,8 +12,8 @@
     "test": "bun test tests"
   },
   "dependencies": {
-    "@open-pencil/package-artifacts-tools": "workspace:*",
-    "@open-pencil/std": "workspace:*",
+    "@onnich/package-artifacts-tools": "workspace:*",
+    "@onnich/std": "workspace:*",
     "@playwright/test": "^1.63.0",
     "sharp": "0.34.5"
   },

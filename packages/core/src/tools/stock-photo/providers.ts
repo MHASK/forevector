@@ -1,7 +1,7 @@
 import { ofetch } from 'ofetch'
 import * as v from 'valibot'
 
-import { DEADLINE_MS } from '@open-pencil/std/timing'
+import { DEADLINE_MS } from '@onnich/std/timing'
 
 export interface StockPhotoResult {
   /** The image at the size asked for, to place in the document. */
@@ -172,7 +172,7 @@ const unsplashListSchema = v.array(unsplashPhotoSchema)
 const REPORT_USE_TIMEOUT_MS = DEADLINE_MS.request
 
 /** Unsplash asks for links back to it to name the app they come from. */
-// Forevector: the attribution links name the rebranded app.
+// The attribution links name the rebranded app.
 const UNSPLASH_REFERRAL = 'utm_source=tomadora&utm_medium=referral'
 
 function unsplashLink(url: string): string {

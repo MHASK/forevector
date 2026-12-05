@@ -1,9 +1,9 @@
 import { request as httpRequest } from 'node:http'
 import type { IncomingMessage } from 'node:http'
 
-import { readDiscoveryFile } from '@open-pencil/mcp/discovery'
-import type { DiscoveryInfo } from '@open-pencil/mcp/discovery'
-import { CLIENT_RPC_DEADLINE_MS, platformHasUnixSockets } from '@open-pencil/mcp/transport'
+import { readDiscoveryFile } from '@onnich/mcp/discovery'
+import type { DiscoveryInfo } from '@onnich/mcp/discovery'
+import { CLIENT_RPC_DEADLINE_MS, platformHasUnixSockets } from '@onnich/mcp/transport'
 
 import type { AppTarget } from '#cli/app/target'
 

@@ -1,5 +1,5 @@
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { expect, test, useEditorSetup } from '#tests/e2e/fixtures'
 import { CanvasGuideDriver } from '#tests/helpers/canvas/guides'
@@ -14,15 +14,15 @@ const items = () => list().locator('[data-slot="comment-list-item"]')
 const pins = () => editor.page.locator('[data-slot="comment-pin"]:not([data-draft])')
 async function selectedIds() {
   return editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     return [...store.state.selectedIds]
   })
 }
 async function selectedGuide() {
   return editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     return store.state.guides.selected
   })
 }
@@ -140,8 +140,8 @@ test('right-clicking a pin opens comment actions, not the layer menu', async () 
 async function addRect(x: number, y: number) {
   return editor.page.evaluate(
     ({ x, y }) => {
-      const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      const store = window.onnich?.getStore?.()
+      if (!store) throw new Error('Onnich store not initialized')
       const node = store.graph.createNode('RECTANGLE', store.state.currentPageId, {
         x,
         y,
@@ -159,8 +159,8 @@ async function addRect(x: number, y: number) {
 /** Where a canvas point is on the page, with the view centered on `center` first. */
 async function pagePoints(center: Vector, points: Vector[]) {
   const view = await editor.page.evaluate((center) => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     store.centerOn(center.x, center.y)
     return { panX: store.state.panX, panY: store.state.panY, zoom: store.state.zoom }
   }, center)
@@ -174,8 +174,8 @@ async function pagePoints(center: Vector, points: Vector[]) {
 
 async function select(ids: string[]) {
   await editor.page.evaluate((ids) => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     store.select(ids)
   }, ids)
 }
@@ -234,8 +234,8 @@ test('presses on a guide in the Comment tool keep it selected and place a commen
 
 test('double-clicking text does not start editing in the Comment tool', async () => {
   const textPosition = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const node = store.graph.createNode('TEXT', store.state.currentPageId, {
       x: 100,
       y: 100,
@@ -261,8 +261,8 @@ test('double-clicking text does not start editing in the Comment tool', async ()
   )
 
   const editingTextId = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     return store.state.editingTextId
   })
   expect(editingTextId).toBeNull()
@@ -297,8 +297,8 @@ test('crowded pins gather into a count bubble that zooms in when clicked', async
   const clusters = () => editor.page.locator('[data-slot="comment-cluster"]')
   const view = (zoom: number) =>
     editor.page.evaluate((zoom) => {
-      const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      const store = window.onnich?.getStore?.()
+      if (!store) throw new Error('Onnich store not initialized')
       store.centerOn(9000, 9000, zoom)
       return store.state.zoom
     }, zoom)
@@ -329,8 +329,8 @@ test('crowded pins gather into a count bubble that zooms in when clicked', async
   await expect(clusters()).toHaveCount(0)
   await expect(pins()).toHaveCount(before)
   const zoom = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     return store.state.zoom
   })
   expect(zoom).toBeGreaterThan(0.5)
@@ -348,8 +348,8 @@ test('crowded pins gather into a count bubble that zooms in when clicked', async
 // on release instead of following the cursor.
 test('a pin dragged among others drops on release', async () => {
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     store.centerOn(9000, 9000, 1)
   })
   // Pins follow the drawn frame, so measure after it.

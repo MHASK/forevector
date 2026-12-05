@@ -1,10 +1,10 @@
 /**
- * Forevector: what a layer marked Ready for dev keeps in the document (`record.ts`), and the copy
+ * What a layer marked Ready for dev keeps in the document (`record.ts`), and the copy
  * of its layers the approval keeps for Review changes.
  */
 import * as v from 'valibot'
 
-import type { NodeType } from '@open-pencil/scene-graph'
+import type { NodeType } from '@onnich/scene-graph'
 
 import type { EncodedValue } from '@/app/forevector/versions/engine/types'
 

@@ -1,5 +1,5 @@
 /**
- * Forevector: animals, plants, food, places, weather, activities, objects and symbols for the reaction picker (see `emoji-data.ts`), one per line as
+ * Animals, plants, food, places, weather, activities, objects and symbols for the reaction picker (see `emoji-data.ts`), one per line as
  * `emoji|name|more words to find it by|t`, the last part marking emoji that take a skin tone.
  */
 

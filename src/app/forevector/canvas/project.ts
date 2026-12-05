@@ -11,7 +11,7 @@
 import { omit } from 'es-toolkit'
 import * as v from 'valibot'
 
-import type { CommentThread } from '@open-pencil/scene-graph'
+import type { CommentThread } from '@onnich/scene-graph'
 
 import {
   canWrite,
@@ -81,7 +81,7 @@ export interface CanvasManifest {
   notes: Record<string, NoteSpec>
   order?: string[]
   pages?: PageSpec[]
-  /** Comment threads, as OpenPencil keeps them: each on its page, at a point of the canvas. */
+  /** Comment threads, as Onnich keeps them: each on its page, at a point of the canvas. */
   comments?: CommentThread[]
   launch?: { view?: string }
   [key: string]: unknown
@@ -358,7 +358,8 @@ export function writeBoardBody(source: string, body: HTMLElement): string {
 export function freeBoardName(project: CanvasProject, base: string): string {
   const stem = base.replaceAll(/[^A-Za-z0-9]+/g, '') || 'Artboard'
   let name = `${stem}.dc.html`
-  for (let n = 2; project.files.has(name) || project.manifest.boards[name]; n++) {
+  const boards: Partial<Record<string, BoardSpec>> = project.manifest.boards
+  for (let n = 2; project.files.has(name) || boards[name]; n++) {
     name = `${stem}${n}.dc.html`
   }
   return name
@@ -384,7 +385,8 @@ export function addBoard(
 
 export function addNote(project: CanvasProject, note: NoteSpec): string {
   let id = 'note1'
-  for (let n = 2; project.manifest.notes[id]; n++) id = `note${n}`
+  const notes: Partial<Record<string, NoteSpec>> = project.manifest.notes
+  for (let n = 2; notes[id]; n++) id = `note${n}`
   project.manifest.notes[id] = note
   project.manifestDirty = true
   return id
@@ -523,7 +525,7 @@ export async function changedOnDisk(project: CanvasProject): Promise<BoardFile[]
   for (const [name, modified] of times) {
     const known = project.files.get(name)
     if (known?.dirty) continue
-    if (known && known.modified === modified) continue
+    if (known?.modified === modified) continue
     const text = await readFile(source, name)
     if (text === null) continue
     if (known && !known.dirty && known.source === text) {
@@ -561,7 +563,7 @@ const BRAND_PATHS = [
  * the artboards it names. Without a manifest it is a new, empty canvas called `title`.
  */
 export function projectFromFiles(
-  texts: Readonly<Record<string, string>>,
+  texts: Readonly<Partial<Record<string, string>>>,
   source: ProjectSource,
   title: string
 ): CanvasProject {

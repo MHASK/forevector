@@ -1,7 +1,7 @@
 import { omit } from 'es-toolkit'
 
-import type { FigmaAPI } from '@open-pencil/core/figma-api'
-import { isRecord, type UnknownRecord } from '@open-pencil/std/records'
+import type { FigmaAPI } from '@onnich/core/figma-api'
+import { isRecord, type UnknownRecord } from '@onnich/std/records'
 
 import { agentChatStore } from '@/app/ai/reply/run'
 import {
@@ -9,6 +9,7 @@ import {
   agentSessionOpened,
   endAgentSession,
   readAgentSession,
+  sessionAlive,
   withSubagent
 } from '@/app/automation/agents'
 import {
@@ -81,9 +82,9 @@ export function createAutomationCommandHandlers(makeFigma: FigmaFactory, files?:
   const handleTool = createAutomationToolHandler(makeFigma)
   const { handleSaveFile, handleCloseFile, handleNewDocument, handleOpenFile } =
     createFileHandlers(files)
-  // Forevector: Home's work tools, which act on no document (`work-handlers.ts`).
+  // Home's work tools, which act on no document (`work-handlers.ts`).
   const handleWork = createWorkHandler()
-  // Forevector: every result names the line its tab is on, main or a branch (`tab-line.ts`).
+  // Every result names the line its tab is on, main or a branch (`tab-line.ts`).
   readTabLinesWith(branchOfTab)
 
   const commandHandlers: Partial<Record<string, CommandHandler>> = {
@@ -97,27 +98,27 @@ export function createAutomationCommandHandlers(makeFigma: FigmaFactory, files?:
     activate_document: handleActivateDocument,
     undo: handleUndo,
     redo: handleRedo,
-    // Forevector: an agent's HTML as editable layers (`src/app/forevector/automation/html.ts`).
+    // An agent's HTML as editable layers (`src/app/forevector/automation/html.ts`).
     import_html: handleImportHTML,
-    // Forevector: which line the document is on, read only; agents never merge (`branch-target.ts`).
+    // Which line the document is on, read only; agents never merge (`branch-target.ts`).
     get_branch: (target) => Promise.resolve({ ok: true, result: describeBranchOf(target.store) }),
     list_branches: (target) => Promise.resolve({ ok: true, result: listBranchesOf(target.store) }),
-    // Forevector: the design memory, read, and rules agents suggest to it (`memory/agents.ts`).
+    // The design memory, read, and rules agents suggest to it (`memory/agents.ts`).
     get_design_memory: handleGetDesignMemory,
     suggest_design_rule: handleSuggestDesignRule,
-    // Forevector: who else is in the room, frames agents hold, and comments addressed to an agent
+    // Who else is in the room, frames agents hold, and comments addressed to an agent
     // (`src/app/forevector/teammates/commands.ts`).
     get_collaborators: handleGetCollaborators,
     claim_frames: handleClaimFrames,
     release_frames: handleReleaseFrames,
     get_mentions: handleGetMentions,
-    // Forevector: prompts from the room's shared agent session, and its answers (`room-agent/`).
+    // Prompts from the room's shared agent session, and its answers (`room-agent/`).
     get_room_messages: handleGetRoomMessages,
     reply_room_message: handleReplyRoomMessage,
     peek_room_messages: handlePeekRoomMessages,
-    // Forevector: script layers, read, written and run again (`src/app/forevector/script/agents.ts`).
+    // Script layers, read, written and run again (`src/app/forevector/script/agents.ts`).
     ...createScriptHandlers(),
-    // Forevector: skills for outside agents' prompts (`src/app/forevector/skills/agents.ts`).
+    // Skills for outside agents' prompts (`src/app/forevector/skills/agents.ts`).
     ...createSkillHandlers()
   }
 
@@ -129,7 +130,7 @@ export function createAutomationCommandHandlers(makeFigma: FigmaFactory, files?:
     signal?: AbortSignal
   ): Promise<unknown> {
     await prepareAutomationTarget(target, signal)
-    // Forevector: an agent acts with its owner's role in the room (`forevector/teammates/role.ts`).
+    // An agent acts with its owner's role in the room (`forevector/teammates/role.ts`).
     const refusal = roleRefusal(target.store, command, args)
     if (refusal) throw new Error(refusal)
     const handler = commandHandlers[command]
@@ -154,6 +155,12 @@ export function createAutomationCommandHandlers(makeFigma: FigmaFactory, files?:
       agentSessionOpened(args)
       return { ok: true, result: null }
     }
+    if (command === 'agent_session_alive') {
+      // A client's bridge beating (`sessionAlive`); one that stops has crashed or was killed.
+      const session = readAgentSession(isRecord(args) ? args.agent : undefined)
+      if (session) sessionAlive(session.session)
+      return { ok: true, result: null }
+    }
     if (command === 'agent_session_closed') {
       const session = isRecord(args) ? args.session : undefined
       if (typeof session === 'string') {
@@ -170,7 +177,7 @@ export function createAutomationCommandHandlers(makeFigma: FigmaFactory, files?:
     const rawArgs = isRecord(args) ? args : {}
     const session = sessionOf(rawArgs)
     if (command === 'open_document' || command === 'create_document') {
-      // Forevector: an agent's document opens behind the one the person is in (`app-handlers.ts`).
+      // An agent's document opens behind the one the person is in (`app-handlers.ts`).
       const open = agentTabOpening(rawArgs)
       const response =
         command === 'open_document'
@@ -185,7 +192,7 @@ export function createAutomationCommandHandlers(makeFigma: FigmaFactory, files?:
     const commandArgs = commandHandlers[command]
       ? stripAutomationTargetArgs(rawArgs)
       : omit(rawArgs, ['document_id'])
-    // Forevector: activate_document needs to know whether a page was named (`app-handlers.ts`).
+    // Activate_document needs to know whether a page was named (`app-handlers.ts`).
     if (command === 'activate_document' && rawArgs.page_id !== undefined) {
       commandArgs.page_id = rawArgs.page_id
     }
@@ -225,7 +232,7 @@ function resolveAgentTarget(store: EditorStore, args: UnknownRecord): Automation
     resolveAutomationTarget(chatStore ?? store, withSessionDocument(session, args)),
     args
   )
-  // Forevector: an agent on a task's branch reaches that branch's document only.
+  // An agent on a task's branch reaches that branch's document only.
   const offBranch = refuseOffBranch({ chatStore, session }, target.store)
   if (offBranch) throw new Error(offBranch)
   rememberSessionDocument(session, target)
@@ -233,7 +240,7 @@ function resolveAgentTarget(store: EditorStore, args: UnknownRecord): Automation
 }
 
 /**
- * Forevector: a call that names no page goes to the page its agent switched to there, rather than
+ * A call that names no page goes to the page its agent switched to there, rather than
  * the person's, which the agent never moves; until it switches, it works where the person looks.
  */
 function onAgentPage(target: AutomationTarget, args: UnknownRecord): AutomationTarget {

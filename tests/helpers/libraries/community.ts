@@ -1,9 +1,9 @@
 import type { Page } from '@playwright/test'
 
-import { cloudChecksum } from '@open-pencil/cloud/client'
-import { CLOUD_DISCOVERY_PATH, type CommunityLibrary } from '@open-pencil/cloud/contract'
-import { createLibraryRevision } from '@open-pencil/core/library'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { cloudChecksum } from '@onnich/cloud/client'
+import { CLOUD_DISCOVERY_PATH, type CommunityLibrary } from '@onnich/cloud/contract'
+import { createLibraryRevision } from '@onnich/core/library'
+import { SceneGraph } from '@onnich/scene-graph'
 
 import { encodeLibraryRevisionFile } from '@/app/libraries/catalog/file'
 import { OFFICIAL_CLOUD_URL } from '@/constants'
@@ -106,8 +106,8 @@ export async function serveCommunityLibrary(page: Page): Promise<{ unanswered: s
 /** The components the page's instances are of, by name, in the order the graph holds them. */
 export function instanceComponentNames(page: Page): Promise<string[]> {
   return page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     return [...store.graph.getAllNodes()].flatMap((node) => {
       if (node.type !== 'INSTANCE' || !node.componentId) return []
       return [store.graph.getNode(node.componentId)?.name ?? '']

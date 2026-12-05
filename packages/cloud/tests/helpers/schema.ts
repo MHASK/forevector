@@ -22,7 +22,7 @@ const HISTORY_TABLES = new Set([
 
 export type Named = { table: string; name: string; kind: string }
 
-/** The constraints and indexes of the tables OpenPencil’s migrations own. */
+/** The constraints and indexes of the tables Onnich’s migrations own. */
 export async function ownedNames<Database>(database: Kysely<Database>): Promise<Named[]> {
   const constraints = await sql<Named>`
     select conrelid::regclass::text as table, conname as name, contype::text as kind

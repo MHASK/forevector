@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import { effectScope } from 'vue'
 
-import { CloudPortalAPIError } from '@open-pencil/cloud/client'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { CloudPortalAPIError } from '@onnich/cloud/client'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { usePortalFailureMessages } from '@/app/cloud-portal/failure'
 

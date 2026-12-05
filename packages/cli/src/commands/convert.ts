@@ -3,10 +3,10 @@ import { basename, dirname, extname, join, relative, resolve, sep } from 'node:p
 
 import { defineCommand } from 'citty'
 
-import { encodeTomadoraFolder, isTomadoraFolderName } from '@open-pencil/core/io'
-import { layoutAuthoredNodes } from '@open-pencil/core/layout'
-import { writeFileAtomic } from '@open-pencil/core/node/fs'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import { encodeOnnichFolder, isOnnichFolderName } from '@onnich/core/io'
+import { layoutAuthoredNodes } from '@onnich/core/layout'
+import { writeFileAtomic } from '@onnich/core/node/fs'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import { requireFile } from '#cli/app/client'
 import { FONT_POLICIES, reportFontStatus } from '#cli/commands/export/font-policy'
@@ -42,27 +42,27 @@ function sameBytes(a: Uint8Array, b: Uint8Array): boolean {
 }
 
 /**
- * Forevector: why `output` cannot take a `.tomadora` folder, or null when it can: its name must
+ * Why `output` cannot take a `.tomadora` folder, or null when it can: its name must
  * end in `.tomadora`, and a folder that holds files but no `document.json` is not one, so it is
  * left as it is.
  */
-async function tomadoraOutputProblem(output: string): Promise<string | null> {
-  if (!isTomadoraFolderName(output)) return `A Tomadora folder's name ends in .tomadora: ${output}`
+async function onnichOutputProblem(output: string): Promise<string | null> {
+  if (!isOnnichFolderName(output)) return `A Onnich folder's name ends in .tomadora: ${output}`
   const existing = await listFolder(output)
   if (existing.length > 0 && !existing.includes('document.json')) {
-    return `${output} holds files but is not a Tomadora folder. Nothing was written.`
+    return `${output} holds files but is not a Onnich folder. Nothing was written.`
   }
   return null
 }
 
 /**
- * Forevector: writes `graph` as the `.tomadora` folder `output`: each file at its path (one that
+ * Writes `graph` as the `.tomadora` folder `output`: each file at its path (one that
  * holds the same bytes already is left alone), then removes the files and folders a previous
  * version wrote that this one does not. Hidden files, such as `.git` or `.DS_Store`, are kept.
  */
-async function writeTomadoraFolder(graph: SceneGraph, output: string): Promise<void> {
+async function writeOnnichFolder(graph: SceneGraph, output: string): Promise<void> {
   const existing = await listFolder(output)
-  const files = encodeTomadoraFolder(graph)
+  const files = encodeOnnichFolder(graph)
   const encoder = new TextEncoder()
   for (const file of files) {
     const path = join(output, ...file.path.split('/'))
@@ -97,13 +97,13 @@ export default defineCommand({
     output: {
       type: 'string',
       alias: 'o',
-      description: 'Output file path, or folder for tomadora (default: <name>.<format>)',
+      description: 'Output file path, or folder for onnich (default: <name>.<format>)',
       required: false
     },
     format: {
       type: 'string',
       alias: 'f',
-      description: 'Output format: fig or tomadora, a folder for git (default: fig)',
+      description: 'Output format: fig or onnich, a folder for git (default: fig)',
       default: 'fig'
     },
     'font-policy': {
@@ -128,7 +128,7 @@ export default defineCommand({
 
     const file = requireFile(args.file)
     const output = args.output ? resolve(args.output) : defaultOutput(file, format)
-    const problem = format === 'tomadora' ? await tomadoraOutputProblem(output) : null
+    const problem = format === 'tomadora' ? await onnichOutputProblem(output) : null
     if (problem) {
       printError(problem)
       process.exit(1)
@@ -146,8 +146,8 @@ export default defineCommand({
       )
     }
     if (format === 'fig') await writeFigDocument(graph, output)
-    // Forevector: a `.tomadora` folder is many files, which `writeDocument`'s one file is not.
-    else if (format === 'tomadora') await writeTomadoraFolder(graph, output)
+    // A `.tomadora` folder is many files, which `writeDocument`'s one file is not.
+    else if (format === 'tomadora') await writeOnnichFolder(graph, output)
     else await writeFile(output, (await io.writeDocument(format, graph)).data as Uint8Array)
     console.log(ok(`Converted ${file} → ${output}`))
   }

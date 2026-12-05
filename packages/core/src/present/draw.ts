@@ -1,4 +1,4 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import { documentSurfaceFor, presentDocumentSurface } from '#core/canvas/renderer/document-surface'
 import { withWorldViewport } from '#core/canvas/renderer/picture'
@@ -43,7 +43,7 @@ export function drawPresentation(r: SkiaRenderer, graph: SceneGraph, scene: Play
   const screen = r.surface.getCanvas()
   const documentSurface = documentSurfaceFor(r)
   const canvas = documentSurface?.getCanvas() ?? screen
-  // Forevector: a prototype's player sets the colour around its frames.
+  // A prototype's player sets the colour around its frames.
   const ground = scene.background
   canvas.clear(ground ? r.ck.Color4f(ground.r, ground.g, ground.b, ground.a) : r.ck.BLACK)
   const overlays = {
@@ -55,7 +55,7 @@ export function drawPresentation(r: SkiaRenderer, graph: SceneGraph, scene: Play
   for (const { id, frame, place: placed, size, shade } of scene.slides) {
     const slide = graph.getNode(id)
     if (!slide || frame.opacity <= 0) continue
-    // Forevector: a prototype's player places its frames itself and shows a device's screen.
+    // A prototype's player places its frames itself and shows a device's screen.
     const place = placed ?? placeSlide(slide.width, slide.height, r.viewportWidth, r.viewportHeight)
     const width = (size?.width ?? slide.width) * place.scale
     const height = (size?.height ?? slide.height) * place.scale
@@ -90,7 +90,7 @@ export function drawPresentation(r: SkiaRenderer, graph: SceneGraph, scene: Play
       canvas.drawRect(r.ck.XYWHRect(0, 0, width, height), paint)
       paint.delete()
     }
-    // Forevector: the colour an overlay opened over the frame washes it with.
+    // The colour an overlay opened over the frame washes it with.
     if (shade && shade.a > 0) {
       const paint = new r.ck.Paint()
       paint.setColor(r.ck.Color4f(shade.r, shade.g, shade.b, shade.a))

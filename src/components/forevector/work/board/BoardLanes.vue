@@ -2,8 +2,8 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import type { TaskCard } from '@/app/forevector/versions/board/card'
 import { fileLanes } from '@/app/forevector/versions/board/files'
@@ -20,7 +20,7 @@ import { useStageNames } from './stages'
 import type { BoardCard, BoardCards } from './useBoardCards'
 
 /**
- * Forevector: the Board's "By file" lens, the same cards in another arrangement (Aura's "one
+ * The Board's "By file" lens, the same cards in another arrangement (Aura's "one
  * store, many lenses"): the stages' names once over the lanes, then a lane per file, its name with
  * its preview on hover over its task cards in their stage columns, and tasks that point at no file
  * last. A card carried into another cell of its lane, or any lane, takes that cell's stage.

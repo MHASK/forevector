@@ -40,7 +40,7 @@ export async function boardSVG(request: BoardSVGRequest): Promise<string> {
   const [{ loadHTMLImporter }, { pageFetch }, { svgFormat }] = await Promise.all([
     import('@/app/document/io/importer'),
     import('@/app/document/io/url/fetch'),
-    import('@open-pencil/core/io')
+    import('@onnich/core/io')
   ])
   const importer = await loadHTMLImporter()
   const { html, mark } = markedSource(request.source, request.path)
@@ -59,7 +59,7 @@ export async function boardSVG(request: BoardSVGRequest): Promise<string> {
     // The whole artboard goes in one frame its size, which clips what it clips on the canvas.
     pageWindow: mark ? undefined : viewport
   })
-  const page = graph.getPages()[0]
+  const page = graph.getPages().at(0)
   if (!page) throw new Error('The artboard drew nothing')
   const target = mark
     ? [...graph.getAllNodes()].find((node) => node.name === mark)

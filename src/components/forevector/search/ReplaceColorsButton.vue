@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, shallowRef } from 'vue'
 
-import { resolveEditorProfile } from '@open-pencil/core'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { resolveEditorProfile } from '@onnich/core'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import IconButton from '@/components/ui/button/IconButton.vue'
@@ -10,7 +10,7 @@ import IconButton from '@/components/ui/button/IconButton.vue'
 import ColorReplaceDialog from './ColorReplaceDialog.vue'
 
 /**
- * Forevector: Selection colors' header button that opens Replace color on the selection, to give
+ * Selection colors' header button that opens Replace color on the selection, to give
  * a colour a variable or another colour beyond the selection too. A document open read-only has
  * none.
  */

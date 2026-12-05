@@ -1,9 +1,9 @@
 import { tryOnScopeDispose } from '@vueuse/core'
 
-import { getNodeEditCapability, type Editor } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { layerResizes } from '@open-pencil/scene-graph/generated'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import { getNodeEditCapability, type Editor } from '@onnich/core'
+import type { SceneNode } from '@onnich/scene-graph'
+import { layerResizes } from '@onnich/scene-graph/generated'
+import type { Rect } from '@onnich/scene-graph/primitives'
 
 import {
   applyResizedRect,
@@ -128,7 +128,7 @@ export function usePanelSize(editor: Editor) {
     interrupted = false
     const current = end()
     if (current.length === 0) return
-    // Forevector: the layers are laid out once, not around each and each layer it placed.
+    // The layers are laid out once, not around each and each layer it placed.
     editor.undo.runBatch('Resize', () =>
       editor.deferringLayout(() => {
         for (const edit of current) commitResizePreview(edit, editor)

@@ -5,9 +5,9 @@ import {
   isFigPagePending,
   parseFigFile,
   populateWholeFigDocument
-} from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
+} from '@onnich/core/io/formats/fig'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph } from '@onnich/scene-graph'
 
 import { hasPendingReaderPages } from '#core/kiwi/fig/session/document-state'
 

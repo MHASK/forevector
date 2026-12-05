@@ -4,9 +4,9 @@ import type {
   VectorRegion,
   VectorSegment,
   VectorVertex
-} from '@open-pencil/scene-graph'
-import { cloneVectorNetwork } from '@open-pencil/scene-graph/copy'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph'
+import { cloneVectorNetwork } from '@onnich/scene-graph/copy'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import { BLACK, PEN_CLOSE_MIN_POINTS } from '#core/constants'
 import { createVectorFromNetwork, type CreateShape } from '#core/editor/shapes/vector'

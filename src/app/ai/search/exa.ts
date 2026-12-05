@@ -1,12 +1,12 @@
 import * as v from 'valibot'
 
-import { searchResultSchema } from '@open-pencil/cloud/contract'
+import { searchResultSchema } from '@onnich/cloud/contract'
 import {
   WebSearchRefusedError,
   type StockPhotoKeyCheck,
   type WebSearchProvider,
   type WebSearchResult
-} from '@open-pencil/core/tools'
+} from '@onnich/core/tools'
 
 import { tauriFetch } from '@/app/tauri/http'
 
@@ -92,7 +92,7 @@ export async function checkExaKey(
 ): Promise<StockPhotoKeyCheck> {
   let response
   try {
-    response = await askExa(fetch, key, 'Tomadora', 1)
+    response = await askExa(fetch, key, 'Onnich', 1)
   } catch {
     return 'network'
   }

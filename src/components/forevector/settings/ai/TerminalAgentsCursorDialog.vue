@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { tv } from 'tailwind-variants'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import AppButton from '@/components/ui/button/AppButton.vue'
 import AppDialogCancel from '@/components/ui/dialog/AppDialogCancel.vue'
@@ -9,8 +9,8 @@ import AppFormDialog from '@/components/ui/dialog/AppFormDialog.vue'
 import theme from '@/theme/forevector/settings-agent-connect'
 
 /**
- * Forevector: what Cursor is asked to add before its install link opens: the server entry its
- * link carries. Cursor confirms it in its own window, and Tomadora writes no file for it.
+ * What Cursor is asked to add before its install link opens: the server entry its
+ * link carries. Cursor confirms it in its own window, and Onnich writes no file for it.
  */
 const {
   name,

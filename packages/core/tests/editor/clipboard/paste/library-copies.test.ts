@@ -1,12 +1,12 @@
 import { afterEach, beforeAll, expect, test } from 'bun:test'
 
-import { createEditor, type Editor } from '@open-pencil/core'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { sharedStyleLayers } from '@open-pencil/scene-graph/shared-styles'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { addLibraryFillStyle, solidFill } from '@open-pencil/test-support/library'
+import { createEditor, type Editor } from '@onnich/core'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { sharedStyleLayers } from '@onnich/scene-graph/shared-styles'
+import { expectDefined } from '@onnich/test-support/assert'
+import { addLibraryFillStyle, solidFill } from '@onnich/test-support/library'
 
 beforeAll(initCodec)
 

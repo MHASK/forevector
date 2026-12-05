@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: a project's Activity on its Home page, in the measured compact panel's type and
+ * A project's Activity on its Home page, in the measured compact panel's type and
  * greys (tokens in forevector/controls.css) laid out as Home's rows (`work/list.ts`):
  * - `list`: the days, 16 apart.
  * - `day`: a day's heading, a 32px row: 12px at weight 500 in gray-2, 16 in, over Home's hairline.

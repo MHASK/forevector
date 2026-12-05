@@ -1,5 +1,5 @@
 /**
- * Forevector: the clipboard format the Tomadora capture extension (`packages/chrome-capture`)
+ * The clipboard format the Onnich capture extension (`packages/chrome-capture`)
  * writes. A web page, or one element of it, as HTML whose elements carry their computed styles
  * inline, so it lays out as it showed without the page's stylesheets, and whose pictures keep
  * their full addresses. The marker comes first, then a `<meta name="tomadora-capture">` that says

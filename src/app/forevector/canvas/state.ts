@@ -5,8 +5,8 @@ import { computed, ref, shallowRef, triggerRef } from 'vue'
  * hovered, or being typed in. Artboards render as live HTML in frames the canvas owns, so the
  * selection holds the very elements on screen, and every edit writes the artboard's file back.
  */
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { errorMessage } from '@open-pencil/std/errors'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import { errorMessage } from '@onnich/std/errors'
 
 import { canWrite } from './files'
 import { layerChildren, projectFonts, textStyles, themeColors, type TextStyle } from './inspect'
@@ -107,7 +107,7 @@ export const pages = computed(() => {
   return project.value ? projectPages(project.value) : []
 })
 export const currentPage = computed(
-  () => pages.value.find((page) => page.id === pageId.value) ?? pages.value[0] ?? null
+  () => pages.value.find((page) => page.id === pageId.value) ?? pages.value.at(0) ?? null
 )
 
 /** The artboards on the current page, in the project's order. */
@@ -160,7 +160,7 @@ export function boardOf(element: Element): string | null {
 /** Where an element sits under its page's body: the index of each ancestor among its siblings. */
 export function pathOf(element: Element): number[] {
   const path: number[] = []
-  for (let at: Element | null = element; at?.parentElement; at = at.parentElement) {
+  for (let at = element; at.parentElement; at = at.parentElement) {
     if (at.localName === 'body') break
     path.unshift([...at.parentElement.children].indexOf(at))
   }
@@ -169,7 +169,7 @@ export function pathOf(element: Element): number[] {
 
 export function atPath(body: HTMLElement, path: number[]): HTMLElement | null {
   let at: Element | undefined = body
-  for (const index of path) at = at?.children[index]
+  for (const index of path) at = at?.children.item(index) ?? undefined
   return at instanceof (body.ownerDocument.defaultView ?? window).HTMLElement ? at : null
 }
 
@@ -406,13 +406,13 @@ export function selectRelative(direction: 'child' | 'parent' | 'next' | 'previou
   if (!board) return
   if (!element) {
     if (direction === 'child') {
-      const first = boardTop(board)[0]
+      const first = boardTop(board).at(0)
       if (first) select(board, first as HTMLElement)
     }
     return
   }
   if (direction === 'child') {
-    const first = layerChildren(element)[0]
+    const first = layerChildren(element).at(0)
     if (first) select(board, first as HTMLElement)
   } else if (direction === 'parent') {
     const parent = element.parentElement
@@ -420,8 +420,9 @@ export function selectRelative(direction: 'child' | 'parent' | 'next' | 'previou
   } else {
     const siblings = element.parentElement ? layerChildren(element.parentElement) : []
     const at = siblings.indexOf(element)
-    const next =
-      siblings[(at + (direction === 'next' ? 1 : -1) + siblings.length) % siblings.length]
+    const next = siblings.at(
+      (at + (direction === 'next' ? 1 : -1) + siblings.length) % siblings.length
+    )
     if (next) select(board, next as HTMLElement)
   }
 }
@@ -522,7 +523,7 @@ export function fitRect(rect: Rect, padding = FIT_PADDING, maxZoom = 1): void {
 }
 
 /** Each note's size as the canvas draws it, measured there, so its box fits its text. */
-export const noteSizes = shallowRef<Record<string, { w: number; h: number }>>({})
+export const noteSizes = shallowRef<Partial<Record<string, { w: number; h: number }>>>({})
 
 /** A note's box on the canvas, which its text sets: as measured, or a guess until it is drawn. */
 export const NOTE_TITLE_SIZE = 72

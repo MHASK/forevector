@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 
-import type { AccessPerson, AccessRole, TeamMembers } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { AccessPerson, AccessRole, TeamMembers } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import AccountAvatar from '@/components/presence/AccountAvatar.vue'
 import AppButton from '@/components/ui/button/AppButton.vue'
@@ -16,7 +16,7 @@ import AppSelect from '@/components/ui/select/AppSelect.vue'
 import { cloudTeams } from './ui'
 
 /**
- * Forevector: who holds a role in a team or a project, people and groups apart. Those who manage
+ * Who holds a role in a team or a project, people and groups apart. Those who manage
  * it add people and groups at a role, change roles, take them away, and answer requests to join.
  */
 const {

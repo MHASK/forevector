@@ -8,7 +8,7 @@ import { cloudShareTarget } from './document'
 export const cloudShareOpen = ref(false)
 
 /**
- * Forevector: the Share button the share popover hangs from, while one is shown; without one,
+ * The Share button the share popover hangs from, while one is shown; without one,
  * as on a phone, the popover sits at the window's top end.
  */
 export const cloudShareAnchor = shallowRef<HTMLElement | null>(null)

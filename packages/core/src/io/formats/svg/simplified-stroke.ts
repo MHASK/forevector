@@ -1,4 +1,4 @@
-import type { SceneNode, Stroke } from '@open-pencil/scene-graph'
+import type { SceneNode, Stroke } from '@onnich/scene-graph'
 
 import { svg, type SVGNode } from './node'
 import { boxOutlinePath, nodeOutlinePath, round } from './paths'
@@ -6,7 +6,7 @@ import { boxOutlinePath, nodeOutlinePath, round } from './paths'
 type Attrs = Record<string, string | number | undefined>
 
 /**
- * Forevector: the outline of a box or ellipse moved out by `shift` on every side (in when it is
+ * The outline of a box or ellipse moved out by `shift` on every side (in when it is
  * negative), corners following; null for any other shape, whose stroke keeps its clip.
  */
 function movedOutline(node: SceneNode, shift: number): string | null {
@@ -40,7 +40,7 @@ function movedOutline(node: SceneNode, shift: number): string | null {
 }
 
 /**
- * Forevector: Figma's "Simplify stroke": an inside or outside stroke on a box or ellipse as a
+ * Figma's "Simplify stroke": an inside or outside stroke on a box or ellipse as a
  * plain stroke centred on the outline moved in or out by half its weight, with no clip or mask, so
  * the SVG stays editable. Null where the shape or uneven side weights need the exact clip.
  */

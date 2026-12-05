@@ -7,8 +7,8 @@ import type { Client } from '@modelcontextprotocol/client'
 import type { StdioClientTransport } from '@modelcontextprotocol/client/stdio'
 import * as v from 'valibot'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined, getNodeOrThrow } from '@onnich/test-support/assert'
 
 import { startServer, type ServerHandle } from '#mcp/server'
 
@@ -17,7 +17,7 @@ import { connectMockBrowser, waitForBrowserRegistration, type MockBrowser } from
 const AUTH_TOKEN = 'test-stdio-token'
 const NO_DOCUMENT_AUTH_TOKEN = 'test-stdio-no-document-token'
 const isUnix = process.platform !== 'win32'
-const SOCKET_DIR = join(tmpdir(), `openpencil-test-stdio-${process.pid}`)
+const SOCKET_DIR = join(tmpdir(), `onnich-test-stdio-${process.pid}`)
 const SOCKET_PATH = isUnix ? join(SOCKET_DIR, 'mcp.sock') : null
 
 async function createStdioClient(socketPath: string, authToken: string | null) {
@@ -25,22 +25,22 @@ async function createStdioClient(socketPath: string, authToken: string | null) {
   const { StdioClientTransport } = await import('@modelcontextprotocol/client/stdio')
   const env: Record<string, string> = {}
   for (const [key, value] of Object.entries(process.env)) {
-    if (!key.startsWith('OPENPENCIL_MCP_') && value !== undefined) {
+    if (!key.startsWith('ONNICH_MCP_') && value !== undefined) {
       env[key] = value
     }
   }
-  if (process.env.OPENPENCIL_MCP_DISCOVERY_PATH) {
-    env.OPENPENCIL_MCP_DISCOVERY_PATH = process.env.OPENPENCIL_MCP_DISCOVERY_PATH
+  if (process.env.ONNICH_MCP_DISCOVERY_PATH) {
+    env.ONNICH_MCP_DISCOVERY_PATH = process.env.ONNICH_MCP_DISCOVERY_PATH
   }
   env.PATH = process.env.PATH ?? ''
-  // Only set OPENPENCIL_MCP_SOCKET when a socket path exists.
+  // Only set ONNICH_MCP_SOCKET when a socket path exists.
   // An empty string on Windows would break the stdio bridge's transport
   // discovery (it would try to connect to an empty socket path).
   if (socketPath) {
-    env.OPENPENCIL_MCP_SOCKET = socketPath
+    env.ONNICH_MCP_SOCKET = socketPath
   }
   if (authToken) {
-    env.OPENPENCIL_MCP_AUTH_TOKEN = authToken
+    env.ONNICH_MCP_AUTH_TOKEN = authToken
   }
   const transport = new StdioClientTransport({
     command: process.execPath,
@@ -72,7 +72,7 @@ async function createStdioClient(socketPath: string, authToken: string | null) {
         // Buffer stderr so the readiness marker is not missed if it
         // straddles a chunk boundary.
         stderrBuffer += chunk.toString()
-        if (stderrBuffer.includes('Connected to Tomadora')) {
+        if (stderrBuffer.includes('Connected to Onnich')) {
           clearTimeout(timer)
           resolve()
         }
@@ -348,9 +348,9 @@ describe('MCP stdio readiness without an open document', () => {
       const result = await client.callTool({ name: 'get_current_page', arguments: {} })
       expect(result.isError).toBe(true)
       const message = textContent(result.content)
-      expect(message).toContain('Tomadora app is not connected')
-      // Forevector: says no editor ever connected, rather than blaming open documents.
-      expect(message).toContain('No Tomadora editor has connected to this MCP server')
+      expect(message).toContain('Onnich app is not connected')
+      // Says no editor ever connected, rather than blaming open documents.
+      expect(message).toContain('No Onnich editor has connected to this MCP server')
     } finally {
       await client?.close().catch(() => undefined)
       await transport?.close().catch(() => undefined)

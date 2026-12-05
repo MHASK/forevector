@@ -1,9 +1,9 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 import { CHECKERBOARD_BACKGROUND } from '@/theme/paint/checkerboard'
 
 /**
- * Forevector: the picker's upright alpha and hue strips. Each is 15 wide with radius 3.75 and a
+ * The picker's upright alpha and hue strips. Each is 15 wide with radius 3.75 and a
  * 1px gray-5 ring; its thumb is a full-width 8px white pill with the thumb shadow, so the colour
  * stays readable on either side of it.
  */

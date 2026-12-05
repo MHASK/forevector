@@ -1,7 +1,7 @@
 import { floatingSurface } from '@/theme/overlay'
 
 /**
- * Forevector: the prototype player. The canvas fills the window; a device is a plain hairline
+ * The prototype player. The canvas fills the window; a device is a plain hairline
  * outline around its screen, no device picture: a phone's and a tablet's rounded bezel, a
  * desktop's thin frame on a stand. The bar is Aura's floating surface, 40px, centred 12 above the
  * bottom, holding the frame's name, where it is among the page's frames, and its buttons.

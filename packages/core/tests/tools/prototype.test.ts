@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import * as v from 'valibot'
 
-import { createDocumentGraph } from '@open-pencil/core'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
+import { createDocumentGraph } from '@onnich/core'
+import { FigmaAPI } from '@onnich/core/figma-api'
 
 import { getPrototype, setPrototype } from '#core/tools/prototype'
 

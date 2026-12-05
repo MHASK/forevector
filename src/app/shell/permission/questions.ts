@@ -5,7 +5,7 @@ import { onScopeDispose, shallowRef } from 'vue'
 
 import { type permissionOptionSchema, permissionQuestionSchema } from './schema'
 
-// Forevector: the questions' schema moved to `schema.ts`, which the chat's cards share.
+// The questions' schema moved to `schema.ts`, which the chat's cards share.
 const questionSchema = permissionQuestionSchema
 
 export type PermissionQuestion = v.InferOutput<typeof questionSchema>

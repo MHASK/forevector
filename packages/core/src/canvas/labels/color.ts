@@ -1,6 +1,6 @@
-import { compositeOver, readableForeground } from '@open-pencil/scene-graph/color'
-import { WHITE } from '@open-pencil/scene-graph/constants'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import { compositeOver, readableForeground } from '@onnich/scene-graph/color'
+import { WHITE } from '@onnich/scene-graph/constants'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 export function canvasLabelForeground(background: Color, canvasBackground: Color = WHITE): Color {
   return readableForeground(compositeOver(background, canvasBackground))

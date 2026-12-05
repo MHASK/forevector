@@ -1,5 +1,5 @@
-import type { RoomStatus } from '@open-pencil/collab'
-import type { MessagesOf } from '@open-pencil/vue/i18n'
+import type { RoomStatus } from '@onnich/collab'
+import type { MessagesOf } from '@onnich/vue/i18n'
 
 type CollaborationMessages = MessagesOf<'collaboration'>
 

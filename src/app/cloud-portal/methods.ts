@@ -1,5 +1,5 @@
-import { CLOUD_SOCIAL_PROVIDER_NAMES, isKnownSocialProvider } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { CLOUD_SOCIAL_PROVIDER_NAMES, isKnownSocialProvider } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 /**
  * Words for a way an account signs in: `credential` is its password, and a provider keeps its

@@ -1,7 +1,7 @@
 import { count } from '@nanostores/i18n'
 
 /**
- * Forevector: copy for the comments sidebar in Paper's words (spec `figma-comments-spec.md` §1.2):
+ * Copy for the comments sidebar in Paper's words (spec `figma-comments-spec.md` §1.2):
  * its two control rows (Search, the sort menu, the author and page selects, the Show resolved
  * toggle), a row's buttons and its replies line, the thread menu shared by a row and a card, the
  * empty states, comments' long relative times, and the resolve toast with its Undo.

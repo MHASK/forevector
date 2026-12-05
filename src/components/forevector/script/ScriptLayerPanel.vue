@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { computed, defineAsyncComponent, ref, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { personAuthor } from '@/app/forevector/memory/author'
@@ -123,7 +123,7 @@ function detach() {
 </script>
 
 <template>
-  <!-- Forevector: a script layer in the Code panel (`src/app/forevector/script`): its script,
+  <!-- A script layer in the Code panel (`src/app/forevector/script`): its script,
   the values it reads, and Run again, under Aura's details foot. -->
   <div data-test-id="script-layer-panel" class="flex min-h-0 flex-1 flex-col">
     <p class="shrink-0 px-3 pb-2 text-3xs leading-snug text-muted">{{ code.scriptHint }}</p>

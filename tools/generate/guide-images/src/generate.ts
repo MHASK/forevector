@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { chromium, selectors, type Browser } from '@playwright/test'
 import sharp from 'sharp'
 
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools/workspace'
+import { resolveWorkspaceRoot } from '@onnich/package-artifacts-tools/workspace'
 
 import { openApp, type Keyboard, type Theme } from './app.ts'
 import { CLOUD_ORIGIN, prepareCloud, type CloudSession } from './cloud.ts'

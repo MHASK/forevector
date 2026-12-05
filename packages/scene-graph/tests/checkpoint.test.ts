@@ -1,10 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import {
-  captureGraphCheckpoint,
-  captureTouchedCheckpoint
-} from '@open-pencil/scene-graph/checkpoint'
+import { SceneGraph } from '@onnich/scene-graph'
+import { captureGraphCheckpoint, captureTouchedCheckpoint } from '@onnich/scene-graph/checkpoint'
 
 function pageId(graph: SceneGraph): string {
   return graph.getPages()[0].id

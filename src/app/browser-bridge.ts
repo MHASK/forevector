@@ -1,6 +1,6 @@
 import type { ChatTransport, UIMessage } from 'ai'
 
-import type { RoomStatus } from '@open-pencil/collab'
+import type { RoomStatus } from '@onnich/collab'
 
 import type { CollabReturn } from '@/app/collab/context'
 import type { EditorStore } from '@/app/editor/session/create'
@@ -9,7 +9,7 @@ import type { NavigationBenchmarkHooks } from '@/app/performance/navigation/hook
 import { appRuntimeConfig } from '@/app/runtime/config'
 import { IS_BROWSER } from '@/constants'
 
-export interface OpenPencilTestHooks {
+export interface OnnichTestHooks {
   writeCount?: () => number
   mockHandle?: FileSystemFileHandle
   savedOpen?: Window['open']
@@ -30,28 +30,27 @@ export interface OpenPencilTestHooks {
   automation?: (command: string, args: unknown) => Promise<unknown>
 }
 
-export interface OpenPencilWindowAPI {
+export interface OnnichWindowAPI {
   getStore?: () => EditorStore
   setChatTransport?: (factory: () => ChatTransport<UIMessage>) => void
   openFile?: (path: string) => Promise<void>
-  test?: OpenPencilTestHooks
+  test?: OnnichTestHooks
 }
 
 let activeStore: EditorStore | null = null
 
-function windowAPI(): OpenPencilWindowAPI {
-  // Forevector: `window.tomadora` is the same object under the product's name; `window.openPencil`
-  // stays for the scripts and tests that already read it.
-  window.openPencil ??= window.tomadora ?? {}
-  window.tomadora ??= window.openPencil
-  window.openPencil.getStore ??= () => {
-    if (!activeStore) throw new Error('Tomadora store not initialized')
+function windowAPI(): OnnichWindowAPI {
+  window.onnich ??= {}
+  // The names the scripting object had before answer to it as well.
+  window.tomadora ??= window.onnich
+  window.onnich.getStore ??= () => {
+    if (!activeStore) throw new Error('Onnich store not initialized')
     return activeStore
   }
-  return window.openPencil
+  return window.onnich
 }
 
-export function setOpenPencilStore(store: EditorStore) {
+export function setOnnichStore(store: EditorStore) {
   activeStore = store
   if (!IS_BROWSER) return
   const api = windowAPI()
@@ -92,7 +91,7 @@ export function exposeAutomationRequests(
   const testHooks = (windowAPI().test ??= {})
   testHooks.automation = async (command, args) => {
     const store = windowAPI().getStore?.()
-    if (!store) throw new Error('Tomadora store not initialized')
+    if (!store) throw new Error('Onnich store not initialized')
     return handleRequest(store, command, args)
   }
 }
@@ -103,6 +102,6 @@ export function exposeChatTransportOverride(
   windowAPI().setChatTransport = setChatTransport
 }
 
-export function setOpenPencilOpenFileHandler(openFile: (path: string) => Promise<void>) {
+export function setOnnichOpenFileHandler(openFile: (path: string) => Promise<void>) {
   windowAPI().openFile = openFile
 }

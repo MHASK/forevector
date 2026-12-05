@@ -1,7 +1,7 @@
 /**
- * Forevector: lines the confirmation before closing a tab or quitting adds about a document, as
+ * Lines the confirmation before closing a tab or quitting adds about a document, as
  * where its saved work went: on a branch, the file on disk changes only when it is merged
- * (`versions/app/index.ts`). The confirmation is upstream's and asks as it did: nothing here
+ * (`versions/app/index.ts`). They only add to the app's confirmation: nothing here
  * brings up a new one.
  */
 type CloseNote = (document: object) => string | null

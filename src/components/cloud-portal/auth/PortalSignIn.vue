@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { CLOUD_SOCIAL_PROVIDER_NAMES, type CloudLegalDiscovery } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { CLOUD_SOCIAL_PROVIDER_NAMES, type CloudLegalDiscovery } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { portalForm } from '@/components/cloud-portal/ui'
 import CloudAccountForm from '@/components/cloud/account/CloudAccountForm.vue'
@@ -17,7 +17,7 @@ import PortalLegalNote from './PortalLegalNote.vue'
  * Signing in to or joining a Cloud server with what it offers: social accounts, email and
  * password, or both. Servers that review new people say so before anyone signs up.
  *
- * Forevector: Figma's full-page form (its Create team page, research/figma-overlays.md): the
+ * Figma's full-page form (its Create team page, research/figma-overlays.md): the
  * title names this server, as the editor's connect dialog does, over 32px fields and 32px
  * buttons; a problem reads as a line in the danger text colour rather than a callout.
  */

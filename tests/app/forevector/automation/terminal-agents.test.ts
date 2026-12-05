@@ -1,27 +1,30 @@
 import { describe, expect, test } from 'bun:test'
 
 import {
+  claudeCodeRemoveCommand,
   CODEX_APPROVE_FLAG,
   launcherPort,
   shellWord,
   terminalAgentSetup
 } from '@/app/forevector/automation/terminal-agents'
 
-const APP = '/Applications/Tomadora.app/Contents/MacOS/Tomadora'
+const APP = '/Applications/Onnich.app/Contents/MacOS/Onnich'
 
 describe('terminal agent setup', () => {
   test('adds the app’s own launcher, for every project in Claude Code, with no token', () => {
     const setup = terminalAgentSetup(APP, null)
 
-    expect(setup.claudeCode).toBe(`claude mcp add --scope user tomadora -- ${APP} mcp`)
-    expect(setup.codex).toBe(`codex mcp add tomadora -- ${APP} mcp`)
-    expect(setup.codexApprove).toBe(
-      `-c 'mcp_servers.tomadora.default_tools_approval_mode="approve"'`
-    )
+    expect(setup.claudeCode).toBe(`claude mcp add --scope user onnich -- ${APP} mcp`)
+    expect(setup.codex).toBe(`codex mcp add onnich -- ${APP} mcp`)
+    expect(setup.codexApprove).toBe(`-c 'mcp_servers.onnich.default_tools_approval_mode="approve"'`)
     expect(JSON.parse(setup.json)).toEqual({
-      mcpServers: { tomadora: { command: APP, args: ['mcp'] } }
+      mcpServers: { onnich: { command: APP, args: ['mcp'] } }
     })
     expect(Object.values(setup).join('\n')).not.toMatch(/token|bearer/i)
+  })
+
+  test('removes an entry under an older name from every project in Claude Code', () => {
+    expect(claudeCodeRemoveCommand('tomadora')).toBe('claude mcp remove --scope user tomadora')
   })
 
   test('names the port only when Settings moved the server off the default', () => {
@@ -30,28 +33,28 @@ describe('terminal agent setup', () => {
 
     const setup = terminalAgentSetup(APP, 7640)
     expect(setup.claudeCode).toEndWith(`${APP} mcp --port 7640`)
-    expect(JSON.parse(setup.json).mcpServers.tomadora.args).toEqual(['mcp', '--port', '7640'])
+    expect(JSON.parse(setup.json).mcpServers.onnich.args).toEqual(['mcp', '--port', '7640'])
     expect(setup.json).toContain('"args": ["mcp", "--port", "7640"]')
   })
 
   test('quotes a path a shell would split, and leaves a plain one as it is', () => {
     expect(shellWord(APP)).toBe(APP)
-    expect(shellWord('C:\\Program Files\\Tomadora\\Tomadora.exe')).toBe(
-      `'C:\\Program Files\\Tomadora\\Tomadora.exe'`
+    expect(shellWord('C:\\Program Files\\Onnich\\Onnich.exe')).toBe(
+      `'C:\\Program Files\\Onnich\\Onnich.exe'`
     )
-    expect(shellWord("/Users/o'neil/Tomadora")).toBe(`'/Users/o'\\''neil/Tomadora'`)
+    expect(shellWord("/Users/o'neil/Onnich")).toBe(`'/Users/o'\\''neil/Onnich'`)
 
-    const setup = terminalAgentSetup('/Users/me/My Apps/Tomadora.app/Contents/MacOS/Tomadora', null)
+    const setup = terminalAgentSetup('/Users/me/My Apps/Onnich.app/Contents/MacOS/Onnich', null)
     expect(setup.codex).toBe(
-      `codex mcp add tomadora -- '/Users/me/My Apps/Tomadora.app/Contents/MacOS/Tomadora' mcp`
+      `codex mcp add onnich -- '/Users/me/My Apps/Onnich.app/Contents/MacOS/Onnich' mcp`
     )
     // A client given JSON starts the program itself, so the path stays unquoted there.
-    expect(JSON.parse(setup.json).mcpServers.tomadora.command).toBe(
-      '/Users/me/My Apps/Tomadora.app/Contents/MacOS/Tomadora'
+    expect(JSON.parse(setup.json).mcpServers.onnich.command).toBe(
+      '/Users/me/My Apps/Onnich.app/Contents/MacOS/Onnich'
     )
   })
 
   test('approves the server’s tools for one Codex run by the name it is added under', () => {
-    expect(CODEX_APPROVE_FLAG).toContain('mcp_servers.tomadora.')
+    expect(CODEX_APPROVE_FLAG).toContain('mcp_servers.onnich.')
   })
 })

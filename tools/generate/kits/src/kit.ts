@@ -1,7 +1,7 @@
 import type { ComponentType, ReactNode } from 'react'
 
-import type { ReadHTMLMode } from '@open-pencil/core/io/formats/html/import'
-import type { Size } from '@open-pencil/scene-graph/primitives'
+import type { ReadHTMLMode } from '@onnich/core/io/formats/html/import'
+import type { Size } from '@onnich/scene-graph/primitives'
 
 /** An interaction state a variant is drawn in, as the behaviour's states name them. */
 export type KitState = 'Default' | 'Hover' | 'Pressed' | 'Focus' | 'Disabled'

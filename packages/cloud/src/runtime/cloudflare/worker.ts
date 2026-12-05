@@ -84,7 +84,7 @@ function cloudServices(
     from: config.emailFrom ?? '',
     replyTo: config.emailReplyTo,
     transport,
-    // Forevector: its emails name and link to this server.
+    // Its emails name and link to this server.
     publicURL: config.publicURL
   })
   // Mail is sent once the request is done rather than by a polling worker, so sign-in links
@@ -160,7 +160,7 @@ async function runScheduled(
 }
 
 /**
- * OpenPencil Cloud on Cloudflare Workers, configured by a deployment TOML. The Worker serves the
+ * Onnich Cloud on Cloudflare Workers, configured by a deployment TOML. The Worker serves the
  * API, the editor, and the portal per request, a Durable Object per document runs its collaboration rooms, and a
  * Cron Trigger runs cleanup and retries email.
  */

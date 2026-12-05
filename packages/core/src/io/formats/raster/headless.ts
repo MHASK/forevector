@@ -1,6 +1,6 @@
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import type { ColorProfile, SceneGraph } from '@open-pencil/scene-graph'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
+import type { CanvasKit } from '@onnich/canvaskit'
+import type { ColorProfile, SceneGraph } from '@onnich/scene-graph'
+import type { VisualBounds } from '@onnich/scene-graph/geometry'
 
 import type { SkiaRenderer } from '#core/canvas'
 import { createOffscreenRenderer } from '#core/canvas/renderer/offscreen'
@@ -74,7 +74,7 @@ export async function headlessRenderNodes(
     useAbsoluteBounds?: boolean
     colorSpace?: ColorProfile
     time?: number
-    /** Forevector: the area drawn, such as a slice's, in place of what the layers cover. */
+    /** The area drawn, such as a slice's, in place of what the layers cover. */
     bounds?: VisualBounds
   } = {}
 ): Promise<Uint8Array<ArrayBuffer> | null> {

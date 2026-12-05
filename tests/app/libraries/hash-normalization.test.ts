@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { createLibraryRevision, discoverPublishableLibraryChanges } from '@open-pencil/core/library'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { createLibraryRevision, discoverPublishableLibraryChanges } from '@onnich/core/library'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph } from '@onnich/scene-graph'
 
 function source() {
   const graph = new SceneGraph()

@@ -2,10 +2,10 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { ConstraintType } from '@open-pencil/scene-graph'
-import { MIXED } from '@open-pencil/vue/controls/node-props'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { ConstraintsControlRoot } from '@open-pencil/vue/primitives/ConstraintsControl'
+import type { ConstraintType } from '@onnich/scene-graph'
+import { MIXED } from '@onnich/vue/controls/node-props'
+import { useMessages } from '@onnich/vue/i18n'
+import { ConstraintsControlRoot } from '@onnich/vue/primitives/ConstraintsControl'
 
 import ConstraintsPinControl from '@/components/properties/constraints/ConstraintsPinControl.vue'
 import PanelSection from '@/components/ui/panel/PanelSection.vue'
@@ -42,7 +42,7 @@ function optionsWithMixed(
 <template>
   <ConstraintsControlRoot v-slot="{ active, horizontal, vertical, actions }">
     <PanelSection v-if="active" :label="panels.constraints" data-property="constraints">
-      <!-- Forevector: the measured block, the two selects stacked 8 apart in the wide column, each
+      <!-- The measured block, the two selects stacked 8 apart in the wide column, each
       with its line glyph, and the 80 x 56 pad beside them. -->
       <div :class="styles.root()">
         <div :class="styles.selects()">

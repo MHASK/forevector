@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor, type VideoReader } from '@open-pencil/core'
-import { computeImageHash } from '@open-pencil/scene-graph/images'
+import { createEditor, type VideoReader } from '@onnich/core'
+import { computeImageHash } from '@onnich/scene-graph/images'
 
 function svgFile(name = 'mark.svg', width = 40, height = 20) {
   return new File(
@@ -64,7 +64,7 @@ describe('dropped file placement', () => {
   })
 })
 
-// Forevector: video clips become rectangles with a video fill, as Figma places them.
+// Video clips become rectangles with a video fill, as Figma places them.
 describe('placing video clips', () => {
   const clip = new Uint8Array([0, 0, 0, 0x18, 0x66, 0x74, 0x79, 0x70])
   const poster = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])

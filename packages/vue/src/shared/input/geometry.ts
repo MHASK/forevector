@@ -1,9 +1,5 @@
-import { canvasRootId, resolveEditorProfile, type Editor } from '@open-pencil/core'
-import {
-  HANDLE_HIT_RADIUS,
-  LAYER_HIT_PAD,
-  ROTATION_HANDLE_DISTANCE
-} from '@open-pencil/core/constants'
+import { canvasRootId, resolveEditorProfile, type Editor } from '@onnich/core'
+import { HANDLE_HIT_RADIUS, LAYER_HIT_PAD, ROTATION_HANDLE_DISTANCE } from '@onnich/core/constants'
 import {
   createSceneGeometry,
   isLineLike,
@@ -17,10 +13,10 @@ import {
   type RotationPreview,
   type TransformZone,
   worldRectToScreen
-} from '@open-pencil/core/geometry'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { svgDataURL } from '@open-pencil/scene-graph/images'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/core/geometry'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { svgDataURL } from '@onnich/scene-graph/images'
+import type { Rect, Vector } from '@onnich/scene-graph/primitives'
 
 import moveCursorSVG from '#vue/shared/assets/cursors/move.svg?raw'
 import resizeCursorSVG from '#vue/shared/assets/cursors/resize.svg?raw'

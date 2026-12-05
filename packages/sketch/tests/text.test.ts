@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { SketchLayerOf } from '@open-pencil/sketch'
+import type { SketchLayerOf } from '@onnich/sketch'
 import {
   color,
   fill,
@@ -9,7 +9,7 @@ import {
   style,
   swatch,
   text
-} from '@open-pencil/test-support/sketch/archive'
+} from '@onnich/test-support/sketch/archive'
 
 import { readLayers } from './helpers/read'
 

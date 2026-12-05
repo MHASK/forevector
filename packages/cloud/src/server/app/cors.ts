@@ -1,7 +1,7 @@
 import {
   CLOUD_BILLING_TOKEN_PATH,
   CLOUD_DISCOVERY_PATH,
-  LEGACY_CLOUD_DISCOVERY_PATH
+  ROOM_PROTOCOL_HEADER
 } from '#cloud/contract'
 import type { MiddlewareHandler } from 'hono'
 import { cors } from 'hono/cors'
@@ -9,9 +9,9 @@ import { cors } from 'hono/cors'
 /** The community gallery's addresses, which anyone may read from any page. */
 const COMMUNITY_API_PATH = '/api/community'
 
-/** Forevector: the server's discovery, at its address and at upstream's from before the rename. */
+/** The server's discovery. */
 function isDiscovery(path: string): boolean {
-  return path === CLOUD_DISCOVERY_PATH || path === LEGACY_CLOUD_DISCOVERY_PATH
+  return path === CLOUD_DISCOVERY_PATH
 }
 
 /**
@@ -37,7 +37,8 @@ export function createCloudCORS(
   const trusted = cors({
     origin: (origin) => (allowedOrigins.has(origin) ? origin : null),
     allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowHeaders: ['Content-Type', 'Authorization'],
+    // Editors name the room protocol they open team files' rooms with.
+    allowHeaders: ['Content-Type', 'Authorization', ROOM_PROTOCOL_HEADER],
     credentials: true,
     maxAge: 600
   })
@@ -49,7 +50,7 @@ export function createCloudCORS(
     maxAge: 600
   })
   return (context, next) => {
-    // Forevector: discovery is public and carries no account, so it answers every page alike:
+    // Discovery is public and carries no account, so it answers every page alike:
     // `*` and never credentials, whether the page is one the server trusts, any other, or none.
     // One answer for all also stays right in any cache between the server and the page.
     if (isDiscovery(context.req.path)) return openRead(context, next)

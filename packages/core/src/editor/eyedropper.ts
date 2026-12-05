@@ -1,11 +1,11 @@
 import { isEqual } from 'es-toolkit'
 
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import type { Fill, SceneGraph, SceneNode, Stroke } from '@open-pencil/scene-graph'
-import { toExtendedSRGB } from '@open-pencil/scene-graph/color'
-import { newStrokeGeometry } from '@open-pencil/scene-graph/node-defaults'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import type { UndoManager } from '@open-pencil/scene-graph/undo'
+import type { CanvasKit } from '@onnich/canvaskit'
+import type { Fill, SceneGraph, SceneNode, Stroke } from '@onnich/scene-graph'
+import { toExtendedSRGB } from '@onnich/scene-graph/color'
+import { newStrokeGeometry } from '@onnich/scene-graph/node-defaults'
+import type { Color } from '@onnich/scene-graph/primitives'
+import type { UndoManager } from '@onnich/scene-graph/undo'
 
 import { documentImageInfo } from '#core/canvas/renderer/colors'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

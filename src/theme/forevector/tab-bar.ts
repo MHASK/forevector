@@ -1,4 +1,4 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
  * A button on the strip (+, the scroll chevron, a tab's close): 24 square, radius 5, the glyph in
@@ -10,7 +10,7 @@ const stripButton = [
 ]
 
 /**
- * Forevector: the desktop window's tab strip as Figma's desktop app draws it (measured in the
+ * The desktop window's tab strip as Figma's desktop app draws it (measured in the
  * scratchpad's plans/desktop-tabs-spec.md; tokens in forevector/tab-bar.css): a flat 38 strip on
  * the window's grey with a 1px foot line, and every part ended by a full-height separator. The
  * macOS window buttons get 80 of their own; Home is its house alone, 40 wide; each file tab is its

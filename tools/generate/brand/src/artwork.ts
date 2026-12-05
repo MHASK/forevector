@@ -14,60 +14,79 @@ export async function loadArtwork(root: string) {
   return { adapter, main, micro }
 }
 
+/**
+ * The masters draw in `currentColor`, which an image has none of, so every file made
+ * from them names its color: ink on light interfaces, paper on dark ones, flat for monochrome.
+ */
 export function recolor(
   source: string,
   adapter: ImageAdapter,
-  mode: 'dark' | 'mono' | 'mono-dark'
+  mode: 'light' | 'dark' | 'mono' | 'mono-dark'
 ) {
-  const svg = stringToSVG(source, adapter)
-  if (mode === 'dark') {
-    for (const [part, color] of Object.entries(brand.darkPalette)) {
-      for (const path of svg.find(`[data-part="${part}"]`)) path.fill(color)
-    }
-    for (const grid of svg.find('[data-detail="grid"]')) grid.opacity(brand.darkGridOpacity)
-  } else {
-    for (const detail of svg.find('[data-detail]')) detail.remove()
-    for (const path of svg.find('[data-part]')) {
-      path.fill(mode === 'mono' ? brand.darkBackground : brand.monoLight)
-    }
+  const colors = {
+    light: brand.foreground,
+    dark: brand.paper,
+    mono: brand.darkBackground,
+    'mono-dark': brand.monoLight
   }
-  return svg.svg()
+  return stringToSVG(source, adapter).attr('fill', colors[mode]).svg()
+}
+
+/** The macOS-like squircle, a superellipse (n = 5) drawn with line segments, in a `size` box. */
+export function squircle(size: number, x = 0, y = 0): string {
+  const steps = 360
+  const half = size / 2
+  const at = (value: number) => Number(value.toFixed(1))
+  const points = Array.from({ length: steps }, (_, step) => {
+    const angle = (2 * Math.PI * step) / steps
+    const cos = Math.cos(angle)
+    const sin = Math.sin(angle)
+    const px = x + half + half * Math.sign(cos) * Math.abs(cos) ** (2 / brand.squircleExponent)
+    const py = y + half + half * Math.sign(sin) * Math.abs(sin) ** (2 / brand.squircleExponent)
+    return `${at(px)} ${at(py)}`
+  })
+  return `M${points.join(' L')} Z`
 }
 
 /**
- * Forevector: the mark is a whole badge (cream squircle, dino rising from its bottom edge), so the
- * app icon is the badge itself. The tile fills the image; the desktop icon keeps the macOS grid's
- * margin and shadow; touch and maskable icons are opaque squares the platform crops, with the
- * badge standing on the bottom edge so the dino's neck runs off the image, not into the cream.
+ * The app icon is the mark in ink on a sand tile. `web` and `maskable` are opaque
+ * squares the platform crops (Apple Touch, Android); `tile` is the squircle filling the image,
+ * transparent outside it; `desktop` puts the squircle on the macOS grid with a soft shadow. The
+ * pill carries the mark's weight on its left, so on a tile the mark sits a little right of center.
  */
 export function appArtwork(
   source: string,
   adapter: ImageAdapter,
-  kind: 'web' | 'maskable' | 'tile' | 'desktop'
+  kind: 'web' | 'maskable' | 'tile' | 'desktop',
+  options: { micro?: boolean } = {}
 ) {
   const svg = adapter.createSvg().size(1024, 1024).viewbox(0, 0, 1024, 1024)
-  const mark = stringToSVG(source, adapter)
+  const inset = kind === 'desktop' ? brand.tileInset : 0
+  const body = 1024 - inset * 2
   if (kind === 'web' || kind === 'maskable') {
     svg.rect(1024, 1024).fill(brand.background)
-    const scale = kind === 'maskable' ? brand.maskableScale : 1
-    svg.add(
-      mark.size(1024 * scale, 1024 * scale).move((1024 * (1 - scale)) / 2, 1024 * (1 - scale))
-    )
-  } else if (kind === 'desktop') {
-    const inset = brand.tileInset
-    const body = 1024 - inset * 2
-    const outline = String(mark.findOne('[data-part="body"]')?.attr('d'))
-    const { offsetY, blur, opacity } = brand.shadow
-    svg.svg(
-      `<defs><filter id="tomadora-shadow" x="-10%" y="-10%" width="120%" height="120%">` +
-        `<feGaussianBlur stdDeviation="${blur}"/></filter></defs>` +
-        `<path d="${outline}" fill="#000" opacity="${opacity}" filter="url(#tomadora-shadow)" ` +
-        `transform="translate(${inset} ${inset + offsetY}) scale(${body / 1024})"/>`
-    )
-    svg.add(mark.size(body, body).move(inset, inset))
   } else {
-    svg.add(mark.size(1024, 1024).move(0, 0))
+    if (kind === 'desktop') {
+      const { offsetY, blur, opacity } = brand.shadow
+      svg.svg(
+        `<defs><filter id="onnich-shadow" x="-10%" y="-10%" width="120%" height="120%">` +
+          `<feGaussianBlur stdDeviation="${blur}"/></filter></defs>` +
+          `<path d="${squircle(body, inset, inset + offsetY)}" fill="#000" opacity="${opacity}" ` +
+          `filter="url(#onnich-shadow)"/>`
+      )
+    }
+    svg
+      .path(squircle(body, inset, inset))
+      .fill(brand.background)
+      .attr('data-part', 'body')
   }
+  const share =
+    (options.micro ? brand.microGlyph : brand.glyph) *
+    (kind === 'maskable' ? brand.maskableScale : 1)
+  const size = body * share
+  const shift = options.micro ? 0 : size * brand.opticalShift
+  const mark = stringToSVG(source, adapter).attr('fill', brand.foreground)
+  svg.add(mark.size(size, size).move(inset + (body - size) / 2 + shift, inset + (body - size) / 2))
   return svg.svg()
 }
 
@@ -75,48 +94,33 @@ const BIMI_SIZE = 256
 
 /**
  * The mark for BIMI, the logo mail apps show beside the domain's messages: SVG Tiny Portable/Secure,
- * which has no patterns, clipping, references, or arcs, on the ivory tile, and sized to stay
- * inside the circle most apps crop it to. The grid is left out, as in the monochrome mark, and an
- * arc becomes the circle it draws.
+ * which has no nested images, clipping, references, or arcs, so the mark's own shapes are copied
+ * onto the sand square at the tile's proportions, well inside the circle most apps crop it to.
  */
 export function bimiArtwork(source: string, adapter: ImageAdapter): string {
   const mark = stringToSVG(source, adapter)
-  const [x = 0, y = 0, width = 0, height = 0] = String(mark.attr('viewBox'))
-    .split(/\s+/)
-    .map(Number)
-  const center = { x: x + width / 2, y: y + height / 2 }
-  // Forevector: the white shapes are details over the disc, and the logo needs them.
-  const parts = mark.find('[data-part], [data-detail="glyph"]')
-  // The farthest any part reaches from the mark's center, which the crop circle must still hold.
-  let reach = 0
-  for (const part of parts) {
-    const box = part.bbox()
-    for (const px of [box.x, box.x2]) {
-      for (const py of [box.y, box.y2]) {
-        reach = Math.max(reach, Math.hypot(px - center.x, py - center.y))
-      }
-    }
-  }
-  const scale = ((BIMI_SIZE / 2) * brand.bimiReach) / reach
-  const shapes = parts.map((part) => {
-    const fill = String(part.attr('fill'))
-    const d = String(part.attr('d'))
-    if (/[Aa]/.test(d)) {
-      const box = part.bbox()
-      return `<circle cx="${box.cx}" cy="${box.cy}" r="${box.width / 2}" fill="${fill}"/>`
-    }
-    const rule = part.attr('fill-rule') ? ` fill-rule="${String(part.attr('fill-rule'))}"` : ''
-    return `<path d="${d}" fill="${fill}"${rule}/>`
-  })
-  const half = BIMI_SIZE / 2
+  const [, , width = 48] = String(mark.attr('viewBox')).split(/\s+/).map(Number)
+  const size = BIMI_SIZE * brand.glyph
+  const scale = size / width
+  const offset = (BIMI_SIZE - size) / 2
+  const shapes = mark.children().map((child) => child.svg())
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny-ps" viewBox="0 0 ${BIMI_SIZE} ${BIMI_SIZE}">`,
-    '<title>Tomadora</title>',
-    `<rect width="${BIMI_SIZE}" height="${BIMI_SIZE}" fill="${brand.accent}"/>`,
-    `<g transform="translate(${half} ${half}) scale(${scale.toFixed(4)}) translate(${-center.x} ${-center.y})">`,
+    '<title>Onnich</title>',
+    `<rect width="${BIMI_SIZE}" height="${BIMI_SIZE}" fill="${brand.background}"/>`,
+    `<g fill="${brand.foreground}" transform="translate(${offset + size * brand.opticalShift} ${offset}) scale(${scale.toFixed(4)})">`,
     ...shapes,
     '</g>',
     '</svg>',
     ''
   ].join('\n')
+}
+
+/** The plain mark, white on nothing at 512px and sized as on the maskable tile, for themed icons. */
+export function monochromeArtwork(source: string, adapter: ImageAdapter): string {
+  const svg = adapter.createSvg().size(512, 512).viewbox(0, 0, 512, 512)
+  const size = 512 * brand.glyph * brand.maskableScale
+  const mark = stringToSVG(source, adapter).attr('fill', brand.monoLight)
+  svg.add(mark.size(size, size).move((512 - size) / 2, (512 - size) / 2))
+  return svg.svg()
 }

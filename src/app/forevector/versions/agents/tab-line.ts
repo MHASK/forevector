@@ -1,5 +1,5 @@
 /**
- * Forevector: the line a tab is on, main or a branch, as every automation result names it
+ * The line a tab is on, main or a branch, as every automation result names it
  * (`branch-target.ts`). The automation bridge reads it through here: the branches it asks about
  * reach the tabs, which reach the bridge again, so the reader is handed in where the bridge's
  * handlers are made rather than imported.

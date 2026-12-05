@@ -1,5 +1,5 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { defaultVariant } from '@open-pencil/scene-graph/components'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { defaultVariant } from '@onnich/scene-graph/components'
 
 import { isLibraryComponentAsset } from './asset-keys'
 import type { LibraryAssetDescriptor } from './types'

@@ -1,13 +1,13 @@
 /**
- * Forevector: a team server's work routes in memory, for the work store's tests: the same merge,
- * refusals and claim compare-and-set the real server runs (`@open-pencil/cloud/server`), with
+ * A team server's work routes in memory, for the work store's tests: the same merge,
+ * refusals and claim compare-and-set the real server runs (`@onnich/cloud/server`), with
  * roles by user and a switch that takes it out of reach.
  */
 import { shallowRef } from 'vue'
 import * as Y from 'yjs'
 
-import type { AccessRole } from '@open-pencil/cloud/contract'
-import { claimInSpace, emptySpaceState, mergeSpaceUpdate } from '@open-pencil/cloud/server'
+import type { AccessRole } from '@onnich/cloud/contract'
+import { claimInSpace, emptySpaceState, mergeSpaceUpdate } from '@onnich/cloud/server'
 
 import {
   WorkServerRefusedError,

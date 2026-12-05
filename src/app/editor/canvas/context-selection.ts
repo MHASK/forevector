@@ -1,6 +1,6 @@
 import { shallowRef, type Ref } from 'vue'
 
-import { hitTestGuides, type SkiaRenderer } from '@open-pencil/core/canvas'
+import { hitTestGuides, type SkiaRenderer } from '@onnich/core/canvas'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import { rememberContextPoint } from '@/app/forevector/editing/select-layer'
@@ -22,7 +22,7 @@ export function createCanvasContextSelection(
     // Overlays such as comment pins handle their own right-click.
     const target = event.target instanceof Element ? event.target : null
     if (target?.closest('[data-canvas-overlay]')) return
-    // Forevector: in comment mode a right-click changes no selection, layers' and guides' alike,
+    // In comment mode a right-click changes no selection, layers' and guides' alike,
     // as the measured reference keeps it; the menu is the canvas's (forevector/comments).
     if (store.state.activeTool === 'COMMENT') {
       contextTarget.value = 'canvas'
@@ -49,9 +49,9 @@ export function createCanvasContextSelection(
       contextTarget.value = 'guide'
       return
     }
-    // Forevector: the Comment tool returned above, so a right-click here is never in it.
+    // The Comment tool returned above, so a right-click here is never in it.
     const { x: cx, y: cy } = store.screenToCanvas(sx, sy)
-    // Forevector: the canvas menu's Select layer lists the layers under this point.
+    // The canvas menu's Select layer lists the layers under this point.
     rememberContextPoint(store, cx, cy)
     const hit = store.selectAtPoint(cx, cy, getOverlayRenderer())
     store.setSelectedGuide(null)

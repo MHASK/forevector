@@ -1,8 +1,8 @@
 import type { StateElement } from '#dom-css/behaviours/states/types'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { behaviourOwner, findLayerByPath } from '@open-pencil/scene-graph/behaviours'
-import { instanceMainComponent } from '@open-pencil/scene-graph/instances'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { behaviourOwner, findLayerByPath } from '@onnich/scene-graph/behaviours'
+import { instanceMainComponent } from '@onnich/scene-graph/instances'
 
 import type { ComponentElement, ComponentModel, ComponentNode, GeneratedKind } from './model'
 import { placementOnly, referenceValues, shownText, type UsedLayer } from './references'

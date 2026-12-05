@@ -16,7 +16,7 @@ function invitationLink(secret: string): string {
 describe('native Cloud links', () => {
   before(async () => {
     await browser.waitUntil(
-      async () => browser.execute(() => Boolean(window.openPencil?.getStore?.())),
+      async () => browser.execute(() => Boolean(window.onnich?.getStore?.())),
       { timeout: 30_000 }
     )
   })

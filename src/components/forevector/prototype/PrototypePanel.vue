@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useSelectionState } from '@open-pencil/vue/editor/selection-state'
+import { useSelectionState } from '@onnich/vue/editor/selection-state'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { isTopLevelFrame } from '@/app/forevector/prototype/model'
@@ -15,7 +15,7 @@ import PrototypeInteractions from './PrototypeInteractions.vue'
 import PrototypeScroll from './PrototypeScroll.vue'
 
 /**
- * Forevector: the right panel's Prototype tab, as Figma UI3 lays it out. With one layer
+ * The right panel's Prototype tab, as Figma UI3 lays it out. With one layer
  * selected: a top-level frame's flow starting point, the layer's interactions, and its scroll
  * behavior. With several, their scroll behavior. With none, the page's flows and its prototype
  * settings.

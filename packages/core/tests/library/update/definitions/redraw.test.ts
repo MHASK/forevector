@@ -1,15 +1,15 @@
 import { describe, expect, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile, populateAllFigPages } from '@open-pencil/core/io/formats/fig'
+import { exportFigFile, parseFigFile, populateAllFigPages } from '@onnich/core/io/formats/fig'
 import {
   createLibraryRevision,
   materializeLibraryAsset,
   updateLibraryDefinitions
-} from '@open-pencil/core/library'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { applyComponentPropertyValue } from '@open-pencil/scene-graph/components'
-import { recordInstanceOverride } from '@open-pencil/scene-graph/instances'
+} from '@onnich/core/library'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import { applyComponentPropertyValue } from '@onnich/scene-graph/components'
+import { recordInstanceOverride } from '@onnich/scene-graph/instances'
 
 /** A library whose button holds an icon and a label, and whose card holds a relabeled button. */
 function library() {

@@ -1,5 +1,5 @@
 /**
- * Forevector: Home's work model, the contract the Board, the Home list, Tasks and the agent pane
+ * Home's work model, the contract the Board, the Home list, Tasks and the agent pane
  * build on (plan: scratchpad/plans/home-board-tasks.md, sections 1, 2 and 6).
  *
  * Spaces. Work lives in spaces, one Yjs document each: one per server project
@@ -133,7 +133,7 @@ export interface WorkSnapshot {
    */
   readonly branches?: ReadonlyMap<BranchId, Branch>
   /**
-   * Forevector reviews: every review summary the spaces hold, tombstones included, by
+   * Reviews: every review summary the spaces hold, tombstones included, by
    * `reviewSummaryKey` (`@/app/forevector/reviews/space`), with the space it is in.
    */
   readonly reviews?: ReadonlyMap<string, ReviewSummary & { readonly space: SpaceId }>
@@ -145,7 +145,7 @@ export interface WorkChange {
   readonly tasks: readonly TaskId[]
   /** Branches whose records changed (`@/app/forevector/versions`). */
   readonly branches?: readonly BranchId[]
-  /** Forevector reviews: a space's review summaries changed. */
+  /** Reviews: a space's review summaries changed. */
   readonly reviews?: boolean
   /** A space was added or its meta changed. */
   readonly spaces: boolean
@@ -163,7 +163,7 @@ export interface NewTask {
   readonly priority?: TaskPriority
   readonly assignees?: readonly string[]
   readonly target?: TaskTarget | null
-  /** Forevector versions: the exploration task this one is a direction of. */
+  /** Versions: the exploration task this one is a direction of. */
   readonly parent?: TaskId | null
 }
 
@@ -178,7 +178,7 @@ export type TaskPatch = Partial<
 export type RunPatch = Partial<
   Pick<
     AgentRun,
-    // Forevector versions: `mode`, `approvals` and `packet`, written as the run starts, asks
+    // Versions: `mode`, `approvals` and `packet`, written as the run starts, asks
     // and hands over.
     | 'state'
     | 'step'
@@ -221,14 +221,14 @@ export interface WorkStore extends BranchWrites {
   /** Archives files, which hides them until restored, or restores them. */
   setArchived(files: readonly FileRef[], archived: boolean): Promise<void>
   /**
-   * Forevector reviews: a file's review summaries, as its comments hold them now, in the file's
+   * Reviews: a file's review summaries, as its comments hold them now, in the file's
    * space (`@/app/forevector/reviews/space`).
    */
   publishReviews(file: FileRef, summaries: readonly ReviewSummary[]): Promise<void>
   /** Moves files' entries to another space, when the files move to another project. */
   moveFiles(files: readonly FileRef[], to: SpaceId): Promise<void>
   /**
-   * Forevector: a file's key changed, as a file on this device or in a git folder does when Home
+   * A file's key changed, as a file on this device or in a git folder does when Home
    * renames it (its key names its path): its entry (stage, moves, archive mark, preview) moves to
    * `to`, and its tasks and branches point at `to`, in every space this device may write.
    */

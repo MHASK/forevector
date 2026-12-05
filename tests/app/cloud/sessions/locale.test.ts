@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { localeSetting } from '@open-pencil/vue/i18n'
+import { localeSetting } from '@onnich/vue/i18n'
 
 import { cloudLocale, onCloudLocaleChange, tellCloudLocale } from '@/app/cloud/sessions/locale'
 

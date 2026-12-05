@@ -1,14 +1,14 @@
 /** Stable names for the app's independent IndexedDB databases. */
 export const APP_DATABASE_NAMES = {
-  chats: 'open-pencil-chats',
-  credentials: 'open-pencil-credentials',
-  libraries: 'open-pencil-libraries',
-  localCanvas: 'open-pencil-cloud-local',
-  localCanvasCovers: 'open-pencil-cloud-local-covers',
-  outbox: 'open-pencil-cloud-outbox',
-  recovery: 'open-pencil-recovery',
-  diagnostics: 'open-pencil-diagnostics',
-  skills: 'open-pencil-skills',
+  chats: 'onnich-chats',
+  credentials: 'onnich-credentials',
+  libraries: 'onnich-libraries',
+  localCanvas: 'onnich-cloud-local',
+  localCanvasCovers: 'onnich-cloud-local-covers',
+  outbox: 'onnich-cloud-outbox',
+  recovery: 'onnich-recovery',
+  diagnostics: 'onnich-diagnostics',
+  skills: 'onnich-skills',
   /** Written and deleted once per page, to learn whether the engine stores Blobs. */
-  blobProbe: 'open-pencil-blob-probe'
+  blobProbe: 'onnich-blob-probe'
 } as const

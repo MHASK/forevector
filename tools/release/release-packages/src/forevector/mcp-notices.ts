@@ -1,5 +1,5 @@
 /**
- * Forevector: the notices the desktop app carries beside the MCP server it bundles
+ * The notices the desktop app carries beside the MCP server it bundles
  * (`mcp-server.ts`). The server is compiled with Bun, so it holds the Bun runtime, which links
  * JavaScriptCore and TinyCC statically, both under the GNU LGPL. The LGPL asks for its text, a
  * notice that the libraries are in the executable, their source, and a way to relink the program
@@ -11,12 +11,12 @@ import { join, relative, resolve, sep } from 'node:path'
 
 import * as v from 'valibot'
 
-import { maxOf } from '@open-pencil/std/arrays'
+import { maxOf } from '@onnich/std/arrays'
 
 /** The file the app carries, in its resources' `notices` folder (`mcpServerBundleConfig`). */
-export const NOTICES_FILE = 'tomadora-mcp-NOTICES.md'
+export const NOTICES_FILE = 'onnich-mcp-NOTICES.md'
 
-/** Where Tomadora's source is published, which the relinking steps build from. */
+/** Where Onnich's source is published, which the relinking steps build from. */
 const SOURCE_REPOSITORY = 'https://github.com/MHASK/forevector'
 
 /** The revisions of the Bun runtime the server is compiled with, and of the LGPL libraries in it. */
@@ -47,13 +47,13 @@ export function carriesRevisions(executable: Uint8Array, revisions: RuntimeRevis
   return [revisions.webkit, revisions.tinycc].every((revision) => text.includes(revision))
 }
 
-/** An npm package compiled into the server, or one of the workspace's forks, with its notices. */
+/** An npm package compiled into the server, or a prebuilt workspace package, with its notices. */
 export interface PackageNotice {
   name: string
   version: string
   license: string | null
   texts: string[]
-  /** A workspace package built from a fork, which is not on npm. */
+  /** A workspace package that pins a prebuilt build, which is not on npm. */
   fork: boolean
 }
 
@@ -98,9 +98,9 @@ function packageDirectory(root: string, file: string): string | null {
 
 /**
  * The packages a build's inputs come from (`metafile`'s `inputs`, relative to `cwd`): every npm
- * package, with its license files, and the workspace packages built from a fork, such as Taffy,
+ * package, with its license files, and the prebuilt workspace packages, such as Taffy,
  * whose release carries the notices of what it compiled in. The workspace's own code is
- * Tomadora's.
+ * Onnich's.
  */
 export function bundledPackages(root: string, inputs: readonly string[], cwd: string) {
   const directories = new Set<string>()
@@ -162,8 +162,8 @@ export function mcpServerNotices(input: {
   const { revisions, packages } = input
   const { bun } = revisions
   return [
-    '# Tomadora MCP server: third-party notices',
-    '`tomadora-mcp`, the MCP server inside Tomadora’s desktop app (`Tomadora.app/Contents/MacOS/tomadora-mcp` on macOS), is Tomadora’s own code, under the Apache License 2.0, compiled with Bun ' +
+    '# Onnich MCP server: third-party notices',
+    '`onnich-mcp`, the MCP server inside Onnich’s desktop app (`Onnich.app/Contents/MacOS/onnich-mcp` on macOS), is Onnich’s own code, under the Apache License 2.0, compiled with Bun ' +
       `${bun} into one executable. Besides that code it holds the Bun runtime, the libraries Bun links, and the npm packages listed below.`,
     '## LGPL libraries in the Bun runtime',
     'Bun links two libraries statically that are free software under the GNU Lesser General Public License: JavaScriptCore, from WebKit, whose LGPL files are under version 2 of that license or any later version (other files are under BSD-style licenses), and TinyCC, under version 2.1 or any later version. This executable uses both under version 2.1, whose text ends this file.',
@@ -176,11 +176,11 @@ export function mcpServerNotices(input: {
     'To run this server with a changed JavaScriptCore or TinyCC:',
     [
       `1. Build Bun ${bun} from the source above with your changes; Bun’s steps are in its notice below.`,
-      `2. Get Tomadora’s source at this app’s release from ${SOURCE_REPOSITORY}, and run \`bun install\` and \`bun run build:packages\` in it.`,
+      `2. Get Onnich’s source at this app’s release from ${SOURCE_REPOSITORY}, and run \`bun install\` and \`bun run build:packages\` in it.`,
       '3. On a Mac of the architecture you want, compile the server with your Bun: `<your bun> tools/release/release-packages/src/forevector/mcp-server.ts --runtime current --out <folder>`.',
-      '4. Replace `Tomadora.app/Contents/MacOS/tomadora-mcp` with `<folder>/tomadora-mcp-<architecture>-apple-darwin`, and sign the app again for your Mac: `codesign --force --deep --sign - Tomadora.app`.'
+      '4. Replace `Onnich.app/Contents/MacOS/onnich-mcp` with `<folder>/onnich-mcp-<architecture>-apple-darwin`, and sign the app again for your Mac: `codesign --force --deep --sign - Onnich.app`.'
     ].join('\n'),
-    'Nothing in Tomadora’s license keeps you from changing it for your own use or from reverse-engineering it to debug such changes.',
+    'Nothing in Onnich’s license keeps you from changing it for your own use or from reverse-engineering it to debug such changes.',
     `## Bun ${bun}`,
     fenced(input.bunLicense),
     '## npm packages',

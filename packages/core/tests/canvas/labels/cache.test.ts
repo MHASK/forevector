@@ -1,8 +1,8 @@
 import { describe, expect, it, test } from 'bun:test'
 
-import { LabelCache } from '@open-pencil/core/canvas'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { withIcon } from '@open-pencil/scene-graph/icons'
+import { LabelCache } from '@onnich/core/canvas'
+import { SceneGraph } from '@onnich/scene-graph'
+import { withIcon } from '@onnich/scene-graph/icons'
 
 function buildGraph() {
   const g = new SceneGraph()

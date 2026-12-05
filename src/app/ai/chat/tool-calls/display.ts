@@ -4,14 +4,14 @@ import { isEmptyObject } from 'es-toolkit'
 import { isValid } from 'js-base64'
 import * as v from 'valibot'
 
-import { searchResponseSchema, type SearchResult } from '@open-pencil/cloud/contract'
-import { isRecord } from '@open-pencil/std/records'
+import { searchResponseSchema, type SearchResult } from '@onnich/cloud/contract'
+import { isRecord } from '@onnich/std/records'
 
 export type ChatMessagePart = UIMessagePart<UIDataTypes, UITools>
 export type ToolCallPart = Extract<ChatMessagePart, { toolCallId: string }>
 
-// `mcp__<server>__`. The server name may hold single underscores, as Pi writes `open-pencil` as
-// `open_pencil`, so the prefix ends at the first double one.
+// `mcp__<server>__`. The server name may hold single underscores, as Pi writes `onnich` as
+// `onnich`, so the prefix ends at the first double one.
 const MCP_PREFIX = /^mcp__.+?__/
 const SUMMARY_LENGTH = 60
 const IMAGE_MEDIA_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp'])
@@ -114,7 +114,7 @@ export function toolImage(part: ToolCallPart): string | null {
 
 const searchOutputSchema = v.union([
   searchResponseSchema,
-  // Through OpenPencil's MCP server, as an agent such as Claude Code receives it.
+  // Through Onnich's MCP server, as an agent such as Claude Code receives it.
   v.pipe(
     v.object({ content: v.tuple([v.object({ type: v.literal('text'), text: v.string() })]) }),
     v.transform((output) => output.content[0].text),

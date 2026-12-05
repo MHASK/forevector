@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
 
-import { fetchStub } from '@open-pencil/test-support/fetch'
+import { fetchStub } from '@onnich/test-support/fetch'
 
 import { addCloudServer, cloudServers, removeCloudServer } from '@/app/cloud/servers/store'
 import { refreshCloudConnection } from '@/app/cloud/sessions/connection'
@@ -174,9 +174,7 @@ describe('Setting up a workspace', () => {
       name: 'ACME'
     })
 
-    expect(setup.paste(0, 'grace@acme.com, someone@gmail.com\ntaken@acme.com')).toBe(
-      true
-    )
+    expect(setup.paste(0, 'grace@acme.com, someone@gmail.com\ntaken@acme.com')).toBe(true)
     expect(setup.rows.value).toHaveLength(3)
     setup.addRow()
     setup.setRow(3, { email: 'ada@acme.com' })

@@ -9,12 +9,12 @@ import {
 import { agentPairingId, RELAY_CLOSE } from '#cloud/contract'
 import { createAgentPairingHub, type AgentPairingHubOptions } from '#cloud/server'
 
-import { COLLAB_ACTIONS, RELAY_SERVER_PEER } from '@open-pencil/collab'
+import { COLLAB_ACTIONS, RELAY_SERVER_PEER } from '@onnich/collab'
 import {
   decodeAutomationMessage,
   encodeAutomationMessage,
   type AutomationMessage
-} from '@open-pencil/collab/automation'
+} from '@onnich/collab/automation'
 
 const token = `opg_${'ab'.repeat(32)}`
 const call = { name: 'get_page_tree', args: {}, agent: { session: 'pairing:test' } }

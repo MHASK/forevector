@@ -1,10 +1,10 @@
 /**
- * Forevector: agents' Swap instance and Reset overrides, the same operations as the Design
+ * Agents' Swap instance and Reset overrides, the same operations as the Design
  * panel's instance menu (`editor/components/overrides.ts`).
  */
 import * as v from 'valibot'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 
 import { assertNodeEditable } from '#core/editor/capabilities'
 import {

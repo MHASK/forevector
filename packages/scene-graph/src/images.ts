@@ -24,6 +24,25 @@ export function computeImageHash(data: Uint8Array): string {
   return hash
 }
 
+/**
+ * Hashes `images` not yet hashed with the platform's SHA-1, which works off the main
+ * thread, so `computeImageHash` then finds them. A save from a `.fig` checks every image's name
+ * against its hash, and hashing a large file's images in the page held it up for 60 ms or more.
+ * Bytes the platform cannot hash, such as a view of shared memory, are left to `computeImageHash`.
+ */
+export async function hashImagesAhead(images: Iterable<Uint8Array>): Promise<void> {
+  try {
+    for (const data of images) {
+      if (imageHashes.has(data) || !(data.buffer instanceof ArrayBuffer)) continue
+      const digest = await crypto.subtle.digest('SHA-1', data as Uint8Array<ArrayBuffer>)
+      if (!imageHashes.has(data)) imageHashes.set(data, bytesToHex(new Uint8Array(digest)))
+    }
+  } catch (error) {
+    // Outside a secure context, as over plain http, there is no WebCrypto: the save hashes them.
+    if (!(error instanceof TypeError) && !(error instanceof DOMException)) throw error
+  }
+}
+
 export type ImageMimeType = 'image/png' | 'image/jpeg' | 'image/gif' | 'image/webp' | 'image/avif'
 
 /** The image types documents store, by the name `image-size` gives each format. */
@@ -45,7 +64,7 @@ export const IMPORTABLE_RASTER_TYPES: ReadonlySet<string> = new Set([
 ])
 
 /**
- * Forevector: the video types a dropped, pasted, or placed file becomes a video fill from, as
+ * The video types a dropped, pasted, or placed file becomes a video fill from, as
  * Figma takes MP4, MOV, and WebM clips.
  */
 export const IMPORTABLE_VIDEO_TYPES: ReadonlySet<string> = new Set([
@@ -54,10 +73,10 @@ export const IMPORTABLE_VIDEO_TYPES: ReadonlySet<string> = new Set([
   'video/webm'
 ])
 
-/** Forevector: the extensions of those clips, for systems that report a file without a type. */
+/** The extensions of those clips, for systems that report a file without a type. */
 const VIDEO_EXTENSIONS = ['.mp4', '.m4v', '.mov', '.webm']
 
-/** Forevector: whether a file is a video clip a video fill can play. */
+/** Whether a file is a video clip a video fill can play. */
 export function isVideoFile(file: { name: string; type: string }): boolean {
   if (IMPORTABLE_VIDEO_TYPES.has(file.type)) return true
   const name = file.name.toLowerCase()
@@ -222,7 +241,7 @@ export function imagePaintHashes(paints: Iterable<Fill>): string[] {
 }
 
 /**
- * Forevector: the clip a VIDEO paint plays, kept with the document's images under the SHA-1 of
+ * The clip a VIDEO paint plays, kept with the document's images under the SHA-1 of
  * its bytes as Figma names clips, so whatever carries images (copies, rooms, Cloud) carries it.
  */
 export function videoClipHash(paint: Pick<Fill, 'type' | 'videoHash'>): string | undefined {
@@ -230,7 +249,7 @@ export function videoClipHash(paint: Pick<Fill, 'type' | 'videoHash'>): string |
 }
 
 /**
- * Forevector: everything `paints` need from the document's images: each image or poster frame
+ * Everything `paints` need from the document's images: each image or poster frame
  * they show and each clip they play.
  */
 export function paintMediaHashes(paints: Iterable<Fill>): string[] {

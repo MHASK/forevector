@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import HairlineDrawing from '../HairlineDrawing.vue'
 
-/** Forevector: a rubber stamp and its prints: one main, the copies still to come. */
+/** A rubber stamp and its prints: one main, the copies still to come. */
 </script>
 
 <template>

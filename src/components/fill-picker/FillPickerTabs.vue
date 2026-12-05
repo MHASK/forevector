@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import IconGrid from '~icons/lucide/grid-3x3'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { fvMessages } from '@/app/forevector/messages'
 import type { FillPickerKind } from '@/components/fill-picker/kind'
@@ -20,7 +20,7 @@ function tabClass(kind: FillPickerKind) {
 </script>
 
 <template>
-  <!-- Forevector: the paint types as the picker strip tabs; the chosen one joins the body. -->
+  <!-- The paint types as the picker strip tabs; the chosen one joins the body. -->
   <Tip :label="panels.solid">
     <button
       type="button"

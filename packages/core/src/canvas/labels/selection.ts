@@ -1,6 +1,6 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneNode, SceneGraph } from '@open-pencil/scene-graph'
-import { layoutSizing, type LayoutSizingAxis } from '@open-pencil/scene-graph/layout'
+import type { Canvas } from '@onnich/canvaskit'
+import type { SceneNode, SceneGraph } from '@onnich/scene-graph'
+import { layoutSizing, type LayoutSizingAxis } from '@onnich/scene-graph/layout'
 
 import type { SkiaRenderer, RenderOverlays, SizingWords } from '#core/canvas/renderer/skia'
 import {
@@ -66,7 +66,7 @@ function drawSizePill(
 }
 
 /**
- * Forevector: one side of a layer's size label, its number after the word for how it sizes when
+ * One side of a layer's size label, its number after the word for how it sizes when
  * it hugs its content or fills its parent ("Hug 160"), as the measured canvas labels it.
  */
 function sizeSide(

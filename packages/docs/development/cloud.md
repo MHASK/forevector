@@ -1,10 +1,10 @@
 # Cloud Architecture
 
-OpenPencil Cloud is an optional, self-hostable backend for storing, sharing, and collaborating on
+Onnich Cloud is an optional, self-hostable backend for storing, sharing, and collaborating on
 documents. The editor stays local-first: opening, editing, and saving local files never needs this
 package, a network connection, or an account.
 
-`@open-pencil/cloud` holds the network contracts, a typed client, a runtime-neutral Hono server, and
+`@onnich/cloud` holds the network contracts, a typed client, a runtime-neutral Hono server, and
 two runtimes that wire PostgreSQL, S3-compatible storage, email, and background work into it: a Node
 process, and Cloudflare Workers.
 
@@ -25,19 +25,16 @@ flowchart LR
 
 | Subpath                           | Contents                                                                   |
 | --------------------------------- | -------------------------------------------------------------------------- |
-| `@open-pencil/cloud/contract`     | Valibot schemas and the API's oRPC contract, shared by every side          |
-| `@open-pencil/cloud/client`       | Discovery, authentication, device authorization, and the contract's client |
-| `@open-pencil/cloud/email`        | Vue Email rendering for transactional mail                                 |
-| `@open-pencil/cloud/errors`       | The PostHog error reporter, for services beside Cloud; only `posthog-node` |
-| `@open-pencil/cloud/server`       | The contract's procedures, Hono routes, and services; all injected         |
-| `@open-pencil/cloud/runtime/node` | PostgreSQL, S3, SMTP, the HTTP listener, workers, and operator commands    |
+| `@onnich/cloud/contract`     | Valibot schemas and the API's oRPC contract, shared by every side          |
+| `@onnich/cloud/client`       | Discovery, authentication, device authorization, and the contract's client |
+| `@onnich/cloud/email`        | Vue Email rendering for transactional mail                                 |
+| `@onnich/cloud/errors`       | The PostHog error reporter, for services beside Cloud; only `posthog-node` |
+| `@onnich/cloud/server`       | The contract's procedures, Hono routes, and services; all injected         |
+| `@onnich/cloud/runtime/node` | PostgreSQL, S3, SMTP, the HTTP listener, workers, and operator commands    |
 
 The Cloudflare runtime, `src/runtime/cloudflare`, isn't a subpath: Wrangler bundles it from
 a deployment folder, type-checked against the Workers types by its own `tsconfig.json`.
-`deploy/cloudflare` is the folder self-hosters copy; the official deployments are filled-in copies
-under `deploy/openpencil/<target>`, which the Deploy Cloud workflow deploys with the secrets of the
-`cloud-<target>` GitHub environment. A new target needs its folder, that environment, and an option
-in the workflow.
+`deploy/cloudflare` is the folder self-hosters copy and fill in.
 
 The server never imports `pg`, opens a listener, runs migrations, or starts timers; runtimes do.
 Browser code imports only `contract` and `client`, so it never pulls in server dependencies.
@@ -188,7 +185,7 @@ oldest first.
   without them, while Save As, a download, and the portal's Download all write them in. A document
   this device has not uploaded yet, as one just saved to Cloud, brings its file's threads along
   under the names the file gave (`POST /api/documents/:id/threads/import`, editors only).
-- A mention is a Markdown link to the account, `[@Ana](openpencil://person/<id>)`, as chat writes
+- A mention is a Markdown link to the account, `[@Ana](onnich://person/<id>)`, as chat writes
   its references; the composer shows `@Ana` and offers, for `@`, the people who can open the
   document (`GET /api/documents/:id/threads/people`: names and pictures, never addresses). Each
   request lists the accounts it names, and the server keeps those who can read the document
@@ -205,7 +202,7 @@ oldest first.
 ## Authentication and authorization
 
 Better Auth owns users, sessions, social sign-in, email and password, passkeys, TOTP, and recovery
-codes. OpenPencil owns workspace and document authorization. For clients that cannot host a browser
+codes. Onnich owns workspace and document authorization. For clients that cannot host a browser
 redirect, such as the desktop app, the server supports the OAuth device authorization flow and
 accepts the resulting bearer token.
 
@@ -367,7 +364,7 @@ tool and answers `422 wrong_document_kind` before any editor sees a call on anot
 
 The server has no editor to run them in, so `POST /api/documents/:id/tools/{read,write}` hands each
 call to the document's relay (`callDocumentTool`). The room's `agent-tools` channel carries the
-local MCP server's own messages (`@open-pencil/collab/automation`): a signed-in editor tab registers
+local MCP server's own messages (`@onnich/collab/automation`): a signed-in editor tab registers
 to run requests each time it joins; the relay hands the newest such tab of the person whose token
 made the call a `tool` request, as a local MCP server does, waits for that tab's response alone,
 and cancels the request after 30 seconds. The tab runs it as it runs the local server's, on the
@@ -476,14 +473,14 @@ was opened with: the person types the code the app shows, so a link someone else
 approved in one click. Both runtimes put the API behind the same Hono router, `createCloudServer` in
 `src/runtime/site`, which answers portal pages before the API, and only where the API returns 404
 the site's files, then the editor's `index.html` for any other page, so the editor's router keeps
-its own addresses. Node reads the build named by `OPENPENCIL_CLOUD_SITE_DIR`, and the Worker reads
+its own addresses. Node reads the build named by `ONNICH_CLOUD_SITE_DIR`, and the Worker reads
 its static assets. `bun run cloud:dev` builds nothing: it runs Vite's development server for the
 site under its own portless name and points the Node server at it with
-`OPENPENCIL_CLOUD_DEV_SITE_URL`, so the server takes each file from source, uncached, and pages
+`ONNICH_CLOUD_DEV_SITE_URL`, so the server takes each file from source, uncached, and pages
 update in place. Vite's update socket connects to its own address, since the server accepts
 WebSockets only for collaboration.
 
-The editor a server serves knows it from the build (`__OPENPENCIL_CLOUD_SITE__`). Before it boots,
+The editor a server serves knows it from the build (`__ONNICH_CLOUD_SITE__`). Before it boots,
 it asks who is signed in: an account that may use the server gets the editor, and anyone else at
 the root goes to `/welcome`, which signs them in, sends an account waiting for review to its
 standing page, or opens the editor without an account; this browser then keeps that choice.
@@ -492,7 +489,7 @@ Links to documents, shared files, and invitations always open the editor, which 
 and an unreachable server does too, since the editor works without it. The editor adds its server at startup and reaches it with the
 server's own sign-in session, and the portal leaves for the editor as a page load, never through
 its router. An official deployment builds the editor with its own address as
-`VITE_OPENPENCIL_OFFICIAL_CLOUD_URL`, so staging is the official server in its own editor.
+`VITE_ONNICH_OFFICIAL_CLOUD_URL`, so staging is the official server in its own editor.
 
 ## Editor client
 
@@ -523,7 +520,7 @@ opening a document nobody edited uploads nothing.
 
 ## Community gallery examples
 
-A deployment's community gallery is the workspace its `openpencil-cloud.toml` names with
+A deployment's community gallery is the workspace its `tomadora-cloud.toml` names with
 `[community] workspace`. The gallery's examples are ordinary documents there, published from CI as
 an account that belongs to that workspace. The **Publish gallery examples** workflow runs
 `tools/ci/cloud-examples` with the `cloud-<target>` environment's `CLOUD_URL` and
@@ -532,7 +529,7 @@ token of that account.
 
 The tool builds each example in its manifest (`src/examples.ts`; the tour is the editor's demo
 document) and saves it as the editor does, through `saveCloudDocument` in
-`@open-pencil/cloud/client`: the document is created the first time, gets a new revision only when
+`@onnich/cloud/client`: the document is created the first time, gets a new revision only when
 its file changed, takes the manifest's description, license, and credits when they differ, and,
 given a version, has its current state named after the release once. A run with the same files,
 descriptions, credits, and version changes nothing.
@@ -560,7 +557,7 @@ both from its kit definition, whose cover credits the same works. The kit's cove
 
 `[community] tour` names the gallery document editors open as their tour: discovery advertises it as
 `community.tourDocumentId`, and the editor and the docs landing download it with `fetchCommunityTour`
-from `@open-pencil/cloud/client`, as the version named for their release when there is one. Set it to
+from `@onnich/cloud/client`, as the version named for their release when there is one. Set it to
 the Welcome tour's document ID once the workflow has published it. Discovery and the gallery's
 public reads answer any origin without credentials, so the docs site can fetch them; everything else
 keeps the server's trusted origins.
@@ -626,7 +623,7 @@ contract and the same credits.
 
 A `[billing]` table advertises a billing service by its `endpoint`, which needs the services'
 signing key and the internal API. `POST /api/billing/token` signs a short-lived token for the
-signed-in person's own account, with the services' key but the `openpencil-billing` audience, so it
+signed-in person's own account, with the services' key but the `onnich-billing` audience, so it
 spends no credits. Cloud has no billing pages of its own: its plan page shows the account's storage
 and monthly credits, and, when the server advertises billing, posts a fresh token as the form field
 `token` to the service's `CLOUD_BILLING_PAGE_PATHS.session`. Cloud's pages send `Referrer-Policy: strict-origin`,
@@ -640,7 +637,7 @@ advertised endpoint's origin, may also ask for a token themselves (`CLOUD_BILLIN
 Cloud's CORS lets that one origin call that one route with the visitor's session, so someone
 already signed in to Cloud is signed in to billing as its pages open, and its pricing page knows
 their plan. The session cookie reaches it only where billing is on the same site as Cloud, as
-`billing.openpencil.dev` is to `cloud.openpencil.dev`; elsewhere billing's pages fall back to the
+`billing.example.com` is to `cloud.example.com`; elsewhere billing's pages fall back to the
 plan page's handoff. A Cloud from
 before the handoff called the service's JSON account, checkout, and portal routes, which a service
 with its own pages need not keep, and this one posts to `/session`. Upgrade the service first,
@@ -649,11 +646,11 @@ then Cloud straight after, in the same window: between the two, the old plan pag
 service's pricing page compares its plans with it. The contract is `src/contract/billing.ts`. Editors
 link to the server's plan page, `CLOUD_ACCOUNT_PLAN_PATH`, whenever it advertises billing.
 
-`bun run cloud:dev` runs with a billing service when `OPENPENCIL_CLOUD_DEV_BILLING_URL` names one,
-such as the official service run locally: it generates the services' signing key and the internal
+`bun run cloud:dev` runs with a billing service when `ONNICH_CLOUD_DEV_BILLING_URL` names one:
+it generates the services' signing key and the internal
 API's token into `deploy/generated/`, adds the `[services]`, `[billing]`, and `[internal_api]`
-tables, keeps entitlements in the database where billing writes plans, and gives the free plan the
-official Cloud's 300 MB, which the service's pricing page shows. `OPENPENCIL_CLOUD_DEV_SERVICES_URL`
+tables, keeps entitlements in the database where billing writes plans, and gives the free plan
+300 MB, which the service's pricing page shows. `ONNICH_CLOUD_DEV_SERVICES_URL`
 names the services, `http://127.0.0.1:8788` by default. The billing URL must be HTTPS, with the
 service run under portless as Cloud is: a browser names no origin for a form posted from an HTTPS
 page to an HTTP one, which the service refuses. The service reaches Cloud over portless's HTTPS
@@ -671,7 +668,7 @@ reconciles on its own.
 
 A service answers below its endpoint at the paths in `CLOUD_SERVICES_API_PATHS`: model requests
 follow the OpenAI chat completions API, so editors reach it with an OpenAI-compatible client, and the
-catalog, wallet, and usage pages are the contract's own. The catalog's `roleModels` names the model the service recommends for each of the editor's roles; an editor signed in to the service with only a fresh install's unset model sets itself up with them (`src/app/ai/providers/openpencil/setup.ts`), and a service without them has its `defaultModelID` take every role, except Vision, which stays unassigned when that model reads no images. A catalog from before roles whose default model calls no tools starts without `roleModels`, and editors then set nothing up. `CloudServicesSchema` types those routes as
+catalog, wallet, and usage pages are the contract's own. The catalog's `roleModels` names the model the service recommends for each of the editor's roles; an editor signed in to the service with only a fresh install's unset model sets itself up with them (`src/app/ai/providers/onnich/setup.ts`), and a service without them has its `defaultModelID` take every role, except Vision, which stays unassigned when that model reads no images. A catalog from before roles whose default model calls no tools starts without `roleModels`, and editors then set nothing up. `CloudServicesSchema` types those routes as
 Hono does, so the client calls them through `hc` and still parses each answer, since a service is
 deployed apart from the editor; a service built with Hono can check its app against the same type.
 The reference service is the services server in `src/services`, run by `src/runtime/node/services`:
@@ -681,7 +678,7 @@ the workspaces it owns. The usage page lists one workspace's requests only, sinc
 workspaces have other members. It reads usage from the upstream's answer, asking
 streams for it with `stream_options.include_usage`, and keeps reading after the editor disconnects
 so a request is still charged. It admits a request while credits remain and charges it afterwards,
-so in-flight requests can overdraw an allowance; the official service reserves credits instead. An
+so in-flight requests can overdraw an allowance. An
 answer ends only after its charge is recorded, so the wallet the editor reads once a reply ends
 includes it, and a refusal for lack of credits says when the allowance renews. It forwards only
 chat completion fields, so a router's fallback or provider fields cannot run a model outside the
@@ -691,7 +688,7 @@ Other capabilities are optional: a service lists each one it offers in its catal
 and answers `capability_unavailable` for one it does not. Web search is the first. A catalog with
 `search` takes `POST /v1/search` with a query and up to ten results, and returns each page's URL,
 title, date, author, and an excerpt; the contract names no search engine. The editor offers the
-model OpenPencil's `search_web` tool, which also reaches agents through OpenPencil's MCP server.
+model Onnich's `search_web` tool, which also reaches agents through Onnich's MCP server.
 It searches the services when the Design model runs on them and their catalog lists search, charged
 to the same account; the reference services server offers no search. In the desktop app, an Exa key saved
 under Settings › Integrations is used instead, whatever the model, and Exa bills its owner; Exa
@@ -713,9 +710,9 @@ writer is down.
 
 ## Rate limiting
 
-OpenPencil routes use `hono-rate-limiter` with one PostgreSQL store that atomically increments
+Onnich routes use `hono-rate-limiter` with one PostgreSQL store that atomically increments
 hashed, namespaced keys, so limits hold across instances. Better Auth keeps its own limiter for
-`/api/auth/**`; those routes mount before OpenPencil middleware and are never counted twice.
+`/api/auth/**`; those routes mount before Onnich middleware and are never counted twice.
 
 ## Transactional email
 
@@ -792,24 +789,12 @@ the person may still open elsewhere.
 with the person, and the storage bucket are separate places in a sidebar, so Cloud does not crowd
 the local file list and one server's workspaces show at a time.
 
-**2026-10 · Cloud entry points wait for the official server's listing.** Settings → OpenPencil Cloud
-and Save to Cloud stay hidden until `cloud.openpencil.dev` answers discovery with a `listing` whose
-minimum editor version this editor meets, a server is already connected on the device, or someone
-opened the editor with `?cloud=preview`. Launching, or pulling back, is a change to that server's
-config rather than an editor release, and a launch that needs a client change sets the minimum to the
-release that has it. A separate flags file or a third-party flag service would be one more thing to
-deploy for one switch.
-
 **2026-10 · Email and password sign in inside the editor.** The connect dialog signs in, signs up,
 and waits for the verification link itself, and keeps a bearer token, so no cookie has to cross
 from the server's address to the editor's; Safari treats sibling `.localhost` hosts as separate
 sites and dropped that cookie. Signing in on the server's pages stays for social providers and the
 second sign-in step, which need the server's own origin. This supersedes the redirect decision for
 email and password.
-
-**2026-10 · Settings → Cloud is always there.** Before the hosted service opens, its card holds the
-waitlist, which used to sit under Storage, and a team's own server can be connected at any time.
-This supersedes hiding Settings and Save to Cloud until the official server's listing.
 
 **2026-10 · Every account starts with a workspace, and Save to asks only when there is a choice.**
 An active account with no workspace gets one of its own when it first asks for its status, under a
@@ -823,9 +808,9 @@ says whether it is for a document or a workspace, so one link format, one email 
 editor dialog cover both, and the desktop app's link handling needs no new kind. Invitation
 continuations through OAuth stay document-only; the editor keeps a pending invitation itself.
 
-**2026-10 · Cloud links hand off to the desktop app through `openpencil://cloud`.** Links stay web
+**2026-10 · Cloud links hand off to the desktop app through `onnich://cloud`.** Links stay web
 addresses on the server's editor, so they work for anyone; the web editor on a computer offers the
-desktop app, which gets the web link as `openpencil://cloud?url=<link>#<secret>`. The native side
+desktop app, which gets the web link as `onnich://cloud?url=<link>#<secret>`. The native side
 checks the link, ID, and secret before the editor sees it. The secret is
 visible in the launch arguments to other processes on the same computer; pasting links into the
 app would avoid that at the cost of a manual step for everyone.
@@ -834,7 +819,7 @@ app would avoid that at the cost of a manual step for everyone.
 administration, and the pages the server serves are Apache-2.0 for its patent grant; the protocol
 in `contract` and `client` stays MIT, so the editor and other clients stay MIT. `REUSE.toml` maps
 the paths rather than a separate package, which would have moved the protocol out of
-`packages/cloud` for no legal gain. `VITE_OPENPENCIL_CLOUD=off` swaps Cloud's two entry points for
+`packages/cloud` for no legal gain. `VITE_ONNICH_CLOUD=off` swaps Cloud's two entry points for
 stand-ins, and `check:cloud-off` proves that build bundles none of Cloud.
 
 **2026-10 · History is versions over revisions, compacted on the server.** Every save stays a
@@ -864,12 +849,11 @@ needs the document before the ticket arrives, so the ticket's relay URL names it
 sockets without hibernation, so the relay runs unchanged; hibernating would need the relay to
 rebuild rooms and peers on every wake.
 
-**2026-10 · Every Cloud server serves the editor at its root.** The official web editor moves from
-app.openpencil.dev to the official server's own address, so one site holds the editor, sign-in,
-and documents, and a self-hosted server is a complete product too. On its own origin the editor
-signs in through the server's pages and its session, with no device code and no CORS. A welcome
-page meets visitors who are not signed in, and the editor stays usable without an account, as it
-is on app.openpencil.dev, which can then redirect there. Keeping the editor only on a separate
+**2026-10 · Every Cloud server serves the editor at its root.** The web editor is served at each
+server's own address, so one site holds the editor, sign-in, and documents, and a self-hosted
+server is a complete product too. On its own origin the editor signs in through the server's pages
+and its session, with no device code and no CORS. A welcome page meets visitors who are not signed
+in, and the editor stays usable without an account. Keeping the editor only on a separate
 static host left a signed-in person on account settings with no way to their files.
 
 **2026-10 · Links name their server by their own address.** A document is `/documents/:id`, a
@@ -877,7 +861,7 @@ shared link `/share/:id`, and an invitation `/invitations/:id` on the server tha
 no `server` parameter and no `/cloud` prefix, and the server has no separate editor address to
 send them to. Peer-to-peer rooms move to `/rooms/:id` so "share" names a shared document. The
 cost is that a browser editor at any other address cannot keep a Cloud document in its address
-bar; every server serves its own editor, and the desktop app gets links through `openpencil://`.
+bar; every server serves its own editor, and the desktop app gets links through `onnich://`.
 
 **2026-10 · A link shows nothing until its document does.** A document link asks someone signed
 out to sign in on the server's page before the editor loads, and comes back to the document. A
@@ -901,7 +885,7 @@ viewer's address and a hash of each person's email to a third party, which a sel
 should not do by default; copying a linked Google picture instead of linking to it follows the
 same rule.
 
-**2026-10 · Tables are named for what they hold.** OpenPencil's tables beside Better Auth's had a
+**2026-10 · Tables are named for what they hold.** Onnich's tables beside Better Auth's had a
 `cloud_` prefix the rest never had; they lose it, and only a name Better Auth already uses gets a
 qualifier (`api_rate_limit` beside its `rate_limit`). Migrations that shipped before the rename
 type their queries against the names they ran with, so their SQL never changes.

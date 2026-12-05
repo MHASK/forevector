@@ -2,17 +2,17 @@
 import { uniq } from 'es-toolkit/array'
 import { computed, ref, shallowRef, watch } from 'vue'
 
-import type { DocumentKind } from '@open-pencil/scene-graph'
-import { errorMessage } from '@open-pencil/std/errors'
-import { useDocumentWorkspace } from '@open-pencil/vue/document/workspace'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { DocumentKind } from '@onnich/scene-graph'
+import { errorMessage } from '@onnich/std/errors'
+import { useDocumentWorkspace } from '@onnich/vue/document/workspace'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   CLOUD_INCLUDED,
   CLOUD_STORAGE_PROVIDER_ID,
   createCloudDocument
 } from '@/app/cloud/integration'
-import { useHomeImport } from '@/app/forevector/home-import'
+import { useHomeImport } from '@/app/forevector/home/import'
 import { boardTab } from '@/app/home/board'
 import { DEVICE_PROJECT, STORAGE_PROJECT } from '@/app/home/files/sources'
 import { useHomeFiles, type HomeListRow } from '@/app/home/files/use'
@@ -30,18 +30,19 @@ import { openSettingsDialog } from '@/app/settings/dialog'
 import { activeStorageLocation, createStorageWorkspaceSource } from '@/app/storage/workspace/source'
 import {
   CloudTrashSection,
+  CloudWorkspaceMenu,
+  CloudWorkspacePlaces,
   CloudWorkspaceSection,
   CloudWorkspaceTree
 } from '@/components/cloud/integration'
 import FileBrowserHeader from '@/components/forevector/home/FileBrowserHeader.vue'
 import FileBrowserLayout from '@/components/forevector/home/FileBrowserLayout.vue'
-import FileBrowserProjects from '@/components/forevector/home/FileBrowserProjects.vue'
 import FileBrowserResources from '@/components/forevector/home/FileBrowserResources.vue'
 import FileBrowserSidebar from '@/components/forevector/home/FileBrowserSidebar.vue'
 import { fileBrowser } from '@/components/forevector/home/ui'
-// Forevector: Home › Reviews, in place of the Board (user, 2026-12-04: "Reviews").
+// Home › Reviews, in place of the Board (user, 2026-12-04: "Reviews").
 import ReviewsPage from '@/components/forevector/reviews/home/ReviewsPage.vue'
-// Forevector: Home's list and the agent pane, in components/forevector/work.
+// Home's list and the agent pane, in components/forevector/work.
 import HomeAgentLayout from '@/components/forevector/work/agent/HomeAgentLayout.vue'
 import HomeAgentToggle from '@/components/forevector/work/agent/HomeAgentToggle.vue'
 import HomeList from '@/components/forevector/work/list/HomeList.vue'
@@ -50,7 +51,7 @@ import HomeLocationMenu from '@/components/home/sidebar/HomeLocationMenu.vue'
 import AppButton from '@/components/ui/button/AppButton.vue'
 
 /**
- * Forevector: Home. Its sidebar of places and projects; then, by the place chosen, Home's list of
+ * Home. Its sidebar of places and teams; then, by the place chosen, Home's list of
  * every file (Aura's Home, `CloudHome`), the Board (Aura's Dashboard), or a Cloud workspace's,
  * Trash's, Community's or Resources' own page under the page's header. Files dropped on it are
  * imported where New design would create.
@@ -99,8 +100,8 @@ const storageProviderLabel = computed(() => {
   }
 })
 /**
- * Forevector: the storage bucket, as the sidebar's card reads it after Figma's plan card: the
- * bucket over its provider, or what setting one up gives.
+ * The storage bucket as Home names it: the bucket over its provider, or what setting
+ * one up gives. It is set up in Settings › General › Storage, for this device.
  */
 const sidebarStorage = computed(() => {
   if (!storageConfigured.value)
@@ -127,7 +128,7 @@ const newDesignTarget = computed<{ location: StorageLocation; label: string } | 
   // community gallery is public at once, so a new one goes to the person's own.
   const own = places.workspaces.value.find((entry) => entry.role !== 'viewer' && !entry.public)
   const kind = places.location.value.kind
-  // Forevector: Community and Resources list no workspace's files, so theirs go there too.
+  // Community and Resources list no workspace's files, so theirs go there too.
   const elsewhere = ['shared', 'trash', 'community', 'resources'].includes(kind)
   if ((elsewhere || workspace?.public) && own && serverId) {
     return {
@@ -149,7 +150,7 @@ function newDocument(kind: DocumentKind) {
   // Until Cloud answers, the chosen workspace is unknown, and a local file is not what was meant.
   if (places.settling.value) return
   const target = newDesignTarget.value
-  // Forevector: in a Cloud project, the new document is filed there.
+  // In a Cloud project, the new document is filed there.
   if (target) void createCloudDocument(target.location, kind)
   else emit('new-document', kind)
 }
@@ -162,7 +163,7 @@ const importable = computed(() => {
   return kind === 'drafts' || kind === 'storage'
 })
 
-/** Forevector: every file Home knows, for its list, the Board and the sidebar's projects. */
+/** Every file Home knows, for its list and Reviews. */
 const homeFiles = useHomeFiles({
   serverId: places.serverId,
   workspaces: places.workspaces,
@@ -185,7 +186,7 @@ const storageListed = computed(
     !(storageError.value && storageWorkspace.documents.value.length === 0)
 )
 /**
- * Forevector: the projects Home's list opens on, by the place chosen: every project on Home, the
+ * The projects Home's list opens on, by the place chosen: every project on Home, the
  * files shared with the person, this device's drafts, or the bucket; null where another page shows.
  */
 const listProjects = computed<string[] | null>(() => {
@@ -213,7 +214,7 @@ const onWorkPage = computed(
 
 /** What the open workspace shows, named by Cloud: a project, a team, Drafts, or the workspace. */
 const workspaceHeading = ref<string>()
-// Forevector: the Resources page's grid or list, kept while Home is open.
+// The Resources page's grid or list, kept while Home is open.
 const resourcesView = ref<'grid' | 'list'>('grid')
 const pageTitle = computed(() => {
   const location = places.location.value
@@ -228,32 +229,6 @@ const pageTitle = computed(() => {
   return files.value.recents
 })
 
-/**
- * Forevector: the Board's and the sidebar projects' New design file makes one where the person
- * stands, as Aura's Dashboard makes a workspace in the repository open (aura-shell
- * `dashboard/WorkspacesDashboard.tsx:157-163`): in the chosen project's workspace, in the bucket,
- * or among this device's drafts; with every project shown, as Home's own New design does.
- */
-function newInProject(project: string) {
-  if (places.settling.value) return
-  const serverId = places.serverId.value
-  const row = homeFiles.rows.value.find((entry) => entry.project.id === project)
-  const cloud = row?.source.kind === 'cloud' && !row.source.file.shared ? row.source.file : null
-  if (project === DEVICE_PROJECT) emit('new-document', 'design')
-  else if (project === STORAGE_PROJECT)
-    void createCloudDocument({ providerId: activeStorageProviderID.value }, 'design')
-  else if (serverId && cloud)
-    void createCloudDocument(
-      {
-        providerId: CLOUD_STORAGE_PROVIDER_ID,
-        profileId: serverId,
-        containerId: cloud.workspaceId
-      },
-      'design'
-    )
-  else newDocument('design')
-}
-
 // Deleting a stored file asks first; the place stays set while the dialog closes.
 const deleting = shallowRef<StorageDocument | null>(null)
 const deletingFrom = shallowRef<StorageLocation>(activeStorageLocation())
@@ -266,7 +241,7 @@ function askDelete(row: HomeListRow) {
 </script>
 
 <template>
-  <!-- Forevector: laid out as Figma's file browser, its parts in components/forevector/home. -->
+  <!-- Laid out as Figma's file browser, its parts in components/forevector/home. -->
   <FileBrowserLayout
     data-test-id="recent-files-home"
     :bare="onWorkPage"
@@ -279,7 +254,6 @@ function askDelete(row: HomeListRow) {
         :account="places.account.value"
         :checking="places.checking.value"
         :workspaces="places.workspaces.value"
-        :storage="sidebarStorage"
         drafts
         @select="places.select"
         @connect="places.connect"
@@ -289,16 +263,15 @@ function askDelete(row: HomeListRow) {
         @sign-out="places.signOut"
         @new-draft="emit('new-document', 'design')"
       >
-        <template #projects>
-          <FileBrowserProjects
-            :rows="homeFiles.rows.value"
-            @open="homeFiles.open"
-            @create="newInProject"
-          />
+        <!-- The workspace's items in the switcher, its places, and its teams. -->
+        <template #menu="{ workspaceId }">
+          <CloudWorkspaceMenu :workspace-id="workspaceId" />
         </template>
-        <!-- Forevector: the workspace's team row, drafts, projects, teams, and Trash. -->
-        <template #workspace="{ workspaceId, attention }">
-          <CloudWorkspaceTree :workspace-id="workspaceId" :attention="attention" />
+        <template #places="{ workspaceId }">
+          <CloudWorkspacePlaces :workspace-id="workspaceId" />
+        </template>
+        <template #teams="{ workspaceId }">
+          <CloudWorkspaceTree :workspace-id="workspaceId" />
         </template>
       </FileBrowserSidebar>
     </template>
@@ -328,13 +301,13 @@ function askDelete(row: HomeListRow) {
 
     <!-- Nothing until Cloud says which workspace Home opens on. -->
     <template v-if="places.settling.value" />
-    <!-- Forevector: Home › Reviews beside the agent pane, where the Board was. -->
+    <!-- Home › Reviews beside the agent pane, where the Board was. -->
     <HomeAgentLayout v-else-if="places.location.value.kind === 'reviews'" shown>
       <ReviewsPage :files="homeFiles">
         <template #toolbar-end><HomeAgentToggle /></template>
       </ReviewsPage>
     </HomeAgentLayout>
-    <!-- Forevector: Home's list beside the agent pane: every file, or those of one place. -->
+    <!-- Home's list beside the agent pane: every file, or those of one place. -->
     <HomeAgentLayout v-else-if="listProjects !== null" shown>
       <HomeList
         :files="homeFiles"
@@ -357,7 +330,7 @@ function askDelete(row: HomeListRow) {
       :server-id="places.serverId.value"
       query=""
     />
-    <!-- Forevector: Community without a gallery, and the team's Resources. -->
+    <!-- Community without a gallery, and the team's Resources. -->
     <div
       v-else-if="places.location.value.kind === 'community'"
       :class="ui.panel()"

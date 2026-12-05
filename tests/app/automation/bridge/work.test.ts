@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { toolJSONSchema } from '@open-pencil/core/tools'
-import { createToolDescriptors, TASK_TOOL_SPECS, WORK_TOOL_SPECS } from '@open-pencil/mcp/tools'
+import { toolJSONSchema } from '@onnich/core/tools'
+import { createToolDescriptors, TASK_TOOL_SPECS, WORK_TOOL_SPECS } from '@onnich/mcp/tools'
 
 import { forgetSessionDocument, withSessionDocument } from '@/app/automation/bridge/target'
 import { createWorkHandler } from '@/app/automation/bridge/work-handlers'

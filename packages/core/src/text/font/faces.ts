@@ -5,7 +5,7 @@ import {
   parseFontStyle,
   standardStyleName,
   type ParsedFontStyle
-} from '@open-pencil/scene-graph/font-style'
+} from '@onnich/scene-graph/font-style'
 
 import { fontAxes } from './variation'
 

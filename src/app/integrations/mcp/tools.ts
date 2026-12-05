@@ -1,5 +1,5 @@
 /**
- * Forevector: the tools of a person's own MCP servers for models the app calls directly with an
+ * The tools of a person's own MCP servers for models the app calls directly with an
  * API key, as agents get them from their own config: the HTTP servers in Settings › MCP, and on
  * the desktop the stdio servers whose command line the person approved (`./stdio/`). Each server
  * is connected once and kept while it stays on and unchanged; a server that fails to connect is
@@ -15,7 +15,7 @@ import {
 } from '@modelcontextprotocol/client'
 import { jsonSchema, tool, type JSONSchema7, type ToolSet } from 'ai'
 
-import { IS_TAURI } from '@open-pencil/core/constants'
+import { IS_TAURI } from '@onnich/core/constants'
 
 import { describeDiagnosticError, recordMCPConnectionFailure } from '@/app/diagnostics'
 import { appCredentialServices } from '@/app/settings/credentials/app'
@@ -95,7 +95,7 @@ export function userMCPResultText(result: CallToolResult): string {
 }
 
 async function connect(server: UserMCPServer): Promise<Connected> {
-  const client = new Client({ name: 'tomadora', version: '1.0.0' })
+  const client = new Client({ name: 'onnich', version: '1.0.0' })
   client.onclose = () => {
     // A server that ended is connected afresh the next time.
     void pool.get(server.id)?.then(

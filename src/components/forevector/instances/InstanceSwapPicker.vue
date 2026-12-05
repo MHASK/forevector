@@ -6,8 +6,8 @@
  */
 import { computed, ref, shallowRef } from 'vue'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { SceneNode } from '@onnich/scene-graph'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import {

@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { SceneGraph, type Stroke } from '@open-pencil/scene-graph'
-import { createMeshPaint, uniformMesh, withMeshPaints } from '@open-pencil/scene-graph/mesh'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import { SceneGraph, type Stroke } from '@onnich/scene-graph'
+import { createMeshPaint, uniformMesh, withMeshPaints } from '@onnich/scene-graph/mesh'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { SkiaRenderer } from '#core/canvas/renderer/skia'
 

@@ -3,9 +3,9 @@ import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
 import * as v from 'valibot'
 import { nextTick } from 'vue'
 
-import { cloudLocaleUpdateSchema } from '@open-pencil/cloud/contract'
-import { fetchStub } from '@open-pencil/test-support/fetch'
-import { localeSetting } from '@open-pencil/vue/i18n'
+import { cloudLocaleUpdateSchema } from '@onnich/cloud/contract'
+import { fetchStub } from '@onnich/test-support/fetch'
+import { localeSetting } from '@onnich/vue/i18n'
 
 import { addCloudServer, cloudServers, removeCloudServer } from '@/app/cloud/servers/store'
 import {
@@ -69,7 +69,7 @@ beforeEach(() => {
         )
         return Response.json({ ok: true })
       }
-      // Forevector: Tomadora's names.
+      // Onnich's names.
       if (url.pathname === '/.well-known/tomadora')
         return Response.json(cloudDiscoveryFixture(ORIGIN))
       const answer = answers[url.pathname]

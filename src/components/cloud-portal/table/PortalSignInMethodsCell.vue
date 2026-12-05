@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { isKnownSocialProvider } from '@open-pencil/cloud/contract'
+import { isKnownSocialProvider } from '@onnich/cloud/contract'
 
 import { usePortalSignInMethodLabel } from '@/app/cloud-portal/methods'
 import CloudProviderLogo from '@/components/cloud/account/CloudProviderLogo.vue'

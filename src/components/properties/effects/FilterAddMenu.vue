@@ -8,8 +8,8 @@ import {
   DropdownMenuTrigger
 } from 'reka-ui'
 
-import type { Effect, LayerFilterType, ShaderEffectKind } from '@open-pencil/scene-graph'
-import { useRetainedPopup } from '@open-pencil/vue/lifecycle/retention'
+import type { Effect, LayerFilterType, ShaderEffectKind } from '@onnich/scene-graph'
+import { useRetainedPopup } from '@onnich/vue/lifecycle/retention'
 
 import IconButton from '@/components/ui/button/IconButton.vue'
 import AppDropdownMenuRoot from '@/components/ui/menu/AppDropdownMenuRoot.vue'
@@ -37,7 +37,7 @@ const itemCls = menuItem({ justify: 'start' })
 </script>
 
 <template>
-  <!-- Forevector: the Filters section's +, offering the CSS-style filters, the effects the
+  <!-- The Filters section's +, offering the CSS-style filters, the effects the
   section lists, and the shader effects. -->
   <AppDropdownMenuRoot v-model:open="open">
     <DropdownMenuTrigger as-child>

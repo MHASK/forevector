@@ -1,4 +1,4 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 /**
  * The scene graph behind each `FigmaAPI` and node proxy. It lives here rather than on the
@@ -12,7 +12,7 @@ export function bindGraph(owner: object, graph: SceneGraph): void {
   graphs.set(owner, graph)
 }
 
-/** The scene graph a `FigmaAPI` or node proxy edits, for OpenPencil's own code such as tools. */
+/** The scene graph a `FigmaAPI` or node proxy edits, for Onnich's own code such as tools. */
 export function graphOf(owner: object): SceneGraph {
   const graph = graphs.get(owner)
   if (!graph) throw new Error('No scene graph is bound to this object')

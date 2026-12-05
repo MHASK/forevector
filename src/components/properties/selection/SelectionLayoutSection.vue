@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { tv } from 'tailwind-variants'
 
-import { useSelectionLayout } from '@open-pencil/vue/controls/selection-layout'
+import { useSelectionLayout } from '@onnich/vue/controls/selection-layout'
 import {
   editorCommandMetadata,
   formatShortcut,
   useEditorCommands
-} from '@open-pencil/vue/editor/commands'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { PositionControlsRoot } from '@open-pencil/vue/primitives/PositionControls'
+} from '@onnich/vue/editor/commands'
+import { useMessages } from '@onnich/vue/i18n'
+import { PositionControlsRoot } from '@onnich/vue/primitives/PositionControls'
 
 import { useLayoutRows } from '@/app/forevector/design/use-layout-rows'
 import LayoutAlignBar from '@/components/forevector/design/layout/LayoutAlignBar.vue'
@@ -41,7 +41,7 @@ const rows = useLayoutRows()
   <!-- Layout of several selected layers, as in Figma: flow when all can hold an auto layout,
   resizing for the text among them, their sizes, the spacing of a row or column, and clip content
   for those that can clip. -->
-  <!-- Forevector: one Layout section for a multiple selection, as for one layer: the alignments in
+  <!-- One Layout section for a multiple selection, as for one layer: the alignments in
   the head, then X, Y and the angle, W, H and the flips joined, the spacing between the layers, the
   constraints, the flows, Wrap in auto layout as a full-width button with its shortcut, then the
   Absolute position checkbox when every layer is in an auto layout, and Clip content. -->

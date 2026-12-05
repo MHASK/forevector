@@ -1,6 +1,6 @@
-import type { Easing, EasingCurve } from '@open-pencil/scene-graph'
-import { easingText, isSpringCurve } from '@open-pencil/scene-graph/variables'
-import type { MessagesOf } from '@open-pencil/vue/i18n'
+import type { Easing, EasingCurve } from '@onnich/scene-graph'
+import { easingText, isSpringCurve } from '@onnich/scene-graph/variables'
+import type { MessagesOf } from '@onnich/vue/i18n'
 
 type EasingMessages = MessagesOf<'variables/easing'>
 type PresetMessage = keyof EasingMessages

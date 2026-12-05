@@ -1,8 +1,8 @@
-import type { Editor } from '@open-pencil/core'
-import type { VariableCollection } from '@open-pencil/scene-graph'
-import { randomHex } from '@open-pencil/std/random'
+import type { Editor } from '@onnich/core'
+import type { VariableCollection } from '@onnich/scene-graph'
+import { randomHex } from '@onnich/std/random'
 
-import { useOpenPencilBindingProvider } from '#vue/controls/binding-provider/open-pencil'
+import { useOnnichBindingProvider } from '#vue/controls/binding-provider/onnich'
 import type { BindingTarget } from '#vue/controls/binding-provider/types'
 
 import { prepareModeEdit } from './mode-edit'
@@ -57,7 +57,7 @@ function resolveNumber(editor: Editor, id: string, target?: BindingTarget) {
 }
 
 export function useNumberBindingProvider() {
-  return useOpenPencilBindingProvider<number>({
+  return useOnnichBindingProvider<number>({
     types: ['FLOAT'],
     resolve: resolveNumber,
     prepareEdit: (editor, id, target) =>

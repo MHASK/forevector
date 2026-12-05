@@ -1,5 +1,5 @@
 /**
- * Forevector: file previews, in a second document per space that travels peer to peer only, so
+ * File previews, in a second document per space that travels peer to peer only, so
  * the team server holds no image data. A preview is a WebP of at most 48 KB, named by its
  * SHA-256; each file keeps its newest one.
  */

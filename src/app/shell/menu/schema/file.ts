@@ -7,26 +7,26 @@ export const SETTINGS_MENU_ITEM = {
   shortcut: 'Mod+,'
 } satisfies AppMenuActionItem
 
-/** The File menu: documents, tabs, saving, export, and Settings outside macOS. */
+/** The File menu: documents, saving, export, tabs, and Settings outside macOS. */
 export const FILE_MENU: AppMenuGroupSchema = {
   label: 'File',
   paletteIcon: 'file',
   items: [
     { id: 'new', label: 'New Design', shortcut: 'Mod+N' },
-    // Forevector: Design only for now (src/app/forevector/kinds.ts); no New Board.
+    // Design only for now (src/app/forevector/kinds.ts); no New Board.
     { id: 'new-tab', label: 'New Tab', shortcut: 'Mod+T' },
     { id: 'open', label: 'Open…', shortcut: 'Mod+O' },
     { id: 'open-url', label: 'Open from URL…' },
-    // Forevector: a file kept in a git folder, desktop only (forevector/git/open.ts).
+    // A file kept in a git folder, desktop only (forevector/git/open.ts).
     { id: 'open-git', feature: 'desktop', label: 'Open a Git Folder…' },
     { id: 'open-recent', label: 'Open Recent', target: 'native' },
-    // Forevector: Figma's Place image/video shortcut; it places video clips too.
+    // Figma's Place image/video shortcut; it places video clips too.
     { id: 'place', feature: 'document', label: 'Place…', shortcut: 'Mod+Shift+K' },
     { type: 'separator' },
     { id: 'save', feature: 'document', label: 'Save', shortcut: 'Mod+S' },
     { id: 'save-as', feature: 'document', label: 'Save As…', shortcut: 'Mod+Shift+S' },
     { id: 'save-to', feature: 'document', label: 'Save To…' },
-    // Forevector: the file as a folder of text files in a git repository (forevector/git).
+    // The file as a folder of text files in a git repository (forevector/git).
     { id: 'save-to-git', feature: 'git-folder', label: 'Save to a Git Folder…' },
     {
       id: 'save-version',
@@ -35,8 +35,11 @@ export const FILE_MENU: AppMenuGroupSchema = {
       feature: 'cloud-document'
     },
     { id: 'version-history', label: 'Show Version History', feature: 'cloud-document' },
+    // Auto-save is a way of saving, so it ends the saving group; the tab commands
+    // follow export as a group of their own.
+    { id: 'autosave', label: 'Autosave', checkbox: true, feature: 'local-file' },
     { type: 'separator' },
-    // Forevector: Figma's Export… (⇧⌘E), every layer with export settings in one download.
+    // Figma's Export… (⇧⌘E), every layer with export settings in one download.
     {
       id: 'export-all',
       feature: 'document',
@@ -55,7 +58,7 @@ export const FILE_MENU: AppMenuGroupSchema = {
           label: 'PNG',
           palette: { icon: 'download', label: 'exportSelectionAsPNG' }
         },
-        // Forevector: every image format the Export section offers.
+        // Every image format the Export section offers.
         {
           id: 'export-jpg',
           label: 'JPG',
@@ -91,7 +94,7 @@ export const FILE_MENU: AppMenuGroupSchema = {
           label: '.fig',
           palette: { icon: 'download', label: 'exportSelectionAsFig' }
         },
-        // Forevector: the selection, or the page, as a web page with its files in a zip.
+        // The selection, or the page, as a web page with its files in a zip.
         {
           id: 'export-html-project',
           label: 'HTML project',
@@ -100,7 +103,6 @@ export const FILE_MENU: AppMenuGroupSchema = {
       ]
     },
     { type: 'separator' },
-    { id: 'autosave', label: 'Autosave', checkbox: true, feature: 'local-file' },
     { id: 'close', feature: 'document', label: 'Close Tab', shortcut: 'Mod+W' },
     // ⌃Tab on every platform, as in Figma's desktop app, so it is not a MOD shortcut.
     { id: 'previous-tab', label: 'Select Previous Tab', shortcut: 'Control+Shift+Tab' },

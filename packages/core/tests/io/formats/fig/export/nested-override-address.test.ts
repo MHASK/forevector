@@ -1,14 +1,14 @@
 import { beforeAll, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import type { SymbolData } from '@open-pencil/fig/instance-overrides'
-import { initCodec, type NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { registerTestFont } from '@open-pencil/test-support/fonts/bundled'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { parseFigBuffer } from '@onnich/fig'
+import type { SymbolData } from '@onnich/fig/instance-overrides'
+import { initCodec, type NodeChange } from '@onnich/kiwi/fig/codec'
+import { guidToString } from '@onnich/kiwi/fig/guid'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
+import { registerTestFont } from '@onnich/test-support/fonts/bundled'
 beforeAll(() => registerTestFont())
 
 /** The Kiwi codec types only `symbolID`; the rest of the symbol payload is read through here. */

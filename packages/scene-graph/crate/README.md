@@ -1,19 +1,19 @@
-# open-pencil-scene-graph
+# onnich-scene-graph
 
-OpenPencil's scene graph semantics over the `.fig` documents
-[`open-pencil-fig`](https://crates.io/crates/open-pencil-fig) reads: the variable collections and
+Onnich's scene graph semantics over the `.fig` documents
+`onnich-fig` reads: the variable collections and
 variables a document defines, their values in each mode, resolving a variable through aliases,
 composed colors, and formulas, and the values a page's layers take from the variables they bind.
 
 It is the Rust counterpart of the scene graph in
-[OpenPencil](https://github.com/open-pencil/open-pencil), an open-source design editor, whose
+[Onnich](https://github.com/MHASK/forevector), an open-source design editor, whose
 tests compare the two on every document of their fixtures.
 
 ```rust,no_run
-use open_pencil_scene_graph::{Variables, bindings};
+use onnich_scene_graph::{Variables, bindings};
 
 let file = std::fs::read("design.fig")?;
-let document = open_pencil_fig::Document::open(&file)?;
+let document = onnich_fig::Document::open(&file)?;
 let (variables, _diagnostics) = Variables::read(&document)?;
 for variable in variables.variables() {
     println!("{} = {:?}", variable.name, variables.resolve(&variable.id, None));

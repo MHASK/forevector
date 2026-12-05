@@ -4,15 +4,10 @@ import { matchesGlob } from 'node:path'
 
 import * as v from 'valibot'
 
-import { STORY_MODES, type StoryPlan, type StoryTarget } from '@open-pencil/dom-css'
+import { STORY_MODES, type StoryPlan, type StoryTarget } from '@onnich/dom-css'
 
-/**
- * The rules file a Storybook export reads from the working directory when it is there.
- * Forevector: the rebranded name; upstream's {@link LEGACY_RULES_FILE} is read when it is missing.
- */
+/** The rules file a Storybook export reads from the working directory when it is there. */
 export const RULES_FILE = 'tomadora.stories.json'
-/** The name upstream read rules from, still read when the working directory has no {@link RULES_FILE}. */
-const LEGACY_RULES_FILE = 'openpencil.stories.json'
 
 /**
  * A rule for the story files whose `<page>/<name>` path matches its glob: which stories they
@@ -31,11 +26,11 @@ const storyRulesSchema = v.object({ rules: v.array(storyRuleSchema) })
 export type StoryRules = v.InferOutput<typeof storyRulesSchema>
 
 /**
- * The rules in `path`, or in {@link RULES_FILE} (else {@link LEGACY_RULES_FILE}) when no path is
- * given and the working directory has one; null when there are none to read.
+ * The rules in `path`, or in {@link RULES_FILE} when no path is given and the working directory
+ * has one; null when there are none to read.
  */
 export async function readStoryRules(path: string | undefined): Promise<StoryRules | null> {
-  const file = path ?? [RULES_FILE, LEGACY_RULES_FILE].find((name) => existsSync(name))
+  const file = path ?? (existsSync(RULES_FILE) ? RULES_FILE : undefined)
   if (file === undefined) return null
   const parsed = v.safeParse(
     v.pipe(v.string(), v.parseJson(), storyRulesSchema),

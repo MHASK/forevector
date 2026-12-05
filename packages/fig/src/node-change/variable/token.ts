@@ -1,22 +1,22 @@
 import { mapKeys } from 'es-toolkit/object'
 import { isEmptyObject } from 'es-toolkit/predicate'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
 import type {
   PluginDataEntry,
   Variable,
   VariableCollection,
   VariableValue
-} from '@open-pencil/scene-graph'
+} from '@onnich/scene-graph'
 import {
-  OPEN_PENCIL_PLUGIN_DATA,
+  ONNICH_PLUGIN_DATA,
   pluginDataEntry,
   withoutPluginData
-} from '@open-pencil/scene-graph/plugin-data'
+} from '@onnich/scene-graph/plugin-data'
 
 import { readNodeChangePluginData } from '../plugin-data'
 
-const { token, modeConditions, modeAttribute, libraryModes } = OPEN_PENCIL_PLUGIN_DATA
+const { token, modeConditions, modeAttribute, libraryModes } = ONNICH_PLUGIN_DATA
 
 type TokenFields = Pick<Variable, 'unit' | 'expressions'>
 

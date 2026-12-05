@@ -1,7 +1,7 @@
 import type { ComputedRef } from 'vue'
 
-import { useNodeProps } from '@open-pencil/vue/controls/node-props'
-import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
+import { useNodeProps } from '@onnich/vue/controls/node-props'
+import { useSceneComputed } from '@onnich/vue/internal/scene-computed'
 
 import {
   layoutPlace,

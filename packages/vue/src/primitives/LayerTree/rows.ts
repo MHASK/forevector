@@ -1,8 +1,8 @@
 import { computed, onScopeDispose, reactive, ref, watch } from 'vue'
 
-import { canvasRootId } from '@open-pencil/core'
-import type { Editor } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import { canvasRootId } from '@onnich/core'
+import type { Editor } from '@onnich/core'
+import type { SceneNode } from '@onnich/scene-graph'
 
 import { onCollapseAllLayers } from '#vue/editor/events/layers'
 import { LAYER_OUTLINE_FIELDS } from '#vue/primitives/LayerTree/context'
@@ -193,7 +193,7 @@ export function useLayerTreeRows(editor: Editor) {
     editor.onEditorEvent('node:reparented', onNodeReparented),
     editor.onEditorEvent('node:reordered', onNodeReordered),
     editor.onEditorEvent('node:updated', patchTreeNode),
-    // Forevector: Collapse layers (⌥L) closes every open row.
+    // Collapse layers (⌥L) closes every open row.
     onCollapseAllLayers(editor, () => {
       expanded.value = []
     })

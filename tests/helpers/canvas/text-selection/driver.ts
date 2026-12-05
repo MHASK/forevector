@@ -1,6 +1,6 @@
 import { expect, type Page } from '@playwright/test'
 
-import type { StyleRun } from '@open-pencil/scene-graph'
+import type { StyleRun } from '@onnich/scene-graph'
 
 import { CanvasHelper } from '#tests/helpers/canvas'
 import { loadSceneFonts, pageScene, showView } from '#tests/helpers/canvas/page-scene'
@@ -34,7 +34,7 @@ export function textSelectionDriver(page: () => Page) {
       const canvas = new CanvasHelper(page())
       await canvas.dblclick(260, 215)
       await expect
-        .poll(() => page().evaluate(() => window.openPencil?.getStore?.().state.editingTextId))
+        .poll(() => page().evaluate(() => window.onnich?.getStore?.().state.editingTextId))
         .toBe(textId)
       await page().keyboard.press('End')
       for (let step = 0; step < 5; step++) await page().keyboard.press('Shift+ArrowLeft')
@@ -42,14 +42,14 @@ export function textSelectionDriver(page: () => Page) {
 
     runs(): Promise<StyleRun[]> {
       return page().evaluate(
-        (id) => window.openPencil?.getStore?.().graph.getNode(id)?.styleRuns ?? [],
+        (id) => window.onnich?.getStore?.().graph.getNode(id)?.styleRuns ?? [],
         textId
       )
     },
 
     layer(): Promise<LayerBindings | null> {
       return page().evaluate((id) => {
-        const node = window.openPencil?.getStore?.().graph.getNode(id)
+        const node = window.onnich?.getStore?.().graph.getNode(id)
         return node ? { boundVariables: node.boundVariables, textStyleId: node.textStyleId } : null
       }, textId)
     }

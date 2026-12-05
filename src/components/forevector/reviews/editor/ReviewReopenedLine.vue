@@ -2,9 +2,9 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { CommentThread } from '@open-pencil/scene-graph'
-import { reviewState } from '@open-pencil/scene-graph/comments'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { CommentThread } from '@onnich/scene-graph'
+import { reviewState } from '@onnich/scene-graph/comments'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { reviewCanvas } from '@/app/forevector/reviews/canvas'
@@ -25,7 +25,7 @@ function seeChanges() {
 
 <template>
   <div v-if="reopened" :class="ui.reopened()" data-test-id="review-reopened">
-    <!-- Forevector: a review a change reopened: how many layers changed, by whom, and the way to
+    <!-- A review a change reopened: how many layers changed, by whom, and the way to
          see them beside what was approved. -->
     <icon-lucide-file-diff :class="ui.reopenedIcon()" aria-hidden="true" />
     <p :class="ui.reopenedText()">

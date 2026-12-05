@@ -1,7 +1,7 @@
 import { watchDebounced } from '@vueuse/core'
 import { computed, shallowRef, watch } from 'vue'
 
-import { SECOND_MS } from '@open-pencil/std/timing'
+import { SECOND_MS } from '@onnich/std/timing'
 
 import type { EditorStore } from '@/app/editor/session'
 import { branches } from '@/app/forevector/versions/app'
@@ -35,7 +35,7 @@ interface Compared {
 const comparisons = new WeakMap<EditorStore, Compared>()
 
 /**
- * Forevector: what the branch shown in `store` changed, layer by layer, against main: the
+ * What the branch shown in `store` changed, layer by layer, against main: the
  * three-way diff once as the branch opens (`compareBranch`), then again with the tab's own layers
  * once edits settle and the browser is idle, never per keystroke. Empty on main.
  */

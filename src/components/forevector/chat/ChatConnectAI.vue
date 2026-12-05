@@ -1,13 +1,12 @@
 <script setup lang="ts">
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import AIConnect from '@/components/forevector/ai/AIConnect.vue'
 import EmptyState from '@/components/forevector/character/EmptyState.vue'
 
 /**
- * Forevector: the agent chat with nothing connected (the board "Agent chat, no AI connected"): the
- * dino holding the unplugged cable, what to do, and the connect rows in place, so the file stays in
- * view and nothing opens over it. Once one connects, the chat takes its place.
+ * The agent chat with nothing connected (the board "Agent chat, no AI connected"): what
+ * to do, and the connect rows in place, so the file stays in view and nothing opens over it. Once one connects, the chat takes its place.
  */
 const t = useMessages('ai/connect')
 </script>
@@ -17,8 +16,7 @@ const t = useMessages('ai/connect')
     class="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto"
     data-test-id="provider-setup"
   >
-    <EmptyState class="pb-4" :heading="t.chatTitle" :detail="t.chatDescription">
-    </EmptyState>
+    <EmptyState class="pb-4" :heading="t.chatTitle" :detail="t.chatDescription"> </EmptyState>
     <div class="w-full px-4 pb-6">
       <AIConnect variant="chat">
         <template #header="{ title, description }">

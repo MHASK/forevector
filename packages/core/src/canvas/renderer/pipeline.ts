@@ -1,6 +1,6 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { getAxisAlignedWorldBounds } from '@open-pencil/scene-graph/coordinate'
+import type { Canvas } from '@onnich/canvaskit'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { getAxisAlignedWorldBounds } from '@onnich/scene-graph/coordinate'
 
 import { needsImagePreviews } from '#core/canvas/images/previews'
 import { setLayoutGuidesShown } from '#core/canvas/layout-grids'
@@ -19,6 +19,7 @@ import { emitNavigationTrace } from '#core/profiler'
 import { documentSurfaceFor, presentDocumentSurface } from './document-surface'
 import { drawChromePass, drawLabelPass, drawOverlayPass } from './overlay-pass'
 import { recordPicture } from './picture'
+import { releasePictures } from './state'
 import { hasTransientPreviews, renderPageWithPreviews } from './transient-previews'
 import { computeContentBounds } from './visual-bounds'
 
@@ -43,23 +44,39 @@ export function withoutTextEdit<T>(
   }
 }
 
+type SceneExportRenderer = Pick<
+  SkiaRenderer,
+  | 'worldViewport'
+  | 'viewportImageRendering'
+  | 'renderNode'
+  | 'nodePaths'
+  | 'editingTextId'
+  | 'invalidateNodePicture'
+  | 'documentColorSpace'
+  | 'useDocumentColorSpace'
+>
+
 export function renderSceneToCanvas(
-  r: Pick<
-    SkiaRenderer,
-    | 'worldViewport'
-    | 'viewportImageRendering'
-    | 'renderNode'
-    | 'nodePaths'
-    | 'editingTextId'
-    | 'invalidateNodePicture'
-    | 'documentColorSpace'
-    | 'useDocumentColorSpace'
-  >,
+  r: SceneExportRenderer,
   canvas: Canvas,
   graph: SceneGraph,
   pageId: string,
   overlays: RenderOverlays = {}
 ): void {
+  withSceneExport(r, graph, () => {
+    const pageNode = graph.getNode(pageId)
+    if (pageNode) {
+      for (const childId of pageNode.childIds) r.renderNode(canvas, graph, childId, overlays)
+    }
+  })
+}
+
+/**
+ * Runs `draw` with the renderer set as an export draws `graph`: its colours, whole
+ * images, the text being edited as it is saved, and nothing culled. `renderSceneToCanvas` draws a
+ * page so at once; a cover drawn over slices (`io/formats/raster/parts`) draws a slice so.
+ */
+export function withSceneExport<T>(r: SceneExportRenderer, graph: SceneGraph, draw: () => T): T {
   r.nodePaths.releaseUncached()
   const prevViewport = r.worldViewport
   const previewMode = r.viewportImageRendering
@@ -68,12 +85,7 @@ export function renderSceneToCanvas(
   r.viewportImageRendering = false
   r.worldViewport = { x: -1e9, y: -1e9, w: 2e9, h: 2e9 }
   try {
-    withoutTextEdit(r, () => {
-      const pageNode = graph.getNode(pageId)
-      if (pageNode) {
-        for (const childId of pageNode.childIds) r.renderNode(canvas, graph, childId, overlays)
-      }
-    })
+    return withoutTextEdit(r, draw)
   } finally {
     r.worldViewport = prevViewport
     r.viewportImageRendering = previewMode
@@ -99,7 +111,12 @@ function syncImageMemory(r: SkiaRenderer, state: EditorState, graph: SceneGraph)
     r.viewportImageRendering !== previewMode ||
     (previewMode && r.images.memoryPage !== state.currentPageId)
   ) {
-    r.invalidateAllPictures()
+    // Another page of the document keeps the pages' indexes and tiles.
+    if (r.images.memoryGraph === graph && r.viewportImageRendering === previewMode) {
+      releasePictures(r)
+    } else {
+      r.invalidateAllPictures()
+    }
     r.images.cache.clear()
     // Previews of another document hold its encoded images, which a document without
     // previews would otherwise keep alive.
@@ -152,13 +169,13 @@ export function renderFromEditorState(
   const { editChrome, live, edits } = profile
   r.pageDotGrid = profile.dotGrid
   r.sectionTitles = profile.sectionTitles
-  // Forevector: View › Layout guides (⌃G).
+  // View › Layout guides (⌃G).
   setLayoutGuidesShown(r, state.showLayoutGuides !== false)
   r.editHandles = edits && profile.layerEdits === 'all'
   render(
     r,
     graph,
-    // Forevector: comment mode hides the selection's outline, handles and size label; the Layers
+    // Comment mode hides the selection's outline, handles and size label; the Layers
     // panel keeps showing it and it comes back on leaving (forevector/comments).
     editChrome && state.activeTool !== 'COMMENT' ? state.selectedIds : new Set<string>(),
     {
@@ -166,12 +183,12 @@ export function renderFromEditorState(
       playIslands: live ? new Set(playIslandRoots(graph, state.currentPageId)) : undefined,
       // The Animate tab's Play moves the slide's layers through its build.
       layerMotion: state.buildPreview?.layers,
-      // Forevector: Motion mode's playhead.
+      // Motion mode's playhead.
       motion: state.motionPreview?.layers,
       hoveredNodeId: editChrome ? state.hoveredNodeId : null,
       showPixelGrid: showsPixelGrid(profile, state),
       showSizeLabels: state.showSizeLabels,
-      // Forevector: the size label names a hugging or filling side.
+      // The size label names a hugging or filling side.
       sizingWords: state.sizingWords,
       gradientEdit: state.gradientEdit,
       blurRampEdit: state.blurRampEdit,
@@ -391,7 +408,7 @@ export function render(
 
       p.beginPhase('render:scene')
       if (layer === 'scene' && !requiresUncachedSceneRender) {
-        // Forevector: the layers a drag moves, resizes, or rotates draw over the tiles meanwhile.
+        // The layers a drag moves, resizes, or rotates draw over the tiles meanwhile.
         r.tiledScene.liftLayers(overlays.transforming ? selectedIds : null)
         // The scene layer is tiles, idle or moving; the whole-scene picture serves one canvas.
         const tiled = r.tiledScene.renderFrame(

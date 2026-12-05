@@ -13,8 +13,8 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed, ref, useTemplateRef, watch } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { errorMessage } from '@onnich/std/errors'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { STATUS_STAGE, TASK_STATUSES } from '@/app/forevector/work/model'
 import type { TaskPerson } from '@/app/forevector/work/tasks/view/people'
@@ -48,7 +48,7 @@ export interface TaskCreateInput {
 }
 
 /**
- * Forevector: the new-task dialog, Aura's `TaskCreateDialog` on `TasksCreateDialog` (aura-shell
+ * The new-task dialog, Aura's `TaskCreateDialog` on `TasksCreateDialog` (aura-shell
  * `components/tasks/TaskCreateDialog.tsx`, `components/ui/tasks-create.tsx`): a title over a
  * description, chips naming where the task will point (its file, page and frame, each one taken off
  * with its X, the levels inside it going too), and a footer with the status, the owners (you, to

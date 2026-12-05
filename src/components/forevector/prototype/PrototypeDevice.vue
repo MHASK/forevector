@@ -2,9 +2,9 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { PrototypeDevice } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { PrototypeDevice } from '@onnich/scene-graph'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import {
@@ -25,7 +25,7 @@ import { usePrototypeLabels } from './labels'
 import PrototypeColorField from './PrototypeColorField.vue'
 
 /**
- * Forevector: the page's prototype settings, as Figma UI3 shows them with nothing selected: the
+ * The page's prototype settings, as Figma UI3 shows them with nothing selected: the
  * device the player shows frames in, as a plain outline, and the colour around it.
  */
 const store = useEditorStore()

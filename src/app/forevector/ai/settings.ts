@@ -2,7 +2,7 @@ import { openOnboarding, showOnboardingStep } from '@/app/forevector/onboarding/
 import { openSettingsDialog, settingsDialogOpen } from '@/app/settings/dialog'
 
 /**
- * Forevector: every "set up AI" entry point opens Settings > AI, Aura's Agents page
+ * Every "set up AI" entry point opens Settings > AI, Aura's Agents page
  * (`openModelSettings("agents")`), over whatever is open; nothing opens a dialog over a file.
  */
 export function openAISettings(): void {

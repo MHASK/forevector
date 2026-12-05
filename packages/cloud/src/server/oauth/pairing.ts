@@ -17,8 +17,8 @@ import { fromUint8Array } from 'js-base64'
 import type { Kysely } from 'kysely'
 import * as v from 'valibot'
 
-import { randomHex } from '@open-pencil/std/random'
-import { MINUTE_MS } from '@open-pencil/std/timing'
+import { randomHex } from '@onnich/std/random'
+import { MINUTE_MS } from '@onnich/std/timing'
 
 import { OAuthRequestError } from './service'
 

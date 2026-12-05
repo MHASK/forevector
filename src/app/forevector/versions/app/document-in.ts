@@ -1,5 +1,5 @@
 /**
- * Forevector: a tab's document is in, bound to where it is kept, whether the tab is in front or
+ * A tab's document is in, bound to where it is kept, whether the tab is in front or
  * an agent opened it behind. Branches arm the auto-branch here rather than once the tab is drawn
  * (`onTabDocumentShown`): an agent edits a file it opened behind, or a file it just made, before
  * anyone looks at it, and those edits went straight to the file on disk (user, 2026-12-04: branch

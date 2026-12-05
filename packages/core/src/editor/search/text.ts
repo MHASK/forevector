@@ -1,11 +1,11 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { paragraphStylesAfterEdit } from '@open-pencil/scene-graph/text'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { paragraphStylesAfterEdit } from '@onnich/scene-graph/text'
 
 import { getNodeEditCapability } from '#core/editor/capabilities'
 import { runsAfterTyping } from '#core/text/style-runs'
 
 /**
- * Forevector: find and replace in a text's characters, as Figma's Find and replace does: without
+ * Find and replace in a text's characters, as Figma's Find and replace does: without
  * regard to case, and a replacement taking the style of the characters it replaces.
  */
 

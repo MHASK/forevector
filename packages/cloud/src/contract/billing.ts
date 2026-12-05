@@ -11,7 +11,7 @@ export const CLOUD_BILLING_CONTRACT_VERSION = '1' as const
  * The `aud` of the tokens Cloud signs for its billing service, with the services' signing key,
  * whose public keys it publishes at `CLOUD_SERVICES_JWKS_PATH`.
  */
-export const CLOUD_BILLING_TOKEN_AUDIENCE = 'openpencil-billing' as const
+export const CLOUD_BILLING_TOKEN_AUDIENCE = 'onnich-billing' as const
 
 /**
  * The page of a Cloud server where the signed-in person sees their plan, buys a plan or credits,

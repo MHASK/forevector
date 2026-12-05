@@ -4,12 +4,12 @@ import { dirname, join } from 'node:path'
 import { omit } from 'es-toolkit/object'
 import * as v from 'valibot'
 
-import { isToolExposed, toolChangesDocument, toolInputFor } from '@open-pencil/core/tools'
+import { isToolExposed, toolChangesDocument, toolInputFor } from '@onnich/core/tools'
 import {
   DESIGN_TOOLS_INSTRUCTIONS,
   getMCPToolDefinitions,
   toolInputSchema
-} from '@open-pencil/mcp/tools'
+} from '@onnich/mcp/tools'
 
 /**
  * The design tools a Cloud server lists to MCP clients, generated from Core's: Cloud holds no
@@ -22,11 +22,11 @@ const INPUT_SCHEMA_TARGET = 'draft-2020-12'
 
 /**
  * Tools that reach past the document an app was granted: the person's paid search provider, and
- * their component libraries. Forevector: and their paid image service (`generate_image`).
+ * their component libraries. And their paid image service (`generate_image`).
  */
 const OUTSIDE_DOCUMENT = new Set(['search_web', 'list_libraries', 'generate_image'])
 
-/** Tools whose `path` names a file the local MCP server writes (`FILE_OUTPUTS` in `@open-pencil/mcp`). */
+/** Tools whose `path` names a file the local MCP server writes (`FILE_OUTPUTS` in `@onnich/mcp`). */
 const FILE_OUTPUT_TOOLS = new Set(['export_svg', 'get_jsx', 'export_image', 'export_pdf'])
 
 /** A tool's input without the file it would write, which a server has no disk of the caller's for. */

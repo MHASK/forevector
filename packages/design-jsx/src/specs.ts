@@ -1,6 +1,6 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { SPEC_WIDTH, specFrameFields } from '@open-pencil/scene-graph/generated'
-import { joinSpecBlocks, specBlockLayers } from '@open-pencil/scene-graph/specs'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { SPEC_WIDTH, specFrameFields } from '@onnich/scene-graph/generated'
+import { joinSpecBlocks, specBlockLayers } from '@onnich/scene-graph/specs'
 
 import { readElementProps, specPropsSchema } from './schema'
 import type { TreeNode } from './tree'

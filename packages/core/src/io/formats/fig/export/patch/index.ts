@@ -1,33 +1,29 @@
 import { isEqual } from 'es-toolkit/predicate'
 
-import {
-  figCheckpointRecords,
-  type FigArchiveRecordInfo,
-  type FigRecordPatch,
-  type FigUnreadVariable
-} from '@open-pencil/fig'
+import { type FigArchiveRecordInfo, type FigRecordPatch, type FigUnreadVariable } from '@onnich/fig'
 import {
   nameImagesForFigma,
   type FigNodeChangeExportRuntime,
   sceneNodeToKiwi
-} from '@open-pencil/fig/node-change'
-import { guidToString, stringToGuid } from '@open-pencil/kiwi/fig/guid'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { isGeneratedFrame } from '@open-pencil/scene-graph/generated'
-import { computeImageHash } from '@open-pencil/scene-graph/images'
-import { hasMotion } from '@open-pencil/scene-graph/motion'
-import { siblingOrderKeys } from '@open-pencil/scene-graph/order-keys'
-import type { GUID } from '@open-pencil/scene-graph/primitives'
-import { ownsSlotContent } from '@open-pencil/scene-graph/slots'
+} from '@onnich/fig/node-change'
+import { guidToString, stringToGuid } from '@onnich/kiwi/fig/guid'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { isGeneratedFrame } from '@onnich/scene-graph/generated'
+import { computeImageHash } from '@onnich/scene-graph/images'
+import { hasMotion } from '@onnich/scene-graph/motion'
+import { siblingOrderKeys } from '@onnich/scene-graph/order-keys'
+import type { GUID } from '@onnich/scene-graph/primitives'
+import { ownsSlotContent } from '@onnich/scene-graph/slots'
 import {
   collectionsBoundIn,
   getNodeVariableModeId,
   layersResolvingCollections,
   layersUsingVariables
-} from '@open-pencil/scene-graph/variables'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@onnich/scene-graph/variables'
+import { appendAll } from '@onnich/std/arrays'
 
 import { figCompressionLevel } from '#core/io/formats/fig/compression'
+import { WHOLE_WRITE, type ExportPace } from '#core/io/formats/fig/export/pace'
 import {
   figExportRecordOptions,
   type FigExportSetup,
@@ -46,16 +42,18 @@ import {
   archiveChanges,
   type ArchiveChangeSummary
 } from '#core/kiwi/fig/session/archive/changes'
-import {
-  isReaderPagePending,
-  populateFigPage,
-  readerCheckpoint
-} from '#core/kiwi/fig/session/document-state'
+import { isReaderPagePending } from '#core/kiwi/fig/session/document-state'
 
+import {
+  type ArchiveRecords,
+  archiveRecords,
+  enclosingComponent,
+  loadComponentUsePages
+} from './archived'
 import { narrowToChangedFields, type RecordWriter } from './fields'
 import { addKeptComponents, keptUsedOnUnloadedPages } from './kept'
 import { addAnimatedSlides, addTransitionSlides } from './slides'
-import { stylePositions } from './style-positions' // Forevector: styles keep their list order
+import { stylePositions } from './style-positions' // Styles keep their list order
 
 /**
  * The layer whose record holds a layer: itself, or the outermost instance or generated frame it
@@ -75,16 +73,6 @@ function recordOwner(graph: SceneGraph, id: string): string | null {
   return null
 }
 
-/** The component definition a record sits in, if any. */
-function enclosingComponent(graph: SceneGraph, id: string): SceneNode | undefined {
-  for (let node = graph.getNode(id); node;) {
-    if (node.type === 'COMPONENT') return node
-    if (node.type === 'CANVAS') return undefined
-    node = node.parentId ? graph.getNode(node.parentId) : undefined
-  }
-  return undefined
-}
-
 interface RecordPlan {
   /** Layers whose records are written: pages, and layers outside instances. */
   records: Set<string>
@@ -93,31 +81,10 @@ interface RecordPlan {
   replaceVariables: boolean
 }
 
-/** The layer each archive record became, by record GUID, and the record each such layer is. */
-interface ArchiveRecords {
-  byGuid: ReadonlyMap<string, string>
-  byNode: ReadonlyMap<string, string>
-  /** Records a component loop repair left out, which have no layer to keep them. */
-  dropped: readonly string[]
-  /** Kept main components that instances on pages not loaded yet still use. */
-  keptUsedUnloaded?: ReadonlySet<string>
-}
-
-function archiveRecords(graph: SceneGraph): ArchiveRecords | null {
-  const checkpoint = readerCheckpoint(graph)
-  if (!checkpoint) return null
-  const byGuid = figCheckpointRecords(checkpoint)
-  return {
-    byGuid,
-    byNode: new Map([...byGuid].map(([guid, nodeId]) => [nodeId, guid])),
-    dropped: checkpoint.droppedRecordIds ?? []
-  }
-}
-
 /**
  * A set's variants write their copies of its boolean, text, swap, and slot properties from the
  * set's, so an edited set writes its variants too; only the fields that differ are patched. A
- * variant defining a property itself, as an older OpenPencil saved one, writes it as its set's,
+ * variant defining a property itself, as an older Onnich saved one, writes it as its set's,
  * which the set's saved record lacks, so an edited one writes its set and siblings as well.
  */
 function addSetVariants(
@@ -229,8 +196,15 @@ function savedModeId(
   return graph.variableCollections.get(collectionId)?.defaultModeId
 }
 
-/** Siblings keep the positions the archive saved; one that cannot moves, and so is written. */
-function siblingPositions(graph: SceneGraph, records: Set<string>): Map<string, string> {
+/**
+ * Siblings keep the positions the archive saved; one that cannot moves, and so is written.
+ * `positions` the export was given come first.
+ */
+function siblingPositions(
+  graph: SceneGraph,
+  records: Set<string>,
+  positions?: ReadonlyMap<string, string>
+): Map<string, string> {
   const orderKeys = new Map<string, string>()
   const parents = new Set<string>()
   for (const id of records) {
@@ -241,7 +215,9 @@ function siblingPositions(graph: SceneGraph, records: Set<string>): Map<string, 
   for (const parentId of parents) {
     // Styles are records of the internal canvas, wherever the document keeps them.
     const siblings = graph.getChildren(parentId).filter((child) => child.sharedStyleType === null)
-    const keys = siblingOrderKeys(siblings.map((sibling) => sibling.source.orderKey))
+    const keys = siblingOrderKeys(
+      siblings.map((sibling) => positions?.get(sibling.id) ?? sibling.source.orderKey)
+    )
     siblings.forEach((sibling, index) => {
       orderKeys.set(sibling.id, keys[index])
       if (keys[index] !== sibling.source.orderKey) records.add(sibling.id)
@@ -253,7 +229,8 @@ function siblingPositions(graph: SceneGraph, records: Set<string>): Map<string, 
 function planRecords(
   graph: SceneGraph,
   changes: ArchiveChangeSummary,
-  archived: ArchiveRecords
+  archived: ArchiveRecords,
+  positions?: ReadonlyMap<string, string>
 ): RecordPlan {
   const records = new Set<string>()
   const add = (id: string) => {
@@ -262,6 +239,11 @@ function planRecords(
     return owner
   }
   for (const id of changes.touched) add(id)
+  // A layer given a position its archive record lacks is written at it.
+  for (const [id, position] of positions ?? []) {
+    const node = graph.getNode(id)
+    if (node?.parentId && node.type !== 'CANVAS' && position !== node.source.orderKey) add(id)
+  }
   addSetVariants(graph, changes, add)
   addModeChangeUsers(graph, add)
   addComponentInstances(graph, records, add)
@@ -275,7 +257,7 @@ function planRecords(
   )
   const replaceVariables = changes.changedVariables.size > 0 || changes.collectionsChanged
   if (replaceVariables) addVariableUsers(graph, changes, add)
-  const orderKeys = siblingPositions(graph, records)
+  const orderKeys = siblingPositions(graph, records, positions)
   stylePositions(graph, records, orderKeys)
   // Last, as every step above may add a layer inside a component the save leaves out.
   const isUnused = (id: string) => graph.closest(id, (node) => unused.has(node.id)) !== undefined
@@ -285,47 +267,6 @@ function planRecords(
     if (!graph.nodes.has(nodeId) || isUnused(nodeId)) removed.push(stringToGuid(guid))
   for (const guid of archived.dropped) removed.push(stringToGuid(guid))
   return { records, orderKeys, removed, replaceVariables }
-}
-
-/** Components holding edited layers, by archive GUID, for finding the pages that use them. */
-function editedComponents(
-  graph: SceneGraph,
-  changes: ArchiveChangeSummary,
-  archived: ArchiveRecords
-): string[] {
-  const components = new Set<string>()
-  for (const id of changes.touched) {
-    const component = enclosingComponent(graph, id)
-    const guid = component ? archived.byNode.get(component.id) : undefined
-    if (guid) components.add(guid)
-  }
-  // A main component deleted since it loaded: pages not loaded yet may hold instances of it, and
-  // loading them builds it again on the internal page, as Figma keeps it for them.
-  for (const [sourceId, layerId] of readerCheckpoint(graph)?.componentIds ?? []) {
-    if (!graph.nodes.has(layerId)) components.add(sourceId)
-  }
-  return [...components]
-}
-
-/**
- * Instances on pages not loaded yet still carry the overrides and sizes derived from their
- * components as saved. Loading those pages lets the edits reach them, and their records follow.
- */
-async function loadComponentUsePages(
-  graph: SceneGraph,
-  archive: FigArchiveAccess,
-  changes: ArchiveChangeSummary,
-  archived: ArchiveRecords
-): Promise<boolean> {
-  const components = editedComponents(graph, changes, archived)
-  if (components.length === 0) return false
-  let loaded = false
-  for (const pageGuid of await archive.componentPages(components)) {
-    const pageId = archived.byGuid.get(pageGuid)
-    if (pageId && isReaderPagePending(graph, pageId))
-      loaded = populateFigPage(graph, pageId) || loaded
-  }
-  return loaded
 }
 
 function writeRecords(
@@ -458,11 +399,14 @@ async function buildPatch(
   info: FigArchiveRecordInfo,
   changes: ArchiveChangeSummary,
   archived: ArchiveRecords,
-  withoutComments = false
+  withoutComments = false,
+  positions?: ReadonlyMap<string, string>,
+  pace: ExportPace = WHOLE_WRITE
 ): Promise<{ patch: FigRecordPatch; graph: SceneGraph } | null> {
   // Serializing reads the document and writes nothing to it, so the records come from it directly.
   const graph = source
-  const plan = planRecords(graph, changes, archived)
+  const plan = planRecords(graph, changes, archived, positions)
+  await pace.check()
   const setup = await prepareFigExport(graph, runtime, {
     nextLocalId: info.nextLocalId,
     blobs: Array.from({ length: info.blobCount }, () => new Uint8Array(0)),
@@ -470,10 +414,12 @@ async function buildPatch(
     archiveRecordIds: info.recordIds,
     archiveResourceIds: changes.resourceIds,
     unreadVariables: info.unreadVariables,
-    withoutComments
+    withoutComments,
+    pace
   })
   const records = writeRecords(setup, plan, new Set(info.recordIds))
   if (!records) return null
+  await pace.check()
   // The document's own fields, its plugin data among them, are written on the document record,
   // and so is leaving out comments the archive may hold.
   if (changes.documentChanged || changes.touched.has(graph.rootId) || withoutComments)
@@ -495,7 +441,9 @@ async function buildPatch(
     info,
     archived.byGuid,
     records,
-    baselineWriter(info)
+    baselineWriter(info),
+    setup.fontDigestMap,
+    pace
   )
   return {
     graph,
@@ -513,7 +461,7 @@ const archiveImagesChecked = new WeakMap<FigArchiveAccess, Promise<boolean>>()
 
 /**
  * Whether every image the archive `graph` was opened from holds is stored under the SHA-1 of its
- * bytes, the only name Figma reads. Archives OpenPencil wrote before image names were SHA-1 are
+ * bytes, the only name Figma reads. Archives Onnich wrote before image names were SHA-1 are
  * not, and records a save leaves untouched point at those names, so such a document is written
  * whole, which names every image as Figma needs, instead of reusing its archive. The archive
  * does not change, so it is checked once; a document with no archive has nothing to check.
@@ -544,17 +492,20 @@ export function archiveImagesNamedForFigma(graph: SceneGraph): Promise<boolean> 
 export async function writePatchedFigFile(
   source: SceneGraph,
   runtime: FigNodeChangeExportRuntime,
-  options: FigFileExtrasOptions = {}
+  options: FigFileExtrasOptions = {},
+  pace: ExportPace = WHOLE_WRITE
 ): Promise<ReadableStream<Uint8Array> | null> {
   const archive = figArchive(source)
   const changes = archiveChanges(source)
   const loaded = archiveRecords(source)
   if (!archive || !changes || !loaded) return null
+  await pace.check()
   // Pages loaded for the components add their records, so the map is read again after them.
   const records = (await loadComponentUsePages(source, archive, changes, loaded))
     ? archiveRecords(source)
     : loaded
   if (!records) return null
+  await pace.check()
   const keptUsedUnloaded = await keptUsedOnUnloadedPages(source, {
     guidOf: (layerId) => records.byNode.get(layerId),
     pagesUsing: (guids) => archive.componentPages(guids),
@@ -565,10 +516,21 @@ export async function writePatchedFigFile(
   })
   const archived = { ...records, keptUsedUnloaded }
   const info = await archive.info()
-  const built = await buildPatch(source, runtime, info, changes, archived, options.withoutComments)
+  const built = await buildPatch(
+    source,
+    runtime,
+    info,
+    changes,
+    archived,
+    options.withoutComments,
+    options.positions,
+    pace
+  )
   if (!built) return null
+  // The records hold the document as one state of it; the rest keeps its own pace.
+  pace.seal()
   const imageNames = nameImagesForFigma(built.patch.records, built.graph.images)
-  // Forevector: new clips go under `videos/`, and the archive's own clips stay where they are.
+  // New clips go under `videos/`, and the archive's own clips stay where they are.
   const { extras, archivedImages } = await patchedFileExtras(built, info, imageNames, options)
   return archive.patch(built.patch, {
     thumbnailPNG: extras.thumbnailPNG,

@@ -1,5 +1,5 @@
-import type { Easing, SceneGraph, Variable, VariableValue } from '@open-pencil/scene-graph'
-import { isEasing, type Motion } from '@open-pencil/scene-graph/variables'
+import type { Easing, SceneGraph, Variable, VariableValue } from '@onnich/scene-graph'
+import { isEasing, type Motion } from '@onnich/scene-graph/variables'
 
 /** A variable a duration or easing can follow. */
 export interface MotionVariable {

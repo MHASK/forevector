@@ -4,10 +4,10 @@ export type CreateDocumentRecord = {
   id: string
   workspaceId: string
   name: string
-  // Forevector: a canvas project too.
+  // A canvas project too.
   kind: 'design' | 'board' | 'slides' | 'canvas'
   createdBy: string
-  /** Forevector: the project it is filed under; none for a draft. */
+  /** The project it is filed under; none for a draft. */
   projectId?: string | null
 }
 

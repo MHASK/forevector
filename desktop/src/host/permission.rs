@@ -2,7 +2,7 @@
 //! window, under a label no other window can take, and only that window can answer: the editor
 //! hears that an agent is waiting, never the question's handle.
 //!
-//! Forevector: the window is off (`ASK_IN_WINDOW`), so nothing covers the file: each question is
+//! The window is off (`ASK_IN_WINDOW`), so nothing covers the file: each question is
 //! a card in the editor's agent chat (`src/app/forevector/asks`). The app still decides: the
 //! editor reads the questions waiting with `permission_pending`, each with a token of its own, and
 //! answers one with `permission_reply`, which takes the answer once, only with that question's
@@ -26,17 +26,17 @@ pub const WINDOW: &str = "permission";
 /// What the window hears when the questions change.
 const CHANGED_EVENT: &str = "permission:changed";
 
-/// Forevector: whether questions go to the native window, as upstream asks them. Off: the editor
+/// Whether questions go to the native window. Off: the editor
 /// shows each as a card in its agent chat and answers through `permission_reply`.
 const ASK_IN_WINDOW: bool = false;
-/// Forevector: what the editor hears when the questions change.
+/// What the editor hears when the questions change.
 const ASKED_EVENT: &str = "permission:asked";
-/// Forevector: how long a question waits for the person before it is refused. The card asks
+/// How long a question waits for the person before it is refused. The card asks
 /// quietly and the agent waits meanwhile, so it waits longer than the window's minute did.
 pub const QUESTION_EXPIRY: Duration = Duration::from_secs(30 * 60);
-/// Forevector: the answer that allows a mode, a file, or a work step.
+/// The answer that allows a mode, a file, or a work step.
 const ALLOW: &str = "allow";
-/// Forevector: the file in the app's data folder every answer is added to.
+/// The file in the app's data folder every answer is added to.
 const ANSWER_LOG: &str = "permission-answers.log";
 
 /// What an agent asks.
@@ -51,7 +51,7 @@ pub enum Question {
     Tool { agent: String, params: Value },
     /// To switch to a mode in which it runs tools without asking.
     Mode { agent: String, mode: String },
-    /// For an OpenPencil tool to read or write a file the caller named. `client` is the MCP
+    /// For an Onnich tool to read or write a file the caller named. `client` is the MCP
     /// client's own name, empty when it gave none.
     File {
         client: String,
@@ -59,7 +59,7 @@ pub enum Question {
         write: bool,
         path: String,
     },
-    /// Forevector: for an agent outside the app, working through the MCP server's work tools, to
+    /// For an agent outside the app, working through the MCP server's work tools, to
     /// take a step on Home's files and tasks the person allows first
     /// (`src/app/forevector/work/tools/risk.ts`). `action` is the step as a sentence, `detail`
     /// what it touches.
@@ -71,7 +71,7 @@ pub enum Question {
 }
 
 impl Question {
-    /// Forevector: whether `option` is an answer this question offers: one of a tool request's
+    /// Whether `option` is an answer this question offers: one of a tool request's
     /// own options, or `allow` for the others.
     fn offers(&self, option: &str) -> bool {
         match self {
@@ -87,7 +87,7 @@ impl Question {
         }
     }
 
-    /// Forevector: what the answer log records about the question, without the tool's input.
+    /// What the answer log records about the question, without the tool's input.
     fn logged(&self) -> Value {
         match self {
             Self::Tool { agent, params } => serde_json::json!({
@@ -133,7 +133,7 @@ pub struct Shown {
     question: Question,
 }
 
-/// Forevector: a question as the editor's chat card shows it: what the window shows, the token
+/// A question as the editor's chat card shows it: what the window shows, the token
 /// that answers it, and how long it has left.
 #[derive(Clone, Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -144,7 +144,7 @@ pub struct Asked {
     expires_in_ms: u64,
 }
 
-/// Forevector: why the editor's answer was not taken.
+/// Why the editor's answer was not taken.
 #[derive(Debug, PartialEq, Eq)]
 pub enum NotTaken {
     /// The question no longer waits: answered, withdrawn, or refused once it expired.
@@ -168,7 +168,7 @@ impl std::fmt::Display for NotTaken {
     }
 }
 
-/// Forevector: an answer the editor gave, as the log keeps it.
+/// An answer the editor gave, as the log keeps it.
 #[derive(Debug)]
 pub struct Answered {
     id: u64,
@@ -181,7 +181,7 @@ struct Pending {
     process: u32,
     session: String,
     reply: oneshot::Sender<Reply>,
-    /// Forevector: what the editor answers this question with, and when it was asked.
+    /// What the editor answers this question with, and when it was asked.
     token: String,
     asked: Instant,
 }
@@ -200,7 +200,7 @@ pub struct Permissions {
     queue: Mutex<Queue>,
 }
 
-/// Forevector: a token no one can guess, so an answer reaches only the question it was shown for.
+/// A token no one can guess, so an answer reaches only the question it was shown for.
 fn new_token() -> String {
     let mut bytes = [0u8; 16];
     if getrandom::fill(&mut bytes).is_err() {
@@ -224,7 +224,7 @@ impl Permissions {
         asked
     }
 
-    /// Forevector: queues a question, as `ask` does, without telling anyone.
+    /// Queues a question, as `ask` does, without telling anyone.
     fn queue_question(
         &self,
         question: Question,
@@ -278,7 +278,7 @@ impl Permissions {
         if !self.settle_matching(reply, matches) {
             return;
         }
-        // Forevector: the editor's chat hears of the change, which takes the card away.
+        // The editor's chat hears of the change, which takes the card away.
         let _ = app.emit_to(super::EDITOR_WINDOW, ASKED_EVENT, ());
         if !ASK_IN_WINDOW {
             return;
@@ -293,7 +293,7 @@ impl Permissions {
         }
     }
 
-    /// Forevector: settles the questions that match, telling no one; whether any did.
+    /// Settles the questions that match, telling no one; whether any did.
     fn settle_matching(&self, reply: Reply, matches: impl Fn(&Pending) -> bool) -> bool {
         let settled: Vec<Pending> = {
             let mut queue = self.queue.lock();
@@ -327,7 +327,7 @@ impl Permissions {
             .collect()
     }
 
-    /// Forevector: refuses the questions that waited past `QUESTION_EXPIRY` at `now`; whether
+    /// Refuses the questions that waited past `QUESTION_EXPIRY` at `now`; whether
     /// any did.
     fn expire(&self, now: Instant) -> bool {
         self.settle_matching(Reply::Refused, |pending| {
@@ -335,7 +335,7 @@ impl Permissions {
         })
     }
 
-    /// Forevector: the questions waiting at `now`, oldest first, each with its token.
+    /// The questions waiting at `now`, oldest first, each with its token.
     fn pending_at(&self, now: Instant) -> Vec<Asked> {
         self.queue
             .lock()
@@ -353,7 +353,7 @@ impl Permissions {
             .collect()
     }
 
-    /// Forevector: takes the editor's answer to the question `id`: one of its options, or none
+    /// Takes the editor's answer to the question `id`: one of its options, or none
     /// to refuse it. The question settles once, with its own token only, and only before it
     /// expires; a question that expired is refused.
     fn answer_with(
@@ -398,7 +398,7 @@ impl Permissions {
     }
 }
 
-/// Forevector: tells the editor the questions changed, and the window too while it asks.
+/// Tells the editor the questions changed, and the window too while it asks.
 fn notify<R: Runtime>(app: &AppHandle<R>) {
     let _ = app.emit_to(super::EDITOR_WINDOW, ASKED_EVENT, ());
     if ASK_IN_WINDOW {
@@ -416,10 +416,10 @@ fn show<R: Runtime>(app: &AppHandle<R>) {
         return;
     }
     // At its smallest the answers stay in view and the rest scrolls.
-    // Forevector: titled with the product's name.
+    // Titled with the product's name.
     let built =
         WebviewWindowBuilder::new(app, WINDOW, WebviewUrl::App("pages/permission.html".into()))
-            .title("Tomadora")
+            .title("Onnich")
             .inner_size(460.0, 240.0)
             .min_inner_size(380.0, 160.0)
             .always_on_top(true)
@@ -479,7 +479,7 @@ pub fn permission_answer<R: Runtime>(
     Ok(())
 }
 
-/// Forevector: only the editor's window reads and answers the questions its chat shows.
+/// Only the editor's window reads and answers the questions its chat shows.
 fn from_editor<R: Runtime>(webview: &tauri::Webview<R>) -> Result<(), String> {
     if webview.label() == super::EDITOR_WINDOW {
         Ok(())
@@ -488,7 +488,7 @@ fn from_editor<R: Runtime>(webview: &tauri::Webview<R>) -> Result<(), String> {
     }
 }
 
-/// Forevector: the questions waiting, oldest first, each with the token that answers it; those
+/// The questions waiting, oldest first, each with the token that answers it; those
 /// that waited too long are refused first.
 #[tauri::command]
 pub fn permission_pending<R: Runtime>(
@@ -504,7 +504,7 @@ pub fn permission_pending<R: Runtime>(
     Ok(permissions.pending_at(now))
 }
 
-/// Forevector: the person's answer from the chat's card: one of the question's options, or none
+/// The person's answer from the chat's card: one of the question's options, or none
 /// to refuse it, with the token the question was shown with. Taken once, then logged.
 #[tauri::command]
 pub fn permission_reply<R: Runtime>(
@@ -526,7 +526,7 @@ pub fn permission_reply<R: Runtime>(
     Ok(())
 }
 
-/// Forevector: the line the answer log keeps for an answer.
+/// The line the answer log keeps for an answer.
 fn answer_line(answered: &Answered, at: SystemTime) -> String {
     let at_ms = at
         .duration_since(SystemTime::UNIX_EPOCH)
@@ -546,7 +546,7 @@ fn answer_line(answered: &Answered, at: SystemTime) -> String {
     .to_string()
 }
 
-/// Forevector: adds the answer to the log in the app's data folder.
+/// Adds the answer to the log in the app's data folder.
 fn log_answer<R: Runtime>(app: &AppHandle<R>, answered: &Answered) {
     let line = answer_line(answered, SystemTime::now());
     eprintln!("[permission] answered: {line}");

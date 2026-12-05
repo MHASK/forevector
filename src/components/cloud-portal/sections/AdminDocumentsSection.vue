@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useTemplateRef } from 'vue'
 
-import type { CloudAdminDocumentFilter } from '@open-pencil/cloud/contract'
-import { useMessages, useLocale } from '@open-pencil/vue/i18n'
+import type { CloudAdminDocumentFilter } from '@onnich/cloud/contract'
+import { useMessages, useLocale } from '@onnich/vue/i18n'
 
 import { usePortal } from '@/app/cloud-portal/context'
 import type { PortalListRequest } from '@/app/cloud-portal/list'

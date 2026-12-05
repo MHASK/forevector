@@ -1,10 +1,10 @@
-import type { PrototypeNavigation, SceneGraph } from '@open-pencil/scene-graph'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+import type { PrototypeNavigation, SceneGraph } from '@onnich/scene-graph'
+import type { Rect, Vector } from '@onnich/scene-graph/primitives'
 
 import { flowsOn, topLevelFrames } from './model'
 
 /**
- * Forevector: a prototype's connections as the canvas draws them while the Prototype tab shows:
+ * A prototype's connections as the canvas draws them while the Prototype tab shows:
  * a curve from each layer to the frame or layer an interaction takes it to, with an arrowhead at
  * its end, and each flow's name at its first frame. Geometry is in canvas pixels.
  */

@@ -1,7 +1,7 @@
 import { params } from '@nanostores/i18n'
 
 /**
- * Forevector: copy for Home › Reviews (user, 2026-12-04: "Reviews"): the sidebar's entry and the
+ * Copy for Home › Reviews (user, 2026-12-04: "Reviews"): the sidebar's entry and the
  * list of reviews, grouped by what each asks of the person.
  */
 export const reviewsHomeMessageDefaults = {

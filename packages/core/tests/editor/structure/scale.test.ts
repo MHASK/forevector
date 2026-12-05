@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { createEditor, EDITOR_TOOLS, TOOL_SHORTCUTS, type Editor } from '@open-pencil/core'
-import { setTextMeasurer } from '@open-pencil/core/layout'
-import type { TextPathData } from '@open-pencil/scene-graph'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import Matrix from '@open-pencil/scene-graph/matrix'
+import { createEditor, EDITOR_TOOLS, TOOL_SHORTCUTS, type Editor } from '@onnich/core'
+import { setTextMeasurer } from '@onnich/core/layout'
+import type { TextPathData } from '@onnich/scene-graph'
+import { getWorldMatrix } from '@onnich/scene-graph/coordinate'
+import Matrix from '@onnich/scene-graph/matrix'
 
 let editor: Editor
 

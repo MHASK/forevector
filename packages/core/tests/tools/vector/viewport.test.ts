@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { FigmaAPI, type FigmaViewportHost } from '@open-pencil/core/figma-api'
-import { ALL_TOOLS } from '@open-pencil/core/tools'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+import { FigmaAPI, type FigmaViewportHost } from '@onnich/core/figma-api'
+import { ALL_TOOLS } from '@onnich/core/tools'
+import { SceneGraph } from '@onnich/scene-graph'
+import type { Rect, Vector } from '@onnich/scene-graph/primitives'
 
 function tool(name: string) {
   const def = ALL_TOOLS.find((candidate) => candidate.name === name)

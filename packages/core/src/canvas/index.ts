@@ -44,11 +44,11 @@ export type {
 } from './issues/types'
 export { groupMarks, marksOverlap, type MarkGroup, type ScreenMark } from './marks/group'
 export { hitTestStatusLabels, type PlacedStatusLabel } from './labels/status'
-// Forevector: the app says what note a top-level frame's name carries (an open task's `#4`).
+// The app says what note a top-level frame's name carries (an open task's `#4`).
 export { setFrameNotes, type FrameNote, type FrameNoteGlyph, type FrameNotes } from './labels/note'
-// Forevector: who is editing inside a frame, on its title row.
+// Who is editing inside a frame, on its title row.
 export { setFrameEditors, type FrameEditor, type FrameEditors } from './labels/editing'
-// Forevector: how people's and agents' cursors are drawn (three directions, one in use), their
+// How people's and agents' cursors are drawn (three directions, one in use), their
 // chat bubble, the text colour that reads on a person's colour, the bevel their colour takes, and
 // the logos of the AI systems agents are, which the app registers.
 export type { PresenceChat } from './renderer/types'
@@ -72,3 +72,17 @@ export {
   type AgentLogoPath
 } from './presence/agent-logos'
 export { LabelCache, type CachedComponent, type CachedSection } from './labels/cache'
+// What the GPU scene renderer (packages/gpu-renderer) mirrors from the scene.
+export {
+  drawNode,
+  drawnRectInParent,
+  drawsLayoutGuides,
+  fillOutlines,
+  ownDrawnRect,
+  setLayoutGuidesShown,
+  textGlyphs,
+  waitsForFonts,
+  type LaidOutGlyph,
+  type OutlinePath,
+  type TextGlyphs
+} from './scene-mirror'

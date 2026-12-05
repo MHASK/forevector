@@ -1,10 +1,10 @@
 /**
- * Forevector: the names of Figma's Reset menu entries ("Reset fill", "Reset all changes"), and
+ * The names of Figma's Reset menu entries ("Reset fill", "Reset all changes"), and
  * which property a Design panel section edits, so right-clicking an overridden section offers
  * its reset.
  */
-import type { OverrideProperty } from '@open-pencil/core'
-import type { messageDefaults } from '@open-pencil/vue/i18n'
+import type { OverrideProperty } from '@onnich/core'
+import type { messageDefaults } from '@onnich/vue/i18n'
 
 type InstanceMessages = (typeof messageDefaults)['panels/instances']
 type PanelMessages = Record<keyof (typeof messageDefaults)['panels'], unknown>

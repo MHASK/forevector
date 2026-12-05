@@ -5,7 +5,7 @@ import {
   type EditorViewState,
   copyEditorViewState,
   pickEditorViewState
-} from '@open-pencil/core'
+} from '@onnich/core'
 
 import {
   closePaneNode,

@@ -14,10 +14,10 @@ export const SUMMARY_COLUMNS = [
   'version',
   'createdAt',
   'updatedAt',
-  // Forevector: the project it is filed under, and who sees the library published from it.
+  // The project it is filed under, and who sees the library published from it.
   'projectId',
   'libraryWorkspaceWide',
-  // Forevector: who made it, for Home's owner column.
+  // Who made it, for Home's owner column.
   'createdBy'
 ] as const
 

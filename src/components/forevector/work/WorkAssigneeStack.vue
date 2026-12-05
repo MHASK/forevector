@@ -16,7 +16,7 @@ export interface WorkAssignee {
 }
 
 /**
- * Forevector: who is on a task, Aura's read-only `AssigneeStack` (aura-shell
+ * Who is on a task, Aura's read-only `AssigneeStack` (aura-shell
  * `components/AssigneePicker.tsx`): the first `max` avatars overlapping a little, then `+N` for the
  * rest, everyone's names on hover. `dense` is a step smaller, for a table cell. Nothing shows for
  * nobody. An agent on the task is not a person here; it shows beside the stack.

@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { ScreenList, ScreenRow } from '@/app/forevector/versions/review/screens'
 import { useReviewSession } from '@/app/forevector/versions/review/session'
@@ -14,7 +14,7 @@ import screensTheme from '@/theme/forevector/versions/review/screens'
 import ScreenListRow from './ScreenListRow.vue'
 
 /**
- * Forevector: the Review screen's left column, Changed screens (plans: `diff.md`, Simplified for
+ * The Review screen's left column, Changed screens (plans: `diff.md`, Simplified for
  * design), as Aura's sidebar: "Since my last review" under its title, the changed screens grouped
  * by page, then "Also affected", folded, for the screens changed only through shared pieces.
  * Viewed is this device's alone and lapses once a screen changes again.

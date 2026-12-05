@@ -71,7 +71,7 @@
   "paletteSearchPlaceholder": "Digite um comando ou pesquise…",
   "paletteAriaLabel": "Paleta de comandos",
   "paletteSearchAriaLabel": "Pesquisar comandos",
-  "paletteDescription": "Pesquise e execute comandos do Tomadora.",
+  "paletteDescription": "Pesquise e execute comandos do Onnich.",
   "paletteNoCommands": "Nenhum comando encontrado.",
   "paletteBack": "Voltar"
 }

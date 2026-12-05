@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
-import { resolvedAppTheme } from '@/app/shell/theme'
 import BrandMark from '@/components/brand/BrandMark.vue'
 import AppButton from '@/components/ui/button/AppButton.vue'
 import IconButton from '@/components/ui/button/IconButton.vue'
@@ -32,7 +31,8 @@ const editor = useMessages('editor')
     class="absolute top-7 inset-s-7 z-10 flex items-center gap-2 rounded-lg border border-border bg-panel px-2 py-1 shadow-sm"
     :data-mode="mode"
   >
-    <BrandMark variant="app-icon" :appearance="resolvedAppTheme" class="size-6" />
+    <!-- The mark in the text color, as the rest of the chrome draws it. -->
+    <BrandMark variant="mark" class="size-5 text-surface" />
     <span data-test-id="editor-document-name" class="text-xs text-surface">{{ documentName }}</span>
     <IconButton
       v-if="mode === 'collapsed'"

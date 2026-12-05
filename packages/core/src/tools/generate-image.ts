@@ -1,9 +1,9 @@
 import * as v from 'valibot'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { imageSize } from '@open-pencil/scene-graph/images'
-import { slotScope } from '@open-pencil/scene-graph/slots'
-import { errorMessage } from '@open-pencil/std/errors'
+import type { SceneNode } from '@onnich/scene-graph'
+import { imageSize } from '@onnich/scene-graph/images'
+import { slotScope } from '@onnich/scene-graph/slots'
+import { errorMessage } from '@onnich/std/errors'
 
 import type { FigmaAPI } from '#core/figma-api'
 import { graphOf } from '#core/figma-api/graph'
@@ -15,7 +15,7 @@ import { defineTool, layoutLength, layoutPosition, nodeSummary } from './schema'
 import { STOCK_PHOTO_TARGET_TYPES, targetProblem } from './stock-photo/apply'
 
 /**
- * Forevector: `generate_image`, a picture made from a prompt by the image service the person
+ * `generate_image`, a picture made from a prompt by the image service the person
  * chose, with their own key. Core holds no keys or network code of its own: the host sets the
  * generator, which also puts the brand's imagery guidance into the prompt.
  */

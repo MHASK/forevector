@@ -4,12 +4,12 @@ import type {
   VariableFormulaNode,
   VariableFormulaOperation,
   VariableFormulaOperator
-} from '@open-pencil/scene-graph'
+} from '@onnich/scene-graph'
 import {
   foldFormula,
   isFormulaOperation,
   VariableFormulaError
-} from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/variables'
 
 const OPERATORS: Record<string, VariableFormulaOperator> = {
   '+': 'add',

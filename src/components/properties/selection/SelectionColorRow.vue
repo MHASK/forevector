@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { SelectionColor } from '@open-pencil/core'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { SelectionColor } from '@onnich/core'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { useMessages } from '@onnich/vue/i18n'
 
 import ColorPicker from '@/components/ColorPicker/ColorPicker.vue'
 import PaintField from '@/components/inputs/PaintField.vue'
@@ -10,7 +10,7 @@ import FillSwatchTrigger from '@/components/ui/paint/FillSwatchTrigger.vue'
 import { solidFill } from '@/components/ui/paint/swatch-trigger'
 
 /**
- * Forevector: one Selection colors row. Being a component of its own, a row whose colour the next
+ * One Selection colors row. Being a component of its own, a row whose colour the next
  * selection also has is left as it is, rather than drawn again with every row of the list.
  */
 const {
@@ -31,7 +31,7 @@ function replaceColor(next: Color) {
 </script>
 
 <template>
-  <!-- Forevector: the measured row, the colour field then a 41 x 24 chip with a target glyph and
+  <!-- The measured row, the colour field then a 41 x 24 chip with a target glyph and
   how many paints use the colour, in gray-2. -->
   <div class="flex min-w-0 items-center gap-2">
     <PaintField

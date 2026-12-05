@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { strokeOverflow } from '@open-pencil/scene-graph/geometry'
+import { strokeOverflow } from '@onnich/scene-graph/geometry'
 
 describe('strokeOverflow at mitered corners', () => {
   const stroke = {

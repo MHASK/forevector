@@ -1,8 +1,8 @@
 import * as v from 'valibot'
 
-import { CloudAPIError } from '@open-pencil/cloud/client'
-import type { CollabAction } from '@open-pencil/collab'
-import { DEADLINE_MS } from '@open-pencil/std/timing'
+import { CloudAPIError } from '@onnich/cloud/client'
+import type { CollabAction } from '@onnich/collab'
+import { DEADLINE_MS } from '@onnich/std/timing'
 
 import type { EditorStore } from '@/app/editor/session'
 import { followUpload, kickSyncEngine } from '@/app/storage/sync'

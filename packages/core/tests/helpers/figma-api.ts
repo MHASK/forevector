@@ -5,11 +5,11 @@ import type {
   TextNode
 } from '@figma/plugin-typings/plugin-api-standalone'
 
-import type { SkiaRenderer } from '@open-pencil/core/canvas'
-import { FigmaAPI, type FigmaNodeProxy } from '@open-pencil/core/figma-api'
-import { headlessRenderer } from '@open-pencil/core/io/formats/raster'
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { SkiaRenderer } from '@onnich/core/canvas'
+import { FigmaAPI, type FigmaNodeProxy } from '@onnich/core/figma-api'
+import { headlessRenderer } from '@onnich/core/io/formats/raster'
+import { SceneGraph, type Fill } from '@onnich/scene-graph'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 export function createAPI(): FigmaAPI {
   return new FigmaAPI(new SceneGraph())
@@ -42,7 +42,7 @@ export function asPageNode(page: FigmaNodeProxy): FigmaNodeProxy & PageNode {
 }
 
 /**
- * A solid paint that satisfies both the OpenPencil `Fill` and the Figma `SolidPaint` shape, as the
+ * A solid paint that satisfies both the Onnich `Fill` and the Figma `SolidPaint` shape, as the
  * node proxies expose the intersection of the two.
  */
 /** A solid paint both the scene graph and the plugin API take: it carries no transform. */
@@ -78,7 +78,7 @@ export function createStackHost() {
 }
 
 /**
- * Attaches the process's headless renderer to `api`, as the app and `open-pencil eval` do, so
+ * Attaches the process's headless renderer to `api`, as the app and `onnich eval` do, so
  * geometry, booleans, and flatten measure real paths. One renderer serves every test, as each new
  * one would keep its own copy of every font loaded after it; the paths it keeps by layer id are
  * cleared, since another document's layers share those ids.

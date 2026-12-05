@@ -8,7 +8,7 @@ import {
   PropertyListVisibility,
   type PropertyListItemSlotProps,
   type PropertyListKey
-} from '@open-pencil/vue/primitives/PropertyList'
+} from '@onnich/vue/primitives/PropertyList'
 
 import Tip from '@/components/ui/overlay/Tip.vue'
 import PanelItemRow from '@/components/ui/panel/PanelItemRow.vue'
@@ -56,7 +56,7 @@ defineSlots<{
       <template v-if="$slots.details" #details>
         <slot name="details" v-bind="item" />
       </template>
-      <!-- Forevector: the rail buttons are the measured 24px ghost squares, radius 6. -->
+      <!-- The rail buttons are the measured 24px ghost squares, radius 6. -->
       <template #rail="{ removeClass }">
         <slot name="rail" v-bind="item" />
         <Tip v-if="showVisibility" :label="visibilityLabel">

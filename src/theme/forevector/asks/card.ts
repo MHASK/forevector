@@ -1,5 +1,5 @@
 /**
- * Forevector: an agent's question as a card in the chat, the well the work step's card uses
+ * An agent's question as a card in the chat, the well the work step's card uses
  * (`work/approval.ts`): the question, what the agent said it is for, what it touches in the mono
  * face, and the answers, the refusal first and the main one last, as the permission window
  * ordered them (`src/theme/permission.ts`). The cards not under their call stand together over

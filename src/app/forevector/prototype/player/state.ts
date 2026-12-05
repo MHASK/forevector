@@ -3,12 +3,12 @@ import type {
   PrototypeTransition,
   SceneGraph,
   SceneNode
-} from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { easingPosition, easingSeconds } from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import { easingPosition, easingSeconds } from '@onnich/scene-graph/variables'
 
 /**
- * Forevector: a prototype being played: the frame on show, the frames before it for Back, the
+ * A prototype being played: the frame on show, the frames before it for Back, the
  * overlays open over it, how far each scrolling frame has scrolled, the variants instances show,
  * and what is moving. Every change is a new state; times are seconds on the caller's clock, so a
  * test plays the same prototype at chosen moments.

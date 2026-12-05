@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { applyCornerRadii, contentInsets, firstStrokeColor, hasBorder } from '#dom-css/import/box'
 
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
+import { createDefaultNode } from '@onnich/scene-graph/node-defaults'
 
 describe('border sides', () => {
   test('a side that draws no border adds no inset, whatever its width', () => {

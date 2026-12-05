@@ -1,24 +1,24 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { Fill, SceneGraph, SceneNode, Stroke } from '@open-pencil/scene-graph'
+import type { Canvas } from '@onnich/canvaskit'
+import type { Fill, SceneGraph, SceneNode, Stroke } from '@onnich/scene-graph'
 import {
   cornerRadii,
   fittedCornerRadii,
   type CornerRadii,
   nodeHasRadius,
   nodeHasSmoothCorners
-} from '@open-pencil/scene-graph/corners'
+} from '@onnich/scene-graph/corners'
 import {
   strokeOverflow as strokeReach,
   strokeAlignShare,
   strokeWeightOf
-} from '@open-pencil/scene-graph/geometry'
-import { isVisibleMask } from '@open-pencil/scene-graph/masks'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import { clipsChildren, isLayerContainer } from '@open-pencil/scene-graph/node-defaults'
-import { paintShows } from '@open-pencil/scene-graph/paints'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { textLinesReach } from '@open-pencil/scene-graph/text'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
+} from '@onnich/scene-graph/geometry'
+import { isVisibleMask } from '@onnich/scene-graph/masks'
+import Matrix from '@onnich/scene-graph/matrix'
+import { clipsChildren, isLayerContainer } from '@onnich/scene-graph/node-defaults'
+import { paintShows } from '@onnich/scene-graph/paints'
+import type { Rect } from '@onnich/scene-graph/primitives'
+import { textLinesReach } from '@onnich/scene-graph/text'
+import { maxOf, minOf } from '@onnich/std/arrays'
 
 import { paintBooleanOperation } from '#core/canvas/boolean'
 import { renderMaskedChildIds } from '#core/canvas/masks'

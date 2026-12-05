@@ -5,10 +5,10 @@ import { join } from 'node:path'
 
 import { invokeNative, writeNativeFile } from '#tests/helpers/tauri/invoke'
 
-const NAME = 'openpencil-native-test-scope.txt'
-// Forevector: the server's folder is the app's own, named for its bundle identifier; an older
+const NAME = 'onnich-native-test-scope.txt'
+// The server's folder is the app's own, named for its bundle identifier; an older
 // server's keeps an old name.
-const DISCOVERY_FILES = ['com.touchstage.forevector', 'Tomadora', 'OpenPencil'].map((name) =>
+const DISCOVERY_FILES = ['com.touchstage.forevector', 'Tomadora'].map((name) =>
   join(homedir(), 'Library', 'Application Support', name, 'mcp.json')
 )
 
@@ -19,7 +19,7 @@ describe('desktop file scope', () => {
   })
 
   it('reaches only the files it was given', async () => {
-    const documents = mkdtempSync(join(tmpdir(), 'openpencil-scope-'))
+    const documents = mkdtempSync(join(tmpdir(), 'onnich-scope-'))
     const given = join(documents, 'given.fig')
     try {
       const ungiven = await writeNativeFile(join(documents, 'other.fig'), 'design')
@@ -40,12 +40,12 @@ describe('desktop file scope', () => {
   })
 
   it('saves documents but not where a written file would run', async () => {
-    const documents = mkdtempSync(join(tmpdir(), 'openpencil-scope-'))
+    const documents = mkdtempSync(join(tmpdir(), 'onnich-scope-'))
     const refused = [
       join(homedir(), 'Library', 'LaunchAgents', NAME),
       join(homedir(), `.${NAME}`),
       join(homedir(), '.tomadora', 'mcp.json'),
-      join(homedir(), '.openpencil', 'mcp.json')
+      join(homedir(), '.onnich', 'mcp.json')
     ]
     // Only files this test would have created are removed afterwards.
     const created = refused.filter((path) => !existsSync(path))

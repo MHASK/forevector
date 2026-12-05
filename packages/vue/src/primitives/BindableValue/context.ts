@@ -11,9 +11,8 @@ export function provideBindableValue<V>(context: BindableValueContext<V>) {
 
 export function useBindableValue<V>(): BindableValueContext<V> {
   const context = inject(BINDABLE_VALUE_KEY)
-  // Forevector: messages carry the rebranded prefix.
-  if (!context)
-    throw new Error('[tomadora] BindableValue part must be used inside BindableValueRoot')
+  // Messages carry the rebranded prefix.
+  if (!context) throw new Error('[onnich] BindableValue part must be used inside BindableValueRoot')
   return context as BindableValueContext<V>
 }
 

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { CloudLegalDiscovery } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { CloudLegalDiscovery } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { portalPublic } from '@/components/cloud-portal/ui'
 

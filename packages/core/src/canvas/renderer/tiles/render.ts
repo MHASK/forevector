@@ -1,6 +1,6 @@
-import type { Image as CKImage } from '@open-pencil/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { combinedFilterBlurSigma } from '@open-pencil/scene-graph/paints'
+import type { Image as CKImage } from '@onnich/canvaskit'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { combinedFilterBlurSigma } from '@onnich/scene-graph/paints'
 
 import { paintPageBackground } from '#core/canvas/page/background'
 import {
@@ -63,7 +63,7 @@ export interface RenderedTile {
   snapshotMs: number
 }
 
-// Forevector: shared with a tile drawn in parts (`parts.ts`).
+// Shared with a tile drawn in parts (`parts.ts`).
 export function isBoundedAtomicBlurChunk(graph: SceneGraph, chunk: RenderChunk): boolean {
   if (chunk.interruptible || chunk.kind !== 'subtree') return false
   const node = graph.getNode(chunk.nodeId)
@@ -72,7 +72,7 @@ export function isBoundedAtomicBlurChunk(graph: SceneGraph, chunk: RenderChunk):
       (effect) =>
         effect.visible && (effect.type === 'LAYER_BLUR' || effect.type === 'FOREGROUND_BLUR')
     ) === true ||
-    // Forevector: a blur filter blurs the whole chunk as a layer blur does.
+    // A blur filter blurs the whole chunk as a layer blur does.
     (node !== undefined && combinedFilterBlurSigma(node.filters) > 0)
   )
 }
@@ -98,7 +98,7 @@ export function renderTile(
   const canvas = surface.getCanvas()
   const previousDetail = renderer.images.detailScale
   renderer.images.detailScale = key.level
-  // Forevector: text too small to read at the tile's detail is drawn without shaping.
+  // Text too small to read at the tile's detail is drawn without shaping.
   const leaveTextDetail = enterTileTextDetail(renderer, key.level)
   canvas.save()
   try {
@@ -318,19 +318,27 @@ export function recordTilePictures(
   onRecorded: (chunk: RenderChunk) => void
 ): boolean {
   const deadline = budget.now() + budget.remainingMs
-  let recorded = 0
+  let worked = 0
   // Pictures record at the tile's detail, so their image previews suit its level.
   const previousDetail = renderer.images.detailScale
   renderer.images.detailScale = key.level
   const leaveTextDetail = enterTileTextDetail(renderer, key.level)
   try {
+    const timeUp = () => budget.now() >= deadline
     for (const chunk of tileChunks(index, key)) {
-      if (chunk.kind === 'subtree' && !chunk.interruptible) continue
-      if (pictureCache.has(renderer, chunk)) continue
-      if (recorded > 0 && budget.now() >= deadline) return false
+      // A chunk drawn as one is drawn at once with the tile; its layers are readied
+      // here first, and a chunk recorded for the first time readies its layers over frames.
+      const atomic = chunk.kind === 'subtree' && !chunk.interruptible
+      if (
+        atomic ? !pictureCache.needsPreparing(renderer, chunk) : pictureCache.has(renderer, chunk)
+      )
+        continue
+      if (worked > 0 && timeUp()) return false
+      worked++
+      if (!pictureCache.prepare(renderer, graph, chunk, timeUp)) return false
+      if (atomic) continue
       pictureCache.get(renderer, graph, chunk)
       onRecorded(chunk)
-      recorded++
     }
   } finally {
     renderer.images.detailScale = previousDetail

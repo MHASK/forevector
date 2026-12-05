@@ -1,11 +1,6 @@
-import type {
-  ColorProfile,
-  DocumentKind,
-  SceneGraph,
-  SceneGraphEvents
-} from '@open-pencil/scene-graph'
-import type { HistoryChange, UndoEntry } from '@open-pencil/scene-graph/undo'
-import type { BindingScope } from '@open-pencil/scene-graph/variables'
+import type { ColorProfile, DocumentKind, SceneGraph, SceneGraphEvents } from '@onnich/scene-graph'
+import type { HistoryChange, UndoEntry } from '@onnich/scene-graph/undo'
+import type { BindingScope } from '@onnich/scene-graph/variables'
 
 /** The editor events a room follows to send this peer's edits. */
 export interface CollabEditorEvents extends Omit<SceneGraphEvents, 'node:previewUpdated'> {
@@ -28,7 +23,7 @@ export interface CollabEditor {
   /** Whether this peer only receives the room's changes and sends none of its own. */
   isReadOnly(): boolean
   /**
-   * Forevector: whether a read-only peer still writes comments, as one who may comment but not
+   * Whether a read-only peer still writes comments, as one who may comment but not
    * edit does; its comment threads then reach the room, and nothing else of its own.
    */
   canComment?(): boolean
@@ -36,6 +31,12 @@ export interface CollabEditor {
     event: K,
     handler: CollabEditorEvents[K]
   ): () => void
+  /**
+   * Whether the editor has loaded a page's layers. The layers the room made on a page
+   * it has not loaded wait for the page to load (`overlay/sync.ts`, `pageLoaded`), so joining a
+   * room never brings in pages. Every page counts as loaded without it.
+   */
+  isPageLoaded?(pageId: string): boolean
   /** Redraws after a peer's edit changed the graph. */
   requestRender(): void
   /** Lays out again the layers bound to these variables, after a peer changed them. */

@@ -1,5 +1,5 @@
 /**
- * Forevector: the token list's Move up ⌘[, Move down ⌘], Move first [ and Move last ], as the
+ * The token list's Move up ⌘[, Move down ⌘], Move first [ and Move last ], as the
  * reference's token menu has them. The selected tokens move within their group, as a block, among
  * the rows on screen; rows a search or filter hides keep their places, as a drag leaves them.
  */

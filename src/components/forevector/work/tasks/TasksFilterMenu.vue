@@ -14,8 +14,8 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { TASK_STATUSES } from '@/app/forevector/work/model'
 import {
@@ -37,7 +37,7 @@ import toolbarTheme from '@/theme/forevector/work/tasks/toolbar'
 import { PRIORITY_MENU, useTaskNames } from './names'
 
 /**
- * Forevector: the toolbar's Filter menu, Aura's `TasksControls` Filter (aura-shell
+ * The toolbar's Filter menu, Aura's `TasksControls` Filter (aura-shell
  * `components/tasks/TasksFilterBar.tsx:132-221`): a quiet button naming how many filters are in
  * force, opening a submenu per kind (Status, Priority, Assignee, Agent) whose rows stay open while
  * several are ticked, each submenu's trigger counting its ticks; then "This file" where Aura has

@@ -1,9 +1,9 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 import { sidebar } from '@/theme/forevector/left-pane'
 
 /**
- * Forevector: Brand's Memory page in the Design editor's left pane, in the pane's own look
+ * Brand's Memory page in the Design editor's left pane, in the pane's own look
  * (`./left-pane.ts`): group heads as Pages and Layers have, 12px rows in gray-1 with their details
  * in gray-2 under them, buttons that show on hover, and the elevated field for writing in place.
  * Nothing is drawn as a chip or badge: a rule is its words.

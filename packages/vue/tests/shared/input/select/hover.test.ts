@@ -1,13 +1,9 @@
 import { afterEach, expect, test } from 'bun:test'
 
-import { createEditor, type Editor } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import {
-  boundEndpoint,
-  createConnector,
-  layoutConnector
-} from '@open-pencil/scene-graph/connectors'
-import { createSticky } from '@open-pencil/scene-graph/generated'
+import { createEditor, type Editor } from '@onnich/core'
+import type { SceneNode } from '@onnich/scene-graph'
+import { boundEndpoint, createConnector, layoutConnector } from '@onnich/scene-graph/connectors'
+import { createSticky } from '@onnich/scene-graph/generated'
 
 import {
   MOVE_CURSOR,

@@ -1,9 +1,9 @@
 import * as v from 'valibot'
 
-import { DOCUMENT_EXTENSIONS, documentKindOfFile } from '@open-pencil/core/io'
-import { parseToolArgs } from '@open-pencil/core/tools'
-import { DOCUMENT_KINDS, type DocumentKind } from '@open-pencil/scene-graph'
-import { errorMessage } from '@open-pencil/std/errors'
+import { DOCUMENT_EXTENSIONS, documentKindOfFile } from '@onnich/core/io'
+import { parseToolArgs } from '@onnich/core/tools'
+import { DOCUMENT_KINDS, type DocumentKind } from '@onnich/scene-graph'
+import { errorMessage } from '@onnich/std/errors'
 
 import {
   resolveAutomationTarget,
@@ -112,7 +112,7 @@ function unsavedDocumentError(store: AutomationTarget['store']): Error {
 }
 
 /**
- * Forevector: the desktop reaches only the files the person gave it, and an agent's file is given
+ * The desktop reaches only the files the person gave it, and an agent's file is given
  * when the person allows it as the app's MCP server asks; a connection that cannot ask, such as
  * the stdio bridge, gets the file system's bare "forbidden path". Says what happened instead.
  */
@@ -126,7 +126,7 @@ async function givenFile<T>(
   } catch (error) {
     if (!errorMessage(error).startsWith('forbidden path')) throw error
     throw new Error(
-      `Tomadora was not given "${path}" to ${access}: the person allows each file an agent ` +
+      `Onnich was not given "${path}" to ${access}: the person allows each file an agent ` +
         `opens or saves when the app asks, and this connection did not ask. Ask the person to ` +
         `${access} it from the File menu once, or connect through the app's own MCP server.`,
       { cause: error }
@@ -174,7 +174,7 @@ export function createFileHandlers(files?: AutomationFiles) {
     // On desktop the app made the file's folder when the person allowed the save.
     // A failed save to a new path leaves the document with the source it had.
     const saved = path
-      ? // Forevector: the file, as a new document's, is main from here: its edits branch.
+      ? // The file, as a new document's, is main from here: its edits branch.
         await givenFile(path, 'save', () => savePlacing(store, () => store.saveFigFileToPath(path)))
       : await store.saveFigFile()
     if (!saved) throw new Error(`Could not save "${name}"`)
@@ -187,20 +187,20 @@ export function createFileHandlers(files?: AutomationFiles) {
   }
 
   /**
-   * Forevector: where a save without a path went when it was not a file. Once anyone edits a
+   * Where a save without a path went when it was not a file. Once anyone edits a
    * file's main, its tab saves to the task's branch, and the file changes only when the branch is
    * merged: agents told the person a file was "saved in place" while it was as it had been.
    */
   function savedElsewhere(store: AutomationTarget['store'], path?: string) {
     if (path || store.getDocumentFilePath()) return {}
-    // Forevector: on a branch, says which, and that the file is as it was until a person merges.
+    // On a branch, says which, and that the file is as it was until a person merges.
     const onBranch = savedToBranchNote(store)
     if (onBranch) return { saved_to: 'branch', note: onBranch }
     if (store.getStorageBinding()) return { saved_to: 'storage' }
     return {
       saved_to: 'app',
       note:
-        'Saved where Tomadora keeps this tab, not to a file on disk: editing a file starts a ' +
+        'Saved where Onnich keeps this tab, not to a file on disk: editing a file starts a ' +
         'branch of it, which reaches the file when the person merges it. Tell the person so; ' +
         'do not say the file was saved in place.'
     }
@@ -223,7 +223,7 @@ export function createFileHandlers(files?: AutomationFiles) {
   }
 
   // Creating and opening work while the selected tab is Home or a New file tab.
-  // Forevector: `open` says whether the tab comes to the front (`agentTabOpening`).
+  // `open` says whether the tab comes to the front (`agentTabOpening`).
   async function handleNewDocument(
     args: unknown,
     open: TabOpenOptions = {}

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { DEFAULT_SNAPPING_PREFERENCES } from '@open-pencil/core'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { DEFAULT_SNAPPING_PREFERENCES } from '@onnich/core'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { setSnappingPreference } from '@/app/settings/preferences/apply'
 import { appPreferences } from '@/app/settings/preferences/store'
@@ -76,7 +76,7 @@ const snapToPixelGrid = computed({
       </SettingsRow>
     </SettingsGroup>
 
-    <!-- Forevector: a help line under the rows, as Aura's (12px on 18px, 16px clear). -->
+    <!-- A help line under the rows, as Aura's (12px on 18px, 16px clear). -->
     <p class="mt-4 text-xs leading-4.5 text-muted">{{ settings.temporaryDisableSnappingHint }}</p>
   </SettingsSection>
 </template>

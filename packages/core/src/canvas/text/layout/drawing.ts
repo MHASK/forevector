@@ -1,4 +1,4 @@
-import type { Canvas } from '@open-pencil/canvaskit'
+import type { Canvas } from '@onnich/canvaskit'
 
 import {
   type BlockPlacement,

@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { stillContentKey } from '@open-pencil/scene-graph/paints'
-import { OPEN_PENCIL_PLUGIN_DATA, pluginDataEntry } from '@open-pencil/scene-graph/plugin-data'
+import { SceneGraph } from '@onnich/scene-graph'
+import { stillContentKey } from '@onnich/scene-graph/paints'
+import { ONNICH_PLUGIN_DATA, pluginDataEntry } from '@onnich/scene-graph/plugin-data'
 import {
   createShaderPaint,
   isShaderFrameCurrent,
@@ -10,7 +10,7 @@ import {
   shaderOfPaint,
   withShaderPaints,
   type ShaderPreset
-} from '@open-pencil/scene-graph/shaders'
+} from '@onnich/scene-graph/shaders'
 
 const AURORA: ShaderPreset = {
   components: [{ type: 'Aurora', props: { colorA: '#7c3aed' } }]
@@ -72,7 +72,7 @@ describe('shader paints', () => {
   })
 
   test('ignores an entry that is not a shader', () => {
-    const entry = pluginDataEntry(OPEN_PENCIL_PLUGIN_DATA.shader, {
+    const entry = pluginDataEntry(ONNICH_PLUGIN_DATA.shader, {
       image: 'abc',
       preset: AURORA
     })

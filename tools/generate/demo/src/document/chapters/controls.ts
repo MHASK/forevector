@@ -1,5 +1,5 @@
-import { Frame } from '@open-pencil/design-jsx'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import { Frame } from '@onnich/design-jsx'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import { TOUR_KEYS } from '../callout'
 import { previewPill } from '../chrome'

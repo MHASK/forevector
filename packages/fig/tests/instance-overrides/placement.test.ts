@@ -2,10 +2,10 @@ import { expect, test } from 'bun:test'
 
 import { materializeDocument } from '#fig/document/materialize'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
+import { guid } from '@onnich/test-support/fig/guid'
 
 const CARD_ID = '1:3'
 

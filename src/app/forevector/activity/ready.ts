@@ -1,11 +1,11 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import { READY_STATE_ID, readHandoff } from '@/app/forevector/handoff/record'
 
 import type { ReadyMark } from './entries'
 
 /**
- * Forevector: the frames and sections a document holds marked Ready for dev, from the records the
+ * The frames and sections a document holds marked Ready for dev, from the records the
  * marks keep on them (`handoff/record.ts`): top-level layers of each loaded page, and the layers
  * of sections, where frames marked for handoff live.
  */

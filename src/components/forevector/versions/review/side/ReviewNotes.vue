@@ -2,8 +2,8 @@
 import { tv } from 'tailwind-variants'
 import { computed, shallowRef, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import type { ConflictChoice, Piece } from '@/app/forevector/versions/engine/types'
 import { openBranchesOf } from '@/app/forevector/versions/model'
@@ -23,7 +23,7 @@ import AppButton from '@/components/ui/button/AppButton.vue'
 import sideTheme from '@/theme/forevector/versions/review/side'
 
 /**
- * Forevector: the Notes over the conversation, each only when true (plans: `diff.md`, Simplified
+ * The Notes over the conversation, each only when true (plans: `diff.md`, Simplified
  * for design): "Also changes 12 other screens via Color/Surface", which opens Also affected;
  * "Bea is changing Hero / CTA on another branch", which opens hers; and the conflicts with main,
  * each resolved here as Keep main or Keep this.

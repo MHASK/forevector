@@ -10,7 +10,7 @@ import type { ColumnType, Generated } from 'kysely'
 
 type TimestampColumn = ColumnType<Date, Date | string | undefined, Date | string | null>
 
-/** Forevector: a team in a workspace; see migration 026. */
+/** A team in a workspace; see migration 026. */
 export interface TeamTable {
   id: string
   workspaceId: string
@@ -58,7 +58,7 @@ export interface TeamGroupTable {
   createdAt: TimestampColumn
 }
 
-/** Forevector: a project in a team, which files are filed under; see migration 026. */
+/** A project in a team, which files are filed under; see migration 026. */
 export interface ProjectTable {
   id: string
   workspaceId: string
@@ -92,7 +92,7 @@ export interface DocumentGroupGrantTable {
   createdAt: TimestampColumn
 }
 
-/** Forevector: an email domain a workspace claims; see migration 027. */
+/** An email domain a workspace claims; see migration 027. */
 export interface WorkspaceDomainTable {
   domain: string
   workspaceId: string
@@ -114,7 +114,7 @@ export interface WorkspaceInviteLinkTable {
   lastUsedAt: TimestampColumn | null
 }
 
-/** Forevector: one change to a workspace, for its administrators; see migration 028. */
+/** One change to a workspace, for its administrators; see migration 028. */
 export interface WorkspaceAuditEventTable {
   id: string
   workspaceId: string
@@ -131,7 +131,7 @@ export interface WorkspaceAuditEventTable {
   seq: ColumnType<string, never, never>
 }
 
-/** Forevector: a file or project one person starred; see migration 030. */
+/** A file or project one person starred; see migration 030. */
 export interface StarTable {
   id: string
   userId: string
@@ -141,7 +141,7 @@ export interface StarTable {
   createdAt: TimestampColumn
 }
 
-/** Forevector: the server's text copy of a project's work space; see migration 031. */
+/** The server's text copy of a project's work space; see migration 031. */
 export interface ProjectSpaceTable {
   projectId: string
   /** The space's merged Yjs state, as one V2 update. */
@@ -174,8 +174,8 @@ export interface TeamTables {
 }
 
 /**
- * Forevector: the columns teams add to Cloud's own tables, merged into their interfaces here so
- * `tables.ts` stays as upstream has it.
+ * The columns teams add to Cloud's own tables, merged into their interfaces here so
+ * `tables.ts` keeps only Cloud's own columns.
  */
 declare module './tables' {
   interface WorkspaceTable {

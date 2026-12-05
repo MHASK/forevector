@@ -20,7 +20,7 @@ import { readRelayPeerState, type RelayPeerState } from '#cloud/server/collabora
 import * as awarenessProtocol from 'y-protocols/awareness'
 import * as Y from 'yjs'
 
-import { COLLAB_ACTIONS, RELAY_SERVER_PEER } from '@open-pencil/collab'
+import { COLLAB_ACTIONS, RELAY_SERVER_PEER } from '@onnich/collab'
 
 const documentId = crypto.randomUUID()
 

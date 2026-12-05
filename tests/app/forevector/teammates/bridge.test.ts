@@ -1,8 +1,8 @@
 import 'fake-indexeddb/auto'
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { readComments } from '@open-pencil/scene-graph/comments'
+import { SceneGraph } from '@onnich/scene-graph'
+import { readComments } from '@onnich/scene-graph/comments'
 
 import { endAgentSession } from '@/app/automation/agents'
 import { makeFigmaFromStore } from '@/app/automation/bridge/figma-factory'

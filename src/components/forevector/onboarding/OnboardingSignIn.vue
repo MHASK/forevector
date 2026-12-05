@@ -2,9 +2,9 @@
 import { computed, shallowRef } from 'vue'
 import IconGoogleColor from '~icons/ai/google-color'
 
-import { CLOUD_SOCIAL_PROVIDER_NAMES } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { CLOUD_SOCIAL_PROVIDER_NAMES } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import type { CloudSignInMethod } from '@/app/cloud/sessions/sign-in'
 import type { OnboardingSignIn } from '@/app/forevector/onboarding/sign-in'
@@ -20,7 +20,7 @@ import OnboardingServer from './OnboardingServer.vue'
 import { onboarding } from './ui'
 
 /**
- * Forevector: the first step, as Aura's SignInScreen: a row for each way the server offers, which
+ * The first step, as Aura's SignInScreen: a row for each way the server offers, which
  * waits for the browser with its code, and a company's own server; then Skip for now. A server out
  * of reach says so with Try again. An invitation names its team and who sent it. The person signs
  * in on the server's pages; this app never takes a password.

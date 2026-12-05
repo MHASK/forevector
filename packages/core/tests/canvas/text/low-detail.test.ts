@@ -1,10 +1,10 @@
 import { afterAll, describe, expect, mock, test } from 'bun:test'
 
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { SceneGraph, type Fill, type SceneNode } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { repoPath } from '@open-pencil/test-support/paths'
+import type { CanvasKit } from '@onnich/canvaskit'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import { SceneGraph, type Fill, type SceneNode } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
+import { repoPath } from '@onnich/test-support/paths'
 
 import { SkiaRenderer } from '#core/canvas/renderer/skia'
 import {

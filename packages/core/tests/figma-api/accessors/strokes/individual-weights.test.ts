@@ -2,10 +2,10 @@ import { describe, test, expect } from 'bun:test'
 
 import { solidFill } from '#core-tests/helpers/figma-api'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { sceneNodeToKiwi } from '@open-pencil/fig/node-change'
-import { SceneGraph, type Stroke } from '@open-pencil/scene-graph'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { sceneNodeToKiwi } from '@onnich/fig/node-change'
+import { SceneGraph, type Stroke } from '@onnich/scene-graph'
+import { expectDefined, getNodeOrThrow } from '@onnich/test-support/assert'
 
 import { graphOf } from '#core/figma-api/graph'
 

@@ -1,8 +1,8 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { compositeOver } from '@open-pencil/scene-graph/color'
-import { figJamSectionTitleColors } from '@open-pencil/scene-graph/figjam'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import type { Color, Vector } from '@open-pencil/scene-graph/primitives'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { compositeOver } from '@onnich/scene-graph/color'
+import { figJamSectionTitleColors } from '@onnich/scene-graph/figjam'
+import Matrix from '@onnich/scene-graph/matrix'
+import type { Color, Vector } from '@onnich/scene-graph/primitives'
 
 import { drawnColor } from '#core/canvas/renderer/colors'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

@@ -30,7 +30,7 @@ describe('parseAppPreferences', () => {
     }
   })
 
-  // Forevector: nothing is shared until the person says yes, the ping included.
+  // Nothing is shared until the person says yes, the ping included.
   test('shares nothing by default and treats an unreadable usage stats answer as never asked', () => {
     expect(DEFAULT_APP_PREFERENCES.sharing).toEqual({ dailyPing: false, usageStats: 'unset' })
     expect(

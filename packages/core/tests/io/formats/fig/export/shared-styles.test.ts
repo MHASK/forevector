@@ -1,11 +1,11 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { sceneNodeToKiwi } from '@open-pencil/fig/node-change'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { uint8ArrayToArrayBuffer } from '@open-pencil/test-support/paths'
+import { exportFigFile } from '@onnich/core/io/formats/fig'
+import { parseFigBuffer } from '@onnich/fig'
+import { sceneNodeToKiwi } from '@onnich/fig/node-change'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph } from '@onnich/scene-graph'
+import { uint8ArrayToArrayBuffer } from '@onnich/test-support/paths'
 function serialize(graph: SceneGraph, nodeId: string) {
   const node = graph.getNode(nodeId)
   if (!node) throw new Error('Expected scene node')

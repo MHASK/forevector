@@ -1,5 +1,5 @@
 /**
- * Forevector: a Suggest run (Agent modes, Suggest). The agent edits a hidden copy of the document
+ * A Suggest run (Agent modes, Suggest). The agent edits a hidden copy of the document
  * the person is in, made from it as the run starts (`base`); what it changed shows in that
  * document as suggestions, live while it works. A person accepts them, per piece or frame, into
  * the document (E's `planMerge` and `applyMerge`, one undo step), or rejects them, which takes

@@ -2,14 +2,10 @@ import { describe, expect, test } from 'bun:test'
 
 import * as v from 'valibot'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { ALL_TOOLS, defineTool } from '@open-pencil/core/tools'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import {
-  MAX_FONT_SIZE,
-  MAX_LAYOUT_LENGTH,
-  MAX_LAYOUT_SPACING
-} from '@open-pencil/scene-graph/layout'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { ALL_TOOLS, defineTool } from '@onnich/core/tools'
+import { SceneGraph } from '@onnich/scene-graph'
+import { MAX_FONT_SIZE, MAX_LAYOUT_LENGTH, MAX_LAYOUT_SPACING } from '@onnich/scene-graph/layout'
 
 const tool = defineTool({
   name: 'place_box',

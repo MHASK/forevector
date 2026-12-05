@@ -1,6 +1,6 @@
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
+import type { VisualBounds } from '@onnich/scene-graph/geometry'
 
-/** Forevector: the bounds arithmetic of layers lifted over the tiles (`./lifted`). */
+/** The bounds arithmetic of layers lifted over the tiles (`./lifted`). */
 
 export function union(a: VisualBounds, b: VisualBounds): VisualBounds {
   return {

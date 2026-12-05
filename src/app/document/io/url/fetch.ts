@@ -2,8 +2,8 @@ import {
   MAX_REMOTE_FILE_BYTES,
   networkResourceFetch,
   pageResourceFetch
-} from '@open-pencil/core/io/remote'
-import type { DesignResourceFetch } from '@open-pencil/dom-css'
+} from '@onnich/core/io/remote'
+import type { DesignResourceFetch } from '@onnich/dom-css'
 
 import { createTauriFetch } from '@/app/tauri/http'
 import { IS_TAURI } from '@/constants'

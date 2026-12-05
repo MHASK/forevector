@@ -1,8 +1,8 @@
 import { useDocumentVisibility, useEventListener, useIntervalFn, whenever } from '@vueuse/core'
 import { watch } from 'vue'
 
-import { messageStores } from '@open-pencil/vue/i18n'
-import { useOpenOverlays } from '@open-pencil/vue/lifecycle/overlays'
+import { messageStores } from '@onnich/vue/i18n'
+import { useOpenOverlays } from '@onnich/vue/lifecycle/overlays'
 
 import { confirmAppExit } from '@/app/document/close/exit'
 import { showWebUpdateReady } from '@/app/forevector/updates'
@@ -30,7 +30,7 @@ export type WebUpdateOptions = {
   overlayOpen?: () => boolean
   /** Whether nobody is looking at the page. */
   hidden?: () => boolean
-  /** Forevector: where the offer shows, given what Reload does; a toast unless given. */
+  /** Where the offer shows, given what Reload does; a toast unless given. */
   show?: (take: () => void) => void
 }
 
@@ -217,7 +217,7 @@ export function useWebUpdates(): void {
               return undefined
             }),
           overlayOpen: () => overlays?.holdsKeys() ?? false,
-          // Forevector: a line in the main menu and on Home, never a toast over the file, and a
+          // A line in the main menu and on Home, never a toast over the file, and a
           // page with a file open is never reloaded under it, saved or not.
           show: showWebUpdateReady,
           hasUnkeptEdits: () => allTabs.value.some((tab) => !tab.isHome && !tab.isNewFile)

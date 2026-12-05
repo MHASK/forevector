@@ -1,6 +1,6 @@
 import { isEqual, pick, uniq } from 'es-toolkit'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@onnich/scene-graph'
 
 import { assertNodeEditable } from '#core/editor/capabilities'
 import type { EditorContext } from '#core/editor/types'
@@ -71,7 +71,7 @@ export function createNodePreviewActions(
       update(id, changes) {
         if (closed || graph !== ctx.graph || !graph.getNode(id)) return
         targets.add(id)
-        endInteraction ??= ctx.beginInteractiveEdit()
+        endInteraction ??= ctx.beginInteractiveEdit(targets)
         try {
           assertNodeEditable(graph, id)
           graph.runPreviewUpdates(() => updateNode(id, changes), capture)

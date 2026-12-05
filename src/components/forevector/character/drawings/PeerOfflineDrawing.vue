@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import HairlineDrawing from '../HairlineDrawing.vue'
 
-/** Forevector: two machines and the broken link between them. */
+/** Two machines and the broken link between them. */
 defineProps<{ you: string; peer: string }>()
 </script>
 

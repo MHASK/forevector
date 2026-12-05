@@ -1,11 +1,11 @@
 import { beforeAll, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { getInstanceOverride } from '@open-pencil/scene-graph/instances/overrides'
-import { registerTestFont } from '@open-pencil/test-support/fonts/bundled'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph } from '@onnich/scene-graph'
+import { getInstanceOverride } from '@onnich/scene-graph/instances/overrides'
+import { registerTestFont } from '@onnich/test-support/fonts/bundled'
 beforeAll(() => registerTestFont())
 
 for (const text of ['User edit', '']) {

@@ -2,11 +2,11 @@ import { afterAll, describe, expect, test } from 'bun:test'
 
 import { effect, expectFigmaEdge, FIGMA, pixelProbes, solid } from '#core-tests/canvas/blur/helpers'
 
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { maxOf } from '@open-pencil/std/arrays'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SkiaRenderer } from '@onnich/core/canvas'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { maxOf } from '@onnich/std/arrays'
+import { expectDefined } from '@onnich/test-support/assert'
 
 const ck = await getCanvasKit()
 const renderer = new SkiaRenderer(ck, expectDefined(ck.MakeSurface(1, 1)))

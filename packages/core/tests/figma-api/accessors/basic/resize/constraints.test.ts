@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test'
 
-import { FigmaAPI, type FigmaNodeProxy } from '@open-pencil/core/figma-api'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { hasInstanceOverride } from '@open-pencil/scene-graph/instances'
+import { FigmaAPI, type FigmaNodeProxy } from '@onnich/core/figma-api'
+import { SceneGraph } from '@onnich/scene-graph'
+import { hasInstanceOverride } from '@onnich/scene-graph/instances'
 
 // Recorded with the same script in Figma desktop 126.
 

@@ -1,8 +1,9 @@
 import { promiseTimeout } from '@vueuse/core'
 
-import { documentThumbnailSubject } from '@open-pencil/core/io/formats/fig'
+import { documentThumbnailSubject } from '@onnich/core/io/formats/fig'
 
 import type { EditorStore } from '@/app/editor/session'
+import { coverSlices } from '@/app/forevector/covers/slices'
 import { cacheRecentFileCover, loadCachedRecentFileThumbnail } from '@/app/recent-files'
 
 /** Per open `.fig` document, stops listening for its cover page to show. */
@@ -22,7 +23,8 @@ async function cacheOpenedFigCover(path: string, store: EditorStore): Promise<vo
     console.warn('[Recent files] Thumbnail skipped because the renderer was unavailable')
     return
   }
-  if (!(await cacheRecentFileCover(path, store.graph, renderer))) {
+  // Drawn over slices of the main thread, so a large file's opening is not held up.
+  if (!(await cacheRecentFileCover(path, store.graph, renderer, coverSlices(store)))) {
     console.warn('[Recent files] Thumbnail skipped because its page was empty')
   }
 }

@@ -1,8 +1,8 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { getNodeLocalMatrix } from '@open-pencil/scene-graph/coordinate'
-import { unionVisualBounds, type VisualBounds } from '@open-pencil/scene-graph/geometry'
-import { asMaskShape, isVisibleMask, maskRuns } from '@open-pencil/scene-graph/masks'
-import { isLayerContainer } from '@open-pencil/scene-graph/node-defaults'
+import type { SceneNode } from '@onnich/scene-graph'
+import { getNodeLocalMatrix } from '@onnich/scene-graph/coordinate'
+import { unionVisualBounds, type VisualBounds } from '@onnich/scene-graph/geometry'
+import { asMaskShape, isVisibleMask, maskRuns } from '@onnich/scene-graph/masks'
+import { isLayerContainer } from '@onnich/scene-graph/node-defaults'
 
 import { subtreeRenderBounds } from '#core/geometry/render-bounds'
 

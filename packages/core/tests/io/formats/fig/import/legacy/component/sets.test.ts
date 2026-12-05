@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import { canvas, doc, node } from '#core-tests/io/formats/fig/import/legacy/helpers'
 
-import { materializeDocument } from '@open-pencil/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
+import { materializeDocument } from '@onnich/fig'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
 
 describe('fig-import: component set detection', () => {
   test('FRAME with VARIANT componentPropDefs becomes COMPONENT_SET', () => {

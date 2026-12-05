@@ -1,11 +1,11 @@
 import { reactive } from 'vue'
 
-import type { LayerSearchKind } from '@open-pencil/core'
+import type { LayerSearchKind } from '@onnich/core'
 
 import { showLeftPanel } from '@/app/forevector/workspace'
 
 /**
- * Forevector: the layers panel's search, one per document, as Figma's Find and replace: what is
+ * The layers panel's search, one per document, as Figma's Find and replace: what is
  * typed, which pages and kinds of layer it keeps to, and the replace field. Mod+F and the Layers
  * header's search button open it; Escape and its close button put the layers back.
  */

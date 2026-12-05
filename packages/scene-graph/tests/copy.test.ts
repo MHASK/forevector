@@ -7,7 +7,7 @@ import type {
   StyleRun,
   GeometryPath,
   VectorNetwork
-} from '@open-pencil/scene-graph'
+} from '@onnich/scene-graph'
 import {
   copyFill,
   copyFills,
@@ -17,8 +17,8 @@ import {
   cloneVectorNetwork,
   copyGeometryPaths,
   scaleGeometryPaths
-} from '@open-pencil/scene-graph/copy'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@onnich/scene-graph/copy'
+import { expectDefined } from '@onnich/test-support/assert'
 describe('copy helpers — mutation isolation', () => {
   test('copyFill: mutating copy does not affect original', () => {
     const original: Fill = {

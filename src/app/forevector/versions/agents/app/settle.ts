@@ -1,5 +1,5 @@
 /**
- * Forevector: once a person merged one direction of an exploration task, the others close
+ * Once a person merged one direction of an exploration task, the others close
  * (`../directions.ts`), on the merger's device only, so they close once.
  */
 import type { WorkStore } from '@/app/forevector/work/types'

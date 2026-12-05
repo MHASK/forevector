@@ -1,13 +1,14 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import type { VisualBounds } from '@onnich/scene-graph/geometry'
 
 import {
   changeStaysWithinLayer,
   nodeRequiresAtomicChunk,
-  RenderChunkIndex,
   type RenderChunk,
+  type RenderChunkIndex,
   type RenderChunkPictureCache
 } from '#core/canvas/renderer/chunks'
+import { SteppedIndexBuild } from '#core/canvas/renderer/chunks/stepped'
 
 import type { TileImageCache } from './cache'
 import type { LiftedLayers } from './lifted'
@@ -21,6 +22,9 @@ import {
   type PendingInvalidation,
   type PendingStructureChange
 } from './structure'
+
+/** The time a frame gives building a page's index (`SteppedIndexBuild`). */
+const INDEX_STEP_MS = 8
 
 interface ContentResets {
   pageSwitched: () => void
@@ -42,13 +46,15 @@ export class TilePageContent {
   /** When the content last changed, so the background stages wait for a quiet spell. */
   private changedAt = Number.NEGATIVE_INFINITY
   /**
-   * Forevector: the pages shown before, with their indexes, so switching back keeps their
+   * The pages shown before, with their indexes, so switching back keeps their
    * pictures and tiles; and the graph of the last frame, to tell which page a change is on.
    */
   private readonly parked: ParkedPages
   private graph: SceneGraph | null = null
-  /** Forevector: the layers a drag lifted over the tiles, whose changes the tiles do not draw. */
+  /** The layers a drag lifted over the tiles, whose changes the tiles do not draw. */
   lifted: LiftedLayers | null = null
+  /** The index of the page shown, while it is built over frames. */
+  private building: SteppedIndexBuild | null = null
 
   constructor(
     private readonly now: () => number,
@@ -61,6 +67,11 @@ export class TilePageContent {
   /** The page's chunk index, null until a frame builds it. */
   get index(): RenderChunkIndex | null {
     return this.chunkIndex
+  }
+
+  /** Whether the page's index is being built, over frames to come. */
+  get indexing(): boolean {
+    return this.building !== null
   }
 
   /** The content generation the index and the tiles reflect. */
@@ -78,11 +89,11 @@ export class TilePageContent {
    * moves it between interruptible and atomic chunks reshapes them and counts as structural.
    */
   invalidateNode(nodeId: string, graph?: SceneGraph, changedKeys?: readonly string[]): void {
-    // Forevector: a page shown before keeps the change for when it shows again.
+    // A page shown before keeps the change for when it shows again.
     if (graph) this.parked.invalidateNode(graph, nodeId)
-    // Forevector: a lifted layer draws over the tiles as it is; its chunks are rebuilt when it lands.
+    // A lifted layer draws over the tiles as it is; its chunks are rebuilt when it lands.
     if (this.lifted?.has(nodeId)) {
-      this.lifted.noteChange(nodeId, changedKeys)
+      this.lifted.noteChange(nodeId, changedKeys, graph)
       return
     }
     const owningChunks = this.chunkIndex?.getChunksForNode(nodeId) ?? []
@@ -95,7 +106,7 @@ export class TilePageContent {
       this.invalidateStructure(nodeId, node.parentId)
       return
     }
-    // Forevector: a container whose own paint or size changed, as an auto layout frame resized by
+    // A container whose own paint or size changed, as an auto layout frame resized by
     // its children, redraws its own chunk; the layers inside keep theirs.
     const ownChunksOnly =
       node !== undefined &&
@@ -136,13 +147,17 @@ export class TilePageContent {
 
   /** Records that `nodeId` was added, removed, or moved under another parent. */
   invalidateStructure(nodeId: string, parentId?: string | null): void {
-    // Forevector: each page records only the changes on it, so loading or editing another page
+    // Each page records only the changes on it, so loading or editing another page
     // no longer builds this one's index again; a page shown before keeps them for its return.
     const graph = this.graph
     if (graph) this.parked.invalidateStructure(graph, nodeId, parentId ?? null)
-    // Forevector: layers lifted over the tiles land at a structural change, which may rebuild
+    // Layers lifted over the tiles land at a structural change, which may rebuild
     // their chunks under them.
     if (this.lifted) this.lifted.broken = true
+    // A change inside a page child already built applies once the index is.
+    if (this.building && graph?.pageOf(parentId ?? nodeId) === this.building.pageId) {
+      this.pendingStructure.push({ nodeId, parentId: parentId ?? null })
+    }
     if (!this.chunkIndex) return
     if (
       graph &&
@@ -171,7 +186,7 @@ export class TilePageContent {
     resets: ContentResets
   ): void {
     this.graph = graph
-    // Forevector: the page shown until now is kept, with its index and the changes not yet
+    // The page shown until now is kept, with its index and the changes not yet
     // applied, and a page shown before comes back with its own, applied below.
     if (this.chunkIndex && this.page !== pageId) {
       this.parkCurrent()
@@ -193,14 +208,21 @@ export class TilePageContent {
       this.applyPendingInvalidations(graph, contentGeneration)
     }
     // Without an index nothing can be shown, so a page that arrives mid-gesture builds its index
-    // at once; its tiles then fill in under the moving budget rather than after the gesture.
+    // then too, over frames; its tiles then fill in under the moving budget rather than after
+    // the gesture.
     if (this.chunkIndex === null && pageId) {
-      this.ensureIndex(graph, pageId, contentGeneration)
+      // A page shown while another's index was building comes back as it was kept.
+      let restored = false
+      if (this.building && this.building.pageId !== pageId) {
+        this.building = null
+        restored = this.restore(pageId)
+      }
+      if (!restored) this.ensureIndex(graph, pageId, contentGeneration)
     }
   }
 
   /**
-   * Forevector: takes `layers` out of the tiles, which render again without them where they
+   * Takes `layers` out of the tiles, which render again without them where they
    * were; until they land, their changes reach them alone and the tiles stay as they are.
    */
   lift(layers: LiftedLayers, contentGeneration: number): void {
@@ -217,7 +239,7 @@ export class TilePageContent {
   }
 
   /**
-   * Forevector: draws `chunks`, which came to overlap the lifted layers, over them from now on;
+   * Draws `chunks`, which came to overlap the lifted layers, over them from now on;
    * the tiles under them render again without them.
    */
   follow(layers: LiftedLayers, chunks: readonly RenderChunk[]): void {
@@ -230,7 +252,7 @@ export class TilePageContent {
   }
 
   /**
-   * Forevector: puts the lifted layers back into the tiles: their chunks are built again where
+   * Puts the lifted layers back into the tiles: their chunks are built again where
    * they are now at the next sync, and the tiles under them render again with them.
    */
   land(): void {
@@ -248,6 +270,7 @@ export class TilePageContent {
   /** Drops the index and every recorded change. */
   reset(): void {
     this.lifted = null
+    this.building = null
     this.parked.clear()
     this.chunkIndex?.dispose()
     this.chunkIndex = null
@@ -258,7 +281,7 @@ export class TilePageContent {
     this.pendingStructure = []
   }
 
-  /** Forevector: keeps the current page to show again; nothing is current until a page is. */
+  /** Keeps the current page to show again; nothing is current until a page is. */
   private parkCurrent(): void {
     this.land()
     if (this.chunkIndex && this.page) {
@@ -279,18 +302,19 @@ export class TilePageContent {
     this.pendingStructure = []
   }
 
-  /** Forevector: shows `pageId` with the index it was parked with, when it was. */
-  private restore(pageId: string): void {
+  /** Shows `pageId` with the index it was parked with, when it was. */
+  private restore(pageId: string): boolean {
     const page = this.parked.take(pageId)
-    if (!page) return
+    if (!page) return false
     this.chunkIndex = page.index
     this.page = page.pageId
     this.contentGeneration = page.contentGeneration
     this.pendingInvalidations = page.invalidations
     this.pendingStructure = page.structure
+    return true
   }
 
-  /** Forevector: lets go of the pictures and tiles of a page no longer kept. */
+  /** Lets go of the pictures and tiles of a page no longer kept. */
   private release(page: ParkedPage): void {
     for (const chunkId of page.index.chunkIds()) this.pictureCache.forget(chunkId)
     this.tileCache.dropPage(page.pageId)
@@ -337,22 +361,30 @@ export class TilePageContent {
     }
   }
 
-  private ensureIndex(graph: SceneGraph, pageId: string | null, contentGeneration: number): void {
-    if (this.chunkIndex && this.page === pageId && this.contentGeneration === contentGeneration) {
-      return
+  private ensureIndex(graph: SceneGraph, pageId: string, contentGeneration: number): void {
+    // The index is built over frames (`SteppedIndexBuild`), and begins again when
+    // the page or its children change meanwhile.
+    let building = this.building
+    if (building?.pageId !== pageId || !building.holds()) {
+      building = new SteppedIndexBuild(graph, pageId)
+      this.building = building
+      this.page = pageId
+      this.contentGeneration = contentGeneration
+      // A fresh index already reflects every change recorded before it began.
+      this.pendingInvalidations = []
+      this.pendingStructure = []
     }
-    this.chunkIndex?.dispose()
-    // Forevector: the pages kept to show again keep their pictures; only this page's go.
+    // The time it takes is the processor's, whatever clock the tiles keep.
+    const end = performance.now() + INDEX_STEP_MS
+    const index = building.step(() => performance.now() >= end)
+    if (!index) return
+    this.building = null
+    // The pages kept to show again keep their pictures; only this page's go.
     if (this.parked.size === 0) this.pictureCache.clear()
-    this.tileCache.markStale(contentGeneration)
-    this.page = pageId
-    this.contentGeneration = contentGeneration
-    // A fresh index already reflects every change recorded before it was built.
-    this.pendingInvalidations = []
-    this.pendingStructure = []
-    this.chunkIndex = pageId ? RenderChunkIndex.build(graph, pageId).index : null
-    if (this.chunkIndex && this.parked.size > 0) {
-      for (const chunkId of this.chunkIndex.chunkIds()) this.pictureCache.forget(chunkId)
+    this.tileCache.markStale(this.contentGeneration)
+    this.chunkIndex = index
+    if (this.parked.size > 0) {
+      for (const chunkId of index.chunkIds()) this.pictureCache.forget(chunkId)
     }
   }
 }

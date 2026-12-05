@@ -2,6 +2,7 @@ import type { Ref } from 'vue'
 
 import { donate } from '@/app/donation'
 import { toggleShortcutSheet } from '@/app/forevector/shortcuts/sheet'
+import { requestUpdateCheck } from '@/app/forevector/update-flow/request'
 import { openWelcomeFileFromMenu } from '@/app/forevector/welcome/file'
 import { openReportDialog, REPORTS_ENABLED } from '@/app/reports/state'
 import { APP_VERSION } from '@/app/runtime/version'
@@ -9,7 +10,6 @@ import { openSettingsDialog } from '@/app/settings/dialog'
 import { detectEnvironment } from '@/app/shell/support/gate'
 import { problemReportIssueURL, type EditorSite } from '@/app/shell/support/guidance'
 import { openExternalLink } from '@/app/shell/ui'
-import { checkForAppUpdate } from '@/app/shell/updater/check'
 import type { UpdaterMessages } from '@/app/shell/updater/messages'
 import {
   COMMUNITY_URL,
@@ -21,7 +21,7 @@ import {
 } from '@/constants'
 
 function open(url: string | undefined) {
-  // Forevector: a guide the build has none of opens nothing; its item is hidden (`docs`).
+  // A guide the build has none of opens nothing; its item is hidden (`docs`).
   if (url === undefined) return
   openExternalLink(url).catch((error: unknown) => {
     console.warn('[Menu] Failed to open a link', error)
@@ -51,19 +51,20 @@ function reportProblem() {
  * The Help menu's actions, the same in the web app's menu, the command palette, and the desktop
  * app's, with Check for Updates… also run from the macOS application menu.
  */
-export function createHelpMenuActions(updates: Ref<UpdaterMessages>): Record<string, () => void> {
+export function createHelpMenuActions(_updates: Ref<UpdaterMessages>): Record<string, () => void> {
   return {
     'help-docs': () => open(DOCS_URL),
-    // Forevector: the keyboard shortcuts sheet, in the app (forevector/shortcuts/sheet).
+    // The keyboard shortcuts sheet, in the app (forevector/shortcuts/sheet).
     'help-shortcuts': toggleShortcutSheet,
     'help-whats-new': () => open(releaseNotesURL(APP_VERSION)),
-    // Forevector: the welcome file stands in for the tour, which needs the official server.
+    // The welcome file stands in for the tour, which needs the official server.
     'open-tour': openWelcomeFileFromMenu,
-    'check-updates': () => void checkForAppUpdate({ messages: updates }),
+    // Answered by the update toasts on this window (forevector/update-flow).
+    'check-updates': requestUpdateCheck,
     'report-problem': reportProblem,
     diagnostics: () => openSettingsDialog('diagnostics'),
     'help-community': () => open(COMMUNITY_URL),
     'help-github': () => open(REPOSITORY_URL),
-    'support-openpencil': () => donate('menu')
+    'support-onnich': () => donate('menu')
   }
 }

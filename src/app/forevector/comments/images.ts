@@ -1,5 +1,5 @@
 /**
- * Forevector: pictures in comments (pen.dev parity, Wave 1 item 1.5). A picture pasted, dropped
+ * Pictures in comments (pen.dev parity, Wave 1 item 1.5). A picture pasted, dropped
  * or picked in a comment's composer is shrunk to fit, so an agent can be shown it whole over MCP,
  * and its bytes go among the document's images under their hash, as a paint image's do: they
  * travel with the `.fig` file and through a room (`layerImageHashes` counts the comments' images
@@ -7,9 +7,9 @@
  */
 import { filename } from 'pathe/utils'
 
-import type { CommentImage, SceneGraph } from '@open-pencil/scene-graph'
-import { MAX_COMMENT_IMAGES } from '@open-pencil/scene-graph/comments'
-import { computeImageHash, imageMimeType, isSVGFile } from '@open-pencil/scene-graph/images'
+import type { CommentImage, SceneGraph } from '@onnich/scene-graph'
+import { MAX_COMMENT_IMAGES } from '@onnich/scene-graph/comments'
+import { computeImageHash, imageMimeType, isSVGFile } from '@onnich/scene-graph/images'
 
 import {
   createImagePreviewURL,

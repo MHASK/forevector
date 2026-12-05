@@ -3,12 +3,12 @@ import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
 
 import { toUint8Array } from 'js-base64'
 
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { BUILTIN_IO_FORMATS, IORegistry } from '@open-pencil/core/io'
-import { parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { imageSize } from '@open-pencil/scene-graph/images'
+import { SkiaRenderer } from '@onnich/core/canvas'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import { BUILTIN_IO_FORMATS, IORegistry } from '@onnich/core/io'
+import { parseFigFile } from '@onnich/core/io/formats/fig'
+import { SceneGraph } from '@onnich/scene-graph'
+import { imageSize } from '@onnich/scene-graph/images'
 
 import { makeFigmaFromStore } from '@/app/automation/bridge/figma-factory'
 import { createAutomationCommandHandlers } from '@/app/automation/bridge/handlers'

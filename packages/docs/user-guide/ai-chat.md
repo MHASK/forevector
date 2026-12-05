@@ -15,7 +15,7 @@ The first time, guided setup asks what you'd like the AI to help with and what y
 - a [coding agent](./coding-agents) you have, such as Claude Code or Codex, in the desktop app;
 - an account with an AI provider, such as OpenRouter, Anthropic, OpenAI, or Google, or your ChatGPT plan;
 - a model running on your computer or your company's server;
-- your [OpenPencil Cloud](/cloud/ai) account.
+- your [Onnich Cloud](/cloud/ai) account.
 
 [Models and Providers](./models-and-providers) lists what each one needs. To run setup again, open **Settings → Models → Run guided setup**.
 
@@ -105,14 +105,14 @@ The **Local MCP** tab sets the tools for [coding agents and other MCP clients](.
 
 ::: v-pre
 
-**Settings → Prompts** holds what OpenPencil tells the AI:
+**Settings → Prompts** holds what Onnich tells the AI:
 
-- **Design agent**: your instructions for the chat, added after OpenPencil's. **Replace OpenPencil's** uses yours instead; without OpenPencil's, the AI may use its tools poorly.
+- **Design agent**: your instructions for the chat, added after Onnich's. **Replace Onnich's** uses yours instead; without Onnich's, the AI may use its tools poorly.
 - **Review**, **Chat titles**, and **Compaction summaries**: the prompts for those tasks. They're [Knap](https://knap.md) templates, where `{{ focus }}` puts in a value. The editor marks mistakes and previews the result.
 
 :::
 
-**Reset to default** brings OpenPencil's back.
+**Reset to default** brings Onnich's back.
 
 ## Connect Other Tools {#external-mcp-connections}
 
@@ -120,4 +120,4 @@ In the desktop app, coding agents can use other [MCP](https://modelcontextprotoc
 
 ## Get Notified
 
-When the AI asks for permission and you don't answer within a few seconds, OpenPencil sends a notification, so you can work in another app meanwhile. **Settings → Notifications** can also notify you when a reply finishes. In the browser, click **Allow notifications** there first.
+When the AI asks for permission and you don't answer within a few seconds, Onnich sends a notification, so you can work in another app meanwhile. **Settings → Notifications** can also notify you when a reply finishes. In the browser, click **Allow notifications** there first.

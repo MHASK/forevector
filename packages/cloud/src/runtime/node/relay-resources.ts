@@ -1,4 +1,4 @@
-// Forevector: the Node server's relay as its worker builds it (`relay-worker.ts`), from the same
+// The Node server's relay as its worker builds it (`relay-worker.ts`), from the same
 // deployment configuration the main thread read, with a small database pool of its own.
 import { createPostgresCloudDatabase } from '#cloud/runtime/postgres/database'
 import { createS3ObjectStore } from '#cloud/runtime/s3/objects'

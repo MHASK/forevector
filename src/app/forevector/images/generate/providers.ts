@@ -1,5 +1,5 @@
 /**
- * Forevector: the image services Generate image and `generate_image` send prompts to, each with
+ * The image services Generate image and `generate_image` send prompts to, each with
  * the person's own key. Every request has one deadline for its whole answer, reads a bounded
  * body, and is checked against the shape the service documents; a picture a service links to is
  * fetched only over https from that service's own hosts.
@@ -7,17 +7,11 @@
 import { isValid, toUint8Array } from 'js-base64'
 import * as v from 'valibot'
 
-import { IS_TAURI } from '@open-pencil/core/constants'
-import { readBoundedBody } from '@open-pencil/core/io/remote'
-import type { ImageAspect } from '@open-pencil/core/tools'
-import { isRecord } from '@open-pencil/std/records'
-import {
-  DEADLINE_MS,
-  isDeadline,
-  MINUTE_MS,
-  SECOND_MS,
-  withDeadline
-} from '@open-pencil/std/timing'
+import { IS_TAURI } from '@onnich/core/constants'
+import { readBoundedBody } from '@onnich/core/io/remote'
+import type { ImageAspect } from '@onnich/core/tools'
+import { isRecord } from '@onnich/std/records'
+import { DEADLINE_MS, isDeadline, MINUTE_MS, SECOND_MS, withDeadline } from '@onnich/std/timing'
 
 import { tauriFetch } from '@/app/tauri/http'
 

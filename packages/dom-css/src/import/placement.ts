@@ -1,13 +1,13 @@
 import { isEqual, pick } from 'es-toolkit'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { computeBounds } from '@open-pencil/scene-graph/geometry'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { computeBounds } from '@onnich/scene-graph/geometry'
 import {
   autoLayoutSizingFields,
   includedStrokeWeights,
   layoutSizingUpdates
-} from '@open-pencil/scene-graph/layout'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph/layout'
+import type { Rect } from '@onnich/scene-graph/primitives'
 
 import type { DesignElement } from '../types'
 import { contentInsets } from './box'

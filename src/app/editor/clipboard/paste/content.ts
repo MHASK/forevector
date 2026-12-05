@@ -1,8 +1,8 @@
-import type { Editor } from '@open-pencil/core'
-import { isSVGMarkup } from '@open-pencil/core/io/formats/svg'
-import { detectMermaidDiagram } from '@open-pencil/mermaid'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { messageStores } from '@open-pencil/vue/i18n'
+import type { Editor } from '@onnich/core'
+import { isSVGMarkup } from '@onnich/core/io/formats/svg'
+import { detectMermaidDiagram } from '@onnich/mermaid'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import { messageStores } from '@onnich/vue/i18n'
 
 import { toast } from '@/app/shell/ui'
 

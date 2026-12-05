@@ -119,7 +119,7 @@ const COLLECTION_FIELDS = [
   'fills',
   'strokes',
   'effects',
-  // Forevector: CSS-style layer filters.
+  // CSS-style layer filters.
   'filters',
   'layoutGrids',
   'guides',
@@ -148,7 +148,7 @@ const COLLECTION_FIELDS = [
   'pluginData',
   'pluginRelaunchData',
   'deletedFrom',
-  // Forevector: prototype interactions.
+  // Prototype interactions.
   'reactions'
 ] as const satisfies readonly (keyof SceneNode)[]
 
@@ -301,7 +301,7 @@ export function createDefaultNode(
     motionPresets: [],
     shapeUserHeight: 0,
     shapeTruncates: false,
-    // Forevector: prototyping.
+    // Prototyping.
     reactions: sharedList(overrides.reactions),
     flowStartingPoint: null,
     overflowDirection: 'NONE',

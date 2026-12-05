@@ -1,16 +1,16 @@
 import { isNumber } from 'es-toolkit'
 import * as v from 'valibot'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 import {
   behaviourFromSpec,
   behaviourSpecSchema,
   withBehaviour,
   type BehaviourKind,
   type BehaviourSpec
-} from '@open-pencil/scene-graph/behaviours'
-import { createComponentPropertyId } from '@open-pencil/scene-graph/components'
-import { createSlotProperty, slotOwner, slotPropertyId } from '@open-pencil/scene-graph/slots'
+} from '@onnich/scene-graph/behaviours'
+import { createComponentPropertyId } from '@onnich/scene-graph/components'
+import { createSlotProperty, slotOwner, slotPropertyId } from '@onnich/scene-graph/slots'
 
 import { node, type TreeNode } from '../tree'
 

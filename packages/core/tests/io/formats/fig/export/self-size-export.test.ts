@@ -1,13 +1,13 @@
 import { expect, test } from 'bun:test'
 
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { symbolDataOf } from '@open-pencil/fig/instance-overrides'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { setInstanceOverride } from '@open-pencil/scene-graph/instances/overrides'
-import { rescaleNodeTree } from '@open-pencil/scene-graph/scaling'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { exportFigFile } from '@onnich/core/io/formats/fig'
+import { parseFigBuffer } from '@onnich/fig'
+import { symbolDataOf } from '@onnich/fig/instance-overrides'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph } from '@onnich/scene-graph'
+import { setInstanceOverride } from '@onnich/scene-graph/instances/overrides'
+import { rescaleNodeTree } from '@onnich/scene-graph/scaling'
+import { expectDefined } from '@onnich/test-support/assert'
 
 test('serializes self size claims against the instance main component', async () => {
   await initCodec()

@@ -1,6 +1,6 @@
 import type { LanguageModel } from 'ai'
 
-import { AI_PROVIDERS } from '@open-pencil/core/constants'
+import { AI_PROVIDERS } from '@onnich/core/constants'
 
 import type { ModelConfig, ModelProviderRuntime } from '@/app/ai/providers/types'
 import type { FetchFunction } from '@/app/http/types'

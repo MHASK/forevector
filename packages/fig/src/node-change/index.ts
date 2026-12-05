@@ -13,7 +13,7 @@ export { savedPropertyCopyIds } from './export/property-copies'
 export { placeSlotContent } from './export/slots'
 export { appliedMotionPresetIds } from './motion/presets'
 export { placeKeyframeTracks } from './motion/write'
-// Forevector: a page's prototype device and background.
+// A page's prototype device and background.
 export { serializePagePrototype } from './prototype/write'
 export { applyVariableModes } from './export/variable-modes'
 export * from './font/features'

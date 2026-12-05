@@ -6,7 +6,7 @@ import type { ColorProfile, Fill, GradientInterpolation, GradientStop } from '..
 import type { GradientInterpolationRecord } from './schema'
 
 /**
- * Forevector: the colour space a gradient blends its stops in. `SRGB` (or none) is the plain blend
+ * The colour space a gradient blends its stops in. `SRGB` (or none) is the plain blend
  * every renderer and file format draws natively; `OKLAB` averages colours perceptually, so a
  * gradient between two vivid colours keeps its brightness instead of greying out in the middle;
  * `OKLCH` follows the shorter way round the hue wheel, so it passes through the hues between.

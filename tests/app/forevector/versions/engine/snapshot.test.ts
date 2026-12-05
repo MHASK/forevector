@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { decodeValue, encodeValue } from '@/app/forevector/versions/engine/codec'
 import { frameStateKey, snapshotFrameKey } from '@/app/forevector/versions/engine/hash'

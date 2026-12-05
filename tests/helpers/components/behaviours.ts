@@ -19,8 +19,8 @@ export async function startPreview(page: Page) {
  */
 export async function createSwitch(page: Page, { nested = false } = {}) {
   return page.evaluate((inFrame) => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const graph = store.graph
     const pageId = store.state.currentPageId
     const solid = (r: number, g: number, b: number) => [
@@ -101,8 +101,8 @@ export async function addSwitchBehaviour(page: Page) {
 /** Makes a Switch set a switch through the store, its value bound to State, without the panel. */
 export async function setSwitchBehaviour(page: Page, setId: string) {
   await page.evaluate((setId) => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     store.setBehaviour(setId, {
       kind: 'switch',
       booleans: { value: { propertyId: 'state', on: 'On', off: 'Off' } },
@@ -120,8 +120,8 @@ export async function setSwitchBehaviour(page: Page, setId: string) {
 export async function createAccordion(page: Page) {
   const fills = { trigger: [solid(0.9, 0.9, 0.95)], content: [solid(0.2, 0.4, 1)] }
   return page.evaluate(({ trigger, content }) => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const { graph } = store
     const pageId = store.state.currentPageId
     const slot = (propertyId: string) => [{ propertyId, field: 'SLOT_CONTENT' as const }]

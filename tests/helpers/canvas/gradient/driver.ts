@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 
-import type * as Geometry from '@open-pencil/core/geometry'
+import type * as Geometry from '@onnich/core/geometry'
 
 import type * as GradientScene from '#tests/helpers/canvas/gradient/scene'
 import { pageScene, showView } from '#tests/helpers/canvas/page-scene'
@@ -15,7 +15,7 @@ export function gradientDriver(page: () => Page) {
     async show(type: GradientType) {
       await showView(page(), { zoom: 2, panX: 100, panY: 100 })
       const { nodeId } = await scenes.build('createGradientScene', type)
-      await page().evaluate((id) => window.openPencil?.getStore?.().select([id]), nodeId)
+      await page().evaluate((id) => window.onnich?.getStore?.().select([id]), nodeId)
       return nodeId
     },
 
@@ -26,7 +26,7 @@ export function gradientDriver(page: () => Page) {
 
     fill(nodeId: string) {
       return page().evaluate((id) => {
-        const fill = window.openPencil?.getStore?.().graph.getNode(id)?.fills[0]
+        const fill = window.onnich?.getStore?.().graph.getNode(id)?.fills[0]
         return fill
           ? {
               transform: fill.gradientTransform,
@@ -39,7 +39,7 @@ export function gradientDriver(page: () => Page) {
     /** A linear gradient's start and end in the layer's own pixels. */
     ends(nodeId: string) {
       return page().evaluate(async (id) => {
-        const node = window.openPencil?.getStore?.().graph.getNode(id)
+        const node = window.onnich?.getStore?.().graph.getNode(id)
         const transform = node?.fills[0]?.gradientTransform
         if (!node || !transform) return null
         const geometryURL = '/packages/core/src/geometry/gradient.ts'
@@ -55,21 +55,21 @@ export function gradientDriver(page: () => Page) {
     },
 
     editedStop() {
-      return page().evaluate(() => window.openPencil?.getStore?.().state.gradientEdit?.stop ?? null)
+      return page().evaluate(() => window.onnich?.getStore?.().state.gradientEdit?.stop ?? null)
     },
 
     /** Shows the handles without the picker, as when its fill picker is open. */
     edit(nodeId: string) {
       return page().evaluate((nodeId) => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        const store = window.onnich?.getStore?.()
+        if (!store) throw new Error('Onnich store not initialized')
         store.state.gradientEdit = { nodeId, paint: 'fills', index: 0, stop: 1 }
         store.requestRender()
       }, nodeId)
     },
 
     editing() {
-      return page().evaluate(() => Boolean(window.openPencil?.getStore?.().state.gradientEdit))
+      return page().evaluate(() => Boolean(window.onnich?.getStore?.().state.gradientEdit))
     }
   }
 }

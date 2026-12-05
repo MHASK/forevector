@@ -7,8 +7,8 @@ const editor = useEditorSetupWithClear('/?test&no-chrome&no-rulers')
 
 test('vector edit overlay follows nested transforms and live path fills', async () => {
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const pageId = store.state.currentPageId
     const rectBlob = (x: number, y: number, width: number, height: number) => {
       const blob = new Uint8Array(38)
@@ -108,8 +108,8 @@ test('vector edit overlay follows nested transforms and live path fills', async 
 // a press there takes the handle.
 test('vector edit mode draws handles above the points', async () => {
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const stroke = {
       type: 'SOLID' as const,
       color: { r: 0, g: 0, b: 0, a: 1 },
@@ -163,8 +163,8 @@ test('vector edit mode draws handles above the points', async () => {
 
 test('a Pen-created Bézier commits a vertex drag on mouseup', async () => {
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     store.exitNodeEditMode(true)
     store.setTool('PEN')
   })
@@ -183,21 +183,21 @@ test('a Pen-created Bézier commits a vertex drag on mouseup', async () => {
   await editor.page.mouse.move(box.x + 460, box.y + 360, { steps: 4 })
   await editor.page.mouse.up()
   const penBeforeCommit = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.onnich?.getStore?.()
     return { tool: store?.state.activeTool, vertices: store?.state.penState?.vertices.length ?? 0 }
   })
   expect(penBeforeCommit.tool).toBe('PEN')
   expect(penBeforeCommit.vertices).toBeGreaterThanOrEqual(2)
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     store.penCommit(false)
   })
   await editor.canvas.waitForRender()
 
   const vectorId = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const page = store.graph.getNode(store.state.currentPageId)
     const vector = page?.childIds
       .map((id: string) => store.graph.getNode(id))
@@ -207,14 +207,14 @@ test('a Pen-created Bézier commits a vertex drag on mouseup', async () => {
   })
 
   await editor.page.evaluate((id) => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     store.enterNodeEditMode(id)
   }, vectorId)
   await editor.canvas.waitForRender()
 
   const vertex = await editor.page.evaluate((id) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.onnich?.getStore?.()
     const node = store?.graph.getNode(id)
     const edit = store?.getNodeEditState?.()
     if (!node || node.type !== 'VECTOR' || !edit) throw new Error('Vector edit state unavailable')
@@ -227,7 +227,7 @@ test('a Pen-created Bézier commits a vertex drag on mouseup', async () => {
   await editor.page.mouse.up()
 
   const result = await editor.page.evaluate((id) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.onnich?.getStore?.()
     const edit = store?.getNodeEditState?.()
     const node = store?.graph.getNode(id)
     return {
@@ -242,8 +242,8 @@ test('a Pen-created Bézier commits a vertex drag on mouseup', async () => {
 })
 test('dragging a vector point snaps to sibling bounds and clears guides on release', async () => {
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const pageId = store.state.currentPageId
     const vector = store.graph.createNode('VECTOR', pageId, {
       name: 'Snap source',
@@ -282,7 +282,7 @@ test('dragging a vector point snaps to sibling bounds and clears guides on relea
   await editor.page.mouse.move(box.x + 297, box.y + 100, { steps: 12 })
 
   const duringDrag = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.onnich?.getStore?.()
     const editState = store?.getNodeEditState()
     return {
       vertex: editState?.vertices[0],
@@ -295,11 +295,11 @@ test('dragging a vector point snaps to sibling bounds and clears guides on relea
   await editor.page.mouse.up()
   await expect
     .poll(() =>
-      editor.page.evaluate(() => window.openPencil?.getStore?.().state.snapGuides.length ?? -1)
+      editor.page.evaluate(() => window.onnich?.getStore?.().state.snapGuides.length ?? -1)
     )
     .toBe(0)
   const committed = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.onnich?.getStore?.()
     const editState = store?.getNodeEditState()
     const nodeId = editState?.nodeId
     const node = nodeId ? store?.graph.getNode(nodeId) : null
@@ -318,7 +318,7 @@ test('dragging a vector point snaps to sibling bounds and clears guides on relea
   await editor.page.mouse.move(box.x + 420, box.y + 260, { steps: 5 })
   expect(
     await editor.page.evaluate(
-      () => window.openPencil?.getStore?.()?.getNodeEditState()?.vertices[0] ?? null
+      () => window.onnich?.getStore?.()?.getNodeEditState()?.vertices[0] ?? null
     )
   ).toEqual(committedVertex)
 
@@ -327,7 +327,7 @@ test('dragging a vector point snaps to sibling bounds and clears guides on relea
   await editor.page.keyboard.down('Control')
   await editor.page.mouse.move(box.x + 297, box.y + 100, { steps: 3 })
   const withControl = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.onnich?.getStore?.()
     return {
       vertex: store?.getNodeEditState()?.vertices[0],
       guides: store?.state.snapGuides ?? []
@@ -344,8 +344,8 @@ test('dragging a vector point snaps to sibling bounds and clears guides on relea
 // Figma desktop 126: dragging a straight segment puts a point where it was pressed and drags it.
 test('dragging a straight segment bends it at a new point', async () => {
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const zero = { x: 0, y: 0 }
     const vector = store.graph.createNode('VECTOR', store.state.currentPageId, {
       name: 'Line',
@@ -374,7 +374,7 @@ test('dragging a straight segment bends it at a new point', async () => {
   await editor.page.mouse.up()
 
   const path = await editor.page.evaluate(() => {
-    const editState = window.openPencil?.getStore?.().getNodeEditState()
+    const editState = window.onnich?.getStore?.().getNodeEditState()
     return {
       vertices: editState?.vertices.map(({ x, y }) => ({ x: Math.round(x), y: Math.round(y) })),
       segments: editState?.segments.length,
@@ -438,8 +438,8 @@ test('Enter opens a selected vector’s path, but not one an instance draws from
 // one, and undo past the first change leaves it.
 test('undo after leaving vector edit mode opens the path again and steps back through it', async () => {
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const zero = { x: 0, y: 0 }
     const vector = store.graph.createNode('VECTOR', store.state.currentPageId, {
       name: 'Line',
@@ -464,7 +464,7 @@ test('undo after leaving vector edit mode opens the path again and steps back th
   const { mouse, keyboard } = editor.page
   const end = () =>
     editor.page.evaluate(() => {
-      const point = window.openPencil?.getStore?.().getNodeEditState()?.vertices[1]
+      const point = window.onnich?.getStore?.().getNodeEditState()?.vertices[1]
       return point ? [Math.round(point.x), Math.round(point.y)] : null
     })
 
@@ -485,7 +485,7 @@ test('undo after leaving vector edit mode opens the path again and steps back th
   for (let i = 0; i < 3; i++) await keyboard.press('ControlOrMeta+Shift+z')
   expect(await end()).toBeNull()
   const height = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.onnich?.getStore?.()
     const [line] = store?.graph.getChildren(store.state.currentPageId) ?? []
     return Math.round(line?.height ?? 0)
   })

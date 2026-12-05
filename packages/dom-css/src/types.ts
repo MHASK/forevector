@@ -1,6 +1,6 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import type { ShaderPreset } from '@open-pencil/scene-graph/shaders'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import type { Rect } from '@onnich/scene-graph/primitives'
+import type { ShaderPreset } from '@onnich/scene-graph/shaders'
 
 import type { CSSFontFaceRule } from './import/font-faces'
 import type { DesignTokens } from './tokens/references'
@@ -27,7 +27,7 @@ export interface DesignElementMode {
 export interface DesignDocument {
   type: 'document'
   children: DesignNode[]
-  /** Forevector: the `<body>` tag's attributes, which a fragment parse drops, so `body.cls` selectors still match. */
+  /** The `<body>` tag's attributes, which a fragment parse drops, so `body.cls` selectors still match. */
   bodyAttributes?: Record<string, string>
   stylesheets?: DesignStyleSheet[]
   /**

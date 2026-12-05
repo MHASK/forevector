@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { createEditor, type DocumentChange } from '@open-pencil/core'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor, type DocumentChange } from '@onnich/core'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { isAutomationUndoLabel } from '@/app/automation/execution/editor'
 import { liveConflicts } from '@/app/forevector/versions/agents/live/revert'

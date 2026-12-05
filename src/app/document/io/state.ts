@@ -1,4 +1,4 @@
-import type { Editor, EditorState } from '@open-pencil/core'
+import type { Editor, EditorState } from '@onnich/core'
 
 import type { EditorPreparationController } from '@/app/editor/preparation/controller'
 

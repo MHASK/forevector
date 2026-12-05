@@ -5,7 +5,7 @@ import { join } from 'node:path'
 
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import { FIXTURES } from '@onnich/test-support/paths'
 
 import { CanvasHelper } from '#tests/helpers/canvas'
 import { getPageChildren, getPageColor, getPageTexts } from '#tests/helpers/store'
@@ -194,7 +194,7 @@ test('the tab shows the page loading its files, and closing it cancels the open'
   // The page was read, so the dialog closed and its tab shows the open going on.
   await expect(dialog).toHaveCount(0)
   await expect
-    .poll(() => page.evaluate(() => window.openPencil?.getStore?.().state.preparation?.phase))
+    .poll(() => page.evaluate(() => window.onnich?.getStore?.().state.preparation?.phase))
     .toBe('loading-files')
   const tab = page.getByTestId('tabbar-tab').filter({ hasText: 'site.example.test' })
   await expect(tab).toHaveCount(1)

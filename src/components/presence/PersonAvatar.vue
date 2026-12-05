@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { colorToCSS } from '@open-pencil/scene-graph/color'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { colorToCSS } from '@onnich/scene-graph/color'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { initials } from '@/app/presence/initials'
 
@@ -44,7 +44,7 @@ const voiceState = computed(() => {
       :class="avatar({ size, bordered: true, following, interactive, voice: voiceState })"
       :style="{ background: personFill(color) }"
     >
-      <!-- Forevector: an agent's face shows its AI system's logo in place of initials. -->
+      <!-- An agent's face shows its AI system's logo in place of initials. -->
       <slot>{{ initials(name) }}</slot>
     </span>
     <span

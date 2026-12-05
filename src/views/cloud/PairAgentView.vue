@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { onMounted, ref, shallowRef } from 'vue'
 
-import { CloudPortalAPIError } from '@open-pencil/cloud/client'
-import type { CloudAgentPairingRequest } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { CloudPortalAPIError } from '@onnich/cloud/client'
+import type { CloudAgentPairingRequest } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { appHost } from '@/app/cloud-portal/apps'
 import { usePortal } from '@/app/cloud-portal/context'

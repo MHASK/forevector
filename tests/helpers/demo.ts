@@ -5,7 +5,7 @@ import type * as DemoDocument from '@/app/demo/document'
 
 export async function waitForDemo(page: Page) {
   await page.waitForFunction(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.onnich?.getStore?.()
     return (
       store?.graph.getNode(store.state.currentPageId)?.name === 'Tour' &&
       store.state.preparation === null
@@ -30,8 +30,8 @@ export async function fetchTour(page: Page): Promise<number[]> {
  */
 export async function openTour(page: Page, tour: readonly number[]) {
   await page.evaluate(async (bytes) => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const modulePath = '/src/app/demo/document.ts'
     const { openDemoDocument }: typeof DemoDocument = await import(modulePath)
     const opened = await openDemoDocument(store, () => Promise.resolve(Uint8Array.from(bytes)))

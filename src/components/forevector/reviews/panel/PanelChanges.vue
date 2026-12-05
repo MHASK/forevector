@@ -8,8 +8,8 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed, ref } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import type { ChangedFrame, ChangedLayerRow, ChangeGroup } from '@/app/forevector/reviews/changes'

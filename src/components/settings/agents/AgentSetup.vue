@@ -2,8 +2,8 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { ACPAgentDef } from '@open-pencil/core/constants'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { ACPAgentDef } from '@onnich/core/constants'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { codingAgentGuideURL, codingAgentSetupPrompt } from '@/app/ai/agents/setup/prompt'
 import { agentSetupView, type AgentSetupState } from '@/app/ai/agents/setup/view'
@@ -23,7 +23,6 @@ const { agent, setup } = defineProps<{ agent: ACPAgentDef; setup: AgentSetupStat
 const emit = defineEmits<{
   check: []
   installAgent: []
-  installBridge: []
   signIn: []
   cancelSignIn: []
   submitSignInCode: [code: string]
@@ -43,16 +42,9 @@ const agentAction = computed(() => {
     ? ai.value.aiSetupAgentInstalling
     : ai.value.aiSetupAgentInstallAdapter
 })
-const bridgeState = computed(() => {
-  if (setup.bridgeOutdated) return ai.value.aiSetupAgentOutdated
-  return setup.bridge ? ai.value.aiSetupAgentInstalled : ai.value.aiSetupAgentNotFound
-})
-const bridgeAction = computed(() => {
-  const { action, installing } = view.value.bridge
-  if (!action) return undefined
-  if (installing) return ai.value.aiSetupAgentInstalling
-  return action === 'update' ? ai.value.aiSetupAgentUpdateMCP : ai.value.aiSetupAgentInstallMCP
-})
+const bridgeState = computed(() =>
+  setup.bridge ? ai.value.aiSetupAgentInstalled : ai.value.aiSetupAgentNotFound
+)
 const problemMessage = computed(() => setupProblemMessage(view.value.problem))
 const account = computed(() => view.value.account)
 const accountState = computed(() => {
@@ -113,13 +105,7 @@ function agentState(): string {
           </SettingsLink>
         </template>
       </AgentSetupItem>
-      <AgentSetupItem
-        :ready="view.bridge.ready"
-        :action="bridgeAction"
-        :loading="setup.installingBridge"
-        :disabled="view.busy"
-        @action="emit('installBridge')"
-      >
+      <AgentSetupItem :ready="setup.bridge">
         {{ ai.aiSetupAgentMCP }} · {{ bridgeState }}
       </AgentSetupItem>
       <AgentSetupItem
@@ -146,6 +132,9 @@ function agentState(): string {
       :account="account"
       @submit-code="emit('submitSignInCode', $event)"
     />
+    <p v-if="setup.checked && !setup.bridge" :class="styles.help()">
+      {{ ai.aiSetupAgentMCPMissing }}
+    </p>
     <p v-if="view.canInstallAdapter && agent.installCommand" :class="styles.help()">
       {{ ai.aiSetupAgentInstallRuns({ command: agent.installCommand }) }}
     </p>
@@ -178,14 +167,6 @@ function agentState(): string {
     </p>
     <AppCopyField
       :value="view.manualAgentCommand"
-      :copy-label="common.copy"
-      :copied-label="common.copied"
-    />
-  </template>
-  <template v-if="view.manualBridgeCommand">
-    <p :class="styles.help()">{{ ai.aiSetupAgentMCPInstall }}</p>
-    <AppCopyField
-      :value="view.manualBridgeCommand"
       :copy-label="common.copy"
       :copied-label="common.copied"
     />

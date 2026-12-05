@@ -1,5 +1,5 @@
 /**
- * Forevector: an agent on a task's branch works on that branch's document only (the report's
+ * An agent on a task's branch works on that branch's document only (the report's
  * Isolation gate). A run's chat is bound to its branch document already: the built-in chat's
  * design tools write to the editor they were made for, and an ACP agent's calls that name no
  * document go to its chat's. This keeps a call that names another document, main or another

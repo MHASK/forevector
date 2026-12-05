@@ -13,7 +13,7 @@ const ui = tv(sharePopoverTheme)()
 </script>
 
 <template>
-  <!-- Forevector: the measured Share frame, the access field over Copy link and a footnote line,
+  <!-- The measured Share frame, the access field over Copy link and a footnote line,
        which holds the desktop handoff and Leave room. Your name is set in Settings. -->
   <RoomLinkAccess :room-id="collab.state.roomId" />
 
@@ -45,6 +45,6 @@ const ui = tv(sharePopoverTheme)()
     </button>
   </p>
 
-  <!-- Forevector: an agent session shared with the room, which everyone reads and prompts. -->
+  <!-- An agent session shared with the room, which everyone reads and prompts. -->
   <RoomAgentSession />
 </template>

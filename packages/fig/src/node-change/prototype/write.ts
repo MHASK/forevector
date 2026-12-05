@@ -1,7 +1,7 @@
 import { omit } from 'es-toolkit/object'
 import { isEqual } from 'es-toolkit/predicate'
 
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
+import { guidToString } from '@onnich/kiwi/fig/guid'
 import type {
   PrototypeAction,
   PrototypeNavigation,
@@ -10,7 +10,7 @@ import type {
   PrototypeTrigger,
   PrototypeTriggerType,
   SceneNode
-} from '@open-pencil/scene-graph'
+} from '@onnich/scene-graph'
 
 import {
   getOrCreateNodeGuid,
@@ -33,9 +33,9 @@ import {
 } from './read'
 
 /**
- * Forevector: writes a layer's prototype as Figma reads it. What the layer kept from its file is
+ * Writes a layer's prototype as Figma reads it. What the layer kept from its file is
  * written as it was while the model still says the same, so a file opened and saved keeps every
- * field Tomadora does not model; an edited interaction is written over its saved record.
+ * field Onnich does not model; an edited interaction is written over its saved record.
  */
 
 type Fields = Record<string, unknown>
@@ -209,7 +209,7 @@ function writeInteractions(
   const byKey = new Map(modelled.map((entry) => [entry.key, entry.record]))
   const modelledIndexes = new Set(modelled.map(({ index }) => index))
   const interactions: unknown[] = [
-    // Deleted interactions and triggers Tomadora does not run stay as the file has them.
+    // Deleted interactions and triggers Onnich does not run stay as the file has them.
     ...saved.filter((_, index) => !modelledIndexes.has(index)),
     ...node.reactions.map((reaction) =>
       interactionRecord(context, reaction, byKey.get(reaction.id), localIdCounter)

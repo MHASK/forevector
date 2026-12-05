@@ -1,7 +1,7 @@
 import RBush from 'rbush'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { appendAll, maxOf, minOf } from '@open-pencil/std/arrays'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { appendAll, maxOf, minOf } from '@onnich/std/arrays'
 
 import { backdropReach } from '#core/canvas/renderer/visual-bounds'
 
@@ -25,7 +25,7 @@ export type {
   RenderChunkKind
 } from './build'
 
-/** Forevector: how many regions' searches the index keeps, every tile of a few levels in view. */
+/** How many regions' searches the index keeps, every tile of a few levels in view. */
 const MAX_CACHED_SEARCHES = 2048
 
 export class RenderChunkIndex {
@@ -40,12 +40,12 @@ export class RenderChunkIndex {
   /** At least the largest backdrop reach of any chunk: it only grows until the index is reset. */
   private maxBackdropReach = 0
   /**
-   * Forevector: what `search` found over each region, by its bounds, until the chunks change. The tile
+   * What `search` found over each region, by its bounds, until the chunks change. The tile
    * planner asks for every visible tile's chunks each frame, and a tile over a zoomed-out page
    * holds thousands, which searching and sorting again on every frame spent most of it on.
    */
   private readonly searches = new Map<string, readonly RenderChunk[]>()
-  /** Forevector: chunks the tiles leave out, drawn over them while a drag lifts them. */
+  /** Chunks the tiles leave out, drawn over them while a drag lifts them. */
   private excluded: ReadonlySet<string> | null = null
 
   static build(
@@ -419,7 +419,7 @@ export class RenderChunkIndex {
     return bounds
   }
 
-  /** Forevector: leaves `chunkIds` out of every search until set again; null leaves none out. */
+  /** Leaves `chunkIds` out of every search until set again; null leaves none out. */
   setExcluded(chunkIds: ReadonlySet<string> | null): void {
     if (chunkIds === this.excluded) return
     this.excluded = chunkIds
@@ -537,7 +537,7 @@ export class RenderChunkIndex {
     return this.chunks.size
   }
 
-  /** Forevector: the id of every chunk, so a page no longer kept lets go of their pictures. */
+  /** The id of every chunk, so a page no longer kept lets go of their pictures. */
   chunkIds(): IterableIterator<string> {
     return this.chunks.keys()
   }

@@ -8,19 +8,19 @@ import {
   type Variable,
   type VariableCollection,
   type VariableCollectionMode
-} from '@open-pencil/scene-graph'
+} from '@onnich/scene-graph'
 import {
   formulaTypeOf,
   isEasing,
   printFormula,
   variableValueReferences
-} from '@open-pencil/scene-graph/variables'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@onnich/scene-graph/variables'
+import { appendAll } from '@onnich/std/arrays'
 
 import { fileSegment, placeTokens, tokenPath, tokenReference, tokenTree } from './paths'
 import { styleTokens, withOriginalName, type TokenReferences } from './styles'
 import {
-  OPENPENCIL_EXTENSION,
+  ONNICH_EXTENSION,
   RESOLVER_VERSION,
   type DesignToken,
   type DesignTokenFile,
@@ -64,8 +64,8 @@ interface ExportContext {
   issues: DesignTokenIssue[]
 }
 
-/** OpenPencil's own token fields, which DTCG has no place for. */
-function openPencilFields(variable: Variable, modeId: string, formula?: string) {
+/** Onnich's own token fields, which DTCG has no place for. */
+function onnichFields(variable: Variable, modeId: string, formula?: string) {
   const fields = omitBy(
     {
       unit: variable.unit,
@@ -77,7 +77,7 @@ function openPencilFields(variable: Variable, modeId: string, formula?: string) 
     },
     (value) => value === undefined
   )
-  return isEmptyObject(fields) ? {} : { [OPENPENCIL_EXTENSION]: fields }
+  return isEmptyObject(fields) ? {} : { [ONNICH_EXTENSION]: fields }
 }
 
 /**
@@ -194,17 +194,17 @@ function variableToken(
     }
   }
   if (variable.type === 'BOOLEAN') figma['com.figma.type'] = 'boolean'
-  const $extensions = { ...figma, ...openPencilFields(variable, mode.modeId, formula) }
+  const $extensions = { ...figma, ...onnichFields(variable, mode.modeId, formula) }
   const token: DesignToken = { $type: variableTokenType(variable), $value }
   if (variable.description) token.$description = variable.description
   if (!isEmptyObject($extensions)) token.$extensions = $extensions
   return token
 }
 
-/** What a mode file says about its collection and mode, for OpenPencil to read back. */
+/** What a mode file says about its collection and mode, for Onnich to read back. */
 function modeExtension(collection: VariableCollection, mode: VariableCollectionMode) {
   return {
-    [OPENPENCIL_EXTENSION]: omitBy(
+    [ONNICH_EXTENSION]: omitBy(
       {
         collection: collection.name,
         mode: mode.name,
@@ -254,7 +254,7 @@ function resolverDocument(collections: readonly CollectionFiles[], stylesPath: s
 /**
  * The document's variables and styles as W3C design tokens: one file per collection mode, which
  * Figma imports as a mode, a file of typography and shadow tokens from text and effect styles,
- * and a resolver document that combines them. OpenPencil's own fields ride in
+ * and a resolver document that combines them. Onnich's own fields ride in
  * `$extensions["com.tomadora"]`, so reading the export back loses nothing.
  */
 export function exportDesignTokens(graph: SceneGraph): DesignTokenExport {

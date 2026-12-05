@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test'
 
 export async function seedLibraryCopies(page: Page) {
   await page.evaluate(() => {
-    const editor = window.openPencil?.getStore?.()
+    const editor = window.onnich?.getStore?.()
     if (!editor) throw new Error('Editor unavailable')
     const { graph } = editor
     const theme = graph.createCollection('Theme')

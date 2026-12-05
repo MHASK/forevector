@@ -83,7 +83,7 @@ test.describe('split canvas views', () => {
     await canvas.waitForInit()
     await page.keyboard.press('ControlOrMeta+Shift+Backslash')
     const headers = page.locator('[data-slot="canvas-pane-header"]')
-    // Forevector: in a design, Preview sits in Play's menu; Play presents the prototype.
+    // In a design, Preview sits in Play's menu; Play presents the prototype.
     const play = page.getByTestId('prototype-play-options')
     const preview = page.getByTestId('editor-start-preview')
 

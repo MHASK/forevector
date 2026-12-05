@@ -1,20 +1,20 @@
 /**
  * The editor page's script: frames the web app with this page's origin as its embedder, connects
- * to it through `@open-pencil/embed`, and relays between the app and the extension. The app's
- * messages are heard only from the app's origin and frame (`connectOpenPencil`); the extension's
+ * to it through `@onnich/embed`, and relays between the app and the extension. The app's
+ * messages are heard only from the app's origin and frame (`connectOnnich`); the extension's
  * only from this page's own origin, which is where the editor posts them from.
  */
 import { withQuery } from 'ufo'
 
-import { connectOpenPencil, type OpenPencilEditor } from '@open-pencil/embed'
-import { errorMessage } from '@open-pencil/std/errors'
+import { connectOnnich, type OnnichEditor } from '@onnich/embed'
+import { errorMessage } from '@onnich/std/errors'
 
 import { readHostMessage, type HeardHostMessage, type ViewMessage } from '../messages'
 
 /** How long the app may take to answer before the page says it is not answering. */
 const UNREACHABLE_AFTER_MS = 15_000
 
-// oxlint-disable-next-line @open-pencil/structure/no-mixed-case-acronym-identifiers -- VS Code's own name.
+// oxlint-disable-next-line @onnich/structure/no-mixed-case-acronym-identifiers -- VS Code's own name.
 const host = acquireVsCodeApi()
 // oxlint-disable-next-line unicorn/require-post-message-target-origin -- VS Code's webview API takes no origin.
 const tell = (message: ViewMessage) => host.postMessage(message)
@@ -41,7 +41,7 @@ function keep(file: File): Promise<void> {
   )
 }
 
-async function answer(editor: OpenPencilEditor, message: HeardHostMessage): Promise<void> {
+async function answer(editor: OnnichEditor, message: HeardHostMessage): Promise<void> {
   switch (message.type) {
     case 'open':
       try {
@@ -73,7 +73,7 @@ async function answer(editor: OpenPencilEditor, message: HeardHostMessage): Prom
 async function start(address: string): Promise<void> {
   const { body } = document
   const frame = document.createElement('iframe')
-  frame.title = 'Tomadora'
+  frame.title = 'Onnich'
   frame.allow = 'clipboard-read; clipboard-write'
   frame.src = withQuery(address, { embedder: location.origin })
   body.append(frame)
@@ -82,7 +82,7 @@ async function start(address: string): Promise<void> {
     () => showStatus(body.dataset.unreachable ?? null),
     UNREACHABLE_AFTER_MS
   )
-  const editor = await connectOpenPencil(frame, {
+  const editor = await connectOnnich(frame, {
     save: async ({ file }) => {
       await keep(file)
       return {}

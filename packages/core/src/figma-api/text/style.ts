@@ -3,13 +3,9 @@ import { mapValues, pickBy } from 'es-toolkit/object'
 import { isEqual } from 'es-toolkit/predicate'
 import * as v from 'valibot'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import {
-  paragraphIndexAt,
-  paragraphSpacingAt,
-  paragraphStyleAt
-} from '@open-pencil/scene-graph/text'
-import { paintBindingTarget } from '@open-pencil/scene-graph/variables'
+import type { SceneNode } from '@onnich/scene-graph'
+import { paragraphIndexAt, paragraphSpacingAt, paragraphStyleAt } from '@onnich/scene-graph/text'
+import { paintBindingTarget } from '@onnich/scene-graph/variables'
 
 import { readVariationSettings } from '#core/figma-api/fonts/variations'
 import { toFigmaPaint, type FigmaPaint } from '#core/figma-api/paints'

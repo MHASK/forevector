@@ -206,7 +206,7 @@ export const findNodes = defineTool({
   }),
   execute: (figma, args) => {
     const page = figma.currentPage
-    // Forevector: the layers panel's search matches names and words the same way.
+    // The layers panel's search matches names and words the same way.
     const name = searchNeedle(args.name ?? '')
     const text = searchNeedle(args.text ?? '')
     const matches = page.findAll((node) => {

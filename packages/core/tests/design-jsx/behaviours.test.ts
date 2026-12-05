@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 
-import { renderJSX } from '@open-pencil/core/design-jsx'
-import { sceneNodeToJSX } from '@open-pencil/design-jsx'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { missingBindings, readBehaviour } from '@open-pencil/scene-graph/behaviours'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { renderJSX } from '@onnich/core/design-jsx'
+import { sceneNodeToJSX } from '@onnich/design-jsx'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import { missingBindings, readBehaviour } from '@onnich/scene-graph/behaviours'
+import { getNodeOrThrow } from '@onnich/test-support/assert'
 
 async function render(jsx: string) {
   const graph = new SceneGraph()

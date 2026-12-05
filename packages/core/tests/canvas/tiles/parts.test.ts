@@ -2,9 +2,9 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 
 import { expectRgbaPixels } from '#core-tests/canvas/helpers'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { SkiaRenderer } from '#core/canvas'
 import { RenderChunkIndex, RenderChunkPictureCache } from '#core/canvas/renderer/chunks'
@@ -62,7 +62,7 @@ function crowdedPage() {
   return { graph, page }
 }
 
-function setUp() {
+function setUp(tick = 1) {
   const { graph, page } = crowdedPage()
   const surface = expectDefined(ck.MakeSurface(320, 240), 'renderer surface')
   const renderer = new SkiaRenderer(ck, surface)
@@ -79,9 +79,9 @@ function setUp() {
   }
   const pictureCache = new RenderChunkPictureCache()
   const surfacePool = new TileSurfacePool()
-  // Each reading of the clock moves it on, so a part always runs out of time after its least.
+  // Each reading of the clock moves it on by `tick`, so a part always runs out of time.
   let clock = 0
-  const parts = new TileParts(pictureCache, surfacePool, () => (clock += 1))
+  const parts = new TileParts(pictureCache, surfacePool, () => (clock += tick))
   return { graph, renderer, index, job, parts, pictureCache, surfacePool }
 }
 
@@ -90,8 +90,9 @@ describe('a tile drawn in parts', () => {
     const { graph, renderer, index, job, parts, pictureCache, surfacePool } = setUp()
     try {
       let frames = 1
-      while (!parts.step(renderer, graph, index, job, 8) && frames < 20) frames++
+      while (!parts.step(renderer, graph, index, job, 8) && frames < 200) frames++
       expect(frames).toBeGreaterThan(1)
+      expect(frames).toBeLessThan(200)
       const inParts = expectDefined(parts.render(renderer, graph, index, job), 'tile in parts')
       const atOnce = expectDefined(
         renderTile(renderer, graph, index, job.key, pictureCache, surfacePool),
@@ -104,6 +105,23 @@ describe('a tile drawn in parts', () => {
       deleteRenderedTile(inParts)
       deleteRenderedTile(atOnce)
     } finally {
+      surfacePool.clear()
+      pictureCache.clear()
+      index.dispose()
+      renderer.destroy()
+    }
+  })
+
+  test('stops a part at its time, before its least chunks, when the chunks are dear', () => {
+    // Each chunk takes about a frame's budget: a part draws one or two of them, not 32.
+    const { graph, renderer, index, job, parts, pictureCache, surfacePool } = setUp(4)
+    try {
+      let frames = 1
+      while (!parts.step(renderer, graph, index, job, 8) && frames < 200) frames++
+      expect(frames).toBeGreaterThan(40)
+      expect(frames).toBeLessThan(200)
+    } finally {
+      parts.drop()
       surfacePool.clear()
       pictureCache.clear()
       index.dispose()

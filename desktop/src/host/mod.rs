@@ -6,17 +6,17 @@
 //! MCP server, which outlives a reload so its clients stay connected (`mcp`).
 
 mod acp;
-// Forevector: programs the app ships, such as its MCP server (`agents::mcp` reads it too).
+// Programs the app ships, such as its MCP server (`agents::mcp` reads it too).
 pub(crate) mod bundled;
 mod harness;
 mod input;
 mod jsonrpc;
 mod lines;
-// Forevector: the launcher (`crate::mcp_stdio`) derives the client token as the app does.
+// The launcher (`crate::mcp_stdio`) derives the client token as the app does.
 pub(crate) mod mcp;
 pub mod permission;
 pub mod program;
-// Forevector: MCP servers a person adds and approves, run over their standard streams.
+// MCP servers a person adds and approves, run over their standard streams.
 pub mod user_mcp;
 
 use parking_lot::Mutex;
@@ -43,7 +43,7 @@ use program::{LaunchContext, ProgramRequest, Protocol};
 /// The only window that starts programs.
 const EDITOR_WINDOW: &str = "main";
 /// How long an agent's question waits before it is refused; `ACP_PERMISSION_TIMEOUT_MS`.
-/// Forevector: the chat's card asks quietly, so a question waits as long as its answer may come.
+/// The chat's card asks quietly, so a question waits as long as its answer may come.
 const QUESTION_TIMEOUT: Duration = permission::QUESTION_EXPIRY;
 /// The answer that confirms a mode in the permission window.
 const ALLOW_MODE: &str = "allow";
@@ -69,7 +69,7 @@ pub enum HostEvent {
         signal: Option<i32>,
     },
     /// The agent waits on the person in the permission window, or no longer does; `id` tells
-    /// one question from another with the same title. Forevector: the question is a card in the
+    /// one question from another with the same title. The question is a card in the
     /// editor's chat (`permission_pending`), and `id` is the question it shows.
     Permission {
         id: u64,
@@ -112,7 +112,7 @@ pub struct HostProcesses {
     /// How many times the editor's page reloaded, so a start that spans a reload is undone.
     page: AtomicU32,
     /// The port of the MCP server recorded in `mcp`, 0 while none is; ACP sessions take only that
-    /// server under OpenPencil's name.
+    /// server under Onnich's name.
     mcp_port: Arc<AtomicU16>,
 }
 
@@ -225,8 +225,8 @@ fn from_editor<R: Runtime>(
     capabilities: &DesktopCapabilities,
 ) -> Result<(), String> {
     if !capabilities.host_processes {
-        // Forevector: names the product.
-        return Err("This package of Tomadora does not start other programs.".to_owned());
+        // Names the product.
+        return Err("This package of Onnich does not start other programs.".to_owned());
     }
     if webview.label() != EDITOR_WINDOW {
         return Err("Only the editor starts programs.".to_owned());
@@ -267,14 +267,14 @@ pub async fn host_start<R: Runtime>(
     let origin = editor_origin(&webview.url().map_err(|e| e.to_string())?);
     // Read for the MCP server alone, so a wrong value never keeps an agent from starting.
     let mcp_port = if is_mcp {
-        std::env::var("OPENPENCIL_MCP_PORT")
+        std::env::var("ONNICH_MCP_PORT")
             .ok()
-            .map(|text| program::mcp_port(&text).map_err(|e| format!("OPENPENCIL_MCP_PORT: {e}")))
+            .map(|text| program::mcp_port(&text).map_err(|e| format!("ONNICH_MCP_PORT: {e}")))
             .transpose()?
     } else {
         None
     };
-    // Forevector: a person's MCP server starts only as they approved it (`user_mcp`).
+    // A person's MCP server starts only as they approved it (`user_mcp`).
     let user_server = matches!(program, ProgramRequest::McpStdio { .. });
     let launch = match &program {
         ProgramRequest::McpStdio { server } => user_mcp::launch(&app, server, &workspace)?,
@@ -293,9 +293,10 @@ pub async fn host_start<R: Runtime>(
     // Found here, by its full path, so a program left in the working folder never runs in its
     // place, as `cmd` would find one there first on Windows.
     // Absolute, since a relative `PATH` entry would otherwise resolve against the program's folder.
-    // Forevector: a program the app ships, beside its own executable, before an installed one.
-    let executable = match launch.bundled.and_then(bundled::program) {
-        Some(path) => path,
+    // A program the app ships starts only from beside its own executable, never from the PATH.
+    let executable = match launch.bundled {
+        Some(name) => bundled::program(name)
+            .ok_or_else(|| format!("This build of Onnich does not include {name}."))?,
         None => which::which_in(launch.program.as_ref(), Some(&search_path), &cwd)
             .map_err(|_| format!("{} is not installed.", launch.program))
             .and_then(|found| std::path::absolute(found).map_err(|e| e.to_string()))?,
@@ -320,8 +321,8 @@ pub async fn host_start<R: Runtime>(
     // its settings from the environment: only the app's may reach it.
     let inherited = crate::system::env::host_env()
         .into_iter()
-        .filter(|(key, _)| !(is_mcp && key.to_string_lossy().starts_with("OPENPENCIL_MCP_")))
-        // Forevector: a person's MCP server inherits the default few, never their keys.
+        .filter(|(key, _)| !(is_mcp && key.to_string_lossy().starts_with("ONNICH_MCP_")))
+        // A person's MCP server inherits the default few, never their keys.
         .filter(|(key, _)| !user_server || user_mcp::inherits(key));
     let mut command = app
         .shell()
@@ -335,8 +336,8 @@ pub async fn host_start<R: Runtime>(
         .set_raw_out(true);
     if let Some(tokens) = &tokens {
         command = command
-            .env("OPENPENCIL_MCP_AUTH_TOKEN", &tokens.server)
-            .env("OPENPENCIL_MCP_APP_TOKEN", &tokens.app);
+            .env("ONNICH_MCP_AUTH_TOKEN", &tokens.server)
+            .env("ONNICH_MCP_APP_TOKEN", &tokens.app);
     }
     if let Some(dir) = &launch.cwd {
         command = command.current_dir(dir);
@@ -701,7 +702,7 @@ fn ask_about_tool<R: Runtime>(
 /// Puts the MCP server's question about a file to the person. Allowing a document tool lets the
 /// editor open and save that file; the server reads and writes other tools' files itself.
 fn ask_about_file<R: Runtime>(app: &AppHandle<R>, id: u32, request: mcp::ConsentRequest) {
-    // Forevector: a work tool's step is asked as itself, not as the summary its path carries.
+    // A work tool's step is asked as itself, not as the summary its path carries.
     let question = match request.work_step() {
         Some((action, detail)) => Question::Work {
             agent: request.client.clone().unwrap_or_default(),

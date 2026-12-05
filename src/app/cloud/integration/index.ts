@@ -6,7 +6,7 @@ import { useLibraryService } from '@/app/libraries/service'
 import { watchCloudComments } from '../comments/sync'
 import { watchCloudDocumentNotices } from '../documents/notifications'
 /**
- * Everything the rest of the app uses from Cloud. A build with `VITE_OPENPENCIL_CLOUD=off`
+ * Everything the rest of the app uses from Cloud. A build with `VITE_ONNICH_CLOUD=off`
  * resolves this module to `./off`, which offers the same names and does nothing, so Cloud's code
  * stays out of that build; app code outside Cloud's folders imports Cloud only from here.
  */
@@ -35,16 +35,16 @@ export {
 export { fetchOfficialTour } from '../community/tour'
 export { cloudDocumentAddress } from '../documents/link'
 export { isCloudBinding } from '../documents/status'
-// Forevector: whether a team server stores team files, or only coordinates.
+// Whether a team server stores team files, or only coordinates.
 export { cloudStoresTeamFiles, isCoordinationOnlyPlace } from '../documents/team-storage'
-// Forevector: passes to the peer-to-peer rooms of a project's files, from its team server.
+// Passes to the peer-to-peer rooms of a project's files, from its team server.
 export { projectRoomPassSource } from '../rooms/project-pass'
 export { followWorkspaceLibraries, workspaceLibraryCatalog } from '../libraries'
 export { saveDocument } from '../drafts/save'
 export { openCloudShare } from '../sharing/dialog'
 export { cloudSaveDestinations, cloudUploadFailure, signInToSaveTo } from '../documents/save'
 export { useHomeCloud } from '../home'
-// Forevector: the first run's sign-in and team steps, and the invitation they take in.
+// The first run's sign-in and team steps, and the invitation they take in.
 export { useOnboardingSignIn } from '@/app/forevector/onboarding/sign-in'
 export { useOnboardingTeam } from '@/app/forevector/onboarding/team'
 export {
@@ -52,17 +52,17 @@ export {
   cloudInvitationOpen,
   dismissCloudInvitation
 } from '../invitations/flow'
-// Forevector: a layer's link on its team server, the open Share popover, a file's sync state.
+// A layer's link on its team server, the open Share popover, a file's sync state.
 export { cloudLayerLinkURL } from '../documents/link'
 export { cloudShareOpen } from '../sharing/dialog'
 export { useCloudDocumentStatus, type CloudSyncState } from '../documents/status'
-// Forevector: the server a Home file card's link and copies name.
+// The server a Home file card's link and copies name.
 export { findCloudServer } from '../servers/store'
-// Forevector: a new document on Home lands in the project Home shows.
+// A new document on Home lands in the project Home shows.
 export { createInHomeScope as createCloudDocument } from '../teams/structure'
-// Forevector: an imported document lands in the project Home shows.
+// An imported document lands in the project Home shows.
 export { fileInHomeProject } from '../teams/structure'
-// Forevector: every file of the server Home shows, for Home's list and Board.
+// Every file of the server Home shows, for Home's list and Board.
 export {
   homeCloudFilesRevision,
   homeCloudLocation,
@@ -74,13 +74,13 @@ export {
   type HomeCloudFile,
   type HomeCloudMember
 } from '../home-files'
-// Forevector: the work store's link to the server's copy of each project's work space.
+// The work store's link to the server's copy of each project's work space.
 export { cloudWorkLink } from '../work/link'
 export { pairedWithAgent } from '../pairing/stored'
 export { officialCloudSignedIn } from '../servers/official'
 export { openingCloudLink } from '../sessions/startup'
 export { CLOUD_STORAGE_PROVIDER_ID } from '../sessions/token'
-// Forevector: what the person starred on a team server, for Home's Starred list.
+// What the person starred on a team server, for Home's Starred list.
 export {
   cloudStarredChanged,
   listCloudStarred,
@@ -89,7 +89,7 @@ export {
   starCloud,
   unstarCloud
 } from '../teams/starred'
-// Forevector: canvas projects stored on a team server, their links and live rooms.
+// Canvas projects stored on a team server, their links and live rooms.
 export type { CanvasFolder } from '../canvas/bundle'
 export { cloudCanvasDestinations, type CloudCanvasDestination } from '../canvas/destinations'
 export {
@@ -117,23 +117,23 @@ export {
   shownEditorStore,
   versionPreviewKey
 } from '../versions/history'
-// Forevector: the file history lists a team file's versions, opens one read-only, restores one.
+// The file history lists a team file's versions, opens one read-only, restores one.
 export { listVersions, restoreVersion } from '../versions/actions'
-// Forevector versions: a branch of a team file leaves its room before an edit reaches it; a merge
+// Versions: a branch of a team file leaves its room before an edit reaches it; a merge
 // uploads main and names the version it made.
 export { leaveCloudRoom, uploadCloudDocument } from '../rooms/live'
 export { saveVersion } from '../versions/actions'
 export { versionBytes } from '../versions/bytes'
 
 /**
- * Forevector: what the canvas, which runs without the editor, needs of Cloud: live rooms that
+ * What the canvas, which runs without the editor, needs of Cloud: live rooms that
  * meet through the signed-in team server's signalling and TURN. Returns what stops it.
  */
 export function startCanvasCloud(): () => void {
   return provideTeamPeerToPeer(async () => (await cloudPeerToPeerConfig())?.config ?? null)
 }
 
-/** Forevector: the account signed in to the server Home shows, as Settings names it. */
+/** The account signed in to the server Home shows, as Settings names it. */
 export const homeCloudAccount = computed(() => {
   const server = homeCloudServer.value
   return server ? cloudConnection(server.id).account : null
@@ -160,7 +160,7 @@ export function startCloud(options: {
   libraries.followWorkspacesWith(followWorkspaceLibraries)
   libraries.useCommunityCatalog(communityLibraryCatalog())
   void startCloudSessions(options)
-  // Forevector: live-sharing rooms meet through the signed-in team server's signaling and TURN.
+  // Live-sharing rooms meet through the signed-in team server's signaling and TURN.
   const stopPeerToPeer = provideTeamPeerToPeer(
     async () => (await cloudPeerToPeerConfig())?.config ?? null
   )

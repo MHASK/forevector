@@ -1,5 +1,5 @@
 /**
- * Forevector: what keeps a part of the page at the window's own size under the interface scale.
+ * What keeps a part of the page at the window's own size under the interface scale.
  * The scale zooms the whole page natively (`./state`), but the macOS window buttons stay where
  * the window draws them, so the tab strip, and anything else that lines up with them, undoes it.
  * The root carries the scale as a factor; outside the desktop app it is never set, so the

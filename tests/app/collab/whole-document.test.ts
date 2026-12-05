@@ -2,12 +2,12 @@ import { describe, expect, test } from 'bun:test'
 
 import type * as Y from 'yjs'
 
-import { readPage } from '@open-pencil/collab'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { createMemoryRooms } from '@open-pencil/test-support/collab/memory-transport'
+import { readPage } from '@onnich/collab'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
+import { createMemoryRooms } from '@onnich/test-support/collab/memory-transport'
 
 import { openRoomSession, type RoomSession } from '@/app/collab/session'
 import { createEditorStore, type EditorStore } from '@/app/editor/session'

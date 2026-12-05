@@ -1,4 +1,4 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 export default {
   slots: {
@@ -14,7 +14,7 @@ export default {
     choiceDescription: 'mt-0.5 block truncate text-2xs text-muted',
     choiceMark:
       'size-3.5 shrink-0 rounded-full border border-border group-data-[state=checked]:border-4 group-data-[state=checked]:border-accent',
-    /* Forevector: Figma's field label (11/16, weight 550) over a 32px field, 8 apart. */
+    /* Figma's field label (11/16, weight 550) over a 32px field, 8 apart. */
     address: 'mt-3 flex flex-col gap-2',
     addressAlone: 'flex flex-col gap-2 pt-2',
     addressLabel: 'text-2xs leading-4 font-[550] text-surface',

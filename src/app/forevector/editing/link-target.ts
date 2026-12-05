@@ -1,5 +1,5 @@
 /**
- * Forevector: what Copy link's links open to. A layer is selected and zoomed to on its own page;
+ * What Copy link's links open to. A layer is selected and zoomed to on its own page;
  * a page, linked from the Pages list's Copy link, is opened. A desktop link names its target, a
  * layer first, then a page of that name.
  */

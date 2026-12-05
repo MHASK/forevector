@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
 
-import type { SceneNode, TextCase, TextDecoration } from '@open-pencil/scene-graph'
-import { MIXED, type MixedValue } from '@open-pencil/vue/controls/node-props'
-import type { FontFeatureSections } from '@open-pencil/vue/controls/typography'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { TypographyControlsRoot } from '@open-pencil/vue/primitives/TypographyControls'
+import type { SceneNode, TextCase, TextDecoration } from '@onnich/scene-graph'
+import { MIXED, type MixedValue } from '@onnich/vue/controls/node-props'
+import type { FontFeatureSections } from '@onnich/vue/controls/typography'
+import { useMessages } from '@onnich/vue/i18n'
+import { TypographyControlsRoot } from '@onnich/vue/primitives/TypographyControls'
 
 import { loadFont } from '@/app/editor/fonts'
 import { textLinkRequests } from '@/app/editor/text-link'
@@ -168,7 +168,7 @@ function setDecoration(actions: TypographyActions, value: TextDecoration) {
   <TypographyControlsRoot v-slot="ctx" :font-loader="fontLoader">
     <template v-if="ctx.node.value">
       <PanelSection :label="panels.typography" data-test-id="typography">
-        <!-- Forevector: the measured Text block. The head holds the style picker, the font
+        <!-- The measured Text block. The head holds the style picker, the font
         sources (an app preference in Settings), the font features (the italic a, for fonts that
         have any) and the text settings; family and face take the full 256 row each, then size,
         line height and letter spacing share a row of three, each with a preset chevron, then the
@@ -274,7 +274,7 @@ function setDecoration(actions: TypographyActions, value: TextDecoration) {
                   @update:model-value="ctx.actions.setTextCase($event as TextCase)"
                 />
               </PanelFieldGroup>
-              <!-- Forevector: truncation only where the text keeps a width to cut at (a fixed
+              <!-- Truncation only where the text keeps a width to cut at (a fixed
               width, or an auto width with a max width), and Max lines only while it is on. -->
               <PanelFieldGroup
                 v-if="textRows(ctx.nodes.value)?.truncation"
@@ -544,7 +544,7 @@ function setDecoration(actions: TypographyActions, value: TextDecoration) {
         </div>
       </PanelSection>
 
-      <!-- Forevector: the measured Underline section after Text, empty with a plus until the
+      <!-- The measured Underline section after Text, empty with a plus until the
       text is underlined or struck through; it holds the choice between the two and their
       settings. Texts with different decorations show the choice with neither picked. -->
       <PanelSection

@@ -1,12 +1,11 @@
-# Tomadora Cloud on one machine, built from this checkout, to try it out. The image needs the HTML
+# Onnich Cloud on one machine, built from this checkout, to try it out. The image needs the HTML
 # engine's WebAssembly module built first (see Dockerfile):
-#   bun run --filter @open-pencil/html-engine build:wasm
+#   bun run --filter @onnich/html-engine build:wasm
 #   BETTER_AUTH_SECRET=$(openssl rand -hex 32) docker compose -f compose.self-hosted.yml up
 # Open http://localhost:8787 and sign up; sign-up mail lands at http://localhost:8025.
 # Browsers upload straight to object storage, at the same address the server uses, so SeaweedFS
 # shares the server's network and both reach it at localhost:8333. For a server others use, see
 # https://github.com/MHASK/forevector
-# Forevector: Tomadora's names, and an image built here in place of upstream's published one.
 name: tomadora-cloud
 
 services:
@@ -19,7 +18,7 @@ services:
       postgres:
         condition: service_healthy
     environment:
-      TOMADORA_CLOUD_CONFIG: /etc/tomadora/tomadora-cloud.toml
+      ONNICH_CLOUD_CONFIG: /etc/tomadora/tomadora-cloud.toml
       DATABASE_URL: postgresql://tomadora:${POSTGRES_PASSWORD:-tomadora}@postgres:5432/tomadora
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Set BETTER_AUTH_SECRET to at least 32 random characters}
       S3_ACCESS_KEY_ID: tomadora

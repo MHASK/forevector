@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { MIXED } from '@open-pencil/vue/controls/node-props'
-import type { VariableModeChoice } from '@open-pencil/vue/controls/variable-modes'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { MIXED } from '@onnich/vue/controls/node-props'
+import type { VariableModeChoice } from '@onnich/vue/controls/variable-modes'
+import { useMessages } from '@onnich/vue/i18n'
 
 import AppSelect from '@/components/ui/select/AppSelect.vue'
 import type { AppSelectGroup } from '@/components/ui/select/select'

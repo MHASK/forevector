@@ -1,9 +1,9 @@
 import { compact, uniq } from 'es-toolkit'
 
-import type { WorkspaceRole } from '@open-pencil/cloud/contract'
+import type { WorkspaceRole } from '@onnich/cloud/contract'
 
 /**
- * Forevector: the people a new workspace invites, one email per row. A list pasted into a row,
+ * The people a new workspace invites, one email per row. A list pasted into a row,
  * as copied from a mail client or a spreadsheet, becomes a row for each address in it.
  */
 

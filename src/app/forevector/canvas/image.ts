@@ -4,9 +4,9 @@
  * kept in the page as a data URL, so the page works wherever it is opened; a large photo is
  * scaled down and re-encoded first, so the page stays small.
  */
-import { isVideoFile } from '@open-pencil/scene-graph/images'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { extractImageFilesFromClipboard, filterCanvasFiles } from '@open-pencil/vue/canvas/drop'
+import { isVideoFile } from '@onnich/scene-graph/images'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import { extractImageFilesFromClipboard, filterCanvasFiles } from '@onnich/vue/canvas/drop'
 
 import { fvMessages } from '@/app/forevector/messages'
 import { toast } from '@/app/shell/ui'
@@ -25,7 +25,8 @@ const CASCADE = 20
 function readAsDataURL(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader()
-    reader.addEventListener('load', () => resolve(String(reader.result)))
+    // Read as a data URL, the result is a string.
+    reader.addEventListener('load', () => resolve(reader.result as string))
     reader.addEventListener('error', () => reject(reader.error ?? new Error('unreadable')))
     reader.readAsDataURL(blob)
   })

@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { layoutAuthoredNodes } from '@open-pencil/core/layout'
-import { parsePenFile, type PenNode } from '@open-pencil/pen'
-import { computeAccurateBounds } from '@open-pencil/scene-graph/geometry'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { layoutAuthoredNodes } from '@onnich/core/layout'
+import { parsePenFile, type PenNode } from '@onnich/pen'
+import { computeAccurateBounds } from '@onnich/scene-graph/geometry'
+import { getNodeOrThrow } from '@onnich/test-support/assert'
 
 function parseLaidOut(children: PenNode[]) {
   return parsePenFile(JSON.stringify({ version: '2.17', children }), {

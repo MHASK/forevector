@@ -3,14 +3,14 @@ import { CollapsibleContent, CollapsibleRoot, CollapsibleTrigger } from 'reka-ui
 import { tv } from 'tailwind-variants'
 import { ref, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { ADVANCED_ANCHORS } from '@/app/forevector/settings/anchors'
 import { settingsDialogAnchor } from '@/app/settings/dialog'
 import theme from '@/theme/forevector/settings-advanced'
 
 /**
- * Forevector: the rarer parts of a settings page in one collapsed Advanced at its foot, as Aura's
+ * The rarer parts of a settings page in one collapsed Advanced at its foot, as Aura's
  * (`settings-advanced.tsx`): a rule, a quiet chevron line, and the rows it holds once opened.
  */
 const settings = useMessages('settings')

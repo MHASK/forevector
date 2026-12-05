@@ -1,6 +1,6 @@
 import { detectPlatform } from '@tanstack/hotkeys'
 
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@onnich/core'
 
 import type { createGuideInput } from '#vue/canvas/guides/input'
 import { selectedTopLevelGuideFrameId } from '#vue/canvas/guides/input'
@@ -168,7 +168,7 @@ export function moveCanvasDrag(
   }
 
   if (d.type === 'draw') {
-    // Forevector: ⌥ draws from the centre, as in Figma.
+    // ⌥ draws from the centre, as in Figma.
     handleDrawMove(d, cx, cy, e.shiftKey, e.altKey)
     return
   }
@@ -208,12 +208,12 @@ export function moveCanvasDrag(
     return
   }
 
-  // Forevector: ⌘ (Ctrl elsewhere) while dragging selects nested layers, as in Figma.
+  // ⌘ (Ctrl elsewhere) while dragging selects nested layers, as in Figma.
   transform.handleMarqueeMove(d, cx, cy, { deep: e.metaKey || e.ctrlKey })
 }
 
 /**
- * Forevector: ⌥ resizes from the centre and ⌘ (Ctrl on Windows and Linux) resizes a frame without
+ * ⌥ resizes from the centre and ⌘ (Ctrl on Windows and Linux) resizes a frame without
  * its children, as in Figma.
  */
 function resizeModifiers(e: MouseEvent): ResizeModifiers {

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { Fill } from '@open-pencil/scene-graph'
+import type { Fill } from '@onnich/scene-graph'
 
 import { fitOf, withFit } from '@/components/fill-picker/fit'
 import { fillMedia, fillMediaName, fillRowLayout } from '@/components/properties/paint/fill-row'

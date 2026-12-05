@@ -1,5 +1,5 @@
 /**
- * Forevector: the parts of a Settings page a menu item opens Settings on (`SettingsAnchor`), as
+ * The parts of a Settings page a menu item opens Settings on (`SettingsAnchor`), as
  * View › Preferences › Nudge amount… opens General on its nudge amounts, under Advanced.
  */
 import { openSettingsDialog, type SettingsAnchor } from '@/app/settings/dialog'

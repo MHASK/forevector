@@ -1,15 +1,15 @@
 /*
- * Forevector: Aura's mono face, Geist Mono (OFL-1.1), bundled as Aura bundles it at the top of its
+ * Aura's mono face, Geist Mono (OFL-1.1), bundled as Aura bundles it at the top of its
  * `components/ui/interface.css`.
  */
 @import '@fontsource-variable/geist-mono';
 
 /*
- * Forevector: Tomadora's look, after Aura's. Every value here comes from Aura's interface roles
+ * Onnich's look, after Aura's. Every value here comes from Aura's interface roles
  * (aura-shell `components/ui/interface.css` and `palette.css`, which set what Aura draws over the
  * `@theme` defaults in its `styles.css`), mapped onto the theme slots the app already uses, so
  * every screen follows without its components changing. Unlayered and imported after
- * `packages/theme/src/tokens.css` and `figma-ui3.css`, so it wins over both; upstream's files stay
+ * `packages/theme/src/tokens.css` and `figma-ui3.css`, so it wins over both; those files stay
  * untouched. The accent family (`--color-accent`, focus, selection, primary) is written on <html>
  * by `src/app/shell/accent/palette.ts`, whose default is Aura's tan (`--color-accent:
  * var(--ui-link)`); the values below are the same tan, for the moment before it runs and for pages
@@ -17,7 +17,7 @@
  */
 
 /*
- * Forevector: Aura's type ladder sets 12px text 1% open (`--text-xs--letter-spacing`); Tailwind's
+ * Aura's type ladder sets 12px text 1% open (`--text-xs--letter-spacing`); Tailwind's
  * 12, 14, 16, 18 and 20px rungs already have Aura's sizes and leading.
  */
 @theme {
@@ -25,7 +25,7 @@
 }
 
 /*
- * Forevector: Aura's dark roles (`html:root` in interface.css and palette.css). The ground is
+ * Aura's dark roles (`html:root` in interface.css and palette.css). The ground is
  * `--ui-bg`, panels are `--ui-sidebar`, sheets `--ui-sheet`, wells and flyouts `--ui-card` and
  * `--ui-popover`; lines and hover are white at 10% and 5%, so they read the same on any layer.
  */
@@ -59,7 +59,8 @@
   --color-on-primary: #2c2826; /* --ui-primary-fg (interface.css:21) */
   --color-component: #d1a8ff; /* Aura has no component colour: Figma UI3's stays */
   --color-warning: #ffea80; /* --ui-yellow */
-  /* Aura has no warning surface: its danger pair's mixes (10% fill, 40% line) in --ui-yellow. */
+  /* A yellow wash: Aura's danger pair's mixes (10% fill, 40% line) in --ui-yellow. Aura's own
+     warning surface is `--color-warning-surface`, at the end of this file. */
   --color-warning-bg: rgb(255 234 128 / 0.1);
   --color-warning-border: rgb(255 234 128 / 0.4);
   --color-warning-action: #ffea80;
@@ -99,7 +100,7 @@
   --font-mono: 'Geist Mono Variable', 'Geist Mono', 'SFMono-Regular', Menlo, monospace;
 }
 
-/* Forevector: Aura's light roles (`html:root.light` in interface.css and palette.css). */
+/* Aura's light roles (`html:root.light` in interface.css and palette.css). */
 html[data-theme='light'] {
   --color-canvas: #ffffff;
   --color-panel: #fafaf9;
@@ -155,10 +156,10 @@ html[data-theme='light'] {
   --fv-link: #a4847f;
 }
 
-/* Forevector: menus and lists float on the measured menu surface, in forevector/chrome.css. */
+/* Menus and lists float on the measured menu surface, in forevector/chrome.css. */
 
 /*
- * Forevector: Home's selected place is Aura's sidebar selection (`.ui-sidebar-item[data-selected]`),
+ * Home's selected place is Aura's sidebar selection (`.ui-sidebar-item[data-selected]`),
  * the same 5% lift as hover (`--ui-hover`), whatever accent the editor takes.
  */
 [data-file-browser] {
@@ -168,7 +169,7 @@ html[data-theme='light'] [data-file-browser] {
   --color-panel-selected-muted: #14100f0d;
 }
 
-/* Forevector: Aura's interface text, 14px at weight 400 in its sans (interface.css:163). */
+/* Aura's interface text, 14px at weight 400 in its sans (interface.css:163). */
 html body {
   font-family: var(--font-sans);
   font-size: 0.875rem;
@@ -176,7 +177,7 @@ html body {
 }
 
 /*
- * Forevector: the zoom level reads in Aura's mono figures, so its digits hold still as it changes;
+ * The zoom level reads in Aura's mono figures, so its digits hold still as it changes;
  * the properties panel's number fields do the same through `theme/input/number-field.ts`.
  */
 [data-test-id='zoom-dropdown-trigger'] {
@@ -185,13 +186,13 @@ html body {
 }
 
 /*
- * Forevector: the left pane's Pages, Layers and search (theme/forevector/left-pane.ts,
+ * The left pane's Pages, Layers and search (theme/forevector/left-pane.ts,
  * theme/forevector/search/layer-search.ts) in the measured compact panel's tokens. Each role is
  * declared on the root and again on /canvas's `data-fv-dark-pane`, where the generated controls.css
  * keeps the dark token set, so that pane stays dark in either theme. Text is gray-1, glyphs gray-2, a layer's detail gray-4, lines
  * the separator; the shown row is the selected row grey and hover the lighter row-hover solid, so
  * selected reads stronger and a row's end buttons and its name's fade sit on a solid. Fields are
- * the elevated control. Every value is a token from tokens/tomadora-controls.tokens.json.
+ * the elevated control. Every value is a token from tokens/onnich-controls.tokens.json.
  */
 :root,
 [data-fv-dark-pane] {
@@ -216,7 +217,7 @@ html body {
 }
 
 /*
- * Forevector: Aura's card face (`--ui-card`, interface.css:12 and :126), which Home's letter marks
+ * Aura's card face (`--ui-card`, interface.css:12 and :126), which Home's letter marks
  * and avatars sit on (`.ui-nav-avatar`, app-navigation.css:25; `--color-avatar-bg`,
  * interface.css:2290); theme/forevector/file-browser.ts.
  */
@@ -229,7 +230,7 @@ html[data-theme='light'] {
 }
 
 /*
- * Forevector: the rest of Aura's roles Home's Board, list and Tasks draw with: `--ui-faint`, its
+ * The rest of Aura's roles Home's Board, list and Tasks draw with: `--ui-faint`, its
  * faintest text (interface.css:16, :130), and `--ui-muted`, the ground of an avatar's letters
  * (`.ui-avatar-fallback`, interface.css:1653-1660; :11, :125). Aura's `--ui-yellow` (:28, :142) is
  * `--color-warning` in both themes already, so it is not repeated.
@@ -245,7 +246,7 @@ html[data-theme='light'] {
 }
 
 /*
- * Forevector: Aura's teammate faces on Home's list (`.ui-cloud-avatar`, cloud-patterns.css:132-155):
+ * Aura's teammate faces on Home's list (`.ui-cloud-avatar`, cloud-patterns.css:132-155):
  * the letters' colour, the online dot, and the six grounds a member's face takes by their id
  * (`AVATAR_COLORS`, cloudplace/cloudRows.ts:59). Aura draws them alike in both themes;
  * theme/forevector/work/list.ts.
@@ -264,7 +265,7 @@ html[data-theme='light'] {
 }
 
 /*
- * Forevector: the last of Aura's roles the editor's Tasks tab draws with: `--ui-accent`, the face
+ * The last of Aura's roles the editor's Tasks tab draws with: `--ui-accent`, the face
  * an editable title, a handle and a link row take under the pointer (palette.css:10, :124;
  * `.ui-tasks-detail-title:hover`, tasks-detail.css:158; `.ui-task-dependency:hover`,
  * patterns.css:1278), and `--ui-highlight` with its ink, an agent's badge (`.ui-badge-highlight`,
@@ -283,7 +284,7 @@ html[data-theme='light'] {
 }
 
 /*
- * Forevector: the Review page's diff colours, Aura's wash (aura-shared `ui/diff/washTokens.ts`):
+ * The Review page's diff colours, Aura's wash (aura-shared `ui/diff/washTokens.ts`):
  * an added and a removed region's ground and their ink, as its unified diff draws lines; with
  * `--ui-info` (palette.css:25, :139), the edge of a pressed change piece (change-note.css), and
  * `--ui-composer` (interface.css:35, :149), the comment box's ground (`.ui-composer`);
@@ -305,4 +306,23 @@ html[data-theme='light'] {
   --color-diff-del-fg: #cf222e;
   --color-info: #0da2e7;
   --color-composer: #fafaf980;
+}
+
+/*
+ * Aura's warning surface (`--ui-warning`, `--ui-warning-foreground` and
+ * `--ui-warning-border`, palette.css:21-24 and :135-138), the quiet ground, ink and line of the
+ * strip Aura shows about the open file (`.ui-file-changed-banner`, file-changed-banner.css), which
+ * the missing-fonts strip takes (components/font-status/FontStatusBanner.vue). Aura's yellow stays
+ * for marks; as the strip's ink it read 1.3:1 on the light theme's ground.
+ */
+@theme {
+  --color-warning-surface: #413030;
+  --color-on-warning-surface: #f3ece7;
+  --color-warning-surface-border: #594545;
+}
+
+html[data-theme='light'] {
+  --color-warning-surface: #faf7f5;
+  --color-on-warning-surface: #594545;
+  --color-warning-surface-border: #e9d9ce;
 }

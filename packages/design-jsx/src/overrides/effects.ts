@@ -1,6 +1,6 @@
-import type { ColorProfile, Effect, SceneNode } from '@open-pencil/scene-graph'
-import { TRANSPARENT } from '@open-pencil/scene-graph/constants'
-import { parseCSSShadows } from '@open-pencil/scene-graph/css'
+import type { ColorProfile, Effect, SceneNode } from '@onnich/scene-graph'
+import { TRANSPARENT } from '@onnich/scene-graph/constants'
+import { parseCSSShadows } from '@onnich/scene-graph/css'
 
 function isEffect(value: unknown): value is Effect {
   return (

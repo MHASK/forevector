@@ -1,7 +1,7 @@
 import { watch } from 'vue'
 
-import type { DocumentPermission } from '@open-pencil/cloud/contract'
-import { messageStores } from '@open-pencil/vue/i18n'
+import type { DocumentPermission } from '@onnich/cloud/contract'
+import { messageStores } from '@onnich/vue/i18n'
 
 import type { EditorStore } from '@/app/editor/session'
 import { notify } from '@/app/shell/notifications'
@@ -15,7 +15,7 @@ import { isCloudBinding } from './status'
 
 /**
  * Where a tab's room access leaves it: editing, commenting, viewing, or viewing because storage
- * is full. Forevector: commenting too.
+ * is full. Commenting too.
  */
 type RoomAccess = DocumentPermission | 'storage-limit'
 

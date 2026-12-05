@@ -1,8 +1,8 @@
-import type { ColorProfile } from '@open-pencil/scene-graph'
-import { linearSRGBMatrix, type OkHCLColor } from '@open-pencil/scene-graph/color'
+import type { ColorProfile } from '@onnich/scene-graph'
+import { linearSRGBMatrix, type OkHCLColor } from '@onnich/scene-graph/color'
 
 /**
- * Forevector: what a hue change does to a colour the new hue cannot show at the same lightness and
+ * What a hue change does to a colour the new hue cannot show at the same lightness and
  * chroma. `closest` takes the nearest colour the profile shows at the new hue, measured in Oklab;
  * `chroma` keeps the chroma and moves the lightness until it fits; `lightness` keeps the lightness
  * and gives up chroma, as CSS gamut mapping does.
@@ -157,6 +157,19 @@ function keepChroma(l: number, c: number, h: number, matrix: Matrix): { l: numbe
   return { l: fits, c }
 }
 
+/** Lightness and chroma at `h`, brought inside the profile's `matrix` the way `mode` asks. */
+function fitHue(
+  mode: HueChangeMode,
+  l: number,
+  c: number,
+  h: number,
+  matrix: Matrix
+): { l: number; c: number } {
+  if (mode === 'lightness') return { l, c: maxChroma(l, h, c, matrix) }
+  if (mode === 'chroma') return keepChroma(l, c, h, matrix)
+  return closest(l, c, h, matrix)
+}
+
 /**
  * `color` at `hue`, brought inside `profile` the way `mode` asks. A colour the profile already
  * shows at the new hue keeps its lightness and chroma in every mode.
@@ -171,11 +184,6 @@ export function mapHueChange(
   const l = Math.min(1, Math.max(0, color.l))
   const c = Math.max(0, color.c)
   const matrix = profileMatrix(profile)
-  const fitted =
-    mode === 'lightness'
-      ? { l, c: maxChroma(l, h, c, matrix) }
-      : mode === 'chroma'
-        ? keepChroma(l, c, h, matrix)
-        : closest(l, c, h, matrix)
+  const fitted = fitHue(mode, l, c, h, matrix)
   return { ...color, h, l: fitted.l, c: fitted.c }
 }

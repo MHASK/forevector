@@ -1,5 +1,5 @@
 /**
- * Forevector: the three-way piece diff (diff.md § The engine). The branch's changes against its
+ * The three-way piece diff (diff.md § The engine). The branch's changes against its
  * base are the pieces; main's changes since the base only show where they meet a piece, as
  * `mainChanged` values and conflicts. Layers are compared by id, and a layer whose stored fields
  * match is skipped after one pass over them, so a 60k-layer document diffs in one walk.

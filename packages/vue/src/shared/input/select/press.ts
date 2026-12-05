@@ -5,8 +5,8 @@ import {
   editedMesh,
   resolveEditorProfile,
   type Editor
-} from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
+} from '@onnich/core'
+import type { SceneNode } from '@onnich/scene-graph'
 
 import { tryStartBlurRampDrag } from '#vue/shared/input/blur-ramp'
 import { tryStartConnectorEndDrag } from '#vue/shared/input/connector/end'
@@ -47,7 +47,7 @@ function startMarquee(
   cy: number,
   editor: Editor,
   setDrag: (d: DragState) => void,
-  // Forevector: a Shift marquee adds to the selection, as in Figma.
+  // A Shift marquee adds to the selection, as in Figma.
   shiftKey = false
 ) {
   const selectsSection = editor.state.selectedIds.size === 0

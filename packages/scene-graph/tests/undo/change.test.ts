@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 
-import { UndoManager, type HistoryChange } from '@open-pencil/scene-graph/undo'
+import { UndoManager, type HistoryChange } from '@onnich/scene-graph/undo'
 
 test('history says why it changed', () => {
   const changes: HistoryChange[] = []

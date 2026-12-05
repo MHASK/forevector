@@ -1,14 +1,9 @@
-import type { Canvas, ImageFilter } from '@open-pencil/canvaskit'
-import type { BlendMode, Effect, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import {
-  blurSigma,
-  drawnBlurRadius,
-  shadowSpreadOf,
-  blurReach
-} from '@open-pencil/scene-graph/geometry'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import { isLayerContainer } from '@open-pencil/scene-graph/node-defaults'
-import { regionFills } from '@open-pencil/scene-graph/vector-network'
+import type { Canvas, ImageFilter } from '@onnich/canvaskit'
+import type { BlendMode, Effect, SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { blurSigma, drawnBlurRadius, shadowSpreadOf, blurReach } from '@onnich/scene-graph/geometry'
+import Matrix from '@onnich/scene-graph/matrix'
+import { isLayerContainer } from '@onnich/scene-graph/node-defaults'
+import { regionFills } from '@onnich/scene-graph/vector-network'
 
 import {
   needsIsolatedBlendLayer,

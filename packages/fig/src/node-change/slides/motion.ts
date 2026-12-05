@@ -1,9 +1,9 @@
 import type * as v from 'valibot'
 
-import type { NodeChange, VariableAliasValue } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import { EASING_CURVES, type Easing, type EasingCurve } from '@open-pencil/scene-graph'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
+import type { NodeChange, VariableAliasValue } from '@onnich/kiwi/fig/codec'
+import { guidToString } from '@onnich/kiwi/fig/guid'
+import { EASING_CURVES, type Easing, type EasingCurve } from '@onnich/scene-graph'
+import { easingPreset } from '@onnich/scene-graph/variables'
 
 import { float32Decimal } from '../basics'
 import type { SceneNodeToKiwiContext } from '../export/context'
@@ -67,7 +67,7 @@ export function easingActionFields(easing: Easing): {
       easingFunction: [bezier.x1, bezier.y1, bezier.x2, bezier.y2]
     }
   }
-  // Figma writes a spring's starting speed last; OpenPencil's springs start at rest.
+  // Figma writes a spring's starting speed last; Onnich's springs start at rest.
   if (easing.easing === 'CUSTOM_SPRING' && spring) {
     return {
       easingType: 'CUSTOM_SPRING',

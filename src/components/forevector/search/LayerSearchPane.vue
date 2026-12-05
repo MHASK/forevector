@@ -14,8 +14,8 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed, nextTick, shallowRef, useTemplateRef, watch } from 'vue'
 
-import { LAYER_SEARCH_KINDS, resolveEditorProfile, type LayerSearchKind } from '@open-pencil/core'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { LAYER_SEARCH_KINDS, resolveEditorProfile, type LayerSearchKind } from '@onnich/core'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { focusNodesOnTheirPage } from '@/app/editor/selection/focus'
@@ -34,7 +34,7 @@ import ColorReplaceDialog from './ColorReplaceDialog.vue'
 import LayerSearchResults from './LayerSearchResults.vue'
 
 /**
- * Forevector: the Layers header with Figma's Find and replace behind its search button (and
+ * The Layers header with Figma's Find and replace behind its search button (and
  * Mod+F): a field that finds layers by name and text layers by their words, on every page or the
  * one shown, kept to the kinds of layer ticked in its menu; the results take the layer list's
  * place until it closes. Its replace field changes the words found in the text layers chosen, or

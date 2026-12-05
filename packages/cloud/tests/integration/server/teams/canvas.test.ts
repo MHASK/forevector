@@ -1,4 +1,4 @@
-/** Forevector: canvas projects stored, listed, shared, and saved like every other document. */
+/** Canvas projects stored, listed, shared, and saved like every other document. */
 import { describe, expect, test } from 'bun:test'
 
 import { outcome } from '#cloud-tests/helpers/contract'
@@ -176,7 +176,7 @@ describe('canvas projects', () => {
       const { ticket } = await as(vic).sharing.collaborationTicket({
         params: { documentId: canvas.id }
       })
-      // Forevector: a workspace viewer views and comments, and never edits.
+      // A workspace viewer views and comments, and never edits.
       expect(ticket).toMatchObject({
         documentId: canvas.id,
         roomId: expect.stringContaining(canvas.id),

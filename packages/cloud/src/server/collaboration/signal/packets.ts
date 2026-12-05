@@ -1,5 +1,5 @@
 /*
- * Forevector: the part of MQTT 3.1.1 (OASIS standard, 2014) that peer-to-peer signalling uses,
+ * The part of MQTT 3.1.1 (OASIS standard, 2014) that peer-to-peer signalling uses,
  * as Trystero's MQTT strategy speaks it through MQTT.js: CONNECT with a username and password,
  * SUBSCRIBE and UNSUBSCRIBE to exact topics, PUBLISH at QoS 0 or 1, PINGREQ, and DISCONNECT.
  * QoS 2 and topic wildcards are refused; a will is read and never sent, and nothing is retained.

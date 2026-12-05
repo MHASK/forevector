@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import AppButton from '@/components/ui/button/AppButton.vue'
 import AppDialogBody from '@/components/ui/dialog/AppDialogBody.vue'
@@ -58,7 +58,7 @@ const description = computed(() => {
   if (invitation.kind === 'workspace') {
     return t.value.invitationWorkspaceDescription({ host: invitation.host })
   }
-  // Forevector: an invitation to comment says so.
+  // An invitation to comment says so.
   if (invitation.permission === 'comment') {
     return t.value.invitationCommentDescription({ host: invitation.host })
   }

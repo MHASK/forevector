@@ -4,9 +4,9 @@ import {
   PEER_TO_PEER_PATH,
   peerToPeerConfigSchema,
   type PeerToPeerConfig
-} from '@open-pencil/cloud/contract'
-import { isAbortError } from '@open-pencil/std/errors'
-import { DEADLINE_MS, MINUTE_MS } from '@open-pencil/std/timing'
+} from '@onnich/cloud/contract'
+import { isAbortError } from '@onnich/std/errors'
+import { DEADLINE_MS, MINUTE_MS } from '@onnich/std/timing'
 
 import { cloudServers, homeCloudServer, type CloudServer } from '../servers/store'
 import {
@@ -16,7 +16,7 @@ import {
 } from '../sessions/connection'
 
 /*
- * Forevector: the team server's peer-to-peer settings, so "Share live" rooms meet through the
+ * The team server's peer-to-peer settings, so "Share live" rooms meet through the
  * team's own signalling and relay through its own TURN server. Nothing here asks a server the
  * person has not added and signed in to.
  */

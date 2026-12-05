@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createCloudServicesClient } from '@open-pencil/cloud/client'
+import { createCloudServicesClient } from '@onnich/cloud/client'
 
 import { testProviderConnection } from '@/app/ai/models/connection-test'
-import { cloudModelConfig } from '@/app/ai/providers/openpencil/model'
+import { cloudModelConfig } from '@/app/ai/providers/onnich/model'
 
 /** Tests a Cloud model whose service answers every request with `status` and `body`. */
 function testCloudModel(status: number, body: unknown) {

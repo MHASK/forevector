@@ -3,7 +3,7 @@
 //! call no command without one, so the page reaches nothing of the app's. Pop-ups, downloads, and
 //! navigation away from the web are refused.
 //!
-//! Forevector: a render reaches public addresses only. Its page must be one, and every navigation
+//! A render reaches public addresses only. Its page must be one, and every navigation
 //! after it, redirects and frames included, is held to the same rule; on macOS 14 and later every
 //! connection the page makes goes through `render_proxy`, which connects only to public addresses
 //! whatever a name resolves to. This computer's own addresses are reached only when the person
@@ -33,10 +33,10 @@ const POLL_INTERVAL: Duration = Duration::from_millis(200);
 const QUIET_PERIOD: Duration = Duration::from_millis(1000);
 /// How long one script may take to answer before the page counts as unresponsive.
 const SCRIPT_LIMIT: Duration = Duration::from_secs(10);
-/// Forevector: the most a script's answer may hold; a page whose snapshot is larger is refused,
+/// The most a script's answer may hold; a page whose snapshot is larger is refused,
 /// as the import could not lay it out.
 const ANSWER_LIMIT: usize = 32 * 1024 * 1024;
-/// Forevector: names only a local network answers to, as `import-url/address.ts` lists them.
+/// Names only a local network answers to, as `import-url/address.ts` lists them.
 const LOCAL_SUFFIXES: [&str; 7] = [
     ".local",
     ".internal",
@@ -46,7 +46,7 @@ const LOCAL_SUFFIXES: [&str; 7] = [
     ".home.arpa",
     ".corp",
 ];
-/// Forevector: run in every frame of a rendered page before its own scripts. Peer connections go
+/// Run in every frame of a rendered page before its own scripts. Peer connections go
 /// around the proxy, so the page gets none.
 const RENDER_INIT_SCRIPT: &str = r#"(() => {
   for (const name of ['RTCPeerConnection', 'webkitRTCPeerConnection', 'RTCDataChannel', 'RTCIceCandidate', 'RTCSessionDescription', 'WebTransport']) {
@@ -100,7 +100,7 @@ pub struct RenderRequest {
     settle_script: String,
     /// Answers the snapshot the app imports.
     snapshot_script: String,
-    /// Forevector: the person typed this address on this computer, as a development server's,
+    /// The person typed this address on this computer, as a development server's,
     /// so the page may reach this computer too, though never the local network. An agent's page,
     /// and any other, never does.
     #[serde(default)]
@@ -119,7 +119,7 @@ fn is_web(url: &Url) -> bool {
     matches!(url.scheme(), "http" | "https")
 }
 
-/// Forevector: whether `url` names this computer by what it says: `localhost`, a name under it, or
+/// Whether `url` names this computer by what it says: `localhost`, a name under it, or
 /// a loopback address.
 fn is_loopback_address(url: &Url) -> bool {
     match url.host() {
@@ -132,7 +132,7 @@ fn is_loopback_address(url: &Url) -> bool {
     }
 }
 
-/// Forevector: whether `url`'s name is one only a local network answers to: a single word, as
+/// Whether `url`'s name is one only a local network answers to: a single word, as
 /// `printer`, or a local suffix, as `nas.local`.
 fn is_local_name(url: &Url) -> bool {
     let Some(url::Host::Domain(host)) = url.host() else {
@@ -142,7 +142,7 @@ fn is_local_name(url: &Url) -> bool {
     !host.contains('.') || LOCAL_SUFFIXES.iter().any(|suffix| host.ends_with(suffix))
 }
 
-/// Forevector: whether a render under `policy` may go to `url` by what it says: a web page on a
+/// Whether a render under `policy` may go to `url` by what it says: a web page on a
 /// public address, or this computer when the person typed an address on it. A name is resolved
 /// by the proxy, or, where there is none, by `resolves_publicly`.
 fn navigable(url: &Url, policy: RenderPolicy) -> bool {
@@ -158,7 +158,7 @@ fn navigable(url: &Url, policy: RenderPolicy) -> bool {
     literal_ip(url).is_none_or(|ip| policy.allows(ip))
 }
 
-/// Forevector: whether every address `url`'s name resolves to may be reached under `policy`;
+/// Whether every address `url`'s name resolves to may be reached under `policy`;
 /// a literal address answers for itself. Blocking: for the navigation check where the proxy
 /// cannot hold the page to public addresses (before macOS 14).
 fn resolves_publicly(url: &Url, policy: RenderPolicy) -> bool {
@@ -178,7 +178,7 @@ fn resolves_publicly(url: &Url, policy: RenderPolicy) -> bool {
     }
 }
 
-/// The address a render opens: a web page's, never a file or another app's scheme. Forevector:
+/// The address a render opens: a web page's, never a file or another app's scheme.
 /// and a public one, or this computer when the person typed it (`RenderRequest::typed_local`),
 /// with what the render may reach after it.
 fn web_address(url: &str, typed_local: bool) -> Result<(Url, RenderPolicy), RenderError> {
@@ -196,7 +196,7 @@ fn web_address(url: &str, typed_local: bool) -> Result<(Url, RenderPolicy), Rend
     }
 }
 
-/// Forevector: refuses a page whose name resolves to no address the render may reach, before it
+/// Refuses a page whose name resolves to no address the render may reach, before it
 /// is opened, so the person hears why rather than seeing an empty page.
 async fn resolve_page(url: &Url, policy: RenderPolicy) -> Result<(), RenderError> {
     if literal_ip(url).is_some() {
@@ -217,7 +217,7 @@ async fn resolve_page(url: &Url, policy: RenderPolicy) -> Result<(), RenderError
     }
 }
 
-/// Forevector: whether this system routes a webview's connections through a proxy it is given:
+/// Whether this system routes a webview's connections through a proxy it is given:
 /// WebKit's proxy settings arrived in macOS 14, and naming one before that stops the app.
 fn proxies_renders() -> bool {
     #[cfg(target_os = "macos")]
@@ -300,7 +300,7 @@ async fn render<R: Runtime>(
     evaluate(window, &request.snapshot_script, SCRIPT_LIMIT).await
 }
 
-/// Forevector: the page a snapshot says it ended at, which must still be one the render may
+/// The page a snapshot says it ended at, which must still be one the render may
 /// reach: its scripts may have moved it.
 fn check_ended_at(snapshot: &serde_json::Value, policy: RenderPolicy) -> Result<(), RenderError> {
     let ended = snapshot
@@ -320,7 +320,7 @@ fn check_ended_at(snapshot: &serde_json::Value, policy: RenderPolicy) -> Result<
 struct RenderWindow {
     window: WebviewWindow,
     loaded: Arc<Mutex<Option<oneshot::Sender<()>>>>,
-    /// Forevector: whether the render under way may reach this computer, read by the navigation
+    /// Whether the render under way may reach this computer, read by the navigation
     /// check, which is made once for every render.
     allow_loopback: Arc<AtomicBool>,
 }
@@ -342,7 +342,7 @@ fn build_render_window(app: &AppHandle) -> tauri::Result<RenderWindow> {
     let reporting = Arc::clone(&loaded);
     let allow_loopback = Arc::new(AtomicBool::new(false));
     let navigating = Arc::clone(&allow_loopback);
-    // Forevector: every connection through the proxy where the system takes one; elsewhere each
+    // Every connection through the proxy where the system takes one; elsewhere each
     // navigation's name is resolved and checked before it goes.
     let proxy = if proxies_renders() {
         render_proxy::proxy_url()
@@ -438,7 +438,7 @@ async fn render_in_window(
     let Some(render_window) = slot.as_ref() else {
         return Err(RenderError::NoWindow);
     };
-    // Forevector: the proxy serves this render alone, and stops when it ends or is cancelled.
+    // The proxy serves this render alone, and stops when it ends or is cancelled.
     let _ticket = render_proxy::begin(policy);
     render_window
         .allow_loopback

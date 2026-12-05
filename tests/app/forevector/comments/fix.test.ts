@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 
-import { NO_HOST_RESTRICTIONS, type EditorProfileInputs } from '@open-pencil/core'
-import { SceneGraph, type CommentImage, type CommentThread } from '@open-pencil/scene-graph'
+import { NO_HOST_RESTRICTIONS, type EditorProfileInputs } from '@onnich/core'
+import { SceneGraph, type CommentImage, type CommentThread } from '@onnich/scene-graph'
 import {
   createCommentReply,
   createCommentThread,
   deleteCommentReply,
   replyToCommentThread
-} from '@open-pencil/scene-graph/comments'
+} from '@onnich/scene-graph/comments'
 
 import {
   canFixWithAgent,
@@ -98,7 +98,7 @@ describe('fix with agent', () => {
   test('the message asks for the change, a reply saying what changed, and resolving', async () => {
     const { graph, card, thread } = scene()
     const text = await renderCommentFix(commentFixBrief(graph, thread), 'Claude · Mo')
-    expect(text).toContain('page "Checkout", pinned to [Pay card](tomadora://node/' + card.id + ')')
+    expect(text).toContain('page "Checkout", pinned to [Pay card](onnich://node/' + card.id + ')')
     expect(text).toContain('**Ana** commented:\n> Make the button')
     expect(text).toContain('The 2 attached image(s)')
     expect(text).toContain(`\`reply_to_comment\` with id \`${thread.id}\` and author "Claude · Mo"`)

@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { MINUTE_MS } from '@open-pencil/std/timing'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { MINUTE_MS } from '@onnich/std/timing'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import {
   stageColumns,

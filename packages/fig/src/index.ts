@@ -64,7 +64,7 @@ import {
   buildFigKiwi,
   decompressFigKiwiData,
   parseFigKiwiChunks
-} from '@open-pencil/kiwi/fig/container'
+} from '@onnich/kiwi/fig/container'
 
 export interface FigDocumentSource {
   readonly bytes?: Uint8Array

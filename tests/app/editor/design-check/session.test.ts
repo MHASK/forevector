@@ -2,7 +2,7 @@ import { afterEach, describe, expect, jest, test } from 'bun:test'
 
 import { nextTick, toRaw, watch } from 'vue'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@onnich/scene-graph'
 
 import { createEditorStore } from '@/app/editor/session'
 import { appPreferences, parseAppPreferences } from '@/app/settings/preferences/store'

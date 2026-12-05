@@ -9,7 +9,7 @@
   "bareRepo": "{repo} hat keinen Arbeitsordner zum Speichern",
   "detachedHead": "{repo} ist auf keinem Branch. Checke einen Branch aus und versuche es erneut.",
   "repoBusy": "{repo} steckt mitten in einem Merge oder Rebase. Schließe ihn ab und versuche es erneut.",
-  "newerFormat": "Diese Datei wurde mit einer neueren Version von Tomadora gespeichert und öffnet sich schreibgeschützt.",
+  "newerFormat": "Diese Datei wurde mit einer neueren Version von Onnich gespeichert und öffnet sich schreibgeschützt.",
   "openFolderTitle": "Einen .tomadora-Ordner öffnen",
   "notGitFile": "Wähle einen Ordner, dessen Name auf .tomadora endet",
   "notInRepository": "Dieser Ordner liegt in keinem Git-Repository",

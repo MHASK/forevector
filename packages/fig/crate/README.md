@@ -1,21 +1,21 @@
-# open-pencil-fig
+# onnich-fig
 
 Reads Figma `.fig` files without a design editor: the canvas inside the archive, an index over
 its Kiwi records that leaves their fields encoded, pages with their component instances expanded
 into the layers they show, and each layer's field values.
 
 Records decode through serde into Rust types generated from Figma's Kiwi schema
-(`open_pencil_fig::model`), and a layer's fields are a typed `NodeChange`, read through its
+(`onnich_fig::model`), and a layer's fields are a typed `NodeChange`, read through its
 accessors (`fields.name()`, `fields.fill_paints()`): it keeps the few fields every record sets
 inline and the rest as a sorted list of the ones it sets. Fields a rule does not need are skipped
 in the bytes, never decoded.
 
-It is the Rust counterpart of the reader in [OpenPencil](https://github.com/open-pencil/open-pencil),
+It is the Rust counterpart of the reader in [Onnich](https://github.com/MHASK/forevector),
 an open-source design editor, whose tests compare the two on every page of their fixtures.
 
 ```rust,no_run
 let file = std::fs::read("design.fig")?;
-let document = open_pencil_fig::Document::open(&file)?;
+let document = onnich_fig::Document::open(&file)?;
 for page in 0..document.index.pages.len() {
     let expansion = document.expand_page(page).expect("the page exists");
     let values = document.properties(&expansion)?;

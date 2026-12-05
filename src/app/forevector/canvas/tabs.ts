@@ -9,7 +9,7 @@
  */
 import { computed, watch } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@onnich/std/errors'
 
 import { cloudCanvasLinkOf } from '@/app/cloud/integration'
 import {

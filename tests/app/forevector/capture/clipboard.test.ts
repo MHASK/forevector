@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 
 import { Window } from 'happy-dom'
 
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { asDouble } from '@onnich/test-support/doubles'
 
 import {
   CAPTURE_MARKER,

@@ -56,7 +56,7 @@ export type CollaborationTicketClaims = {
    */
   relayURL?: string
   /**
-   * Forevector: the key the peer proves itself with in a peer-to-peer room; with it the ticket
+   * The key the peer proves itself with in a peer-to-peer room; with it the ticket
    * carries a room pass of the same permission, bound to that key.
    */
   peerKey?: RoomKey
@@ -91,7 +91,7 @@ export async function signCollaborationTicket({
     .setExpirationTime(expiresAtSeconds)
     .setSubject(principal.kind === 'user' ? principal.userId : principal.guestId)
     .sign(new TextEncoder().encode(authSecret))
-  // Forevector: a room pass, which peers check this peer's writes against, for the key it holds.
+  // A room pass, which peers check this peer's writes against, for the key it holds.
   const pass = peerKey && {
     pass: await signRoomPass({
       authSecret,
@@ -132,7 +132,7 @@ export type CollaborationTicketServiceOptions = {
   policy?: CloudPolicy
   deploymentMode?: 'official' | 'self-hosted'
   /**
-   * Forevector: whether the server stores team files. Without it, rooms of the documents it stored
+   * Whether the server stores team files. Without it, rooms of the documents it stored
    * before only view, so nothing is written to them; editors learn why from discovery, since
    * editors before it accept no other reason in the ticket.
    */
@@ -153,7 +153,7 @@ export function createCollaborationTicketService({
    * read-only, so whoever could edit them views them instead, and the ticket says why.
    */
   async function ticketPermission(documentId: string, permission: DocumentPermission) {
-    // Forevector: a server that stores no team files takes no edits in their rooms.
+    // A server that stores no team files takes no edits in their rooms.
     if (!teamFileStorage) return { permission: 'view' as const }
     if (
       permission === 'edit' &&
@@ -239,7 +239,7 @@ export function createCollaborationTicketService({
       })
     },
 
-    /** Forevector: a pass to one of a project's peer-to-peer rooms (`./project-pass.ts`). */
+    /** A pass to one of a project's peer-to-peer rooms (`./project-pass.ts`). */
     issueProjectRoomPass(actor: CloudActor, projectId: string, request: ProjectRoomPassRequest) {
       return issueProjectRoomPass(database, authSecret, actor, projectId, request)
     }

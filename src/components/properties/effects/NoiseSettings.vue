@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { Effect } from '@open-pencil/scene-graph'
-import { UNSET_NOISE } from '@open-pencil/scene-graph/constants'
+import type { Effect } from '@onnich/scene-graph'
+import { UNSET_NOISE } from '@onnich/scene-graph/constants'
 import {
   type EffectChange,
   grainSizeChange,
   noiseChange,
   noiseTypeChange,
   type NoiseType
-} from '@open-pencil/vue/controls/effects'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@onnich/vue/controls/effects'
+import { useMessages } from '@onnich/vue/i18n'
 
 import ColorPicker from '@/components/ColorPicker/ColorPicker.vue'
 import NumberField from '@/components/inputs/NumberField.vue'
@@ -73,7 +73,7 @@ function fraction(percent: number): number {
       disabled
     />
   </PanelFieldGroup>
-  <!-- Forevector: the Filters row's slider can show the density instead. -->
+  <!-- The Filters row's slider can show the density instead. -->
   <PanelFieldGroup v-if="showDensity" :label="panels.density">
     <NumberField
       suffix="%"

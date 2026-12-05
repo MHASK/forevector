@@ -15,11 +15,11 @@ import {
   useEditorCommands,
   editorCommandMetadata,
   type EditorCommandId
-} from '@open-pencil/vue/editor/commands'
-import { useMenuModel, type MenuEntry } from '@open-pencil/vue/editor/menu-model'
-import { useSelectionState } from '@open-pencil/vue/editor/selection-state'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+} from '@onnich/vue/editor/commands'
+import { useMenuModel, type MenuEntry } from '@onnich/vue/editor/menu-model'
+import { useSelectionState } from '@onnich/vue/editor/selection-state'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import type { CanvasContextTarget } from '@/app/editor/canvas/context-selection'
@@ -68,10 +68,10 @@ const entries = useCanvasContextMenu(
   createCanvasMenuActions(store, selectedIds)
 )
 
-// Forevector: while the version history shows an entry, "Restore this layer" (versions/history).
+// While the version history shows an entry, "Restore this layer" (versions/history).
 // Tasks live on the Home Board only, so the menu has no Add task.
 const versionMessages = useMessages('work/versions')
-// Forevector: Request review… after Select layer, for a selection in frames (reviews/canvas).
+// Request review… after Select layer, for a selection in frames (reviews/canvas).
 const reviewMessages = useMessages('reviews/editor')
 const layerMenu = computed(() =>
   store.state.guides.selected === null
@@ -109,9 +109,9 @@ function contextCommandTestId(id: EditorCommandId | undefined): string | undefin
 </script>
 
 <template>
-  <!-- Forevector: the labels carry Cursor chat's, which the empty-canvas menu offers in a room
+  <!-- The labels carry Cursor chat's, which the empty-canvas menu offers in a room
        (forevector/editing/canvas-menu). -->
-  <!-- Forevector: no check column here, so separators start 8 in with the item text, as the
+  <!-- No check column here, so separators start 8 in with the item text, as the
        measured context menu draws them, at the menu's own 6 above and below. -->
   <!-- Closing hands focus back to the canvas; when that lands just after a quick reopen, it
        must not close the new menu. Clicks outside and Escape still close it. -->

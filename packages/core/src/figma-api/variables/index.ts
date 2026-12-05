@@ -8,18 +8,18 @@ import {
   isLibraryVariable,
   type Effect,
   type SceneGraph
-} from '@open-pencil/scene-graph'
+} from '@onnich/scene-graph'
 import {
   EFFECT_BINDING_PROPERTIES,
   effectBindableProperties,
   effectBindingVariableType,
   type EffectBindingProperty
-} from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/variables'
 
 import { boundEffectCopy, type FigmaEffect } from '#core/figma-api/effects'
 import type { FigmaRectangleNode } from '#core/figma-api/node-types'
 
-/** An effect as a layer's `effects` holds it, Figma's typings and OpenPencil's read-back alike. */
+/** An effect as a layer's `effects` holds it, Figma's typings and Onnich's read-back alike. */
 type FigmaNodeEffect = FigmaRectangleNode['effects'][number]
 
 import { FIGMA_DEFAULT_VALUES, variableAlias, type FigmaVariableAlias } from './values'

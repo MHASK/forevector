@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 
-import { layoutAuthoredNodes } from '@open-pencil/core/layout'
-import { parsePenFile, type PenDocument, type PenIconSource, type PenNode } from '@open-pencil/pen'
-import { getNodeLocalMatrix } from '@open-pencil/scene-graph/coordinate'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import { maxOf } from '@open-pencil/std/arrays'
+import { layoutAuthoredNodes } from '@onnich/core/layout'
+import { parsePenFile, type PenDocument, type PenIconSource, type PenNode } from '@onnich/pen'
+import { getNodeLocalMatrix } from '@onnich/scene-graph/coordinate'
+import Matrix from '@onnich/scene-graph/matrix'
+import { maxOf } from '@onnich/std/arrays'
 
 function parseLayoutDocument(
   children: PenNode[],

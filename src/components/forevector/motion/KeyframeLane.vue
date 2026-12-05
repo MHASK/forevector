@@ -8,8 +8,8 @@
 import { PopoverContent, PopoverPortal, PopoverTrigger } from 'reka-ui'
 import { computed, ref } from 'vue'
 
-import type { Easing } from '@open-pencil/scene-graph'
-import type { Keyframe, KeyframeTrack } from '@open-pencil/scene-graph/motion'
+import type { Easing } from '@onnich/scene-graph'
+import type { Keyframe, KeyframeTrack } from '@onnich/scene-graph/motion'
 
 import { sameMoment } from '@/app/forevector/motion/keyframes'
 import { motionMessages as t } from '@/app/forevector/motion/messages'

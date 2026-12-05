@@ -15,9 +15,9 @@ use url::Url;
 
 use crate::capabilities::DesktopCapabilities;
 
-// Forevector: no feed is built in. A release names its own feeds and the key that signs them in
+// No feed is built in. A release names its own feeds and the key that signs them in
 // its build environment, and a build without both never updates itself, so it asks no one's
-// server, least of all upstream's.
+// server.
 /// The stable channel's feed, from `FOREVECTOR_UPDATER_FEED` at build time.
 const STABLE_FEED: Option<&str> = option_env!("FOREVECTOR_UPDATER_FEED");
 /// The nightly channel's feed, from `FOREVECTOR_UPDATER_NIGHTLY_FEED`; a release may have none.
@@ -52,7 +52,7 @@ impl UpdateChannel {
     }
 }
 
-/// Forevector: where this build updates from and the key its updates are signed with.
+/// Where this build updates from and the key its updates are signed with.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct UpdateFeeds {
     pub stable: &'static str,

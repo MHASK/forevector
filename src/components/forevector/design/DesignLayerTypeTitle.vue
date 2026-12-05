@@ -14,9 +14,9 @@ import {
 } from 'reka-ui'
 import { computed } from 'vue'
 
-import { layerTypeOptions, type LayerType } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { layerTypeOptions, type LayerType } from '@onnich/core'
+import type { SceneNode } from '@onnich/scene-graph'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { FRAME_RESIZE_PRESET_CATEGORIES, type FramePreset } from '@/app/editor/frame-presets'

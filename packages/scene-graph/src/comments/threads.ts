@@ -102,7 +102,7 @@ export function createCommentThread(
     author: CommentAuthor
     text: string
     now: string
-    /** Forevector: pictures attached to the comment, their bytes already among the images. */
+    /** Pictures attached to the comment, their bytes already among the images. */
     images?: readonly CommentImage[]
   }
 ): CommentThread {
@@ -127,7 +127,7 @@ export function createCommentReply(
   author: CommentAuthor,
   text: string,
   now: string,
-  /** Forevector: pictures attached to the reply, their bytes already among the images. */
+  /** Pictures attached to the reply, their bytes already among the images. */
   images?: readonly CommentImage[]
 ): CommentReply {
   return withImages(images, {
@@ -140,7 +140,7 @@ export function createCommentReply(
   })
 }
 
-/** Forevector: a comment or reply with the pictures attached to it; one without has no field. */
+/** A comment or reply with the pictures attached to it; one without has no field. */
 function withImages<T extends CommentThread | CommentReply>(
   images: readonly CommentImage[] | undefined,
   entry: T
@@ -149,11 +149,11 @@ function withImages<T extends CommentThread | CommentReply>(
   return { ...entry, images: [...images] }
 }
 
-/** Forevector: how many pictures one comment or reply carries at most. */
+/** How many pictures one comment or reply carries at most. */
 export const MAX_COMMENT_IMAGES = 4
 
 /**
- * Forevector: the images the threads' comments and replies show, deleted ones left out, so the
+ * The images the threads' comments and replies show, deleted ones left out, so the
  * document keeps their bytes and a room carries them as it carries paint images.
  */
 export function commentImageHashes(threads: readonly CommentThread[]): string[] {
@@ -168,7 +168,7 @@ export function commentImageHashes(threads: readonly CommentThread[]): string[] 
   return [...hashes]
 }
 
-/** Forevector: the picture `hash` in the thread, on its first comment or a reply, if any. */
+/** The picture `hash` in the thread, on its first comment or a reply, if any. */
 export function findCommentImage(thread: CommentThread, hash: string): CommentImage | undefined {
   return [thread.images ?? [], ...liveReplies(thread).map((entry) => entry.images ?? [])]
     .flat()
@@ -212,11 +212,11 @@ export function deleteCommentReply(thread: CommentThread, replyId: string): Comm
   }
 }
 
-/** Forevector: what may change in one message of a thread, its first comment or a reply. */
+/** What may change in one message of a thread, its first comment or a reply. */
 type CommentMessageChange = Partial<Pick<CommentReply, 'text' | 'editedAt' | 'reactions'>>
 
 /**
- * Forevector: one message of a thread: its first comment, by the thread's own id, or a reply;
+ * One message of a thread: its first comment, by the thread's own id, or a reply;
  * undefined when it is missing or deleted.
  */
 export function findCommentMessage(
@@ -227,7 +227,7 @@ export function findCommentMessage(
   return thread.replies.find((entry) => entry.id === messageId && !entry.deleted)
 }
 
-/** Forevector: the thread with one live message changed; the same thread when there is none. */
+/** The thread with one live message changed; the same thread when there is none. */
 function changeCommentMessage(
   thread: CommentThread,
   messageId: string,
@@ -243,7 +243,7 @@ function changeCommentMessage(
 }
 
 /**
- * Forevector: the message's text as its author rewrote it at `now`. The edit is not marked in what
+ * The message's text as its author rewrote it at `now`. The edit is not marked in what
  * people see; `editedAt` only lets the latest edit win when copies merge.
  */
 export function editMessage(
@@ -255,7 +255,7 @@ export function editMessage(
   return changeCommentMessage(thread, messageId, () => ({ text, editedAt: now }))
 }
 
-/** Forevector: the reactions to show: each emoji someone still reacts with, in the order given. */
+/** The reactions to show: each emoji someone still reacts with, in the order given. */
 export function shownReactions(
   reactions: readonly CommentReaction[] | undefined
 ): CommentReaction[] {
@@ -263,7 +263,7 @@ export function shownReactions(
 }
 
 /**
- * Forevector: a person's new mark on an emoji: `now`, or just after their last one when the clock
+ * A person's new mark on an emoji: `now`, or just after their last one when the clock
  * says otherwise, so the change always wins over what this copy already knew.
  */
 function nextMark(now: string, previous: string | undefined): string {
@@ -289,7 +289,7 @@ function toggled(
 }
 
 /**
- * Forevector: `me` reacts to a message with `emoji`, or takes the reaction back when they already
+ * `me` reacts to a message with `emoji`, or takes the reaction back when they already
  * had it. Each person's last change is timed, and one who took it back stays listed under `at`,
  * so merging copies keeps both additions and removals.
  */

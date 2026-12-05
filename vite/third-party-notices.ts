@@ -7,7 +7,7 @@ import satisfies from 'spdx-satisfies'
 import * as v from 'valibot'
 import type { Plugin, PluginOption } from 'vite'
 
-import { maxOf } from '@open-pencil/std/arrays'
+import { maxOf } from '@onnich/std/arrays'
 
 /**
  * The licenses a bundled npm package may carry. EPL-2.0 and MPL-2.0 are file-level copyleft, met
@@ -43,6 +43,33 @@ export function licenseAllowed({ name, license: spdx }: Pick<Dependency, 'name' 
 
 const NOTICES = 'THIRD-PARTY-NOTICES.md'
 
+/**
+ * Third-party work inside the workspace's own packages, which the npm listing leaves out: the
+ * code first released under the MIT License that parts of the app derive from, Mermaid’s
+ * flowchart grammar, and the licenses of the fonts the app bundles.
+ */
+const OWN_NOTICES: ReadonlyArray<readonly [title: string, file: string]> = [
+  ['Portions of this app (MIT License)', 'LICENSES/MIT.txt'],
+  ['Mermaid flowchart grammar (MIT License)', 'packages/mermaid/src/upstream/MERMAID-LICENSE.txt'],
+  ['Inter (SIL Open Font License 1.1)', 'packages/core/assets/Inter-OFL.txt'],
+  ['Caveat (SIL Open Font License 1.1)', 'packages/core/assets/Caveat-OFL.txt'],
+  [
+    'Noto Sans Symbols and Noto Naskh Arabic (SIL Open Font License 1.1)',
+    'packages/core/assets/NotoSansSymbols-OFL.txt'
+  ],
+  [
+    'Onnich Emoji Metrics, from Noto Color Emoji (SIL Open Font License 1.1)',
+    'packages/core/assets/OnnichEmojiMetrics-OFL.txt'
+  ],
+  ['Geist Mono (SIL Open Font License 1.1)', 'node_modules/@fontsource-variable/geist-mono/LICENSE']
+]
+
+function ownNotices(root: string): string[] {
+  return OWN_NOTICES.map(
+    ([title, file]) => `## ${title}\n\n${readFileSync(join(root, file), 'utf8').trim()}`
+  )
+}
+
 const manifestSchema = v.object({
   name: v.optional(v.string()),
   version: v.optional(v.string()),
@@ -68,8 +95,8 @@ function workspacePackages(root: string): Map<string, string> {
 }
 
 /**
- * The notices of a workspace package built from one of OpenPencil's forks, such as CanvasKit or
- * Taffy: the fork's release, which the package pins in `release.json`, carries the licenses of
+ * The notices of a workspace package that ships a prebuilt third-party build, such as CanvasKit or
+ * Taffy: the release the package pins in `release.json` carries the licenses of
  * what it compiled in. Null for the workspace's own code.
  */
 function forkNotices(directory: string): string | null {
@@ -160,12 +187,12 @@ function serviceWorkerPackages(outDir: string): NoticeEntry[] {
  * bundles, the service worker's Workbox packages included, which the licenses ask a redistributed
  * bundle to carry, and fails the build on a
  * license outside `ALLOWED_LICENSES`. The workspace's own packages are left out, apart from the
- * builds of OpenPencil's forks, which carry their forks' notices.
+ * packages that pin a prebuilt third-party build, which carry that build's notices.
  */
 export function thirdPartyNoticesPlugin(root: string, outDir: string): PluginOption[] {
   const own = workspacePackages(root)
   const serviceWorker: Plugin = {
-    name: 'open-pencil-service-worker-notices',
+    name: 'onnich-service-worker-notices',
     apply: 'build',
     closeBundle: {
       order: 'post',
@@ -198,12 +225,13 @@ export function thirdPartyNoticesPlugin(root: string, outDir: string): PluginOpt
               .flatMap((dependency) => {
                 const directory = own.get(dependency.name ?? '')
                 if (directory === undefined) return [dependency]
-                // A fork's build is third-party code, under its own license and its notices.
+                // A prebuilt build is third-party code, under its own license and its notices.
                 const noticeText = forkNotices(directory)
                 return noticeText === null ? [] : [{ ...dependency, noticeText }]
               })
               .toSorted((a, b) => `${a.name}@${a.version}`.localeCompare(`${b.name}@${b.version}`))
-              .map(section)
+              .map(section),
+            ...ownNotices(root)
           ].join('\n\n')
       }
     }

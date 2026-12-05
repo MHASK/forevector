@@ -1,5 +1,5 @@
 /**
- * Forevector: reviews, comment threads pinned to the frames they cover, with reviewers who approve
+ * Reviews, comment threads pinned to the frames they cover, with reviewers who approve
  * or ask for changes (user, 2026-12-04: "Reviews"). The thread's `review` part says what is
  * reviewed and by whom; each decision and each reopening is a reply carrying a `review` event, so
  * decisions made at once on two devices all stay when the copies merge (`merge.ts` keeps replies

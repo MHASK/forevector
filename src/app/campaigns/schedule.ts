@@ -2,13 +2,8 @@ import { compact, maxBy } from 'es-toolkit'
 import { satisfies } from 'semver'
 import { withQuery } from 'ufo'
 
-import type {
-  Build,
-  Campaign,
-  CampaignContent,
-  CampaignPlacement
-} from '@open-pencil/feedback/contract'
-import { DAY_MS } from '@open-pencil/std/timing'
+import type { Build, Campaign, CampaignContent, CampaignPlacement } from '@onnich/feedback/contract'
+import { DAY_MS } from '@onnich/std/timing'
 
 import type { CampaignRecordPreferences } from '@/app/settings/preferences/store'
 

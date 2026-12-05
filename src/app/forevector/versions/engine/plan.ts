@@ -1,9 +1,9 @@
 /**
- * Forevector: the parts of a merge plan: what a piece needs merged with it, how a resolution
+ * The parts of a merge plan: what a piece needs merged with it, how a resolution
  * trims it, and the order steps are written in.
  */
-import type { SharedStyleKind, Variable } from '@open-pencil/scene-graph'
-import { SHARED_STYLE_FIELDS, sharedStyleRefKey } from '@open-pencil/scene-graph/shared-styles'
+import type { SharedStyleKind, Variable } from '@onnich/scene-graph'
+import { SHARED_STYLE_FIELDS, sharedStyleRefKey } from '@onnich/scene-graph/shared-styles'
 
 import { entryOf, isEncodedObject } from './codec'
 import { keepMembers } from './diff/linked'

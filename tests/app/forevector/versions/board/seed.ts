@@ -2,8 +2,8 @@
  * Board tests' work: a memory work store on a clock, and tasks made the way the app makes them,
  * through the store's own writes (a task, its branch, edits, review rounds and verdicts).
  */
-import { MINUTE_MS } from '@open-pencil/std/timing'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { MINUTE_MS } from '@onnich/std/timing'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import type { Branch } from '@/app/forevector/versions/types'
 import { createMemoryWorkStore, DEVICE_SPACE_INFO } from '@/app/forevector/work/memory'

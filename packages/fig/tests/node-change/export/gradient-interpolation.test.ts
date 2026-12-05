@@ -2,14 +2,11 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 
 import { nodeChangeToProps, sceneNodeToKiwi } from '#fig/node-change/index'
 
-import { getCompiledSchema, initCodec, type NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type Fill, type GradientInterpolation } from '@open-pencil/scene-graph'
-import { densifyGradientStops } from '@open-pencil/scene-graph/paints'
-import {
-  OPEN_PENCIL_PLUGIN_DATA,
-  OPEN_PENCIL_PLUGIN_ID
-} from '@open-pencil/scene-graph/plugin-data'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { getCompiledSchema, initCodec, type NodeChange } from '@onnich/kiwi/fig/codec'
+import { SceneGraph, type Fill, type GradientInterpolation } from '@onnich/scene-graph'
+import { densifyGradientStops } from '@onnich/scene-graph/paints'
+import { ONNICH_PLUGIN_DATA, ONNICH_PLUGIN_ID } from '@onnich/scene-graph/plugin-data'
+import { expectDefined } from '@onnich/test-support/assert'
 
 const red = { r: 1, g: 0, b: 0, a: 1 }
 const blue = { r: 0, g: 0, b: 1, a: 1 }
@@ -51,8 +48,8 @@ function record(fills: Fill[], strokes: Fill[] = []): NodeChange {
 const note = (change: NodeChange) =>
   change.pluginData?.find(
     (entry) =>
-      entry.pluginID === OPEN_PENCIL_PLUGIN_ID &&
-      entry.key === OPEN_PENCIL_PLUGIN_DATA.gradientInterpolation.key
+      entry.pluginID === ONNICH_PLUGIN_ID &&
+      entry.key === ONNICH_PLUGIN_DATA.gradientInterpolation.key
   )
 
 describe('a gradient blending in OKLab or OKLCH in a .fig file', () => {

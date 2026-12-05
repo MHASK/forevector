@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test'
 
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type VectorNetwork } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph, type VectorNetwork } from '@onnich/scene-graph'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import { exportFigFile, parseFigFile } from '#core/io/formats/fig'
 import { exportPDFDocument } from '#core/io/formats/pdf'

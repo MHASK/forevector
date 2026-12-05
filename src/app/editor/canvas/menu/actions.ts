@@ -1,7 +1,7 @@
 import type { Ref } from 'vue'
 
-import { nodeToXPath } from '@open-pencil/core/xpath'
-import { collapseAllLayers } from '@open-pencil/vue/editor/events'
+import { nodeToXPath } from '@onnich/core/xpath'
+import { collapseAllLayers } from '@onnich/vue/editor/events'
 
 import { useComments } from '@/app/comments/use'
 import { getActiveEditorStore, type EditorStore } from '@/app/editor/active-store'
@@ -115,7 +115,7 @@ export function createCanvasMenuActions(store: EditorStore, selectedIds: Ref<Set
     copyNodeId,
     copyXPath,
     copyAsPNG,
-    // Forevector: Copy link to the selected layer.
+    // Copy link to the selected layer.
     copyLink: () => copyLayerLink(store),
     canVectorizeImage: () => {
       void selectedIds.value
@@ -125,7 +125,7 @@ export function createCanvasMenuActions(store: EditorStore, selectedIds: Ref<Set
       const nodeId = ids()[0]
       if (nodeId) await vectorizeImageNode(store, nodeId)
     },
-    // Forevector: Remove background and Generate image (forevector/images).
+    // Remove background and Generate image (forevector/images).
     canRemoveBackground: () => {
       void selectedIds.value
       return canRemoveImageBackground(store)
@@ -139,7 +139,7 @@ export function createCanvasMenuActions(store: EditorStore, selectedIds: Ref<Set
       return canGenerateImage(store)
     },
     generateImage: () => openImageGeneration(store),
-    // Forevector: Paste over selection, Rename, Adjust text, Collapse all and Cursor chat
+    // Paste over selection, Rename, Adjust text, Collapse all and Cursor chat
     // (forevector/editing/canvas-menu).
     pasteOver: () => pasteClipboardOver(store),
     rename: () => requestRenameSelection(store),

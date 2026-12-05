@@ -27,9 +27,7 @@ export const StateMatrix: Story = {
       'data-transparent'
     )
     const background = (name: string) =>
-      canvas
-        .getByRole('img', { name })
-        .style.getPropertyValue('--open-pencil-fill-swatch-background')
+      canvas.getByRole('img', { name }).style.getPropertyValue('--onnich-fill-swatch-background')
     await expect(canvas.getByRole('img', { name: 'Bound token fill' })).toHaveAttribute(
       'data-bound'
     )

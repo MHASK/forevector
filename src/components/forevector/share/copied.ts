@@ -5,7 +5,7 @@ import { computed, onMounted, onUnmounted, ref, shallowRef } from 'vue'
 const NOTICE_MS = 2500
 
 /**
- * Forevector: Share's copied notice, shown when Share copies a link or an embed code: the link
+ * Share's copied notice, shown when Share copies a link or an embed code: the link
  * copied by default, or the message given. A second copy while it shows keeps it up for the full
  * time again. Every Share that copies mounts a notice; the first one mounted draws it.
  */

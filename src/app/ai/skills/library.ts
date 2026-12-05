@@ -1,7 +1,7 @@
 import { dirname, homeDir } from '@tauri-apps/api/path'
 import { computed, shallowRef } from 'vue'
 
-import { IS_TAURI } from '@open-pencil/core/constants'
+import { IS_TAURI } from '@onnich/core/constants'
 
 import { getActiveEditorStoreOrNull } from '@/app/editor/active-store'
 
@@ -72,7 +72,7 @@ let requests = 0
 /**
  * Reads uploaded skills and the skill folders again. A repeated name resolves to the first:
  * uploads, then the document's folders, nearest first, then the user's own, as project skills
- * win over personal ones in Claude Code and pi. Forevector: the project's team skills come after
+ * win over personal ones in Claude Code and pi. The project's team skills come after
  * uploads, and the app's own design skills last.
  */
 export function refreshSkills(): Promise<void> {
@@ -94,7 +94,7 @@ export function refreshSkills(): Promise<void> {
   return reading
 }
 
-/** Forevector: the open document's team skills, read lazily so the library stays light. */
+/** The open document's team skills, read lazily so the library stays light. */
 async function readTeam(): Promise<SkillScan> {
   const { readTeamSkills } = await import('@/app/forevector/skills/team')
   return readTeamSkills(() => void refreshSkills())
@@ -152,7 +152,7 @@ export async function removeUploadedSkill(name: string): Promise<void> {
   // Gone at once, even if the read that follows fails and keeps the rest of the last one.
   const { skills, problems } = foundSkills.value
   const removed = (entry: { source: string; location: string }) =>
-    entry.source === 'openpencil' && entry.location === name
+    entry.source === 'uploaded' && entry.location === name
   foundSkills.value = {
     skills: skills.filter((skill) => !removed(skill)),
     problems: problems.filter((problem) => !removed(problem))

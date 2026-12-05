@@ -1,8 +1,8 @@
 import { ref, watch, type Ref } from 'vue'
 
-import { libraryAssetKeyForComponent } from '@open-pencil/core/library'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { errorMessage } from '@open-pencil/std/errors'
+import { libraryAssetKeyForComponent } from '@onnich/core/library'
+import type { SceneNode } from '@onnich/scene-graph'
+import { errorMessage } from '@onnich/std/errors'
 
 import type { EditorStore } from '@/app/editor/session'
 import { notificationMessages } from '@/app/i18n/notifications'

@@ -1,4 +1,4 @@
-import type { CloudAPIClient } from '@open-pencil/cloud/client'
+import type { CloudAPIClient } from '@onnich/cloud/client'
 
 import type { RoomPassSource } from '@/app/forevector/roles/access'
 
@@ -6,7 +6,7 @@ import { findCloudServer } from '../servers/store'
 import { cloudAPIClient, cloudConnection } from '../sessions/connection'
 
 /*
- * Forevector: passes to one of a project's peer-to-peer rooms, from the project's team server,
+ * Passes to one of a project's peer-to-peer rooms, from the project's team server,
  * signed with the person's role over the project's files as the server knows it now. A server out
  * of reach, or one that no longer lets the person into the project, gives none.
  */

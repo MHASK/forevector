@@ -3,7 +3,7 @@ import dns from 'node:dns/promises'
 
 import { fetchClientMetadataOnCloudflare } from '#cloud/runtime/cloudflare/client-metadata'
 
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { asDouble } from '@onnich/test-support/doubles'
 
 const realFetch = globalThis.fetch
 const document = 'https://agent.example.com/client.json'

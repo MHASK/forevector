@@ -1,9 +1,9 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 import { CHECKERBOARD_BACKGROUND } from '@/theme/paint/checkerboard'
 
 /**
- * Forevector: the measured colour picker, 530 x 292 on the panel grey with radius 6.
+ * The measured colour picker, 530 x 292 on the panel grey with radius 6.
  *
  * - A 24px tab strip on the root grey with a separator line under it; the active tab is the panel
  *   grey, joined to the body by 1px separator sides and top. Its end holds 24px ghost buttons.

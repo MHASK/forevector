@@ -12,10 +12,7 @@ describe('Storybook export manifest paths', () => {
       'Button.design/Default.png',
       'tomadora/kit-design/fonts.css',
       'tomadora/kit-design/tokens.css',
-      'tomadora/kit-design/fonts/inter-400-normal.woff2',
-      // Written before the rename, so a re-export can remove them.
-      'openpencil/kit-design/fonts.css',
-      'openpencil/kit-design/fonts/inter-400-normal.woff2'
+      'tomadora/kit-design/fonts/inter-400-normal.woff2'
     ])
       expect(isGeneratedPath(path)).toBe(true)
   })
@@ -27,7 +24,6 @@ describe('Storybook export manifest paths', () => {
       'src/../../Button.tsx',
       'components/Button.vue',
       'tomadora/kit/notes.txt',
-      'openpencil/kit/notes.txt',
       'elsewhere/kit/fonts.css',
       'Button.design/../../x.png'
     ])

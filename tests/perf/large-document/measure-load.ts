@@ -7,9 +7,9 @@
  *   bun --cpu-prof tests/perf/large-document/measure-load.ts large-document.fig --runs 1
  */
 
-import { createEditor } from '@open-pencil/core'
-import { parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { computeAllLayouts } from '@open-pencil/core/layout'
+import { createEditor } from '@onnich/core'
+import { parseFigFile } from '@onnich/core/io/formats/fig'
+import { computeAllLayouts } from '@onnich/core/layout'
 
 import { printJSON, readArgs, readBytes } from './args'
 

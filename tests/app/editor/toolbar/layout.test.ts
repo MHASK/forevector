@@ -5,8 +5,8 @@ import {
   NO_HOST_RESTRICTIONS,
   resolveEditorProfile,
   TOOL_SHORTCUTS
-} from '@open-pencil/core'
-import type { DocumentKind } from '@open-pencil/scene-graph'
+} from '@onnich/core'
+import type { DocumentKind } from '@onnich/scene-graph'
 
 import {
   combineToolbarEntry,
@@ -46,7 +46,7 @@ describe('normalizeToolbarLayout', () => {
   test('drops unknown entries, repeats and empty groups', () => {
     const groups = [['SELECT', 'LASSO', 'SELECT'], [], ['FRAME', 'SECTION', 'FRAME']]
     const result = normalizeToolbarLayout(groups, ['HAND', 'HAND', 'GHOST'])
-    // Forevector: Figma UI3's Move flyout holds Hand, and its Frame flyout Slice.
+    // Figma UI3's Move flyout holds Hand, and its Frame flyout Slice.
     expect(result.groups.slice(0, 2)).toEqual([
       ['SELECT', 'HAND', 'SCALE'],
       ['FRAME', 'SECTION', 'SLICE']
@@ -61,7 +61,7 @@ describe('normalizeToolbarLayout', () => {
 
   test('keeps commands out of flyouts', () => {
     const result = layout([['SELECT', 'insert-icon', 'HAND'], ['COMMENT']])
-    // Forevector: the toolbelt's hidden board tools come after Comment.
+    // The toolbelt's hidden board tools come after Comment.
     expect(result.groups.slice(-6)).toEqual([
       ['insert-icon'],
       ['HAND'],
@@ -110,7 +110,7 @@ describe('tools hidden by default', () => {
 describe('toolbarItems', () => {
   test('makes a button of a single shown tool and a flyout keyed by the first shown member', () => {
     const items = toolbarItems(
-      // Forevector: Slice is in the Frame flyout too.
+      // Slice is in the Frame flyout too.
       layout(DEFAULT_TOOLBAR_LAYOUT.groups, ['SECTION', 'SLICE', 'RECTANGLE']),
       LABELS,
       SHORTCUTS
@@ -293,7 +293,7 @@ describe('toolbarLayoutFor', () => {
     expect(keys([['SELECT', 'HAND'], ['FRAME'], ['insert-icon']])).toEqual([
       ['SELECT', 'SELECT', 'HAND']
     ])
-    // Forevector: Hand stays in the Move flyout.
+    // Hand stays in the Move flyout.
     expect(keys(DEFAULT_TOOLBAR_LAYOUT.groups)).toEqual([['SELECT', 'SELECT', 'HAND']])
   })
 

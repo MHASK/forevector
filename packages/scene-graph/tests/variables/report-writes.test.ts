@@ -1,11 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import {
-  bindingOverrideField,
-  hasInstanceOverride
-} from '@open-pencil/scene-graph/instances/overrides'
-import { bindVariable, unbindVariable } from '@open-pencil/scene-graph/variables'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import { bindingOverrideField, hasInstanceOverride } from '@onnich/scene-graph/instances/overrides'
+import { bindVariable, unbindVariable } from '@onnich/scene-graph/variables'
 
 import { observeWrites } from '../helpers/observe'
 

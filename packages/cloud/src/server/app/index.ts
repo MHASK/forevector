@@ -4,7 +4,6 @@ import {
   CLOUD_DISCOVERY_PATH,
   CLOUD_PROTOCOL_VERSION,
   CLOUD_SERVICES_JWKS_PATH,
-  LEGACY_CLOUD_DISCOVERY_PATH,
   PEER_TO_PEER_PATH
 } from '#cloud/contract'
 import type { CloudAPIEnvironment } from '#cloud/server/api'
@@ -77,10 +76,8 @@ export function createCloudApp(services: CloudServices) {
     .onError(cloudErrorHandler(services.reportError))
     .use('*', cloudRequestId(services.forwardedRequestId))
     // Discovery is public, so any editor's page may read it without credentials: an editor on
-    // another address learns whether the server lists it before it signs in. Forevector: also at
-    // upstream's address, where desktop apps from before the rename ask.
+    // another address learns whether the server lists it before it signs in.
     .use(CLOUD_DISCOVERY_PATH, cloudCORS)
-    .use(LEGACY_CLOUD_DISCOVERY_PATH, cloudCORS)
     .use('/api/*', cloudCORS)
     .use('/api/*', requireMinimumEditor(config.minimumEditorVersion))
     .use('/api/*', limitBody)
@@ -120,7 +117,6 @@ export function createCloudApp(services: CloudServices) {
       }
     })
     .get(CLOUD_DISCOVERY_PATH, (context) => context.json(discovery))
-    .get(LEGACY_CLOUD_DISCOVERY_PATH, (context) => context.json(discovery))
     .get(CLOUD_SERVICES_JWKS_PATH, async (context) =>
       app.servicesTokens ? context.json(app.servicesTokens.jwks()) : context.notFound()
     )
@@ -142,7 +138,7 @@ export function createCloudApp(services: CloudServices) {
     .use('/api/documents/:documentId', checks.allowLeavingRead)
     .use('/api/documents/:documentId/summary', checks.allowLeavingRead)
     .use('/api/*', checks.requireActiveActor)
-    // Forevector: ICE servers and signalling for peer-to-peer rooms, for signed-in sessions.
+    // ICE servers and signalling for peer-to-peer rooms, for signed-in sessions.
     .use(PEER_TO_PEER_PATH, limiters.peerToPeerLimiter)
     .route('/', createPeerToPeerRoutes(config))
     .route(ADMIN_API_PATH, routers.admin)

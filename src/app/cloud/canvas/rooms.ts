@@ -1,11 +1,11 @@
 /**
- * Forevector: the live room of a canvas project stored on a team server. Its ID comes from the
+ * The live room of a canvas project stored on a team server. Its ID comes from the
  * server's collaboration ticket, as a stored design's does (`cloud:<document>:<epoch>`), so
  * everyone who opens the same stored canvas meets in the same room, and a restored version moves
  * the room on. The ticket also says what this person may do there.
  */
-import { cloudTicketRelayJoin } from '@open-pencil/cloud/client'
-import type { JoinCollabRoom } from '@open-pencil/collab'
+import { cloudTicketRelayJoin } from '@onnich/cloud/client'
+import type { JoinCollabRoom } from '@onnich/collab'
 
 import type { RoomIdentity } from '@/app/collab/session'
 import { joinCollabRoom } from '@/app/collab/transport'

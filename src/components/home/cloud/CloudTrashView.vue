@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { tv } from 'tailwind-variants'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { DOCUMENT_KIND_ICONS } from '@/components/document/kinds'
 import { fileBrowser } from '@/components/forevector/home/ui'
@@ -39,7 +39,7 @@ const ui = trash()
 const t = useMessages('cloud/editor')
 const common = useMessages('common')
 const files = useMessages('files')
-// Forevector: the file browser's header names the page; this row says what Trash keeps.
+// The file browser's header names the page; this row says what Trash keeps.
 const fileBrowserUI = fileBrowser()
 </script>
 

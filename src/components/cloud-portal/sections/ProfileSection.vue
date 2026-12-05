@@ -4,8 +4,8 @@ import * as v from 'valibot'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
-import { CloudPortalAPIError } from '@open-pencil/cloud/client'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { CloudPortalAPIError } from '@onnich/cloud/client'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { usePortal } from '@/app/cloud-portal/context'
 import { usePortalAccountDeletion } from '@/app/cloud-portal/deletion'

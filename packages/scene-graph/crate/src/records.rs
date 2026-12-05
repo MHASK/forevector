@@ -2,8 +2,8 @@
 //! them: ids, a variable value's data type, the effects the scene graph models, and the modes a
 //! record sets.
 
-use open_pencil_fig::index::guid_string;
-use open_pencil_fig::model::{
+use onnich_fig::index::guid_string;
+use onnich_fig::model::{
     EffectType, GUID, NodeChange, VariableData, VariableDataType, VariableResolvedDataType,
 };
 use serde::Serialize;

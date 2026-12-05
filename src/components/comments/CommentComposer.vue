@@ -3,8 +3,8 @@ import { useTextareaAutosize } from '@vueuse/core'
 import { tv } from 'tailwind-variants'
 import { computed, inject, nextTick, onBeforeUnmount, useTemplateRef } from 'vue'
 
-import { MAX_COMMENT_IMAGES } from '@open-pencil/scene-graph/comments'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { MAX_COMMENT_IMAGES } from '@onnich/scene-graph/comments'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   commentFormatForKey,
@@ -26,7 +26,7 @@ import { useCommentImages } from './useCommentImages'
  * item, which the sent text keeps; Figma's shortcuts format the selection as Markdown
  * (`format.ts`). Escape asks the card to close, which first asks before unsent text is lost.
  */
-// Forevector: the measured reference's composer (plans/figma-comments-spec.md §1.5, §2.1): your
+// The measured reference's composer (plans/figma-comments-spec.md §1.5, §2.1): your
 // face beside a plain field on the control fill, Send under it, Attach image before Send, and no
 // `@` menu. While it holds text, closing the card asks "Discard changes?" (forevector/comments).
 const { label, attachable = false } = defineProps<{
@@ -129,7 +129,7 @@ defineExpose({ focus })
   >
     <CommentFace :name="writer.name" :color="writer.color" :class="ui.composerFace()" />
     <div :class="ui.composerColumn()">
-      <!-- Forevector: with attachable, pictures picked, pasted or dropped go with the text. -->
+      <!-- With attachable, pictures picked, pasted or dropped go with the text. -->
       <div v-if="held.length > 0" :class="ui.images()">
         <div v-for="image in held" :key="image.id" :class="ui.image()">
           <img :src="image.previewURL" :alt="image.name" :class="ui.imagePicture()" />

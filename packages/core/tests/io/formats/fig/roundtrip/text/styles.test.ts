@@ -1,11 +1,11 @@
 import { beforeAll, expect, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { fontManager } from '@open-pencil/core/text'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { pixelLength } from '@open-pencil/scene-graph/text'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { fontManager } from '@onnich/core/text'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph } from '@onnich/scene-graph'
+import { pixelLength } from '@onnich/scene-graph/text'
+import { expectDefined } from '@onnich/test-support/assert'
 
 beforeAll(async () => {
   await initCodec()

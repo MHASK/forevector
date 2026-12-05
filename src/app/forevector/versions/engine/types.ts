@@ -1,5 +1,5 @@
 /**
- * Forevector: the versions engine's public types (plans: `versions-build.md` § E, `diff.md` § The
+ * The versions engine's public types (plans: `versions-build.md` § E, `diff.md` § The
  * engine). The engine is pure TypeScript over `SceneGraph`: no Vue, no app services.
  *
  * - A `DocSnapshot` is a whole document as plain JSON: every layer's own fields and place in the
@@ -21,8 +21,8 @@ import type {
   SharedStyleType,
   Variable,
   VariableCollection
-} from '@open-pencil/scene-graph'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph'
+import type { Rect } from '@onnich/scene-graph/primitives'
 
 /** The version of the snapshot format; a snapshot of another version is read as unknown. */
 export const SNAPSHOT_VERSION = 1

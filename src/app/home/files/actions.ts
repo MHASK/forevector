@@ -1,5 +1,5 @@
 /**
- * Forevector: what a row of Home's list and Board does, by where its file came from: open it, take
+ * What a row of Home's list and Board does, by where its file came from: open it, take
  * it off this device's recents, say what Delete would remove, or file it under another project.
  */
 import { homeCloudLocation, moveHomeCloudFile, openHomeCloudFile } from '@/app/cloud/integration'

@@ -376,7 +376,7 @@ export function colorChannels(value: string): RGBA | null {
   const text = value.trim().toLowerCase()
   const hex = /^#([\da-f]{3,8})$/.exec(text)?.[1]
   if (hex && [3, 4, 6, 8].includes(hex.length)) {
-    const full = hex.length <= 4 ? [...hex].map((c) => c + c).join('') : hex
+    const full = hex.length <= 4 ? hex.replaceAll(/./g, '$&$&') : hex
     const channel = (index: number) => Number.parseInt(full.slice(index, index + 2), 16)
     return [channel(0), channel(2), channel(4), full.length === 8 ? channel(6) / 255 : 1]
   }

@@ -1,5 +1,5 @@
-import type { VectorNetwork } from '@open-pencil/scene-graph'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import type { VectorNetwork } from '@onnich/scene-graph'
+import type { Rect } from '@onnich/scene-graph/primitives'
 
 import type { NodeEditOverlayState } from '#core/canvas/overlays/node-edit'
 import type { UpdateNodeWithUndo } from '#core/editor/shapes/pen/draw'

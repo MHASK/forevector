@@ -1,5 +1,5 @@
 /**
- * Forevector: Aura's AsciiSpinner, from `.ui-activity-loader` (visual-refinements.css:38-71): six
+ * Aura's AsciiSpinner, from `.ui-activity-loader` (visual-refinements.css:38-71): six
  * 2px dots, three rows of two, each pulsing over 1.2s (`fv-activity-pulse`, theme/figma-ui3.css)
  * a sixth of the beat after the one before. With motion reduced they hold still at 75%.
  */

@@ -1,4 +1,4 @@
-import type { ACPAgentDef } from '@open-pencil/core/constants'
+import type { ACPAgentDef } from '@onnich/core/constants'
 
 import { agentSetupView, type AgentSetupState, type PiSetupState } from './view'
 
@@ -32,9 +32,8 @@ export function codingAgentDetection(agent: ACPAgentDef, setup: AgentSetupState)
   return detected?.cliPath ? { state: 'found' } : { state: 'not-found' }
 }
 
+/** Pi, found only where this build ships the harness companion that runs it. */
 export function piDetection(setup: PiSetupState): AgentDetection {
   if (!setup.checked) return { state: 'checking' }
-  // Pi signs in to providers, not one account, so there is no account to name.
-  if (setup.signedIn) return { state: 'signed-in', account: null }
   return setup.companion ? { state: 'found' } : { state: 'not-found' }
 }

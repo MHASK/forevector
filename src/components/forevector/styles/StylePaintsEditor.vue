@@ -5,9 +5,9 @@
  */
 import { tv } from 'tailwind-variants'
 
-import { DEFAULT_SHAPE_FILL } from '@open-pencil/core/constants'
-import type { Fill } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { DEFAULT_SHAPE_FILL } from '@onnich/core/constants'
+import type { Fill } from '@onnich/scene-graph'
+import { useMessages } from '@onnich/vue/i18n'
 
 import FillPicker from '@/components/fill-picker/FillPicker.vue'
 import PaintField from '@/components/inputs/PaintField.vue'

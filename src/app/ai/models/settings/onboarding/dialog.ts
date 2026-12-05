@@ -7,7 +7,7 @@ import { appPreferences, updateAISetupState } from '@/app/settings/preferences/s
 
 import { isUnconfiguredModelSettings } from './apply'
 
-/** `welcome` introduces OpenPencil first; `guided` starts at the setup questions. */
+/** `welcome` introduces Onnich first; `guided` starts at the setup questions. */
 export type AISetupEntry = 'welcome' | 'guided'
 
 export const aiSetupDialogOpen = ref(false)
@@ -18,7 +18,7 @@ export const aiSetupOffersTour = ref(true)
 export function openAISetup(entry: AISetupEntry = 'guided', offersTour = true): void {
   aiSetupEntry.value = entry
   aiSetupOffersTour.value = offersTour
-  // Forevector: no setup modal over the file; every "set up AI" opens Settings > AI instead.
+  // No setup modal over the file; every "set up AI" opens Settings > AI instead.
   openSettingsDialog('ai')
 }
 

@@ -1,9 +1,10 @@
-import type {
-  WorkspaceAuditAction,
-  WorkspaceAuditEvent,
-  WorkspaceAuditQuery,
-  WorkspaceAuditPage,
-  WorkspaceAuditTargetKind
+import {
+  ROOM_PROTOCOL_2_AUDIT_ACTIONS,
+  type WorkspaceAuditAction,
+  type WorkspaceAuditEvent,
+  type WorkspaceAuditQuery,
+  type WorkspaceAuditPage,
+  type WorkspaceAuditTargetKind
 } from '#cloud/contract'
 import { userIdText } from '#cloud/server/db'
 import type { AccessDatabase } from '#cloud/server/teams/access'
@@ -27,7 +28,7 @@ function state(value: Record<string, unknown> | null | undefined): string | null
 }
 
 /**
- * Forevector: writes one change to a workspace's audit log. Pass the change's own transaction, so
+ * Writes one change to a workspace's audit log. Pass the change's own transaction, so
  * the record stands or falls with it. Times are whole milliseconds, as pages of the log name them.
  */
 export async function recordWorkspaceEvent(
@@ -81,7 +82,8 @@ function dateString(value: Date | string): string {
 export async function readWorkspaceAudit(
   database: AccessDatabase,
   workspaceId: string,
-  query: WorkspaceAuditQuery
+  query: WorkspaceAuditQuery,
+  roomProtocol = 1
 ): Promise<WorkspaceAuditPage> {
   const limit = query.limit ?? DEFAULT_AUDIT_PAGE
   let select = database
@@ -101,6 +103,12 @@ export async function readWorkspaceAudit(
     ])
     .where('workspaceAuditEvent.workspaceId', '=', workspaceId)
   if (query.action) select = select.where('workspaceAuditEvent.action', '=', query.action)
+  // Editors before room protocol 2 refuse a page naming an action they don't know.
+  if (roomProtocol < 2) {
+    select = select.where('workspaceAuditEvent.action', 'not in', [
+      ...ROOM_PROTOCOL_2_AUDIT_ACTIONS
+    ])
+  }
   if (query.actorId) select = select.where('workspaceAuditEvent.actorId', '=', query.actorId)
   if (query.targetKind) {
     select = select.where('workspaceAuditEvent.targetKind', '=', query.targetKind)

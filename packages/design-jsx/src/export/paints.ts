@@ -1,19 +1,11 @@
-import type { Effect, Fill, GradientTransform, SceneNode, Stroke } from '@open-pencil/scene-graph'
-import { UNSET_GLASS, UNSET_NOISE, UNSET_TEXTURE } from '@open-pencil/scene-graph/constants'
-import {
-  gradientTransformRows,
-  isIdentityGradientTransform
-} from '@open-pencil/scene-graph/gradient'
-import {
-  MESH_SIDES,
-  meshOfPaint,
-  uniformMesh,
-  type MeshGradient
-} from '@open-pencil/scene-graph/mesh'
-import { isFigmaShaderPaint } from '@open-pencil/scene-graph/paints'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { shaderOfPaint } from '@open-pencil/scene-graph/shaders'
-import { appendAll } from '@open-pencil/std/arrays'
+import type { Effect, Fill, GradientTransform, SceneNode, Stroke } from '@onnich/scene-graph'
+import { UNSET_GLASS, UNSET_NOISE, UNSET_TEXTURE } from '@onnich/scene-graph/constants'
+import { gradientTransformRows, isIdentityGradientTransform } from '@onnich/scene-graph/gradient'
+import { MESH_SIDES, meshOfPaint, uniformMesh, type MeshGradient } from '@onnich/scene-graph/mesh'
+import { isFigmaShaderPaint } from '@onnich/scene-graph/paints'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import { shaderOfPaint } from '@onnich/scene-graph/shaders'
+import { appendAll } from '@onnich/std/arrays'
 
 import { STROKE_ALIGN, STROKE_CAP, STROKE_JOIN } from '../enums'
 import type { MeshInput, MeshVector } from '../helpers/paints'
@@ -129,7 +121,7 @@ function fillValue(fill: Fill, node: SceneNode): JSXValue {
         opacity: fill.opacity === 1 ? undefined : fill.opacity,
         visible,
         blendMode: blendMode(fill.blendMode),
-        // Forevector: the blend space, left out for the plain sRGB blend.
+        // The blend space, left out for the plain sRGB blend.
         interpolation:
           fill.gradientInterpolation === 'SRGB' ? undefined : fill.gradientInterpolation,
         transform: isIdentity(fill.gradientTransform)
@@ -274,7 +266,7 @@ const EFFECT_HELPERS: Record<Effect['type'], string> = {
   GLASS: 'glass',
   NOISE: 'noise',
   TEXTURE: 'texture',
-  // Forevector: a shader effect, by its kind and settings.
+  // A shader effect, by its kind and settings.
   SHADER: 'shaderEffect'
 }
 
@@ -333,7 +325,7 @@ function effectValue(effect: Effect): HelperCall {
       })
     )
   }
-  // Forevector: a shader effect writes its kind, then its settings as its kind names them.
+  // A shader effect writes its kind, then its settings as its kind names them.
   if (effect.type === 'SHADER' && effect.shader) {
     const values = Object.fromEntries(
       Object.entries(effect.shader.values).map(([key, value]) => [

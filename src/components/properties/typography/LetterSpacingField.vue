@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { SceneNode, TextLength } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { SceneNode, TextLength } from '@onnich/scene-graph'
+import { useMessages } from '@onnich/vue/i18n'
 
 import VariableNumberField from '@/components/properties/VariableNumberField.vue'
 

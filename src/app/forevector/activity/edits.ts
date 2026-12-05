@@ -1,9 +1,9 @@
 import { shallowRef, type ShallowRef } from 'vue'
 import type * as Y from 'yjs'
 
-import { REMOTE_ORIGIN, ROOM_UPLOAD_ORIGIN } from '@open-pencil/collab'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import { overlayLayerOf, overlayMaps, REMOTE_ORIGIN, ROOM_UPLOAD_ORIGIN } from '@onnich/collab'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import { agentLogo } from '@/app/forevector/ai/agent-logo'
@@ -14,7 +14,7 @@ import { parsePeer } from '@/app/presence/schema'
 import type { AgentPresence } from '@/app/presence/types'
 
 /*
- * Forevector: who edited which frame of a room's document, as the room's edits arrive. Each edit
+ * Who edited which frame of a room's document, as the room's edits arrive. Each edit
  * to the room's layers names the clients whose changes it carries; the room's presence names the
  * people behind those clients, and an agent of theirs writing names itself instead; a deletion,
  * which names no writer, goes to whoever sent it. Only edits made now count: the room's document
@@ -42,7 +42,7 @@ function agentAuthor(agent: AgentPresence, name: string, color: Color, local: bo
   return { key: `agent:${agent.id}`, name, color, agent: true, local, ...(logo ? { logo } : {}) }
 }
 
-/** Forevector: some of a transaction's layers, and who changed them. */
+/** Some of a transaction's layers, and who changed them. */
 interface AuthoredEdit {
   readonly author: EditAuthor
   readonly ids: ReadonlySet<string>
@@ -176,12 +176,14 @@ export function recordEdits(
 }
 
 /** The layers a transaction on the room's layer map changed, by ID. */
-function changedLayers(events: readonly Y.YEvent<Y.AbstractType<unknown>>[]): Set<string> {
+/** The layers a transaction's changes to a room's layer maps are about. */
+export function changedLayers(events: readonly Y.YEvent<Y.AbstractType<unknown>>[]): Set<string> {
   const ids = new Set<string>()
   for (const event of events) {
     const [first] = event.path
-    if (typeof first === 'string') ids.add(first)
-    else for (const key of event.keys.keys()) ids.add(key)
+    // A protocol 2 room keys its edits by layer and field (`@onnich/collab` overlay).
+    if (typeof first === 'string') ids.add(overlayLayerOf(first))
+    else for (const key of event.keys.keys()) ids.add(overlayLayerOf(key))
   }
   return ids
 }
@@ -223,6 +225,7 @@ export function trackRoomEdits(source: RoomEditSource): () => void {
   const trail = trails.get(store) ?? shallowRef<readonly EditRecord[]>([])
   trails.set(store, trail)
   const ynodes = ydoc.getMap('nodes')
+  const overlay = overlayMaps(ydoc)
   // The parent each layer was deleted from, as the graph says when it deletes one: a deletion
   // reaches the room's document after the layer is gone from the graph.
   const deletedFrom = new Map<string, string>()
@@ -327,6 +330,8 @@ export function trackRoomEdits(source: RoomEditSource): () => void {
   function observe(events: Y.YEvent<Y.AbstractType<unknown>>[], transaction: Y.Transaction) {
     followGraph()
     if (!isLiveEdit(transaction)) return
+    // A save of a protocol 2 room moves its edits into the file, and edits nothing.
+    if ([...transaction.changed.keys()].some((type: unknown) => type === overlay.meta)) return
     const ids = changedLayers(events)
     if (ids.size === 0 || ids.size > MAX_LAYERS) return
     const authors = transaction.local ? localAuthor(ids) : remoteAuthors(transaction, ids)
@@ -340,10 +345,12 @@ export function trackRoomEdits(source: RoomEditSource): () => void {
       if (next !== trail.value) trail.value = next
     })
   }
-  ynodes.observeDeep(observe)
+  // A protocol 2 room's edits and deletions over its file.
+  const layerMaps = [ynodes, overlay.edits, overlay.gone]
+  for (const map of layerMaps) map.observeDeep(observe)
 
   return () => {
-    ynodes.unobserveDeep(observe)
+    for (const map of layerMaps) map.unobserveDeep(observe)
     stopFollowing?.()
   }
 }

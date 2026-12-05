@@ -1,4 +1,4 @@
-// openpencil://open?file=<relative>&node=<name>. The file is resolved against the
+// onnich://open?file=<relative>&node=<name>. The file is resolved against the
 // paths of the open tabs by whole trailing segments, so a one-segment file takes
 // the first open tab whose path ends with it. The segment comparison is the
 // filesystem's, not JavaScript's: the desktop build asks Rust, which folds ASCII
@@ -11,7 +11,7 @@
 // else is ever read from disk.
 import { invoke } from '@tauri-apps/api/core'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@onnich/std/errors'
 
 import { notificationMessages } from '@/app/i18n/notifications'
 import { activateTabForPath, chooseTauriOpenPaths, openFileFromPath } from '@/app/shell/menu/files'

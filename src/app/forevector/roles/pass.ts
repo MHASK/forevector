@@ -1,15 +1,11 @@
 import { base64url, compactVerify, CompactSign, importJWK, jwtVerify } from 'jose'
 import * as v from 'valibot'
 
-import {
-  roomPassClaimsSchema,
-  type RoomKey,
-  type RoomPassClaims
-} from '@open-pencil/cloud/contract'
-import type { PeerRole } from '@open-pencil/collab'
+import { roomPassClaimsSchema, type RoomKey, type RoomPassClaims } from '@onnich/cloud/contract'
+import type { PeerRole } from '@onnich/collab'
 
 /*
- * Forevector: showing a room pass to the peers of a peer-to-peer room. The coordination server
+ * Showing a room pass to the peers of a peer-to-peer room. The coordination server
  * signs each person's role into a pass bound to a key their tab made and never lets out. Meeting
  * a peer, the tab signs a proof naming the pass, the room, itself and that peer, so the proof
  * holds only from this tab to that one: a peer it was shown to cannot show it to anyone else, nor

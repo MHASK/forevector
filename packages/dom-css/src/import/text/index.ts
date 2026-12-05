@@ -9,7 +9,7 @@ import type {
   SceneNode,
   StyleRun,
   TextParagraphStyle
-} from '@open-pencil/scene-graph'
+} from '@onnich/scene-graph'
 import {
   dimension,
   parseCSSColor,
@@ -17,9 +17,9 @@ import {
   parseCSSLetterSpacing,
   parseCSSLineHeight,
   parseCSSNumber
-} from '@open-pencil/scene-graph/css'
-import { appendStyleRun } from '@open-pencil/scene-graph/text'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@onnich/scene-graph/css'
+import { appendStyleRun } from '@onnich/scene-graph/text'
+import { appendAll } from '@onnich/std/arrays'
 
 import { colorToFillFromCSS, mergedStyle, pickStyle } from '../css-values'
 import { elementDisplay } from '../flow'

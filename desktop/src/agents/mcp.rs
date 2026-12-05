@@ -1,44 +1,26 @@
-//! Finding the OpenPencil MCP server that agents connect to.
-
-use super::path::search_dirs;
-
-/// Name of the MCP entry point installed by `@open-pencil/mcp`.
-const MCP_EXECUTABLE: &str = "openpencil-mcp-http";
-/// Bound on the directories reported back to the settings diagnostics.
-const MAX_REPORTED_SEARCH_DIRS: usize = 12;
-
-fn push_unique_dir(dirs: &mut Vec<String>, dir: String) {
-    if !dirs.contains(&dir) {
-        dirs.push(dir);
-    }
-}
+//! Finding the Onnich MCP server that agents connect to: the one a release bundles beside the
+//! app's executable (`host::bundled`), and no other.
 
 #[derive(serde::Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct McpLookup {
     available: bool,
     path: Option<String>,
-    /// Existing directories that were searched, for diagnostics.
+    /// The folder the server was looked for in, beside the app's executable, for diagnostics.
     searched: Vec<String>,
 }
 
 #[tauri::command]
 pub fn mcp_lookup() -> McpLookup {
-    // Forevector: the server a release bundles comes first (`host::bundled`).
-    let resolved = crate::host::bundled::program(crate::host::bundled::MCP_SERVER)
-        .or_else(|| which::which(MCP_EXECUTABLE).ok());
-    let path = resolved.as_ref().map(|p| p.display().to_string());
-    let mut searched: Vec<String> = Vec::new();
-    if let Some(dir) = resolved.as_ref().and_then(|p| p.parent()) {
-        push_unique_dir(&mut searched, dir.display().to_string());
-    }
-    for dir in search_dirs() {
-        push_unique_dir(&mut searched, dir.display().to_string());
-    }
-    searched.truncate(MAX_REPORTED_SEARCH_DIRS);
+    let resolved = crate::host::bundled::program(crate::host::bundled::MCP_SERVER);
+    let searched = std::env::current_exe()
+        .ok()
+        .and_then(|executable| executable.parent().map(|dir| dir.display().to_string()))
+        .into_iter()
+        .collect();
     McpLookup {
         available: resolved.is_some(),
-        path,
+        path: resolved.map(|path| path.display().to_string()),
         searched,
     }
 }

@@ -11,7 +11,7 @@ import type {
   SketchStyle,
   SketchSwatch,
   SketchTextAttributes
-} from '@open-pencil/sketch'
+} from '@onnich/sketch'
 
 /**
  * Builders for the objects a `.sketch` archive holds, typed by Sketch's published file format so a

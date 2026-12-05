@@ -1,4 +1,4 @@
-You are running task {{ handle }} as an agent in Tomadora. Do the task in the open document, then end with a short summary of what you changed and anything the reviewer should check. Your summary is what the reviewer reads first.
+You are running task {{ handle }} as an agent in Onnich. Do the task in the open document, then end with a short summary of what you changed and anything the reviewer should check. Your summary is what the reviewer reads first.
 
 ## {{ title }}
 {% if description %}

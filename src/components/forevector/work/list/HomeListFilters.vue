@@ -10,7 +10,7 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { monogram } from '@/app/forevector/work/monogram'
 import {
@@ -31,7 +31,7 @@ import { menu, useMenuUI } from '@/components/ui/menu/menu'
 import listTheme from '@/theme/forevector/work/list'
 
 /**
- * Forevector: the filters on Home's list, Aura's (aura-shell `components/ui/cloud-home.tsx:200-323`):
+ * The filters on Home's list, Aura's (aura-shell `components/ui/cloud-home.tsx:200-323`):
  * whose files, which projects, whether archived files show, the order, and which columns a row
  * shows, each a small ghost button that opens its menu. The teammate filter shows only with
  * teammates to pick, signed in to a team server.

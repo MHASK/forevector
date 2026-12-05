@@ -1,9 +1,9 @@
 import { sumBy } from 'es-toolkit'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import { clipsChildren } from '@open-pencil/scene-graph/node-defaults'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import Matrix from '@onnich/scene-graph/matrix'
+import { clipsChildren } from '@onnich/scene-graph/node-defaults'
+import type { Rect, Vector } from '@onnich/scene-graph/primitives'
 
 import { groupMarks, marksOverlap } from '#core/canvas/marks/group'
 import {

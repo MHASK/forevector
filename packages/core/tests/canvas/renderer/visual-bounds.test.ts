@@ -1,19 +1,19 @@
 import { describe, expect, test } from 'bun:test'
 
-import { computeContentBounds } from '@open-pencil/core/io/formats/raster'
+import { computeContentBounds } from '@onnich/core/io/formats/raster'
 import {
   SceneGraph,
   type Effect,
   type NodeType,
   type SceneNode,
   type Stroke
-} from '@open-pencil/scene-graph'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import { blurReach, shadowReach } from '@open-pencil/scene-graph/geometry'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@onnich/scene-graph'
+import { getWorldMatrix } from '@onnich/scene-graph/coordinate'
+import { blurReach, shadowReach } from '@onnich/scene-graph/geometry'
+import Matrix from '@onnich/scene-graph/matrix'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import { maxOf, minOf } from '@onnich/std/arrays'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { RenderedBoundsCache } from '#core/canvas/renderer/visual-bounds'
 

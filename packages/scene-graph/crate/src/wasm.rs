@@ -11,7 +11,7 @@
 
 use std::cell::RefCell;
 
-use open_pencil_fig::Document;
+use onnich_fig::Document;
 use serde::Serialize;
 use serde_json::{Value as Json, json};
 
@@ -135,7 +135,7 @@ fn bindings(file: &[u8]) -> Result<Json, String> {
             }
         }
         let record = document.index.pages[page];
-        let id = open_pencil_fig::index::guid_string(document.index.records[record].guid);
+        let id = onnich_fig::index::guid_string(document.index.records[record].guid);
         pages.push(json!({ "id": id, "layers": layers }));
     }
     Ok(json!({ "pages": pages }))

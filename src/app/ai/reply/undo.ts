@@ -17,7 +17,7 @@ interface UndoRecordOptions {
   chat: Ref<ChatInstance | null>
   flush?: () => Promise<void>
   getEditor: () => EditorStore
-  /** Forevector: the chat's lane in its document (`reply/run.ts`). */
+  /** The chat's lane in its document (`reply/run.ts`). */
   lane?: string
 }
 

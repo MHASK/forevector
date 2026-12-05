@@ -1,4 +1,4 @@
-import type { CanvasKit } from '@open-pencil/canvaskit'
+import type { CanvasKit } from '@onnich/canvaskit'
 
 import { SkiaRenderer } from './skia'
 

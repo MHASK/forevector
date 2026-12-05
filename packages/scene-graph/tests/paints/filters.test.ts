@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import * as v from 'valibot'
 
-import { SceneGraph, type Effect, type LayerFilter } from '@open-pencil/scene-graph'
-import { cloneNodeProps } from '@open-pencil/scene-graph/copy'
+import { SceneGraph, type Effect, type LayerFilter } from '@onnich/scene-graph'
+import { cloneNodeProps } from '@onnich/scene-graph/copy'
 import {
   applyColorMatrix,
   combinedFilterBlurSigma,
@@ -14,9 +14,9 @@ import {
   layerFiltersToCSS,
   layerFilterSteps,
   restoreLayerFilters
-} from '@open-pencil/scene-graph/paints'
+} from '@onnich/scene-graph/paints'
 
-// Forevector: the matrices are checked against the Filter Effects Module Level 1 definitions
+// The matrices are checked against the Filter Effects Module Level 1 definitions
 // (https://drafts.fxtf.org/filter-effects/#ShorthandEquivalents), written out here on their own.
 
 function filter(type: LayerFilter['type'], amount: number, visible = true): LayerFilter {

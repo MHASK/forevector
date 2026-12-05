@@ -2,7 +2,7 @@
 import { DialogClose, DialogDescription, DialogTitle } from 'reka-ui'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useDialogUI, type DialogUI } from '@/components/ui/dialog/ui'
 
@@ -29,7 +29,7 @@ const closeName = computed(() => closeLabel ?? common.value.close)
 </script>
 
 <!--
-  Forevector: Aura's dialog header (`.ui-dialog-header`): a column, the title then the description
+  Aura's dialog header (`.ui-dialog-header`): a column, the title then the description
   6 under it. The close button sits in the card's corner (`.ui-dialog-close`), out of the flow.
 -->
 <template>

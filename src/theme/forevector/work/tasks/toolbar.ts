@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: the Tasks tab's frame, Aura's embedded `TasksBoard` (aura-shell
+ * The Tasks tab's frame, Aura's embedded `TasksBoard` (aura-shell
  * `components/TasksBoard.tsx:923-1100`) value for value:
  * - `root`: `.ui-tasks-dashboard` (tasks-toolbar.css:3-6), filling the tab (`h-full w-full flex-col`).
  * - `strip`: `.ui-dashboard-projects` + `.ui-tasks-strip` (workflow-patterns.css:286-294,

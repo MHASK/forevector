@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { fileBrowser } from './ui'
 
 /**
- * Forevector: files as Figma's file browser lays them out: fluid cards 32px apart, or rows under
+ * Files as Figma's file browser lays them out: fluid cards 32px apart, or rows under
  * their column names. The entries come from the slot, each drawn for the same `view`.
  */
 const {

@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 
-import type { Fill } from '@open-pencil/scene-graph'
-import { isDrawnPaint, isFigmaShaderPaint, paintShows } from '@open-pencil/scene-graph/paints'
+import type { Fill } from '@onnich/scene-graph'
+import { isDrawnPaint, isFigmaShaderPaint, paintShows } from '@onnich/scene-graph/paints'
 
 const red = { r: 1, g: 0, b: 0, a: 1 }
 const solid = (patch: Partial<Fill> = {}): Fill => ({
@@ -29,7 +29,7 @@ test('a paint shows when it is visible and not wholly transparent', () => {
   expect(paintShows(solid({ type: 'GRADIENT_LINEAR', gradientStops: stops(0.5) }))).toBe(true)
 })
 
-test('OpenPencil draws a visible paint unless it is a Figma shader', () => {
+test('Onnich draws a visible paint unless it is a Figma shader', () => {
   const shader = solid({ type: 'CUSTOM', customEffectAssetRef: { key: 'abc', version: 'v1' } })
   expect(isFigmaShaderPaint(shader)).toBe(true)
   expect(isFigmaShaderPaint(solid())).toBe(false)

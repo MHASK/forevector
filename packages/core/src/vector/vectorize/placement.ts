@@ -1,6 +1,6 @@
-import type { SceneGraph, SceneNode, VectorNetwork } from '@open-pencil/scene-graph'
-import { computeAccurateBounds } from '@open-pencil/scene-graph/geometry'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import type { SceneGraph, SceneNode, VectorNetwork } from '@onnich/scene-graph'
+import { computeAccurateBounds } from '@onnich/scene-graph/geometry'
+import type { Rect } from '@onnich/scene-graph/primitives'
 
 import { pathStrokeLineStyle } from '#core/icons/path-style'
 import { isSVGPathShown } from '#core/icons/svg'

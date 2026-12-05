@@ -1,5 +1,5 @@
 /**
- * OpenPencil's component styles as tailwind-variants configurations, with no framework: the editor
+ * Onnich's component styles as tailwind-variants configurations, with no framework: the editor
  * and Cloud build their components from them, and services beside Cloud, such as its billing
  * pages, give their own markup the same look. Pass one to `tv()`; Tailwind generates its classes
  * from this source, which `tokens.css` themes.

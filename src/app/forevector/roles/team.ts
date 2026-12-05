@@ -1,5 +1,5 @@
-import { projectRoomPassRoom } from '@open-pencil/cloud/contract'
-import type { PeerRole } from '@open-pencil/collab'
+import { projectRoomPassRoom } from '@onnich/cloud/contract'
+import type { PeerRole } from '@onnich/collab'
 
 import { branchesOf } from '@/app/forevector/versions/model'
 import type { WorkSnapshot } from '@/app/forevector/work/types'
@@ -8,7 +8,7 @@ import { useWorkStore } from '@/app/forevector/work/use'
 import { createRoomAccess, type RoomPassSource, type RoomRoleAccess } from './access'
 
 /*
- * Forevector: the rooms of a project's files. A file of a project on a team server meets in a
+ * The rooms of a project's files. A file of a project on a team server meets in a
  * peer-to-peer room its project's space names, for a branch or for main; with the server only
  * coordinating, nobody but the members' devices holds the file. Each member's tab asks the server
  * for a pass of their role over the project's files, and the members hold each other to it, so a
@@ -62,6 +62,7 @@ export function teamRoomAccess(
   return createRoomAccess({
     room: projectRoomPassRoom(team.projectId, roomId),
     source: source ?? teamPassSource(team, roomId),
-    limit
+    limit,
+    accounts: true
   })
 }

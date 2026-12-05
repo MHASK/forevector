@@ -179,7 +179,7 @@ export const File: Story = {
   }
 }
 
-/** Forevector: an agent working on Home's files asks before archiving them. */
+/** An agent working on Home's files asks before archiving them. */
 const work: Question = {
   id: 9,
   kind: 'work',

@@ -7,7 +7,7 @@ import { canSendChat } from './roles'
 import { CHAT_CLOSED, chatWire, reduceChat, type ChatEvent, type ChatState } from './state'
 
 /*
- * Forevector: this tab's cursor chat in its document's room: the state the bubble at your cursor
+ * This tab's cursor chat in its document's room: the state the bubble at your cursor
  * shows, put into the room's presence as it changes (`RoomSession.updateChat`), and taken out a
  * few seconds after it is sent. Nothing of it reaches the document.
  */

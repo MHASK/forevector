@@ -157,11 +157,11 @@ const sourceLibraryPublicationSchema: v.GenericSchema<unknown, SourceLibraryPubl
 )
 
 /**
- * Every plugin-data entry OpenPencil writes under {@link OPEN_PENCIL_PLUGIN_ID}: state Figma's
+ * Every plugin-data entry Onnich writes under {@link ONNICH_PLUGIN_ID}: state Figma's
  * format has no field for. Add a key here, never as a string elsewhere, so reading and writing
  * it share one schema.
  */
-export const OPEN_PENCIL_PLUGIN_DATA = {
+export const ONNICH_PLUGIN_DATA = {
   /** A text node's direction, on TEXT nodes. */
   textDirection: textPluginDataField('textDirection', 'format', DIRECTIONS),
   /** An auto-layout frame's direction. */
@@ -172,7 +172,7 @@ export const OPEN_PENCIL_PLUGIN_DATA = {
   boundVariables: jsonPluginDataField('boundVariables', 'format', boundVariablesSchema),
   exportSettings: jsonPluginDataField('exportSettings', 'format', exportSettingsSchema),
   /**
-   * Forevector: the author's stops and blend space of each fill or stroke gradient that blends in
+   * The author's stops and blend space of each fill or stroke gradient that blends in
    * OKLab or OKLCH, whose Kiwi paint holds the sampled stops it draws with.
    */
   gradientInterpolation: jsonPluginDataField(
@@ -181,11 +181,11 @@ export const OPEN_PENCIL_PLUGIN_DATA = {
     gradientInterpolationRecordsSchema
   ),
   /**
-   * Forevector: a layer's CSS-style filters, which Kiwi has no field for, and the layer blur the
+   * A layer's CSS-style filters, which Kiwi has no field for, and the layer blur the
    * record was written with in their place.
    */
   layerFilters: jsonPluginDataField('layerFilters', 'format', layerFiltersRecordSchema),
-  /** Forevector: a layer's shader effects, which Kiwi has no effect type for, at their places. */
+  /** A layer's shader effects, which Kiwi has no effect type for, at their places. */
   shaderEffects: jsonPluginDataField('shaderEffects', 'format', shaderEffectsRecordSchema),
   /** The node-local rect a TEXT_PATH layout maps onto, which Kiwi has no field for. */
   textPathBox: jsonPluginDataField('textPathBox', 'format', textPathBoxSchema),
@@ -263,12 +263,10 @@ export const OPEN_PENCIL_PLUGIN_DATA = {
   specBlock: jsonPluginDataField('specBlock', 'content', specBlockSchema)
 } satisfies Record<string, PluginDataKey>
 
-const NOT_CONTENT = Object.values(OPEN_PENCIL_PLUGIN_DATA).filter(
-  (field) => field.role !== 'content'
-)
+const NOT_CONTENT = Object.values(ONNICH_PLUGIN_DATA).filter((field) => field.role !== 'content')
 
 /**
- * A node's plugin data that is part of its content, in a stable order: OpenPencil's content
+ * A node's plugin data that is part of its content, in a stable order: Onnich's content
  * fields and every other plugin's entries, which the node carries wherever it goes. Format
  * copies of node fields and bookkeeping are left out.
  */

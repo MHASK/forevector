@@ -4,8 +4,8 @@ import { compact } from 'es-toolkit'
 import { computed, h, onDeactivated, ref } from 'vue'
 import IconLayers from '~icons/lucide/layers'
 
-import type { WorkspaceRole } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { WorkspaceRole } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { usePortalRows, type PortalTableFeatures } from '@/app/cloud-portal/list'
 import { usePortalSignInMethodLabel } from '@/app/cloud-portal/methods'

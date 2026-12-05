@@ -2,7 +2,7 @@ import type { Grid, Ink } from './ascii'
 import { glyphFor, toneGlyph, type GlyphSet } from './glyphs'
 
 /**
- * Forevector: ink laid down finer than the grid, then read back as characters. A raster for a
+ * Ink laid down finer than the grid, then read back as characters. A raster for a
  * grid has six samples a cell, two across and three down, the parts `glyphs.ts` measured, so shapes
  * drawn on it pick the characters that trace them. Drawing takes coordinates in cells: x across
  * columns, y down rows. A row is twice as tall as a column is wide, so round things and stroke

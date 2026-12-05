@@ -1,5 +1,5 @@
 /**
- * Forevector: main around each merge, kept on this device for the version history (plans:
+ * Main around each merge, kept on this device for the version history (plans:
  * `diff.md`, SIMPLIFIED FOR DESIGN, History). The lifecycle keeps main just before a merge
  * (`mergeBeforeSnapshotKey`) and as the merge left it (`mergedSnapshotKey`); for a merge it did not
  * keep, the first time this device sees a branch it saw open turn merged by its own person, it

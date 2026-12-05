@@ -2,15 +2,15 @@ import { StorageSerializers, useLocalStorage } from '@vueuse/core'
 import * as v from 'valibot'
 import { computed, ref, shallowRef } from 'vue'
 
-import type { ProjectSummary, TeamSummary, WorkspaceBrowser } from '@open-pencil/cloud/contract'
-import { IS_BROWSER } from '@open-pencil/core/constants'
+import type { ProjectSummary, TeamSummary, WorkspaceBrowser } from '@onnich/cloud/contract'
+import { IS_BROWSER } from '@onnich/core/constants'
 
 import { homeLocation } from '@/app/home/location'
 
 import { teamClient } from './client'
 
 /**
- * Forevector: what Home lists of a workspace, as Figma's file browser does: every file, the
+ * What Home lists of a workspace, as Figma's file browser does: every file, the
  * drafts no project holds, one team's projects, or one project.
  */
 const homeScopeSchema = v.variant('kind', [

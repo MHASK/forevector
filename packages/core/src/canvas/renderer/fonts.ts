@@ -1,11 +1,11 @@
 import { uniqBy } from 'es-toolkit'
 
-import type { Font, TypefaceFontProvider } from '@open-pencil/canvaskit'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { CONNECTOR_LABEL_FONT } from '@open-pencil/scene-graph/connectors'
-import { FIGJAM_TYPEFACES } from '@open-pencil/scene-graph/figjam'
-import { faceLoadKey } from '@open-pencil/scene-graph/font-style'
-import { STICKY_FONT_FAMILY, STICKY_FONT_WEIGHT } from '@open-pencil/scene-graph/generated'
+import type { Font, TypefaceFontProvider } from '@onnich/canvaskit'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { CONNECTOR_LABEL_FONT } from '@onnich/scene-graph/connectors'
+import { FIGJAM_TYPEFACES } from '@onnich/scene-graph/figjam'
+import { faceLoadKey } from '@onnich/scene-graph/font-style'
+import { STICKY_FONT_FAMILY, STICKY_FONT_WEIGHT } from '@onnich/scene-graph/generated'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 import type { NodeFontReadiness } from '#core/canvas/text'
@@ -232,7 +232,7 @@ export async function loadFonts(
         r.chromeFonts.sectionTitle = new r.ck.Font(typeface, SECTION_TITLE_FONT_SIZE)
         r.chromeFonts.componentLabel = new r.ck.Font(typeface, COMPONENT_LABEL_FONT_SIZE)
         r.chromeFonts.hud = new r.ck.Font(typeface, HUD_FONT_SIZE)
-        // Forevector: the pills' small text (size labels, hover name chips) places each glyph at
+        // The pills' small text (size labels, hover name chips) places each glyph at
         // its fractional advance instead of a whole pixel, so letters keep even spacing.
         for (const font of [r.chromeFonts.label, r.chromeFonts.size]) {
           font.setSubpixel(true)

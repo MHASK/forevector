@@ -4,12 +4,12 @@ import { pathToFileURL } from 'node:url'
 import { compile } from '@tailwindcss/node'
 import { Scanner } from '@tailwindcss/oxide'
 
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { readHTMLDocument } from '@open-pencil/core/io/formats/html/import'
-import { ensureLibraryAssetKeys } from '@open-pencil/core/library'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { setDocumentThumbnail } from '@open-pencil/scene-graph/thumbnail'
-import { reconcileVariableBindings } from '@open-pencil/scene-graph/variables'
+import { exportFigFile } from '@onnich/core/io/formats/fig'
+import { readHTMLDocument } from '@onnich/core/io/formats/html/import'
+import { ensureLibraryAssetKeys } from '@onnich/core/library'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { setDocumentThumbnail } from '@onnich/scene-graph/thumbnail'
+import { reconcileVariableBindings } from '@onnich/scene-graph/variables'
 
 import {
   MODE_PREFIX,

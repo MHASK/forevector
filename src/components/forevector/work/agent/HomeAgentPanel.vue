@@ -2,8 +2,8 @@
 import { tv } from 'tailwind-variants'
 import { computed, nextTick, provide, shallowRef, useTemplateRef, watch } from 'vue'
 
-import { formatShortcut } from '@open-pencil/vue/editor/commands'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { formatShortcut } from '@onnich/vue/editor/commands'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { isConfigured } from '@/app/ai/chat/storage'
 import { ASKS_ON_SCREEN } from '@/app/forevector/asks/placement'
@@ -31,7 +31,7 @@ import agentTheme from '@/theme/forevector/work/agent'
 import HomeAgentChat from './HomeAgentChat.vue'
 
 /**
- * Forevector: the agent beside Home, Aura's `HomeAuraPanel` (aura-shell
+ * The agent beside Home, Aura's `HomeAuraPanel` (aura-shell
  * `components/home/HomeAuraPanel.tsx`): a slim header with the title, New chat and a way to fold
  * the pane away, over the chat, which draws itself. Home's chat is one per place Home shows (a
  * team's workspace, else this device); a run's conversation picked to read takes its place until

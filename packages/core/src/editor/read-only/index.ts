@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import type { UndoEntry, UndoManager } from '@open-pencil/scene-graph/undo'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import type { UndoEntry, UndoManager } from '@onnich/scene-graph/undo'
 
 import type { DecidedMove, MovePolicyActions } from '#core/editor/move-policy'
 import type { EditorContext, Tool } from '#core/editor/types'
@@ -200,7 +200,7 @@ export function createReadOnlyActions(
    * replaces the one before; one left out stays. A tool no longer on offer gives way to Move.
    */
   function setHostRestrictions(
-    // Forevector: `comments` keeps the Comment tool on a read-only document.
+    // `comments` keeps the Comment tool on a read-only document.
     restrictions: Partial<
       Pick<EditorRestrictions, 'tools' | 'pathEdits' | 'layerEdits' | 'comments'>
     >

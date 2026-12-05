@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 
-import type { TeamVisibility } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { TeamVisibility } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { NameInput, NameSubject } from '@/app/cloud/teams/structure'
 import AppButton from '@/components/ui/button/AppButton.vue'
@@ -16,7 +16,7 @@ import AppSelect from '@/components/ui/select/AppSelect.vue'
 import { cloudTeams } from './ui'
 
 /**
- * Forevector: naming a new team or project, or changing one's name, description, and, for a team,
+ * Naming a new team or project, or changing one's name, description, and, for a team,
  * who can find it.
  */
 const {

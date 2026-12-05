@@ -1,3 +1,15 @@
+<script lang="ts">
+import type { Variable } from '@onnich/scene-graph'
+
+import type { LibraryVariableOption } from '#vue/controls/library-assets/types'
+
+/**
+ * The picker's lists while it is closed. Each change to the document listed the
+ * variables again for every field of the panel, and its fields drew again for each key typed.
+ */
+const CLOSED: Variable[] = []
+const CLOSED_LIBRARY: LibraryVariableOption[] = []
+</script>
 <script setup lang="ts" generic="V">
 import { watchImmediate } from '@vueuse/core'
 import { computed, onBeforeUnmount, onDeactivated, ref } from 'vue'
@@ -10,6 +22,7 @@ import type {
   BindingProvider,
   BindingTarget
 } from '#vue/controls/binding-provider/types'
+import { equalComputed } from '#vue/internal/scene-computed/equal'
 import { useRetainedActivity } from '#vue/lifecycle/retention/context'
 import { provideBindableValue } from '#vue/primitives/BindableValue/context'
 import type {
@@ -35,10 +48,8 @@ const retainedActivity = useRetainedActivity()
 const injectedProvider = useBindingProvider<V>()
 const resolvedProvider = providerProp ?? injectedProvider
 if (!resolvedProvider) {
-  // Forevector: messages carry the rebranded prefix.
-  throw new Error(
-    '[tomadora] BindableValueRoot requires a provider prop or provideBindingProvider()'
-  )
+  // Messages carry the rebranded prefix.
+  throw new Error('[onnich] BindableValueRoot requires a provider prop or provideBindingProvider()')
 }
 const provider: BindingProvider<V> = resolvedProvider
 const beginProviderBatch = provider.beginBatch
@@ -62,17 +73,19 @@ const variable = computed(() => {
   const target = targets.value[0]
   return state.value !== 'mixed' && target ? provider.getBound(target) : undefined
 })
-const resolvedValue = computed(() => {
+const resolvedValue = equalComputed(() => {
   void provider.revision?.value
   if (state.value === 'unresolved') return undefined
   const current = variable.value
   return current ? provider.resolve(current.id, targets.value[0]) : undefined
 })
-const variables = computed(() => {
+const variables = computed((): Variable[] => {
+  if (!open.value) return CLOSED
   void provider.revision?.value
   return provider.filterVariables(searchTerm.value)
 })
 const libraryVariables = computed(() => {
+  if (!open.value) return CLOSED_LIBRARY
   void provider.revision?.value
   return provider.filterLibraryVariables?.(searchTerm.value) ?? []
 })

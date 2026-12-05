@@ -1,8 +1,8 @@
 import { shallowRef } from 'vue'
 
-import { canvasRootId, type Editor } from '@open-pencil/core'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import type { MenuEntry } from '@open-pencil/vue/editor/menu-model'
+import { canvasRootId, type Editor } from '@onnich/core'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import type { MenuEntry } from '@onnich/vue/editor/menu-model'
 
 /**
  * Select layer, as in Figma: a right-click on the canvas lists every layer under the pointer in

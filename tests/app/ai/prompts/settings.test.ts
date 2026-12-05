@@ -5,11 +5,8 @@ import { effectScope } from 'vue'
 import { BUILT_IN_DESIGN_PROMPT } from '@/app/ai/chat/system-prompt'
 import { PROMPT_DEFINITIONS } from '@/app/ai/prompts/definitions'
 import { useDesignPromptSetting, useTemplatePromptSetting } from '@/app/ai/prompts/settings/use'
-import {
-  appPreferences,
-  DEFAULT_APP_PREFERENCES,
-  updatePromptPreferences
-} from '@/app/settings/preferences/store'
+import { updatePromptPreferences } from '@/app/settings/preferences/prompts'
+import { appPreferences, DEFAULT_APP_PREFERENCES } from '@/app/settings/preferences/store'
 
 const scope = effectScope()
 
@@ -23,7 +20,7 @@ async function settled(): Promise<void> {
 }
 
 describe('a template prompt in Settings', () => {
-  test('shows OpenPencil’s until the person writes their own', () => {
+  test('shows Onnich’s until the person writes their own', () => {
     const setting = scope.run(() => useTemplatePromptSetting('title'))
     expect(setting?.text.value).toBe(PROMPT_DEFINITIONS.title.template)
     expect(setting?.modified.value).toBe(false)
@@ -39,7 +36,7 @@ describe('a template prompt in Settings', () => {
     expect(appPreferences.value.prompts.title).toBeNull()
   })
 
-  test('saves no change for text that is OpenPencil’s, so its later updates still apply', () => {
+  test('saves no change for text that is Onnich’s, so its later updates still apply', () => {
     const setting = scope.run(() => useTemplatePromptSetting('title'))
     if (!setting) throw new Error('no setting')
     setting.text.value = PROMPT_DEFINITIONS.title.template
@@ -57,7 +54,7 @@ describe('a template prompt in Settings', () => {
 })
 
 describe('the Design prompt in Settings', () => {
-  test('adds to OpenPencil’s by default, and is modified once either part changes', () => {
+  test('adds to Onnich’s by default, and is modified once either part changes', () => {
     const setting = scope.run(() => useDesignPromptSetting())
     if (!setting) throw new Error('no setting')
     expect(setting.mode.value).toBe('add')
@@ -67,7 +64,7 @@ describe('the Design prompt in Settings', () => {
     expect(appPreferences.value.prompts.design).toEqual(DEFAULT_APP_PREFERENCES.prompts.design)
   })
 
-  test('starts from OpenPencil’s instructions on request', () => {
+  test('starts from Onnich’s instructions on request', () => {
     const setting = scope.run(() => useDesignPromptSetting())
     if (!setting) throw new Error('no setting')
     setting.startFromBuiltIn()

@@ -8,7 +8,7 @@ import { useFileFacts } from './useFileFacts'
 import WorkFileCard from './WorkFileCard.vue'
 
 /**
- * Forevector: what opens over a row of Home's list, Aura's hover preview of a workspace
+ * What opens over a row of Home's list, Aura's hover preview of a workspace
  * (`WorkspaceHoverPreview`, aura-shell `components/ui/workspace-preview-card.tsx:133-166`): the
  * file's card, under the file's picture.
  */

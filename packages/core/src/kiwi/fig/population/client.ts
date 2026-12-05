@@ -1,5 +1,5 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { randomHex } from '@open-pencil/std/random'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { randomHex } from '@onnich/std/random'
 
 import { releaseFigArchive } from '#core/kiwi/fig/session/archive/access'
 import { archiveChanges, trackArchiveChanges } from '#core/kiwi/fig/session/archive/changes'
@@ -12,6 +12,7 @@ import type {
 
 import { beginFigPopulation, type FigPopulation, type FigPopulationRebase } from './delta'
 import { trackFigGraphEdits } from './edits'
+import { pacedMessages } from './paced'
 
 /** The responses this client acts on, taken from the session protocol itself. */
 type WorkerResult = Extract<
@@ -45,7 +46,7 @@ export interface FigPopulationWorkerTelemetry {
 
 function emitTelemetry(detail: FigPopulationWorkerTelemetry): void {
   if (typeof globalThis.dispatchEvent !== 'function') return
-  globalThis.dispatchEvent(new CustomEvent('openpencil:fig-population-worker', { detail }))
+  globalThis.dispatchEvent(new CustomEvent('onnich:fig-population-worker', { detail }))
 }
 
 export function registerFigPopulationWorker(
@@ -318,11 +319,13 @@ export function createPopulationWorkerClient(
       deleted: result.delta.deleted.length
     })
   }
+  // Pieces apply as frames leave time for them.
+  const deliver = pacedMessages(receive)
   if (port) {
-    port.onmessage = (event: MessageEvent<WorkerResult>) => receive(event.data)
+    port.onmessage = deliver
     port.start()
   } else {
-    worker.onmessage = (event: MessageEvent<WorkerResult>) => receive(event.data)
+    worker.onmessage = deliver
   }
   worker.onerror = () => fail()
   /** Sends a load whose layers come back as a page's do, and applies them as they arrive. */

@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import SegmentedControl from '@/components/ui/select/SegmentedControl.vue'
 
 import { fileBrowser } from './ui'
 
 /**
- * Forevector: the row above the files, as Figma's: the page's groupings as tabs, or a note on
+ * The row above the files, as Figma's: the page's groupings as tabs, or a note on
  * where the files are, then filters, the page's own tools, and the grid or list toggle.
  */
 const {

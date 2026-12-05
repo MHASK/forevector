@@ -4,8 +4,8 @@ import {
   figJamTextSizeFields,
   figJamTypeface,
   figJamTypefaceFields
-} from '@open-pencil/scene-graph/figjam'
-import { percentLength } from '@open-pencil/scene-graph/text'
+} from '@onnich/scene-graph/figjam'
+import { percentLength } from '@onnich/scene-graph/text'
 
 // Values measured in FigJam's text menus.
 describe("FigJam's text", () => {

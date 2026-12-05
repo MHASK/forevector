@@ -36,7 +36,7 @@
   "stdioEnabled": "使用此服务器",
   "stdioContinue": "继续",
   "stdioApproveTitle": "允许运行此命令吗？",
-  "stdioApproveDescription": "当模型需要其工具时，Tomadora 会以你对此电脑的权限启动此程序。仅在信任它时才允许。",
+  "stdioApproveDescription": "当模型需要其工具时，Onnich 会以你对此电脑的权限启动此程序。仅在信任它时才允许。",
   "stdioApproveVariables": "并设置 {names}。",
   "stdioAllow": "允许",
   "stdioBack": "返回",

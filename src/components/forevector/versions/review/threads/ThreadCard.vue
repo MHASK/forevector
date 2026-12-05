@@ -3,10 +3,10 @@ import { useNow } from '@vueuse/core'
 import { tv } from 'tailwind-variants'
 import { computed, ref, shallowRef } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
-import { MINUTE_MS } from '@open-pencil/std/timing'
-import { useLocale, useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { errorMessage } from '@onnich/std/errors'
+import { MINUTE_MS } from '@onnich/std/timing'
+import { useLocale, useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { reviewActions } from '@/app/forevector/versions/review/actions'
 import { initialOf, useReviewNames } from '@/app/forevector/versions/review/people'
@@ -18,7 +18,7 @@ import AppTextarea from '@/components/ui/input/AppTextarea.vue'
 import threadsTheme from '@/theme/forevector/versions/review/threads'
 
 /**
- * Forevector: one comment thread, Aura's `PrThreadCard`: its first comment, then its replies
+ * One comment thread, Aura's `PrThreadCard`: its first comment, then its replies
  * behind "Show N replies" until it is the one open; Resolve and Reply; and the round it was left
  * on, "outdated" once its layer changed since. Clicking it opens it, and lifts its pin.
  */

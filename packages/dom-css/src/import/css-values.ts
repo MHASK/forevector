@@ -1,8 +1,8 @@
-import type { Fill, Stroke } from '@open-pencil/scene-graph'
-import { tryParseColor } from '@open-pencil/scene-graph/color'
-import { parseCSSColor, parseCSSNumber } from '@open-pencil/scene-graph/css'
-import { solidPaintColor } from '@open-pencil/scene-graph/paints'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Fill, Stroke } from '@onnich/scene-graph'
+import { tryParseColor } from '@onnich/scene-graph/color'
+import { parseCSSColor, parseCSSNumber } from '@onnich/scene-graph/css'
+import { solidPaintColor } from '@onnich/scene-graph/paints'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import type { DesignStyleDeclaration } from '../types'
 

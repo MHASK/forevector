@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type Fill, type SceneNode } from '@open-pencil/scene-graph'
-import { createShaderEffect } from '@open-pencil/scene-graph/shaders'
+import { SceneGraph, type Fill, type SceneNode } from '@onnich/scene-graph'
+import { createShaderEffect } from '@onnich/scene-graph/shaders'
 
 import { inspectAssets, assetExportRequests } from '@/app/forevector/inspect/assets'
 import { layersCSS } from '@/app/forevector/inspect/css'

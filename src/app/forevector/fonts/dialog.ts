@@ -5,12 +5,7 @@
 import { delay, uniqBy } from 'es-toolkit'
 import { reactive, ref, shallowRef, toRaw } from 'vue'
 
-import {
-  documentFontStatus,
-  fontManager,
-  standardFace,
-  type FamilyFace
-} from '@open-pencil/core/text'
+import { documentFontStatus, fontManager, standardFace, type FamilyFace } from '@onnich/core/text'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { listFamilies, loadFont } from '@/app/editor/fonts'

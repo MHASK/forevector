@@ -1,9 +1,9 @@
 import { computed, shallowRef, triggerRef } from 'vue'
 
-import { createDocumentGraph } from '@open-pencil/core'
-import type { DocumentKind, SceneGraph } from '@open-pencil/scene-graph'
+import { createDocumentGraph } from '@onnich/core'
+import type { DocumentKind, SceneGraph } from '@onnich/scene-graph'
 
-import { setOpenPencilStore } from '@/app/browser-bridge'
+import { setOnnichStore } from '@/app/browser-bridge'
 import { confirmAllDocuments } from '@/app/document/close/all'
 import { confirmDocumentClose, holdsUnkeptEdits } from '@/app/document/close/controller'
 import { requestDocumentClose } from '@/app/document/close/prompt'
@@ -50,7 +50,7 @@ export const allTabs = computed(() =>
     name: t.store.state.documentName,
     isHome: t.kind === 'home',
     isNewFile: t.kind === 'new-file',
-    // Forevector: an artboard canvas project, which the canvas view shows (`app/forevector/canvas/tabs`).
+    // An artboard canvas project, which the canvas view shows (`app/forevector/canvas/tabs`).
     isCanvas: t.kind === 'canvas',
     isDirty: t.kind === 'document' && holdsUnkeptEdits(t.store),
     // What kind of file the tab holds, for its icon, as Home marks its files.
@@ -84,7 +84,7 @@ export function getTabsSnapshot(): Tab[] {
 }
 
 /**
- * Forevector: how a tab opens. An agent opens files behind the tab in front (`activate: false`),
+ * How a tab opens. An agent opens files behind the tab in front (`activate: false`),
  * so the person keeps working where they are; such a tab has no canvas until it is shown.
  */
 export interface TabOpenOptions {
@@ -100,7 +100,7 @@ export function createTab(
   const s = store ?? createEditorStore(initialGraph)
   const tab: Tab = { id: generateTabId(), store: s, kind: 'document' }
   tabsRef.value = [...tabsRef.value, tab]
-  // Forevector: a tab opened behind leaves the tab in front, and the active editor, as they are.
+  // A tab opened behind leaves the tab in front, and the active editor, as they are.
   if (activate) activateTab(tab)
   return tab
 }
@@ -132,7 +132,7 @@ export async function createDocumentTabWith(
   prepare: (tab: Tab) => Promise<void>,
   options: TabOpenOptions = {}
 ): Promise<Tab> {
-  // Forevector: a document opened behind is not the one picked in the New file tab in front.
+  // A document opened behind is not the one picked in the New file tab in front.
   const picker = options.activate === false ? undefined : newFileTabInFront()
   const tab = openEmptyDocumentTab(kind, options)
   try {
@@ -185,7 +185,7 @@ export function openNewFileTab(): Tab {
 }
 
 /**
- * Forevector: opens a tab for an artboard canvas project. Its store only carries the tab's name;
+ * Opens a tab for an artboard canvas project. Its store only carries the tab's name;
  * the canvas keeps its own state, put away and brought back as the tab leaves and comes to front.
  */
 export function createCanvasTab(name: string): Tab {
@@ -246,7 +246,7 @@ function activateTab(tab: Tab) {
   activeTabId.value = tab.id
   setActiveEditorStore(tab.store)
   triggerRef(tabsRef)
-  setOpenPencilStore(tab.store)
+  setOnnichStore(tab.store)
 }
 
 /** Activates the tab. False when no tab carries that id, so callers can tell a no-op apart. */
@@ -284,7 +284,7 @@ export async function closeTab(tabId: string, unsaved?: 'save' | 'discard'): Pro
 
   const closingTab = tabsRef.value[idx]
   if (closingTab.kind === 'home') return
-  // A New file tab holds no document to save or recover; Forevector: a canvas saves as it goes.
+  // A New file tab holds no document to save or recover; A canvas saves as it goes.
   if (closingTab.kind === 'new-file' || closingTab.kind === 'canvas') {
     removeTab(closingTab)
     return

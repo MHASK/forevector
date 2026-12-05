@@ -7,8 +7,8 @@ import { computed, shallowRef } from 'vue'
 import Search from '~icons/lucide/search'
 import X from '~icons/lucide/x'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { CommandPaletteRoot } from '@open-pencil/vue/primitives/CommandPalette'
+import { useMessages } from '@onnich/vue/i18n'
+import { CommandPaletteRoot } from '@onnich/vue/primitives/CommandPalette'
 
 import { usePagePaletteGroup } from '@/app/editor/pages/palette'
 import { textTakesPaletteKey } from '@/app/forevector/commands/palette-key'
@@ -73,7 +73,7 @@ if (IS_BROWSER) {
       <DialogTitle>{{ commands.paletteAriaLabel }}</DialogTitle>
       <DialogDescription>{{ commands.paletteDescription }}</DialogDescription>
     </VisuallyHidden>
-    <!-- Forevector: the Layers group searches the file's layers for what is typed; Mod+K is -->
+    <!-- The Layers group searches the file's layers for what is typed; Mod+K is -->
     <!-- heard before the editor's keys, unless text takes it (app/forevector/commands/palette-key.ts). -->
     <CommandPaletteRoot
       :groups="groups"

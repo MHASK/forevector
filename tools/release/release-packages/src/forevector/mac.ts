@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * Forevector: builds the macOS app, notarizes it, signs its updater archive, and publishes it as a
+ * Builds the macOS app, notarizes it, signs its updater archive, and publishes it as a
  * GitHub release whose `latest.json` installed apps update from (README.md, Forevector releases).
  *
  *   bun run release:mac              build and verify into <target>/forevector-release/<version>
@@ -28,10 +28,12 @@ import * as v from 'valibot'
 
 import {
   CommandError,
+  remapPathFlags,
   resolveWorkspaceRoot,
   runCommand,
+  withRustflags,
   type CommandRequest
-} from '@open-pencil/package-artifacts-tools'
+} from '@onnich/package-artifacts-tools'
 
 import {
   cargoVersion,
@@ -248,7 +250,7 @@ if (options.publish) {
 // Build ------------------------------------------------------------------------------------------
 
 const targetDir = process.env.CARGO_TARGET_DIR ?? join(root, 'target')
-const mcpServerDir = join(targetDir, 'tomadora-mcp', target)
+const mcpServerDir = join(targetDir, 'onnich-mcp', target)
 const bundleDir = join(targetDir, target, 'release', 'bundle')
 const app = join(bundleDir, 'macos', `${productName}.app`)
 const out = join(targetDir, 'forevector-release', version)
@@ -279,7 +281,9 @@ await run(
       APPLE_SIGNING_IDENTITY: identity,
       FOREVECTOR_UPDATER_FEED: feed,
       FOREVECTOR_UPDATER_PUBKEY: publicKeyText,
-      VITE_FOREVECTOR_TEAM_SERVER_URL: config.teamServer
+      VITE_FOREVECTOR_TEAM_SERVER_URL: config.teamServer,
+      // The app names its Rust sources without this Mac's folders, as the wasm modules do.
+      ...withRustflags(remapPathFlags({ root, targetDir }))
     })
   }
 )

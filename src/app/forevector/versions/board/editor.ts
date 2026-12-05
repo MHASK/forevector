@@ -5,7 +5,7 @@ let users = 0
 let stopShared: (() => void) | null = null
 
 /**
- * Forevector: what the Board's tasks do in the editor while it is open: their numbers and stages on
+ * What the Board's tasks do in the editor while it is open: their numbers and stages on
  * the canvas (`startFrameNotes`) and their branches' churn as they are edited (`startLiveChurn`).
  * One layout can mount before the one it replaces unmounts, so they stop only when the last goes.
  */

@@ -1,12 +1,12 @@
 /**
- * Forevector: what the work store needs of a team server, so it holds no Cloud code itself:
+ * What the work store needs of a team server, so it holds no Cloud code itself:
  * who is signed in and the projects they belong to, and the server's text copy of each project's
  * space. Cloud provides it (`cloudWorkLink` in `@/app/cloud/integration`); a build without Cloud,
  * or a test, gives none or a fake.
  */
 import type { Ref } from 'vue'
 
-import type { AccessRole } from '@open-pencil/cloud/contract'
+import type { AccessRole } from '@onnich/cloud/contract'
 
 /** A project the person belongs to, with their role over its files. */
 export interface WorkProject {

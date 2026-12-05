@@ -1,5 +1,5 @@
 /**
- * Forevector: faces, hearts, hands and people for the reaction picker (see `emoji-data.ts`), one per line as
+ * Faces, hearts, hands and people for the reaction picker (see `emoji-data.ts`), one per line as
  * `emoji|name|more words to find it by|t`, the last part marking emoji that take a skin tone.
  */
 

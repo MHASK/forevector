@@ -1,5 +1,5 @@
 {
-  "name": "@open-pencil/cli",
+  "name": "@onnich/cli",
   "version": "0.18.0-beta.1",
   "license": "Apache-2.0",
   "type": "module",
@@ -8,8 +8,7 @@
     "#cli-tests/*": "./tests/*.ts"
   },
   "bin": {
-    "tomadora": "./bin/tomadora.js",
-    "openpencil": "./bin/openpencil.js"
+    "onnich": "./bin/onnich.js"
   },
   "exports": {
     "./package.json": "./package.json",
@@ -40,18 +39,17 @@
     "url": "git+https://github.com/MHASK/forevector.git",
     "directory": "packages/cli"
   },
-  "funding": "https://ko-fi.com/dannote",
   "publishConfig": {
     "access": "public",
     "provenance": true
   },
   "dependencies": {
-    "@open-pencil/canvaskit": "workspace:*",
-    "@open-pencil/core": "workspace:*",
-    "@open-pencil/dom-css": "workspace:*",
-    "@open-pencil/mcp": "workspace:*",
-    "@open-pencil/scene-graph": "workspace:*",
-    "@open-pencil/std": "workspace:*",
+    "@onnich/canvaskit": "workspace:*",
+    "@onnich/core": "workspace:*",
+    "@onnich/dom-css": "workspace:*",
+    "@onnich/mcp": "workspace:*",
+    "@onnich/scene-graph": "workspace:*",
+    "@onnich/std": "workspace:*",
     "agentfmt": "^0.1.3",
     "citty": "^0.2.2",
     "es-toolkit": "^1.52.0",
@@ -59,9 +57,9 @@
     "valibot": "^1.5.0"
   },
   "devDependencies": {
-    "@open-pencil/fig": "workspace:*",
-    "@open-pencil/package-artifacts-tools": "workspace:*",
-    "@open-pencil/test-support": "workspace:*",
+    "@onnich/fig": "workspace:*",
+    "@onnich/package-artifacts-tools": "workspace:*",
+    "@onnich/test-support": "workspace:*",
     "@types/bun": "^1.3.14"
   }
 }

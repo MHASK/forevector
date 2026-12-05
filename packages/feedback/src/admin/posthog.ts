@@ -9,8 +9,8 @@ import type { FeedbackBindings, FeedbackServices } from '#feedback/env'
 import { groupBy, orderBy } from 'es-toolkit'
 import * as v from 'valibot'
 
-import { maxOf } from '@open-pencil/std/arrays'
-import { DEADLINE_MS } from '@open-pencil/std/timing'
+import { maxOf } from '@onnich/std/arrays'
+import { DEADLINE_MS } from '@onnich/std/timing'
 
 const QUERY_TIMEOUT_MS = DEADLINE_MS.slowRequest
 

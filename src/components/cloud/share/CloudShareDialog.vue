@@ -15,7 +15,7 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed, ref } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { cloudShareAnchor } from '@/app/cloud/sharing/dialog'
 import type { CloudLinkPolicy } from '@/app/cloud/sharing/document'
@@ -36,7 +36,7 @@ import type { SharePermission, ShareMember, ShareLinkState } from './types'
  * whether anyone with the link may open it. Links are kept only as a hash on the server, so a
  * link made on another device has to be reset before it can be copied here.
  *
- * Forevector: laid out in the measured Share popover's frame (panel-spec § 18a), hanging from the
+ * Laid out in the measured Share popover's frame (panel-spec § 18a), hanging from the
  * Share button: the invite field with its role picker inside, then who has access, a row per
  * person with a role menu, then the access field, which lists the link's roles and invited people
  * only, then Copy link, and a footnote line for resetting the link and copying an embed code.
@@ -93,9 +93,9 @@ const t = useMessages('cloud/editor')
 const access = useMessages('work/room-access')
 const common = useMessages('common')
 const email = ref('')
-// Forevector: new people can view until someone gives them more, as in Figma.
+// New people can view until someone gives them more, as in Figma.
 const invitePermission = ref<SharePermission>('view')
-// Forevector: commenting sits between editing and viewing.
+// Commenting sits between editing and viewing.
 const roleLabel = (permission: SharePermission | 'owner') =>
   ({
     owner: t.value.shareOwner,
@@ -146,7 +146,7 @@ const embedShown = computed(
   () => link.access === 'link' && link.copyable && embeddable && guestsOpenLink.value
 )
 
-/** Forevector: invites every address the field holds, separated by commas or spaces. */
+/** Invites every address the field holds, separated by commas or spaces. */
 const emails = computed(() => email.value.split(/[\s,;]+/).filter((part) => part.length > 0))
 
 function submitInvite() {

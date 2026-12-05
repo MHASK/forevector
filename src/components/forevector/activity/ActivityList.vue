@@ -2,8 +2,8 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import type { ActivityDay } from '@/app/forevector/activity/entries'
 import type { FileActivityEntry } from '@/app/forevector/activity/files'
@@ -39,7 +39,7 @@ function dayLabel(at: number): string {
 </script>
 
 <template>
-  <!-- Forevector: a project's activity by day, newest first, one plain row each: another person's
+  <!-- A project's activity by day, newest first, one plain row each: another person's
        face or an agent's logo, "Name did what where", the file and the time. Picking a row opens the file where it
        happened. Nothing yet is one line. -->
   <p v-if="days.length === 0" :class="ui().empty()">{{ t.empty }}</p>

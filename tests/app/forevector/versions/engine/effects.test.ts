@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { sharedStylePatch } from '@open-pencil/scene-graph/shared-styles'
-import { reconcileVariableBindings } from '@open-pencil/scene-graph/variables'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { sharedStylePatch } from '@onnich/scene-graph/shared-styles'
+import { reconcileVariableBindings } from '@onnich/scene-graph/variables'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { snapshotDocument } from '@/app/forevector/versions/engine/snapshot'
 

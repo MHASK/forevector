@@ -1,5 +1,5 @@
-import type { Fill, SceneGraph } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Fill, SceneGraph } from '@onnich/scene-graph'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 const TILE = 12
 const TARGET = 120

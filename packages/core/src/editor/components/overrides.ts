@@ -1,10 +1,10 @@
 /**
- * Forevector: an instance's overrides as Figma's Reset menu names them ("Reset fill", "Reset all
+ * An instance's overrides as Figma's Reset menu names them ("Reset fill", "Reset all
  * changes"), taking them back, and pushing them to the main component ("Push changes to main
  * component"). Which fields count as edited is the Figma API's `overrides` reading
  * (`editedFields`), so the menu, the API and agents agree.
  */
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 import {
   AUTO_LAYOUT_FIELDS,
   CORNER_FIELDS,
@@ -12,14 +12,14 @@ import {
   SIZE_FIELDS,
   STROKE_FIELDS,
   TEXT_STYLE_FIELDS
-} from '@open-pencil/scene-graph/fields'
-import { findInstanceAncestor, recordInstanceOverride } from '@open-pencil/scene-graph/instances'
+} from '@onnich/scene-graph/fields'
+import { findInstanceAncestor, recordInstanceOverride } from '@onnich/scene-graph/instances'
 import {
   cloneInstanceOverrideState,
   overriddenBindingField,
   variableModeOverrideCollection,
   type InstanceOverrideState
-} from '@open-pencil/scene-graph/instances/overrides'
+} from '@onnich/scene-graph/instances/overrides'
 
 import { getNodeEditCapability } from '#core/editor/capabilities'
 import { editedFields, propertyFields } from '#core/figma-api/overrides'
@@ -73,7 +73,7 @@ const PROPERTY_FIELDS: Record<OverrideProperty, readonly string[]> = {
   ],
   fill: ['fills', 'fillStyleId'],
   stroke: ['strokes', ...STROKE_FIELDS, 'strokeStyleId'],
-  // Forevector: CSS-style filters sit with the effects in the panel.
+  // CSS-style filters sit with the effects in the panel.
   effects: ['effects', 'effectStyleId', 'filters'],
   layoutGuide: ['layoutGrids', 'gridStyleId']
 }

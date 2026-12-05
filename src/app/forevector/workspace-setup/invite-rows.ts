@@ -1,6 +1,6 @@
 import { computed, shallowRef, type Ref } from 'vue'
 
-import { CloudAPIError } from '@open-pencil/cloud/client'
+import { CloudAPIError } from '@onnich/cloud/client'
 
 import { teamClient } from '@/app/cloud/teams/client'
 
@@ -23,7 +23,7 @@ function inviteProblemOf(error: unknown): InviteProblem {
 }
 
 /**
- * Forevector: the invite step's rows: an email and a role each, a pasted list spread over them,
+ * The invite step's rows: an email and a role each, a pasted list spread over them,
  * and sending, which invites each typed address to the workspace and keeps its link to pass on in
  * case the email doesn't arrive. A row the server refuses says why; the others still go.
  */

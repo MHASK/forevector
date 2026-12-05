@@ -1,7 +1,7 @@
 import * as v from 'valibot'
 
 /*
- * Forevector: what a team server tells its signed-in editors about peer-to-peer rooms ("Share
+ * What a team server tells its signed-in editors about peer-to-peer rooms ("Share
  * live"), so they meet through the team's own signalling and relay through its own TURN server,
  * never through public brokers or STUN/TURN servers nobody on the team runs.
  */

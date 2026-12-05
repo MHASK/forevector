@@ -3,8 +3,8 @@
  * name and width of each layer by id, calls a layer both sides changed to different values a
  * conflict, and replays the branch's values onto main in one recorded edit.
  */
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { asDouble } from '@onnich/test-support/doubles'
 
 import type {
   ChangeSet,

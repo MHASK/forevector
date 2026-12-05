@@ -14,12 +14,12 @@ import {
   type DesignResourceFetch,
   type DesignStyleDeclaration,
   type DesignViewport
-} from '@open-pencil/dom-css'
-import { serializeHTML } from '@open-pencil/dom-css/export'
-import { parseCSSColor } from '@open-pencil/scene-graph/css'
-import { computeBounds } from '@open-pencil/scene-graph/geometry'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { insertAll, maxOf, minOf } from '@open-pencil/std/arrays'
+} from '@onnich/dom-css'
+import { serializeHTML } from '@onnich/dom-css/export'
+import { parseCSSColor } from '@onnich/scene-graph/css'
+import { computeBounds } from '@onnich/scene-graph/geometry'
+import type { Rect } from '@onnich/scene-graph/primitives'
+import { insertAll, maxOf, minOf } from '@onnich/std/arrays'
 
 import type { HTMLEngine, HTMLEngineLayout } from './engine'
 import { loadHTMLEngine } from './load'
@@ -243,7 +243,7 @@ function documentHTML(
   cssText: string,
   bodyAttributes: Record<string, string> = {}
 ): string {
-  // Forevector: the body keeps the page's attributes, so `body.cls` selectors still match.
+  // The body keeps the page's attributes, so `body.cls` selectors still match.
   const attrs = Object.entries(bodyAttributes)
     .map(([k, v]) => ` ${k}="${v.replaceAll('&', '&amp;').replaceAll('"', '&quot;')}"`)
     .join('')

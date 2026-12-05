@@ -13,8 +13,6 @@ const messages: SubmissionMessages = {
   runSetup: 'Run setup',
   agentSetup: {
     'companion-missing': '',
-    'companion-outdated': '',
-    'mcp-outdated': '',
     'pi-sign-in': '',
     'pi-model': ''
   }

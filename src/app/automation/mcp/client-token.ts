@@ -1,4 +1,4 @@
-import { mcpClientToken } from '@open-pencil/mcp/tools'
+import { mcpClientToken } from '@onnich/mcp/tools'
 
 import { desktopMCPClientToken, getAutomationAuthToken } from './spawn'
 

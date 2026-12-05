@@ -4,8 +4,8 @@ import { readFileSync } from 'node:fs'
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate'
 import { fromUint8Array } from 'js-base64'
 
-import { createCloudAPIClient } from '@open-pencil/cloud/client'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { createCloudAPIClient } from '@onnich/cloud/client'
+import { repoPath } from '@onnich/test-support/paths'
 
 import {
   StorageDocumentInTrashError,
@@ -49,7 +49,7 @@ function cloudServer() {
   /** The workspace's images by checksum, as the object key their upload put them under. */
   const images = new Map<string, string>()
   const imageUploads: string[] = []
-  /** Forevector: whether the server stores team files; one that doesn't refuses their writes. */
+  /** Whether the server stores team files; one that doesn't refuses their writes. */
   let storesFiles = true
   const summary = (id: string, doc: Doc) => ({
     id,
@@ -333,7 +333,7 @@ describe('Cloud storage adapter', () => {
     expect(await storage.listDocuments()).toEqual([])
   })
 
-  // Forevector: a save the server refuses since it stores no team files waits on this device.
+  // A save the server refuses since it stores no team files waits on this device.
   test('keeps a save on this device once the server stores no team files', async () => {
     const server = cloudServer()
     const storage = adapter(server)

@@ -1,5 +1,5 @@
-import type { Fill, GradientStop } from '@open-pencil/scene-graph'
-import { parseColor } from '@open-pencil/scene-graph/color'
+import type { Fill, GradientStop } from '@onnich/scene-graph'
+import { parseColor } from '@onnich/scene-graph/color'
 /**
  * Parse SVG <linearGradient>/<radialGradient> defs and resolve `fill="url(#id)"`
  * references into scene-graph gradient fills.
@@ -11,12 +11,12 @@ import { parseColor } from '@open-pencil/scene-graph/color'
  * normalize into each node's bounding box and build the transform in Figma's convention
  * (see geometry/gradient).
  */
-import { parseCSSURLReferences, parseFragmentReference } from '@open-pencil/scene-graph/css'
+import { parseCSSURLReferences, parseFragmentReference } from '@onnich/scene-graph/css'
 import {
   ellipticalGradientTransform,
   linearGradientTransformFromAxes
-} from '@open-pencil/scene-graph/gradient'
-import type { Color, Rect, Vector } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph/gradient'
+import type { Color, Rect, Vector } from '@onnich/scene-graph/primitives'
 
 import { parseSVGDocument } from '#core/io/formats/svg/document'
 

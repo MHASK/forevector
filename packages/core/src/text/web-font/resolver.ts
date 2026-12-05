@@ -1,10 +1,10 @@
 import { uniq } from 'es-toolkit'
 import type { FontFaceData, RemoteFontSource, ResolveFontResult } from 'unifont'
 
-import { parseFontStyle } from '@open-pencil/scene-graph/font-style'
-import { minOf } from '@open-pencil/std/arrays'
-import { toError } from '@open-pencil/std/errors'
-import { anySignal, DEADLINE_MS } from '@open-pencil/std/timing'
+import { parseFontStyle } from '@onnich/scene-graph/font-style'
+import { minOf } from '@onnich/std/arrays'
+import { toError } from '@onnich/std/errors'
+import { anySignal, DEADLINE_MS } from '@onnich/std/timing'
 
 import { IS_BROWSER } from '#core/constants'
 import {
@@ -21,8 +21,9 @@ import {
   type WebFontResolveOptions,
   type WebUnifont
 } from '#core/text/web-font/providers'
+import { ascendingCodePoints, holdsAnyOf, inUnicodeRange } from '#core/text/web-font/unicode-range'
 
-/** Forevector: how long one provider operation, a catalog download at most, holds the queue. */
+/** How long one provider operation, a catalog download at most, holds the queue. */
 const PROVIDER_OPERATION_DEADLINE_MS = DEADLINE_MS.transfer
 
 export const WEB_FONT_PROVIDER_IDS = ['google', 'fontsource', 'bunny', 'fontshare'] as const
@@ -157,29 +158,19 @@ function familyFacesOf(result: ResolveFontResult): FamilyFace[] {
   return [...faces.values()]
 }
 
-/** Whether a face's `unicode-range` (`U+3000-303F`, `U+4E??`) holds `codePoint`. */
-function inUnicodeRange(range: readonly string[], codePoint: number): boolean {
-  return range.some((part) => {
-    const [start = '', end = start] = part.trim().replace(/^U\+/iu, '').split('-')
-    const low = Number.parseInt(start.replaceAll('?', '0'), 16)
-    const high = Number.parseInt(end.replaceAll('?', 'F'), 16)
-    return codePoint >= low && codePoint <= high
-  })
-}
-
 /**
  * The faces to download for `characters`: those whose `unicode-range` holds one of them, as a
  * browser picks the files of a split family. A CJK family comes in a hundred or more such shards.
  * Without characters, every face; when no range holds one, such as an emoji asked of a text
  * family, only the first face, the provider's default subset, so the family still loads.
+ * Each range is looked up in the characters' code points, sorted once: asked range by
+ * range for every character, a page of 20,000 ideographs held the main thread for seconds.
  */
 function facesForCharacters(result: ResolveFontResult, characters: string): FontFaceData[] {
-  const codePoints = Array.from(characters, (character) => character.codePointAt(0) ?? 0)
+  const codePoints = ascendingCodePoints(characters)
   if (codePoints.length === 0) return result.fonts
   const covering = result.fonts.filter(
-    (face) =>
-      !face.unicodeRange ||
-      codePoints.some((codePoint) => inUnicodeRange(face.unicodeRange ?? [], codePoint))
+    (face) => !face.unicodeRange || holdsAnyOf(face.unicodeRange, codePoints)
   )
   return covering.length > 0 ? covering : result.fonts.slice(0, 1)
 }
@@ -414,7 +405,7 @@ export class WebFontResolver {
       throw error
     }
 
-    // Forevector: each font waits behind the one before, so one that never answers held them all.
+    // Each font waits behind the one before, so one that never answers held them all.
     const bounded = anySignal([signal, AbortSignal.timeout(PROVIDER_OPERATION_DEADLINE_MS)])
     const originalFetch = globalThis.fetch
     const proxyFetch = (input: RequestInfo | URL, init?: RequestInit) => {
@@ -478,7 +469,7 @@ export class WebFontResolver {
     if (!promise) {
       const created = this.withFetchProxy(() => createProviderUnifont(provider))
       this.unifontPromises.set(provider, created)
-      // Forevector: a provider that failed to start, or ran out of time, is tried again later.
+      // A provider that failed to start, or ran out of time, is tried again later.
       void created.catch(() => {
         if (this.unifontPromises.get(provider) === created) this.unifontPromises.delete(provider)
       })

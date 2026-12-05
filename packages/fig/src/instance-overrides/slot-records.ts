@@ -1,6 +1,6 @@
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { guidToString } from '@onnich/kiwi/fig/guid'
+import type { SceneNode } from '@onnich/scene-graph'
 
 import { assignmentValue } from './bindings/properties'
 import type { InstanceOccurrence } from './occurrence/types'

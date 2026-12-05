@@ -1,5 +1,5 @@
 /**
- * Forevector: the bar that floats over the Tasks tab while tasks are picked out, Aura's
+ * The bar that floats over the Tasks tab while tasks are picked out, Aura's
  * `TaskSelectionBar` (aura-shell `components/ui/tasks-selection-bar.css:1-49`) value for value:
  * 12 above the bottom, centred, at most 720 or the width less 32, padded 6 6 6 12 with radius 8 on
  * the popover colour with a flyout's shadow, 13px; the count 500 in figures, a 16px divider, and

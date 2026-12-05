@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { guideLineInWorld, type CanvasGuide } from '@open-pencil/scene-graph/guides'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { guideLineInWorld, type CanvasGuide } from '@onnich/scene-graph/guides'
 
 import { worldXToScreen, worldYToScreen } from '#core/geometry/viewport'
 

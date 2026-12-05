@@ -2,7 +2,7 @@
 import { AlertDialogCancel, AlertDialogDescription, AlertDialogTitle } from 'reka-ui'
 import { computed, ref, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import AppButton from '@/components/ui/button/AppButton.vue'
 
@@ -64,7 +64,7 @@ const confirmColor = computed(() => {
 </script>
 
 <!--
-  Forevector: a confirmation ("Delete …?") as Aura's alert dialog (`ui/alert-dialog.tsx`): the
+  A confirmation ("Delete …?") as Aura's alert dialog (`ui/alert-dialog.tsx`): the
   question as the title and what happens as the description under it, no close button, then
   Cancel (outlined) and the action at the end of the footer.
 -->

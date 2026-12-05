@@ -1,15 +1,15 @@
-import type { Effect, Fill, SceneNode, Stroke } from '@open-pencil/scene-graph'
-import { PILL_RADIUS } from '@open-pencil/scene-graph/corners'
+import type { Effect, Fill, SceneNode, Stroke } from '@onnich/scene-graph'
+import { PILL_RADIUS } from '@onnich/scene-graph/corners'
 import {
   dimension,
   parseCSSAspectRatio,
   parseCSSNumber,
   parseCSSShadows,
   splitCSSValue
-} from '@open-pencil/scene-graph/css'
-import { solidPaintColor } from '@open-pencil/scene-graph/paints'
-import type { Size } from '@open-pencil/scene-graph/primitives'
-import { maxOf } from '@open-pencil/std/arrays'
+} from '@onnich/scene-graph/css'
+import { solidPaintColor } from '@onnich/scene-graph/paints'
+import type { Size } from '@onnich/scene-graph/primitives'
+import { maxOf } from '@onnich/std/arrays'
 
 import type { DesignElement, DesignStyleDeclaration } from '../types'
 import { anyCSSColor, colorToFillFromCSS, colorToStrokeFromCSS, pickStyle } from './css-values'

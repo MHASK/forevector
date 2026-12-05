@@ -1,11 +1,11 @@
 <!--
-  Forevector: the first step of setting up a workspace or a team: its name. A workspace starts
+  The first step of setting up a workspace or a team: its name. A workspace starts
   with the company a work address names, saying where it came from; Continue makes it.
 -->
 <script setup lang="ts">
 import { computed, onMounted, useId, useTemplateRef } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { emailDomain, workspaceNameFromEmail } from '@/app/forevector/workspace-setup/name'
 import type { WorkspaceSetup } from '@/app/forevector/workspace-setup/use'

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
 
-import { createDefaultEditorState, createEditor } from '@open-pencil/core'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { parseColor } from '@open-pencil/scene-graph/color'
+import { createDefaultEditorState, createEditor } from '@onnich/core'
+import { SceneGraph } from '@onnich/scene-graph'
+import { parseColor } from '@onnich/scene-graph/color'
 
 import CanvasRoot from '#vue/canvas/CanvasRoot.vue'
 import CanvasSurface from '#vue/canvas/CanvasSurface.vue'

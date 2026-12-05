@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   gitVersionDialog,
@@ -53,7 +53,7 @@ async function submit() {
 </script>
 
 <template>
-  <!-- Forevector: Save version… for a file in a git folder; the version is one commit. -->
+  <!-- Save version… for a file in a git folder; the version is one commit. -->
   <AppFormDialog
     v-model:open="open"
     :heading="t.versionHeading"

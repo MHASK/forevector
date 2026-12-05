@@ -1,5 +1,5 @@
 /**
- * Forevector: Save version… for a file in a git folder. The person names the version, as Cloud's
+ * Save version… for a file in a git folder. The person names the version, as Cloud's
  * Add to version history asks, and it becomes one commit: the title is the commit's subject, the
  * description its body (`commits.ts`). For any other file Save version opens what it always did.
  */

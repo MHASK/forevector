@@ -124,7 +124,7 @@ export function createWorkspaceProcedures(services: {
         entitlements: await entitlements.workspace(context.actor.userId, input.params.workspaceId)
       }
     }),
-    // Forevector: invitations waiting for the signed-in account, joined without their links.
+    // Invitations waiting for the signed-in account, joined without their links.
     pendingInvitations: routes.pendingInvitations.handler(async ({ context }) => ({
       invitations: await members.pending(context.actor)
     })),

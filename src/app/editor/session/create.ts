@@ -1,12 +1,12 @@
 import { shallowReactive } from 'vue'
 
-import { createEditor } from '@open-pencil/core'
-import { BUILTIN_IO_FORMATS, IORegistry } from '@open-pencil/core/io'
-import { setVideoFillReader } from '@open-pencil/core/tools'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createDeferred } from '@open-pencil/std/async'
-import { errorMessage } from '@open-pencil/std/errors'
-import { createShaderRasterizer } from '@open-pencil/vue/canvas/surface'
+import { createEditor } from '@onnich/core'
+import { BUILTIN_IO_FORMATS, IORegistry } from '@onnich/core/io'
+import { setVideoFillReader } from '@onnich/core/tools'
+import { SceneGraph } from '@onnich/scene-graph'
+import { createDeferred } from '@onnich/std/async'
+import { errorMessage } from '@onnich/std/errors'
+import { createShaderRasterizer } from '@onnich/vue/canvas/surface'
 
 import { useCollabIdentity } from '@/app/collab/identity'
 import { recordPreparationOutcome } from '@/app/diagnostics'
@@ -45,14 +45,14 @@ import { notificationMessages } from '@/app/i18n/notifications'
 import { toast } from '@/app/shell/ui'
 import { IS_TAURI } from '@/constants'
 
-export { EDITOR_TOOLS as TOOLS, TOOL_SHORTCUTS } from '@open-pencil/core'
-export type { EditorToolDef as ToolDef, Tool } from '@open-pencil/core'
+export { EDITOR_TOOLS as TOOLS, TOOL_SHORTCUTS } from '@onnich/core'
+export type { EditorToolDef as ToolDef, Tool } from '@onnich/core'
 
 function buildEditorStore(initialGraph?: SceneGraph) {
   const graph = initialGraph ?? new SceneGraph()
 
   const state = shallowReactive<AppEditorState>(createInitialAppEditorState(graph.getPages()[0].id))
-  // Forevector: one reader decodes clips for the canvas and for agents' `set_video_fill`.
+  // One reader decodes clips for the canvas and for agents' `set_video_fill`.
   const videoReader = createVideoReader()
   setVideoFillReader(videoReader)
 
@@ -62,7 +62,7 @@ function buildEditorStore(initialGraph?: SceneGraph) {
     loadFont,
     icons: appIcons,
     shaderRasterizer: createShaderRasterizer(),
-    // Forevector: clips dropped or placed on the canvas become video fills.
+    // Clips dropped or placed on the canvas become video fills.
     videoReader,
     resolveFigmaClipboardImages: IS_TAURI ? resolveFigmaClipboardImages : undefined,
     skipInitialGraphSetup: !!initialGraph,
@@ -91,7 +91,7 @@ function buildEditorStore(initialGraph?: SceneGraph) {
   )
   editor.onEditorEvent('graph:replaced', syncDocumentColorSpace)
   const recentPages = createRecentPages(editor)
-  const layerThumbnails = createLayerThumbnails(editor, state) // Forevector: idle, once opened
+  const layerThumbnails = createLayerThumbnails(editor, state) // Idle, once opened
 
   const preparationEvents = createEditorPreparationEvents()
   const preparationLifecycle = new Map<

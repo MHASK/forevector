@@ -6,12 +6,12 @@ import {
   type ColorSource,
   type ColorTarget,
   type DocumentColor
-} from '@open-pencil/core'
-import { BLACK } from '@open-pencil/scene-graph/constants'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/core'
+import { BLACK } from '@onnich/scene-graph/constants'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 /**
- * Forevector: Replace color, which gives every use of a colour or colour variable another one,
+ * Replace color, which gives every use of a colour or colour variable another one,
  * in the selection or across the whole file, as one undo step. The layers panel's search and
  * Selection colors both open it.
  */

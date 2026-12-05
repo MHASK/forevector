@@ -2,12 +2,12 @@ import { expect, test } from 'bun:test'
 
 import { deflateSync } from 'fflate'
 
-import { parseFigBuffer, writeFigArchive } from '@open-pencil/fig'
-import { getCompiledSchema, getSchemaBytes, type NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString, stringToGuid } from '@open-pencil/kiwi/fig/guid'
-import { SceneGraph, type VariableValue } from '@open-pencil/scene-graph'
-import { layerDependencies } from '@open-pencil/scene-graph/transfer'
-import { isUnsupportedVariableValue } from '@open-pencil/scene-graph/variables'
+import { parseFigBuffer, writeFigArchive } from '@onnich/fig'
+import { getCompiledSchema, getSchemaBytes, type NodeChange } from '@onnich/kiwi/fig/codec'
+import { guidToString, stringToGuid } from '@onnich/kiwi/fig/guid'
+import { SceneGraph, type VariableValue } from '@onnich/scene-graph'
+import { layerDependencies } from '@onnich/scene-graph/transfer'
+import { isUnsupportedVariableValue } from '@onnich/scene-graph/variables'
 
 import {
   captureClipboardVariables,

@@ -1,9 +1,9 @@
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import { generateId, SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { OPEN_PENCIL_PLUGIN_DATA } from '@open-pencil/scene-graph/plugin-data'
-import { internalCanvas } from '@open-pencil/scene-graph/shared-styles'
-import { remapStyleRunReferences } from '@open-pencil/scene-graph/text'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { guidToString } from '@onnich/kiwi/fig/guid'
+import { generateId, SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import { ONNICH_PLUGIN_DATA } from '@onnich/scene-graph/plugin-data'
+import { internalCanvas } from '@onnich/scene-graph/shared-styles'
+import { remapStyleRunReferences } from '@onnich/scene-graph/text'
 
 import {
   reconcileLiveComponentEdits,
@@ -60,7 +60,7 @@ export interface DocumentAssemblyOptions extends InterpretInstanceOptions {
   /** Explicitly preserve expression-valued variables without evaluating them. */
   onUnsupportedVariableExpression?: (diagnostic: UnsupportedVariableExpressionDiagnostic) => void
   /**
-   * A variable of a type OpenPencil does not model, such as PAINT: left out, and kept in the file
+   * A variable of a type Onnich does not model, such as PAINT: left out, and kept in the file
    * by a save that has the archive. Without it, such a variable refuses the file.
    */
   onUnsupportedVariableType?: (resource: NodeChange) => void
@@ -181,11 +181,11 @@ function createImportedGraph(
 }
 
 /**
- * The root's id: the one OpenPencil saved it under, or else the document record's GUID, which
+ * The root's id: the one Onnich saved it under, or else the document record's GUID, which
  * Figma always saves as `0:0`.
  */
 function documentRootId(document: NodeChange, recordIds: ReadonlySet<string>): string | undefined {
-  const saved = readNodeChangePluginData(document, OPEN_PENCIL_PLUGIN_DATA.documentId)
+  const saved = readNodeChangePluginData(document, ONNICH_PLUGIN_DATA.documentId)
   if (saved && !recordIds.has(saved)) return saved
   return document.guid && guidToString(document.guid)
 }
@@ -503,7 +503,7 @@ function materializeReaderInto(
     generatedFrameCodec(node.type)?.link?.(graph, node, record, layerOf)
   }
   for (const record of slides) linkSlideAnimations(graph, record, layerOf)
-  // Forevector: interactions name the frames they go to by GUID too.
+  // Interactions name the frames they go to by GUID too.
   linkReactionDestinations(
     [...graph.nodes.values()].filter((node) => !existingNodeIds.has(node.id)),
     layerOf

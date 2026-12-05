@@ -1,5 +1,5 @@
 /**
- * Forevector: reading a whole document waits for a moment the browser has nothing else to do, so
+ * Reading a whole document waits for a moment the browser has nothing else to do, so
  * editing never stutters for "Used in" or Impacts on me.
  */
 

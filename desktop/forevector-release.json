@@ -1,6 +1,6 @@
 {
   "repository": "MHASK/forevector",
-  "teamServer": "https://tomadora.com",
+  "teamServer": "https://onnich.com",
   "notaryProfile": "forevector",
   "updaterKey": "~/.tauri/forevector-updater.key"
 }

@@ -1,6 +1,6 @@
 import type { Ref } from 'vue'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@onnich/scene-graph'
 
 import { toggleChatPanel } from '@/app/ai/chat/panel'
 import { useEditorStore } from '@/app/editor/active-store'
@@ -79,7 +79,7 @@ export function createSharedEditorMenuActions(
   return {
     'copy-properties': onCanvasSelection(() => void copySelectionProperties(store)),
     'paste-properties': onCanvasSelection(() => void pasteClipboardProperties(store)),
-    // Forevector: into the selection while View › Preferences › Zoom into selection is on.
+    // Into the selection while View › Preferences › Zoom into selection is on.
     'zoom-in': () => zoomStep(store, ZOOM_IN_STEP, window.innerWidth / 2, window.innerHeight / 2),
     'zoom-out': () => zoomStep(store, ZOOM_OUT_STEP, window.innerWidth / 2, window.innerHeight / 2),
     'view-split-right': () => store.splitPane(store.activePaneId.value, 'horizontal'),
@@ -100,7 +100,7 @@ export function createSharedEditorMenuActions(
       setDesignIssuesOnCanvas(!appPreferences.value.designCheck.showOnCanvas),
     'view-minimap': () => setMinimapShown(!appPreferences.value.navigation.showMinimap),
     'view-comments': () => setCommentsOnCanvas(!appPreferences.value.comments.showOnCanvas),
-    // Forevector: View › Layout guides, and View › Preferences › Zoom into selection and Nudge
+    // View › Layout guides, and View › Preferences › Zoom into selection and Nudge
     // amount….
     'view-layout-guides': () => toggleLayoutGuides(store),
     'zoom-into-selection': () => setZoomIntoSelection(!zoomIntoSelectionOn.value),

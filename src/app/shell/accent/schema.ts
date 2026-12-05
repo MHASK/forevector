@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-/** Forevector: sand, Aura's tan and the default accent, comes first, then green, Aura's emerald. */
+/** Sand, Aura's tan and the default accent, comes first, then green, Aura's emerald. */
 export const ACCENT_PRESETS = [
   'sand',
   'green',

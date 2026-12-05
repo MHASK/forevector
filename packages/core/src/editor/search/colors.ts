@@ -1,13 +1,13 @@
 import { groupBy } from 'es-toolkit'
 
-import type { Fill, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { embedsLayer, isGeneratedFrame } from '@open-pencil/scene-graph/generated'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Fill, SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { embedsLayer, isGeneratedFrame } from '@onnich/scene-graph/generated'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import { getNodeEditCapability } from '#core/editor/capabilities'
 
 /**
- * Forevector: Find and Replace Color, as Sketch has it and Figma does not: every solid fill and
+ * Find and Replace Color, as Sketch has it and Figma does not: every solid fill and
  * stroke that shows a colour, or a colour variable, across some layers or a whole file, given
  * another colour or variable in one undo step. As in Selection colors, a colour is a paint's
  * colour without alpha beside the paint's opacity; effects and gradients are left out.

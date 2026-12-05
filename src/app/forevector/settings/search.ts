@@ -9,7 +9,7 @@ function fold(text: string): string {
 }
 
 /**
- * Forevector: whether a Settings page answers a search, as Aura's sidebar search does: every word
+ * Whether a Settings page answers a search, as Aura's sidebar search does: every word
  * typed appears in the page's name or in the words for what it holds. An empty search matches all.
  */
 export function matchesSettingsSearch(query: string, texts: readonly string[]): boolean {

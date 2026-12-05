@@ -5,8 +5,8 @@ import { joinURL } from 'ufo'
 import { computed, ref, shallowRef, watch } from 'vue'
 import { useRouter } from 'vue-router'
 
-import { CLOUD_ACCOUNT_PLAN_PATH } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { CLOUD_ACCOUNT_PLAN_PATH } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { openCloudConnect } from '@/app/cloud/connect/flow'
 import {
@@ -49,7 +49,7 @@ const { state, location, meta } = useCloudDocumentStatus(() => store.getStorageB
 
 const ago = (iso: string | null | undefined) => (iso ? dates.relative(iso) : '')
 const savedAgo = computed(() => ago(meta.value?.lastSyncedAt) || null)
-// Forevector: someone who may comment views the file too, and the status says they may comment.
+// Someone who may comment views the file too, and the status says they may comment.
 const viewOnly = computed(() => {
   const permission = cloudRoomPermissions.value.get(store)
   return permission === 'view' || permission === 'comment'
@@ -60,7 +60,7 @@ const atStorageLimit = computed(() => cloudRoomsAtStorageLimit.value.has(store))
 const billingURL = computed(() => {
   const binding = store.getStorageBinding()
   const target = binding && cloudShareTarget(binding)
-  // Forevector: billing is off unless this build turns it on.
+  // Billing is off unless this build turns it on.
   if (!FOREVECTOR_BILLING) return null
   return target?.discovery.billing ? joinURL(target.server.url, CLOUD_ACCOUNT_PLAN_PATH) : null
 })

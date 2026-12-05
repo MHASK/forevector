@@ -2,15 +2,12 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 
 import { nodeChangeToProps, sceneNodeToKiwi } from '#fig/node-change/index'
 
-import { getCompiledSchema, initCodec, type NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type Effect, type LayerFilter } from '@open-pencil/scene-graph'
-import { blurSigma } from '@open-pencil/scene-graph/geometry'
-import {
-  OPEN_PENCIL_PLUGIN_DATA,
-  OPEN_PENCIL_PLUGIN_ID
-} from '@open-pencil/scene-graph/plugin-data'
+import { getCompiledSchema, initCodec, type NodeChange } from '@onnich/kiwi/fig/codec'
+import { SceneGraph, type Effect, type LayerFilter } from '@onnich/scene-graph'
+import { blurSigma } from '@onnich/scene-graph/geometry'
+import { ONNICH_PLUGIN_DATA, ONNICH_PLUGIN_ID } from '@onnich/scene-graph/plugin-data'
 
-// Forevector: CSS-style layer filters have no slot in a .fig file. Figma gets their blur as a
+// CSS-style layer filters have no slot in a .fig file. Figma gets their blur as a
 // layer blur, and the file keeps all of them as plugin data for its reopen here.
 
 const shadow: Effect = {
@@ -41,8 +38,7 @@ function record(filters: LayerFilter[], effects: Effect[] = []): NodeChange {
 const note = (change: NodeChange) =>
   change.pluginData?.find(
     (entry) =>
-      entry.pluginID === OPEN_PENCIL_PLUGIN_ID &&
-      entry.key === OPEN_PENCIL_PLUGIN_DATA.layerFilters.key
+      entry.pluginID === ONNICH_PLUGIN_ID && entry.key === ONNICH_PLUGIN_DATA.layerFilters.key
   )
 
 describe('CSS-style layer filters in a .fig file', () => {

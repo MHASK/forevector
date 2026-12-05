@@ -32,7 +32,7 @@ interface SubmissionOptions extends SubmissionErrorOptions {
   clearFailure: () => void
   getEditor: () => EditorStore
   prepare?: (chat: ChatInstance, text: string) => Promise<void> // e.g. compacting before `text`
-  /** Forevector: the chat's lane in its document, whose replies' edits it keeps (`reply/run.ts`). */
+  /** The chat's lane in its document, whose replies' edits it keeps (`reply/run.ts`). */
   lane?: string
 }
 

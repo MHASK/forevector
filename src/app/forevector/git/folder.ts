@@ -1,31 +1,31 @@
 /**
- * Forevector: a document as its `<Name>.tomadora` folder and back, through Core's text format
- * (`@open-pencil/core/io`, the `tomadora` format), and the folder read from or written to disk
+ * A document as its `<Name>.tomadora` folder and back, through Core's text format
+ * (`@onnich/core/io`, the `onnich` format), and the folder read from or written to disk
  * through the desktop app's git commands.
  */
 import {
-  decodeTomadoraFolder,
-  encodeTomadoraFolder,
-  type TomadoraFile,
-  type TomadoraReadResult
-} from '@open-pencil/core/io'
-import { populateWholeFigDocument } from '@open-pencil/core/io/formats/fig'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+  decodeOnnichFolder,
+  encodeOnnichFolder,
+  type OnnichFile,
+  type OnnichReadResult
+} from '@onnich/core/io'
+import { populateWholeFigDocument } from '@onnich/core/io/formats/fig'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import { gitReadFolder, gitReadTree, gitWriteFolder } from './native'
 import type { GitWriteResult } from './schema'
 
 /** The document's folder, every page in it: pages a `.fig` had not loaded yet load first. */
-export function folderFilesOf(graph: SceneGraph): TomadoraFile[] {
+export function folderFilesOf(graph: SceneGraph): OnnichFile[] {
   populateWholeFigDocument(graph)
-  return encodeTomadoraFolder(graph)
+  return encodeOnnichFolder(graph)
 }
 
 /** A document from its folder's files, by their path in it. */
 export function graphFromFolderFiles(
   files: ReadonlyMap<string, Uint8Array>
-): Promise<TomadoraReadResult> {
-  return decodeTomadoraFolder((path) => Promise.resolve(files.get(path) ?? null))
+): Promise<OnnichReadResult> {
+  return decodeOnnichFolder((path) => Promise.resolve(files.get(path) ?? null))
 }
 
 /** Writes the document into its folder, rewriting only the files that changed. */
@@ -34,12 +34,12 @@ export function writeGitDocument(dir: string, graph: SceneGraph): Promise<GitWri
 }
 
 /** The document as its folder holds it on disk now. */
-export async function readGitDocument(dir: string): Promise<TomadoraReadResult> {
+export async function readGitDocument(dir: string): Promise<OnnichReadResult> {
   return graphFromFolderFiles(await gitReadFolder(dir))
 }
 
 /** The document as its folder was at `rev`, for a past version. */
-export async function readGitDocumentAt(dir: string, rev: string): Promise<TomadoraReadResult> {
+export async function readGitDocumentAt(dir: string, rev: string): Promise<OnnichReadResult> {
   return graphFromFolderFiles(await gitReadTree(dir, rev))
 }
 

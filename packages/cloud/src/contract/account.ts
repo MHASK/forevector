@@ -31,19 +31,12 @@ export const cloudAccountStatusResponseSchema = v.object({
 /** Accepting the server's terms: the version the person read, which must be the current one. */
 export const cloudTermsAcceptanceSchema = v.object({ version: v.pipe(v.string(), v.minLength(1)) })
 
-/**
- * Forevector: how a desktop app's `client_id` for a device code starts, before its connection's
- * ID. Apps from before the rename start it `openpencil-desktop:`, which servers still accept.
- */
+/** How a desktop app's `client_id` for a device code starts, before its connection's ID. */
 export const CLOUD_DESKTOP_CLIENT_PREFIX = 'tomadora-desktop:'
-const LEGACY_DESKTOP_CLIENT_PREFIX = 'openpencil-desktop:'
 
 /** Whether a device code is asked for by a desktop app, as its `client_id` says. */
 export function isCloudDesktopClient(clientId: string): boolean {
-  return (
-    clientId.startsWith(CLOUD_DESKTOP_CLIENT_PREFIX) ||
-    clientId.startsWith(LEGACY_DESKTOP_CLIENT_PREFIX)
-  )
+  return clientId.startsWith(CLOUD_DESKTOP_CLIENT_PREFIX)
 }
 
 /**

@@ -1,10 +1,10 @@
 /**
- * Forevector: the script layer the Code panel shows, followed as the canvas changes, since a run
+ * The script layer the Code panel shows, followed as the canvas changes, since a run
  * by a teammate or an agent changes the record too.
  */
 import { computed, type ComputedRef } from 'vue'
 
-import { resolveEditorProfile } from '@open-pencil/core'
+import { resolveEditorProfile } from '@onnich/core'
 
 import type { EditorStore } from '@/app/editor/active-store'
 

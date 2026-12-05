@@ -3,11 +3,11 @@ import { expect, setDefaultTimeout, test } from 'bun:test'
 import { open } from '#core-tests/helpers/fig/archive'
 import { fixtureBytes, layerNamed, recordsOf } from '#core-tests/helpers/fig/patch'
 
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import { getSharedStyles } from '@open-pencil/scene-graph/shared-styles'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { exportFigFile } from '@onnich/core/io/formats/fig'
+import { parseFigBuffer } from '@onnich/fig'
+import { guidToString } from '@onnich/kiwi/fig/guid'
+import { getSharedStyles } from '@onnich/scene-graph/shared-styles'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { hasPendingReaderPages } from '#core/kiwi/fig/session/document-state'
 
@@ -58,7 +58,7 @@ test('styles added to an opened file are written on the internal canvas, not as 
   const internal = records.find((record) => record.type === 'CANVAS' && record.internalOnly)
   const definition = records.find((record) => record.name === 'Brand')
   expect(definition?.parentIndex?.guid).toEqual(expectDefined(internal?.guid))
-  // A style made in OpenPencil is saved under its own ID, as a new layer is.
+  // A style made in Onnich is saved under its own ID, as a new layer is.
   expect(guidToString(expectDefined(definition?.guid))).toBe(style.id)
   // The page's layers keep their records: the style takes no place among them.
   const before = recordsOf(bytes)

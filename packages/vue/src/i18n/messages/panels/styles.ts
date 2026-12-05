@@ -1,7 +1,7 @@
 import { count } from '@nanostores/i18n'
 
 /**
- * Forevector: making and managing local styles: the "+" and edit buttons of the style pickers,
+ * Making and managing local styles: the "+" and edit buttons of the style pickers,
  * the style editor, and the Local styles list shown with nothing selected.
  */
 export const stylesPanelMessageDefaults = {

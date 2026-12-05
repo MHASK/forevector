@@ -1,7 +1,7 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { getAxisAlignedWorldBounds } from '@open-pencil/scene-graph/coordinate'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
-import { slideRows } from '@open-pencil/scene-graph/slides'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { getAxisAlignedWorldBounds } from '@onnich/scene-graph/coordinate'
+import type { VisualBounds } from '@onnich/scene-graph/geometry'
+import { slideRows } from '@onnich/scene-graph/slides'
 
 import { findPageId } from './subgraph'
 import type { ExportRequest } from './types'
@@ -10,12 +10,12 @@ import type { ExportRequest } from './types'
 export interface ExportNodes {
   pageId: string
   nodeIds: string[]
-  /** Forevector: the area drawn, a slice's, in place of what the layers cover. */
+  /** The area drawn, a slice's, in place of what the layers cover. */
   bounds?: VisualBounds
 }
 
 /**
- * Forevector: what a slice exports, as Figma's do: everything on its page that shows inside its
+ * What a slice exports, as Figma's do: everything on its page that shows inside its
  * area, cut to it; other slices draw nothing and are left out.
  */
 function sliceExportNodes(graph: SceneGraph, slice: SceneNode, pageId: string): ExportNodes | null {
@@ -75,7 +75,7 @@ export function resolveExportNodes(request: ExportRequest): ExportNodes | null {
       return { pageId, nodeIds: request.target.nodeIds }
     }
     case 'node': {
-      // Forevector: a slice exports the area it marks.
+      // A slice exports the area it marks.
       const slice = request.graph.getNode(request.target.nodeId)
       if (slice?.type === 'SLICE') {
         const pageId = findPageId(request.graph, slice.id)

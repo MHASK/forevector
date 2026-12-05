@@ -8,7 +8,7 @@ import { parseDate } from '@internationalized/date'
 
 let service: TestService
 
-const ORG = 'https://registry.npmjs.org/-/org/open-pencil/package'
+const ORG = 'https://registry.npmjs.org/-/org/onnich/package'
 const DOWNLOADS = 'https://api.npmjs.org/downloads/range/'
 // The cron fires just after midnight, so the day that just ended is Oct 19.
 const RUN_AT = new Date('2026-10-20T00:05:00.000Z')
@@ -55,7 +55,7 @@ beforeEach(async () => {
   service.fetchCalls.length = 0
   service.clearResponses()
   service.setNow(RUN_AT)
-  answerOrg(['@open-pencil/vue', '@open-pencil/core'])
+  answerOrg(['@onnich/vue', '@onnich/core'])
   answerDownloads(7)
 })
 
@@ -69,8 +69,8 @@ describe('npm downloads', () => {
     expect(failed).not.toContain('npm')
     const asked = { start: '2025-04-28', end: '2026-10-19' }
     expect(downloadCalls()).toEqual([
-      { ...asked, name: '@open-pencil/core' },
-      { ...asked, name: '@open-pencil/vue' }
+      { ...asked, name: '@onnich/core' },
+      { ...asked, name: '@onnich/vue' }
     ])
     const rows = await database()
       .selectFrom('npmDownloads')
@@ -79,8 +79,8 @@ describe('npm downloads', () => {
       .orderBy('package')
       .execute()
     expect(rows).toEqual([
-      { package: '@open-pencil/core', days: 540 },
-      { package: '@open-pencil/vue', days: 540 }
+      { package: '@onnich/core', days: 540 },
+      { package: '@onnich/vue', days: 540 }
     ])
   })
 
@@ -98,7 +98,7 @@ describe('npm downloads', () => {
     const settled = await database()
       .selectFrom('npmDownloads')
       .select(['day', 'downloads'])
-      .where('package', '=', '@open-pencil/core')
+      .where('package', '=', '@onnich/core')
       .where('day', '>=', '2026-10-17')
       .orderBy('day')
       .execute()
@@ -114,7 +114,7 @@ describe('npm downloads', () => {
   test('a package published later is filled from as far back as npm keeps', async () => {
     await runSnapshot(service.env, service.services)
     service.fetchCalls.length = 0
-    answerOrg(['@open-pencil/vue', '@open-pencil/core', '@open-pencil/taffy'])
+    answerOrg(['@onnich/vue', '@onnich/core', '@onnich/taffy'])
     service.setNow(new Date('2026-10-21T00:05:00.000Z'))
     await runSnapshot(service.env, service.services)
     expect(downloadCalls().map(({ start }) => start)).toEqual([
@@ -125,7 +125,7 @@ describe('npm downloads', () => {
   })
 
   test('npm failing for one package records nothing, so the next run asks again', async () => {
-    service.respond(`${DOWNLOADS}2025-04-28:2026-10-19/@open-pencil/vue`, () =>
+    service.respond(`${DOWNLOADS}2025-04-28:2026-10-19/@onnich/vue`, () =>
       Response.json({ error: 'busy' }, { status: 503 })
     )
     const { failed } = await runSnapshot(service.env, service.services)

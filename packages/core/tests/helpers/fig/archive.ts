@@ -1,9 +1,9 @@
 import { deflateSync } from 'fflate'
 
-import { parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { type parseFigBuffer, writeFigArchive } from '@open-pencil/fig'
-import { getCompiledSchema, getSchemaBytes } from '@open-pencil/kiwi/fig/codec'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { parseFigFile } from '@onnich/core/io/formats/fig'
+import { type parseFigBuffer, writeFigArchive } from '@onnich/fig'
+import { getCompiledSchema, getSchemaBytes } from '@onnich/kiwi/fig/codec'
+import { expectDefined } from '@onnich/test-support/assert'
 
 /** Opens saved bytes as the editor does: only the first page is read up front. */
 export const open = (bytes: Uint8Array) =>

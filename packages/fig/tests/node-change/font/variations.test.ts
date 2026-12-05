@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test'
 
-import { nodeChangeToProps, sceneNodeToKiwi } from '@open-pencil/fig/node-change'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { nodeChangeToProps, sceneNodeToKiwi } from '@onnich/fig/node-change'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { SceneGraph } from '@onnich/scene-graph'
 
 const OPSZ = 0x6f70737a
 

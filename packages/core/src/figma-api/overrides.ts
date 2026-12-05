@@ -6,10 +6,10 @@ import type {
   SceneGraph,
   SceneNode,
   Stroke
-} from '@open-pencil/scene-graph'
-import { findInstanceAncestor } from '@open-pencil/scene-graph/instances'
-import type { InstanceOverrideState } from '@open-pencil/scene-graph/instances/overrides'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@onnich/scene-graph'
+import { findInstanceAncestor } from '@onnich/scene-graph/instances'
+import type { InstanceOverrideState } from '@onnich/scene-graph/instances/overrides'
+import { appendAll } from '@onnich/std/arrays'
 
 import { graphOf } from '#core/figma-api/graph'
 
@@ -129,7 +129,7 @@ const PROPERTY_FIELDS: Record<ComponentPropertyReferenceField, readonly string[]
   SLOT_CONTENT: []
 }
 
-// Forevector: the editor's Reset menu (`editor/components/overrides.ts`) reads these too.
+// The editor's Reset menu (`editor/components/overrides.ts`) reads these too.
 export function propertyFields(node: SceneNode): Set<string> {
   return new Set(node.componentPropertyReferences.flatMap(({ field }) => PROPERTY_FIELDS[field]))
 }

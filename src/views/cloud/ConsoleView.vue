@@ -2,7 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { usePortal } from '@/app/cloud-portal/context'
 import { CONFIRM_PAGE } from '@/app/cloud-portal/navigation'
@@ -90,7 +90,7 @@ const sections = computed<PortalSection[]>(() => {
       label: value.profile,
       group: value.sectionAccount
     },
-    // Only a server that sells plans has one to show. Forevector: and only with billing on.
+    // Only a server that sells plans has one to show. And only with billing on.
     ...(FOREVECTOR_BILLING && portal.discovery.billing
       ? [
           {

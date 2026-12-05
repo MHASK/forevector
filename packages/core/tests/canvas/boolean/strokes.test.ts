@@ -2,10 +2,10 @@ import { afterAll, describe, expect, spyOn, test } from 'bun:test'
 
 import { renderRow } from '#core-tests/helpers/figma-rows'
 
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { SceneGraph, type Stroke } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SkiaRenderer } from '@onnich/core/canvas'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import { SceneGraph, type Stroke } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { makeBooleanOperationPath } from '#core/canvas/boolean'
 

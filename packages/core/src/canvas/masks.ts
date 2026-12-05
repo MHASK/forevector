@@ -1,7 +1,7 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { MaskType } from '@open-pencil/scene-graph'
-import { maskRuns } from '@open-pencil/scene-graph/masks'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import type { Canvas } from '@onnich/canvaskit'
+import type { MaskType } from '@onnich/scene-graph'
+import { maskRuns } from '@onnich/scene-graph/masks'
+import type { Rect } from '@onnich/scene-graph/primitives'
 
 import { resetEffectLayerPaint } from './renderer/paints'
 import type { SkiaRenderer } from './renderer/skia'

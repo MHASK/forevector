@@ -1,5 +1,5 @@
 /**
- * Forevector: what narrows the Tasks tab, after Aura's task filters (aura-shell
+ * What narrows the Tasks tab, after Aura's task filters (aura-shell
  * `components/tasks/taskFilters.ts:35-82`, `TasksFilterBar.tsx:361-371`): AND across kinds, OR
  * within one; the search matches a task's title and description, case aside. `file` keeps the tasks
  * that point at this file ("This file"), which Aura has no counterpart for.

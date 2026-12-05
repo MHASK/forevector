@@ -1,4 +1,4 @@
-import type { BehaviourSpec } from '@open-pencil/scene-graph/behaviours'
+import type { BehaviourSpec } from '@onnich/scene-graph/behaviours'
 
 import { node, type BaseProps, type TreeNode } from '../tree'
 import { REKA_ELEMENTS, type BindingProp, type RekaNamespaces } from './index'

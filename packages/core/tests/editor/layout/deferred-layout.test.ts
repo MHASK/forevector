@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
+import { createEditor } from '@onnich/core'
 
 /**
  * A hugging column inside a hugging board: `count` rows, each a hugging row of two rectangles.

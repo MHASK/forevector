@@ -8,7 +8,7 @@ import type {
   CloudSocialProvider,
   DocumentReportReason,
   WorkspaceRole
-} from '@open-pencil/cloud/contract'
+} from '@onnich/cloud/contract'
 
 export type PortalSection = {
   id: string

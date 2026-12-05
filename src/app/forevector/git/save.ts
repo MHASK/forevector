@@ -1,5 +1,5 @@
 /**
- * Forevector: saving a file kept in a git folder. Instead of a `.fig`, the document is written as
+ * Saving a file kept in a git folder. Instead of a `.fig`, the document is written as
  * its `<Name>.tomadora` folder of readable files, rewriting only the files that changed. A save
  * never commits by itself: commits come at the moments `commits.ts` names. While the folder
  * changed on disk unseen (`outside.ts`), autosave leaves it alone; a save the person asks for
@@ -8,8 +8,8 @@
  * The document's save actions call `save` first (`document/io/source/actions.ts`); it answers
  * null for any file not in a git folder, which then saves as it always did.
  */
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { createMutex } from '@open-pencil/std/async'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { createMutex } from '@onnich/std/async'
 
 import type { StorageDocumentBinding } from '@/app/integrations/storage/types'
 

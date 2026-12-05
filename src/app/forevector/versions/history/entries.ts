@@ -1,5 +1,5 @@
 /**
- * Forevector: what a file's version history lists (plans: `diff.md`, SIMPLIFIED FOR DESIGN,
+ * What a file's version history lists (plans: `diff.md`, SIMPLIFIED FOR DESIGN,
  * History): its versions on a team server, each merge into main ("Merged: Make onboarding dark")
  * with main just before it ("Before merging: Make onboarding dark"), and each finished Live agent
  * run ("Claude · 14 layers"), newest first. A merge and a run show the document as they left it,
@@ -7,7 +7,7 @@
  * are listed and cannot be opened. Main before a merge is listed only where its copy is kept
  * (`use.ts`).
  */
-import type { DocumentVersion } from '@open-pencil/cloud/contract'
+import type { DocumentVersion } from '@onnich/cloud/contract'
 
 import { mergeBeforeSnapshotKey, mergedSnapshotKey } from '@/app/forevector/versions/snapshots'
 import type { Branch, BranchId } from '@/app/forevector/versions/types'

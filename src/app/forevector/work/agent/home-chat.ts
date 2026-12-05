@@ -1,5 +1,5 @@
 /**
- * Forevector: the chat in Home's agent pane, after Aura's conversation beside Home
+ * The chat in Home's agent pane, after Aura's conversation beside Home
  * (`components/home/useHomeAura.ts`): one per place Home shows, `home:<serverId>:<workspaceId>`
  * for a team, else `home:device`, with the work tools and no document of its own. A run's
  * conversation picked to read ("Open conversation") takes the pane's place until the person goes

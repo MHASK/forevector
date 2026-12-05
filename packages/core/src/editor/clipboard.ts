@@ -1,20 +1,17 @@
 import { uniq } from 'es-toolkit'
 
-import { parseFigmaClipboard } from '@open-pencil/fig/clipboard'
-import { CommittedGraphEventError, type SceneNode } from '@open-pencil/scene-graph'
-import { attachedConnectors } from '@open-pencil/scene-graph/connectors'
-import {
-  getAxisAlignedBoundsInParent,
-  getNodeLocalMatrix
-} from '@open-pencil/scene-graph/coordinate'
+import { parseFigmaClipboard } from '@onnich/fig/clipboard'
+import { CommittedGraphEventError, type SceneNode } from '@onnich/scene-graph'
+import { attachedConnectors } from '@onnich/scene-graph/connectors'
+import { getAxisAlignedBoundsInParent, getNodeLocalMatrix } from '@onnich/scene-graph/coordinate'
 import {
   cycleSafeParent,
   keepUsedMainComponents,
   usedMainComponents
-} from '@open-pencil/scene-graph/instances'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
-import { layerImageHashes } from '@open-pencil/scene-graph/transfer'
-import { keepPastedBoundPaints, type AppliedBoundPaints } from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/instances'
+import type { Rect, Vector } from '@onnich/scene-graph/primitives'
+import { layerImageHashes } from '@onnich/scene-graph/transfer'
+import { keepPastedBoundPaints, type AppliedBoundPaints } from '@onnich/scene-graph/variables'
 
 import { prepareClipboardImport } from '#core/clipboard/fig-import'
 import { computeAllLayouts, computeLayoutsAroundEach } from '#core/layout'
@@ -45,7 +42,7 @@ import type { EditorContext } from './types'
 
 type PasteOptions = {
   replaceSelection?: boolean
-  /** Forevector: Paste over selection: on top of the selection, beside it, at its x and y. */
+  /** Paste over selection: on top of the selection, beside it, at its x and y. */
   overSelection?: boolean
 }
 
@@ -68,7 +65,7 @@ export function duplicateNode(
 
 export function createClipboardActions(
   ctx: EditorContext,
-  // Forevector: what reads video clips placed on the canvas; none leaves them out.
+  // What reads video clips placed on the canvas; none leaves them out.
   videoReader: VideoReader | null = null
 ) {
   function duplicateSelected(selectedNodes: SceneNode[]) {
@@ -154,13 +151,13 @@ export function createClipboardActions(
     }
   }
 
-  /** Forevector: the parents of `ids` now. */
+  /** The parents of `ids` now. */
   function parentsOf(ids: readonly string[]): string[] {
     return uniq(ids.flatMap((id) => ctx.graph.getNode(id)?.parentId ?? []))
   }
 
   /**
-   * Forevector: lays out the pasted layers, and the auto layouts they joined with the frames
+   * Lays out the pasted layers, and the auto layouts they joined with the frames
    * around them, rather than their whole page, which on a large page took longer than the paste.
    */
   function layOutPasted(created: readonly string[], parentIds: readonly string[]) {
@@ -192,7 +189,7 @@ export function createClipboardActions(
       forward: () => {
         if (operation) operation.redo()
         else recreateSnapshots(ctx, allNodes, pageId)
-        // Forevector: the pasted layers and the frames they joined, not the whole page.
+        // The pasted layers and the frames they joined, not the whole page.
         if (operation) computeAllLayouts(ctx.graph, pageId)
         else layOutPasted(created, parents)
         ctx.setSelectedIds(new Set(created))
@@ -217,7 +214,7 @@ export function createClipboardActions(
     let created: string[] = []
     ctx.undo.runBatch('Paste', () => {
       const dependencies = importClipboardDependenciesWithUndo(ctx, snapshot)
-      created = pasteOpenPencilNodes(
+      created = pasteOnnichNodes(
         dependencies.nodes,
         snapshot.placement,
         snapshot.images,
@@ -265,7 +262,7 @@ export function createClipboardActions(
           replaceTargetsWithCreated(ctx, created, replacementTargets, prevSelection, operation)
         } else {
           if (overTargets.length > 0) {
-            // Forevector: as in the replace above, then on top of the selection.
+            // As in the replace above, then on top of the selection.
             placementActions.keepCanvasTransforms(
               created,
               created.flatMap((id) => {
@@ -293,7 +290,7 @@ export function createClipboardActions(
     }
   }
 
-  function pasteOpenPencilNodes(
+  function pasteOnnichNodes(
     nodes: Array<ClipboardNodeTree>,
     placement: ClipboardPlacement,
     images: Map<string, Uint8Array>,
@@ -304,7 +301,7 @@ export function createClipboardActions(
   ) {
     const prevSelection = new Set(ctx.state.selectedIds)
     const replacementTargets = options.replaceSelection ? selectedReplacementTargets(ctx) : []
-    // Forevector: Paste over selection.
+    // Paste over selection.
     const overTargets = selectedOverTargets(ctx, options.overSelection)
     for (const [hash, bytes] of images) ctx.graph.images.set(hash, bytes)
 

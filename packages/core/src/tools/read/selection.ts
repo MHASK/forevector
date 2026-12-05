@@ -35,7 +35,7 @@ export const getSelection = defineTool({
 export const selectNodes = defineTool({
   name: 'set_selection',
 
-  // Forevector: in the app an agent's selection is its own, drawn as its presence.
+  // In the app an agent's selection is its own, drawn as its presence.
   description:
     'Select one or more nodes by ID. In the app this is your own selection, which people see outlined as yours; their selection stays as it is, and get_selection still reads theirs.',
   execution: { kind: 'sync', mutation: 'view' },

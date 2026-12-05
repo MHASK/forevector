@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
 
 import { createMemoryHistory, createRouter } from 'vue-router'
 
-import { fetchStub } from '@open-pencil/test-support/fetch'
+import { fetchStub } from '@onnich/test-support/fetch'
 
 import {
   acceptCloudInvitation,
@@ -39,7 +39,7 @@ beforeEach(() => {
   spyOn(globalThis, 'fetch').mockImplementation(
     fetchStub(async (input) => {
       const url = new URL(input instanceof Request ? input.url : String(input))
-      // Forevector: Tomadora's names.
+      // Onnich's names.
       if (url.pathname === '/.well-known/tomadora')
         return Response.json(cloudDiscoveryFixture(ORIGIN))
       const answer = answers[url.pathname]

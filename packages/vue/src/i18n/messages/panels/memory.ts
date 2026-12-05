@@ -1,7 +1,7 @@
 import { params } from '@nanostores/i18n'
 
 /**
- * Forevector: a file's design memory, a page of Brand in the Design editor's left pane: the rules
+ * A file's design memory, a page of Brand in the Design editor's left pane: the rules
  * people and agents follow there, the frames pinned as its look, and the rules agents suggest for a
  * person to accept or dismiss.
  */

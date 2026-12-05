@@ -5,8 +5,8 @@ import {
   FontManager,
   documentFontStatus,
   UnsupportedFontFormatError
-} from '@open-pencil/core/text'
-import { SceneGraph } from '@open-pencil/scene-graph'
+} from '@onnich/core/text'
+import { SceneGraph } from '@onnich/scene-graph'
 
 function pageId(graph: SceneGraph): string {
   return graph.getPages()[0].id

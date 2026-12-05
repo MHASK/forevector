@@ -1,6 +1,6 @@
-import type { DocumentChange, RecordEditOptions } from '@open-pencil/core'
-import type { FigmaAPI } from '@open-pencil/core/figma-api'
-import { graphOf } from '@open-pencil/core/figma-api'
+import type { DocumentChange, RecordEditOptions } from '@onnich/core'
+import type { FigmaAPI } from '@onnich/core/figma-api'
+import { graphOf } from '@onnich/core/figma-api'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import { ensureGraphFonts } from '@/app/editor/fonts'
@@ -17,7 +17,7 @@ export function automationUndoLabel(operation: string): string {
 }
 
 export function isAutomationUndoLabel(label: string | null): boolean {
-  // Forevector: a Live run renames its steps after itself ("Claude · Make onboarding dark"), and
+  // A Live run renames its steps after itself ("Claude · Make onboarding dark"), and
   // an outside agent's steps carry its name ("Claude Code: render", `forevector/teammates/undo`).
   return (
     label?.startsWith(`${AUTOMATION_UNDO_LABEL}: `) === true ||
@@ -117,7 +117,7 @@ export async function recordAgentEdit<T>(
  * for the document's other agent edits, as tool calls do, so neither records the other's changes;
  * cancelled while it waits, it never runs, and cancelled while it runs, it is rolled back. The
  * next edit's turn comes once the step is recorded, not after its fonts load.
- * Forevector: `restoresSelection` lets undo and redo bring back the selection, as a script layer's
+ * `restoresSelection` lets undo and redo bring back the selection, as a script layer's
  * run needs (`forevector/script/run.ts`).
  */
 export async function executeWithDocumentUndo<T>(

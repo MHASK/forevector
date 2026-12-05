@@ -13,8 +13,8 @@ import {
   type SharedStyleType,
   type TextBindableField,
   type Variable
-} from '@open-pencil/scene-graph'
-import { boundNumberValue, reconcileVariableBindings } from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph'
+import { boundNumberValue, reconcileVariableBindings } from '@onnich/scene-graph/variables'
 
 import { figmaFills } from '#core/figma-api/accessors/visual'
 import { parseFigmaPaints, withVideoPosters, type FigmaPaint } from '#core/figma-api/paints'
@@ -30,7 +30,7 @@ import { variableAlias, type FigmaVariableAlias } from '#core/figma-api/variable
 
 import { releaseUsers, restyleUsers, styleConsumers, type LayerUpdate } from './apply'
 
-/** The kinds of style OpenPencil keeps: Figma's, apart from custom animations. */
+/** The kinds of style Onnich keeps: Figma's, apart from custom animations. */
 export type FigmaStyleType = Exclude<StyleType, 'CUSTOM_ANIMATION'>
 
 export const STYLE_TYPES: Record<FigmaStyleType, SharedStyleType> = {

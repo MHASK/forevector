@@ -6,7 +6,7 @@ import {
 } from '@internationalized/date'
 import { createSharedComposable, useNow } from '@vueuse/core'
 
-import { useLocale } from '@open-pencil/vue/i18n'
+import { useLocale } from '@onnich/vue/i18n'
 
 /** How each kind of date in the interface reads, shown here in English. */
 const DATE_FORMATS = {
@@ -38,7 +38,7 @@ const formats = new Map<string, Intl.DateTimeFormat>()
 const relativeFormats = new Map<string, Intl.RelativeTimeFormat>()
 
 /**
- * Forevector: how a relative time reads: `short`, "5 min. ago", or `long`, "5 minutes ago", as
+ * How a relative time reads: `short`, "5 min. ago", or `long`, "5 minutes ago", as
  * Paper's comments write it.
  */
 export type RelativeTimeStyle = 'short' | 'long'
@@ -91,7 +91,7 @@ export function formatTimeOrDay(value: DateInput, now: number, locale: string): 
  * "now", "5 min. ago", "3 hr. ago", then "yesterday" or "3 days ago" by calendar day, then a short
  * date; empty for a bad date. Days count midnights where the person is, not 24-hour spans, so
  * something from late the day before yesterday never reads as "yesterday".
- * Forevector: the `long` style spells units out, "5 minutes ago", and under a minute reads
+ * The `long` style spells units out, "5 minutes ago", and under a minute reads
  * `justNow` when given ("just now", as Paper's comments say), else the locale's "now".
  */
 export function formatRelativeTime(
@@ -128,7 +128,7 @@ export function useDateFormat() {
     format: (value: DateInput, format: DateFormat) => formatDate(value, format, locale.value),
     timeOrDay: (value: DateInput) => formatTimeOrDay(value, now.value.getTime(), locale.value),
     relative: (value: DateInput) => formatRelativeTime(value, now.value.getTime(), locale.value),
-    // Forevector: comments' long relative times, "just now", "6 minutes ago".
+    // Comments' long relative times, "just now", "6 minutes ago".
     relativeLong: (value: DateInput, justNow?: string) =>
       formatRelativeTime(value, now.value.getTime(), locale.value, 'long', justNow)
   }

@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { Window } from 'happy-dom'
 
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { asDouble } from '@onnich/test-support/doubles'
 
 import { cliCommand, shellQuote, taskPrompt } from '@/app/forevector/canvas/brand/agents'
 import { GUIDE_END, GUIDE_START, guideBlock, withGuide } from '@/app/forevector/canvas/brand/guides'

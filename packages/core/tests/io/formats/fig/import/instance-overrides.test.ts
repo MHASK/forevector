@@ -1,8 +1,8 @@
 import { describe, test, expect } from 'bun:test'
 
-import { materializeDocument } from '@open-pencil/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { materializeDocument } from '@onnich/fig'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { expectDefined } from '@onnich/test-support/assert'
 const ID = { m00: 1, m01: 0, m02: 0, m10: 0, m11: 1, m12: 0 }
 const SIZE = { x: 100, y: 100 }
 

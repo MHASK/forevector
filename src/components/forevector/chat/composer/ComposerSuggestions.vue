@@ -2,14 +2,14 @@
 import { tv } from 'tailwind-variants'
 import { nextTick, useTemplateRef, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { markedRuns } from '@/app/forevector/chat/composer/marked'
 import type { ComposerSuggestions } from '@/components/chat/composer/useChatEditor'
 import composerTheme from '@/theme/forevector/chat/composer'
 
 /**
- * Forevector: the composer's `@` and `/` list, Aura's (aura-shell `components/ui/composer.tsx`
+ * The composer's `@` and `/` list, Aura's (aura-shell `components/ui/composer.tsx`
  * 431-462, `composerSuggestions.tsx` `SuggestionRow`): a tab on the box's top edge whose rows are
  * one line each. A command reads "/ name  what it does", a mention "glyph name  where"; the
  * letters the typed text matched stay full strength and the rest dim. The keys stay in the field

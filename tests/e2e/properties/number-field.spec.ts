@@ -1,4 +1,4 @@
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { expect, test, useEditorSetup } from '#tests/e2e/fixtures'
 import type * as BoundSizeScene from '#tests/helpers/canvas/bound-size/scene'
@@ -92,7 +92,7 @@ test('mixed numeric edits cancel per-node values and commit zero in one undo ste
   await editor.canvas.selectAll()
   const values = () =>
     editor.page.evaluate(() =>
-      window.openPencil
+      window.onnich
         ?.getStore?.()
         .getSelectedNodes()
         .map((node) => node.x)
@@ -107,7 +107,7 @@ test('mixed numeric edits cancel per-node values and commit zero in one undo ste
   await input.fill('0')
   await input.press('Enter')
   expect(await values()).toEqual([0, 0])
-  await editor.page.evaluate(() => window.openPencil?.getStore?.().undoAction())
+  await editor.page.evaluate(() => window.onnich?.getStore?.().undoAction())
   expect(await values()).toEqual(original)
 })
 

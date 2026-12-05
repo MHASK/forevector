@@ -6,8 +6,8 @@ const ERROR_DEADLINE_MS = 5_000
 describe('editor content security policy', () => {
   it('starts the editor with its scripts, WebAssembly, and eval allowed', async () => {
     await browser.waitUntil(
-      async () => browser.execute(() => Boolean(window.openPencil?.getStore?.())),
-      { timeout: 30_000, timeoutMsg: 'OpenPencil store did not initialize' }
+      async () => browser.execute(() => Boolean(window.onnich?.getStore?.())),
+      { timeout: 30_000, timeoutMsg: 'Onnich store did not initialize' }
     )
     const evaluated = await browser.execute(() => {
       try {

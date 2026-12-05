@@ -1,14 +1,14 @@
 import { watch, type Ref } from 'vue'
 import type { Awareness } from 'y-protocols/awareness'
 
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import { publishedAgents } from '@/app/forevector/teammates/label'
 import { presenceOf, setOwnerColor, setOwnerName } from '@/app/presence/registry'
 
 /**
- * Publish our agents to the room while connected; they take our collaborator color. Forevector:
+ * Publish our agents to the room while connected; they take our collaborator color.
  * and our name, so everyone sees whose agent each is ("Claude Code · Mo", `teammates/label.ts`).
  */
 export function publishLocalAgents(

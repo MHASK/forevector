@@ -1,7 +1,7 @@
 import { count } from '@nanostores/i18n'
 
 /**
- * Forevector: the layers panel's search (find and replace across a file's layers and text), and
+ * The layers panel's search (find and replace across a file's layers and text), and
  * Replace color, which gives every use of a colour or variable another one.
  */
 export const searchPanelMessageDefaults = {

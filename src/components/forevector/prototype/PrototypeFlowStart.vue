@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { PrototypeFlowStart, SceneNode } from '@open-pencil/scene-graph'
+import type { PrototypeFlowStart, SceneNode } from '@onnich/scene-graph'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { editPrototype } from '@/app/forevector/prototype/edit'
@@ -16,7 +16,7 @@ import { usePrototypeLabels } from './labels'
 import PrototypeTextField from './PrototypeTextField.vue'
 
 /**
- * Forevector: a top-level frame's flow starting point, as Figma UI3's Flow starting point
+ * A top-level frame's flow starting point, as Figma UI3's Flow starting point
  * section: the plus starts a flow from the frame, named after the page's flows so far; its name
  * and description show in the player.
  */

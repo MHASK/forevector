@@ -1,9 +1,9 @@
 import { afterAll, describe, expect, test } from 'bun:test'
 
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { SceneGraph, type BlendMode, type Fill } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SkiaRenderer } from '@onnich/core/canvas'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import { SceneGraph, type BlendMode, type Fill } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { expectRgbaPixels } from '../helpers'
 

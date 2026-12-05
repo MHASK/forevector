@@ -1,5 +1,5 @@
 /**
- * Forevector: who writes in a file's design memory. A person goes by the name they have in the
+ * Who writes in a file's design memory. A person goes by the name they have in the
  * document's room, as their comments do (`src/app/comments/use.ts`), or this device's own name
  * outside one; an agent by the name it shows on the canvas.
  */

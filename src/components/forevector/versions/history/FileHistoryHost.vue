@@ -6,7 +6,7 @@ import { keepRunSnapshots } from '@/app/forevector/versions/history/runs'
 import { startUsedInIndex } from '@/app/forevector/versions/impacts/used-in'
 
 /**
- * Forevector: keeps, on this device, what the version history opens later: main as each merge
+ * Keeps, on this device, what the version history opens later: main as each merge
  * this device makes left it, and the document as each Live agent run left it. Also indexes where
  * components are used, for the Design panel's "Used in". Draws nothing.
  */

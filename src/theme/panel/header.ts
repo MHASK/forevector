@@ -1,5 +1,5 @@
 /**
- * Forevector: the selection header in the measured panel's terms: a 40px row over the separator,
+ * The selection header in the measured panel's terms: a 40px row over the separator,
  * 12 in from either side, its title 12px at weight 500 in gray-1, its buttons 24px squares with
  * radius 6 and no gap between them.
  */

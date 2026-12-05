@@ -1,13 +1,13 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneNode, Stroke } from '@open-pencil/scene-graph'
-import { nodeCornerRadii, nodeHasSmoothCorners } from '@open-pencil/scene-graph/corners'
+import type { Canvas } from '@onnich/canvaskit'
+import type { SceneNode, Stroke } from '@onnich/scene-graph'
+import { nodeCornerRadii, nodeHasSmoothCorners } from '@onnich/scene-graph/corners'
 import {
   borderWeights,
   strokeAlignShare,
   strokeSideWeights,
   type SideWeights
-} from '@open-pencil/scene-graph/geometry'
-import { minOf } from '@open-pencil/std/arrays'
+} from '@onnich/scene-graph/geometry'
+import { minOf } from '@onnich/std/arrays'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { normalizeDashPattern } from '#core/canvas/strokes/draw'

@@ -1,11 +1,7 @@
 import { computed, ref } from 'vue'
 
-import type {
-  FontFamilyOption,
-  LocalFontAccessState,
-  WebFontProviderId
-} from '@open-pencil/core/text'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { FontFamilyOption, LocalFontAccessState, WebFontProviderId } from '@onnich/core/text'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   clearDownloadedFontCache,

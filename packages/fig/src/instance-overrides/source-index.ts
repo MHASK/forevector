@@ -1,9 +1,9 @@
 import { createDocumentVariables, type DocumentVariables } from '#fig/document/variables'
 
-import type { GUID } from '@open-pencil/kiwi/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString, isUnsetGuid } from '@open-pencil/kiwi/fig/guid'
-import { compareOrderKeys } from '@open-pencil/scene-graph/order-keys'
+import type { GUID } from '@onnich/kiwi/fig'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { guidToString, isUnsetGuid } from '@onnich/kiwi/fig/guid'
+import { compareOrderKeys } from '@onnich/scene-graph/order-keys'
 
 import {
   assetIdsByKey,

@@ -1,5 +1,5 @@
 /**
- * Forevector: a file is edited live together, or branched without ceremony, by where it is
+ * A file is edited live together, or branched without ceremony, by where it is
  * (user, 2026-12-04: "Live together").
  *
  * - **Shared files edit main live.** A document in a room, a peer-to-peer live room or a Cloud
@@ -31,10 +31,10 @@
  * - If making the branch fails, the tab goes back to main, so no edit is lost; the edit then lands
  *   on main, and the tab stays unarmed until it opens again.
  */
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import type { DocumentKind } from '@open-pencil/scene-graph'
-import { errorMessage } from '@open-pencil/std/errors'
-import { messageStores } from '@open-pencil/vue/i18n'
+import { exportFigFile } from '@onnich/core/io/formats/fig'
+import type { DocumentKind } from '@onnich/scene-graph'
+import { errorMessage } from '@onnich/std/errors'
+import { messageStores } from '@onnich/vue/i18n'
 
 import type { EditorStore } from '@/app/editor/session'
 import { isGitBinding } from '@/app/forevector/git/binding'

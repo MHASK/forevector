@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Tomadora Capture"
+    "message": "Onnich Capture"
   },
   "extDescription": {
-    "message": "Skopiuj stronę internetową lub jej część i wklej ją do Tomadora jako edytowalne warstwy. Nic nie opuszcza twojego komputera."
+    "message": "Skopiuj stronę internetową lub jej część i wklej ją do Onnich jako edytowalne warstwy. Nic nie opuszcza twojego komputera."
   },
   "actionTitle": {
-    "message": "Skopiuj tę stronę do Tomadora"
+    "message": "Skopiuj tę stronę do Onnich"
   },
   "commandCapturePage": {
     "message": "Skopiuj całą stronę"
@@ -21,7 +21,7 @@
     "message": "Wybierz element"
   },
   "popupHint": {
-    "message": "Potem wklej ją do pliku Tomadora."
+    "message": "Potem wklej ją do pliku Onnich."
   },
   "popupPrivacy": {
     "message": "Nic nie opuszcza twojego komputera."
@@ -30,7 +30,7 @@
     "message": "Kopiowanie…"
   },
   "statusCopied": {
-    "message": "Skopiowano. Wklej to do pliku Tomadora."
+    "message": "Skopiowano. Wklej to do pliku Onnich."
   },
   "statusTooLarge": {
     "message": "Ta strona jest za duża do skopiowania (ponad 15 MB). Wybierz jej część."

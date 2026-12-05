@@ -2,7 +2,7 @@
 import { ColorAreaArea, ColorAreaRoot, ColorAreaThumb } from 'reka-ui'
 import { computed, shallowRef, useTemplateRef, watch, watchEffect } from 'vue'
 
-import { useColorSpaces } from '@open-pencil/vue/controls/color-model'
+import { useColorSpaces } from '@onnich/vue/controls/color-model'
 
 import { AREA_SIZE, saturationBrightnessPixels } from '@/components/color-picker-panel/backgrounds'
 import { useColorPickerPanelContext } from '@/components/color-picker-panel/context'
@@ -45,7 +45,7 @@ watchEffect(() => {
       y-channel="brightness"
       @update:color="ctx.onRekaColorUpdate"
     >
-      <!-- Forevector: the measured 232 x 244 area, radius 3.75, its thumb a 12px white ring with
+      <!-- The measured 232 x 244 area, radius 3.75, its thumb a 12px white ring with
       a dark halo. -->
       <ColorAreaArea
         class="relative size-full cursor-crosshair rounded-[0.234375rem]"

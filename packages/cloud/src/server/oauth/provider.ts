@@ -82,10 +82,10 @@ export function cloudOAuthProviderOptions(
     clientRegistrationDefaultApplicationType: 'infer',
     clientRegistrationDefaultScopes: [...CLOUD_OAUTH_SCOPES],
     // The document API, and the MCP endpoint that reaches the same documents for MCP clients.
-    // Forevector: named for the server product.
+    // Named for the server product.
     resources: [
-      { identifier: api, name: 'Tomadora Cloud API' },
-      { identifier: mcp, name: 'Tomadora Cloud MCP' }
+      { identifier: api, name: 'Onnich Cloud API' },
+      { identifier: mcp, name: 'Onnich Cloud MCP' }
     ],
     resourceSeedMode: 'merge',
     clientRegistrationDefaultResources: [api, mcp],

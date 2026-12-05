@@ -31,7 +31,7 @@ export function createComponentBridge(
       components.focusComponent(componentId, pages.switchPage),
     goToMainComponent: () =>
       components.goToMainComponent(selection.getSelectedNode(), pages.switchPage),
-    // Forevector: instance essentials (`components/instance-edits.ts`).
+    // Instance essentials (`components/instance-edits.ts`).
     getOverriddenProperties: components.getOverriddenProperties,
     hasInstanceOverrides: components.hasInstanceOverrides,
     resetInstanceOverrides: components.resetInstanceOverrides,

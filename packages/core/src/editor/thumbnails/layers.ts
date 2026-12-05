@@ -1,7 +1,7 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
-import { createPatternSourceLookup, patternSourceIds } from '@open-pencil/scene-graph/paints'
-import { appendAll } from '@open-pencil/std/arrays'
+import type { SceneGraph } from '@onnich/scene-graph'
+import type { VisualBounds } from '@onnich/scene-graph/geometry'
+import { createPatternSourceLookup, patternSourceIds } from '@onnich/scene-graph/paints'
+import { appendAll } from '@onnich/std/arrays'
 
 import { ResourceCache } from '#core/cache/resource'
 import { PatternTargets } from '#core/canvas/patterns/tiles'
@@ -56,7 +56,7 @@ const DEFAULT_SETTLE_MS = 150
 const DEFAULT_BUDGET_MS = 4
 const DEFAULT_MAX_IDLE_BYTES = 16 * 1024 * 1024
 /**
- * Forevector: layers drawn smaller than this, in thumbnail pixels, are left out. Half a pixel
+ * Layers drawn smaller than this, in thumbnail pixels, are left out. Half a pixel
  * cannot show, and a page's small icons and labels were most of what a thumbnail drew.
  */
 const SMALLEST_DRAWN_PIXELS = 0.5
@@ -382,7 +382,7 @@ export class LayerThumbnails {
   private draw({ nodeId, size }: LayerThumbnailRequest): LayerThumbnail | null {
     const { graph, renderer } = this.host
     const pageId = graph.getNode(nodeId) ? findPageId(graph, nodeId) : null
-    // Forevector: a layer on the page is framed by the canvas's own measure of it (`bounds.ts`).
+    // A layer on the page is framed by the canvas's own measure of it (`bounds.ts`).
     const bounds = pageId && renderer ? layerThumbnailBounds(renderer, graph, pageId, nodeId) : null
     if (!renderer || !pageId || !bounds) return null
     const longest = Math.max(bounds.maxX - bounds.minX, bounds.maxY - bounds.minY)
@@ -390,7 +390,7 @@ export class LayerThumbnails {
     const scale = size / longest
     const smallest = renderer.minDrawnExtent
     renderer.minDrawnExtent = SMALLEST_DRAWN_PIXELS / scale
-    // Forevector: text too small to read is drawn as a zoomed-out tile draws it, unshaped.
+    // Text too small to read is drawn as a zoomed-out tile draws it, unshaped.
     const leaveTextDetail = enterTileTextDetail(renderer, scale)
     try {
       const pixels = renderNodesToPixels(renderer.ck, renderer, graph, pageId, [nodeId], {

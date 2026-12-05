@@ -1,5 +1,5 @@
 /**
- * Forevector: the emoji a comment's reaction picker offers (user, 2026-12-04: comment-mode parity,
+ * The emoji a comment's reaction picker offers (user, 2026-12-04: comment-mode parity,
  * "reactions"), a few hundred common ones as text, drawn in the system's emoji font: no picture
  * set ships. One line each, `emoji|name|more words to find it by|t`, the last part marking emoji
  * that take a skin tone. Names are Unicode's short names, in English.

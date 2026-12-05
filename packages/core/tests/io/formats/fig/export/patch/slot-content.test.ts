@@ -1,13 +1,13 @@
 import { beforeAll, expect, setDefaultTimeout, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer, patchFigArchive, readStreamBytes } from '@open-pencil/fig'
-import type { GUID } from '@open-pencil/kiwi/fig'
-import { initCodec, type NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { readFixtureArrayBuffer } from '@open-pencil/test-support/paths'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { parseFigBuffer, patchFigArchive, readStreamBytes } from '@onnich/fig'
+import type { GUID } from '@onnich/kiwi/fig'
+import { initCodec, type NodeChange } from '@onnich/kiwi/fig/codec'
+import { guidToString } from '@onnich/kiwi/fig/guid'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
+import { readFixtureArrayBuffer } from '@onnich/test-support/paths'
 
 setDefaultTimeout(120_000)
 

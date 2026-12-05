@@ -1,5 +1,5 @@
 /*
- * Forevector: the logos of the AI systems agents are, which an agent's cursor label and editing
+ * The logos of the AI systems agents are, which an agent's cursor label and editing
  * tab show in place of the agent mark. Core ships none: the app hands over the SVG source of the
  * monochrome logos it bundles (`src/app/forevector/ai/logo-art.ts`), each a few filled paths on a
  * square grid drawn in `currentColor`, and core draws them in the label's text colour.

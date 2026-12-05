@@ -5,7 +5,7 @@
  * take `ringStrong`, a 2px ring: slider thumbs, and swatches, whose selection ring turns the focus
  * colour while focused rather than gaining a second ring.
  *
- * Forevector: the measured controls' focus, a 2px solid outline on the control's own edge in the
+ * The measured controls' focus, a 2px solid outline on the control's own edge in the
  * focus blue (`--color-ring`, which forevector/chrome.css points at `--color-focus`), no glow; a
  * row draws it 2px inside. An outline draws in forced-colors modes too, where box shadows are
  * dropped.

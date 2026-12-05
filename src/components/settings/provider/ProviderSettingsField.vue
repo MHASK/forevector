@@ -30,7 +30,7 @@ const control = computed(() => ({
 }))
 
 const emit = defineEmits<{ clear: []; blur: [] }>()
-// Forevector: in the Settings window a field is the settings `Field` of Aura (`settings-aura.ts`).
+// In the Settings window a field is the settings `Field` of Aura (`settings-aura.ts`).
 const layout = useSettingsLayoutTheme().slots
 </script>
 

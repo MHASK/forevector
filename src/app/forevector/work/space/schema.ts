@@ -1,5 +1,5 @@
 /**
- * Forevector: how a space's Yjs document is laid out. The root names are shared with the team
+ * How a space's Yjs document is laid out. The root names are shared with the team
  * server (`WORK_SPACE_ROOTS` in the Cloud contract), which keeps a text copy of every project's
  * space and writes a claim's take into it.
  *
@@ -26,7 +26,7 @@
  */
 import * as v from 'valibot'
 
-import { WORK_PREVIEWS_ROOT, WORK_SPACE_ROOTS } from '@open-pencil/cloud/contract'
+import { WORK_PREVIEWS_ROOT, WORK_SPACE_ROOTS } from '@onnich/cloud/contract'
 
 import { stageMoveSchema } from '../schema'
 

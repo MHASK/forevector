@@ -1,5 +1,5 @@
 /**
- * Forevector: the work tools, defined once and offered three ways: to the Home chat and agent
+ * The work tools, defined once and offered three ways: to the Home chat and agent
  * runs (`ai.ts`), to the automation bridge (`src/app/automation/bridge/work-handlers.ts`), and,
  * through the bridge, to MCP clients (`packages/mcp/src/tool/work/specs.ts`, whose names,
  * descriptions and inputs a test keeps equal to these). The task tools (`TASK_TOOLS`) are kept for
@@ -11,8 +11,8 @@ import { uniq } from 'es-toolkit'
 import { fromUint8Array } from 'js-base64'
 import * as v from 'valibot'
 
-import { errorMessage } from '@open-pencil/std/errors'
-import { isRecord } from '@open-pencil/std/records'
+import { errorMessage } from '@onnich/std/errors'
+import { isRecord } from '@onnich/std/records'
 
 import { DEVICE_SPACE, stageOf } from '../model'
 import type { FileEntry, Task, TaskTarget, WorkSnapshot } from '../types'
@@ -314,7 +314,7 @@ export const WORK_TOOLS: readonly WorkToolDef[] = [
 ]
 
 /**
- * Forevector reviews: tasks, the Board and file stages left what people and agents see (user,
+ * Reviews: tasks, the Board and file stages left what people and agents see (user,
  * 2026-12-04: Reviews replace them), so these are offered to no one but an agent run's own chat
  * (`ai.ts`), whose task and split runs still use them. Kept, with the data they read, for a later
  * cleanup; MCP lists none of them.

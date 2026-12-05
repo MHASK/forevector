@@ -1,8 +1,8 @@
 /**
- * Forevector: where a canvas project may be saved on the team servers this app is signed in to:
+ * Where a canvas project may be saved on the team servers this app is signed in to:
  * each workspace's drafts, and the projects whose files the person may create.
  */
-import type { ProjectSummary, TeamSummary, WorkspaceSummary } from '@open-pencil/cloud/contract'
+import type { ProjectSummary, TeamSummary, WorkspaceSummary } from '@onnich/cloud/contract'
 
 import { cloudServerHost } from '../servers/address'
 import { cloudServers, type CloudServer } from '../servers/store'

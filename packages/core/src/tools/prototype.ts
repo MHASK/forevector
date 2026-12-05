@@ -10,29 +10,29 @@ import {
   type PrototypeTransition,
   type SceneGraph,
   type SceneNode
-} from '@open-pencil/scene-graph'
-import { colorToHex8, parseColor } from '@open-pencil/scene-graph/color'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph'
+import { colorToHex8, parseColor } from '@onnich/scene-graph/color'
+import type { Color } from '@onnich/scene-graph/primitives'
 import {
   MOTION_DIRECTIONS,
   SLIDE_TRANSITION_KINDS,
   transitionDirection,
   transitionKind,
   transitionStyle
-} from '@open-pencil/scene-graph/slides'
+} from '@onnich/scene-graph/slides'
 import {
   easingPreset,
   easingSchema,
   motionFromSpec,
   motionToSpec
-} from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/variables'
 
 import type { FigmaAPI } from '#core/figma-api'
 import { graphOf } from '#core/figma-api/graph'
 import { defineTool, toolFailure } from '#core/tools/schema'
 
 /**
- * Forevector: a prototype for agents, as the Prototype tab shows it. get_prototype reads a layer's
+ * A prototype for agents, as the Prototype tab shows it. get_prototype reads a layer's
  * interactions, scrolling and flow, or the page's flows and device; set_prototype writes them.
  * An interaction is a trigger and the actions it runs, each named as the tab names it.
  */

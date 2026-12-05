@@ -1,5 +1,5 @@
 /**
- * Forevector: values as plain JSON for snapshots. Bytes become `{ $bytes: base64 }` and numbers
+ * Values as plain JSON for snapshots. Bytes become `{ $bytes: base64 }` and numbers
  * JSON cannot hold become `{ $num: 'Infinity' }`, so a snapshot survives `JSON.stringify` whole.
  */
 import { fromUint8Array, toUint8Array } from 'js-base64'

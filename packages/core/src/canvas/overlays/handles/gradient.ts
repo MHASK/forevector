@@ -1,6 +1,6 @@
-import type { Canvas, Path } from '@open-pencil/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import type { Color, Vector } from '@open-pencil/scene-graph/primitives'
+import type { Canvas, Path } from '@onnich/canvaskit'
+import type { SceneGraph } from '@onnich/scene-graph'
+import type { Color, Vector } from '@onnich/scene-graph/primitives'
 
 import { getCachedMaskBlur } from '#core/canvas/effects'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

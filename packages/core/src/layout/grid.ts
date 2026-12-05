@@ -1,7 +1,7 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { isEmptyBoolean, layoutSizing } from '@open-pencil/scene-graph/layout'
-import { resolveNodeLayoutDirection } from '@open-pencil/scene-graph/text/direction'
-import type { LayoutNode } from '@open-pencil/taffy'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { isEmptyBoolean, layoutSizing } from '@onnich/scene-graph/layout'
+import { resolveNodeLayoutDirection } from '@onnich/scene-graph/text/direction'
+import type { LayoutNode } from '@onnich/taffy'
 
 import { holdFillMinimum } from './axis-sizing'
 import {

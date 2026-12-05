@@ -1,7 +1,7 @@
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 /*
- * Forevector: how a moving cursor comes alive without fuss. Its pointer leans about its tip the
+ * How a moving cursor comes alive without fuss. Its pointer leans about its tip the
  * way a tag hung from a moving point swings (the air drags on its body, which hangs down and
  * right of the tip), and its name label trails a little behind. Both ride springs damped a
  * little under critical, so when the cursor stops they settle with one small overshoot and then

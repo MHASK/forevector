@@ -1,5 +1,5 @@
 /**
- * Forevector: `import_html`, how an agent's HTML becomes editable layers, as the blend has it:
+ * `import_html`, how an agent's HTML becomes editable layers, as the blend has it:
  * the app lays the page out as its browser does and adds the layers in one frame; the HTML is not
  * kept. A page can come inline or, inside the MCP root, as a file the server reads, so a long
  * page never passes through the model; or as the address of a public web page, which the app
@@ -10,7 +10,7 @@ import type { ServerContext } from '@modelcontextprotocol/server'
 import { omit } from 'es-toolkit'
 import * as v from 'valibot'
 
-import { isRecord } from '@open-pencil/std/records'
+import { isRecord } from '@onnich/std/records'
 
 import type { PathAccess } from '#mcp/consent'
 import { fail, ok, type MCPResult } from '#mcp/result'

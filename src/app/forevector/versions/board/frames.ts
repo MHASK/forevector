@@ -1,5 +1,5 @@
 /**
- * Forevector: the note a top-level frame's name carries on the canvas, where Dev Mode's status
+ * The note a top-level frame's name carries on the canvas, where Dev Mode's status
  * sits: the open task pointed at it, by its number and stage (`#4` and the stage's glyph). With
  * more than one, the most urgent shows (In review, then In progress, then Backlog), the newest
  * of equals. A task's frame is the same in main and in its branch's copy, so both show it.

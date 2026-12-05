@@ -4,10 +4,10 @@ import {
   getNodeRotationOrigin,
   getWorldMatrix,
   localTransformFromWorld
-} from '@open-pencil/scene-graph/coordinate'
-import { CSS_BLEND_MODE } from '@open-pencil/scene-graph/css'
-import { drawsStroke, type VisualBounds } from '@open-pencil/scene-graph/geometry'
-import Matrix from '@open-pencil/scene-graph/matrix'
+} from '@onnich/scene-graph/coordinate'
+import { CSS_BLEND_MODE } from '@onnich/scene-graph/css'
+import { drawsStroke, type VisualBounds } from '@onnich/scene-graph/geometry'
+import Matrix from '@onnich/scene-graph/matrix'
 
 import { isPathTextWithStrokeGeometry } from '#core/canvas/strokes/dispatch'
 import { exportBounds } from '#core/io/formats/raster'
@@ -28,11 +28,11 @@ import { round } from './paths'
 
 export { geometryBlobToSVGPath, nodeOutlinePath, type OutlineNode } from './paths'
 
-import type { ColorProfile, Fill, SceneGraph, SceneNode, Stroke } from '@open-pencil/scene-graph'
-import { clipsChildren } from '@open-pencil/scene-graph/node-defaults'
-import { isDrawnPaint } from '@open-pencil/scene-graph/paints'
-import { hasRegionFills } from '@open-pencil/scene-graph/vector-network'
-import { appendAll } from '@open-pencil/std/arrays'
+import type { ColorProfile, Fill, SceneGraph, SceneNode, Stroke } from '@onnich/scene-graph'
+import { clipsChildren } from '@onnich/scene-graph/node-defaults'
+import { isDrawnPaint } from '@onnich/scene-graph/paints'
+import { hasRegionFills } from '@onnich/scene-graph/vector-network'
+import { appendAll } from '@onnich/std/arrays'
 
 import { booleanOutlines, type SVGBooleanOutlines } from './boolean/outline'
 import { renderMaskedChildren } from './masks'
@@ -304,11 +304,11 @@ export interface SVGExportOptions {
   layerIds?: boolean
   /** Size the drawing to the layers' boxes rather than to everything they draw. */
   useAbsoluteBounds?: boolean
-  /** Forevector: text as outlines, as Figma's "Outline text" writes it; `<text>` without it. */
+  /** Text as outlines, as Figma's "Outline text" writes it; `<text>` without it. */
   textOutline?: SVGTextOutline
-  /** Forevector: Figma's "Simplify stroke", aligned strokes on boxes and ellipses without a clip. */
+  /** Figma's "Simplify stroke", aligned strokes on boxes and ellipses without a clip. */
   simplifyStroke?: boolean
-  /** Forevector: the area the drawing covers, such as a slice's, in place of the layers' own. */
+  /** The area the drawing covers, such as a slice's, in place of the layers' own. */
   bounds?: VisualBounds
 }
 

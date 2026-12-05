@@ -9,8 +9,8 @@ import {
   type TextBindableField,
   type Variable,
   type VariableType
-} from '@open-pencil/scene-graph'
-import { recordInstanceOverride } from '@open-pencil/scene-graph/instances'
+} from '@onnich/scene-graph'
+import { recordInstanceOverride } from '@onnich/scene-graph/instances'
 import {
   effectBindableProperties,
   effectBindingField,
@@ -19,7 +19,7 @@ import {
   independentCornerChanges,
   paintBindingTarget,
   type EffectBindingProperty
-} from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/variables'
 
 import type { FigmaEffect, FigmaEffectBindings } from '#core/figma-api/effects'
 import type { FigmaPaint } from '#core/figma-api/paints'
@@ -191,7 +191,7 @@ const LAYER_TEXT_FIELDS: ReadonlySet<string> = new Set([
 /**
  * Binds a text style field on the text layer: on text with no characters, as Figma keeps it for
  * the characters typed later, and on text one style covers, whose style wins while attached.
- * OpenPencil keeps only some of those fields on a layer.
+ * Onnich keeps only some of those fields on a layer.
  */
 export function setLayerTextBinding(
   graph: SceneGraph,
@@ -201,8 +201,8 @@ export function setLayerTextBinding(
 ): void {
   if (!LAYER_TEXT_FIELDS.has(field)) {
     throw new Error(
-      // Forevector: errors scripts see name the rebranded app.
-      `in setBoundVariable: Tomadora binds ${field} only on text that has characters`
+      // Errors scripts see name the rebranded app.
+      `in setBoundVariable: Onnich binds ${field} only on text that has characters`
     )
   }
   if (variable) graph.bindVariable(node.id, field, variable.id)

@@ -1,13 +1,9 @@
-import {
-  replaceTextInLayers,
-  type TextReplaceEditor,
-  type TextReplaceResult
-} from '@open-pencil/core'
+import { replaceTextInLayers, type TextReplaceEditor, type TextReplaceResult } from '@onnich/core'
 
 import type { LayerSearchGroup } from './run'
 
 /**
- * Forevector: replacing text found by the layers panel's search. Every page a replacement touches
+ * Replacing text found by the layers panel's search. Every page a replacement touches
  * is made ready first (its fonts and layout), so a text that grows or shrinks is measured, and the
  * whole replacement is then one undo step.
  */

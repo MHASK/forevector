@@ -2,9 +2,9 @@
 import { tv } from 'tailwind-variants'
 import { computed, shallowRef, watch } from 'vue'
 
-import { IS_TAURI } from '@open-pencil/core/constants'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { IS_TAURI } from '@onnich/core/constants'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { ONBOARDING_SERVER_PRESETS } from '@/app/ai/models/settings/onboarding/connections'
 import type { OnboardingAccess } from '@/app/ai/models/settings/onboarding/plan'
@@ -27,7 +27,7 @@ import connectTheme from '@/theme/forevector/ai/connect'
 import onboardingTheme, { onboardingAlert } from '@/theme/forevector/onboarding'
 
 /**
- * Forevector: connecting AI, shared by the first run's AI step, Settings > AI and the agent chat
+ * Connecting AI, shared by the first run's AI step, Settings > AI and the agent chat
  * with nothing connected (scratchpad/plans/onboarding-exports.md § AI). Aura's first-run Agents
  * step (`ConnectAgentScreen.tsx`) in its rows (`.ui-cloud-agent-connections`): each says where it
  * stands and connects when chosen. A key or a server swaps the rows for its own form, whose

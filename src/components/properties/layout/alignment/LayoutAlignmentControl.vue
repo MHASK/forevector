@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { computed, normalizeClass, ref, type HTMLAttributes } from 'vue'
 
-import type { LayoutAlign, LayoutCounterAlign } from '@open-pencil/scene-graph'
+import type { LayoutAlign, LayoutCounterAlign } from '@onnich/scene-graph'
 
 import layoutAlignmentTheme from '@/theme/layout-alignment'
 
@@ -91,7 +91,7 @@ function navigate(event: KeyboardEvent, index: number) {
       @keydown="navigate($event, index)"
       @click="emit('select', cell.primary, cell.counter)"
     >
-      <!-- Forevector: the chosen cell shows the alignment glyph, the rest a dot. -->
+      <!-- The chosen cell shows the alignment glyph, the rest a dot. -->
       <icon-lucide-align-left v-if="cell.active" :class="styles.glyph({ class: ui?.glyph })" />
       <span v-else :class="styles.dot({ class: ui?.dot })" />
     </button>

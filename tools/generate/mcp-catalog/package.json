@@ -1,5 +1,5 @@
 {
-  "name": "@open-pencil/mcp-catalog-tools",
+  "name": "@onnich/mcp-catalog-tools",
   "version": "0.0.0",
   "private": true,
   "bin": {
@@ -10,9 +10,9 @@
     "#mcp-catalog/*": "./src/*.ts"
   },
   "dependencies": {
-    "@open-pencil/core": "workspace:*",
-    "@open-pencil/mcp": "workspace:*",
-    "@open-pencil/package-artifacts-tools": "workspace:*",
+    "@onnich/core": "workspace:*",
+    "@onnich/mcp": "workspace:*",
+    "@onnich/package-artifacts-tools": "workspace:*",
     "dedent": "^1.7.2",
     "es-toolkit": "^1.52.0",
     "valibot": "^1.5.0"

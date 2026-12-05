@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { SceneGraph } from '@onnich/scene-graph'
 
 import { bindVariable } from '#core/tools/variables/bindings'
 import { getVariable, listVariables } from '#core/tools/variables/read'

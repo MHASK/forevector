@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { lintFiles, ruleDiagnostics } from './helpers/lint.ts'
 
-const rule = '@open-pencil/tailwind/no-unknown-classes'
+const rule = '@onnich/tailwind/no-unknown-classes'
 const rules = { [rule]: 'error' }
 const SCRIPT = '<script setup lang="ts">\nconst ok = true\n</script>\n'
 
@@ -20,7 +20,7 @@ async function themeDiagnostics(classes: readonly string[]) {
   )
 }
 
-describe('@open-pencil/tailwind/no-unknown-classes', () => {
+describe('@onnich/tailwind/no-unknown-classes', () => {
   const rejected = [
     'text-danger',
     'hover:border-border-strong',
@@ -104,8 +104,8 @@ test('checks SDK examples and the landing against the docs stylesheet that build
   expect(diagnostics.map((item) => item.filename?.split('/').pop())).toEqual(['Palette.vue'])
 })
 
-describe('@open-pencil/tailwind/no-px-values', () => {
-  const pxRule = '@open-pencil/tailwind/no-px-values'
+describe('@onnich/tailwind/no-px-values', () => {
+  const pxRule = '@onnich/tailwind/no-px-values'
 
   test('rejects pixel lengths in arbitrary values in the app and the SDK', async () => {
     const classes = [
@@ -149,8 +149,8 @@ describe('@open-pencil/tailwind/no-px-values', () => {
   })
 })
 
-describe('@open-pencil/tailwind/no-physical-sides', () => {
-  const sideRule = '@open-pencil/tailwind/no-physical-sides'
+describe('@onnich/tailwind/no-physical-sides', () => {
+  const sideRule = '@onnich/tailwind/no-physical-sides'
 
   test('names the logical class for each utility that names a side', async () => {
     const replacements = {
@@ -210,7 +210,7 @@ describe('@open-pencil/tailwind/no-physical-sides', () => {
 })
 
 describe('theme module class lists', () => {
-  const sideRule = '@open-pencil/tailwind/no-physical-sides'
+  const sideRule = '@onnich/tailwind/no-physical-sides'
 
   test('skip variant selections and read only the class of a compound variant', async () => {
     const theme = [
@@ -230,8 +230,8 @@ describe('theme module class lists', () => {
   })
 })
 
-describe('@open-pencil/tailwind/no-interpolated-classes', () => {
-  const interpolatedRule = '@open-pencil/tailwind/no-interpolated-classes'
+describe('@onnich/tailwind/no-interpolated-classes', () => {
+  const interpolatedRule = '@onnich/tailwind/no-interpolated-classes'
 
   test('rejects class lists interpolated in themes and class helpers', async () => {
     const diagnostics = ruleDiagnostics(

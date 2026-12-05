@@ -10,9 +10,9 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
 
-import { formatShortcut } from '@open-pencil/vue/editor/commands'
-import { useLocale, useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { formatShortcut } from '@onnich/vue/editor/commands'
+import { useLocale, useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { openTaskTarget, targetLinks } from '@/app/forevector/work/tasks/view/open'
 import { peopleOf, type TaskPerson } from '@/app/forevector/work/tasks/view/people'
@@ -35,7 +35,7 @@ import TasksDetailProperties from './TasksDetailProperties.vue'
 import TasksStatusMenu from './TasksStatusMenu.vue'
 
 /**
- * Forevector: a task's detail, laid over the Tasks tab: Aura's `TaskDetailPane` drawn `embedded`
+ * A task's detail, laid over the Tasks tab: Aura's `TaskDetailPane` drawn `embedded`
  * (aura-shell `components/tasks/TaskDetailPane.tsx:259-383`, `components/FullscreenOverlay.tsx`,
  * `components/ui/tasks-detail.tsx`). The bar carries the Esc chip and More actions (Archive task,
  * where Aura has Delete); the reading column has the title, edited in place, the meta line, the
@@ -401,7 +401,7 @@ const activity = computed(() => {
               <div :class="ui.sectionHead()">
                 <h4 :class="ui.sectionTitle()">{{ t.agentRun }}</h4>
               </div>
-              <!-- Forevector: the run's state, step, summary and Take it are the agent controls' own, below. -->
+              <!-- The run's state, step, summary and Take it are the agent controls' own, below. -->
               <template v-if="run?.changes.length">
                 <div :class="ui.sectionHead()">
                   <h4 :class="ui.sectionTitle()">

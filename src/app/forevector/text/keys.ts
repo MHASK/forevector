@@ -5,8 +5,8 @@
  */
 import type { HotkeyChord } from '@tanstack/hotkeys'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import type { MessagesOf } from '@open-pencil/vue/i18n'
+import type { SceneNode } from '@onnich/scene-graph'
+import type { MessagesOf } from '@onnich/vue/i18n'
 
 import type { AppMenuActionItem, AppMenuEntry } from '@/app/shell/menu/schema/types'
 

@@ -8,7 +8,7 @@ import { LAYER_FILTER_TYPES } from './filters'
 export const gradientStopSchema = v.object({ position: finiteNumberSchema, color: colorSchema })
 
 /**
- * Forevector: a `.fig` file's note of a gradient that blends in OKLab or OKLCH. The file's paint
+ * A `.fig` file's note of a gradient that blends in OKLab or OKLCH. The file's paint
  * holds the sampled stops Figma draws; this keeps the author's stops and the space, and how many
  * stops were written, so a paint edited elsewhere since (its stop count changed) is read as the
  * file has it.
@@ -25,7 +25,7 @@ export type GradientInterpolationRecord = v.InferOutput<typeof gradientInterpola
 
 export const gradientInterpolationRecordsSchema = v.array(gradientInterpolationRecordSchema)
 
-/** Forevector: one CSS-style layer filter, as files and scripts give it. */
+/** One CSS-style layer filter, as files and scripts give it. */
 export const layerFilterSchema: v.GenericSchema<unknown, LayerFilter> = v.object({
   type: v.picklist(LAYER_FILTER_TYPES),
   amount: finiteNumberSchema,
@@ -44,7 +44,7 @@ export const layerFiltersSchema: v.GenericSchema<unknown, LayerFilter[]> = v.pip
 )
 
 /**
- * Forevector: a `.fig` file's note of a layer's filters, which Figma has no slot for. `blur` is
+ * A `.fig` file's note of a layer's filters, which Figma has no slot for. `blur` is
  * the radius of the layer blur the file was written with in place of the blur filters, so a
  * reopen takes that blur back off; one changed since stands in for them instead.
  */

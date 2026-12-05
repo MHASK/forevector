@@ -1,13 +1,14 @@
 /**
- * Forevector: frames an agent holds while it works in them, so agents in one room stay out of
+ * Frames an agent holds while it works in them, so agents in one room stay out of
  * each other's way. An agent holds a frame (a top-level layer, or a section's child, as
  * `placeOf` finds it) from its first edit there, or from `claim_frames`, until it releases it,
  * goes three minutes without an edit there, or leaves; the claim travels in its presence
- * (`claims`), so every app in the room sees it. Another agent's edit in a held frame is refused
- * with who holds it (`agent-calls.ts`); people are never held back. Two agents claiming at once
- * both hold it until the later one's next edit, which the earlier claim wins.
+ * (`claims`), so every app in the room sees it, each with what the agent holds it for. Another
+ * agent's edit in a held frame is refused with who holds it and what for (`agent-calls.ts`);
+ * people are never held back. Two agents claiming at once both hold it until the later one's next
+ * edit, which the earlier claim wins.
  */
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@onnich/scene-graph'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import { placeOf } from '@/app/forevector/activity/edits'
@@ -33,6 +34,7 @@ export interface ClaimHolder {
   readonly owner: string | null
   /** One of this app's agents. */
   readonly local: boolean
+  /** What it holds this frame for, as it said when it claimed it. */
   readonly task: string | null
   readonly claim: AgentClaim
 }
@@ -46,7 +48,7 @@ export function claimHolders(store: EditorStore, now = Date.now()): ClaimHolder[
     const lapse = local ? CLAIM_IDLE_MS : STALE_MS
     for (const claim of agent.claims ?? []) {
       if (now - claim.at >= lapse) continue
-      holders.push({ agentId: agent.id, name, owner, local, task: agent.task ?? null, claim })
+      holders.push({ agentId: agent.id, name, owner, local, task: claim.task ?? null, claim })
     }
   }
   const owner = presence.ownerName.value
@@ -112,7 +114,9 @@ function schedulePrune(store: EditorStore, handle: Pick<AgentHandle, 'id' | 'upd
 
 /**
  * The agent holds `frameIds` from now: a frame it held keeps when it took it, and each counts its
- * last edit as now. The most it holds at once is presence's limit; the least recently edited go.
+ * last edit as now. Given a `task`, those frames are held for it (an empty one for nothing);
+ * without one, each keeps what it was held for. The most it holds at once is presence's limit;
+ * the least recently edited go.
  */
 export function claimFrames(
   store: EditorStore,
@@ -122,7 +126,16 @@ export function claimFrames(
 ): AgentClaim[] {
   const now = Date.now()
   const claims = new Map(claimsOf(store, handle.id).map((claim) => [claim.id, claim]))
-  for (const id of frameIds) claims.set(id, { id, since: claims.get(id)?.since ?? now, at: now })
+  for (const id of frameIds) {
+    const held = claims.get(id)
+    const forTask = task === undefined ? held?.task : task || undefined
+    claims.set(id, {
+      id,
+      since: held?.since ?? now,
+      at: now,
+      ...(forTask ? { task: forTask } : {})
+    })
+  }
   const next = [...claims.values()].toSorted((a, b) => b.at - a.at).slice(0, MAX_AGENT_CLAIMS)
   if (task === undefined) handle.update({ claims: next })
   else handle.update({ claims: next, task: task || undefined })

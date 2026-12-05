@@ -1,8 +1,8 @@
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { getAxisAlignedWorldBounds } from '@open-pencil/scene-graph/coordinate'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import { getAxisAlignedWorldBounds } from '@onnich/scene-graph/coordinate'
+import type { VisualBounds } from '@onnich/scene-graph/geometry'
+import { maxOf, minOf } from '@onnich/std/arrays'
+import { expectDefined } from '@onnich/test-support/assert'
 
 export function solid(r: number, g: number, b: number) {
   return [{ type: 'SOLID' as const, color: { r, g, b, a: 1 }, opacity: 1, visible: true }]

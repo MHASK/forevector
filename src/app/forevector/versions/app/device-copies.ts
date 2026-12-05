@@ -1,5 +1,5 @@
 /**
- * Forevector: branch documents of device files, kept on this device: the branch's `.fig` in
+ * Branch documents of device files, kept on this device: the branch's `.fig` in
  * IndexedDB (`fv-versions-branches`), named by its branch, as a device file's own bytes stay on
  * the device. A branch tab saves here through a document keeper, so autosave, undo and the
  * unsaved state work as for any file. A Cloud document's branch is a Cloud document instead
@@ -7,7 +7,7 @@
  */
 import type { DBSchema } from 'idb'
 
-import type { DocumentKind } from '@open-pencil/scene-graph'
+import type { DocumentKind } from '@onnich/scene-graph'
 
 import type { DocumentKeeper } from '@/app/document/io/types'
 import {

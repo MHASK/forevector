@@ -7,7 +7,7 @@ import { teamPeerToPeer } from './team-server'
 import { TURN_CREDENTIAL } from './turn-credential'
 
 /*
- * Forevector: where peer-to-peer rooms ("Share live") meet and relay. In order:
+ * Where peer-to-peer rooms ("Share live") meet and relay. In order:
  *
  * 1. the team server the person is signed in to, when it offers signalling (its own MQTT broker
  *    at `/api/collaboration/signal`) and STUN/TURN with short-lived credentials;
@@ -57,7 +57,7 @@ export const peerToPeerPreferences = useLocalStorage<PeerToPeerPreferences>(
 )
 
 /**
- * The public servers upstream used for every room. Only an explicit opt-in reaches them; the
+ * Public ICE servers. Only an explicit opt-in reaches them; the
  * public MQTT brokers are Trystero's own defaults, used when `relayURLs` is null.
  */
 export const PUBLIC_ICE_SERVERS: RTCIceServer[] = [

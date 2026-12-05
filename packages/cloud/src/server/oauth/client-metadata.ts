@@ -5,7 +5,7 @@ import {
   type SiteRateLimitPolicy
 } from '#cloud/server/rate-limit'
 import {
-  // eslint-disable-next-line @open-pencil/structure/no-mixed-case-acronym-identifiers -- Upstream export spelling.
+  // eslint-disable-next-line @onnich/structure/no-mixed-case-acronym-identifiers -- Upstream export spelling.
   createCimdClientDiscovery as createCIMDClientDiscovery
 } from '@better-auth/cimd'
 import type { ClientDiscovery, ClientMetadataResourceFetch } from '@better-auth/oauth-provider'
@@ -13,7 +13,7 @@ import { APIError } from 'better-auth'
 import { isAPIError } from 'better-auth/api'
 import type { Kysely } from 'kysely'
 
-import { HOUR_MS, MINUTE_MS, SECOND_MS } from '@open-pencil/std/timing'
+import { HOUR_MS, MINUTE_MS, SECOND_MS } from '@onnich/std/timing'
 
 /** How long an app's stored document stands before it is fetched again, whatever its headers say. */
 const FRESH_MS = 5 * MINUTE_MS

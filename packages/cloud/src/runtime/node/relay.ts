@@ -19,12 +19,12 @@ function bytes(data: RawData): Uint8Array {
 /**
  * Accepts WebSocket upgrades on the relay path of an HTTP server and hands each socket to the
  * relay, and those on the agent pairing path to the pairing hub when the server pairs tabs.
- * Forevector: those on the signalling path go to the peer-to-peer signalling hub when the server
+ * Those on the signalling path go to the peer-to-peer signalling hub when the server
  * serves one. Other upgrade requests are refused.
  */
 export function attachCollaborationRelay(
   server: Pick<Server, 'on' | 'off'>,
-  // Forevector: the relay, or the Node server's worker thread running it (`relay-thread.ts`).
+  // The relay, or the Node server's worker thread running it (`relay-thread.ts`).
   relay: Pick<CollaborationRelay, 'connect' | 'close'>,
   maximumMessageBytes: number,
   pairing?: AgentPairingHub,

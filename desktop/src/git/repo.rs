@@ -19,7 +19,7 @@ use super::{
 
 /// The branch a new repository starts on.
 const INITIAL_BRANCH: &str = "main";
-/// The branches Tomadora commits to without a checkout: task branches and agents' branches.
+/// The branches Onnich commits to without a checkout: task branches and agents' branches.
 const OWN_REF_PREFIXES: [&str; 2] = ["refs/heads/tomadora/", "refs/heads/agents/"];
 /// How far back a log looks for commits that changed the folder.
 const MAX_LOG_SCAN: usize = 20_000;
@@ -43,7 +43,7 @@ fn discover(start: &Path) -> Result<Option<Repository>, GitError> {
 }
 
 /// Finds the repository `dir` is in, checking that `dir` lies inside its working folder, is not
-/// a link itself, and is named for Tomadora.
+/// a link itself, and is named for Onnich.
 pub fn locate(dir: &Path) -> Result<Located, GitError> {
     paths::check_folder_name(dir)?;
     if is_link(dir) {
@@ -393,7 +393,7 @@ pub fn commit(
     commit_folder(located, None, message, author)
 }
 
-/// Forevector: commits a folder just moved on disk from `from`, its old path in the repository,
+/// Commits a folder just moved on disk from `from`, its old path in the repository,
 /// as one change: the folder added where it is now, with the hidden entries it had, and its old
 /// path removed from the tree and the index (Home's Rename).
 pub fn commit_moved(
@@ -435,7 +435,7 @@ fn commit_folder(
         .iter()
         .filter_map(|entry| {
             let path = String::from_utf8_lossy(&entry.path).into_owned();
-            // Forevector: a moved folder's old entries all go.
+            // A moved folder's old entries all go.
             if old_prefix.as_ref().is_some_and(|old| path.starts_with(old)) {
                 return Some(PathBuf::from(path));
             }
@@ -446,7 +446,7 @@ fn commit_folder(
     for path in &stale {
         index.remove_path(path)?;
     }
-    // Forevector: a moved folder's hidden entries move with it, as they did on disk, in the tree
+    // A moved folder's hidden entries move with it, as they did on disk, in the tree
     // and in the index.
     if let Some(old) = &old_prefix {
         for path in &stale {
@@ -525,7 +525,7 @@ fn commit_folder(
     })
 }
 
-/// Commits `files` as the folder on `ref_name`, one of Tomadora's own branches, without touching
+/// Commits `files` as the folder on `ref_name`, one of Onnich's own branches, without touching
 /// the working folder, the index or HEAD: the branch's tip's tree (HEAD's for a new branch) with
 /// only the folder replaced, its parent that tip.
 pub fn commit_on_ref(

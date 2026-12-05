@@ -1,9 +1,9 @@
 {
-  "name": "tomadora",
+  "name": "onnich",
   "displayName": "%displayName%",
   "description": "%description%",
   "version": "0.1.0",
-  "publisher": "Tomadora",
+  "publisher": "Onnich",
   "private": true,
   "license": "Apache-2.0",
   "icon": "media/icon.png",

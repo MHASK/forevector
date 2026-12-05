@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { createMemoryRooms } from '@open-pencil/test-support/collab/memory-transport'
+import { createMemoryRooms } from '@onnich/test-support/collab/memory-transport'
 
 import { projectSpaceId } from '@/app/forevector/work/model'
 import { createSyncedWorkStore, type SyncedWorkStore } from '@/app/forevector/work/store'

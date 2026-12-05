@@ -10,6 +10,13 @@ export {
   type ExportFormat
 } from './render'
 export { MAX_RASTER_PIXELS, oversizedRaster, type RasterPixels } from './surface'
+// Covers and thumbnails drawn over slices of the main thread.
+export {
+  drawRasterInParts,
+  renderCoverInParts,
+  renderThumbnailInParts,
+  type RasterSlices
+} from './parts'
 export {
   coverFrame,
   renderCover,

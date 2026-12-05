@@ -1,5 +1,5 @@
 {
-  "name": "@open-pencil/release-packages-tools",
+  "name": "@onnich/release-packages-tools",
   "private": true,
   "type": "module",
   "imports": {
@@ -7,17 +7,13 @@
   },
   "scripts": {
     "check-changelog": "bun src/changelog/check.ts ../../..",
-    "build": "bun src/cli.ts build",
-    "prepare-publish-dirs": "bun src/cli.ts prepare",
-    "pack": "bun src/cli.ts pack",
-    "publish": "bun src/cli.ts publish",
     "test": "bun test tests"
   },
   "dependencies": {
     "@noble/hashes": "^2.4.0",
-    "@open-pencil/package-artifacts-tools": "workspace:*",
-    "@open-pencil/package-quality-tools": "workspace:*",
-    "@open-pencil/std": "workspace:*",
+    "@onnich/package-artifacts-tools": "workspace:*",
+    "@onnich/package-quality-tools": "workspace:*",
+    "@onnich/std": "workspace:*",
     "@posthog/cli": "0.18.12",
     "@sigstore/bundle": "^5.0.0",
     "citty": "^0.2.2",

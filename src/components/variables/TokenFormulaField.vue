@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { useSlots, useTemplateRef } from 'vue'
 
-import { inputTheme } from '@open-pencil/theme'
+import { inputTheme } from '@onnich/theme'
 
 import formulaFieldTheme from '@/theme/variables/formula-field'
 

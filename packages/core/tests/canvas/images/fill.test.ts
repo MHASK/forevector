@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { Fill, SceneNode } from '@open-pencil/scene-graph'
-import { imageFillMatrix } from '@open-pencil/scene-graph/images'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import { patternTileLayout } from '@open-pencil/scene-graph/paints'
+import type { Fill, SceneNode } from '@onnich/scene-graph'
+import { imageFillMatrix } from '@onnich/scene-graph/images'
+import Matrix from '@onnich/scene-graph/matrix'
+import { patternTileLayout } from '@onnich/scene-graph/paints'
 
 const node = {
   width: 120,

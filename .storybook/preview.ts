@@ -5,7 +5,7 @@ import { useTextDirection } from '@vueuse/core'
 import { ConfigProvider } from 'reka-ui'
 import { computed, watch, watchEffect } from 'vue'
 
-// Points Core at the engine files the openPencil() Vite plugin serves.
+// Points Core at the engine files the onnich() Vite plugin serves.
 import '@/app/editor/canvas/canvaskit'
 import { registerInterfaceFont } from '@/app/editor/fonts/interface'
 import { useAppTheme } from '@/app/shell/theme'
@@ -73,7 +73,7 @@ const preview: Preview = {
     options: {
       storySort: {
         // Design System follows the families under src/components/ui; App follows product areas.
-        // Every story sits under one of them (`@open-pencil/structure/story-titles`). Storybook reads
+        // Every story sits under one of them (`@onnich/structure/story-titles`). Storybook reads
         // this list without running the file, so it stays a literal here.
         order: [
           'Design System',

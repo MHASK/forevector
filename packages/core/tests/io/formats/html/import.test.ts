@@ -1,17 +1,17 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 import { join } from 'node:path'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { readIcon } from '@open-pencil/scene-graph/icons'
-import { layoutSizing } from '@open-pencil/scene-graph/layout'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import type { SceneNode } from '@onnich/scene-graph'
+import { readIcon } from '@onnich/scene-graph/icons'
+import { layoutSizing } from '@onnich/scene-graph/layout'
+import { FIXTURES } from '@onnich/test-support/paths'
 
 import { iconColor } from '#core/icons'
 import { readHTMLDocument } from '#core/io/formats/html/import'
 import { fontManager } from '#core/text/font/manager'
 
 /** A family the tests give the font manager a font for, so which text finds a font does not depend on the machine. */
-const TEST_FAMILY = 'OpenPencil Test Sans'
+const TEST_FAMILY = 'Onnich Test Sans'
 
 beforeAll(async () => {
   const font = await Bun.file(join(FIXTURES, 'fonts', 'InterVariable-Latin.ttf')).arrayBuffer()
@@ -492,7 +492,7 @@ describe('reading HTML', () => {
   })
 
   test('draws text in the font its page loads with @font-face', async () => {
-    const family = 'OpenPencil Page Brand'
+    const family = 'Onnich Page Brand'
     const font = await Bun.file(join(FIXTURES, 'fonts', 'InterVariable-Latin.ttf')).bytes()
     const { graph } = await readHTMLDocument(
       `<style>@font-face { font-family: '${family}'; src: url(fonts/brand.ttf) }</style>
@@ -506,7 +506,7 @@ describe('reading HTML', () => {
   })
 
   test('takes a family for the face its text asks for, not only the regular one', async () => {
-    const bold = 'OpenPencil Bold Only'
+    const bold = 'Onnich Bold Only'
     await fontManager.markLoaded(
       bold,
       'Bold',
@@ -523,18 +523,18 @@ describe('reading HTML', () => {
   test('matches a page font by name without regard to case, as CSS does', async () => {
     const font = await Bun.file(join(FIXTURES, 'fonts', 'InterVariable-Latin.ttf')).bytes()
     const { graph } = await readHTMLDocument(
-      `<style>@font-face { font-family: 'OpenPencil Cased'; src: url(cased.ttf) }</style>
-      <p style="font-family: 'openpencil cased', sans-serif">Cased</p>`,
+      `<style>@font-face { font-family: 'Onnich Cased'; src: url(cased.ttf) }</style>
+      <p style="font-family: 'onnich cased', sans-serif">Cased</p>`,
       { readAsset: async (path) => (path === 'cased.ttf' ? font : null) }
     )
     const text = graph.flattenTree(graph.getPages()[0].id).find(({ node }) => node.type === 'TEXT')
 
-    expect(text?.node.fontFamily).toBe('OpenPencil Cased')
+    expect(text?.node.fontFamily).toBe('Onnich Cased')
   })
 
   test('styles a page twice from the same stylesheets', async () => {
     // A family the engine has not been given, so the page is styled a second time with it.
-    const family = 'OpenPencil Second Pass'
+    const family = 'Onnich Second Pass'
     await fontManager.markLoaded(
       family,
       'Regular',

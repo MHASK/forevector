@@ -1,4 +1,4 @@
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
 
 import { symbolDataOf, symbolOverridesOf } from '../instance-overrides/types'
 import { guidKey } from './entry'

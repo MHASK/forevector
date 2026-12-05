@@ -1,7 +1,11 @@
 import * as v from 'valibot'
 
-/** Where official OpenPencil builds send pings, usage stats, and reports. */
-export const FEEDBACK_ORIGIN = 'https://feedback.openpencil.dev'
+/**
+ * Where official builds send pings, usage stats, and reports. Onnich runs no
+ * feedback service yet and its builds send nothing (`FEEDBACK_ENABLED` in the app is off), so
+ * this names the address one would have.
+ */
+export const FEEDBACK_ORIGIN = 'https://feedback.onnich.com'
 
 export const PLATFORMS = ['macos', 'windows', 'linux', 'ios', 'android', 'unknown'] as const
 export const ARCHITECTURES = ['arm64', 'x64', 'unknown'] as const
@@ -46,7 +50,7 @@ export const AI_PROVIDERS = [
   'zai',
   'minimax',
   'anthropic-compatible',
-  'openpencil',
+  'onnich',
   'harness:pi',
   'acp:claude-code',
   'acp:codex',

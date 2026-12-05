@@ -3,8 +3,8 @@ import { bindPresetTrack, mintMotionGuid, trackRecords } from '#fig/node-change/
 import { easingToKiwi } from '#fig/node-change/variable/easing'
 import { isEqual } from 'es-toolkit/predicate'
 
-import type { VariableDataEntry } from '@open-pencil/kiwi/fig/codec'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { VariableDataEntry } from '@onnich/kiwi/fig/codec'
+import type { SceneNode } from '@onnich/scene-graph'
 import {
   motionPresetSettings,
   presetEasing,
@@ -17,9 +17,9 @@ import {
   type MotionPresetSetting,
   type MotionPresetSettingSpec,
   type StaggerPieceMotion
-} from '@open-pencil/scene-graph/motion'
-import type { GUID, Vector } from '@open-pencil/scene-graph/primitives'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@onnich/scene-graph/motion'
+import type { GUID, Vector } from '@onnich/scene-graph/primitives'
+import { appendAll } from '@onnich/std/arrays'
 
 const MICROSECONDS = 1_000_000
 

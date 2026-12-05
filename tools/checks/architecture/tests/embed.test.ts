@@ -4,9 +4,7 @@ import { embedImportViolation } from '../src/steiger-rules/embed'
 
 describe('embed imports', () => {
   test('allow public packages, their libraries, and the embed’s own modules', () => {
-    expect(
-      embedImportViolation('src/views/embed/EmbedView.vue', '@open-pencil/vue', null)
-    ).toBeNull()
+    expect(embedImportViolation('src/views/embed/EmbedView.vue', '@onnich/vue', null)).toBeNull()
     expect(embedImportViolation('src/app/embed/document.ts', 'vue', null)).toBeNull()
     expect(
       embedImportViolation(

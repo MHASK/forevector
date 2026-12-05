@@ -7,13 +7,13 @@ import type {
   GradientInterpolation,
   GradientStop,
   GradientTransform
-} from '@open-pencil/scene-graph'
-import { colorToFill, parseColor } from '@open-pencil/scene-graph/color'
-import { TRANSPARENT } from '@open-pencil/scene-graph/constants'
+} from '@onnich/scene-graph'
+import { colorToFill, parseColor } from '@onnich/scene-graph/color'
+import { TRANSPARENT } from '@onnich/scene-graph/constants'
 import {
   IDENTITY_GRADIENT_TRANSFORM,
   type GradientTransformRows
-} from '@open-pencil/scene-graph/gradient'
+} from '@onnich/scene-graph/gradient'
 import {
   createMeshPaint,
   meshGradientSchema,
@@ -21,15 +21,15 @@ import {
   MESH_GRID_MIN,
   uniformMesh,
   type MeshPoint
-} from '@open-pencil/scene-graph/mesh'
-import { GRADIENT_INTERPOLATIONS, paintTransformSchema } from '@open-pencil/scene-graph/paints'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph/mesh'
+import { GRADIENT_INTERPOLATIONS, paintTransformSchema } from '@onnich/scene-graph/paints'
+import type { Color } from '@onnich/scene-graph/primitives'
 import {
   createShaderPaint,
   shaderPresetSchema,
   type ShaderComponent,
   type ShaderPreset
-} from '@open-pencil/scene-graph/shaders'
+} from '@onnich/scene-graph/shaders'
 
 import { type MeshFill, type ShaderFill } from '../overrides/fills'
 import { parseScriptInput } from '../schema'
@@ -47,7 +47,7 @@ export interface GradientPaintOptions extends SolidPaintOptions {
   /** Figma's `gradientTransform`, as its plugin API's rows or as the matrix fields. */
   transform?: GradientTransformRows | GradientTransform
   /**
-   * Forevector: the space the stops blend in: `'OKLAB'` (average color), `'OKLCH'` (nearest
+   * The space the stops blend in: `'OKLAB'` (average color), `'OKLCH'` (nearest
    * hue) or the plain `'SRGB'`, the default.
    */
   interpolation?: GradientInterpolation

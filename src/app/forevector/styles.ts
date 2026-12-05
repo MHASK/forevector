@@ -6,9 +6,9 @@
  */
 import { groupBy } from 'es-toolkit'
 
-import type { SceneNode, SharedStyleKind, TextLength } from '@open-pencil/scene-graph'
-import { colorToCSS } from '@open-pencil/scene-graph/color'
-import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
+import type { SceneNode, SharedStyleKind, TextLength } from '@onnich/scene-graph'
+import { colorToCSS } from '@onnich/scene-graph/color'
+import { useSceneComputed } from '@onnich/vue/internal/scene-computed'
 
 import { useEditorStore } from '@/app/editor/active-store'
 

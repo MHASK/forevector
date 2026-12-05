@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { renderNodesToSVG } from '@open-pencil/core/io/formats/svg'
-import { SceneGraph, type ColorProfile } from '@open-pencil/scene-graph'
-import { convertColor, colorToHex } from '@open-pencil/scene-graph/color'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { renderNodesToSVG } from '@onnich/core/io/formats/svg'
+import { SceneGraph, type ColorProfile } from '@onnich/scene-graph'
+import { convertColor, colorToHex } from '@onnich/scene-graph/color'
+import { expectDefined } from '@onnich/test-support/assert'
 
 /** A document in `profile` with one rectangle of `color`, exported as SVG in `target`. */
 function exported(

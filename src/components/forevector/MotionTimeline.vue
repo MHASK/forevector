@@ -14,9 +14,9 @@ import { groupBy } from 'es-toolkit'
 import { PopoverContent, PopoverPortal, PopoverTrigger } from 'reka-ui'
 import { computed, ref } from 'vue'
 
-import type { Easing } from '@open-pencil/scene-graph'
-import type { KeyframeValue } from '@open-pencil/scene-graph/motion'
-import { vTestId } from '@open-pencil/vue/testing'
+import type { Easing } from '@onnich/scene-graph'
+import type { KeyframeValue } from '@onnich/scene-graph/motion'
+import { vTestId } from '@onnich/vue/testing'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import {

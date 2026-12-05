@@ -1,13 +1,13 @@
 /**
- * Forevector: Review changes on a layer that shows Changed since ready. What it held when it was
+ * Review changes on a layer that shows Changed since ready. What it held when it was
  * approved, the copy its record keeps, against what it holds now: both drawn as the branch review
  * draws a screen, and the layers that changed listed with their properties. A file opened as a
  * branch can open that branch's own review of the layer as well (`HandoffCompareDialog.vue`).
  */
 import { shallowRef, type ShallowRef } from 'vue'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { withoutPluginData } from '@open-pencil/scene-graph/plugin-data'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { withoutPluginData } from '@onnich/scene-graph/plugin-data'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import type { Piece } from '@/app/forevector/versions/engine/types'

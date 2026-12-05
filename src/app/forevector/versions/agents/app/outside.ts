@@ -1,5 +1,5 @@
 /**
- * Forevector: agents outside the app (Claude Code, Codex, any MCP client) working on a task. An
+ * Agents outside the app (Claude Code, Codex, any MCP client) working on a task. An
  * outside agent claims the task through the `claim_task` work tool, in a mode as an app agent's
  * run starts in; the task gets its run, run by this device, and the agent's session is pinned to
  * the document the mode gives it, so its design calls reach that document only. It ends with

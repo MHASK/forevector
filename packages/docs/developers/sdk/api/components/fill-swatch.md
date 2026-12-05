@@ -22,8 +22,8 @@ and bind its `stateAttrs` on the swatch. Consumers can place a checkerboard belo
 
 ```vue twoslash
 <script setup lang="ts">
-import type { Fill } from '@open-pencil/scene-graph'
-import { FillSwatch } from '@open-pencil/vue/primitives/Fill'
+import type { Fill } from '@onnich/scene-graph'
+import { FillSwatch } from '@onnich/vue/primitives/Fill'
 
 const fill: Fill = {
   type: 'SOLID',

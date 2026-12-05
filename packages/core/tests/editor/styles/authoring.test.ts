@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import type { Effect, Fill } from '@open-pencil/scene-graph'
-import { firstPageId, makeSceneGraph } from '@open-pencil/test-support/scene'
+import { createEditor } from '@onnich/core'
+import type { Effect, Fill } from '@onnich/scene-graph'
+import { firstPageId, makeSceneGraph } from '@onnich/test-support/scene'
 
 const red: Fill = { type: 'SOLID', color: { r: 1, g: 0, b: 0, a: 1 }, opacity: 1, visible: true }
 const blue: Fill = { type: 'SOLID', color: { r: 0, g: 0, b: 1, a: 1 }, opacity: 1, visible: true }

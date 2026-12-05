@@ -1,12 +1,12 @@
-import { vectorElement } from '@open-pencil/core/io'
-import { selectionToJSXWithLayers } from '@open-pencil/design-jsx'
+import { vectorElement } from '@onnich/core/io'
+import { selectionToJSXWithLayers } from '@onnich/design-jsx'
 import {
   layerComponents,
   layerMarkup,
   type ComponentStyling,
   type LayerComponent
-} from '@open-pencil/dom-css/export'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+} from '@onnich/dom-css/export'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import { starterSourceFor, type CodeSource } from '@/app/code/templates'
 

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { nextTick, onMounted, ref, useTemplateRef, watch } from 'vue'
 
-import { DEFAULT_NUDGE_PREFERENCES, type NudgePreferences } from '@open-pencil/core'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { DEFAULT_NUDGE_PREFERENCES, type NudgePreferences } from '@onnich/core'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { NUDGE_ANCHOR } from '@/app/forevector/settings/anchors'
 import { applyNudgePreferences } from '@/app/forevector/settings/nudge'
@@ -15,7 +15,7 @@ import AppInput from '@/components/ui/input/AppInput.vue'
 import { presetNumberSizes } from '@/theme/input/preset-number'
 
 /**
- * Forevector: Figma's Nudge amount, kept under Settings › Advanced: how far an arrow key moves the
+ * Figma's Nudge amount, kept under Settings › Advanced: how far an arrow key moves the
  * selection, and how far with Shift.
  */
 const settings = useMessages('settings')

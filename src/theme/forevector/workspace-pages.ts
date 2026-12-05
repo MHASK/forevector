@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: the content of a workspace's pages (Members, Groups, General, Sign-in, Invite links,
+ * The content of a workspace's pages (Members, Groups, General, Sign-in, Invite links,
  * Audit log), set in the Settings window's Aura page (`settings-aura.ts`): lists as one bordered
  * block (radius 8) with a hairline between 14px rows padded 12 16, the second line 13px muted,
  * controls 8 apart, and the destructive actions in a block of their own on the error edge.

@@ -1,10 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import {
-  getInstanceOverride,
-  setInstanceOverride
-} from '@open-pencil/scene-graph/instances/overrides'
+import { SceneGraph } from '@onnich/scene-graph'
+import { getInstanceOverride, setInstanceOverride } from '@onnich/scene-graph/instances/overrides'
 
 import type { LibraryObjectStore } from '@/app/integrations/storage'
 import { StorageLibraryCatalog } from '@/app/libraries/catalog/storage'

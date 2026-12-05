@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs'
 
 import { corePackagePath } from '#core-tests/helpers/paths'
 
-import { FontManager } from '@open-pencil/core/text'
-import { readFixtureArrayBuffer } from '@open-pencil/test-support/paths'
+import { FontManager } from '@onnich/core/text'
+import { readFixtureArrayBuffer } from '@onnich/test-support/paths'
 
 import {
   isVariableFont,

@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { renderTree } from '@open-pencil/core/design-jsx'
-import { readSpecMarkdown } from '@open-pencil/core/specs'
-import { Component, ComponentSet, property, Text } from '@open-pencil/design-jsx'
-import { generatedFrameOwner } from '@open-pencil/scene-graph/generated'
-import { readSpecBlock } from '@open-pencil/scene-graph/specs'
+import { createEditor } from '@onnich/core'
+import { renderTree } from '@onnich/core/design-jsx'
+import { readSpecMarkdown } from '@onnich/core/specs'
+import { Component, ComponentSet, property, Text } from '@onnich/design-jsx'
+import { generatedFrameOwner } from '@onnich/scene-graph/generated'
+import { readSpecBlock } from '@onnich/scene-graph/specs'
 
 /** Editors a test made, disposed after it so none stays subscribed to the shared font events. */
 const editors: ReturnType<typeof createEditor>[] = []

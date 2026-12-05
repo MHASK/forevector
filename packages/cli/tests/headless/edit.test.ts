@@ -1,11 +1,11 @@
 import { expect, test } from 'bun:test'
 import { join } from 'node:path'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { getTextMeasurer } from '@open-pencil/core/layout'
-import { fontManager } from '@open-pencil/core/text'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { getTextMeasurer } from '@onnich/core/layout'
+import { fontManager } from '@onnich/core/text'
+import { SceneGraph } from '@onnich/scene-graph'
+import { FIXTURES } from '@onnich/test-support/paths'
 
 import { editDocument, measureTextHeadlessly } from '#cli/headless'
 

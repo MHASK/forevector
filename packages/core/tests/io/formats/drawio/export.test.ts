@@ -3,19 +3,19 @@ import { readFileSync } from 'node:fs'
 
 import { decode } from 'js-base64'
 
-import { parseDrawIOFile } from '@open-pencil/drawio'
-import { SceneGraph, type Effect, type Fill, type SceneNode } from '@open-pencil/scene-graph'
-import { colorToHex, convertColor } from '@open-pencil/scene-graph/color'
+import { parseDrawIOFile } from '@onnich/drawio'
+import { SceneGraph, type Effect, type Fill, type SceneNode } from '@onnich/scene-graph'
+import { colorToHex, convertColor } from '@onnich/scene-graph/color'
 import {
   boundEndpoint,
   connectorSublayers,
   createConnector,
   freeEndpoint
-} from '@open-pencil/scene-graph/connectors'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import { createShapeWithText } from '@open-pencil/scene-graph/generated'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@onnich/scene-graph/connectors'
+import { getWorldMatrix } from '@onnich/scene-graph/coordinate'
+import { createShapeWithText } from '@onnich/scene-graph/generated'
+import Matrix from '@onnich/scene-graph/matrix'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { BUILTIN_IO_FORMATS, IORegistry } from '#core/io'
 import type { ExportTarget } from '#core/io'
@@ -111,7 +111,7 @@ describe('saving a draw.io file', () => {
   test('a diagram opened from draw.io saves to one that opens the same', async () => {
     const opened = await read(ORDER_FLOW)
     const saved = await write(opened)
-    expect(saved).toStartWith('<mxfile host="Tomadora">')
+    expect(saved).toStartWith('<mxfile host="Onnich">')
     expect(summary(await read(saved))).toEqual(summary(opened))
   })
 

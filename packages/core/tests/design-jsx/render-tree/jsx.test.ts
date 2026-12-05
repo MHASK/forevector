@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 
-import { renderJSX } from '@open-pencil/core/design-jsx'
-import { getNodeOrThrow, childIdAt } from '@open-pencil/test-support/assert'
-import { makeSceneGraph } from '@open-pencil/test-support/scene'
+import { renderJSX } from '@onnich/core/design-jsx'
+import { getNodeOrThrow, childIdAt } from '@onnich/test-support/assert'
+import { makeSceneGraph } from '@onnich/test-support/scene'
 
 describe('renderJSX (string → scene graph)', () => {
   it('renders JSX string', async () => {

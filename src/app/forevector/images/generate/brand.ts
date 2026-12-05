@@ -1,11 +1,11 @@
 /**
- * Forevector: the brand kit's imagery guidance in every picture asked for, as the brand guide
+ * The brand kit's imagery guidance in every picture asked for, as the brand guide
  * tells agents to apply it (`canvas/brand/guides.ts`): the prompt starts with the brand's own
  * words, and its style and what to do and avoid follow; the picture takes one of its ratios.
  */
 import { compact, minBy, uniq } from 'es-toolkit'
 
-import { imageAspectRatio, nearestImageAspect, type ImageAspect } from '@open-pencil/core/tools'
+import { imageAspectRatio, nearestImageAspect, type ImageAspect } from '@onnich/core/tools'
 
 import type { BrandKit } from '@/app/forevector/canvas/brand/schema'
 

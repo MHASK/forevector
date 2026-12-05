@@ -1,4 +1,4 @@
-/** Forevector: a canvas project's room, whose content and presence travel on channels of its own. */
+/** A canvas project's room, whose content and presence travel on channels of its own. */
 import { describe, expect, test } from 'bun:test'
 
 import { joinTestRelay, startTestRelay, textUpdate } from '#cloud-tests/helpers/relay'

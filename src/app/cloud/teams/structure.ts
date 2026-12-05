@@ -3,9 +3,9 @@ import type {
   TeamSummary,
   TeamVisibility,
   WorkspaceBrowser
-} from '@open-pencil/cloud/contract'
-import type { DocumentKind } from '@open-pencil/scene-graph'
-import { messageStores } from '@open-pencil/vue/i18n'
+} from '@onnich/cloud/contract'
+import type { DocumentKind } from '@onnich/scene-graph'
+import { messageStores } from '@onnich/vue/i18n'
 
 import { savePlacing } from '@/app/forevector/versions/app/placed'
 import type { StorageLocation } from '@/app/integrations/storage'
@@ -26,7 +26,7 @@ import {
 } from './browser'
 import { teamClient, teamDialog, teamFailureOf, teamFailureText, type WorkspaceRef } from './client'
 
-/** Forevector: making, renaming, and deleting teams and projects, and filing files in them. */
+/** Making, renaming, and deleting teams and projects, and filing files in them. */
 
 // Naming
 
@@ -178,7 +178,7 @@ export async function createInHomeScope(
     await createStoredDocument(location, kind)
     return
   }
-  // Forevector: a server that stores no team files keeps none: the design starts on this device,
+  // A server that stores no team files keeps none: the design starts on this device,
   // and teammates work on it once it is shared live.
   if (!cloudStoresTeamFiles(serverId)) {
     createDocumentTab(kind)
@@ -190,7 +190,7 @@ export async function createInHomeScope(
     return
   }
   const { store } = createDocumentTab(kind)
-  // Forevector: it branches from its first edit, as one opened from Cloud (versions/app/placed.ts).
+  // It branches from its first edit, as one opened from Cloud (versions/app/placed.ts).
   if (!(await savePlacing(store, () => store.saveFigFileToStorage(location)))) return
   const binding = store.getStorageBinding()
   if (!binding) return

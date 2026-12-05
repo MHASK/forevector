@@ -1,12 +1,12 @@
 /**
- * Forevector: Remove background on this Mac. The desktop app asks Apple's Vision framework for
+ * Remove background on this Mac. The desktop app asks Apple's Vision framework for
  * the image's subject, on the device and without a network (`desktop/src/images`); the image
  * crosses as a raw body, and the PNG comes back the same way.
  */
 import { invoke } from '@tauri-apps/api/core'
 
-import { IS_TAURI } from '@open-pencil/core/constants'
-import { errorMessage } from '@open-pencil/std/errors'
+import { IS_TAURI } from '@onnich/core/constants'
+import { errorMessage } from '@onnich/std/errors'
 
 import { BackgroundNoSubjectError, BackgroundUnavailableError } from './types'
 

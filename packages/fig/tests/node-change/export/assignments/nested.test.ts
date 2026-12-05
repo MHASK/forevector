@@ -2,14 +2,14 @@ import { describe, expect, test } from 'bun:test'
 
 import { sceneNodeToKiwi } from '#fig/node-change/index'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
 import {
   applyComponentPropertyValue,
   componentPropertyDefinitions
-} from '@open-pencil/scene-graph/components'
-import { rescaleNodeTree } from '@open-pencil/scene-graph/scaling'
-import { reconcileVariableBindings } from '@open-pencil/scene-graph/variables'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@onnich/scene-graph/components'
+import { rescaleNodeTree } from '@onnich/scene-graph/scaling'
+import { reconcileVariableBindings } from '@onnich/scene-graph/variables'
+import { expectDefined } from '@onnich/test-support/assert'
 
 interface Assignment {
   defID?: unknown

@@ -1,11 +1,11 @@
-import { searchLayers, type LayerMatch, type LayerSearchQuery } from '@open-pencil/core'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { sleep } from '@open-pencil/std/timing'
+import { searchLayers, type LayerMatch, type LayerSearchQuery } from '@onnich/core'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { sleep } from '@onnich/std/timing'
 
 import type { LayerSearchScope } from './state'
 
 /**
- * Forevector: a layer search run through a document's pages off the typing path: each page's
+ * A layer search run through a document's pages off the typing path: each page's
  * layers load when the search reaches it, as a page not yet visited has none, and the page is
  * searched in slices short enough that typing and drawing go on between them.
  */

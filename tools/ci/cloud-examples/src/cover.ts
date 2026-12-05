@@ -1,6 +1,6 @@
-import { CLOUD_COVER_SIZE } from '@open-pencil/cloud/contract'
-import { documentThumbnailSubject, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { headlessRenderCover } from '@open-pencil/core/io/formats/raster'
+import { CLOUD_COVER_SIZE } from '@onnich/cloud/contract'
+import { documentThumbnailSubject, parseFigFile } from '@onnich/core/io/formats/fig'
+import { headlessRenderCover } from '@onnich/core/io/formats/raster'
 
 /**
  * The cover the editor draws when it saves `bytes` to Cloud: the layer set as the file's thumbnail,

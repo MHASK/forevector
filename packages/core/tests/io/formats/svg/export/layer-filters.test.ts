@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { LayerFilter, SceneGraph } from '@open-pencil/scene-graph'
+import type { LayerFilter, SceneGraph } from '@onnich/scene-graph'
 
 import { svgOf } from './helpers'
 
-// Forevector: CSS-style layer filters export as SVG filter primitives, in order.
+// CSS-style layer filters export as SVG filter primitives, in order.
 
 function filteredRect(filters: LayerFilter[]) {
   return (graph: SceneGraph, pageId: string) => [

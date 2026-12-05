@@ -1,5 +1,5 @@
-import type { Canvas, SkPicture } from '@open-pencil/canvaskit'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
+import type { Canvas, SkPicture } from '@onnich/canvaskit'
+import type { VisualBounds } from '@onnich/scene-graph/geometry'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 

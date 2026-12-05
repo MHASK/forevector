@@ -1,4 +1,4 @@
-import { appendAll } from '@open-pencil/std/arrays'
+import { appendAll } from '@onnich/std/arrays'
 
 import type { SceneGraph } from '../graph'
 import type { Easing, SceneNode } from '../types'

@@ -7,10 +7,10 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { textStyleName } from '@open-pencil/core/text'
-import type { SceneNode, SharedStyleKind } from '@open-pencil/scene-graph'
-import { colorToHexRaw } from '@open-pencil/scene-graph/color'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { textStyleName } from '@onnich/core/text'
+import type { SceneNode, SharedStyleKind } from '@onnich/scene-graph'
+import { colorToHexRaw } from '@onnich/scene-graph/color'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   effectLabel,

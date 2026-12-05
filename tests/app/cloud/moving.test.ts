@@ -23,7 +23,7 @@ describe('moving to the Cloud site', () => {
   })
 
   test('says so only at the old address', () => {
-    expect(isMovingSite('https://cloud.openpencil.dev')).toBe(false)
+    expect(isMovingSite('https://cloud.example.com')).toBe(false)
     expect(isMovingSite('http://localhost:1420')).toBe(false)
   })
 })

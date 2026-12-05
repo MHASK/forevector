@@ -25,7 +25,7 @@ async function drawSamples(
   await canvas.waitForInit()
   const heights = await page.evaluate(
     async ({ card, samples }) => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.onnich?.getStore?.()
       if (!store) throw new Error('Editor unavailable')
       const solid = (r: number, g: number, b: number) => ({
         type: 'SOLID' as const,

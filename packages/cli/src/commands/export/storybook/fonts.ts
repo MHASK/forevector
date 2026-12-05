@@ -1,7 +1,7 @@
 import { uniq } from 'es-toolkit/array'
 
-import { exportWebFontFaceAssets } from '@open-pencil/core/text/web-font/assets'
-import type { WebFontFaceResolver } from '@open-pencil/dom-css/export'
+import { exportWebFontFaceAssets } from '@onnich/core/text/web-font/assets'
+import type { WebFontFaceResolver } from '@onnich/dom-css/export'
 
 import { warn } from '#cli/format'
 
@@ -35,6 +35,6 @@ export function documentFolder(source: string, page: string | undefined): string
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
-  // Forevector: the shared folder carries the rebranded name.
+  // The shared folder carries the rebranded name.
   return `tomadora/${name || 'document'}`
 }

@@ -1,6 +1,6 @@
 import { parseURL } from 'ufo'
 
-import type { CloudAccessTokenAccess, CloudTokenScope } from '@open-pencil/cloud/contract'
+import type { CloudAccessTokenAccess, CloudTokenScope } from '@onnich/cloud/contract'
 
 /** Whether scopes let an app or token change documents, or only read them. */
 export function scopeAccess(scopes: readonly CloudTokenScope[]): CloudAccessTokenAccess {

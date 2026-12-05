@@ -1,9 +1,9 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import { readPage, type YMeta, type YNodes } from '../shared-tree/fields'
 
 /**
- * Forevector: whether the room was given its document whole, every page loaded before it was
+ * Whether the room was given its document whole, every page loaded before it was
  * shared. A room shared before tabs did that holds the pages its first tab had loaded and those
  * later tabs loaded into it; the file alone holds the layers of pages no tab loaded.
  */

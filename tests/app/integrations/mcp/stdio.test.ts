@@ -67,8 +67,7 @@ describe('stdio command lines', () => {
 describe('planMCPStdioServer', () => {
   test('names the field that is wrong', () => {
     expect(planMCPStdioServer(draft({ name: ' ' }))).toMatchObject({ field: 'name' })
-    expect(planMCPStdioServer(draft({ name: 'Tomadora' }))).toMatchObject({ code: 'taken' })
-    expect(planMCPStdioServer(draft({ name: 'open-pencil' }))).toMatchObject({ code: 'taken' })
+    expect(planMCPStdioServer(draft({ name: 'Onnich' }))).toMatchObject({ code: 'taken' })
     expect(planMCPStdioServer(draft({ command: 'bash' }))).toMatchObject({ code: 'launcher' })
     expect(planMCPStdioServer(draft({ command: 'sh' }))).toMatchObject({ code: 'launcher' })
     expect(planMCPStdioServer(draft({ args: '"x' }))).toMatchObject({ field: 'args' })

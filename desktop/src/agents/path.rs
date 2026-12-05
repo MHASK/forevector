@@ -44,14 +44,6 @@ pub fn candidate_dirs() -> Vec<PathBuf> {
     dirs
 }
 
-/// Existing candidate directories, most specific first, for diagnostics.
-pub fn search_dirs() -> Vec<PathBuf> {
-    candidate_dirs()
-        .into_iter()
-        .filter(|dir| dir.is_dir())
-        .collect()
-}
-
 /// Append candidate directories that the current process `PATH` is missing.
 pub fn augment_path(path: &str, candidates: &[PathBuf]) -> String {
     let mut entries: Vec<PathBuf> = std::env::split_paths(path).collect();
@@ -85,9 +77,8 @@ mod tests {
         let (current_dir, appended_dir) =
             (current.path().to_path_buf(), appended.path().to_path_buf());
 
-        let current =
-            std::env::join_paths([PathBuf::from("/open-pencil-first"), current_dir.clone()])
-                .expect("join path list");
+        let current = std::env::join_paths([PathBuf::from("/onnich-first"), current_dir.clone()])
+            .expect("join path list");
         let candidates = vec![current_dir.clone(), appended_dir.clone()];
         let entries: Vec<PathBuf> =
             std::env::split_paths(&augment_path(&current.to_string_lossy(), &candidates)).collect();
@@ -96,21 +87,17 @@ mod tests {
         // appended once, at the end.
         assert_eq!(
             entries,
-            vec![
-                PathBuf::from("/open-pencil-first"),
-                current_dir,
-                appended_dir,
-            ]
+            vec![PathBuf::from("/onnich-first"), current_dir, appended_dir,]
         );
     }
 
     #[test]
     fn augment_path_ignores_candidates_that_do_not_exist() {
         let current =
-            std::env::join_paths([PathBuf::from("/open-pencil-only")]).expect("join path list");
+            std::env::join_paths([PathBuf::from("/onnich-only")]).expect("join path list");
         let augmented = augment_path(
             &current.to_string_lossy(),
-            &[PathBuf::from("/open-pencil-nonexistent")],
+            &[PathBuf::from("/onnich-nonexistent")],
         );
 
         assert!(!augmented.contains("nonexistent"));

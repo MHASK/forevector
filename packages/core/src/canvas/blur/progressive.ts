@@ -1,11 +1,11 @@
 import { uniq } from 'es-toolkit'
 
-import type { CanvasKit, Image, ImageFilter, Shader, TileMode } from '@open-pencil/canvaskit'
-import type { ProgressiveBlur } from '@open-pencil/scene-graph'
-import { visualBoundsCorners } from '@open-pencil/scene-graph/clipping'
-import { blurSigma, type VisualBounds } from '@open-pencil/scene-graph/geometry'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
+import type { CanvasKit, Image, ImageFilter, Shader, TileMode } from '@onnich/canvaskit'
+import type { ProgressiveBlur } from '@onnich/scene-graph'
+import { visualBoundsCorners } from '@onnich/scene-graph/clipping'
+import { blurSigma, type VisualBounds } from '@onnich/scene-graph/geometry'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import { maxOf, minOf } from '@onnich/std/arrays'
 
 /**
  * How far apart neighbouring blur levels sit: each is this much wider than the last, or this many

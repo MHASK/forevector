@@ -8,8 +8,8 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed, ref, shallowRef } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { errorMessage } from '@onnich/std/errors'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { reviewActions } from '@/app/forevector/versions/review/actions'
 import { reviewerKey, reviewFlow } from '@/app/forevector/versions/review/flow'
@@ -23,7 +23,7 @@ import ReviewMergeDialog from './ReviewMergeDialog.vue'
 import ReviewNoteDialog from './ReviewNoteDialog.vue'
 
 /**
- * Forevector: the header's actions (plans: `diff.md`, Simplified for design), Aura's
+ * The header's actions (plans: `diff.md`, Simplified for design), Aura's
  * `PrApprovalBar` moved up: Approve (one click, "Approve with a note…" in its menu), Request
  * changes (with a note) and Merge; before any round, or after changes since the last, asking for
  * review comes first. Only the next step is primary: Merge once approved, Approve for a reviewer.

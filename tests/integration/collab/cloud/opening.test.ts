@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
 
 import { accountRoomIdentity } from '@/app/cloud/rooms/identity'
 import { cloudRoomPermissions } from '@/app/cloud/rooms/live'
@@ -39,18 +39,36 @@ describe('Cloud document rooms, identity', () => {
         name: 'Grace Hopper',
         identity: accountRoomIdentity(account)
       })
+    // Each tab is its own peer in the room, and the room keeps colours apart, so the
+    // tab that came in later gives the account's colour to the first and wears another.
     const first = open(grace)
+    await new Promise<void>((resolve) => {
+      setTimeout(resolve, 5)
+    })
     const second = open(again)
-    await until(() => first.session.peers.value.length > 0 && second.session.peers.value.length > 0)
-    const own = (room: typeof first) => room.session.presence().get(room.session.clientId)?.user
-    expect(own(first)).toMatchObject({ name: 'Grace Hopper' })
-    expect(own(second)).toEqual(own(first))
-    // Each tab sees the other as it presents itself; the name comes from the ticket, which the
-    // server takes from the same account.
+    const own = (room: typeof first) =>
+      room.session.presence().get(room.session.clientId)?.user as
+        | { name?: string; color?: unknown; since?: number }
+        | undefined
+    const shown = (room: typeof first) => ({ name: own(room)?.name, color: own(room)?.color })
     const seen = (room: typeof first) =>
       room.session.peers.value.map((peer) => ({ name: peer.name, color: peer.color }))
-    expect([own(second)]).toEqual(seen(first))
-    expect([own(first)]).toEqual(seen(second))
+    // Each tab sees the other as it presents itself; the name comes from the ticket, which the
+    // server takes from the same account.
+    await until(
+      () =>
+        !Bun.deepEquals(shown(first).color, shown(second).color) &&
+        Bun.deepEquals(seen(first), [shown(second)]) &&
+        Bun.deepEquals(seen(second), [shown(first)])
+    )
+    expect(second.session.clientId).not.toBe(first.session.clientId)
+    expect(own(first)).toMatchObject({
+      name: 'Grace Hopper',
+      color: accountRoomIdentity(account).color
+    })
+    expect(own(second)?.name).toBe('Grace Hopper')
+    expect(own(second)?.color).not.toEqual(own(first)?.color)
+    expect(own(second)?.since).toBeGreaterThan(own(first)?.since ?? Number.POSITIVE_INFINITY)
   })
 })
 

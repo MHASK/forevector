@@ -9,20 +9,20 @@ import type {
   Stroke,
   StrokeCap,
   StrokeJoin
-} from '@open-pencil/scene-graph'
-import { TRANSPARENT } from '@open-pencil/scene-graph/constants'
+} from '@onnich/scene-graph'
+import { TRANSPARENT } from '@onnich/scene-graph/constants'
 import {
   ellipticalGradientTransform,
   linearGradientTransformFromAxes
-} from '@open-pencil/scene-graph/gradient'
+} from '@onnich/scene-graph/gradient'
 import {
   createMeshPaint,
   meshGradientSchema,
   type MeshPoint,
   type MeshSide
-} from '@open-pencil/scene-graph/mesh'
-import { OPEN_PENCIL_PLUGIN_DATA, pluginDataEntry } from '@open-pencil/scene-graph/plugin-data'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph/mesh'
+import { ONNICH_PLUGIN_DATA, pluginDataEntry } from '@onnich/scene-graph/plugin-data'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import { imagePaint, type PenImages } from './images'
 import type {
@@ -138,7 +138,7 @@ function meshPoint(point: NonNullable<PenMeshGradientPaint['points']>[number]): 
 }
 
 /**
- * A mesh gradient paint, kept as OpenPencil keeps one: an image paint of its still frame, with the
+ * A mesh gradient paint, kept as Onnich keeps one: an image paint of its still frame, with the
  * mesh in the node's plugin data. pen.dev draws nothing for a mesh without points or colours, or
  * whose counts do not match its grid, and neither does this. Colours bound to variables take
  * their values, as a mesh's colours cannot be bound.
@@ -159,7 +159,7 @@ function meshGradientPaint(
   })
   if (!parsed.success) return null
   const { paint: fill, mesh } = createMeshPaint(parsed.output)
-  node.pluginData = [...node.pluginData, pluginDataEntry(OPEN_PENCIL_PLUGIN_DATA.mesh, mesh)]
+  node.pluginData = [...node.pluginData, pluginDataEntry(ONNICH_PLUGIN_DATA.mesh, mesh)]
   return {
     ...fill,
     opacity: resolveNumber(paint.opacity, ctx, 1),

@@ -2,7 +2,7 @@
 import { onActivated, onBeforeUnmount, onDeactivated, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { usePortalPlan } from '@/app/cloud-portal/plan'
 import AppAlert from '@/components/ui/feedback/AppAlert.vue'

@@ -5,9 +5,9 @@ import {
   createSelectiveLibraryRevision,
   materializeLibraryAsset,
   updateLibraryDefinitions
-} from '@open-pencil/core/library'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@onnich/core/library'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 const publish = (graph: SceneGraph, assetIds?: string[]) =>
   createLibraryRevision({ libraryId: 'design-system', name: 'Design system', graph, assetIds })

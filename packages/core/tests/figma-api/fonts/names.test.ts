@@ -2,10 +2,10 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 
 import { asTextNode } from '#core-tests/helpers/figma-api'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { fontManager } from '@open-pencil/core/text'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { registerTestFont } from '@open-pencil/test-support/fonts/bundled'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { fontManager } from '@onnich/core/text'
+import { SceneGraph } from '@onnich/scene-graph'
+import { registerTestFont } from '@onnich/test-support/fonts/bundled'
 
 beforeAll(async () => {
   await registerTestFont()

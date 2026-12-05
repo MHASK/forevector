@@ -1,5 +1,5 @@
 /**
- * Forevector: the Changes tab's state: what it compares against, read again as the document
+ * The Changes tab's state: what it compares against, read again as the document
  * settles while the tab shows. A review's changes come from its kept frames (`changes.ts`); a
  * branch's from the versions engine's comparison with main; on main, the frames edited since the
  * page's last approval are listed by name, as nothing of them was kept.
@@ -7,7 +7,7 @@
 import { watchDebounced } from '@vueuse/core'
 import { computed, shallowRef, watch, type ComputedRef, type WritableComputedRef } from 'vue'
 
-import { reviewState } from '@open-pencil/scene-graph/comments'
+import { reviewState } from '@onnich/scene-graph/comments'
 
 import type { EditorStore } from '@/app/editor/session'
 import { branches } from '@/app/forevector/versions/app'

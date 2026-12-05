@@ -9,7 +9,7 @@ import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { HeaderReview, PanelHeader } from '@/app/forevector/reviews/header'
 import type { PanelReview } from '@/app/forevector/reviews/panel'

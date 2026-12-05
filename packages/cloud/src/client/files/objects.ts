@@ -1,7 +1,7 @@
 import type { ObjectUploadTarget } from '#cloud/contract'
 import { limitAsync, retry } from 'es-toolkit'
 
-import { backoffDelay, SECOND_MS, type Backoff } from '@open-pencil/std/timing'
+import { backoffDelay, SECOND_MS, type Backoff } from '@onnich/std/timing'
 
 import type { CloudAPIClient } from '../api'
 

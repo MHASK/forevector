@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
 import { describe, expect, test, vi } from 'bun:test'
 
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { asDouble } from '@onnich/test-support/doubles'
 
 import * as saveTargets from '@/app/document/io/save/targets'
 import { createTab, getTabById } from '@/app/tabs'
@@ -41,7 +41,7 @@ describe('close_document and save_document never prompt', () => {
     expect(getTabById(tab.id)).toBeDefined()
   })
 
-  // Forevector: a tab that saves to a branch, not its file, says so.
+  // A tab that saves to a branch, not its file, says so.
   test('saving a tab kept by the app says the file on disk did not change', async () => {
     const kept: File[] = []
     const tab = dirtyTab()

@@ -1,11 +1,11 @@
 /**
- * Forevector: a file's activity, from what its people already share: who edited which frame in
+ * A file's activity, from what its people already share: who edited which frame in
  * its room (`edits.ts`), its comments, its branches' starts, review requests, reviews, merges and
  * closes, its agents' runs, its frames marked Ready for dev, and its named versions. Nothing is
  * stored for it. Each entry reads "Name · did what · where · time" and says where a click leads.
  */
-import type { DocumentVersion } from '@open-pencil/cloud/contract'
-import type { CommentThread } from '@open-pencil/scene-graph'
+import type { DocumentVersion } from '@onnich/cloud/contract'
+import type { CommentThread } from '@onnich/scene-graph'
 
 import type { Branch, BranchAuthor, BranchId } from '@/app/forevector/versions/types'
 import type { Task, TaskId } from '@/app/forevector/work/types'

@@ -3,10 +3,10 @@ import IconLucidePenTool from '~icons/lucide/pen-tool'
 import IconLucidePresentation from '~icons/lucide/presentation'
 import IconLucideStickyNote from '~icons/lucide/sticky-note'
 
-import type { DocumentKind } from '@open-pencil/scene-graph'
+import type { DocumentKind } from '@onnich/scene-graph'
 
 /**
- * Forevector: a kind of file a list shows: one of the editor's, or a canvas project of HTML
+ * A kind of file a list shows: one of the editor's, or a canvas project of HTML
  * artboards, which opens in the canvas rather than the editor.
  */
 export type ListedDocumentKind = DocumentKind | 'canvas'
@@ -19,6 +19,6 @@ export const DOCUMENT_KIND_ICONS = {
   design: IconLucidePenTool,
   board: IconLucideStickyNote,
   slides: IconLucidePresentation,
-  // Forevector: canvas projects.
+  // Canvas projects.
   canvas: IconLucideFrame
 } as const satisfies Record<ListedDocumentKind, unknown>

@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 /** Layers to sample from and paint into, and the paints the eyedropper leaves on them. */
 export function eyedropperDriver(page: () => Page) {
@@ -8,8 +8,8 @@ export function eyedropperDriver(page: () => Page) {
     /** The first selected layer's id, if any. */
     selectedId() {
       return page().evaluate(() => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        const store = window.onnich?.getStore?.()
+        if (!store) throw new Error('Onnich store not initialized')
         return [...store.state.selectedIds][0] ?? null
       })
     },
@@ -18,8 +18,8 @@ export function eyedropperDriver(page: () => Page) {
     topPaint(id: string, kind: 'fills' | 'strokes') {
       return page().evaluate(
         ([nodeId, key]) => {
-          const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          const store = window.onnich?.getStore?.()
+          if (!store) throw new Error('Onnich store not initialized')
           const paint = store.graph.getNode(nodeId)?.[key].at(-1)
           return paint?.type === 'SOLID' ? { color: paint.color } : null
         },
@@ -31,8 +31,8 @@ export function eyedropperDriver(page: () => Page) {
     setFill(id: string, color: Color) {
       return page().evaluate(
         ([nodeId, value]) => {
-          const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          const store = window.onnich?.getStore?.()
+          if (!store) throw new Error('Onnich store not initialized')
           store.updateNodeWithUndo(nodeId, {
             fills: [{ type: 'SOLID', color: value, opacity: 1, visible: true }]
           })
@@ -43,7 +43,7 @@ export function eyedropperDriver(page: () => Page) {
 
     /** The tool the editor has armed. */
     activeTool() {
-      return page().evaluate(() => window.openPencil?.getStore?.().state.activeTool ?? null)
+      return page().evaluate(() => window.onnich?.getStore?.().state.activeTool ?? null)
     }
   }
 }

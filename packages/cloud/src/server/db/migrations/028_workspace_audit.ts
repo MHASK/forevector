@@ -3,7 +3,7 @@ import type { Kysely } from 'kysely'
 import { addIndexes, dropTables, now, required } from './schema'
 
 /**
- * Forevector: a workspace's audit log. Each row is one change its administrators may read: who
+ * A workspace's audit log. Each row is one change its administrators may read: who
  * made it, what it was, what it changed, how that was before and after, and when. Names are
  * written down as they were, so the log still reads once a team or person is gone.
  */

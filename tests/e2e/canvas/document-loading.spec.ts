@@ -4,8 +4,8 @@ const editor = useEditorSetup('/?test&no-chrome&no-rulers')
 
 test('shows staged and determinate document loading progress in the existing canvas overlay', async () => {
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const load = store.preparationController.begin({
       kind: 'document-open',
       phase: 'resolving-fonts',
@@ -33,9 +33,9 @@ test('shows staged and determinate document loading progress in the existing can
       const module = await import(path)
       module.useAppTheme().setTheme(appearance)
     }, appearance)
-    const mark = loader.locator('img')
-    await expect(mark).toHaveAttribute('src', '/brand/app-icon.svg')
-    await expect(mark).toHaveAttribute('alt', '')
+    // The mark is drawn inline in the text color, hidden from assistive tech.
+    const mark = loader.locator('svg').first()
+    await expect(mark).toHaveAttribute('aria-hidden', 'true')
     await expect(mark).toHaveScreenshot(`loading-brand-${appearance}.png`, {
       maxDiffPixels: 0,
       threshold: 0.1
@@ -43,7 +43,7 @@ test('shows staged and determinate document loading progress in the existing can
   }
 
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.onnich?.getStore?.()
     if (!store) return
     store.preparationController.dispose()
   })

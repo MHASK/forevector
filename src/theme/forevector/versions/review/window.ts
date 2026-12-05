@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: the Review screen's frame, Aura's pull request view in its `FullscreenOverlay`
+ * The Review screen's frame, Aura's pull request view in its `FullscreenOverlay`
  * (aura-shell `components/FullscreenOverlay.tsx`), over the whole window as Settings is, with one
  * header and three columns under it (plans: `diff.md`, Simplified for design):
  * - `content`, `overlay`: the screen fills the window (`.ui-settings-layout`), without the focus

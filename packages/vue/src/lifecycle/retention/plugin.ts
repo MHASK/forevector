@@ -19,9 +19,9 @@ export function createRetainedScopePlugin(): Plugin {
           const active = useRetainedActivity()
           const scope = getCurrentScope()
           if (!active || !scope) return
-          // Forevector: what the panel last drew stays while it is put away (`hold.ts`).
+          // What the panel last drew stays while it is put away (`hold.ts`).
           const held = holdDrawingWhileAway(active)
-          // Forevector: paused while the canvas shows a press first (`canvas-first.ts`).
+          // Paused while the canvas shows a press first (`canvas-first.ts`).
           const unregister = registerPanelScope(scope, active)
           let generation = 0
           onDeactivated(() => {

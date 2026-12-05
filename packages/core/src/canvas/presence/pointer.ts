@@ -1,9 +1,9 @@
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+import type { Rect, Vector } from '@onnich/scene-graph/primitives'
 
 import type { PointerForm, PresenceStyle } from './style'
 
 /*
- * Forevector: the pointers' geometry, as plain path steps in screen pixels with the hotspot at
+ * The pointers' geometry, as plain path steps in screen pixels with the hotspot at
  * (0, 0), so it is drawn crisp at any pixel ratio and can be checked without CanvasKit. Every
  * pointer reaches down and right of its tip; the tip itself stays sharp so it sits on the point
  * it means, and only the other corners are rounded.

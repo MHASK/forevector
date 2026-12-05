@@ -1,10 +1,10 @@
 import { toRaw } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { STICKY_SIZE, stickySublayers } from '@open-pencil/scene-graph/generated'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { scaleNodeChanges } from '@open-pencil/scene-graph/scaling'
+import type { Editor } from '@onnich/core'
+import type { SceneNode } from '@onnich/scene-graph'
+import { STICKY_SIZE, stickySublayers } from '@onnich/scene-graph/generated'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import { scaleNodeChanges } from '@onnich/scene-graph/scaling'
 
 import { parentSpace } from '#vue/shared/input/draw'
 import { findDrawParent } from '#vue/shared/input/drop-target'

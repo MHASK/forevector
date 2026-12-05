@@ -1,7 +1,7 @@
 import { count } from '@nanostores/i18n'
 
 /**
- * Forevector: copy for comments on the canvas in the measured reference's wording
+ * Copy for comments on the canvas in the measured reference's wording
  * (plans/figma-comments-spec.md §1.1, §1.5, §1.6): the new comment's field, the thread card's
  * header buttons, a pin's preview, "Discard changes?", and the ⇧C toast.
  */

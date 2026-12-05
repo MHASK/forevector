@@ -1,5 +1,5 @@
 /**
- * Puts a capture on the clipboard, as HTML and as text alike: Tomadora's desktop app reads the
+ * Puts a capture on the clipboard, as HTML and as text alike: Onnich's desktop app reads the
  * clipboard's text only, and a browser may clean copied HTML of the marker on the way.
  *
  * The copy runs in the page through `document.execCommand('copy')`, which the extension's
@@ -23,7 +23,7 @@ export async function writeCapture(document: Document, markup: string): Promise<
   try {
     if (document.execCommand('copy') && copy.written) return true
   } catch (error) {
-    console.warn('[Tomadora Capture] Copying failed; trying the clipboard instead.', error)
+    console.warn('[Onnich Capture] Copying failed; trying the clipboard instead.', error)
   } finally {
     document.removeEventListener('copy', onCopy, true)
   }

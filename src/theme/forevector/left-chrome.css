@@ -1,5 +1,5 @@
 /*
- * Forevector: the left pane (header, pages, layers, the Brand pane's variables) and the toolbelt in
+ * The left pane (header, pages, layers, the Brand pane's variables) and the toolbelt in
  * the measured compact panel's look; tokens in controls.css (generated), shared slots in chrome.css.
  * Most of it is in the panes' class lists (theme/forevector/left-pane.ts, theme/toolbar.ts); these
  * rules are what a class list cannot reach without changing the shared layer tree's theme.

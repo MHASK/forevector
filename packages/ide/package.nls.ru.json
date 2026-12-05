@@ -1,7 +1,7 @@
 {
-  "displayName": "Tomadora",
-  "description": "Открывайте и редактируйте файлы дизайна Tomadora (.fig, .jam, .deck) в своём редакторе с помощью запущенного вами приложения Tomadora.",
-  "customEditor.displayName": "Tomadora",
-  "configuration.title": "Tomadora",
-  "configuration.appUrl": "Адрес веб-приложения Tomadora, которое открывает ваши файлы дизайна, например `http://localhost:1440` для приложения на этом компьютере. Для приложения на другом компьютере используйте https. Файлы откроются только после того, как адрес задан."
+  "displayName": "Onnich",
+  "description": "Открывайте и редактируйте файлы дизайна Onnich (.fig, .jam, .deck) в своём редакторе с помощью запущенного вами приложения Onnich.",
+  "customEditor.displayName": "Onnich",
+  "configuration.title": "Onnich",
+  "configuration.appUrl": "Адрес веб-приложения Onnich, которое открывает ваши файлы дизайна, например `http://localhost:1440` для приложения на этом компьютере. Для приложения на другом компьютере используйте https. Файлы откроются только после того, как адрес задан."
 }

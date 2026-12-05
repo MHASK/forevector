@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { DesignElement } from '@open-pencil/dom-css/export'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import type { DesignElement } from '@onnich/dom-css/export'
+import { SceneGraph } from '@onnich/scene-graph'
 
 import { renderElement, type IslandRenderContext } from '#vue/canvas/islands/render'
 import { createIslandState } from '#vue/canvas/islands/state'

@@ -1,4 +1,4 @@
-import { randomHex } from '@open-pencil/std/random'
+import { randomHex } from '@onnich/std/random'
 
 import type { SceneGraph } from '../graph'
 import { findInstanceAncestor, instanceMainComponent } from '../instances/main-component'

@@ -6,13 +6,10 @@ import type {
   Stroke,
   StrokeCap,
   StrokeJoin
-} from '@open-pencil/scene-graph'
-import { BLACK } from '@open-pencil/scene-graph/constants'
-import {
-  ellipticalGradientTransform,
-  linearGradientTransform
-} from '@open-pencil/scene-graph/gradient'
-import type { Color, Size, Vector } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph'
+import { BLACK } from '@onnich/scene-graph/constants'
+import { ellipticalGradientTransform, linearGradientTransform } from '@onnich/scene-graph/gradient'
+import type { Color, Size, Vector } from '@onnich/scene-graph/primitives'
 
 import { lookup } from './enums'
 import { parsePoint } from './geometry'

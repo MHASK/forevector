@@ -10,8 +10,8 @@ import {
   automationResponseSchema,
   type AutomationRequest,
   type AutomationResponse
-} from '@open-pencil/collab/automation'
-import { errorMessage, toError } from '@open-pencil/std/errors'
+} from '@onnich/collab/automation'
+import { errorMessage, toError } from '@onnich/std/errors'
 
 import type { MCPAccess } from '#mcp/auth'
 import type { RPCJSONObject } from '#mcp/json'
@@ -28,7 +28,7 @@ const RPC_TIMEOUT = APP_RPC_DEADLINE_MS
 const APP_WAIT_TIMEOUT = APP_WAIT_DEADLINE_MS
 
 /**
- * Forevector: why a call cannot reach the app, as far as this server knows: no editor ever
+ * Why a call cannot reach the app, as far as this server knows: no editor ever
  * registered here (the app is not running, or runs another server), or the one that did left, as
  * a reload or a closed window leaves. The app's documents have nothing to do with it: Home answers
  * calls such as `list_documents` with no document open.
@@ -36,11 +36,11 @@ const APP_WAIT_TIMEOUT = APP_WAIT_DEADLINE_MS
 function appNotConnectedMessage(editorLeftAt: number | null): string {
   const situation =
     editorLeftAt === null
-      ? 'No Tomadora editor has connected to this MCP server: the app is not running, or it runs a different MCP server.'
-      : `The Tomadora editor disconnected from this MCP server ${Math.round((Date.now() - editorLeftAt) / 1000)} s ago and has not come back: the app was closed or reloaded, or its window lost the connection.`
+      ? 'No Onnich editor has connected to this MCP server: the app is not running, or it runs a different MCP server.'
+      : `The Onnich editor disconnected from this MCP server ${Math.round((Date.now() - editorLeftAt) / 1000)} s ago and has not come back: the app was closed or reloaded, or its window lost the connection.`
   return (
-    `Tomadora app is not connected. ${situation} STOP and tell the user: "${situation} ` +
-    'Please open Tomadora (restarting the MCP server in Settings > AI > MCP if it is open), then ask me again." ' +
+    `Onnich app is not connected. ${situation} STOP and tell the user: "${situation} ` +
+    'Please open Onnich (restarting the MCP server in Settings > AI > MCP if it is open), then ask me again." ' +
     'Do NOT attempt to start the app yourself or retry automatically.'
   )
 }
@@ -59,7 +59,7 @@ type BrowserRPCBridgeOptions = {
    */
   rpcTimeoutMs?: number
   /**
-   * Forevector: the same for a call that waits on a slow outside step, such as `generate_image`
+   * The same for a call that waits on a slow outside step, such as `generate_image`
    * (`isSlowRPC`). Defaults to 120 s.
    */
   slowRPCTimeoutMs?: number
@@ -239,7 +239,7 @@ export function createBrowserRPCBridge({
         }
         const id = randomUUID()
         const settle = createSettler(resolve, reject)
-        // Forevector: a call that waits on a slow outside step gets longer.
+        // A call that waits on a slow outside step gets longer.
         const deadline = isSlowRPC(body) ? slowRPCTimeoutMs : rpcTimeoutMs
         const timer = setTimeout(() => {
           pending.delete(id)
@@ -307,7 +307,7 @@ export function createBrowserRPCBridge({
       // set to the new socket, so browserWs !== previousBrowserWs).
       rejectAllPending('Browser reconnected')
       if (previousBrowserWs.readyState === ws.OPEN) {
-        // Forevector: say why, so the older editor waits for focus rather than taking it back.
+        // Say why, so the older editor waits for focus rather than taking it back.
         previousBrowserWs.close(AUTOMATION_SUPERSEDED_CLOSE_CODE, 'superseded')
       }
     }

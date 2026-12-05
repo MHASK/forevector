@@ -1,9 +1,9 @@
 import { useIntervalFn } from '@vueuse/core'
 import { computed, shallowRef, watch, type ComputedRef } from 'vue'
 
-import { setFrameEditors, type FrameEditor } from '@open-pencil/core/canvas'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import { setFrameEditors, type FrameEditor } from '@onnich/core/canvas'
+import type { SceneGraph } from '@onnich/scene-graph'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import type { EditorStore } from '@/app/editor/session'
 import { agentLogo } from '@/app/forevector/ai/agent-logo'
@@ -14,7 +14,7 @@ import { getTabsSnapshot } from '@/app/tabs'
 import { placeOf, roomEdits } from './edits'
 
 /*
- * Forevector: who is editing inside each frame now: a teammate whose edits to it came in the last
+ * Who is editing inside each frame now: a teammate whose edits to it came in the last
  * moments (`edits.ts`), and an agent at work on layers in it, as its presence says. The canvas
  * puts their names on the frame's title row and the Layers panel beside the frame's name; neither
  * moves anyone's view.

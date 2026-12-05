@@ -1,16 +1,15 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useTemplateRef } from 'vue'
 
-import type { AIProviderID } from '@open-pencil/core/constants'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { AIProviderID } from '@onnich/core/constants'
+import { useMessages } from '@onnich/vue/i18n'
 
-import { useCodingAgentSetup, usePiSetup } from '@/app/ai/agents/setup/use'
+import { useCodingAgentSetup } from '@/app/ai/agents/setup/use'
 import { useModelProfileFeedback } from '@/app/ai/models/settings/profile-editor/feedback'
 import { useProfileSignIn } from '@/app/ai/models/settings/profile-editor/sign-in'
 import { useModelProfileEditor } from '@/app/ai/models/settings/profile-editor/use'
 import { useSettingsFormGuard } from '@/app/settings/navigation/use'
 import AgentSetup from '@/components/settings/agents/AgentSetup.vue'
-import PiSetup from '@/components/settings/agents/PiSetup.vue'
 import { focusInvalidField } from '@/components/settings/layout/focus'
 import SettingsPage from '@/components/settings/layout/SettingsPage.vue'
 import SettingsSaveFeedback from '@/components/settings/layout/SettingsSaveFeedback.vue'
@@ -81,12 +80,11 @@ const {
   clearKey,
   testConnection: runConnectionTest
 } = profile
-const pi = usePiSetup(isHarness)
 const codingAgent = useCodingAgentSetup(() => draft.providerID)
 const signIn = useProfileSignIn(keyInput)
 const customModelPlaceholder = computed(() => {
   if (isACP.value) return undefined
-  if (isHarness.value) return pi.state.value?.defaultModel ?? 'provider/model'
+  if (isHarness.value) return 'provider/model'
   return 'e.g. llama-3.3-70b'
 })
 const feedback = useModelProfileFeedback(profile, keyInput, settings)
@@ -201,19 +199,9 @@ async function remove() {
               :setup="codingAgent.state.value"
               @check="codingAgent.check()"
               @install-agent="codingAgent.install()"
-              @install-bridge="codingAgent.installBridge()"
               @sign-in="codingAgent.signIn()"
               @cancel-sign-in="codingAgent.cancelSignIn()"
               @submit-sign-in-code="codingAgent.submitSignInCode($event)"
-            />
-          </div>
-
-          <div v-if="pi.state.value" class="flex flex-col gap-2" data-test-id="settings-pi-setup">
-            <PiSetup
-              :setup="pi.state.value"
-              @check="pi.refresh()"
-              @install-companion="pi.installCompanion()"
-              @install-bridge="pi.installBridge()"
             />
           </div>
 

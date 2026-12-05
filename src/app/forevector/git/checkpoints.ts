@@ -1,5 +1,5 @@
 /**
- * Forevector: timed checkpoints for a file in a git folder (user, 2026-12-04: commits at key
+ * Timed checkpoints for a file in a git folder (user, 2026-12-04: commits at key
  * moments, plus one every N minutes of activity). Only minutes in which the file was edited
  * count: each save that changed the folder marks its minute, and once N distinct minutes have
  * been marked since the last commit, a checkpoint is due. A file left open overnight makes none.
@@ -18,7 +18,7 @@ const MINUTE_MS = 60_000
 
 /** The setting, in minutes; 0 makes no checkpoints. Kept on this device. */
 export const checkpointMinutes: Ref<number> = IS_BROWSER
-  ? useLocalStorage('tomadora:git-checkpoint-minutes', DEFAULT_CHECKPOINT_MINUTES)
+  ? useLocalStorage('onnich:git-checkpoint-minutes', DEFAULT_CHECKPOINT_MINUTES)
   : ref(DEFAULT_CHECKPOINT_MINUTES)
 
 /** A typed setting as a whole number of minutes in range, or null when it is not one. */

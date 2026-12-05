@@ -1,6 +1,6 @@
-import type { GUID } from '@open-pencil/kiwi/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
+import type { GUID } from '@onnich/kiwi/fig'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { guidToString } from '@onnich/kiwi/fig/guid'
 
 import { assignmentValue } from '../bindings/properties'
 import { idOf, parentIdOf, type SourceIndex } from '../source-index'
@@ -214,7 +214,7 @@ function reachingBack(edges: ReadonlyMap<string, readonly string[]>, looped: Set
  * ancestors. A loop runs through named records only, since a read enters a record's subtree by
  * choosing it, so only records that name others and the records they name are graphed: a
  * named record leads to every record named inside it, and to every named record it holds. A
- * document without a loop, as Figma and OpenPencil write them, has none. Records are added one
+ * document without a loop, as Figma and Onnich write them, has none. Records are added one
  * at a time, as a reader that decodes each once at opening passes them; `parentOf` answers from
  * the document's index.
  */

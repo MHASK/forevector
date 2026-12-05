@@ -4,9 +4,9 @@ import { expect, test } from 'bun:test'
 import type { ChatStatus, UIMessage } from 'ai'
 import { nextTick, reactive } from 'vue'
 
-import type { ACPAgentID } from '@open-pencil/core/constants'
-import { createDeferred } from '@open-pencil/std/async'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { ACPAgentID } from '@onnich/core/constants'
+import { createDeferred } from '@onnich/std/async'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { createConversationHistory } from '@/app/ai/chat/history/controller'
 import { createConversationStore } from '@/app/ai/chat/history/idb'

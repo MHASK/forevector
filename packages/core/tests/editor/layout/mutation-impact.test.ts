@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@onnich/scene-graph'
 import {
   boundEndpoint,
   buildConnectorSublayers,
   connectorSublayers
-} from '@open-pencil/scene-graph/connectors'
+} from '@onnich/scene-graph/connectors'
 
 import { createLayoutRunner } from '#core/layout/mutations'
 

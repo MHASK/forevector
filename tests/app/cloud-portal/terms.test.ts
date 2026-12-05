@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { effectScope } from 'vue'
 
-import { CloudPortalAPIError } from '@open-pencil/cloud/client'
+import { CloudPortalAPIError } from '@onnich/cloud/client'
 
 import { usePortalTerms, type PortalTermsServices } from '@/app/cloud-portal/terms'
 

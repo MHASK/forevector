@@ -6,8 +6,8 @@ import { openExternalLink } from '@/app/shell/ui'
 import { campaignLinkTarget } from './markdown'
 
 /**
- * A link in a campaign's body. Only openpencil.dev over HTTPS stays a link, opened in the
- * browser as other external links are; any other address shows as its text.
+ * A link in a campaign's body. Only an address `isCampaignLink` allows stays a link, opened in
+ * the browser as other external links are; any other address shows as its text.
  */
 const { href } = defineProps<{ href?: string }>()
 

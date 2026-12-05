@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { PeerRole } from '@open-pencil/collab'
+import type { PeerRole } from '@onnich/collab'
 
 import { canSendChat, showsChatFrom } from '@/app/forevector/presence/chat/roles'
 

@@ -1,6 +1,6 @@
 import type { HotkeyChord } from '@tanstack/hotkeys'
 
-import type { TestId } from '@open-pencil/vue/testing'
+import type { TestId } from '@onnich/vue/testing'
 
 import {
   COPY_AS_REACT_KEYS,
@@ -15,8 +15,8 @@ export type CanvasContextActionId =
   | 'copy-as-png'
   | 'copy-link'
   | 'copy-as-jsx'
-  | 'copy-as-css' // Forevector: Dev Mode's CSS for the selection
-  // Forevector: the Code panel's Tailwind, React, Vue and HTML (forevector/export/copy-as).
+  | 'copy-as-css' // Dev Mode's CSS for the selection
+  // The Code panel's Tailwind, React, Vue and HTML (forevector/export/copy-as).
   | 'copy-as-tailwind'
   | 'copy-as-react'
   | 'copy-as-vue'
@@ -51,13 +51,13 @@ export type CanvasContextActionMeta = {
 
 export const CANVAS_COPY_AS_GROUP_TEST_ID = 'context-copy-paste-as' satisfies TestId
 export const CANVAS_VECTORIZE_TEST_ID = 'context-vectorize' satisfies TestId
-// Forevector: Remove background and Generate image, beside Convert to vector (forevector/images).
+// Remove background and Generate image, beside Convert to vector (forevector/images).
 export const CANVAS_REMOVE_BACKGROUND_TEST_ID = 'context-remove-background' satisfies TestId
 export const CANVAS_GENERATE_IMAGE_TEST_ID = 'context-generate-image' satisfies TestId
 export const COPY_AS_PNG_SHORTCUT: HotkeyChord = 'Mod+Shift+C'
 
 /**
- * Forevector: Copy as, in groups: the picture (PNG, SVG, text), then the code Dev Mode writes for
+ * Copy as, in groups: the picture (PNG, SVG, text), then the code Dev Mode writes for
  * the selection, then its ids. Copy link left for the menu's top level, beside Copy, as in Figma.
  */
 export const CANVAS_COPY_AS_GROUPS = [
@@ -73,7 +73,7 @@ export const CANVAS_COPY_AS_GROUPS = [
   ],
   [
     { id: 'copy-as-css', labelKey: 'copyAsCSS', testId: 'context-copy-as-css' },
-    // Forevector: the reference's ⌥T and ⌥R (forevector/editing/shortcuts).
+    // The reference's ⌥T and ⌥R (forevector/editing/shortcuts).
     {
       id: 'copy-as-tailwind',
       labelKey: 'copyAsTailwind',
@@ -96,7 +96,7 @@ export const CANVAS_COPY_AS_GROUPS = [
   ]
 ] satisfies CanvasContextActionMeta[][]
 
-/** Forevector: Copy link, at the canvas menu's top level after Copy and Cut. */
+/** Copy link, at the canvas menu's top level after Copy and Cut. */
 export const CANVAS_COPY_LINK_ACTION = {
   id: 'copy-link',
   labelKey: 'copyLink',
@@ -104,7 +104,7 @@ export const CANVAS_COPY_LINK_ACTION = {
   testId: 'context-copy-link'
 } satisfies CanvasContextActionMeta
 
-/** Forevector: Copy and Paste properties, their own group of the canvas menu, after the pastes. */
+/** Copy and Paste properties, their own group of the canvas menu, after the pastes. */
 export const CANVAS_PROPERTIES_ACTIONS = [
   {
     id: 'copy-properties',

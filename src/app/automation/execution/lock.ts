@@ -1,4 +1,4 @@
-import { createMutex, type Mutex } from '@open-pencil/std/async'
+import { createMutex, type Mutex } from '@onnich/std/async'
 
 import type { EditorStore } from '@/app/editor/active-store'
 

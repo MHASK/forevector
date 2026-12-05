@@ -2,9 +2,9 @@
 import { PopoverContent, PopoverPortal, PopoverTrigger } from 'reka-ui'
 import { ref, watch } from 'vue'
 
-import type { ExportSetting } from '@open-pencil/scene-graph'
-import { EXPORT_OPTION_DEFAULTS } from '@open-pencil/scene-graph/export-format'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { ExportSetting } from '@onnich/scene-graph'
+import { EXPORT_OPTION_DEFAULTS } from '@onnich/scene-graph/export-format'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { ExportSettingOptionPatch } from '@/app/forevector/export/settings'
 import IconButton from '@/components/ui/button/IconButton.vue'

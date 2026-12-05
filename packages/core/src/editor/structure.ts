@@ -1,12 +1,12 @@
 import { pick } from 'es-toolkit'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { TRANSFORM_FIELDS } from '@open-pencil/scene-graph/fields'
-import { generatedFrameKind } from '@open-pencil/scene-graph/generated'
-import { createsComponentCycle } from '@open-pencil/scene-graph/instances'
-import { defaultNodeName } from '@open-pencil/scene-graph/node-defaults'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { renameChanges } from '@open-pencil/scene-graph/text'
+import type { SceneNode } from '@onnich/scene-graph'
+import { TRANSFORM_FIELDS } from '@onnich/scene-graph/fields'
+import { generatedFrameKind } from '@onnich/scene-graph/generated'
+import { createsComponentCycle } from '@onnich/scene-graph/instances'
+import { defaultNodeName } from '@onnich/scene-graph/node-defaults'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import { renameChanges } from '@onnich/scene-graph/text'
 
 import { acceptingParent, acceptsChildren, prepareSlotEdits } from '#core/editor/components/slots'
 import { fitEnclosingGroupsWithUndo } from '#core/editor/structure/group/bounds'
@@ -245,7 +245,7 @@ export function createStructureActions(ctx: EditorContext) {
     canUngroup,
     flattenSelected,
     outlineStrokeSelected,
-    // Forevector: Resize to fit for frames and groups.
+    // Resize to fit for frames and groups.
     resizeToFit: (nodes: readonly SceneNode[]) => resizeToFit(ctx, nodes),
     canResizeToFit: (nodes: readonly SceneNode[]) => nodes.some((node) => resizesToFit(ctx, node)),
     ...stateActions,

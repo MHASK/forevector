@@ -2,10 +2,10 @@ import { expect, test } from 'bun:test'
 
 import * as v from 'valibot'
 
-import { materializeFigFragment } from '@open-pencil/fig'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { prepareGraphTransfer, applyGraphTransfer } from '@open-pencil/scene-graph/transfer'
-import { readFixtureObject } from '@open-pencil/test-support/fig/fixtures'
+import { materializeFigFragment } from '@onnich/fig'
+import { SceneGraph } from '@onnich/scene-graph'
+import { prepareGraphTransfer, applyGraphTransfer } from '@onnich/scene-graph/transfer'
+import { readFixtureObject } from '@onnich/test-support/fig/fixtures'
 const figRecordsSchema = v.object({
   nodeChanges: v.array(v.record(v.string(), v.unknown())),
   blobs: v.array(v.string())

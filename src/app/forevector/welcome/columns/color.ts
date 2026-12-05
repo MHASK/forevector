@@ -1,6 +1,6 @@
 import { formatHex, interpolate, samples, toGamut } from 'culori'
 
-import { Frame, linearGradient, Rectangle, type TreeNode } from '@open-pencil/design-jsx'
+import { Frame, linearGradient, Rectangle, type TreeNode } from '@onnich/design-jsx'
 
 import type { WelcomeCopy } from '../copy'
 import { caption, INNER, type ColumnSpec } from '../kit'
@@ -25,7 +25,7 @@ export function oklabStops(): Array<readonly [string, number]> {
   return samples(BLEND.stops).map((at) => [formatHex(blend(at)), at] as const)
 }
 
-/** Forevector: the welcome file's column E, colour in OKLCH and wide gamut, and clean blends. */
+/** The welcome file's column E, colour in OKLCH and wide gamut, and clean blends. */
 export function colorColumn({ t }: WelcomeCopy): ColumnSpec {
   const count = SWATCH_HUES.length
   const size = (INNER - SWATCH.gap * (count - 1)) / count

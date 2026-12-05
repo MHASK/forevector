@@ -13,7 +13,7 @@ export const en: LandingMessages = {
     figma: {
       title: 'Open what you already have',
       detail:
-        'OpenPencil reads .fig files directly: pages, components, instances, variables, and auto layout arrive as editable layers, and you can save back to .fig. Paste SVG or open HTML and CSS, and they become layers too, laid out as a browser lays them out.',
+        'Onnich reads .fig files directly: pages, components, instances, variables, and auto layout arrive as editable layers, and you can save back to .fig. Paste SVG or open HTML and CSS, and they become layers too, laid out as a browser lays them out.',
       hint: 'This is the app’s own tour, a real .fig file. Open a chapter in the layers and click around.'
     },
     design: {
@@ -49,7 +49,7 @@ export const en: LandingMessages = {
     linting: {
       title: 'Linting',
       detail:
-        'OpenPencil checks the design as you work: contrast, text too small to read, default names, hidden and empty layers, stray groups. Problems are marked on the canvas, many come with a fix you apply in one click, and the same rules run in the CLI and for agents.',
+        'Onnich checks the design as you work: contrast, text too small to read, default names, hidden and empty layers, stray groups. Problems are marked on the canvas, many come with a fix you apply in one click, and the same rules run in the CLI and for agents.',
       hint: 'Click a marker on the canvas, or apply a fix from the list.'
     },
     ai: {
@@ -73,13 +73,13 @@ export const en: LandingMessages = {
     script: {
       title: 'Script everything',
       detail:
-        'The openpencil CLI works on a file with no app running, or drives the app you have open. Inspect a document, query it with XPath, lint it, export it, or run Figma plugin code against it with eval. The MCP server gives agents the same reach over stdio or HTTP.',
+        'The onnich CLI works on a file with no app running, or drives the app you have open. Inspect a document, query it with XPath, lint it, export it, or run Figma plugin code against it with eval. The MCP server gives agents the same reach over stdio or HTTP.',
       hint: 'Run a command and watch the canvas.'
     },
     sdk: {
       title: 'Build it into your own product',
       detail:
-        'OpenPencil is a toolkit as much as an app: a framework-neutral engine, a headless Vue SDK, and separate packages for the scene graph and file formats. Embed a canvas in your product, render and check designs in CI, or build a different editor on the same engine. Every canvas on this page is that SDK running inside a documentation site.',
+        'Onnich is a toolkit as much as an app: a framework-neutral engine, a headless Vue SDK, and separate packages for the scene graph and file formats. Embed a canvas in your product, render and check designs in CI, or build a different editor on the same engine. Every canvas on this page is that SDK running inside a documentation site.',
       hint: 'The code beside the canvas is all it takes to mount one.'
     }
   },
@@ -120,7 +120,7 @@ export const en: LandingMessages = {
     shipped: {
       label: 'Shipped',
       entries: [
-        { title: 'OpenPencil Cloud, also self-hosted' },
+        { title: 'Onnich Cloud, also self-hosted' },
         { title: 'FigJam-style boards' },
         { title: 'Web pages from a URL as layers' },
         { title: 'Agent Skills and subagents' },
@@ -145,10 +145,6 @@ export const en: LandingMessages = {
         {
           title: 'Website import',
           detail: 'Pages from a URL drawn closer to the browser, at several window sizes.'
-        },
-        {
-          title: 'OpenPencil on Android',
-          detail: 'The editor on Android phones, tablets, and foldables.'
         }
       ]
     },
@@ -156,9 +152,8 @@ export const en: LandingMessages = {
       label: 'Next',
       leads: [
         {
-          title: 'OpenPencil on your phone',
-          detail:
-            'A companion app for iOS and Android, and the editor itself on phones and tablets.',
+          title: 'Onnich on your phone',
+          detail: 'A companion app for iOS, and the editor itself on tablets.',
           features: [
             {
               title: 'Companion app',
@@ -226,9 +221,9 @@ export const en: LandingMessages = {
   },
   cloud: {
     badge: 'Now open',
-    title: 'OpenPencil Cloud',
+    title: 'Onnich Cloud',
     lede: 'Your team’s design workspace, hosted for you. Everyone edits the same files live, shares them with a link, and designs with AI paid from the plan’s credits, with nothing to install or run. Start free with 300 MB, and export your files as .fig whenever you like.',
-    signUp: 'Try OpenPencil Cloud',
+    signUp: 'Try Onnich Cloud',
     plans: 'See plans',
     community: 'Browse community files',
     features: [
@@ -257,9 +252,9 @@ export const en: LandingMessages = {
   },
   closing: {
     title: 'Take your designs with you.',
-    download: 'Download OpenPencil',
+    download: 'Download Onnich',
     docs: 'Read the docs',
-    cloud: 'Try OpenPencil Cloud'
+    cloud: 'Try Onnich Cloud'
   },
   clipboard: {
     copy: 'Copy',
@@ -295,7 +290,7 @@ export const en: LandingMessages = {
     }
   },
   download: {
-    title: 'Download OpenPencil',
+    title: 'Download Onnich',
     lede: 'The desktop app for macOS, Windows, and Linux. Free and open source, with nothing to sign up for.',
     version: 'Version {version}, released {date}',
     forPlatform: 'Download for {platform}',
@@ -324,14 +319,9 @@ export const en: LandingMessages = {
       'The list of downloads could not be loaded. Every file is on the releases page on GitHub.',
     others: {
       title: 'Other ways to get it',
-      homebrew: {
-        title: 'Homebrew',
-        detail:
-          'The signed macOS app from the official cask. Homebrew reviews each update, so it can arrive a little later than here.'
-      },
       web: {
         title: 'In the browser',
-        detail: 'The same editor at cloud.openpencil.dev, with nothing to install.',
+        detail: 'The same editor at onnich.com, with nothing to install.',
         action: 'Open the web app'
       },
       cli: {

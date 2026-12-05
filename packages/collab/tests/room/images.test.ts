@@ -5,7 +5,7 @@ import { bindRoomImages, type RoomImageStore } from '#collab/room/images'
 import { noop } from 'es-toolkit'
 import * as Y from 'yjs'
 
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { asDouble } from '@onnich/test-support/doubles'
 /** A store that keeps images by a reference of its own, counting what it was asked. */
 function memoryImageStore(canStore = true, failStoring = false) {
   const kept = new Map<string, Uint8Array>()

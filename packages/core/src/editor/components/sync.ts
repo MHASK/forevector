@@ -1,4 +1,4 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 
 import { layOutScopesOnce } from '#core/layout'
 
@@ -45,7 +45,7 @@ export function syncComponentsHolding(graph: SceneGraph, ids: Iterable<string>):
   return new Set(syncComponentOrderHolding(graph, ids))
 }
 
-/** Forevector: as `syncComponentsHolding`, returning every component synced, inner ones first. */
+/** As `syncComponentsHolding`, returning every component synced, inner ones first. */
 function syncComponentOrderHolding(graph: SceneGraph, ids: Iterable<string>): string[] {
   const componentIds = new Set<string>()
   for (const id of ids) {
@@ -62,7 +62,7 @@ function syncComponentOrderHolding(graph: SceneGraph, ids: Iterable<string>): st
 type LayOutScopes = (graph: SceneGraph, scopeIds: readonly string[]) => void
 
 /**
- * Forevector: what a component edit lays out: each component synced and every instance of it,
+ * What a component edit lays out: each component synced and every instance of it,
  * wherever it sits, with the auto layouts around them. Laying out their whole pages instead made
  * each keystroke in a component's text lay out every layer of a large page again.
  */

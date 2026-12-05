@@ -4,8 +4,8 @@ import type { DrawIOCell, DrawIOFile, DrawIOGeometry, DrawIOPage, DrawIOPoint } 
 import { formatStyle } from './style'
 
 /** What the writer puts on `<mxfile>`, so draw.io knows who wrote it. */
-// Forevector: rebranded writer name.
-const HOST = 'Tomadora'
+// Rebranded writer name.
+const HOST = 'Onnich'
 
 function setNumber(element: Element, name: string, value: number) {
   if (value !== 0) element.setAttribute(name, String(value))

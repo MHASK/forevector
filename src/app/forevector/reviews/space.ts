@@ -1,5 +1,5 @@
 /**
- * Forevector: reviews as Home lists them, summed up in a work space's Yjs document beside its
+ * Reviews as Home lists them, summed up in a work space's Yjs document beside its
  * files, so Home › Reviews needs no file opened. The review itself stays a comment thread in its
  * file (`./actions.ts`); whichever device has the file open writes its summary to the file's
  * space, the project's for a team file and the device's own for any other, and the space carries

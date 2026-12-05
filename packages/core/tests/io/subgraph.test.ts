@@ -1,14 +1,14 @@
 import { describe, expect, test } from 'bun:test'
 
-import { extractExportGraph } from '@open-pencil/core/io'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import type { SymbolData } from '@open-pencil/fig/instance-overrides'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { sharedGoldPreviewFixture } from '@open-pencil/test-support/fig/fixtures'
+import { extractExportGraph } from '@onnich/core/io'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { parseFigBuffer } from '@onnich/fig'
+import type { SymbolData } from '@onnich/fig/instance-overrides'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { guidToString } from '@onnich/kiwi/fig/guid'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
+import { sharedGoldPreviewFixture } from '@onnich/test-support/fig/fixtures'
 
 import { extractPageContext } from '#core/io/subgraph'
 

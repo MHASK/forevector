@@ -1,4 +1,4 @@
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@onnich/std/errors'
 
 import type { SandboxRunRequest, SandboxRunResult } from '@/app/code/sandbox/schema'
 import type { DesignJSXHelperDescriptor } from '@/app/code/sandbox/types'
@@ -40,7 +40,7 @@ function createElement(
 
 function helper(name: string) {
   return (...args: unknown[]): DesignJSXHelperDescriptor => ({
-    __openPencilHelper: name,
+    __onnichHelper: name,
     args
   })
 }
@@ -121,7 +121,7 @@ export function runDesignJSX({
       ...names.map((name) => tags[name]),
       ...helpers.map(runtime.byName)
     )
-    if (value === undefined) throw new Error('Design JSX must return a Tomadora element.')
+    if (value === undefined) throw new Error('Design JSX must return a Onnich element.')
     validateStructuredData(runtime.collections, limits, validateStructuredData(value, limits))
     return { id, ok: true, value, collections: runtime.collections }
   } catch (error) {

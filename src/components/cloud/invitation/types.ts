@@ -8,7 +8,7 @@ export type CloudInvitationState =
   | 'unavailable'
 
 /** What the invitation opens: one document, or a whole workspace. */
-export type CloudInvitationSummary = // Forevector: `comment` too.
+export type CloudInvitationSummary = // `comment` too.
   (
     | { kind: 'document'; documentName: string; permission: 'edit' | 'comment' | 'view' }
     | { kind: 'workspace'; workspaceName: string; role: 'admin' | 'editor' | 'viewer' }

@@ -34,7 +34,7 @@ export function tabAddressFor(
 ): TabAddress {
   const query = omit(current.query, CLOUD_DOCUMENT_QUERY)
   if (cloud) return { path: cloud.path, query: { ...query, ...cloud.query } }
-  // Forevector: a prototype link keeps its own address while its room is the one on screen.
+  // A prototype link keeps its own address while its room is the one on screen.
   if (roomId && current.path === prototypeRoutePath(roomId)) return current
   if (roomId && isRoomId(roomId)) return { path: roomRoutePath(roomId), query }
   if (current.path.startsWith(ROOM_ROUTE_PREFIX)) return { path: '/', query }

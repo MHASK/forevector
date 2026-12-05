@@ -1,5 +1,5 @@
 /**
- * Forevector: the right panel's review state for the tab in front (user, 2026-12-04: "Reviews"):
+ * The right panel's review state for the tab in front (user, 2026-12-04: "Reviews"):
  * the header's decision on its facts (`header.ts`, `header-facts.ts`), the Checks tab's rows, the
  * review the title picked, and what each action does. The header, the Changes, Reviews and
  * Checks tabs, and the footer under them read the one instance the panel makes.
@@ -7,8 +7,8 @@
 import { computed, type ComputedRef, type ShallowRef } from 'vue'
 import type { Router } from 'vue-router'
 
-import type { CommentReview, CommentThread } from '@open-pencil/scene-graph'
-import { isReviewThread } from '@open-pencil/scene-graph/comments'
+import type { CommentReview, CommentThread } from '@onnich/scene-graph'
+import { isReviewThread } from '@onnich/scene-graph/comments'
 
 import { useComments } from '@/app/comments/use'
 import type { EditorStore } from '@/app/editor/session'

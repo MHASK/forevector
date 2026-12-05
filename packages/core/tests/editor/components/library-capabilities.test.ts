@@ -4,9 +4,9 @@ import {
   assertNodeEditable,
   getNodeEditCapability,
   ReadOnlyLibraryDefinitionError
-} from '@open-pencil/core'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { SceneGraph } from '@open-pencil/scene-graph'
+} from '@onnich/core'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { SceneGraph } from '@onnich/scene-graph'
 
 import { updateNode } from '#core/tools/modify'
 

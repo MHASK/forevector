@@ -21,7 +21,7 @@ and actions like:
 ## Usage
 
 ```ts
-import { usePosition } from '@open-pencil/vue/controls/position'
+import { usePosition } from '@onnich/vue/controls/position'
 
 const position = usePosition()
 ```

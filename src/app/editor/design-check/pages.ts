@@ -1,7 +1,7 @@
 import { useTimeoutFn } from '@vueuse/core'
 import { computed, ref, shallowRef } from 'vue'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import { countIssues, type DesignIssue, type DesignIssueCounts } from './issues'
 

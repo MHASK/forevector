@@ -1,7 +1,7 @@
 import { sortBy } from 'es-toolkit'
 
-import { componentReferences } from '@open-pencil/design-jsx'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import { componentReferences } from '@onnich/design-jsx'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 
 /** A component the `/` menu offers as an instance block. */
 export interface SpecComponent {

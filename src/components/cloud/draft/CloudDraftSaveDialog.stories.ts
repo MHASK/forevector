@@ -7,7 +7,7 @@ type Args = { host: string }
 const meta = {
   title: 'App/Cloud/Keep This File',
   tags: ['autodocs'],
-  args: { host: 'cloud.openpencil.dev' },
+  args: { host: 'onnich.com' },
   render: (args) => ({
     components: { CloudDraftSaveDialog },
     setup: () => ({ args }),

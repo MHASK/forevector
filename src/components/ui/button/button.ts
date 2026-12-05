@@ -2,7 +2,7 @@ import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 import type { InjectionKey } from 'vue'
 
-import { buttonTheme, focusStyles } from '@open-pencil/theme'
+import { buttonTheme, focusStyles } from '@onnich/theme'
 
 const button = tv({
   base: 'inline-flex items-center justify-center transition-colors select-none',
@@ -61,7 +61,7 @@ export function useButtonUI(options?: {
 }
 
 /**
- * Forevector: Aura's button, ported from `.ui-button*` and `.ui-control-*` in aura-shell's
+ * Aura's button, ported from `.ui-button*` and `.ui-control-*` in aura-shell's
  * `components/ui/interface.css`. Every button: a 1px transparent edge, radius 6, 8 between icon and
  * label, 16px icons, 14px text at weight 450, background and edge easing over 150ms, half opacity
  * while disabled, and a 1px ring outline 2 clear while focused. Sizes are `.ui-control-xs` (24 tall,
@@ -195,13 +195,13 @@ export type AppButtonSize = 'xs' | 'sm' | 'md' | 'lg'
 export type AppButtonShape = 'square' | 'rounded' | 'pill'
 
 /**
- * Forevector: the size a button takes when it names none. Dialogs set Aura's 32px (`md`), so their
+ * The size a button takes when it names none. Dialogs set Aura's 32px (`md`), so their
  * footers line up as Aura's do without each dialog naming it.
  */
 export const appButtonSizeKey: InjectionKey<AppButtonSize> = Symbol('app-button-size')
 
 /**
- * Forevector: the variant a button takes when it names none. A dialog's footer sets `outline`, so
+ * The variant a button takes when it names none. A dialog's footer sets `outline`, so
  * its Cancel and other plain actions are outlined as Aura's dialog actions are.
  */
 export const appButtonVariantKey: InjectionKey<AppButtonVariant> = Symbol('app-button-variant')

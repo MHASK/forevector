@@ -1,13 +1,13 @@
-# @open-pencil/embed
+# @onnich/embed
 
-The messages between an OpenPencil frame and the page around it, for the self-hosted web app and Cloud embeds alike. It depends only on [Valibot](https://valibot.dev), [ufo](https://github.com/unjs/ufo), and `@open-pencil/std`.
+The messages between an Onnich frame and the page around it, for the self-hosted web app and Cloud embeds alike. It depends only on [Valibot](https://valibot.dev), [ufo](https://github.com/unjs/ufo), and `@onnich/std`.
 
-`embedOpenPencil` puts an OpenPencil frame in place of an element, names your page as its `embedder`, and resolves once the frame answers:
+`embedOnnich` puts an Onnich frame in place of an element, names your page as its `embedder`, and resolves once the frame answers:
 
 ```ts
-import { embedOpenPencil } from '@open-pencil/embed'
+import { embedOnnich } from '@onnich/embed'
 
-const editor = await embedOpenPencil('#editor', 'https://design.example.com/', {
+const editor = await embedOnnich('#editor', 'https://design.example.com/', {
   // Called when the document is saved in the frame: from the menu, the keyboard, autosave, or
   // before a tab closes. The frame counts it saved once this returns, so throw when it is not.
   save: async ({ file }) => {
@@ -22,7 +22,7 @@ editor.on('edited', ({ edited }) => showUnsavedBadge(edited))
 const copy = await editor.export()
 ```
 
-For a frame your page already has, `connectOpenPencil(iframe, { save })` connects to it; its `src` must name your page's origin as `embedder`. Either way the connection works whether the frame loaded before or after, and `signal` stops waiting for a frame that never answers.
+For a frame your page already has, `connectOnnich(iframe, { save })` connects to it; its `src` must name your page's origin as `embedder`. Either way the connection works whether the frame loaded before or after, and `signal` stops waiting for a frame that never answers.
 
 | Message | Direction | What it does |
 | --- | --- | --- |

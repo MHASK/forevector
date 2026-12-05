@@ -1,6 +1,6 @@
 import type { HotkeyChord } from '@tanstack/hotkeys'
 /**
- * Forevector: View › Preferences › Zoom into selection. With it on, zooming in and out (their
+ * View › Preferences › Zoom into selection. With it on, zooming in and out (their
  * keys, View's items and the zoom menu's) keeps the selection in the middle of the canvas; with
  * it off or nothing selected, a step zooms about the middle of the canvas, as before. Kept on
  * this device, as the other View preferences are.
@@ -8,10 +8,10 @@ import type { HotkeyChord } from '@tanstack/hotkeys'
 import { invoke } from '@tauri-apps/api/core'
 import { useLocalStorage } from '@vueuse/core'
 
-import { getAxisAlignedWorldBounds } from '@open-pencil/scene-graph/coordinate'
-import { computeBounds } from '@open-pencil/scene-graph/geometry'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import type { EditorShortcut } from '@open-pencil/vue/editor/keyboard'
+import { getAxisAlignedWorldBounds } from '@onnich/scene-graph/coordinate'
+import { computeBounds } from '@onnich/scene-graph/geometry'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import type { EditorShortcut } from '@onnich/vue/editor/keyboard'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import { isTauri } from '@/app/tauri/env'

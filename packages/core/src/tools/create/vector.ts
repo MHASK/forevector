@@ -1,10 +1,10 @@
 import * as v from 'valibot'
 
-import type { VectorNetwork } from '@open-pencil/scene-graph'
-import { parseColor } from '@open-pencil/scene-graph/color'
-import { computeAccurateBounds } from '@open-pencil/scene-graph/geometry'
-import { parseSVGPath } from '@open-pencil/scene-graph/parse-path'
-import { transformVectorNetwork } from '@open-pencil/scene-graph/vector-network'
+import type { VectorNetwork } from '@onnich/scene-graph'
+import { parseColor } from '@onnich/scene-graph/color'
+import { computeAccurateBounds } from '@onnich/scene-graph/geometry'
+import { parseSVGPath } from '@onnich/scene-graph/parse-path'
+import { transformVectorNetwork } from '@onnich/scene-graph/vector-network'
 
 import { graphOf } from '#core/figma-api/graph'
 import { prepareSlotInsertion } from '#core/figma-api/slots'

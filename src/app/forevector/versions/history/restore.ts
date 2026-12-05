@@ -1,6 +1,6 @@
 /**
- * Forevector: bringing a shown entry back. Restore brings back the whole version: a team file's
- * version through its server, as upstream's Restore does; a merge or an agent run by applying every
+ * Bringing a shown entry back. Restore brings back the whole version: a team file's
+ * version through its server, as Cloud's Restore does; a merge or an agent run by applying every
  * difference between the document and the entry to the document, as one undo step. "Restore this
  * layer" brings one layer back from the entry (E's `bringBack`), also one undo step.
  */

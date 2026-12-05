@@ -1,9 +1,9 @@
 import { parse, type CSSStyleRuleLike } from '@acemir/cssom'
 
-import type { DesignDocument, DesignElement, DesignNode } from '@open-pencil/dom-css'
-import { sceneGraphToDesignDocument } from '@open-pencil/dom-css/export'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { colorToCSS } from '@open-pencil/scene-graph/color'
+import type { DesignDocument, DesignElement, DesignNode } from '@onnich/dom-css'
+import { sceneGraphToDesignDocument } from '@onnich/dom-css/export'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { colorToCSS } from '@onnich/scene-graph/color'
 
 export const DOM_CSS_COLORS = {
   white: colorToCSS({ r: 1, g: 1, b: 1, a: 1 }),
@@ -32,7 +32,7 @@ export const cardDocument: DesignDocument = {
           type: 'element',
           tagName: 'h1',
           attrs: { class: 'title' },
-          children: [{ type: 'text', text: 'OpenPencil' }]
+          children: [{ type: 'text', text: 'Onnich' }]
         }
       ]
     }
@@ -41,7 +41,7 @@ export const cardDocument: DesignDocument = {
 
 export const cardHTML = `
   <article class="card">
-    <h1 class="title">OpenPencil</h1>
+    <h1 class="title">Onnich</h1>
     <p class="description">Design with code-shaped CSS.</p>
   </article>
 `
@@ -75,10 +75,10 @@ export const cardCSS = `
 export const fixtureHTML = `
   <section class="shell">
     <nav class="navbar">
-      <span class="brand">OpenPencil</span>
+      <span class="brand">Onnich</span>
       <span class="badge">Beta</span>
     </nav>
-    <input class="input" value="https://openpencil.dev" />
+    <input class="input" value="https://example.com" />
   </section>
 `
 
@@ -195,7 +195,7 @@ export const simpleCardDocument: DesignDocument = {
       type: 'element',
       tagName: 'div',
       attrs: { class: 'card', 'data-id': 'node-1' },
-      children: [{ type: 'text', text: 'OpenPencil' }]
+      children: [{ type: 'text', text: 'Onnich' }]
     }
   ]
 }
@@ -253,7 +253,7 @@ export const computedCardDocument: DesignDocument = {
             'font-weight': '700',
             'line-height': '32px'
           },
-          children: [{ type: 'text', text: 'OpenPencil' }]
+          children: [{ type: 'text', text: 'Onnich' }]
         }
       ]
     }
@@ -277,7 +277,7 @@ export const tailwindButtonClasses = [
 export const fixtureMatrixHTML = `
   <section class="fixture-shell">
     <nav class="navbar">
-      <span class="brand">OpenPencil</span>
+      <span class="brand">Onnich</span>
       <div class="nav-actions">
         <span class="nav-item">Docs</span>
         <span class="badge">Beta</span>
@@ -286,7 +286,7 @@ export const fixtureMatrixHTML = `
     <dialog class="dialog" open>
       <h2 class="dialog-title">Import from web</h2>
       <p class="dialog-description">Convert HTML and CSS into editable design layers.</p>
-      <input class="input" value="https://openpencil.dev" />
+      <input class="input" value="https://example.com" />
       <button class="primary-button">Create design</button>
     </dialog>
   </section>

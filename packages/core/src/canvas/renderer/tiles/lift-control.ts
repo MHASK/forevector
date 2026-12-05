@@ -1,5 +1,5 @@
-import type { Canvas, Path } from '@open-pencil/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { Canvas, Path } from '@onnich/canvaskit'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import type { RenderChunkIndex, RenderChunkPictureCache } from '#core/canvas/renderer/chunks'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
@@ -10,7 +10,7 @@ import { tileWorldBounds, type TileWorldBounds } from './geometry'
 import { emptyLiftStats, LiftedLayers } from './lifted'
 import type { TilePlan } from './planner'
 
-/** Forevector: runs `draw` with images and text at the detail a tile of `level` draws them. */
+/** Runs `draw` with images and text at the detail a tile of `level` draws them. */
 export function atTileDetail<T>(renderer: SkiaRenderer, level: number, draw: () => T): T {
   const previousDetail = renderer.images.detailScale
   renderer.images.detailScale = level
@@ -44,7 +44,7 @@ function waitingTiles(
 }
 
 /**
- * Forevector: the tiled scene's lifted layers (`./lifted`): which a drag holds, when they leave
+ * The tiled scene's lifted layers (`./lifted`): which a drag holds, when they leave
  * the tiles and land again, and drawing them over the tiles.
  */
 export class TileLiftControl {
@@ -89,6 +89,11 @@ export class TileLiftControl {
   /** Held layers are let go at a structural change, as lifted ones land. */
   structureChanged(): void {
     if (this.lifted && !this.out) this.lifted.broken = true
+  }
+
+  /** Whether a transforming drag holds layers, from its press to its end. */
+  get pressed(): boolean {
+    return this.request !== null
   }
 
   /** Whether layers are held, still drawn by the tiles. */

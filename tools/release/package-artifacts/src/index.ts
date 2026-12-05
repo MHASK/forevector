@@ -8,3 +8,5 @@ export * from './npm/pack'
 export * from './manifest/read'
 export * from './process'
 export * from './manifest/types'
+// Neutral source paths in what rustc builds.
+export * from './remap'

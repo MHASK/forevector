@@ -2,9 +2,9 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { presenceInk } from '@open-pencil/core/canvas'
-import { colorToCSS } from '@open-pencil/scene-graph/color'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { presenceInk } from '@onnich/core/canvas'
+import { colorToCSS } from '@onnich/scene-graph/color'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { frameEditorsOf } from '@/app/forevector/activity/editing'
@@ -34,7 +34,7 @@ const editors = computed(() =>
 </script>
 
 <template>
-  <!-- Forevector: who is editing inside the frame, as small faces in their colours in the canvas's
+  <!-- Who is editing inside the frame, as small faces in their colours in the canvas's
        bevel, the canvas's editing tabs in the Layers row; the name shows on hover. An agent's face
        is the logo of the AI system it is, or the app's agent mark. -->
   <span v-if="editors.length > 0" data-test-id="layers-item-editing" :class="ui.root()">

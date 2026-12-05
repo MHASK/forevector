@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, watch } from 'vue'
 
-import type { StockPhotoResult } from '@open-pencil/core/tools'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { StockPhotoResult } from '@onnich/core/tools'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { PHOTO_SERVICES, usePhotoSearch, type PhotoService } from '@/app/editor/photos/search'
 import { refreshMediaCredentials } from '@/app/settings/credentials/media'

@@ -8,16 +8,16 @@ import Icons from 'unplugin-icons/vite'
 import Components from 'unplugin-vue-components/vite'
 import { defineConfig, loadEnv } from 'vite'
 
-import { ensureBrandAssets } from '@open-pencil/brand-tools'
-import { openPencil } from '@open-pencil/core/node/vite'
+import { ensureBrandAssets } from '@onnich/brand-tools'
+import { onnich } from '@onnich/core/node/vite'
 
 import packageJson from './package.json'
 import { viteBuildTarget } from './src/app/shell/support/baseline'
-import { createOpenPencilAliases } from './vite/aliases'
+import { createOnnichAliases } from './vite/aliases'
 import {
   localAutomationRoute,
   localAutomationToken,
-  openPencilAutomationPlugin
+  onnichAutomationPlugin
 } from './vite/automation'
 import { bootSplashPlugin } from './vite/boot-splash'
 import { cloudSitePlugin } from './vite/cloud-site'
@@ -25,7 +25,7 @@ import { donationDefine } from './vite/funding'
 import { aiIconCollection, fvIconCollection } from './vite/icons'
 import { inlineScriptPlugin } from './vite/inline-script'
 import { metricsBrandPlugin } from './vite/metrics'
-import { chunkFileNames, openPencilPwaPlugin } from './vite/pwa'
+import { chunkFileNames, onnichPwaPlugin } from './vite/pwa'
 import { rawMarkdownPlugin } from './vite/raw-markdown'
 import { createDevServerOptions } from './vite/server'
 import { thirdPartyNoticesPlugin } from './vite/third-party-notices'
@@ -41,31 +41,29 @@ export default defineConfig(async ({ command, mode }) => {
   // which serves it under /admin behind Cloudflare Access.
   const metrics = mode === 'metrics'
   const env = loadEnv(mode, __dirname, 'VITE_')
-  // `VITE_OPENPENCIL_CLOUD=off` builds the editor without OpenPencil Cloud.
-  const cloud = env.VITE_OPENPENCIL_CLOUD !== 'off'
+  // `VITE_ONNICH_CLOUD=off` builds the editor without Onnich Cloud.
+  const cloud = env.VITE_ONNICH_CLOUD !== 'off'
   // Agents automate the editor's own development server; a Cloud site, built or served, has none.
   const automation = !metrics && !cloudSite
   await ensureBrandAssets(['web'])
   const outDir = metrics ? 'dist-metrics/admin' : cloudSite ? 'dist-cloud' : 'dist'
   return {
     resolve: {
-      alias: createOpenPencilAliases(__dirname, { cloud })
+      alias: createOnnichAliases(__dirname, { cloud })
     },
     define: {
-      __OPENPENCIL_APP_VERSION__: JSON.stringify(packageJson.version),
-      __OPENPENCIL_CLOUD__: JSON.stringify(cloud),
-      __OPENPENCIL_CLOUD_SITE__: JSON.stringify(cloudSite),
+      __ONNICH_APP_VERSION__: JSON.stringify(packageJson.version),
+      __ONNICH_CLOUD__: JSON.stringify(cloud),
+      __ONNICH_CLOUD_SITE__: JSON.stringify(cloudSite),
       ...donationDefine(__dirname),
-      __OPENPENCIL_OFFICIAL_CLOUD_URL__: JSON.stringify(
-        env.VITE_OPENPENCIL_OFFICIAL_CLOUD_URL ?? null
-      ),
-      // Forevector: a team's build names its server, so connecting starts on that address.
+      __ONNICH_OFFICIAL_CLOUD_URL__: JSON.stringify(env.VITE_ONNICH_OFFICIAL_CLOUD_URL ?? null),
+      // A team's build names its server, so connecting starts on that address.
       __FOREVECTOR_TEAM_SERVER_URL__: JSON.stringify(env.VITE_FOREVECTOR_TEAM_SERVER_URL ?? null),
-      __OPENPENCIL_LOCAL_AUTOMATION_TOKEN__: JSON.stringify(
+      __ONNICH_LOCAL_AUTOMATION_TOKEN__: JSON.stringify(
         automation ? localAutomationToken(command) : null
       ),
-      __OPENPENCIL_LOCAL_AUTOMATION_URL__: JSON.stringify(automationRoute.browserURL),
-      __OPENPENCIL_LOCAL_AUTOMATION_HTTP_URL__: JSON.stringify(
+      __ONNICH_LOCAL_AUTOMATION_URL__: JSON.stringify(automationRoute.browserURL),
+      __ONNICH_LOCAL_AUTOMATION_HTTP_URL__: JSON.stringify(
         automationRoute.browserURL.replace(/^ws/, 'http')
       )
     },
@@ -81,9 +79,9 @@ export default defineConfig(async ({ command, mode }) => {
       }),
       tailwindcss(),
       // Not added to the page: Core loads behind the support gate, so the app's canvas module,
-      // which `boot.ts` loads, imports @open-pencil/core/runtime-assets/install itself.
-      openPencil({ inject: false }),
-      // Forevector: `fv`, Tomadora's own glyphs beside the provider logos.
+      // which `boot.ts` loads, imports @onnich/core/runtime-assets/install itself.
+      onnich({ inject: false }),
+      // `fv`, Onnich's own glyphs beside the provider logos.
       Icons({
         compiler: 'vue3',
         customCollections: { ai: aiIconCollection(), fv: fvIconCollection() }
@@ -91,9 +89,9 @@ export default defineConfig(async ({ command, mode }) => {
       Components({
         resolvers: [IconsResolver({ prefix: 'icon', customCollections: ['ai', 'fv'] })]
       }),
-      automation ? openPencilAutomationPlugin(command, host) : undefined,
+      automation ? onnichAutomationPlugin(command, host) : undefined,
       vue(),
-      metrics ? metricsBrandPlugin((outDir) => resolve(outDir, '..')) : openPencilPwaPlugin(),
+      metrics ? metricsBrandPlugin((outDir) => resolve(outDir, '..')) : onnichPwaPlugin(),
       cloudSite ? cloudSitePlugin() : undefined,
       thirdPartyNoticesPlugin(__dirname, resolve(__dirname, outDir))
     ],
@@ -113,7 +111,7 @@ export default defineConfig(async ({ command, mode }) => {
       manifest: true,
       // Official releases upload their maps to PostHog for error reports, then remove them
       // (`tools/release/release-packages/src/sourcemaps/publish.ts`); no chunk links one.
-      sourcemap: !metrics && env.VITE_OPENPENCIL_FEEDBACK === 'on' ? 'hidden' : false,
+      sourcemap: !metrics && env.VITE_ONNICH_FEEDBACK === 'on' ? 'hidden' : false,
       outDir,
       rolldownOptions: {
         // The desktop Software Update and permission windows and a deck's presenter window are their own

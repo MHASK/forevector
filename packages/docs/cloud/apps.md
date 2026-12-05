@@ -1,7 +1,7 @@
 ---
 pageClass: guide
 title: Connected Apps
-description: Let apps such as ChatGPT, Claude, and Grok reach one OpenPencil Cloud workspace through OAuth and MCP, see what each app may do, and disconnect it.
+description: Let apps such as ChatGPT, Claude, and Grok reach one Onnich Cloud workspace through OAuth and MCP, see what each app may do, and disconnect it.
 ---
 
 # Connected Apps
@@ -19,7 +19,7 @@ Apps that work with remote MCP servers can manage your Cloud documents and work 
 The app then has two kinds of tools:
 
 - **Documents**: list the workspace's documents, create one, move one to Trash and back, and list or save versions. These work whether or not the document is open anywhere.
-- **Design**: the tools OpenPencil's own [MCP server](../developers/mcp-server) has, such as reading the page tree, building layers from JSX, and changing them. They run in OpenPencil, in an editor where you have the document open and are signed in as you, so open the document first. When it isn't open, the app gets its link to give you.
+- **Design**: the tools Onnich's own [MCP server](../developers/mcp-server) has, such as reading the page tree, building layers from JSX, and changing them. They run in Onnich, in an editor where you have the document open and are signed in as you, so open the document first. When it isn't open, the app gets its link to give you.
 
 You see the app at work on the canvas. Everyone in the document sees its edits as yours, and you undo them as your own. An app that may only read gets the reading tools alone.
 

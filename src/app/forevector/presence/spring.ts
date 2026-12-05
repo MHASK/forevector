@@ -1,7 +1,7 @@
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 /*
- * Forevector: how a cursor moves between the room's updates. A peer sends at most 20 a second,
+ * How a cursor moves between the room's updates. A peer sends at most 20 a second,
  * so drawn as they arrive a cursor would step; a critically damped spring follows each new point
  * instead, keeping its speed through every update (no restart, no overshoot), and settles about
  * a fifth of a second after the last one.

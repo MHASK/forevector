@@ -5,12 +5,12 @@ import { uniq } from 'es-toolkit/array'
 import { basename } from 'pathe'
 import { decode } from 'ufo'
 
-import { BUILTIN_IO_FORMATS, IORegistry, TOMADORA_EXTENSION } from '@open-pencil/core/io'
-import { MAX_REMOTE_FILE_BYTES, readBoundedBody } from '@open-pencil/core/io/remote'
-import { errorMessage, isAbortError } from '@open-pencil/std/errors'
-import { anySignal } from '@open-pencil/std/timing'
+import { BUILTIN_IO_FORMATS, IORegistry, ONNICH_EXTENSION } from '@onnich/core/io'
+import { MAX_REMOTE_FILE_BYTES, readBoundedBody } from '@onnich/core/io/remote'
+import { errorMessage, isAbortError } from '@onnich/std/errors'
+import { anySignal } from '@onnich/std/timing'
 
-import { setOpenPencilOpenFileHandler } from '@/app/browser-bridge'
+import { setOnnichOpenFileHandler } from '@/app/browser-bridge'
 import { resolveBrowserFileURL } from '@/app/document/io/browser'
 import type { EditorStore } from '@/app/editor/active-store'
 import { notificationMessages } from '@/app/i18n/notifications'
@@ -21,9 +21,9 @@ import { findTabByFileIdentity } from '@/app/tabs/open/identity'
 import { isTauri } from '@/app/tauri/env'
 import { IS_BROWSER } from '@/constants'
 
-// Forevector: a `.tomadora` folder is a git folder's file, opened from there (app/forevector/git).
+// A `.tomadora` folder is a git folder's file, opened from there (app/forevector/git).
 const io = new IORegistry(
-  BUILTIN_IO_FORMATS.filter((format) => !format.extensions.includes(TOMADORA_EXTENSION))
+  BUILTIN_IO_FORMATS.filter((format) => !format.extensions.includes(ONNICH_EXTENSION))
 )
 /** HTML pages, which open as documents or are placed as layers. */
 export const DOM_DOCUMENT_EXTENSIONS = ['html', 'htm', 'xhtml'] as const
@@ -52,7 +52,7 @@ fileDialog.onChange((files) => {
 })
 
 /**
- * Opens a picked or dropped document in a new tab, rejecting formats OpenPencil cannot read.
+ * Opens a picked or dropped document in a new tab, rejecting formats Onnich cannot read.
  * A file system handle, when the browser provides one, lets the tab save back to the file.
  */
 export async function openDesignFile(file: File, handle?: FileSystemFileHandle): Promise<void> {
@@ -61,7 +61,7 @@ export async function openDesignFile(file: File, handle?: FileSystemFileHandle):
 }
 
 if (IS_BROWSER && 'window' in globalThis) {
-  setOpenPencilOpenFileHandler(async (path: string) => {
+  setOnnichOpenFileHandler(async (path: string) => {
     await openBrowserFileFromURL(resolveBrowserFileURL(path))
   })
 }
@@ -79,7 +79,7 @@ function fileNameFromURL(url: URL): string {
 export async function openBrowserFileFromURL(
   url: URL,
   init?: RequestInit,
-  // Forevector: an agent's file can open behind the tab in front (`TabOpenOptions`).
+  // An agent's file can open behind the tab in front (`TabOpenOptions`).
   { activate = true }: TabOpenOptions = {}
 ): Promise<EditorStore> {
   // The cap needs a controller of its own, so a caller's signal is combined with it
@@ -188,7 +188,7 @@ async function readOrPickDesignFile(path: string): Promise<{ file: File; path: s
  */
 export async function openFileFromPath(
   path: string,
-  // Forevector: an agent's file can open behind the tab in front (`TabOpenOptions`).
+  // An agent's file can open behind the tab in front (`TabOpenOptions`).
   { askAgain = false, activate = true }: { askAgain?: boolean } & TabOpenOptions = {}
 ): Promise<EditorStore | undefined> {
   if (!isTauri()) return undefined

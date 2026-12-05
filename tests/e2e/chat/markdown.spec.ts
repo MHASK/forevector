@@ -13,7 +13,7 @@ test('completed responses release streaming parser history', async ({ configured
 test('code blocks follow light and dark themes', async ({ configuredChat: chat }) => {
   await chat.submit('Show a code block')
   const code = chat.assistantMessage().locator('.shiki').first()
-  // Forevector: code sits on a field's fill, Aura's --color-input (theme/aura.css).
+  // Code sits on a field's fill, Aura's --color-input (theme/aura.css).
   await expect(code).toHaveCSS('background-color', 'rgb(20, 17, 16)')
   await expect(code.locator('span').filter({ hasText: 'const' }).first()).not.toHaveCSS(
     'color',
@@ -54,7 +54,7 @@ test('Markdown blocks unsafe links and cross-origin images', async ({ configured
   await expect(assistant.getByRole('img', { name: 'insecure' })).toHaveCount(0)
   await expect(assistant.getByRole('link', { name: 'safe' })).toHaveAttribute(
     'href',
-    'https://openpencil.dev'
+    'https://example.com'
   )
 })
 

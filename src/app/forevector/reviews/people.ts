@@ -1,11 +1,11 @@
 /**
- * Forevector: who takes part in a review (user, 2026-12-04: "Reviews"): this tab's person, and
+ * Who takes part in a review (user, 2026-12-04: "Reviews"): this tab's person, and
  * whom they can ask, the people in the file's room and the agents there, ours and theirs, each as
  * a `CommentReviewer`. People are known by the name the room shows them by, as rooms carry no
  * account; an agent by its name and the person it works for, "Codex · Nblessing", with its logo.
  */
-import type { CommentReviewer } from '@open-pencil/scene-graph'
-import { agentReviewerId, personReviewerId } from '@open-pencil/scene-graph/comments'
+import type { CommentReviewer } from '@onnich/scene-graph'
+import { agentReviewerId, personReviewerId } from '@onnich/scene-graph/comments'
 
 import { useCollabIdentity } from '@/app/collab/identity'
 import { roomForStore } from '@/app/collab/rooms'

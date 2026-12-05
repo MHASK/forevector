@@ -1,9 +1,9 @@
-import type { CanvasKit } from '@open-pencil/canvaskit'
+import type { CanvasKit } from '@onnich/canvaskit'
 
 import { TextPreparationCache } from './cache'
 
 /**
- * Forevector: the shaped text of every renderer on one CanvasKit, kept once. Those renderers
+ * The shaped text of every renderer on one CanvasKit, kept once. Those renderers
  * already share one font provider (`FontManager.acquireProvider`), and an editor draws with one
  * of them while it measures text, its ink and its fonts with another: each kept its own
  * paragraphs, so every text shown was shaped twice. The last renderer to release it clears it.

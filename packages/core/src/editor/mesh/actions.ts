@@ -1,12 +1,12 @@
 import { isEqual } from 'es-toolkit/predicate'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@onnich/scene-graph'
 import {
   createMeshPaint,
   meshOfPaint,
   withMeshPaints,
   type MeshGradient
-} from '@open-pencil/scene-graph/mesh'
+} from '@onnich/scene-graph/mesh'
 
 import { withStillPaintAt, type PaintList } from '#core/editor/paints/still'
 import type { EditorContext } from '#core/editor/types'

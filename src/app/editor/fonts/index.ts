@@ -11,8 +11,8 @@ import {
   type HostFontFamily,
   type LocalFontAccessState,
   type WebFontProviderId
-} from '@open-pencil/core/text'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+} from '@onnich/core/text'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import { browserWebFontFetch } from '@/app/editor/fonts/browser-fetch'
 import {

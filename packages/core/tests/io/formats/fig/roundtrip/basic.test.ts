@@ -1,10 +1,10 @@
 import { beforeAll, describe, expect, setDefaultTimeout, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile, populateFigPage } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { collectAllNodes, countByType } from '@open-pencil/test-support/fig/traversal'
+import { exportFigFile, parseFigFile, populateFigPage } from '@onnich/core/io/formats/fig'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
+import { collectAllNodes, countByType } from '@onnich/test-support/fig/traversal'
 
 setDefaultTimeout(60_000)
 

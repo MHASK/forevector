@@ -5,8 +5,8 @@ import type {
   Campaign,
   CampaignContent,
   CampaignPlacement
-} from '@open-pencil/feedback/contract'
-import { DAY_MS } from '@open-pencil/std/timing'
+} from '@onnich/feedback/contract'
+import { DAY_MS } from '@onnich/std/timing'
 
 import { officialCloudSignedIn } from '@/app/cloud/integration'
 import { DONATION_URL } from '@/app/donation/url'

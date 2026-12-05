@@ -18,7 +18,7 @@ function pressed(view: RailView): boolean {
   return view === leftPanelView.value
 }
 
-// Forevector: agents' questions wait in the chat; while it is not open, Agents counts them.
+// Agents' questions wait in the chat; while it is not open, Agents counts them.
 const asks = useAgentAsks()
 const agentAsks = computed(() =>
   leftPanelView.value === 'agents'

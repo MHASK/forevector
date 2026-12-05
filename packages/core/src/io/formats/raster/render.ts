@@ -1,26 +1,23 @@
 import { pick, uniq } from 'es-toolkit'
 
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import type { SceneGraph, SceneNode, ColorProfile } from '@open-pencil/scene-graph'
-import { toExtendedSRGB } from '@open-pencil/scene-graph/color'
+import type { CanvasKit } from '@onnich/canvaskit'
+import type { SceneGraph, SceneNode, ColorProfile } from '@onnich/scene-graph'
+import { toExtendedSRGB } from '@onnich/scene-graph/color'
 import {
   getAxisAlignedWorldBounds,
   getNodeLocalMatrix,
   getWorldMatrix
-} from '@open-pencil/scene-graph/coordinate'
-import { CORNER_FIELDS } from '@open-pencil/scene-graph/fields'
-import { unionVisualBounds, type VisualBounds } from '@open-pencil/scene-graph/geometry'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
+} from '@onnich/scene-graph/coordinate'
+import { CORNER_FIELDS } from '@onnich/scene-graph/fields'
+import { unionVisualBounds, type VisualBounds } from '@onnich/scene-graph/geometry'
+import Matrix, { type Mat3 } from '@onnich/scene-graph/matrix'
 import {
   animatedLayersAt,
   type AnimatedLayer,
   type MotionTransform
-} from '@open-pencil/scene-graph/motion'
-import { clipsChildren } from '@open-pencil/scene-graph/node-defaults'
-import {
-  createPatternSourceLookup,
-  resolvedPatternSourceIds
-} from '@open-pencil/scene-graph/paints'
+} from '@onnich/scene-graph/motion'
+import { clipsChildren } from '@onnich/scene-graph/node-defaults'
+import { createPatternSourceLookup, resolvedPatternSourceIds } from '@onnich/scene-graph/paints'
 
 import type { SkiaRenderer } from '#core/canvas'
 import { absoluteRenderBounds } from '#core/geometry/render-bounds'
@@ -40,7 +37,7 @@ interface NodeRasterOptions {
   /** Seconds into the layers' timelines: they are drawn as their keyframes have them then. */
   time?: number
   /**
-   * Forevector: the layers' `exportBounds` as they stand, when the caller has them already;
+   * The layers' `exportBounds` as they stand, when the caller has them already;
    * measuring a large layer again cost as much as drawing it small.
    */
   bounds?: VisualBounds
@@ -129,7 +126,7 @@ export function fittedLayerRenderer(
  * `nodeIds` in the order the source page paints them, bottom to top, whatever order they came in,
  * without those a selected ancestor already paints.
  *
- * Forevector: each layer is placed by its path of indices up to the page, rather than by walking
+ * Each layer is placed by its path of indices up to the page, rather than by walking
  * the whole page, which took longer than drawing a small layer of a large page.
  */
 function inPaintOrder(source: SceneGraph, pageId: string, nodeIds: readonly string[]): string[] {

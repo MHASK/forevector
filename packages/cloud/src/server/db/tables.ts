@@ -17,7 +17,8 @@ import type { Account, Session } from 'better-auth'
 import type { ColumnType, Generated, Insertable, Selectable, Updateable } from 'kysely'
 
 import type { DocumentVersionTable } from './document-version'
-import type { TeamTables } from './team-tables' // Forevector: teams, and the columns they add.
+import type { RoomProtocolTables } from './room-tables' // Room protocols.
+import type { TeamTables } from './team-tables' // Teams, and the columns they add.
 
 export type TimestampColumn = ColumnType<Date, Date | string | undefined, Date | string | null>
 
@@ -102,7 +103,7 @@ export interface DocumentTable {
   license: Generated<string | null>
   /** The works it credits; see migration 025. Written as JSON text, not a Postgres array. */
   credits: ColumnType<DocumentCredit[] | null, string | null | undefined, string | null>
-  /** A design or a board; see migration 027. Forevector: or a canvas; see migration 029. */
+  /** A design or a board; see migration 027. Or a canvas; see migration 029. */
   kind: Generated<'design' | 'board' | 'slides' | 'canvas'>
   currentRevisionId: string | null
   collaborationEpoch: Generated<number>
@@ -488,7 +489,7 @@ export interface EnrollmentTable {
   reviewNote: string | null
   requestRevision: Generated<number>
   approvedUserId: string | null
-  /** `waitlist` on the requests recorded from openpencil.dev's waitlist for the beta; nothing sets it now. */
+  /** `waitlist` on the requests recorded from the beta's waitlist; nothing sets it now. */
   source: ColumnType<'waitlist' | null, 'waitlist' | null | undefined, 'waitlist' | null>
 }
 
@@ -523,7 +524,7 @@ export interface InvitationSendTable {
   sentAt: TimestampColumn
 }
 
-export interface CloudDatabase extends UsageTables, TeamTables {
+export interface CloudDatabase extends UsageTables, TeamTables, RoomProtocolTables {
   account: Account
   session: Session
   twoFactor: TwoFactorTable

@@ -1,9 +1,9 @@
 import { expect, test, type Page } from '@playwright/test'
 
-import { BUILTIN_IO_FORMATS, IORegistry } from '@open-pencil/core/io'
-import { createSVGNodes, renderNodesToSVG } from '@open-pencil/core/io/formats/svg'
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
-import { svgDataURL } from '@open-pencil/scene-graph/images'
+import { BUILTIN_IO_FORMATS, IORegistry } from '@onnich/core/io'
+import { createSVGNodes, renderNodesToSVG } from '@onnich/core/io/formats/svg'
+import { SceneGraph, type Fill } from '@onnich/scene-graph'
+import { svgDataURL } from '@onnich/scene-graph/images'
 
 function solid(r: number, g: number, b: number, opacity = 1): Fill {
   return { type: 'SOLID', color: { r, g, b, a: 1 }, opacity, visible: true }

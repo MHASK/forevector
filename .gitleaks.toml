@@ -1,4 +1,4 @@
-title = "OpenPencil Gitleaks configuration"
+title = "Onnich Gitleaks configuration"
 
 [extend]
 useDefault = true

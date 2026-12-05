@@ -1,4 +1,4 @@
-import type { DocumentKind, SceneGraph } from '@open-pencil/scene-graph'
+import type { DocumentKind, SceneGraph } from '@onnich/scene-graph'
 
 import { fontStatusCommand, infoCommand } from './document-commands'
 import type { RPCCommand } from './types'
@@ -15,7 +15,7 @@ export type AutomationDocumentSummary = {
   current_page_name: string
   pages: Array<{ id: string; name: string }>
   /**
-   * Forevector: the line the tab is on: main, or a branch, whose saves reach the file only once a
+   * The line the tab is on: main, or a branch, whose saves reach the file only once a
    * person merges it (`main_file`, on a branch).
    */
   branch?: { name: string; id: string | null; main: boolean; main_file?: string }

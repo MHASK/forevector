@@ -2,8 +2,8 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 
 import { createAPI } from '#core-tests/helpers/figma-api'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { registerTestFont } from '@open-pencil/test-support/fonts/bundled'
+import { expectDefined } from '@onnich/test-support/assert'
+import { registerTestFont } from '@onnich/test-support/fonts/bundled'
 
 import { graphOf } from '#core/figma-api/graph'
 beforeAll(() => registerTestFont())
@@ -404,7 +404,7 @@ describe('node variable bindings', () => {
     expect(text.boundVariables).toEqual({ fontSize: [{ type: 'VARIABLE_ALIAS', id: size.id }] })
     expect(text.fontSize).toBe(4.5)
     expect(() => api.createText().setBoundVariable('fontWeight', size)).toThrow(
-      'in setBoundVariable: Tomadora binds fontWeight only on text that has characters'
+      'in setBoundVariable: Onnich binds fontWeight only on text that has characters'
     )
   })
 

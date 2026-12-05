@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type CommentReviewer, type CommentThread } from '@open-pencil/scene-graph'
+import { SceneGraph, type CommentReviewer, type CommentThread } from '@onnich/scene-graph'
 import {
   approveReview,
   createReviewThread,
   decideReview,
   personReviewerId
-} from '@open-pencil/scene-graph/comments'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@onnich/scene-graph/comments'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { changedLayerCount, changeTotals, framesOfPieces } from '@/app/forevector/reviews/changes'
 import {

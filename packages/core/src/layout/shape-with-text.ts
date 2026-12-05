@@ -1,13 +1,10 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 import {
   SHAPE_WITH_TEXT_LABEL_LAYOUT,
   shapeWithTextFrameFields,
   shapeWithTextLabel
-} from '@open-pencil/scene-graph/generated'
-import {
-  fitShapeWithTextHeight,
-  shapeWithTextLabelBox
-} from '@open-pencil/scene-graph/shape-with-text'
+} from '@onnich/scene-graph/generated'
+import { fitShapeWithTextHeight, shapeWithTextLabelBox } from '@onnich/scene-graph/shape-with-text'
 
 import { measureTextForLayout } from './text-measurement'
 

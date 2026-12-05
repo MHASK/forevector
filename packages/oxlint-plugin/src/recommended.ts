@@ -4,8 +4,8 @@ import type { OxlintConfig } from 'oxlint'
 import config from '../recommended.json' with { type: 'json' }
 
 /**
- * The configuration OpenPencil's repositories extend, for `oxlint.config.ts`. It does not load the
- * plugins; list each `@open-pencil/oxlint-plugin/<domain>` in `jsPlugins` beside it.
+ * The configuration Onnich's repositories extend, for `oxlint.config.ts`. It does not load the
+ * plugins; list each `@onnich/oxlint-plugin/<domain>` in `jsPlugins` beside it.
  */
 const recommended: OxlintConfig = config
 

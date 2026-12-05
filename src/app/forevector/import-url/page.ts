@@ -1,5 +1,5 @@
 /**
- * Forevector: a web page imported from its address, fetched as untrusted: one an agent asked to
+ * A web page imported from its address, fetched as untrusted: one an agent asked to
  * import (`import_html` with `url`), or one the person pasted (`paste.ts`). Only a public address:
  * never this computer's network, and this computer only when the person gave the address
  * (`address.ts`). On the desktop it is rendered first, its scripts building it in a hidden webview
@@ -8,8 +8,8 @@
  * pages whose site lets other sites read them, and no server fetches it in its place. In the
  * browser nothing of the page runs: its HTML is only read and laid out.
  */
-import type { DesignResourceFetch, DesignViewport } from '@open-pencil/dom-css'
-import { isAbortError } from '@open-pencil/std/errors'
+import type { DesignResourceFetch, DesignViewport } from '@onnich/dom-css'
+import { isAbortError } from '@onnich/std/errors'
 
 import { pageFetch } from '@/app/document/io/url/fetch'
 import { IS_TAURI } from '@/constants'

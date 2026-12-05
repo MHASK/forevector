@@ -9,10 +9,10 @@ import IconGitMerge from '~icons/lucide/git-merge'
 import IconGitPullRequestClosed from '~icons/lucide/git-pull-request-closed'
 import IconMessageSquare from '~icons/lucide/message-square'
 
-import { errorMessage } from '@open-pencil/std/errors'
-import { MINUTE_MS } from '@open-pencil/std/timing'
-import { useLocale, useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { errorMessage } from '@onnich/std/errors'
+import { MINUTE_MS } from '@onnich/std/timing'
+import { useLocale, useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { reviewActions } from '@/app/forevector/versions/review/actions'
 import {
@@ -33,7 +33,7 @@ import ThreadCard from '../threads/ThreadCard.vue'
 import ReviewNotes from './ReviewNotes.vue'
 
 /**
- * Forevector: the Review screen's right column (plans: `diff.md`, Simplified for design): the
+ * The Review screen's right column (plans: `diff.md`, Simplified for design): the
  * Notes when there are any, then the Conversation, oldest first: round markers, reviews ("Kenji
  * approved") and the comments pinned to screens, each a thread card that opens its pin; the
  * comment box at the bottom.

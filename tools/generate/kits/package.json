@@ -1,5 +1,5 @@
 {
-  "name": "@open-pencil/kit-tools",
+  "name": "@onnich/kit-tools",
   "private": true,
   "type": "module",
   "imports": {
@@ -13,12 +13,12 @@
     "test": "bun test tests"
   },
   "dependencies": {
-    "@open-pencil/core": "workspace:*",
-    "@open-pencil/design-jsx": "workspace:*",
-    "@open-pencil/dom-css": "workspace:*",
-    "@open-pencil/html-engine": "workspace:*",
-    "@open-pencil/package-artifacts-tools": "workspace:*",
-    "@open-pencil/scene-graph": "workspace:*",
+    "@onnich/core": "workspace:*",
+    "@onnich/design-jsx": "workspace:*",
+    "@onnich/dom-css": "workspace:*",
+    "@onnich/html-engine": "workspace:*",
+    "@onnich/package-artifacts-tools": "workspace:*",
+    "@onnich/scene-graph": "workspace:*",
     "@tailwindcss/node": "^4.3.3",
     "@tailwindcss/oxide": "4.3.3",
     "css-tree": "^3.2.1",

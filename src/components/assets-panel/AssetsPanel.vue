@@ -9,12 +9,12 @@ import {
 } from 'reka-ui'
 import { computed, onMounted, ref, shallowRef, watch } from 'vue'
 
-import { canvasRootId } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { cycleSafeParent } from '@open-pencil/scene-graph/instances'
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
-import { focusStyles } from '@open-pencil/theme'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { canvasRootId } from '@onnich/core'
+import type { SceneNode } from '@onnich/scene-graph'
+import { cycleSafeParent } from '@onnich/scene-graph/instances'
+import { createDefaultNode } from '@onnich/scene-graph/node-defaults'
+import { focusStyles } from '@onnich/theme'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { followWorkspaceLibraries } from '@/app/cloud/integration'
 import { useEditorStore } from '@/app/editor/active-store'
@@ -322,7 +322,7 @@ async function insertAsset(asset: LocalAsset) {
 
 function onDragStart(event: DragEvent, asset: LocalAsset) {
   if (!event.dataTransfer || !asset.componentId) return
-  event.dataTransfer.setData('application/x-openpencil-component', asset.componentId)
+  event.dataTransfer.setData('application/x-onnich-component', asset.componentId)
   event.dataTransfer.effectAllowed = 'copy'
 }
 
@@ -352,7 +352,7 @@ async function insertSelectedAsset() {
 
 <template>
   <section data-test-id="assets-panel" class="flex min-h-0 flex-1 flex-col overflow-hidden">
-    <!-- Forevector: at the pane's narrowest the placeholder ends in an ellipsis, not a hard cut. -->
+    <!-- At the pane's narrowest the placeholder ends in an ellipsis, not a hard cut. -->
     <div class="flex shrink-0 items-center gap-2 px-2 py-2">
       <AppInput
         v-model="query"
@@ -394,7 +394,7 @@ async function insertSelectedAsset() {
       </SegmentedControl>
     </div>
 
-    <!-- Forevector: Aura's sidebar content, group captions and rows (theme/forevector/left-pane.ts). -->
+    <!-- Aura's sidebar content, group captions and rows (theme/forevector/left-pane.ts). -->
     <div class="flex min-h-0 flex-1 flex-col overflow-y-auto px-1.5 pb-1.5">
       <section v-for="group in assetGroups" :key="group.pageId" class="mb-3">
         <h2 :class="sidebar.assetGroupTitle">
@@ -419,7 +419,7 @@ async function insertSelectedAsset() {
                 @keydown="onAssetKeydown($event, asset)"
                 @dragstart="onDragStart($event, asset)"
               >
-                <!-- Forevector: a tile shows its description on hover, as Figma's grid does; the
+                <!-- A tile shows its description on hover, as Figma's grid does; the
                 list shows it under the name. -->
                 <Tip
                   lazy
@@ -537,7 +537,7 @@ async function insertSelectedAsset() {
         </div>
       </section>
 
-      <!-- Forevector: hairline empty states: a lens over an empty slot for a search that finds
+      <!-- Hairline empty states: a lens over an empty slot for a search that finds
            nothing, a stamp and its prints for a file with no components yet. -->
       <EmptyState
         v-if="filteredAssets.length === 0 && query.trim()"

@@ -9,7 +9,7 @@
  */
 import { computed, shallowRef, watch } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@onnich/std/errors'
 
 import { fvMessages } from '@/app/forevector/messages'
 

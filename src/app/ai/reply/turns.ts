@@ -98,7 +98,7 @@ export function recordTurn(
 export async function recordReplyTurn(
   messageId: string,
   store: EditorStore,
-  // Forevector: the chat's lane in the document (`reply/run.ts`).
+  // The chat's lane in the document (`reply/run.ts`).
   lane?: string
 ): Promise<ReplyUndo | null> {
   const run = currentRun(store, lane)

@@ -1,13 +1,10 @@
 <script setup lang="ts">
 import { computed, useAttrs } from 'vue'
 
-import {
-  useNumberBindingProvider,
-  type BindingTarget
-} from '@open-pencil/vue/controls/binding-provider'
-import type { NumberBindingPath } from '@open-pencil/vue/controls/number-variable-binding'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { BindableValueRoot } from '@open-pencil/vue/primitives/BindableValue'
+import { useNumberBindingProvider, type BindingTarget } from '@onnich/vue/controls/binding-provider'
+import type { NumberBindingPath } from '@onnich/vue/controls/number-variable-binding'
+import { useMessages } from '@onnich/vue/i18n'
+import { BindableValueRoot } from '@onnich/vue/primitives/BindableValue'
 
 import NumberField from '@/components/inputs/NumberField.vue'
 import VariableBindingPicker from '@/components/properties/binding/VariableBindingPicker.vue'

@@ -2,19 +2,23 @@ import * as v from 'valibot'
 
 import { APP_KINDS, CAMPAIGN_PLACEMENTS, campaignIdSchema, LOCALES, PLATFORMS } from '../schema'
 
-/** Hosts a campaign may link to: openpencil.dev and its subdomains, over HTTPS. */
+/** The site campaigns may link to, Onnich's own, with its subdomains. */
+const CAMPAIGN_LINK_HOST = 'onnich.com'
+
+/** Hosts a campaign may link to: `CAMPAIGN_LINK_HOST` and its subdomains, over HTTPS. */
 export function isCampaignLink(value: string): boolean {
   if (!URL.canParse(value)) return false
   const { protocol, hostname } = new URL(value)
   return (
-    protocol === 'https:' && (hostname === 'openpencil.dev' || hostname.endsWith('.openpencil.dev'))
+    protocol === 'https:' &&
+    (hostname === CAMPAIGN_LINK_HOST || hostname.endsWith(`.${CAMPAIGN_LINK_HOST}`))
   )
 }
 
 const campaignLinkSchema = v.pipe(
   v.string(),
   v.maxLength(500),
-  v.check(isCampaignLink, 'Campaigns link only to openpencil.dev over HTTPS')
+  v.check(isCampaignLink, `Campaigns link only to ${CAMPAIGN_LINK_HOST} over HTTPS`)
 )
 
 /** What a campaign says in one language. The body is Markdown, which the app renders as text. */
@@ -64,7 +68,7 @@ export const campaignSchema = v.strictObject({
       platforms: v.optional(v.array(v.picklist(PLATFORMS))),
       minVersion: v.optional(versionSchema),
       maxVersion: v.optional(versionSchema),
-      /** Whether the install is signed in to OpenPencil Cloud. */
+      /** Whether the install is signed in to Onnich Cloud. */
       cloud: v.optional(v.picklist(['signed-in', 'signed-out']))
     }),
     {}

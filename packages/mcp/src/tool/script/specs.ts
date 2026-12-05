@@ -1,5 +1,5 @@
 /**
- * Forevector: the script layer tools. A script layer is a frame whose children a Design JSX
+ * The script layer tools. A script layer is a frame whose children a Design JSX
  * script builds, keeping the script and the values it reads (`params`) on the frame, so it can
  * be run again with new values. Agents read a script, write one (making a frame a script layer)
  * and run it again; each run happens in the app's sandbox, with no network, as one undo step.

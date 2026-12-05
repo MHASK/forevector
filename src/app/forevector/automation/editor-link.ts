@@ -1,7 +1,7 @@
 import { shallowRef } from 'vue'
 
 /**
- * Forevector: this window's link to the MCP server, as its bridge (`connectAutomation`) last saw
+ * This window's link to the MCP server, as its bridge (`connectAutomation`) last saw
  * it, so Settings can say whether agents reach this window rather than only that a server runs.
  *
  * - `registered`: the socket is open and the editor registered on it.

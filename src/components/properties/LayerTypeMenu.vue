@@ -8,10 +8,10 @@ import {
 import type { Component } from 'vue'
 import IconCheck from '~icons/lucide/check'
 
-import { layerTypeOptions, type LayerType } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useRetainedPopup } from '@open-pencil/vue/lifecycle/retention'
+import { layerTypeOptions, type LayerType } from '@onnich/core'
+import type { SceneNode } from '@onnich/scene-graph'
+import { useMessages } from '@onnich/vue/i18n'
+import { useRetainedPopup } from '@onnich/vue/lifecycle/retention'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { NODE_ICONS } from '@/components/icons'

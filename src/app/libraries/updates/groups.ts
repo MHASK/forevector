@@ -2,7 +2,7 @@ import {
   libraryIdentityForComponent,
   type ComponentLibraryRevision,
   type LibrarySummary
-} from '@open-pencil/core/library'
+} from '@onnich/core/library'
 
 import type { EditorStore } from '@/app/editor/session'
 

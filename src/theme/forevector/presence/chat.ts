@@ -1,5 +1,5 @@
 /**
- * Forevector: your own cursor chat bubble, at your pointer where the others see it on their
+ * Your own cursor chat bubble, at your pointer where the others see it on their
  * canvas, drawn as the canvas draws theirs (`packages/core/src/canvas/presence/`): your colour in
  * the bevel with its layered shadow, white or ink text, the style's radius and padding (all set
  * inline from the same style and tokens), 12.5px text. The hint is the panel's tooltip, once.

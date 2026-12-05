@@ -1,5 +1,5 @@
-import { resolveEditorProfile, type Editor } from '@open-pencil/core'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import { resolveEditorProfile, type Editor } from '@onnich/core'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import { resolveVertexSnap, type PointSnapResult } from '#vue/shared/input/snap/resolve'
 

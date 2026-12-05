@@ -1,10 +1,10 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
-/** Forevector: a workspace's teams and projects in Home's sidebar, and the dialogs that manage them. */
+/** A workspace's teams and projects in Home's sidebar, and the dialogs that manage them. */
 export default {
   slots: {
     /*
-     * Forevector: in Home's sidebar, as Aura's (aura-shell components/ui): rows 2 apart
+     * In Home's sidebar, as Aura's (aura-shell components/ui): rows 2 apart
      * (interface.css:917-923), a nested row 20 in (:961-963), a row's actions 4 from its end on
      * the muted colour with radius 4, shown on hover (:969-978), a team's fold as a 20px ghost
      * button in the sidebar's muted text, Join as a link button at its extra-small size
@@ -25,7 +25,7 @@ export default {
     ],
     empty: 'px-6 pt-1 pb-3 text-xs text-muted',
     stack: 'flex flex-col gap-4',
-    /* Forevector: Figma's Move file list (research/figma-sharing.md). */
+    /* Figma's Move file list (research/figma-sharing.md). */
     moveList: '-mx-2 flex max-h-[18.75rem] flex-col overflow-y-auto',
     moveRow:
       'flex h-8 w-full shrink-0 cursor-pointer items-center gap-2 rounded-md border-none bg-transparent ps-[0.3125rem] pe-2 text-start text-2xs leading-4 text-surface outline-none hover:bg-hover focus-visible:ring-1 focus-visible:ring-ring data-[state=checked]:bg-panel-selected-muted disabled:cursor-default',

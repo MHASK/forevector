@@ -106,7 +106,7 @@ describe('rate limit budgets', () => {
     }
   })
 
-  // Forevector: every answer is a new TURN username, so this budget is what holds coturn's
+  // Every answer is a new TURN username, so this budget is what holds coturn's
   // per-user quota to one account rather than to one request.
   test('limits how often one account takes peer-to-peer credentials', async () => {
     const runtime = await createCloudTestDatabase()

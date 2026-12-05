@@ -1,5 +1,5 @@
 /**
- * Forevector: what the desktop app's git commands answer (`desktop/src/git/`), checked as it
+ * What the desktop app's git commands answer (`desktop/src/git/`), checked as it
  * arrives: the webview trusts nothing the native side or a repository sends without a look.
  */
 import * as v from 'valibot'

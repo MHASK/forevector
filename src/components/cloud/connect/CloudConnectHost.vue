@@ -2,7 +2,7 @@
 import { useDocumentVisibility, useNow } from '@vueuse/core'
 import { computed, watch } from 'vue'
 
-import { useMessages, useLocale } from '@open-pencil/vue/i18n'
+import { useMessages, useLocale } from '@onnich/vue/i18n'
 
 import {
   backCloudConnect,

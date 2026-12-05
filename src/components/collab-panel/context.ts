@@ -2,7 +2,7 @@ import { useClipboard } from '@vueuse/core'
 import { computed, inject, provide, proxyRefs, ref, watch } from 'vue'
 import type { InjectionKey, ShallowUnwrapRef } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useJoinRoom } from '@/app/collab/join'
 import { activeRoom } from '@/app/collab/rooms'
@@ -29,7 +29,7 @@ function createCollabPanelContext() {
   const joinError = ref(false)
   const nameDraft = ref('')
   const popoverOpen = ref(false)
-  // Forevector: rooms need a team server, the person's own signaling server, or their opt-in to
+  // Rooms need a team server, the person's own signaling server, or their opt-in to
   // public servers; with none, the panel says so instead of sharing.
   const liveSharing = useLiveSharingSource()
   const liveSharingNotSetUp = computed(() => liveSharing.source.value === null)
@@ -81,7 +81,7 @@ function createCollabPanelContext() {
     saveName()
     const roomId = collab.shareCurrentDoc()
     if (!roomId) return
-    // Forevector: the link carries its access, an edit link's, as sharing always gave; Share's
+    // The link carries its access, an edit link's, as sharing always gave; Share's
     // own notice says it was copied, as Copy link's does.
     void roomShareURL(getShareURL(roomId), roomId, 'edit').then(copy)
     linkCopied.show()

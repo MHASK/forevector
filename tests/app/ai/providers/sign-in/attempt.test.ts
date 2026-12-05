@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createDeferred } from '@open-pencil/std/async'
+import { createDeferred } from '@onnich/std/async'
 
 import {
   callbackOutcome,

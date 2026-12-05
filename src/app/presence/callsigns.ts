@@ -1,4 +1,4 @@
-import { randomIndex } from '@open-pencil/std/random'
+import { randomIndex } from '@onnich/std/random'
 
 /** Short, distinct names that are easy to say: "ask Fern to align the cards". */
 const CALLSIGNS = [

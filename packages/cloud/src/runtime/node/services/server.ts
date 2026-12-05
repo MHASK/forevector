@@ -24,10 +24,10 @@ export type NodeServicesOptions = {
 
 export async function startNodeServices(options: NodeServicesOptions = {}) {
   const environment = options.environment ?? process.env
-  // Forevector: `TOMADORA_SERVICES_CONFIG`, else upstream's `OPENPENCIL_SERVICES_CONFIG`.
-  const path = environmentValue(environment, 'TOMADORA_SERVICES_CONFIG')
+  // Read under its current name, else its older one (`environmentValue`).
+  const path = environmentValue(environment, 'ONNICH_SERVICES_CONFIG')
   if (!path) {
-    throw new ServicesConfigError('TOMADORA_SERVICES_CONFIG must name a services TOML file')
+    throw new ServicesConfigError('ONNICH_SERVICES_CONFIG must name a services TOML file')
   }
   const config = parseServicesTOML(await readFile(path, 'utf8'), environment)
   const database = createServicesDatabase(

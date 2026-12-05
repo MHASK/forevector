@@ -1,9 +1,9 @@
 import { pick } from 'es-toolkit'
 
-import { SceneGraph, type Effect, type SceneNode } from '@open-pencil/scene-graph'
-import { parseCSSAlignSelf, parseCSSNumber, parseCSSShadows } from '@open-pencil/scene-graph/css'
-import { blurRadiusForSigma } from '@open-pencil/scene-graph/geometry'
-import { maxOf } from '@open-pencil/std/arrays'
+import { SceneGraph, type Effect, type SceneNode } from '@onnich/scene-graph'
+import { parseCSSAlignSelf, parseCSSNumber, parseCSSShadows } from '@onnich/scene-graph/css'
+import { blurRadiusForSigma } from '@onnich/scene-graph/geometry'
+import { maxOf } from '@onnich/std/arrays'
 
 import type { DesignDocument, DesignElement, DesignNode, DesignStyleDeclaration } from '../types'
 import { COMPONENT_ATTRIBUTES, isMarked } from './attributes/component'

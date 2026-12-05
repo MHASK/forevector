@@ -1,8 +1,8 @@
 import { useEventListener } from '@vueuse/core'
 import { onScopeDispose, type Ref } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
-import { emitNavigationTrace } from '@open-pencil/core/profiler'
+import type { Editor } from '@onnich/core'
+import { emitNavigationTrace } from '@onnich/core/profiler'
 
 import { createRafScheduler } from '#vue/shared/input/raf-scheduler'
 

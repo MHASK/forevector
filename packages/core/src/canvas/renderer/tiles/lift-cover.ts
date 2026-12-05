@@ -1,11 +1,11 @@
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
+import type { VisualBounds } from '@onnich/scene-graph/geometry'
 
 import type { RenderChunk, RenderChunkIndex } from '#core/canvas/renderer/chunks'
 
 import { intersection, moved } from './lift-bounds'
 import type { LiftedRoot } from './lift-plan'
 
-/** Forevector: the chunks drawn over layers lifted over the tiles (`./lifted`). */
+/** The chunks drawn over layers lifted over the tiles (`./lifted`). */
 
 /** Past this many chunks drawn over lifted layers, the layers land instead. */
 const MAX_FOLLOWERS = 1024

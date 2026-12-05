@@ -5,10 +5,10 @@ import { pathToFileURL } from 'node:url'
 
 import { corePackagePath } from '#core-tests/helpers/paths'
 
-import { parseFigFile, exportFigFile, type FigCanvasParts } from '@open-pencil/core/io/formats/fig'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { heavy } from '@open-pencil/test-support/heavy'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import { parseFigFile, exportFigFile, type FigCanvasParts } from '@onnich/core/io/formats/fig'
+import { SceneGraph } from '@onnich/scene-graph'
+import { heavy } from '@onnich/test-support/heavy'
+import { FIXTURES } from '@onnich/test-support/paths'
 
 import { buildFigCanvas } from '#core/io/formats/fig/export/compress'
 setDefaultTimeout(30_000)

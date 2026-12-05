@@ -53,7 +53,7 @@ export type WorkServiceOptions = {
 }
 
 /**
- * Forevector: the server's copy of each project's work space: the person's role over the project
+ * The server's copy of each project's work space: the person's role over the project
  * decides what they may do with it, viewers reading and editors writing, and the copy is kept as
  * one merged state, compacted on every write.
  */

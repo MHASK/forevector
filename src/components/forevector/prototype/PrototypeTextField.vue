@@ -5,7 +5,7 @@ import { shallowRef, watch } from 'vue'
 import PanelField from '@/components/ui/panel/PanelField.vue'
 import { prototypePanelTheme } from '@/theme/forevector/prototype/panel'
 
-/** Forevector: a text value in a panel field, set when it is left or Enter is pressed. */
+/** A text value in a panel field, set when it is left or Enter is pressed. */
 const {
   value,
   label,

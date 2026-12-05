@@ -1,11 +1,11 @@
 import { beforeAll, expect, test } from 'bun:test'
 
-import { buildFigmaClipboardHTML, importClipboardNodes } from '@open-pencil/core/clipboard'
-import { parseFigmaClipboard } from '@open-pencil/fig/clipboard'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { KeyframeTrack } from '@open-pencil/scene-graph/motion'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { buildFigmaClipboardHTML, importClipboardNodes } from '@onnich/core/clipboard'
+import { parseFigmaClipboard } from '@onnich/fig/clipboard'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph } from '@onnich/scene-graph'
+import type { KeyframeTrack } from '@onnich/scene-graph/motion'
+import { expectDefined } from '@onnich/test-support/assert'
 
 beforeAll(initCodec)
 

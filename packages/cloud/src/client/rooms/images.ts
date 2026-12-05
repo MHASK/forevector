@@ -10,7 +10,7 @@ import {
 } from '#cloud/contract'
 import { groupBy, limitAsync } from 'es-toolkit'
 
-import type { RoomImageStore } from '@open-pencil/collab'
+import type { RoomImageStore } from '@onnich/collab'
 
 const IMAGE_LOAD_CONCURRENCY = 6
 

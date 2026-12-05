@@ -1,5 +1,5 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { Canvas } from '@onnich/canvaskit'
+import type { SceneNode } from '@onnich/scene-graph'
 
 import { beginLayerFilters, endLayerFilters, hasDrawnLayerFilters } from './filters/layer'
 import type { RenderOverlays, SkiaRenderer } from './renderer/skia'
@@ -10,7 +10,7 @@ import {
 } from './shader-effects/render'
 
 /**
- * Forevector: the layers a node's CSS-style filters (`./filters/layer`) and shader effects
+ * The layers a node's CSS-style filters (`./filters/layer`) and shader effects
  * (`./shader-effects/render`) draw through, over everything the layer draws, its blur included.
  * The shader effects run first and the filters on their result, as the panel lists them.
  */

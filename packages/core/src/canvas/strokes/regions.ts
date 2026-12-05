@@ -1,13 +1,13 @@
 import { clamp } from 'es-toolkit'
 
-import type { Path } from '@open-pencil/canvaskit'
-import type { SceneNode, VectorNetwork } from '@open-pencil/scene-graph'
+import type { Path } from '@onnich/canvaskit'
+import type { SceneNode, VectorNetwork } from '@onnich/scene-graph'
 import {
   addStrokeRunToPath,
   leavingDirection,
   segmentsByVertex,
   strokeRuns
-} from '@open-pencil/scene-graph/paths'
+} from '@onnich/scene-graph/paths'
 
 import { unitedPath } from '#core/canvas/paths/union'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

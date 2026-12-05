@@ -1,7 +1,7 @@
 import { count, params } from '@nanostores/i18n'
 
 /**
- * Forevector: copy for Home's list and Board, after Aura's. The stage names are shared: the Board's
+ * Copy for Home's list and Board, after Aura's. The stage names are shared: the Board's
  * columns of tasks and the task statuses, which wear the same stages.
  */
 export const workHomeMessageDefaults = {
@@ -61,9 +61,6 @@ export const workHomeMessageDefaults = {
   noMatchingFiles: 'No matching files',
   showArchived: 'Show archived',
   clearFilters: 'Clear filters',
-  projects: 'Projects',
-  newFileIn: params('New file in {project}'),
-  showFewer: 'Show fewer',
   taskBoardLabel: 'Task board',
   boardColumnTasks: params('{stage} tasks'),
   boardView: 'What the Board shows',

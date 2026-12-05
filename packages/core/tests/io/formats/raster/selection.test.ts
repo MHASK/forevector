@@ -1,10 +1,10 @@
 import { expect, test } from 'bun:test'
 
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { renderNodesToImage } from '@open-pencil/core/io/formats/raster'
-import { SceneGraph, type Effect } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SkiaRenderer } from '@onnich/core/canvas'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import { renderNodesToImage } from '@onnich/core/io/formats/raster'
+import { SceneGraph, type Effect } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 const ck = await getCanvasKit()
 

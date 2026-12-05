@@ -4,8 +4,8 @@
  */
 import { describe, expect, test } from 'bun:test'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { createMemoryRecoveryStore } from '@/app/document/recovery/memory'
 import { changedLayerCount, changeTotals, framesOfPieces } from '@/app/forevector/reviews/changes'

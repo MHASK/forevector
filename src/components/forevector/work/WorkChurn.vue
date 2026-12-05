@@ -6,7 +6,7 @@ import type { ComponentUI } from '@/components/ui/types'
 import churnTheme from '@/theme/forevector/work/churn'
 
 /**
- * Forevector: lines added and removed, a property counting as a line (plans: `diff.md`, rule 1),
+ * Lines added and removed, a property counting as a line (plans: `diff.md`, rule 1),
  * as Aura's `Churn` (aura-shared `ui/diff/Churn.tsx`): a side that is zero is left out, and
  * nothing shows when both are. `neutral` summarises a change in a list; `diff` is the change being
  * read on a diff surface; `active` is one's own live work.

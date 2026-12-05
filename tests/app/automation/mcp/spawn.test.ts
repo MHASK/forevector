@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test, vi } from 'bun:test'
 
-import { fetchStub } from '@open-pencil/test-support/fetch'
+import { fetchStub } from '@onnich/test-support/fetch'
 
 import { getMCPClientToken } from '@/app/automation/mcp/client-token'
 import { automationWebSocketURL, getAutomationHealthFailure } from '@/app/automation/mcp/health'
@@ -19,13 +19,13 @@ import {
   mockTauriIPC
 } from '#tests/helpers/tauri/mocks'
 
-const DISCOVERY_PATH = '/mock/home/.openpencil/mcp.json'
+const DISCOVERY_PATH = '/mock/home/.onnich/mcp.json'
 /** The tokens the desktop app makes for the server it runs, and its port (`mcp_tokens`). */
 const DESKTOP_TOKENS = { appToken: 'app-token', clientToken: 'client-token', port: 7600 }
 const MCP_LOOKUP = {
   available: true,
-  path: '/mock/bin/openpencil-mcp-http',
-  searched: ['/mock/bin']
+  path: '/mock/app/onnich-mcp',
+  searched: ['/mock/app']
 }
 
 function installDesktop(platform: string, userAgent = platform) {
@@ -39,7 +39,7 @@ function installDesktop(platform: string, userAgent = platform) {
 
 /** A desktop package that may not start host programs, so it only finds a server the user runs. */
 function forbidHostProcesses() {
-  Object.defineProperty(globalThis.window, '__OPENPENCIL_DESKTOP_CAPABILITIES__', {
+  Object.defineProperty(globalThis.window, '__ONNICH_DESKTOP_CAPABILITIES__', {
     configurable: true,
     value: { selfUpdate: false, hostProcesses: false }
   })
@@ -72,7 +72,7 @@ function bearer(init: RequestInit | undefined): string | null {
 
 afterEach(async () => {
   if ('window' in globalThis) {
-    Reflect.deleteProperty(globalThis.window, '__OPENPENCIL_DESKTOP_CAPABILITIES__')
+    Reflect.deleteProperty(globalThis.window, '__ONNICH_DESKTOP_CAPABILITIES__')
   }
   await clearTauriMocks()
   vi.restoreAllMocks()
@@ -184,21 +184,20 @@ describe('Tauri MCP spawning', () => {
     await mockTauriIPC((cmd) => {
       if (cmd === 'plugin:path|resolve_directory') return '/mock/home'
       if (cmd === 'plugin:fs|exists') return false
-      if (cmd === 'mcp_lookup')
-        return { available: false, path: null, searched: ['/usr/local/bin', '/mock/home/.bun/bin'] }
+      if (cmd === 'mcp_lookup') return { available: false, path: null, searched: ['/mock/app'] }
       return null
     })
 
     expect(await spawnMCPIfNeeded()).toBeNull()
-    expect(getAutomationAuthToken()).rejects.toThrow('MCP automation is not installed')
+    expect(getAutomationAuthToken()).rejects.toThrow('does not include its MCP server')
     expect(getAutomationStartupFailure()).toMatchObject({
       code: 'not-installed',
-      // The searched directories let a report show where the app looked.
-      detail: expect.stringContaining('/mock/home/.bun/bin')
+      // The folder beside the app's executable, so a report shows where the app looked.
+      detail: expect.stringContaining('/mock/app')
     })
   })
 
-  test('reports an older running server as outdated with the install command for this app', async () => {
+  test('reports an older running server as outdated without its install command', async () => {
     installDesktop('MacIntel', 'Macintosh')
     forbidHostProcesses()
     vi.spyOn(globalThis, 'fetch').mockImplementation(
@@ -206,7 +205,7 @@ describe('Tauri MCP spawning', () => {
         Response.json({
           status: 'ok',
           version: '0.15.1',
-          installCommand: 'npm i -g @open-pencil/mcp@0.15.1'
+          installCommand: 'npm i -g mcp-server@0.15.1'
         })
       )
     )
@@ -218,11 +217,13 @@ describe('Tauri MCP spawning', () => {
 
     expect(await spawnMCPIfNeeded()).toBeNull()
     expect(getAutomationStartupFailure()).toEqual({ code: 'outdated', detail: '0.15.1' })
-    // The old server names its own version; the fix must name this app's.
+    // The old server names its own install command; the app ships its server, so the fix
+    // names no package.
     const error = await getAutomationAuthToken().catch((reason: unknown) => reason)
     expect(error).toBeInstanceOf(Error)
-    expect(String(error)).toContain('npm i -g @open-pencil/mcp@0.0.0-test')
-    expect(String(error)).not.toContain('@open-pencil/mcp@0.15.1')
+    expect(String(error)).toContain('major.minor compatibility')
+    expect(String(error)).toContain('Restart the MCP server')
+    expect(String(error)).not.toMatch(/npm/)
   })
 
   test('reports a server of the same minor without client tokens as outdated', async () => {
@@ -237,11 +238,12 @@ describe('Tauri MCP spawning', () => {
       return null
     })
 
-    // Its /mcp would refuse the client token agents get, so the user is told to update it.
+    // Its /mcp would refuse the client token agents get, so the user is told to replace it.
     expect(await spawnMCPIfNeeded()).toBeNull()
     expect(getAutomationStartupFailure()).toEqual({ code: 'outdated', detail: '0.0.0-beta.1' })
     const error = await getAutomationAuthToken().catch((reason: unknown) => reason)
-    expect(String(error)).toContain('npm i -g @open-pencil/mcp@0.0.0-test')
+    expect(String(error)).toContain('predates the client tokens')
+    expect(String(error)).not.toMatch(/npm/)
   })
 
   test('starts the MCP server through the desktop app and uses the tokens it hands over', async () => {
@@ -330,7 +332,7 @@ describe('Tauri MCP spawning', () => {
         return healthyResponse()
       })
     )
-    // `OPENPENCIL_MCP_PORT` chose another port than Settings names.
+    // `ONNICH_MCP_PORT` chose another port than Settings names.
     await mockHost({ otherwise: desktopLaunch({ ...DESKTOP_TOKENS, port: 7700 }) })
 
     const handle = await spawnMCPIfNeeded({ earlyExitMs: 5, healthPollMs: 5 })
@@ -381,7 +383,7 @@ describe('Tauri MCP spawning', () => {
         queueMicrotask(() => {
           emit({
             type: 'stderr',
-            data: 'Error: listen EADDRINUSE: address already in use /tmp/OpenPencil/mcp.sock\n'
+            data: 'Error: listen EADDRINUSE: address already in use /tmp/Onnich/mcp.sock\n'
           })
           emit({ type: 'close', code: 1, signal: null })
         }),

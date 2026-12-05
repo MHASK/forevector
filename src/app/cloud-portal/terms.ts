@@ -1,7 +1,7 @@
 import { computed } from 'vue'
 
-import type { CloudPortalClient } from '@open-pencil/cloud/client'
-import type { CloudDiscovery } from '@open-pencil/cloud/contract'
+import type { CloudPortalClient } from '@onnich/cloud/client'
+import type { CloudDiscovery } from '@onnich/cloud/contract'
 
 import type { PortalAuth } from './auth'
 import { usePortal } from './context'

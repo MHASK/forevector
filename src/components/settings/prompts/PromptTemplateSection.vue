@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, useTemplateRef } from 'vue'
 
-import { focusStyles } from '@open-pencil/theme'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { focusStyles } from '@onnich/theme'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { PromptVariables, TemplatePrompt } from '@/app/ai/prompts/definitions'
 import { useTemplatePromptSetting } from '@/app/ai/prompts/settings/use'
@@ -19,7 +19,7 @@ const setting = useTemplatePromptSetting(prompt)
 const { text, modified, samples, check, preview } = setting
 const samplesOpen = ref(false)
 const editor = useTemplateRef('editor')
-/** The first error and its line, then that OpenPencil's prompt stands in meanwhile. */
+/** The first error and its line, then that Onnich's prompt stands in meanwhile. */
 const errorSummary = computed(() => {
   const [first] = check.value.errors
   if (!first) return ai.value.promptErrorsHint

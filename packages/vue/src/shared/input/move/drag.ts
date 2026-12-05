@@ -1,5 +1,5 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { SceneNode } from '@onnich/scene-graph'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import {
   autoLayoutInsertIndex,
@@ -13,7 +13,7 @@ import {
 } from '#vue/shared/input/drag-threshold'
 import { findMoveDropTarget, reparentDroppedNodes } from '#vue/shared/input/drop-target'
 export { duplicateAndDrag } from '#vue/shared/input/duplicate-drag'
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@onnich/core'
 
 import { flowBlockBounds, flowOrder, flowSlot, type FlowDrag } from '#vue/shared/input/flow-reorder'
 import { landingOf, previewMove } from '#vue/shared/input/move/policy'
@@ -281,7 +281,7 @@ function landingsOf(d: DragMove, editor: Editor): Landings {
 }
 
 function applyFinalPositions(d: DragMove, editor: Editor, landings: Landings) {
-  // Forevector: the moved layers are laid out once, not around each one in turn.
+  // The moved layers are laid out once, not around each one in turn.
   editor.deferringLayout(() => {
     for (const [id, orig] of d.originals) {
       // A refused landing, or an axis the policy leaves out, stays where it was.

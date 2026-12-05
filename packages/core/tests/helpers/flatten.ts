@@ -1,8 +1,8 @@
-import { createEditor } from '@open-pencil/core'
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { fontManager } from '@open-pencil/core/text'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { createEditor } from '@onnich/core'
+import { SkiaRenderer } from '@onnich/core/canvas'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import { fontManager } from '@onnich/core/text'
+import { repoPath } from '@onnich/test-support/paths'
 
 const cleanups: (() => void)[] = []
 

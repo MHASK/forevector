@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { Window } from 'happy-dom'
 
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { asDouble } from '@onnich/test-support/doubles'
 
 import { CaptureTooLargeError, captureElement, capturePage } from '../src/capture/serialize'
 import { CAPTURE_MARKER, CAPTURE_META_NAME, MAX_CAPTURE_BYTES } from '../src/format'

@@ -1,6 +1,6 @@
-import type { Editor, NodeEditState } from '@open-pencil/core'
-import { SNAP_THRESHOLD_SCREEN_PX } from '@open-pencil/core/constants'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Editor, NodeEditState } from '@onnich/core'
+import { SNAP_THRESHOLD_SCREEN_PX } from '@onnich/core/constants'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import { placePathPoint } from '#vue/shared/input/snap/point'
 import type { DragState } from '#vue/shared/input/types'

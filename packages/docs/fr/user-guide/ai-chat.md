@@ -15,7 +15,7 @@ La première fois, la configuration guidée vous demande pour quoi vous aimeriez
 - un [agent de code](./coding-agents) que vous avez, comme Claude Code ou Codex, dans l’app de bureau ;
 - un compte chez un fournisseur d’IA, comme OpenRouter, Anthropic, OpenAI ou Google, ou votre abonnement ChatGPT ;
 - un modèle qui tourne sur votre ordinateur ou sur le serveur de votre entreprise ;
-- votre compte [OpenPencil Cloud](/cloud/ai).
+- votre compte [Onnich Cloud](/cloud/ai).
 
 [Modèles et fournisseurs](./models-and-providers) indique ce dont chacun a besoin. Pour relancer la configuration, ouvrez **Paramètres → Modèles → Lancer la configuration guidée**.
 
@@ -105,14 +105,14 @@ L’onglet **Local MCP** règle les outils des [agents de code et autres clients
 
 ::: v-pre
 
-**Paramètres → Prompts** contient ce qu’OpenPencil dit à l’IA :
+**Paramètres → Prompts** contient ce qu’Onnich dit à l’IA :
 
-- **Agent de design** : vos instructions pour le chat, ajoutées après celles d’OpenPencil. **Remplacer celles d’OpenPencil** utilise les vôtres à la place ; sans celles d’OpenPencil, l’IA risque de mal utiliser ses outils.
+- **Agent de design** : vos instructions pour le chat, ajoutées après celles d’Onnich. **Remplacer celles d’Onnich** utilise les vôtres à la place ; sans celles d’Onnich, l’IA risque de mal utiliser ses outils.
 - **Révision**, **Titres des discussions** et **Résumés de compactage** : les prompts de ces tâches. Ce sont des modèles [Knap](https://knap.md), dans lesquels `{{ focus }}` insère une valeur. L’éditeur signale les erreurs et affiche un aperçu du résultat.
 
 :::
 
-**Rétablir les valeurs par défaut** remet ceux d’OpenPencil.
+**Rétablir les valeurs par défaut** remet ceux d’Onnich.
 
 ## Connecter d’autres outils {#external-mcp-connections}
 
@@ -120,4 +120,4 @@ Dans l’app de bureau, les agents de code peuvent aussi utiliser d’autres ser
 
 ## Recevoir des notifications
 
-Quand l’IA demande une autorisation et que vous ne répondez pas dans les secondes qui suivent, OpenPencil envoie une notification : vous pouvez donc travailler dans une autre app en attendant. **Paramètres → Notifications** peut aussi vous avertir quand une réponse est terminée. Dans le navigateur, cliquez d’abord sur **Autoriser les notifications** à cet endroit.
+Quand l’IA demande une autorisation et que vous ne répondez pas dans les secondes qui suivent, Onnich envoie une notification : vous pouvez donc travailler dans une autre app en attendant. **Paramètres → Notifications** peut aussi vous avertir quand une réponse est terminée. Dans le navigateur, cliquez d’abord sur **Autoriser les notifications** à cet endroit.

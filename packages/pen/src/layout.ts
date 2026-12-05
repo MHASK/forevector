@@ -5,8 +5,8 @@ import type {
   LayoutSizing,
   SceneGraph,
   SceneNode
-} from '@open-pencil/scene-graph'
-import { flowChildren, parseAutoLayoutDirection } from '@open-pencil/scene-graph/layout'
+} from '@onnich/scene-graph'
+import { flowChildren, parseAutoLayoutDirection } from '@onnich/scene-graph/layout'
 
 import type { PenNode, PenNumber } from './schema'
 import { bindIfVar, isVarRef, resolveNumber, type VarContext } from './variables'

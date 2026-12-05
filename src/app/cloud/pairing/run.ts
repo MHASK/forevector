@@ -1,8 +1,8 @@
 import { omit } from 'es-toolkit'
 
-import { AGENT_PAIRING_COMMANDS } from '@open-pencil/cloud/contract'
-import { errorMessage } from '@open-pencil/std/errors'
-import { isRecord } from '@open-pencil/std/records'
+import { AGENT_PAIRING_COMMANDS } from '@onnich/cloud/contract'
+import { errorMessage } from '@onnich/std/errors'
+import { isRecord } from '@onnich/std/records'
 
 import { isToolError } from '@/app/ai/tools/runner'
 import type { RunAgentTool } from '@/app/cloud/rooms/agent-tools'

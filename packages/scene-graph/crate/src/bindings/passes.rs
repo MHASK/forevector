@@ -4,10 +4,10 @@
 //! style binds, the colors of paints an instance copies from its component, effects, and
 //! visibility and text.
 
-use open_pencil_fig::Document;
-use open_pencil_fig::expand::{Expansion, OccurrenceId};
-use open_pencil_fig::model::{Paint, StyleType};
-use open_pencil_fig::properties::Properties;
+use onnich_fig::Document;
+use onnich_fig::expand::{Expansion, OccurrenceId};
+use onnich_fig::model::{Paint, StyleType};
+use onnich_fig::properties::Properties;
 use serde::Serialize;
 
 use super::context::Context;
@@ -266,7 +266,7 @@ pub fn bound_values(
     expansion: &Expansion<'_>,
     properties: &Properties<'_>,
     variables: &Variables,
-) -> open_pencil_fig::Result<Vec<LayerValues>> {
+) -> onnich_fig::Result<Vec<LayerValues>> {
     let layers = layers(document, expansion, properties)?;
     let passes = Context::new(document, variables, properties, layers);
     let mut layer_values = Vec::new();

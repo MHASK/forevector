@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { applyMerge, planMerge } from '@/app/forevector/versions/engine/merge'
 import { snapshotDocument } from '@/app/forevector/versions/engine/snapshot'

@@ -1,12 +1,12 @@
 import { noop } from 'es-toolkit'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { SceneNode } from '@onnich/scene-graph'
+import type { Vector } from '@onnich/scene-graph/primitives'
 import {
   collectResizeDescendants,
   computeConstrainedResizeChanges,
   type ResizeSnapshot
-} from '@open-pencil/scene-graph/resize'
+} from '@onnich/scene-graph/resize'
 
 import { scaleLayers } from '#core/editor/structure/scale'
 import type { EditorContext } from '#core/editor/types'

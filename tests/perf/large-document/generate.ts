@@ -8,10 +8,10 @@
  * of them nowhere.
  */
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { computeAllLayouts } from '@open-pencil/core/layout'
-import { fontManager } from '@open-pencil/core/text'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import { exportFigFile } from '@onnich/core/io/formats/fig'
+import { computeAllLayouts } from '@onnich/core/layout'
+import { fontManager } from '@onnich/core/text'
 
 import { printJSON, readArgs, writeBytes } from './args'
 import { buildLargeDocument, LARGE_DOCUMENT_FONTS, largeDocumentStats } from './scene'

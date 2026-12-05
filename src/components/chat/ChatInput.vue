@@ -2,14 +2,14 @@
 import { tv } from 'tailwind-variants'
 import { computed, useTemplateRef } from 'vue'
 
-import { providerKind } from '@open-pencil/core/constants'
-import { useSelectionState } from '@open-pencil/vue/editor/selection-state'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { providerKind } from '@onnich/core/constants'
+import { useSelectionState } from '@onnich/vue/editor/selection-state'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { agentModeCategories } from '@/app/ai/agents/acp/options'
 import { revokeImagePreviewURL } from '@/app/ai/attachment/image/prepare'
 import { MAX_IMAGE_ATTACHMENTS } from '@/app/ai/attachment/image/types'
-// Forevector: the queue of the chat instance the panel shows.
+// The queue of the chat instance the panel shows.
 import { injectChatInstance } from '@/app/ai/chat/instance'
 import type { ChatSubmission } from '@/app/ai/chat/submission/types'
 import { chatAgentOptions } from '@/app/ai/chat/thinking'
@@ -24,12 +24,12 @@ import composerTheme from '@/theme/forevector/chat/composer'
 
 import ChatComposer from './ChatComposer.vue'
 
-// Forevector: the model picker names the model, so only the provider's kind is read here.
+// The model picker names the model, so only the provider's kind is read here.
 const { providerID } = useAIChat()
 const chatInstance = injectChatInstance(editorChat)
 const { takeBackMessages } = chatInstance.queue
 /**
- * Forevector: the conversation whose draft and sent messages the composer keeps, whether anything
+ * The conversation whose draft and sent messages the composer keeps, whether anything
  * has been sent in it, and the chat's own slot for a new conversation's draft.
  */
 const conversation = computed(() => chatInstance.history.current.value?.id ?? null)
@@ -46,7 +46,7 @@ const {
 } = defineProps<{
   status: 'ready' | 'submitted' | 'streaming' | 'error'
   disabled?: boolean
-  /** Forevector: the field stays writable, its draft kept, but nothing sends, as before AI is set up. */
+  /** The field stays writable, its draft kept, but nothing sends, as before AI is set up. */
   sendDisabled?: boolean
   /** Whether images are being dragged over the chat, which shows where they will go. */
   dragging?: boolean
@@ -148,7 +148,7 @@ const agentCategories = computed(() => agentModeCategories(chatAgentOptions.valu
     @paste="handlePaste"
     @attach="openImageDialog()"
   >
-    <!-- Forevector: Aura's attachment chips (`.ui-attachment`), the image, its name, a remove. -->
+    <!-- Aura's attachment chips (`.ui-attachment`), the image, its name, a remove. -->
     <template v-if="images.length" #attachment>
       <span
         v-for="(image, index) in images"
@@ -179,7 +179,7 @@ const agentCategories = computed(() => agentModeCategories(chatAgentOptions.valu
     </template>
     <template #model>
       <div class="@container flex min-w-0 items-center gap-0.5">
-        <!-- Forevector: Aura's model picker, agents and models in one menu with their Effort. -->
+        <!-- Aura's model picker, agents and models in one menu with their Effort. -->
         <ComposerModelPicker />
         <template v-if="isACPProvider">
           <ChatAgentModeSelect v-if="agentCategories.mode" :category="agentCategories.mode" />

@@ -1,5 +1,5 @@
 /**
- * Forevector: which work store the app reads. One store serves the whole app, installed once at
+ * Which work store the app reads. One store serves the whole app, installed once at
  * start with `setWorkStore`; until then it is an empty store in memory. A story or test hands its
  * own to a subtree with `provideWorkStore`.
  */

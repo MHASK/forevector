@@ -1,7 +1,7 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { DECK_TYPES, layerRotates } from '@open-pencil/scene-graph/generated'
-import Matrix from '@open-pencil/scene-graph/matrix'
+import type { Canvas } from '@onnich/canvaskit'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { DECK_TYPES, layerRotates } from '@onnich/scene-graph/generated'
+import Matrix from '@onnich/scene-graph/matrix'
 
 import { drawSelectionLabels } from '#core/canvas/labels/selection'
 import { drawConnectorHover, drawConnectorSelection } from '#core/canvas/overlays/connectors'

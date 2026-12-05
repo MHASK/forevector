@@ -2,8 +2,8 @@ import { describe, test, expect } from 'bun:test'
 
 import { setupTextEdit } from '#core-tests/helpers/text/edit'
 
-import type { StyleRun } from '@open-pencil/scene-graph'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import type { StyleRun } from '@onnich/scene-graph'
+import { expectDefined, getNodeOrThrow } from '@onnich/test-support/assert'
 
 function paragraphWithHeight(height: number) {
   return {

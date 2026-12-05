@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { appendAll } from '@open-pencil/std/arrays'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { appendAll } from '@onnich/std/arrays'
 
 import {
   subtreeBounds,
@@ -12,7 +12,7 @@ import type { TileImageCache } from './cache'
 import type { TileWorldBounds } from './geometry'
 
 /** Structural changes a frame applies one subtree at a time; more rebuild the whole page. */
-// Forevector: exported, so a page shown before drops its index past it (`./parked`).
+// Exported, so a page shown before drops its index past it (`./parked`).
 export const MAX_INCREMENTAL_STRUCTURE_CHANGES = 32
 
 /**
@@ -24,7 +24,7 @@ export interface PendingInvalidation {
   nodeId: string
   previousBounds: TileWorldBounds[]
   layerOnly: boolean
-  /** Forevector: the change redraws the layer's own chunks, not the chunks of layers inside it. */
+  /** The change redraws the layer's own chunks, not the chunks of layers inside it. */
   ownChunksOnly?: boolean
 }
 
@@ -65,12 +65,12 @@ export function applyInvalidations(
   graph: SceneGraph,
   invalidations: readonly PendingInvalidation[],
   contentGeneration: number,
-  /** Forevector: chunks lifted over the tiles, which keep their pictures until they land. */
+  /** Chunks lifted over the tiles, which keep their pictures until they land. */
   lifted?: ReadonlySet<string>
 ): void {
   const { index, pictureCache, tileCache } = page
   tileCache.advanceGeneration(contentGeneration)
-  // Forevector: a resize or a drag changes hundreds of layers a frame, most of them in the same
+  // A resize or a drag changes hundreds of layers a frame, most of them in the same
   // few chunks. Each chunk is updated once, not once per layer in it, and the tiles are marked in
   // one pass over the cache, under each distinct bounds, or under the chunks' own bounds when the
   // layers' are too many to test one by one.
@@ -119,10 +119,10 @@ export function applyInvalidations(
   invalidateAllTiles(page, coarse.list(), contentGeneration)
 }
 
-/** Forevector: past this many bounds a frame, the tiles are marked under the chunks' instead. */
+/** Past this many bounds a frame, the tiles are marked under the chunks' instead. */
 const MAX_DISTINCT_INVALIDATED_BOUNDS = 64
 
-/** Forevector: bounds, each kept once. */
+/** Bounds, each kept once. */
 class DistinctBounds {
   private readonly byKey = new Map<string, TileWorldBounds>()
 
@@ -140,7 +140,7 @@ class DistinctBounds {
   }
 }
 
-/** Forevector: `invalidateTiles` for many bounds, in one pass over the cache. */
+/** `invalidateTiles` for many bounds, in one pass over the cache. */
 export function invalidateAllTiles(
   page: PageTiles,
   bounds: readonly TileWorldBounds[],

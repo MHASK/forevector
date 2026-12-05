@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { useEventListener } from '@vueuse/core'
-import { onMounted, onScopeDispose, onUnmounted } from 'vue'
+import { defineAsyncComponent, onMounted, onScopeDispose, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 
-import { provideLibraryAssetSource } from '@open-pencil/vue/controls/library-assets'
+import { provideLibraryAssetSource } from '@onnich/vue/controls/library-assets'
 
-import { watchCloudAISetup } from '@/app/ai/providers/openpencil/setup'
+import { watchCloudAISetup } from '@/app/ai/providers/onnich/setup'
 import { makeFigmaFromStore } from '@/app/automation/bridge/figma-factory'
 import { createAutomationCommandHandlers } from '@/app/automation/bridge/handlers'
 import { startCloud } from '@/app/cloud/integration'
@@ -16,7 +16,6 @@ import { provideEditorStore, useFollowingEditorStore } from '@/app/editor/active
 import { startFrameEditors } from '@/app/forevector/activity/editing'
 import { startHandoff } from '@/app/forevector/handoff/watch'
 import { startReviews } from '@/app/forevector/reviews/watch'
-import { checkForUpdateQuietly } from '@/app/forevector/updates'
 import { startBranches } from '@/app/forevector/versions/app'
 import { startTaskEditor } from '@/app/forevector/versions/board/editor'
 import { startWorkStore } from '@/app/forevector/work/boot'
@@ -32,6 +31,7 @@ import { useWebUpdates } from '@/app/shell/updater/web'
 import { openSaveTo } from '@/app/storage/save-to/session'
 import { kickSyncEngine } from '@/app/storage/sync'
 import { prepareForReload } from '@/app/tabs'
+import { canSelfUpdate } from '@/app/tauri/capabilities'
 import { CloudHosts } from '@/components/cloud/integration'
 import OpenURLDialog from '@/components/document/open-url/OpenURLDialog.vue'
 import UnsavedChangesDialog from '@/components/document/UnsavedChangesDialog.vue'
@@ -53,21 +53,24 @@ import VoiceCallAudio from '@/components/voice-call/VoiceCallAudio.vue'
  * sessions, autosave, recovery, updates, and sync, and the dialogs any of its views can open.
  */
 const router = useRouter()
+const UpdateToasts = canSelfUpdate()
+  ? defineAsyncComponent(() => import('@/components/forevector/update-flow/UpdateToasts.vue'))
+  : null
 
 provideEditorStore(useFollowingEditorStore())
 provideLibraryAssetSource(useLibraryService().assetSource)
-// Forevector: Home's Board and tasks read the synced work store, installed before Home draws.
+// Home's Board and tasks read the synced work store, installed before Home draws.
 onScopeDispose(startWorkStore())
-// Forevector: branches: the auto-branch on device files' main, and each branch tab's edit stamps.
+// Branches: the auto-branch on device files' main, and each branch tab's edit stamps.
 onScopeDispose(startBranches())
-// Forevector: a top-level frame's open task, `#4` and its stage, after its name on the canvas, and
+// A top-level frame's open task, `#4` and its stage, after its name on the canvas, and
 // each open branch's churn as it is edited.
 onScopeDispose(startTaskEditor())
-// Forevector: Ready for dev records who approved a layer, and an edit inside it after resets it.
+// Ready for dev records who approved a layer, and an edit inside it after resets it.
 onScopeDispose(startHandoff())
-// Forevector: reviews keep their approval, reopen on a change after it, and sum up for Home.
+// Reviews keep their approval, reopen on a change after it, and sum up for Home.
 onScopeDispose(startReviews())
-// Forevector: who is editing inside a frame, on its title row.
+// Who is editing inside a frame, on its title row.
 onScopeDispose(startFrameEditors())
 onScopeDispose(watchLibraryUpdatesOnOpen())
 useAppTheme()
@@ -90,8 +93,6 @@ useEventListener(window, 'pageshow', (event) => {
 onMounted(() => {
   toast.setupGlobalErrorHandler()
   void offerCrashReports()
-  // Forevector: a new version is a line in the main menu and on Home, never a window on its own.
-  void checkForUpdateQuietly()
   void kickSyncEngine()
   onUnmounted(
     startCloud({
@@ -109,15 +110,15 @@ onMounted(() => {
   <AppShell>
     <RouterView />
   </AppShell>
-  <!-- Forevector: Settings as a page over the window, as Aura's, in place of the dialog. -->
+  <!-- Settings as a page over the window, as Aura's, in place of the dialog. -->
   <SettingsWindow />
-  <!-- Forevector: keeps merges and agent runs on this device for every file's version history. -->
+  <!-- Keeps merges and agent runs on this device for every file's version history. -->
   <FileHistoryHost />
-  <!-- Forevector: a branch's Review page, Aura's pull request view, over the window. -->
+  <!-- A branch's Review page, Aura's pull request view, over the window. -->
   <ReviewWindow />
-  <!-- Forevector: no AI setup modal; every "set up AI" opens Settings > AI (`openAISetup`). -->
+  <!-- No AI setup modal; every "set up AI" opens Settings > AI (`openAISetup`). -->
   <SaveToHost />
-  <!-- Forevector: files kept in a git folder, on the desktop app (app/forevector/git). -->
+  <!-- Files kept in a git folder, on the desktop app (app/forevector/git). -->
   <GitHost />
   <CloudHosts />
   <UnsavedChangesDialog />
@@ -125,9 +126,12 @@ onMounted(() => {
   <LibraryManagerDialog v-model="libraryManagerOpen" :initial-section="libraryManagerSection" />
   <PublishLibraryDialog />
   <LibraryUpdateReviewDialog />
-  <!-- Forevector: no usage-stats corner card; stats are opt-in, asked once in the first run. -->
-  <!-- Forevector: no campaign prompts, such as the donation ask; none ship. -->
+  <!-- No usage-stats corner card; stats are opt-in, asked once in the first run. -->
+  <!-- No campaign prompts, such as the donation ask; none ship. -->
   <ReportDialogHost />
-  <AppToaster />
+  <AppToaster>
+    <!-- Check for Updates… as toasts, loaded only where the app updates itself. -->
+    <component :is="UpdateToasts" v-if="UpdateToasts" />
+  </AppToaster>
   <VoiceCallAudio />
 </template>

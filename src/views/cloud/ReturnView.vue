@@ -2,8 +2,8 @@
 import { onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
-import { cloudEditorReturnURL } from '@open-pencil/cloud/client'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { cloudEditorReturnURL } from '@onnich/cloud/client'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { usePortal } from '@/app/cloud-portal/context'
 import { PORTAL_HOME } from '@/app/cloud-portal/navigation'

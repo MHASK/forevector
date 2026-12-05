@@ -1,5 +1,5 @@
 /**
- * Forevector: the Review's Notes, the plain lines shown above its conversation only when true
+ * The Review's Notes, the plain lines shown above its conversation only when true
  * (plans: `diff.md`, SIMPLIFIED FOR DESIGN). Pure: they read a branch's `ChangeSet` and what is
  * known of the file's other open branches.
  *

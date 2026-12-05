@@ -5,7 +5,7 @@ export const mediaMessageDefaults = {
   vectorizationDescription:
     'Send image layers to Recraft, fal.ai, or QuiverAI and return editable vectors. Provider charges may apply.',
   vectorizeProvider: 'Vectorization service',
-  // Forevector: Remove background (forevector/images/background).
+  // Remove background (forevector/images/background).
   removeBackground: 'Remove background',
   removeBackgroundDescription:
     'Cuts the subject out of an image layer and makes the rest transparent. This Mac does it on the device; fal.ai and Recraft use your own key, and provider charges may apply.',
@@ -13,7 +13,7 @@ export const mediaMessageDefaults = {
   removeBackgroundThisMac: 'This Mac',
   removeBackgroundThisMacHint: 'Runs on this Mac. The image never leaves the device.',
   removeBackgroundSharedKey: params('{provider} uses the same key as image vectorization.'),
-  // Forevector: Generate image (forevector/images/generate).
+  // Generate image (forevector/images/generate).
   imageGeneration: 'Image generation',
   imageGenerationDescription:
     'Makes pictures from a prompt with OpenAI, Google, Recraft, or fal.ai, following the brand kit’s imagery guidance. Uses your own key; provider charges apply.',
@@ -44,7 +44,7 @@ export const mediaMessageDefaults = {
   stockPhotos: 'Stock photos',
   webSearch: 'Web search',
   webSearchDescription:
-    'With your own Exa key, the AI agent and agents using Tomadora’s tools can search the web with any model, and Exa bills you instead of using Cloud credits.',
+    'With your own Exa key, the AI agent and agents using Onnich’s tools can search the web with any model, and Exa bills you instead of using Cloud credits.',
   pexelsAPIKey: 'Pexels API Key (stock photos)',
   unsplashAccessKey: 'Unsplash Access Key',
   stockPhotoToolOptional: 'Optional — for search_stock_photos tool',

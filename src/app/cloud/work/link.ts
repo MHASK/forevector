@@ -1,5 +1,5 @@
 /**
- * Forevector: the work store's link to the server Home shows (`WorkLink`): who is signed in, the
+ * The work store's link to the server Home shows (`WorkLink`): who is signed in, the
  * projects they belong to with their role, and the server's text copy of each project's space.
  * The project list is remembered on this device, so project spaces open from their device copies
  * while the server is out of reach.
@@ -9,8 +9,8 @@ import { fromUint8Array, toUint8Array } from 'js-base64'
 import * as v from 'valibot'
 import { effectScope, shallowRef, watch } from 'vue'
 
-import { CloudAPIError } from '@open-pencil/cloud/client'
-import { errorMessage } from '@open-pencil/std/errors'
+import { CloudAPIError } from '@onnich/cloud/client'
+import { errorMessage } from '@onnich/std/errors'
 
 import {
   WorkServerRefusedError,

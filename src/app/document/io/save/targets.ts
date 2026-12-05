@@ -1,21 +1,21 @@
 import { save } from '@tauri-apps/plugin-dialog'
 
-import { DOCUMENT_EXTENSIONS } from '@open-pencil/core/io'
-import type { DocumentKind } from '@open-pencil/scene-graph'
-import { isAbortError } from '@open-pencil/std/errors'
+import { DOCUMENT_EXTENSIONS } from '@onnich/core/io'
+import type { DocumentKind } from '@onnich/scene-graph'
+import { isAbortError } from '@onnich/std/errors'
 
 import { pickBrowserSaveFile } from '@/app/document/io/capability'
 import { saveAsFileName } from '@/app/document/io/names'
 
 /** What the save dialog calls a document's file type. */
-// Forevector: neutral names, as the app names no other product (CLAUDE.md).
+// Neutral names, as the app names no other product (CLAUDE.md).
 const FILE_TYPE_NAMES: Readonly<Record<DocumentKind, string>> = {
   design: 'Design file (.fig)',
   board: 'Board (.jam)',
   slides: 'Slides (.deck)'
 }
 
-// Forevector: the dialogs offer the document's own name (`saveAsFileName`), not "Untitled".
+// The dialogs offer the document's own name (`saveAsFileName`), not "Untitled".
 export async function chooseTauriFigSavePath(kind: DocumentKind, name: string) {
   return save({
     defaultPath: saveAsFileName(name, kind),

@@ -1,11 +1,11 @@
 /**
- * Forevector: a whole document as plain JSON (`DocSnapshot`), and back into a standalone graph.
+ * A whole document as plain JSON (`DocSnapshot`), and back into a standalone graph.
  *
  * A layer keeps only the fields that differ from a new layer of its type, as an undo step keeps
  * a created layer (`storeLayer` in Core's `history/document-change.ts`), so a snapshot costs what
  * the document holds rather than ~170 fields per layer. Its place is its parent, its index among
  * the parent's children and its page. Instance overrides are written as their serialized entries,
- * as collaboration writes them (`encodeNodeForYjs` in `@open-pencil/collab`).
+ * as collaboration writes them (`encodeNodeForYjs` in `@onnich/collab`).
  */
 import { isEqual } from 'es-toolkit'
 
@@ -15,13 +15,13 @@ import {
   type SceneNode,
   type Variable,
   type VariableCollection
-} from '@open-pencil/scene-graph'
+} from '@onnich/scene-graph'
 import {
   deserializeInstanceOverrideState,
   serializeInstanceOverrideState
-} from '@open-pencil/scene-graph/instances/overrides'
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
-import { layerImageHashes } from '@open-pencil/scene-graph/transfer'
+} from '@onnich/scene-graph/instances/overrides'
+import { createDefaultNode } from '@onnich/scene-graph/node-defaults'
+import { layerImageHashes } from '@onnich/scene-graph/transfer'
 
 import { decodeValue, encodeValue, entryOf } from './codec'
 import {

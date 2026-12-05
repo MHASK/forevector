@@ -8,7 +8,7 @@ use std::path::{Path, PathBuf};
 
 use serde::Deserialize;
 
-/// The ACP agents OpenPencil starts, as `ACP_AGENTS` in `packages/core/src/ai/providers.ts` names
+/// The ACP agents Onnich starts, as `ACP_AGENTS` in `packages/core/src/ai/providers.ts` names
 /// them.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "kebab-case")]
@@ -65,24 +65,15 @@ impl Agent {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
-#[serde(rename_all = "lowercase")]
-pub enum PackageManager {
-    Npm,
-    Bun,
-}
-
-/// What an install puts in place: an agent's ACP adapter, or one of OpenPencil's companions at
-/// the version the editor runs.
+/// What an install puts in place: an agent's ACP adapter. Onnich's own companions are never
+/// installed; they start only from beside the app (`super::bundled`).
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize)]
 #[serde(tag = "kind", rename_all = "camelCase")]
 pub enum Package {
     Adapter { agent: Agent },
-    Mcp { version: String },
-    Harness { version: String },
 }
 
-/// The MCP server's tool scope, as `OPENPENCIL_MCP_SCOPE` reads it.
+/// The MCP server's tool scope, as `ONNICH_MCP_SCOPE` reads it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum McpScope {
@@ -108,13 +99,11 @@ pub enum ProgramRequest {
     },
     /// An agent's own login, which prints a page to open and reads a pasted code.
     SignIn { agent: Agent },
-    Install {
-        manager: PackageManager,
-        package: Package,
-    },
-    /// OpenPencil's MCP server, with tokens the app makes (`super::mcp`).
+    /// A global npm install, from the public registry.
+    Install { package: Package },
+    /// Onnich's MCP server, with tokens the app makes (`super::mcp`).
     McpServer {
-        /// Where it listens, from Settings › MCP; `OPENPENCIL_MCP_PORT` overrides it.
+        /// Where it listens, from Settings › MCP; `ONNICH_MCP_PORT` overrides it.
         port: u16,
         /// MCP clients may connect without a token, with the client token's reach.
         tokenless_clients: bool,
@@ -123,16 +112,21 @@ pub enum ProgramRequest {
         disabled_tools: Vec<String>,
         scope: McpScope,
     },
-    /// The Pi harness companion, signed in with an API key or Pi's own folder.
+    /// The Pi harness companion, signed in with an API key or Pi's own folder; only as this build
+    /// bundles it (`super::bundled::HARNESS`).
     Harness {
         api_key: Option<String>,
         agent_dir: Option<PathBuf>,
     },
-    /// Forevector: Claude Code's own `claude mcp add`, which adds this app's launcher for every
+    /// Claude Code's own `claude mcp add`, which adds this app's launcher for every
     /// project, on the port Settings moved the server to. The launcher is this executable, so the
     /// editor names no program or path (Settings › AI, "Run for me").
     AddToClaudeCode { port: Option<u16> },
-    /// Forevector: an MCP server the person added and approved, by its id; it starts only as
+    /// Claude Code's own `claude mcp remove`, for an older name of this app's server, which Run
+    /// for me runs before the add; only while Claude Code holds this app's own entry under that
+    /// name (`crate::agents::connect::claude_code_old_entries`).
+    RemoveFromClaudeCode { name: String },
+    /// An MCP server the person added and approved, by its id; it starts only as
     /// approved, from the app's own record (`super::user_mcp`), so the editor names no program.
     McpStdio { server: String },
 }
@@ -156,16 +150,16 @@ pub enum Protocol {
 /// A program resolved to what starts it.
 #[derive(Debug, PartialEq, Eq)]
 pub struct Launch {
-    /// Forevector: owned for a person's approved MCP server (`super::user_mcp`).
+    /// Owned for a person's approved MCP server (`super::user_mcp`).
     pub program: Cow<'static, str>,
     pub args: Vec<String>,
     pub env: BTreeMap<&'static str, String>,
-    /// Forevector: the variables a person's approved MCP server was given.
+    /// The variables a person's approved MCP server was given.
     pub user_env: BTreeMap<String, String>,
     /// Where it runs; `None` keeps the app's own folder.
     pub cwd: Option<PathBuf>,
     pub protocol: Protocol,
-    /// Forevector: a program the app ships that starts in place of `program` when this build has
+    /// A program the app ships that starts in place of `program` when this build has
     /// it (`super::bundled`).
     pub bundled: Option<&'static str>,
 }
@@ -176,7 +170,7 @@ pub struct LaunchContext<'a> {
     pub workspace: &'a Path,
     /// The editor's origin, which the MCP server lets call it.
     pub origin: &'a str,
-    /// The MCP port the app was started with, `OPENPENCIL_MCP_PORT`, over the editor's.
+    /// The MCP port the app was started with, `ONNICH_MCP_PORT`, over the editor's.
     pub mcp_port: Option<u16>,
 }
 
@@ -219,24 +213,11 @@ impl ProgramRequest {
                     .ok_or_else(|| format!("{} signs in through ACP.", agent.name()))?;
                 Ok(plain(program, strings(args)))
             }
-            Self::Install { manager, package } => {
+            Self::Install { package } => {
                 let name = package_name(package)?;
-                let args = match manager {
-                    PackageManager::Npm => vec!["install", "--global", &name, PUBLIC_REGISTRY],
-                    PackageManager::Bun => {
-                        if matches!(package, Package::Adapter { .. }) {
-                            return Err("Agent adapters install with npm.".to_owned());
-                        }
-                        vec!["add", "--global", &name, PUBLIC_REGISTRY]
-                    }
-                };
-                let program = match manager {
-                    PackageManager::Npm => "npm",
-                    PackageManager::Bun => "bun",
-                };
                 Ok(plain(
-                    program,
-                    args.into_iter().map(str::to_owned).collect(),
+                    "npm",
+                    strings(&["install", "--global", name.as_str(), PUBLIC_REGISTRY]),
                 ))
             }
             Self::McpServer {
@@ -260,26 +241,23 @@ impl ProgramRequest {
                     ("PORT", port.to_string()),
                     // The server asks over its standard streams before a tool reads or writes
                     // a file it was given; only the app holds those streams.
-                    ("OPENPENCIL_MCP_CONSENT", "stdio".to_owned()),
-                    ("OPENPENCIL_MCP_CORS_ORIGIN", context.origin.to_owned()),
-                    ("OPENPENCIL_MCP_TCP", "1".to_owned()),
-                    ("OPENPENCIL_MCP_ROOT", root.to_string_lossy().into_owned()),
-                    (
-                        "OPENPENCIL_MCP_APP_TIMEOUT_MS",
-                        MCP_APP_TIMEOUT_MS.to_string(),
-                    ),
+                    ("ONNICH_MCP_CONSENT", "stdio".to_owned()),
+                    ("ONNICH_MCP_CORS_ORIGIN", context.origin.to_owned()),
+                    ("ONNICH_MCP_TCP", "1".to_owned()),
+                    ("ONNICH_MCP_ROOT", root.to_string_lossy().into_owned()),
+                    ("ONNICH_MCP_APP_TIMEOUT_MS", MCP_APP_TIMEOUT_MS.to_string()),
                     // Killing a Windows shim leaves the server it started; it exits when its
                     // standard input closes with the app's end of the pipe.
-                    ("OPENPENCIL_MCP_EXIT_ON_STDIN_CLOSE", "1".to_owned()),
-                    ("OPENPENCIL_MCP_DISABLED_TOOLS", disabled_tools.join(",")),
+                    ("ONNICH_MCP_EXIT_ON_STDIN_CLOSE", "1".to_owned()),
+                    ("ONNICH_MCP_DISABLED_TOOLS", disabled_tools.join(",")),
                 ]);
                 // Set either way, so a value the app was started with never reaches the server.
                 env.insert(
-                    "OPENPENCIL_MCP_TOKENLESS_CLIENTS",
+                    "ONNICH_MCP_TOKENLESS_CLIENTS",
                     if *tokenless_clients { "1" } else { "0" }.to_owned(),
                 );
                 env.insert(
-                    "OPENPENCIL_MCP_SCOPE",
+                    "ONNICH_MCP_SCOPE",
                     match scope {
                         McpScope::Document => "document",
                         McpScope::Selection => "selection",
@@ -289,18 +267,16 @@ impl ProgramRequest {
                 Ok(Launch {
                     env,
                     protocol: Protocol::Mcp(port),
-                    // Forevector: the server a release bundles, before an installed one.
+                    // The server a release bundles, and no other.
                     bundled: Some(super::bundled::MCP_SERVER),
-                    ..plain("openpencil-mcp-http", Vec::new())
+                    ..plain(super::bundled::MCP_SERVER, Vec::new())
                 })
             }
             Self::Harness { api_key, agent_dir } => {
                 let env = match (api_key, agent_dir) {
-                    (Some(key), None) => {
-                        BTreeMap::from([("OPENPENCIL_HARNESS_API_KEY", key.clone())])
-                    }
+                    (Some(key), None) => BTreeMap::from([("ONNICH_HARNESS_API_KEY", key.clone())]),
                     (None, Some(dir)) if dir.is_absolute() => BTreeMap::from([(
-                        "OPENPENCIL_HARNESS_AGENT_DIR",
+                        "ONNICH_HARNESS_AGENT_DIR",
                         dir.to_string_lossy().into_owned(),
                     )]),
                     (None, None) => BTreeMap::new(),
@@ -314,13 +290,14 @@ impl ProgramRequest {
                 Ok(Launch {
                     env,
                     protocol: Protocol::Harness,
-                    ..plain("openpencil-harness", Vec::new())
+                    bundled: Some(super::bundled::HARNESS),
+                    ..plain(super::bundled::HARNESS, Vec::new())
                 })
             }
             Self::AddToClaudeCode { port } => {
                 let launcher = std::env::current_exe()
-                    .map_err(|error| format!("Could not find Tomadora: {error}"))?;
-                let mut args = strings(&["mcp", "add", "--scope", "user", "tomadora", "--"]);
+                    .map_err(|error| format!("Could not find Onnich: {error}"))?;
+                let mut args = strings(&["mcp", "add", "--scope", "user", "onnich", "--"]);
                 args.push(launcher.to_string_lossy().into_owned());
                 args.push("mcp".to_owned());
                 if let Some(port) = port {
@@ -331,7 +308,19 @@ impl ProgramRequest {
                 }
                 Ok(plain("claude", args))
             }
-            // Forevector: resolved from the person's approval where the app holds it (`host_start`).
+            Self::RemoveFromClaudeCode { name } => {
+                // Checked again here, so the editor cannot remove another server.
+                if !crate::agents::connect::claude_code_old_entries().contains(&name.as_str()) {
+                    return Err(format!(
+                        "Claude Code holds no entry of Onnich's under {name:?}."
+                    ));
+                }
+                Ok(plain(
+                    "claude",
+                    strings(&["mcp", "remove", "--scope", "user", name.as_str()]),
+                ))
+            }
+            // Resolved from the person's approval where the app holds it (`host_start`).
             Self::McpStdio { .. } => {
                 Err("A person's MCP server starts from its approval in Settings › MCP.".to_owned())
             }
@@ -356,32 +345,11 @@ fn strings(args: &[&str]) -> Vec<String> {
 }
 
 fn package_name(package: &Package) -> Result<String, String> {
-    match package {
-        Package::Adapter { agent } => agent
-            .adapter_package()
-            .map(str::to_owned)
-            .ok_or_else(|| format!("{} needs no adapter.", agent.name())),
-        Package::Mcp { version } => companion("@open-pencil/mcp", version),
-        Package::Harness { version } => companion("@open-pencil/harness", version),
-    }
-}
-
-/// A companion pinned to a release version, `1.2.3` or `1.2.3-beta.4`, so the install cannot
-/// name a tag, a range, a path, or another registry.
-fn companion(name: &str, version: &str) -> Result<String, String> {
-    let parsed =
-        semver::Version::parse(version).map_err(|_| format!("{version:?} is not a version."))?;
-    let release = parsed.build.is_empty()
-        && (parsed.pre.is_empty()
-            || parsed
-                .pre
-                .as_str()
-                .strip_prefix("beta.")
-                .is_some_and(|n| n.parse::<u32>().is_ok_and(|n| n > 0) && !n.starts_with('0')));
-    if !release {
-        return Err(format!("{version:?} is not a release version."));
-    }
-    Ok(format!("{name}@{version}"))
+    let Package::Adapter { agent } = package;
+    agent
+        .adapter_package()
+        .map(str::to_owned)
+        .ok_or_else(|| format!("{} needs no adapter.", agent.name()))
 }
 
 fn is_tool_name(name: &str) -> bool {
@@ -454,7 +422,7 @@ mod tests {
                 "add",
                 "--scope",
                 "user",
-                "tomadora",
+                "onnich",
                 "--",
                 exe.as_str(),
                 "mcp"
@@ -481,6 +449,20 @@ mod tests {
     }
 
     #[test]
+    fn removes_from_claude_code_only_an_older_name_of_this_app() {
+        // The current name and another server's are never removed; an older name only while Claude
+        // Code holds this app's own entry under it, which the connect tests cover.
+        for name in ["onnich", "figma", "--help"] {
+            assert!(
+                request(serde_json::json!({ "kind": "removeFromClaudeCode", "name": name }))
+                    .launch(&context(Path::new("/w")))
+                    .is_err(),
+                "{name}"
+            );
+        }
+    }
+
+    #[test]
     fn signs_in_only_agents_with_a_login() {
         let launch = request(serde_json::json!({ "kind": "signIn", "agent": "claude-code" }))
             .launch(&context(Path::new("/w")))
@@ -494,20 +476,18 @@ mod tests {
     }
 
     #[test]
-    fn installs_only_adapters_and_released_companions() {
-        let install = |package: serde_json::Value, manager: &str| {
-            request(
-                serde_json::json!({ "kind": "install", "manager": manager, "package": package }),
+    fn installs_only_agent_adapters() {
+        let install = |package: serde_json::Value| {
+            serde_json::from_value::<ProgramRequest>(
+                serde_json::json!({ "kind": "install", "package": package }),
             )
-            .launch(&context(Path::new("/w")))
+            .map_err(|error| error.to_string())
+            .and_then(|request| request.launch(&context(Path::new("/w"))))
         };
+        let adapter = install(serde_json::json!({ "kind": "adapter", "agent": "codex" })).unwrap();
+        assert_eq!(adapter.program, "npm");
         assert_eq!(
-            install(
-                serde_json::json!({ "kind": "adapter", "agent": "codex" }),
-                "npm"
-            )
-            .unwrap()
-            .args,
+            adapter.args,
             [
                 "install",
                 "--global",
@@ -515,42 +495,14 @@ mod tests {
                 PUBLIC_REGISTRY
             ]
         );
-        assert_eq!(
-            install(
-                serde_json::json!({ "kind": "mcp", "version": "0.16.0-beta.2" }),
-                "bun"
-            )
-            .unwrap()
-            .args,
-            [
-                "add",
-                "--global",
-                "@open-pencil/mcp@0.16.0-beta.2",
-                PUBLIC_REGISTRY
-            ]
-        );
-        for version in [
-            "latest",
-            "^1.0.0",
-            "1.0.0-beta.0",
-            "1.0.0-rc.1",
-            "file:../x",
-            "1.0.0+x",
-        ] {
+        assert!(install(serde_json::json!({ "kind": "adapter", "agent": "gemini-cli" })).is_err());
+        // Onnich's own companions are bundled, never installed.
+        for kind in ["mcp", "harness"] {
             assert!(
-                install(
-                    serde_json::json!({ "kind": "harness", "version": version }),
-                    "npm"
-                )
-                .is_err(),
-                "{version}"
+                install(serde_json::json!({ "kind": kind, "version": "0.16.0-beta.2" })).is_err(),
+                "{kind}"
             );
         }
-        assert!(install(
-            serde_json::json!({ "kind": "adapter", "agent": "gemini-cli" }),
-            "npm"
-        )
-        .is_err());
     }
 
     #[test]
@@ -571,8 +523,8 @@ mod tests {
         };
         let launch = server(false, &["eval", "export_image"]).unwrap();
         assert_eq!(launch.env["PORT"], "7610");
-        // Forevector: the server a release bundles starts in place of the installed command.
-        assert_eq!(launch.bundled, Some("tomadora-mcp"));
+        // Only the server a release bundles starts.
+        assert_eq!(launch.bundled, Some("onnich-mcp"));
         assert!(matches!(launch.protocol, Protocol::Mcp(7610)));
         // The port the app was started with wins over the editor's.
         let overridden = mcp(7610, false, &[])
@@ -589,19 +541,13 @@ mod tests {
         assert!(mcp(0, false, &[])
             .launch(&context(Path::new("/w")))
             .is_err());
+        assert_eq!(launch.env["ONNICH_MCP_CORS_ORIGIN"], "tauri://localhost");
+        assert_eq!(launch.env["ONNICH_MCP_DISABLED_TOOLS"], "eval,export_image");
+        assert_eq!(launch.env["ONNICH_MCP_SCOPE"], "selection");
+        assert_eq!(launch.env["ONNICH_MCP_CONSENT"], "stdio");
+        assert_eq!(launch.env["ONNICH_MCP_TOKENLESS_CLIENTS"], "0");
         assert_eq!(
-            launch.env["OPENPENCIL_MCP_CORS_ORIGIN"],
-            "tauri://localhost"
-        );
-        assert_eq!(
-            launch.env["OPENPENCIL_MCP_DISABLED_TOOLS"],
-            "eval,export_image"
-        );
-        assert_eq!(launch.env["OPENPENCIL_MCP_SCOPE"], "selection");
-        assert_eq!(launch.env["OPENPENCIL_MCP_CONSENT"], "stdio");
-        assert_eq!(launch.env["OPENPENCIL_MCP_TOKENLESS_CLIENTS"], "0");
-        assert_eq!(
-            server(true, &[]).unwrap().env["OPENPENCIL_MCP_TOKENLESS_CLIENTS"],
+            server(true, &[]).unwrap().env["ONNICH_MCP_TOKENLESS_CLIENTS"],
             "1"
         );
         assert!(server(false, &["a,b"]).is_err());
@@ -625,11 +571,15 @@ mod tests {
             request(json).launch(&context(Path::new("/w")))
         };
         assert_eq!(
-            harness(serde_json::json!({ "apiKey": "k" })).unwrap().env
-                ["OPENPENCIL_HARNESS_API_KEY"],
+            harness(serde_json::json!({ "apiKey": "k" })).unwrap().env["ONNICH_HARNESS_API_KEY"],
             "k"
         );
         assert!(harness(serde_json::json!({ "agentDir": "relative" })).is_err());
         assert!(harness(serde_json::json!({ "apiKey": "k", "agentDir": "/p" })).is_err());
+        // Only the harness a build bundles starts, never one on the PATH.
+        assert_eq!(
+            harness(serde_json::json!({})).unwrap().bundled,
+            Some("onnich-harness")
+        );
     }
 }

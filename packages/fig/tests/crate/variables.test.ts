@@ -8,7 +8,7 @@ import {
 import { createArchiveDocumentReader } from '#fig/document/read'
 import { materializeVariableResources } from '#fig/document/variables'
 
-import { readFixtureBytes } from '@open-pencil/test-support/paths'
+import { readFixtureBytes } from '@onnich/test-support/paths'
 
 /** The fixtures that define variables: collections with modes, aliases, and Figma's own tokens. */
 const FIXTURES = ['gold-preview.fig', 'variable-override-precedence.fig']

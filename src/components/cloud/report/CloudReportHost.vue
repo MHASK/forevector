@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 
-import type { DocumentReportReason } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { DocumentReportReason } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { cloudReport, sendCloudReport, type CloudReportInput } from '@/app/cloud/reports/file'
 import { toast } from '@/app/shell/ui'

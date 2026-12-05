@@ -1,7 +1,7 @@
 import { ref } from 'vue'
 
-import type { StarredItem, StarTarget } from '@open-pencil/cloud/contract'
-import type { LibrarySummary } from '@open-pencil/core/library'
+import type { StarredItem, StarTarget } from '@onnich/cloud/contract'
+import type { LibrarySummary } from '@onnich/core/library'
 
 import { openStorageDocumentInNewTab } from '@/app/tabs'
 
@@ -12,7 +12,7 @@ import { selectHomeScope } from './browser'
 import { teamClient, type TeamClient } from './client'
 
 /**
- * Forevector: bumped after every star or unstar this app makes, wherever it was made, so Home's
+ * Bumped after every star or unstar this app makes, wherever it was made, so Home's
  * Starred list reads again.
  */
 export const cloudStarredChanged = ref(0)

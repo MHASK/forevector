@@ -1,4 +1,5 @@
 import { CLOUD_API_ERROR_STATUS, type CloudAPIErrorCode } from '#cloud/contract'
+import { roomProtocolErrorCode } from '#cloud/server/collaboration/room-protocol'
 import { DocumentForbiddenError, DocumentNotFoundError } from '#cloud/server/documents'
 import { InvitationLimitError } from '#cloud/server/invitations'
 import {
@@ -23,7 +24,8 @@ export function sharingErrorCode(error: unknown): CloudAPIErrorCode | null {
   if (error instanceof InvitationDeliveryError) return 'invitation_delivery_failed'
   if (error instanceof InvitationLimitError) return 'rate_limited'
   if (error instanceof DocumentForbiddenError) return 'forbidden'
-  return null
+  // A file whose room uses a newer room protocol than the editor.
+  return roomProtocolErrorCode(error)
 }
 
 /** Answers a sharing domain error with its code, and lets every other error through. */

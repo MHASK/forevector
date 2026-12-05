@@ -10,7 +10,7 @@ import {
   readPackageManifest,
   resolveWorkspaceRoot,
   runCommand
-} from '@open-pencil/package-artifacts-tools'
+} from '@onnich/package-artifacts-tools'
 
 import {
   assertInjectedChunks,

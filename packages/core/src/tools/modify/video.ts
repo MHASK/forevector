@@ -1,7 +1,7 @@
 import { isValid, toUint8Array } from 'js-base64'
 import * as v from 'valibot'
 
-import { parseDataURL } from '@open-pencil/scene-graph/images'
+import { parseDataURL } from '@onnich/scene-graph/images'
 
 import { videoFill, type VideoReader } from '#core/editor/clipboard/video'
 import { graphOf } from '#core/figma-api/graph'
@@ -9,7 +9,7 @@ import { storeImage } from '#core/figma-api/images'
 import { defineTool, nodeIdInputSchema } from '#core/tools/schema'
 
 /**
- * Forevector: the largest clip `set_video_fill` takes, as Figma takes video files up to 300 MB.
+ * The largest clip `set_video_fill` takes, as Figma takes video files up to 300 MB.
  */
 export const MAX_VIDEO_FILL_BYTES = 300 * 1024 * 1024
 
@@ -19,7 +19,7 @@ export const MAX_VIDEO_FILL_BYTES = 300 * 1024 * 1024
  */
 let posterReader: VideoReader | null = null
 
-/** Forevector: lets `set_video_fill` draw poster frames with the host's video reader. */
+/** Lets `set_video_fill` draw poster frames with the host's video reader. */
 export function setVideoFillReader(reader: VideoReader | null): void {
   posterReader = reader
 }

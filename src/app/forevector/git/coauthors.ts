@@ -1,5 +1,5 @@
 /**
- * Forevector: who edited a git file since its last commit, for the next commit's
+ * Who edited a git file since its last commit, for the next commit's
  * `Co-authored-by` trailers. In a live room the room's own record of edits names each author as
  * the room shows them (`activity/edits.ts`: "Maya", or "Codex · Nblessing" for a teammate's
  * agent); this tab's own agents are noted as they edit, in a room or alone, as "<agent> · <owner>".

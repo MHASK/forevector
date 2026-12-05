@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, shallowRef, watch } from 'vue'
 
-import type { CommentReviewApproval, SceneGraph } from '@open-pencil/scene-graph'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import type { CommentReviewApproval, SceneGraph } from '@onnich/scene-graph'
+import type { Rect } from '@onnich/scene-graph/primitives'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { useComments } from '@/app/comments/use'
 import { useEditorStore } from '@/app/editor/active-store'
@@ -154,7 +154,7 @@ function regionStyle(image: FrameImage, region: Rect): Record<string, string> {
 </script>
 
 <template>
-  <!-- Forevector: See changes on a review a change reopened: each covered frame that changed, as
+  <!-- See changes on a review a change reopened: each covered frame that changed, as
        it was approved beside as it is now, drawn by the versions engine with the changed areas
        outlined, and the layers that changed. -->
   <AppDialog

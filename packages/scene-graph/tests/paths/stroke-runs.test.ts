@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { VectorSegment, VectorVertex } from '@open-pencil/scene-graph'
-import { addStrokeRunToPath, leavingDirection, strokeRuns } from '@open-pencil/scene-graph/paths'
+import type { VectorSegment, VectorVertex } from '@onnich/scene-graph'
+import { addStrokeRunToPath, leavingDirection, strokeRuns } from '@onnich/scene-graph/paths'
 
 import type { PathRecorder } from './recorder'
 

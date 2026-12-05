@@ -1,11 +1,11 @@
 import { describe, expect, setDefaultTimeout, test } from 'bun:test'
 
-import { parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { materializeDocument } from '@open-pencil/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { sharedGoldPreviewFixture } from '@open-pencil/test-support/fig/fixtures'
+import { parseFigFile } from '@onnich/core/io/formats/fig'
+import { materializeDocument } from '@onnich/fig'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import type { SceneNode } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
+import { sharedGoldPreviewFixture } from '@onnich/test-support/fig/fixtures'
 setDefaultTimeout(60_000)
 
 describe('edge cases', () => {

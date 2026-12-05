@@ -1,7 +1,7 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { inLayoutFlow } from '@open-pencil/scene-graph/layout'
-import type { Size } from '@open-pencil/scene-graph/primitives'
-import { maxOf } from '@open-pencil/std/arrays'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { inLayoutFlow } from '@onnich/scene-graph/layout'
+import type { Size } from '@onnich/scene-graph/primitives'
+import { maxOf } from '@onnich/std/arrays'
 
 import { getTextMeasurer } from './text-measurement'
 

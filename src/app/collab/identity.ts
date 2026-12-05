@@ -1,19 +1,19 @@
 import { createGlobalState, useLocalStorage } from '@vueuse/core'
 import { computed } from 'vue'
 
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { randomIndex } from '@open-pencil/std/random'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { randomIndex } from '@onnich/std/random'
 
 import { generateGuestName } from '@/app/collab/guest-name'
 import { PEER_COLORS } from '@/constants'
 
 export const COLLAB_NAME_STORAGE_KEY = 'op-collab-name'
-/** Forevector: the palette index of this device's colour, drawn once and kept. */
+/** The palette index of this device's colour, drawn once and kept. */
 export const COLLAB_COLOR_STORAGE_KEY = 'forevector:collab:color'
 
 /**
  * Who this person is in every room: one name for the whole app, kept across sessions, and one
- * color, kept too (Forevector: teammates learn who is who by it). Until they set a name they join
+ * color, kept too (Teammates learn who is who by it). Until they set a name they join
  * as a generated one, such as "Teal Fox", so a room opens without asking first.
  */
 export const useCollabIdentity = createGlobalState(() => {

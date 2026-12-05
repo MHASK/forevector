@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   cloudServerNeedingUpdate,
@@ -29,7 +29,7 @@ function update() {
 <template>
   <AppBanner v-if="host" @action="update">
     {{ cloud.editorOutdatedBanner({ host }) }}
-    <template v-if="route === 'updater'" #action>{{ cloud.updateOpenPencil }}</template>
+    <template v-if="route === 'updater'" #action>{{ cloud.updateOnnich }}</template>
     <template v-else-if="route === 'reload'" #action>{{ updates.reload }}</template>
   </AppBanner>
 </template>

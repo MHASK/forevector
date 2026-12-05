@@ -1,10 +1,10 @@
 import { expect, test } from 'bun:test'
 
-import type { Font } from '@open-pencil/canvaskit'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { nestedGeometryFixture } from '@open-pencil/test-support/geometry'
+import type { Font } from '@onnich/canvaskit'
+import { SceneGraph } from '@onnich/scene-graph'
+import Matrix from '@onnich/scene-graph/matrix'
+import { expectDefined } from '@onnich/test-support/assert'
+import { nestedGeometryFixture } from '@onnich/test-support/geometry'
 
 import {
   hitTestComponentLabel,

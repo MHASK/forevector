@@ -2,7 +2,7 @@ import { homeDir, join, runtimeDir } from '@tauri-apps/api/path'
 import { readTextFile, exists } from '@tauri-apps/plugin-fs'
 import * as v from 'valibot'
 
-import type { DiscoveryInfo } from '@open-pencil/mcp/discovery'
+import type { DiscoveryInfo } from '@onnich/mcp/discovery'
 
 /** The one discovery-file field the app reads; the MCP package validates the whole file. */
 const discoveryTokenSchema = v.pipe(
@@ -45,15 +45,12 @@ async function xdgRuntimeDir(): Promise<string> {
 }
 
 /**
- * Forevector: the server's folder is the desktop app's own, named for its bundle identifier, and
- * `tomadora` on Linux (`DIR_NAMES` in packages/mcp/src/transport/paths.ts); a server from before
+ * The server's folder is the desktop app's own, named for its bundle identifier, and
+ * `onnich` on Linux (`DIR_NAMES` in packages/mcp/src/transport/paths.ts); a server from before
  * keeps its file under an old name, newest first.
  */
 const DIR_NAMES = { macos: 'com.touchstage.forevector', unix: 'tomadora' }
-const LEGACY_DIR_NAMES = [
-  { macos: 'Tomadora', unix: 'tomadora' },
-  { macos: 'OpenPencil', unix: 'openpencil' }
-]
+const LEGACY_DIR_NAMES = [{ macos: 'Tomadora', unix: 'tomadora' }]
 
 /**
  * Computes the expected MCP discovery file path using the same platform
@@ -65,7 +62,7 @@ export async function computeExpectedDiscoveryPath(): Promise<string> {
   return discoveryPathNamed(DIR_NAMES)
 }
 
-/** Forevector: the discovery files servers from before the folder's renames keep, newest first. */
+/** The discovery files servers keep under the folder's older names, newest first. */
 export async function computeLegacyDiscoveryPaths(): Promise<string[]> {
   const current = await computeExpectedDiscoveryPath()
   const paths = await Promise.all(LEGACY_DIR_NAMES.map(discoveryPathNamed))
@@ -135,7 +132,7 @@ export async function resolveDiscoveryPath(healthDiscoveryPath?: string): Promis
       }
     }
   }
-  // Forevector: a server from before the folder's renames keeps its file under an old name.
+  // An older server keeps its file under one of the folder's older names.
   if (!(await discoveryFileExists(expected))) {
     for (const legacy of await computeLegacyDiscoveryPaths()) {
       if (await discoveryFileExists(legacy)) return legacy

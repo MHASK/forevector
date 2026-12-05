@@ -1,4 +1,4 @@
-//! Forevector: MCP servers a person adds in Settings › MCP that run on this computer and talk over
+//! MCP servers a person adds in Settings › MCP that run on this computer and talk over
 //! their standard streams, for the app's agents. The editor never names a program to start: the
 //! person approves a server's exact command, arguments and environment once, in the editor, and
 //! the app keeps that approval in its data folder (`user-mcp-servers.json`). `host_start` runs a
@@ -213,7 +213,7 @@ pub fn check(server: &UserMcpServer) -> Result<(), String> {
         if LOADER_VARIABLES.contains(&upper.as_str())
             || upper.starts_with("DYLD_")
             || upper.starts_with("LD_")
-            || upper.starts_with("OPENPENCIL_")
+            || upper.starts_with("ONNICH_")
         {
             return Err(format!(
                 "{key} changes how programs start, so a server cannot set it."
@@ -426,7 +426,7 @@ mod tests {
             "DYLD_INSERT_LIBRARIES",
             "LD_PRELOAD",
             "PATH",
-            "OPENPENCIL_MCP_AUTH_TOKEN",
+            "ONNICH_MCP_AUTH_TOKEN",
             "A-B",
             "1X",
             "",
@@ -455,7 +455,7 @@ mod tests {
         assert!(inherits(OsStr::new("HOME")));
         assert!(inherits(OsStr::new("LC_ALL")));
         assert!(!inherits(OsStr::new("AWS_SECRET_ACCESS_KEY")));
-        assert!(!inherits(OsStr::new("OPENPENCIL_MCP_AUTH_TOKEN")));
+        assert!(!inherits(OsStr::new("ONNICH_MCP_AUTH_TOKEN")));
         assert!(!inherits(OsStr::new("PATH")));
     }
 

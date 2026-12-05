@@ -6,16 +6,19 @@ import type * as Y from 'yjs'
 
 import {
   deriveRoomStatus,
+  framePace,
   openCollabRoom,
   type CollabAction,
   type JoinCollabRoom,
+  type OverlayRoom,
+  type OverlayRoomOptions,
   type PeerRole,
   type RoomImageStore,
   type RoomSavedCopy,
   type RoomSaves,
   type RoomStatus
-} from '@open-pencil/collab'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/collab'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import { shareAgentPreviews } from '@/app/collab/agent-preview'
 import { buildRemotePeers } from '@/app/collab/awareness'
@@ -37,7 +40,11 @@ import { bindRoomRole } from '@/app/forevector/teammates/room-role'
 import { setOwnerColor, setPeers } from '@/app/presence/registry'
 import { ROOM_STATUS_TICK_MS, ROOM_UNREACHABLE_MS } from '@/constants'
 
-/** Forevector: the least time between two cursor updates a tab sends its room. */
+// Peers' live updates take a few milliseconds of each frame, after its input; one
+// pace for every room of the tab, so together they keep to that share.
+const ROOM_PACE = framePace()
+
+/** The least time between two cursor updates a tab sends its room. */
 const CURSOR_PUBLISH_MS = 50
 
 /** How a tab came to be in a room: by sharing its own document, or by joining someone's. */
@@ -59,14 +66,14 @@ export interface RoomSession {
   /** Who this tab is in the room. */
   readonly identity: RoomIdentity
   /**
-   * Forevector: the room's shared document, for records the room's members share beside the
+   * The room's shared document, for records the room's members share beside the
    * design, as the branches of the room's document (`forevector/versions/app/room-branches.ts`).
    */
   readonly ydoc: Y.Doc
   /** Whether the person may leave; a stored document's room stays open while its tab does. */
   readonly leavable: boolean
   /**
-   * Forevector: this tab's role in a room whose peers check each other's passes: null until its
+   * This tab's role in a room whose peers check each other's passes: null until its
    * pass arrives, and always in a room without passes, where nobody is held to a role.
    */
   readonly role: Readonly<Ref<PeerRole | null>>
@@ -75,7 +82,7 @@ export interface RoomSession {
   updateCursor(x: number, y: number, pageId: string): void
   updateSelection(ids: string[]): void
   /**
-   * Forevector: this tab's cursor chat, or null for none; the room's presence carries it, nothing
+   * This tab's cursor chat, or null for none; the room's presence carries it, nothing
    * else (`forevector/presence/chat`).
    */
   updateChat(message: CursorChatWire | null): void
@@ -83,6 +90,8 @@ export interface RoomSession {
   shareDocument(): void
   /** Whether the room holds a document yet, from any peer. */
   roomHasDocument(): boolean
+  /** The room's edits over its base, when the room is on protocol 2. */
+  readonly overlay: OverlayRoom | null
   /** Follow peers answering this tab's state with theirs; returns the unsubscribe. */
   onSynced(handler: (peerId: string) => void): () => void
   /** Follow peers leaving the room, the relay included; returns the unsubscribe. */
@@ -132,15 +141,20 @@ export interface RoomSessionOptions {
   /** Whether the document's server keeps its comments, as Cloud does, so the room leaves them out. */
   commentsOnServer?: boolean
   /**
-   * Forevector: the passes peers show each other in a room with no server between them, whose
+   * The passes peers show each other in a room with no server between them, whose
    * writes each peer takes only as far as the writer's role allows (`forevector/roles/`).
    */
   access?: RoomRoleAccess
   /**
-   * Forevector: the most this tab does in the room, as a prototype link's viewer only views; held
+   * The most this tab does in the room, as a prototype link's viewer only views; held
    * from the start, before any pass arrives, and in a room without passes.
    */
   role?: PeerRole
+  /**
+   * The room is on protocol 2, holding only the edits over the stored file the tab
+   * opened (`forevector/rooms/overlay.ts`).
+   */
+  overlay?: OverlayRoomOptions
 }
 
 function openIndexedDBCopy(roomId: string, ydoc: Y.Doc): RoomSavedCopy {
@@ -168,7 +182,8 @@ export function openRoomSession({
   images,
   commentsOnServer = false,
   access,
-  role: limit
+  role: limit,
+  overlay
 }: RoomSessionOptions): RoomSession {
   const room = openCollabRoom({
     roomId,
@@ -178,7 +193,9 @@ export function openRoomSession({
     holdsDocument,
     images: images ? { store: images, owner: store } : undefined,
     commentsOnServer,
-    access
+    access,
+    overlay,
+    pace: ROOM_PACE
   })
   const { awareness, connection } = room
 
@@ -210,7 +227,7 @@ export function openRoomSession({
     savedCopyLoaded.value = room.savedCopyLoaded()
   })
 
-  // Forevector: this tab's colour in the room: its own, unless someone who came in first wears it
+  // This tab's colour in the room: its own, unless someone who came in first wears it
   // (`forevector/presence/colors.ts`). The room's identity reads it, so everything shows the same.
   const joinedAt = Date.now()
   const roomColor = shallowRef(identity.color)
@@ -222,7 +239,7 @@ export function openRoomSession({
   }
 
   function updatePeers() {
-    // Forevector: a viewer may read cursor chat but not send it, so theirs is dropped.
+    // A viewer may read cursor chat but not send it, so theirs is dropped.
     const next = buildRemotePeers(awareness.getStates(), awareness.clientID).map((peer) =>
       peer.chat && !showsChatFrom(connection.roleOf(connection.peerForClient(peer.clientId) ?? ''))
         ? { ...peer, chat: undefined }
@@ -268,12 +285,12 @@ export function openRoomSession({
   }, tickMs)
 
   const stopNameWatch = watch(identity.name, broadcastIdentity)
-  // Forevector: the tab offers what its role allows once its pass says what that is.
+  // The tab offers what its role allows once its pass says what that is.
   const role = computed(() => access?.role.value ?? limit ?? null)
   const stopRoleWatch = watch(role, (next) => applyRoomRole(store, next), { immediate: true })
-  // Forevector: agents act with the tab's role too (`forevector/teammates/role.ts`).
+  // Agents act with the tab's role too (`forevector/teammates/role.ts`).
   const unbindRole = bindRoomRole(store, role)
-  // Forevector: who edits which frame, for the Activity tab and the frames' editing labels.
+  // Who edits which frame, for the Activity tab and the frames' editing labels.
   const stopEditTrail = trackRoomEdits({
     store,
     ydoc: room.ydoc,
@@ -287,15 +304,15 @@ export function openRoomSession({
     const cursor = awareness.getLocalState()?.cursor as CursorState | undefined
     if (cursor) awareness.setLocalStateField('cursor', { ...cursor, zoom: viewport.zoom })
   })
-  // Forevector: our agents carry our name too, so the room sees whose they are.
+  // Our agents carry our name too, so the room sees whose they are.
   const stopAgentSync = publishLocalAgents(store, () => awareness, roomColor.value, identity.name)
-  // Forevector: at most 20 cursor updates a second, the first and the last always sent. Each goes
+  // At most 20 cursor updates a second, the first and the last always sent. Each goes
   // to every peer, some through TURN, and receivers already glide between positions.
   const publishCursor = throttle((x: number, y: number, pageId: string) => {
     awareness.setLocalStateField('cursor', { x, y, pageId, zoom: store.state.zoom })
   }, CURSOR_PUBLISH_MS)
   const stopAgentPreviews = shareAgentPreviews(store, connection)
-  // Forevector: agent sessions people share with the room (`forevector/teammates/room-agent`).
+  // Agent sessions people share with the room (`forevector/teammates/room-agent`).
   const stopRoomAgent = connectRoomAgent(store, connection, awareness, () => identity.name.value)
   const voice = attachRoomVoice({ awareness, peers, connection })
   let disposed = false
@@ -324,6 +341,7 @@ export function openRoomSession({
     },
     shareDocument: () => room.shareDocument(),
     roomHasDocument: () => room.roomHasDocument(),
+    overlay: room.overlay,
     onSynced: (handler) => connection.onSynced(handler),
     onPeerLeave: (handler) => connection.onPeerLeave(handler),
     onVersionsChanged: (handler) => connection.onVersionsChanged(handler),

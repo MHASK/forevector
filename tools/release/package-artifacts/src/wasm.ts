@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url'
 import binaryen from 'binaryen'
 import * as v from 'valibot'
 
+import { remapPathFlags, withRustflags } from './remap'
 import { resolveWorkspaceRoot } from './workspace/root'
 
 const TARGET = 'wasm32-unknown-unknown'
@@ -34,6 +35,11 @@ export interface WasmModule {
    * `packages/fig` for `packages/scene-graph`: their sources make the module stale too.
    */
   dependencies?: readonly string[]
+  /**
+   * Folders in `vendor/` whose crates this crate depends on by path, such as `vendor/blitz`:
+   * their Rust sources and manifests make the module stale too.
+   */
+  vendored?: readonly string[]
 }
 
 /**
@@ -54,7 +60,7 @@ const binaryenPackageSchema = v.object({ version: v.string() })
 
 /**
  * How modules are optimized, for the sources hash: the Binaryen release and this file, which
- * holds every setting `optimized` applies.
+ * holds every setting `optimized` applies, and `remap.ts`, which names their paths.
  */
 async function optimizer(): Promise<string> {
   const manifest = join(dirname(fileURLToPath(import.meta.resolve('binaryen'))), 'package.json')
@@ -65,6 +71,7 @@ async function optimizer(): Promise<string> {
   if (!parsed.success) throw new Error('binaryen has no version')
   const settings = new Bun.CryptoHasher('sha256')
     .update(await readFile(fileURLToPath(import.meta.url)))
+    .update(await readFile(fileURLToPath(new URL('remap.ts', import.meta.url))))
     .digest('hex')
   return `binaryen ${parsed.output.version} ${settings}`
 }
@@ -142,8 +149,12 @@ function optimized(module: Uint8Array, exports: readonly string[] | undefined): 
   }
 }
 
-async function cargo(cwd: string, args: string[]): Promise<string> {
-  const child = Bun.spawn(['cargo', ...args], { cwd, stdout: 'pipe', stderr: 'inherit' })
+async function cargo(
+  cwd: string,
+  args: string[],
+  env: Record<string, string | undefined> = process.env
+): Promise<string> {
+  const child = Bun.spawn(['cargo', ...args], { cwd, env, stdout: 'pipe', stderr: 'inherit' })
   const [stdout, code] = await Promise.all([new Response(child.stdout).text(), child.exited])
   if (code !== 0) throw new Error(`cargo ${args.join(' ')} exited with ${code}`)
   return stdout
@@ -164,7 +175,8 @@ async function sourcesHash(
   root: string,
   packageDirs: readonly string[],
   features: readonly string[],
-  exports: readonly string[] | undefined
+  exports: readonly string[] | undefined,
+  vendored: readonly string[] = []
 ): Promise<string> {
   const files = [
     join(root, 'Cargo.toml'),
@@ -175,7 +187,12 @@ async function sourcesHash(
       ...[...new Bun.Glob('crate/src/**/*.rs').scanSync({ cwd: packageDir })].map((file) =>
         join(packageDir, file)
       )
-    ])
+    ]),
+    ...vendored.flatMap((folder) =>
+      [...new Bun.Glob('**/{Cargo.toml,*.rs}').scanSync({ cwd: join(root, folder) })].map((file) =>
+        join(root, folder, file)
+      )
+    )
   ]
   // Paths with forward slashes, so a module built on Windows matches its stamp elsewhere.
   const sources = files
@@ -208,7 +225,15 @@ async function builtHash(output: string, stamp: string): Promise<string | null> 
  * an error instead.
  */
 export async function buildWasmModule(
-  { packageDir, library, output: name, features = [], exports, dependencies = [] }: WasmModule,
+  {
+    packageDir,
+    library,
+    output: name,
+    features = [],
+    exports,
+    dependencies = [],
+    vendored = []
+  }: WasmModule,
   { check = false } = {}
 ): Promise<void> {
   const output = join(packageDir, 'wasm', name)
@@ -216,7 +241,7 @@ export async function buildWasmModule(
   // The Cargo workspace shares the Bun workspace's root, with `Cargo.toml` and `Cargo.lock`.
   const root = await resolveWorkspaceRoot(packageDir)
   const packageDirs = [packageDir, ...dependencies.map((dependency) => join(root, dependency))]
-  const hash = await sourcesHash(root, packageDirs, features, exports)
+  const hash = await sourcesHash(root, packageDirs, features, exports, vendored)
   if ((await builtHash(output, stamp)) === hash) {
     process.stdout.write(`${name} is up to date\n`)
     return
@@ -230,26 +255,32 @@ export async function buildWasmModule(
         'install rustup, or build it where Rust is and bring wasm/ along'
     )
   }
+  const target = await targetDirectory(packageDir)
+  // The module names its sources without this machine's folders (`remap.ts`).
+  const env = { ...process.env, ...withRustflags(remapPathFlags({ root, targetDir: target })) }
   // The crate builds as a WebAssembly module only here, so a crate depending on it gets its
   // library alone rather than a shared library of it besides. The rlib stays beside the module:
   // without it rustc takes about thirteen times as long to link the module.
-  await cargo(packageDir, [
-    'rustc',
-    '--lib',
-    '--crate-type',
-    'cdylib',
-    '--crate-type',
-    'rlib',
-    '--profile',
-    'wasm',
-    '--target',
-    TARGET,
-    '--manifest-path',
-    'crate/Cargo.toml',
-    ...(features.length > 0 ? ['--features', features.join(',')] : [])
-  ])
+  await cargo(
+    packageDir,
+    [
+      'rustc',
+      '--lib',
+      '--crate-type',
+      'cdylib',
+      '--crate-type',
+      'rlib',
+      '--profile',
+      'wasm',
+      '--target',
+      TARGET,
+      '--manifest-path',
+      'crate/Cargo.toml',
+      ...(features.length > 0 ? ['--features', features.join(',')] : [])
+    ],
+    env
+  )
   await mkdir(join(packageDir, 'wasm'), { recursive: true })
-  const target = await targetDirectory(packageDir)
   const built = await readFile(join(target, TARGET, 'wasm', `${library}.wasm`))
   await writeFile(output, optimized(new Uint8Array(built), exports))
   await writeFile(stamp, `${hash}\n`)

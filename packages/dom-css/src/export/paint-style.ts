@@ -1,6 +1,6 @@
-import type { ColorProfile, Fill, SceneNode } from '@open-pencil/scene-graph'
-import { CSS_BLEND_MODE } from '@open-pencil/scene-graph/css'
-import { shaderOfPaint } from '@open-pencil/scene-graph/shaders'
+import type { ColorProfile, Fill, SceneNode } from '@onnich/scene-graph'
+import { CSS_BLEND_MODE } from '@onnich/scene-graph/css'
+import { shaderOfPaint } from '@onnich/scene-graph/shaders'
 
 import type { DesignStyleDeclaration } from '../types'
 import {

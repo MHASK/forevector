@@ -1,10 +1,10 @@
 /*
- * Forevector: the editor's structure as Figma UI3 measures it (see /tokens/figma-ui3.tokens.json at
+ * The editor's structure as Figma UI3 measures it (see /tokens/figma-ui3.tokens.json at
  * the Forevector root): which of the properties panel's controls show when. Its colours, type and
  * elevations now come from Aura, in theme/aura.css, which this file leaves to.
  */
 :root {
-  --fv-dino: #ef4b32; /* the dino's red: the one point in a hairline drawing */
+  --fv-point: var(--color-accent); /* the one point in a hairline drawing, in the accent */
 }
 
 /* The canvas chat's status line: its verb shimmers while the agent works (agent/AgentStatus.vue). */
@@ -35,7 +35,7 @@
 
 /*
  * Figma UI3 draws the right panel's icons white, secondary only for what is off or empty
- * (research/figma-design-panel.md at the Forevector root); upstream's icon buttons are secondary.
+ * (research/figma-design-panel.md at the Forevector root); the default icon buttons are secondary.
  */
 [data-test-id='properties-panel'] [data-slot='icon-button'],
 [data-test-id='properties-panel'] [data-slot='menu-button'] {

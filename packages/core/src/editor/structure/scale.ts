@@ -1,13 +1,13 @@
 import { isEqual, pick } from 'es-toolkit'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { SceneNode } from '@onnich/scene-graph'
+import type { Vector } from '@onnich/scene-graph/primitives'
 import {
   MIN_RESCALE,
   scaledSnapshotChanges,
   scaleRoots,
   snapshotScale
-} from '@open-pencil/scene-graph/scaling'
+} from '@onnich/scene-graph/scaling'
 
 import type { EditorContext } from '#core/editor/types'
 import { isFixedSizeText, measuredFixedTextReach } from '#core/layout/text-auto-resize'

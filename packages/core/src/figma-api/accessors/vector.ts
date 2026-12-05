@@ -7,9 +7,9 @@ import type {
   VectorSegment,
   VectorVertex,
   WindingRule
-} from '@open-pencil/scene-graph'
-import { computeAccurateBounds } from '@open-pencil/scene-graph/geometry'
-import { parsePluginVectorPath } from '@open-pencil/scene-graph/parse-path'
+} from '@onnich/scene-graph'
+import { computeAccurateBounds } from '@onnich/scene-graph/geometry'
+import { parsePluginVectorPath } from '@onnich/scene-graph/parse-path'
 import {
   mergeVectorNetworks,
   normalizeVectorNetwork,
@@ -17,8 +17,8 @@ import {
   transformVectorNetwork,
   validateVectorNetwork,
   vectorNetworkPaths
-} from '@open-pencil/scene-graph/vector-network'
-import { toError } from '@open-pencil/std/errors'
+} from '@onnich/scene-graph/vector-network'
+import { toError } from '@onnich/std/errors'
 
 import {
   prepareFollowedFieldEdit,

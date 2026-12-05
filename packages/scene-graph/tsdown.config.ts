@@ -1,6 +1,6 @@
 import { defineConfig } from 'tsdown'
 
-import { libraryConfig } from '@open-pencil/package-artifacts-tools/tsdown'
+import { libraryConfig } from '@onnich/package-artifacts-tools/tsdown'
 
 export default defineConfig(
   libraryConfig({
@@ -43,6 +43,7 @@ export default defineConfig(
       matrix: './src/matrix.ts',
       'mesh/index': './src/mesh/index.ts',
       'mutation-impact': './src/mutation-impact.ts',
+      'node-versions': './src/node-versions.ts',
       'node-defaults': './src/node-defaults.ts',
       'order-keys': './src/order-keys.ts',
       'slides/index': './src/slides/index.ts',

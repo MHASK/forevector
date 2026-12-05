@@ -82,8 +82,8 @@ jobs:
         working-directory: packages/scene-graph
         run: bun run check:rust
 
-      - name: Build the open-pencil crate
-        run: cargo clippy -p open-pencil --all-targets
+      - name: Build the onnich crate
+        run: cargo clippy -p onnich --all-targets
 
       - name: Build the HTML engine's WebAssembly module
         working-directory: packages/html-engine
@@ -102,7 +102,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     container:
-      image: ghcr.io/open-pencil/native-contracts-ci@sha256:64e6b1b50a988c1cefe2b69ac9d58076fd743b18391fa2dbd1d153eba2be9521
+      # Onnich's copy of the image; pin the digest image-native-contracts.yml publishes.
+      image: ghcr.io/mhask/native-contracts-ci@sha256:64e6b1b50a988c1cefe2b69ac9d58076fd743b18391fa2dbd1d153eba2be9521
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}

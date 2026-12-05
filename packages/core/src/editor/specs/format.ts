@@ -1,6 +1,6 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { faceLoadKey } from '@open-pencil/scene-graph/font-style'
-import { SPEC_CODE_FONT_FAMILY } from '@open-pencil/scene-graph/generated'
+import type { SceneNode } from '@onnich/scene-graph'
+import { faceLoadKey } from '@onnich/scene-graph/font-style'
+import { SPEC_CODE_FONT_FAMILY } from '@onnich/scene-graph/generated'
 
 import type { EditorContext } from '#core/editor/types'
 import { specBlockOf } from '#core/specs'

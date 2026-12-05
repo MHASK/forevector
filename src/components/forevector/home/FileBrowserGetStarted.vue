@@ -5,8 +5,8 @@ import { useRouter } from 'vue-router'
 import IconFrame from '~icons/lucide/frame'
 import IconPenTool from '~icons/lucide/pen-tool'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { OFFERED_TEMPLATES, openTemplate, type StarterTemplate } from '@/app/forevector/templates'
 import IconButton from '@/components/ui/button/IconButton.vue'
@@ -14,7 +14,7 @@ import IconButton from '@/components/ui/button/IconButton.vue'
 import { fileBrowser } from './ui'
 
 /**
- * Forevector: a strip above Recents' tabs where Figma recommends files from its community: the
+ * A strip above Recents' tabs where Figma recommends files from its community: the
  * tour, and the sample canvas while canvases are offered, until it is dismissed, which is
  * remembered.
  */

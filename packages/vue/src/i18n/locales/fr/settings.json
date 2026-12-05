@@ -74,7 +74,7 @@
   "animationsSystem": "Suivre le système",
   "animationsOff": "Désactivées",
   "windowFrame": "Barre de titre",
-  "windowFrameDescription": "Compacte place les onglets dans la barre de titre, avec les boutons de fenêtre de Tomadora.",
+  "windowFrameDescription": "Compacte place les onglets dans la barre de titre, avec les boutons de fenêtre d’Onnich.",
   "windowFrameCompact": "Compacte",
   "windowFrameSystem": "Système",
   "accentColor": "Couleur d’accentuation",
@@ -133,5 +133,11 @@
   "nudgeAmount": "Pas de déplacement",
   "nudgeAmountDescription": "La distance dont les touches fléchées déplacent une sélection.",
   "smallNudge": "Petit déplacement",
-  "bigNudge": "Grand déplacement"
+  "bigNudge": "Grand déplacement",
+  "renderer": "Moteur de rendu",
+  "rendererDescription": "Comment le canevas est dessiné sur cet appareil. Le GPU est plus rapide sur les gros fichiers.",
+  "rendererAuto": "Automatique",
+  "rendererGpu": "GPU (bêta)",
+  "rendererClassic": "Classique",
+  "rendererGpuUnavailable": "Le GPU nécessite WebGPU ou WebGL 2, absents de cet appareil : le canevas utilise donc Classique."
 }

@@ -126,7 +126,7 @@ export function createDocumentUploads(
       .where('id', '=', upload.documentId)
       .forUpdate()
       .executeTakeFirstOrThrow()
-    // Forevector: a canvas holds canvas bundles and every other kind `.fig` files, so a save
+    // A canvas holds canvas bundles and every other kind `.fig` files, so a save
     // never turns one into the other.
     if (kind && storesFigFiles(kind) !== storesFigFiles(document.kind)) {
       throw new DocumentKindMismatchError()

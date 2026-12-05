@@ -1,7 +1,7 @@
 {
-  "displayName": "Tomadora",
-  "description": "Abre y edita archivos de diseño de Tomadora (.fig, .jam, .deck) en tu editor, con la app de Tomadora que ejecutas.",
-  "customEditor.displayName": "Tomadora",
-  "configuration.title": "Tomadora",
-  "configuration.appUrl": "Dirección de la app web de Tomadora que abre tus archivos de diseño, como `http://localhost:1440` para una que se ejecuta en este equipo. Usa https para una app en cualquier otro equipo. Los archivos solo se abren cuando esto está configurado."
+  "displayName": "Onnich",
+  "description": "Abre y edita archivos de diseño de Onnich (.fig, .jam, .deck) en tu editor, con la app de Onnich que ejecutas.",
+  "customEditor.displayName": "Onnich",
+  "configuration.title": "Onnich",
+  "configuration.appUrl": "Dirección de la app web de Onnich que abre tus archivos de diseño, como `http://localhost:1440` para una que se ejecuta en este equipo. Usa https para una app en cualquier otro equipo. Los archivos solo se abren cuando esto está configurado."
 }

@@ -5,7 +5,7 @@
  */
 import { tv } from 'tailwind-variants'
 
-import type { SharedStyleKind } from '@open-pencil/scene-graph'
+import type { SharedStyleKind } from '@onnich/scene-graph'
 
 import { styleSwatch } from '@/theme/forevector/styles'
 

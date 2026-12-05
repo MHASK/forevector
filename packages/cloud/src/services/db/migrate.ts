@@ -32,7 +32,7 @@ export async function migrateServicesDatabase(database: Kysely<ServicesDatabase>
       provider: new ServicesMigrationProvider(),
       ...SERVICES_MIGRATION_TABLES
     }),
-    // Forevector: the product's name.
-    'Tomadora services database migration failed'
+    // The product's name.
+    'Onnich services database migration failed'
   )
 }

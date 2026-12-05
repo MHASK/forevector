@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { useEditorCommands } from '@open-pencil/vue/editor/commands'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
-import { PositionControlsRoot } from '@open-pencil/vue/primitives/PositionControls'
+import { useEditorCommands } from '@onnich/vue/editor/commands'
+import { useMessages } from '@onnich/vue/i18n'
+import { useSceneComputed } from '@onnich/vue/internal/scene-computed'
+import { PositionControlsRoot } from '@onnich/vue/primitives/PositionControls'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { useLayoutRows } from '@/app/forevector/design/use-layout-rows'
@@ -35,7 +35,7 @@ function handleAlign(
 </script>
 
 <template>
-  <!-- Forevector: the Layout head's buttons. The six alignments and More actions, while the
+  <!-- The Layout head's buttons. The six alignments and More actions, while the
   selection can move (an in-flow layer of an auto layout cannot: its Position row holds In flow |
   Absolute and its own alignment instead), then Resize to fit for a frame or group with layers (the
   measured head's fit icon) while More actions is not shown, so the row stays inside the head. -->

@@ -1,10 +1,10 @@
 import type { Page } from '@playwright/test'
 
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 export function statusLabelCenter(page: Page, nodeId: string): Promise<Vector> {
   return page.evaluate((id) => {
-    const label = window.openPencil
+    const label = window.onnich
       ?.getStore?.()
       ?.renderer?.statusLabels.find((entry) => entry.nodeId === id)
     if (!label) {

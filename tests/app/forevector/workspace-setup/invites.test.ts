@@ -12,9 +12,7 @@ import {
 describe('emailsIn', () => {
   test('reads a pasted list however it is separated, with or without names', () => {
     expect(
-      emailsIn(
-        'Grace <grace@acme.com>, someone@gmail.com;\nAda@Acme.com grace@acme.com'
-      )
+      emailsIn('Grace <grace@acme.com>, someone@gmail.com;\nAda@Acme.com grace@acme.com')
     ).toEqual(['grace@acme.com', 'someone@gmail.com', 'ada@acme.com'])
   })
 

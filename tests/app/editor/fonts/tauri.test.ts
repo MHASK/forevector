@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, test, vi } from 'bun:test'
 import { readFile } from 'node:fs/promises'
 
-import { fontManager } from '@open-pencil/core/text'
-import { FONT_FIXTURES } from '@open-pencil/test-support/fonts/files'
+import { fontManager } from '@onnich/core/text'
+import { FONT_FIXTURES } from '@onnich/test-support/fonts/files'
 
 import { clearTauriMocks, mockTauriIPC } from '#tests/helpers/tauri/mocks'
 

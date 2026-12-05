@@ -1,9 +1,9 @@
 import { expect, setDefaultTimeout, test } from 'bun:test'
 
-import { parseFigBuffer, materializeDocument } from '@open-pencil/fig'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { heavy } from '@open-pencil/test-support/heavy'
-import { readFixtureArrayBuffer } from '@open-pencil/test-support/paths'
+import { parseFigBuffer, materializeDocument } from '@onnich/fig'
+import { expectDefined } from '@onnich/test-support/assert'
+import { heavy } from '@onnich/test-support/heavy'
+import { readFixtureArrayBuffer } from '@onnich/test-support/paths'
 function importFixture(name: string) {
   const { nodeChanges, blobs, images } = parseFigBuffer(readFixtureArrayBuffer(name))
   // Library default is strict; skip the stale override records Figma keeps, as the app does.

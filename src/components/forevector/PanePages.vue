@@ -17,7 +17,7 @@ import {
 } from 'reka-ui'
 import { computed, nextTick, shallowRef, useTemplateRef } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { fvMessages } from '@/app/forevector/messages'
 import IconButton from '@/components/ui/button/IconButton.vue'
@@ -307,7 +307,7 @@ function rowClass(id: string) {
               @click="openPage(page.id)"
               @dblclick="startRename(page.id)"
             >
-              <!-- Forevector: the measured page row: a page glyph, the name, a check on the current page. -->
+              <!-- The measured page row: a page glyph, the name, a check on the current page. -->
               <icon-lucide-file :class="sidebar.itemIcon" aria-hidden="true" />
               <span class="truncate">{{ page.title }}</span>
               <icon-lucide-check

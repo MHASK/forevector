@@ -27,7 +27,7 @@ describe('createPostHogErrorReporter', () => {
     const report = createPostHogErrorReporter<'search'>({
       key: 'phc_test',
       host: 'https://eu.i.posthog.com',
-      properties: { service: 'openpencil-services', service_deployment: 'staging' },
+      properties: { service: 'onnich-services', service_deployment: 'staging' },
       sourceProperty: 'service_source',
       logName: 'Services',
       fetch: posthog.fetch
@@ -44,7 +44,7 @@ describe('createPostHogErrorReporter', () => {
           event: '$exception',
           properties: {
             $process_person_profile: false,
-            service: 'openpencil-services',
+            service: 'onnich-services',
             service_deployment: 'staging',
             service_source: 'search',
             http_method: 'POST',

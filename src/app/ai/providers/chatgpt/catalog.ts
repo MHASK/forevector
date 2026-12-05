@@ -1,9 +1,9 @@
 import { sortBy } from 'es-toolkit/array'
 import * as v from 'valibot'
 
-import { REASONING_EFFORTS } from '@open-pencil/core/constants'
-import type { ModelOption, ReasoningEffort } from '@open-pencil/core/constants'
-import { DAY_MS, DEADLINE_MS } from '@open-pencil/std/timing'
+import { REASONING_EFFORTS } from '@onnich/core/constants'
+import type { ModelOption, ReasoningEffort } from '@onnich/core/constants'
+import { DAY_MS, DEADLINE_MS } from '@onnich/std/timing'
 
 import { modelOptionsSchema } from '@/app/ai/models/catalog/schema'
 import { readCacheJSON, writeCacheJSON } from '@/app/cache'

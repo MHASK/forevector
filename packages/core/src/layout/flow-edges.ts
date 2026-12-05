@@ -1,6 +1,6 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import type { AlignContent, Edges, LayoutNode } from '@open-pencil/taffy'
+import type { SceneNode } from '@onnich/scene-graph'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import type { AlignContent, Edges, LayoutNode } from '@onnich/taffy'
 
 import { counterAxisGap, primaryAxisGap, siblingOverlap } from './item-spacing'
 import { createLayoutNode, layoutPadding, mapAlign, mapJustify } from './node'

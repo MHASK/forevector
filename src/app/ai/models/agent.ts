@@ -1,4 +1,4 @@
-import { providerKind, type AIProviderID } from '@open-pencil/core/constants'
+import { providerKind, type AIProviderID } from '@onnich/core/constants'
 
 import type { AIModelCapability } from './types'
 

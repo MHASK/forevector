@@ -2,7 +2,7 @@
 //! from its consumption maps and paints (`extractBoundVariables` in
 //! `packages/fig/src/node-change/`).
 
-use open_pencil_fig::model::{
+use onnich_fig::model::{
     Effect, ExpressionFunction, NodeChange, VariableData, VariableDataMapEntry, VariableField,
     VariableResolvedDataType,
 };
@@ -98,7 +98,7 @@ struct Linear {
 }
 
 impl Linear {
-    fn alias(alias: &open_pencil_fig::model::VariableID) -> Self {
+    fn alias(alias: &onnich_fig::model::VariableID) -> Self {
         Self {
             multiplier: 1.0,
             reference: Some(alias.guid.as_ref().map(id_of)),

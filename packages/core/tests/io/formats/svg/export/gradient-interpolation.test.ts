@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { Fill, GradientInterpolation, SceneGraph } from '@open-pencil/scene-graph'
-import { densifyGradientStops } from '@open-pencil/scene-graph/paints'
+import type { Fill, GradientInterpolation, SceneGraph } from '@onnich/scene-graph'
+import { densifyGradientStops } from '@onnich/scene-graph/paints'
 
 import { svgOf } from './helpers'
 

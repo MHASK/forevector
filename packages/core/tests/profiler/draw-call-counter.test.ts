@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'bun:test'
 
-import { DrawCallCounter } from '@open-pencil/core/profiler'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { DrawCallCounter } from '@onnich/core/profiler'
+import { asDouble } from '@onnich/test-support/doubles'
 describe('DrawCallCounter', () => {
   it('handles null GL context', () => {
     const counter = new DrawCallCounter(null)

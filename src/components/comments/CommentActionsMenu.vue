@@ -8,9 +8,9 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { CommentThread } from '@open-pencil/scene-graph'
-import { reviewState } from '@open-pencil/scene-graph/comments'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { CommentThread } from '@onnich/scene-graph'
+import { reviewState } from '@onnich/scene-graph/comments'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useComments } from '@/app/comments/use'
 import { useEditorStore } from '@/app/editor/active-store'
@@ -24,7 +24,7 @@ import panelTheme from '@/theme/forevector/comments/panel'
 
 /**
  * One list of comment actions for both the right-click menu and the "More actions" button.
- * Forevector: the "More actions" button of a row and of a card shows Paper's thread menu, Mark as
+ * The "More actions" button of a row and of a card shows Paper's thread menu, Mark as
  * unread, Copy link and Delete comment, in plain rows; a review adds Ask again and Close review
  * for the person who asked (spec §5). Right-clicking a pin or a row also offers Resolve, which
  * no button stands beside there.
@@ -54,7 +54,7 @@ const Separator = computed(() =>
   kind === 'context' ? ContextMenuSeparator : DropdownMenuSeparator
 )
 
-// Forevector: a review is closed or reopened only by the person who asked for it.
+// A review is closed or reopened only by the person who asked for it.
 const asker = computed(() => !!thread.review && isMine(store, thread.review.requester))
 const canResolve = computed(() => comments.canComment.value && (!thread.review || asker.value))
 const canAskAgain = computed(() => {
@@ -90,7 +90,7 @@ function closeReview() {
   >
     {{ thread.resolved ? text.markUnresolved : text.markResolved }}
   </component>
-  <!-- Forevector: hands the thread to this device's agent (`forevector/comments/fix.ts`). -->
+  <!-- Hands the thread to this device's agent (`forevector/comments/fix.ts`). -->
   <component
     :is="Item"
     v-if="commentFix.canFix(thread)"

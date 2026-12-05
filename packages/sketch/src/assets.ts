@@ -1,8 +1,8 @@
 import { isEqual } from 'es-toolkit'
 
-import type { Effect, Fill, SceneGraph, SceneNode, SharedStyleType } from '@open-pencil/scene-graph'
-import { createDefaultSourceMetadata } from '@open-pencil/scene-graph/node-defaults'
-import { internalCanvas } from '@open-pencil/scene-graph/shared-styles'
+import type { Effect, Fill, SceneGraph, SceneNode, SharedStyleType } from '@onnich/scene-graph'
+import { createDefaultSourceMetadata } from '@onnich/scene-graph/node-defaults'
+import { internalCanvas } from '@onnich/scene-graph/shared-styles'
 
 import type { SketchArchive } from './archive'
 import type { SketchImages } from './images'

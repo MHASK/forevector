@@ -1,5 +1,5 @@
 //! Everything that asks the app to open something: file associations, launch arguments, and
-//! `tomadora://` (or older `forevector://` and `openpencil://`) links, queued until the frontend
+//! `onnich://` (or older `tomadora://` and `forevector://`) links, queued until the frontend
 //! takes them.
 
 pub mod args;
@@ -19,7 +19,7 @@ pub struct PendingOpenFile {
     path: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     node: Option<String>,
-    /// Which producer queued this entry: a `openpencil://` link (true) or a file
+    /// Which producer queued this entry: an `onnich://` link (true) or a file
     /// association / argv path (false). The frontend cannot tell them apart from
     /// the path alone — a canonicalized Windows path is verbatim (`\\?\C:\…`).
     #[serde(rename = "deepLink")]
@@ -29,11 +29,11 @@ pub struct PendingOpenFile {
 #[derive(Default)]
 pub struct PendingOpen(Mutex<Vec<PendingOpenFile>>);
 
-/// Rooms from `openpencil://join` links, waiting for the frontend to open them.
+/// Rooms from `onnich://join` links, waiting for the frontend to open them.
 #[derive(Default)]
 pub struct PendingRooms(Mutex<Vec<String>>);
 
-/// Cloud invitations and shared links from `openpencil://cloud` links, waiting for the frontend.
+/// Cloud invitations and shared links from `onnich://cloud` links, waiting for the frontend.
 #[derive(Default)]
 pub struct PendingCloudLinks(Mutex<Vec<links::CloudLink>>);
 
@@ -115,7 +115,7 @@ pub fn queue_deep_links<R: tauri::Runtime>(app: &tauri::AppHandle<R>, urls: &[ur
     let mut files = Vec::new();
     let mut rooms = Vec::new();
     let mut cloud_links = Vec::new();
-    // Forevector: its own scheme and the old ones (`links::SCHEMES`).
+    // Its own scheme and the old ones (`links::SCHEMES`).
     for url in urls.iter().filter(|url| links::is_app_scheme(url.scheme())) {
         match links::parse_deep_link(url) {
             Ok(links::DeepLink::Open(open)) => files.push(PendingOpenFile {

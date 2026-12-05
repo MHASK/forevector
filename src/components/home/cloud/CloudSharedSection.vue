@@ -3,15 +3,15 @@ import { useAsyncState, useLocalStorage } from '@vueuse/core'
 import { computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
 
-import type { SharedDocument } from '@open-pencil/cloud/contract'
-import { useMessages, useLocale } from '@open-pencil/vue/i18n'
+import type { SharedDocument } from '@onnich/cloud/contract'
+import { useMessages, useLocale } from '@onnich/vue/i18n'
 
-// Forevector: a shared canvas project opens in the canvas.
+// A shared canvas project opens in the canvas.
 import { cloudCanvasPath } from '@/app/cloud/canvas/link'
 import { findCloudServer } from '@/app/cloud/servers/store'
 import { cloudAPIClient, cloudConnection } from '@/app/cloud/sessions/connection'
 import { CLOUD_STORAGE_PROVIDER_ID } from '@/app/cloud/sessions/token'
-// Forevector: projects shared with the account, as Figma's Recents lists shared folders.
+// Projects shared with the account, as Figma's Recents lists shared folders.
 import { loadWorkspaceBrowser, selectHomeScope, workspaceBrowser } from '@/app/cloud/teams/browser'
 import { useDateFormat } from '@/app/i18n/date'
 import { openStorageDocumentInNewTab } from '@/app/tabs'
@@ -24,7 +24,7 @@ import type { CloudDocumentRow } from './types'
 /**
  * Documents people on the server Home shows shared with this account directly.
  *
- * Forevector: or, as `kind` says, the projects people gave the account a role in, in teams it is
+ * Or, as `kind` says, the projects people gave the account a role in, in teams it is
  * not in: Recents' Shared files and Shared projects tabs.
  */
 const {
@@ -41,7 +41,7 @@ const {
 const { locale } = useLocale()
 const t = useMessages('cloud/editor')
 const dates = useDateFormat()
-const view = useLocalStorage<'grid' | 'list'>('open-pencil:home-files-view', 'grid')
+const view = useLocalStorage<'grid' | 'list'>('onnich:home-files-view', 'grid')
 const {
   state: documents,
   isLoading,

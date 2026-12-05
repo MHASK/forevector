@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { diagnostics } from '@/app/diagnostics'
 import { diagnosticsEnvironment } from '@/app/diagnostics/environment'
@@ -79,7 +79,7 @@ async function saveDiagnostics() {
 
 <template>
   <SettingsSection intro data-test-id="settings-diagnostics-panel">
-    <!-- Forevector: the page's opening section, named as the page is, reads as its intro. -->
+    <!-- The page's opening section, named as the page is, reads as its intro. -->
     <template #title>{{ diagnosticMessages.title }}</template>
     <template #description>{{ diagnosticMessages.description }}</template>
     <SettingsGroup>

@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { FontManager, type FamilyFace, type FontLoadedSource } from '@open-pencil/core/text'
-import type { SceneNode, StyleRun } from '@open-pencil/scene-graph'
-import { createDefaultSourceMetadata } from '@open-pencil/scene-graph/node-defaults'
-import { internalCanvas } from '@open-pencil/scene-graph/shared-styles'
+import { createEditor } from '@onnich/core'
+import { FontManager, type FamilyFace, type FontLoadedSource } from '@onnich/core/text'
+import type { SceneNode, StyleRun } from '@onnich/scene-graph'
+import { createDefaultSourceMetadata } from '@onnich/scene-graph/node-defaults'
+import { internalCanvas } from '@onnich/scene-graph/shared-styles'
 
 import {
   missingFonts,

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { MIXED } from '@open-pencil/vue/controls/node-props'
-import { isStrokeCapValue, useStrokeControls } from '@open-pencil/vue/controls/stroke'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { MIXED } from '@onnich/vue/controls/node-props'
+import { isStrokeCapValue, useStrokeControls } from '@onnich/vue/controls/stroke'
+import { useMessages } from '@onnich/vue/i18n'
 
 import NumberField from '@/components/inputs/NumberField.vue'
 import Tip from '@/components/ui/overlay/Tip.vue'
@@ -61,7 +61,7 @@ function setJoin(value: string) {
         </template>
       </SegmentedControl>
     </PanelFieldGroup>
-    <!-- Forevector: the miter limit only for a miter join, the one join it shapes. -->
+    <!-- The miter limit only for a miter join, the one join it shapes. -->
     <PanelFieldGroup v-if="join === 'MITER'" :label="panels.strokeMiterLimit">
       <NumberField
         :model-value="miterLimit"

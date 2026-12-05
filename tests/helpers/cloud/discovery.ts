@@ -1,4 +1,4 @@
-import { CLOUD_PROTOCOL_VERSION, type CloudDiscovery } from '@open-pencil/cloud/contract'
+import { CLOUD_PROTOCOL_VERSION, type CloudDiscovery } from '@onnich/cloud/contract'
 
 /** A Cloud server's discovery at `origin`, with email sign-in. */
 export function cloudDiscoveryFixture(origin = 'https://cloud.example.com'): CloudDiscovery {
@@ -21,7 +21,7 @@ export function cloudDiscoveryFixture(origin = 'https://cloud.example.com'): Clo
       embedding: false,
       apps: false,
       agents: false,
-      // Forevector: servers store team files unless their deployment turns it off.
+      // Servers store team files unless their deployment turns it off.
       teamFileStorage: true
     }
   }

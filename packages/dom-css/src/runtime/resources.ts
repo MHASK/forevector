@@ -1,9 +1,9 @@
 import { compact } from 'es-toolkit'
 import { limitAsync } from 'es-toolkit/promise'
 
-import { parseCSSColor, parseCSSURLs } from '@open-pencil/scene-graph/css'
-import { appendAll } from '@open-pencil/std/arrays'
-import { DEADLINE_MS } from '@open-pencil/std/timing'
+import { parseCSSColor, parseCSSURLs } from '@onnich/scene-graph/css'
+import { appendAll } from '@onnich/std/arrays'
+import { DEADLINE_MS } from '@onnich/std/timing'
 
 import {
   parseFontFaceRules,

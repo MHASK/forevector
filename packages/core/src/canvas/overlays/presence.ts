@@ -1,5 +1,5 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { Canvas } from '@onnich/canvaskit'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import { drawPresenceCursor } from '#core/canvas/presence/draw'
 import { presenceStyle } from '#core/canvas/presence/style'
@@ -11,7 +11,7 @@ import { outlineNode } from './outline'
 function drawSelection(r: SkiaRenderer, canvas: Canvas, graph: SceneGraph, cursor: PresenceCursor) {
   if (!cursor.selection?.length && !cursor.outline?.length) return
   const { r: red, g, b } = cursor.color
-  // Forevector: in the cursor's colour, as wide and strong as its style draws it, fading with it.
+  // In the cursor's colour, as wide and strong as its style draws it, fading with it.
   const { width, alpha } = presenceStyle().selection
   const strength = alpha * (cursor.opacity ?? 1)
   r.auxStroke.setColorComponents(red, g, b, strength)
@@ -35,7 +35,7 @@ function drawSelection(r: SkiaRenderer, canvas: Canvas, graph: SceneGraph, curso
 }
 
 /**
- * Cursors of people and agents in screen space, with outlines of what they selected. Forevector:
+ * Cursors of people and agents in screen space, with outlines of what they selected.
  * every selection goes under every cursor and every chat bubble over them, each drawn in the
  * style in use (`canvas/presence/`).
  */

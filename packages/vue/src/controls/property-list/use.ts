@@ -1,8 +1,8 @@
 import { computed } from 'vue'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { listBindingsAfterEdit } from '@open-pencil/scene-graph/variables'
-import { regionFillsDiffer } from '@open-pencil/scene-graph/vector-network'
+import type { SceneNode } from '@onnich/scene-graph'
+import { listBindingsAfterEdit } from '@onnich/scene-graph/variables'
+import { regionFillsDiffer } from '@onnich/scene-graph/vector-network'
 
 import { isNodeArrayMixed } from '#vue/controls/node-props/helpers'
 import { useNodeProps } from '#vue/controls/node-props/use'
@@ -76,7 +76,7 @@ export function useEditorPropertyList<K extends PropertyListKey>(propKey: K) {
     sources?: readonly (number | null)[]
   ) {
     const changes: Partial<SceneNode> = { [propKey]: value }
-    // Forevector: filters bind no variables, so they have no bindings to move.
+    // Filters bind no variables, so they have no bindings to move.
     if (sources && propKey !== 'filters') {
       changes.boundVariables = listBindingsAfterEdit(node.boundVariables, propKey, sources)
       changes.variableBindingScales = listBindingsAfterEdit(

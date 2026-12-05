@@ -2,8 +2,8 @@ import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
 
 import { fromUint8Array } from 'js-base64'
 
-import { createDeferred } from '@open-pencil/std/async'
-import { fetchStub } from '@open-pencil/test-support/fetch'
+import { createDeferred } from '@onnich/std/async'
+import { fetchStub } from '@onnich/test-support/fetch'
 
 import { modelSettingsSnapshot, replaceAIModelSettings } from '@/app/ai/models/store'
 import type { AIModelSettings } from '@/app/ai/models/types'

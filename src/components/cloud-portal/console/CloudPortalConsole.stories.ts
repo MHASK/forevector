@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { expect, waitFor, within } from 'storybook/test'
 
-import { svgDataURL } from '@open-pencil/scene-graph/images'
+import { svgDataURL } from '@onnich/scene-graph/images'
 
 import PortalAccountSecurity from '../account/PortalAccountSecurity.vue'
 import PortalPlan from '../account/PortalPlan.vue'

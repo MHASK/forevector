@@ -3,11 +3,11 @@ import { useHead } from '@unhead/vue'
 import { usePreferredDark } from '@vueuse/core'
 import { computed, onMounted, onUnmounted, shallowRef, watchEffect } from 'vue'
 
-import { readEmbedderOrigin, serveEmbedder } from '@open-pencil/embed'
-import { provideEditor } from '@open-pencil/vue'
-import { CanvasRoot, CanvasSurface } from '@open-pencil/vue/canvas'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { PageListRoot } from '@open-pencil/vue/primitives/PageList'
+import { readEmbedderOrigin, serveEmbedder } from '@onnich/embed'
+import { provideEditor } from '@onnich/vue'
+import { CanvasRoot, CanvasSurface } from '@onnich/vue/canvas'
+import { useMessages } from '@onnich/vue/i18n'
+import { PageListRoot } from '@onnich/vue/primitives/PageList'
 
 import {
   EmbedUnavailableError,

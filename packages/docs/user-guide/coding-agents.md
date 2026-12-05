@@ -1,35 +1,29 @@
 ---
 pageClass: guide
 title: Coding Agents
-description: Use Claude Code, Codex, Cursor, or another coding agent you already have as the AI in the OpenPencil desktop app.
+description: Use Claude Code, Codex, Cursor, or another coding agent you already have as the AI in the Onnich desktop app.
 ---
 
 # Coding Agents
 
-The desktop app can use a coding agent you already have as its AI: Claude Code, Codex, [Antigravity CLI](#antigravity), Gemini CLI, [Cursor](#cursor), [Grok Build](#grok-build), or [Pi](#pi). The agent runs on your computer with your own subscription, and OpenPencil gives it the tools to work on the canvas.
+The desktop app can use a coding agent you already have as its AI: Claude Code, Codex, [Antigravity CLI](#antigravity), Gemini CLI, [Cursor](#cursor), or [Grok Build](#grok-build). The agent runs on your computer with your own subscription, and Onnich gives it the tools to work on the canvas.
 
 Coding agents need the [desktop app](/download): the browser can't start programs on your computer.
 
 ## Set Up an Agent
 
 1. Install the agent's connector, as its section below shows. Claude Code and Codex need no other program.
-2. Install OpenPencil's MCP server, which gives the agent the canvas tools:
+2. Open **Settings → Models → Run guided setup** and choose the agent under **Coding agents on this computer**.
+3. Check that the agent and Onnich's MCP server, which gives the agent the canvas tools, show as installed. The desktop app comes with the MCP server, so there's nothing to install for it. **Install adapter** installs the connector for you.
+4. If the agent isn't signed in, click **Sign in**. Guided setup shows the account the agent uses, such as its plan and email.
 
-   ```sh
-   npm install -g @open-pencil/mcp
-   ```
-
-3. Open **Settings → Models → Run guided setup** and choose the agent under **Coding agents on this computer**.
-4. Check that the agent and the MCP server show as installed. **Install adapter** installs the connector for you.
-5. If the agent isn't signed in, click **Sign in**. Guided setup shows the account the agent uses, such as its plan and email.
-
-**OpenPencil tools** shows whether the agent can reach the canvas tools. **Check again** looks again after you install something or sign in.
+**Onnich tools** shows whether the agent can reach the canvas tools. **Check again** looks again after you install something or sign in.
 
 If you already use the agent in a terminal, it can set itself up: click **Copy setup prompt** on its card and paste the prompt into the agent.
 
 ## Choose the Model and Mode
 
-An agent is a model like any other in **Settings → Models**, so it can be the **Design agent**, do **Fast tasks**, write **Reviews**, or, when it reads images, be the **Vision** model. On **Fast tasks**, an agent names conversations, but the Design agent still writes summaries, and Pi does neither. You can add the same agent twice with different settings.
+An agent is a model like any other in **Settings → Models**, so it can be the **Design agent**, do **Fast tasks**, write **Reviews**, or, when it reads images, be the **Vision** model. On **Fast tasks**, an agent names conversations, but the Design agent still writes summaries. You can add the same agent twice with different settings.
 
 In an agent's settings:
 
@@ -104,23 +98,11 @@ curl -fsSL https://x.ai/cli/install.sh | bash
 
 On Windows, use the PowerShell command on that page. Run `grok login` once to sign in.
 
-## Pi
-
-Pi runs through OpenPencil's companion program, which needs Node.js 22.15 or later, or Bun. Guided setup installs it with one click, or install it yourself:
-
-```sh
-npm install -g @open-pencil/harness
-```
-
-Pi uses the providers you signed in to in Pi, so there's no key to paste. Run `pi`, sign in with `/login`, and pick a default model with `/model`. To use another model in OpenPencil, type it as `provider/model` in Pi's settings in OpenPencil. With an [AI Gateway](https://vercel.com/ai-gateway) key, Pi uses the gateway instead.
-
-Pi can't read images. After Pi or OpenPencil restarts, a conversation goes on in a new Pi session.
-
 ## Troubleshooting
 
-- **Not found after installing.** Apps started from the Dock or Start menu don't see every folder your terminal does. OpenPencil looks in the usual folders for npm, Bun, Volta, mise, and Homebrew. If yours is elsewhere, add it to your login shell's `PATH` and restart OpenPencil.
-- **Update needed.** The MCP server or Pi's companion doesn't match the app's version. Click the update button, or run the command guided setup shows, then **Check again**.
-- **The agent can't reach OpenPencil's tools** or can't edit the canvas. Check that the MCP server shows as installed in guided setup and is running in **Settings → MCP**. A server named `tomadora` in Codex's own `config.toml` doesn't get in the way: in the app's chat, Codex uses the app's own server in its place.
+- **Not found after installing.** Apps started from the Dock or Start menu don't see every folder your terminal does. Onnich looks in the usual folders for npm, Bun, Volta, mise, and Homebrew. If yours is elsewhere, add it to your login shell's `PATH` and restart Onnich.
+- **MCP server not found.** Released versions of the desktop app come with the MCP server, but a build made from source doesn't. Install the latest release, then click **Check again**. If **Settings → MCP** says the server doesn't match this version, another copy of Onnich may be running one: quit it, then restart Onnich.
+- **The agent can't reach Onnich's tools** or can't edit the canvas. Check that the MCP server shows as installed in guided setup and is running in **Settings → MCP**. A server named `onnich` in Codex's own `config.toml` doesn't get in the way: in the app's chat, Codex uses the app's own server in its place.
 - **The agent asks you to sign in.** Click **Sign in** in guided setup, or sign in with the agent's own command, then send your message again.
 
-The agent works in a folder of its own in OpenPencil's app data, so it doesn't pick up project settings from your home folder. It still uses its own settings, such as the MCP servers and rules in `~/.codex` or `~/.claude`.
+The agent works in a folder of its own in Onnich's app data, so it doesn't pick up project settings from your home folder. It still uses its own settings, such as the MCP servers and rules in `~/.codex` or `~/.claude`.

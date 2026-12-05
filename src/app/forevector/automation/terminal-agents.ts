@@ -1,15 +1,15 @@
 import { invoke } from '@tauri-apps/api/core'
 import * as v from 'valibot'
 
-import { AUTOMATION_HTTP_PORT } from '@open-pencil/core/constants'
+import { AUTOMATION_HTTP_PORT } from '@onnich/core/constants'
 
 import { automationHTTPURL } from '@/app/automation/mcp/health'
 import { SERVER_NAME } from '@/app/cloud/pairing/setup'
 import { IS_TAURI } from '@/constants'
 
 /**
- * Forevector: what a person runs once to let a terminal agent design in Tomadora. The desktop app
- * is its own MCP launcher, `Tomadora mcp` (`desktop/src/mcp_stdio`): it finds the running app's
+ * What a person runs once to let a terminal agent design in Onnich. The desktop app
+ * is its own MCP launcher, `Onnich mcp` (`desktop/src/mcp_stdio`): it finds the running app's
  * server itself and connects with a token it reads there, so the commands name only the program,
  * hold no secret, and keep working after the app restarts with new tokens.
  */
@@ -62,12 +62,17 @@ export interface TerminalAgentSetup {
   json: string
 }
 
+/** Removes this app's entry under an older name from Claude Code, before Run for me adds it. */
+export function claudeCodeRemoveCommand(name: string): string {
+  return `claude mcp remove --scope user ${name}`
+}
+
 /** What the launcher is started with: `mcp`, and the port when Settings moved it. */
 export function launcherArgs(port: number | null): string[] {
   return ['mcp', ...(port === null ? [] : ['--port', String(port)])]
 }
 
-/** The commands that add Tomadora to each kind of agent, for the launcher at `path`. */
+/** The commands that add Onnich to each kind of agent, for the launcher at `path`. */
 export function terminalAgentSetup(path: string, port: number | null): TerminalAgentSetup {
   const args = launcherArgs(port)
   const command = [path, ...args].map(shellWord).join(' ')

@@ -10,8 +10,8 @@ import {
   deleteCommentThread,
   replyToCommentThread,
   resolveCommentThread
-} from '@open-pencil/scene-graph/comments'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph/comments'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import { useCollabIdentity } from '@/app/collab/identity'
 import { roomForStore } from '@/app/collab/rooms'
@@ -23,7 +23,7 @@ import { setCommentsOnCanvas } from '@/app/settings/preferences/apply'
 import { appPreferences } from '@/app/settings/preferences/store'
 
 import { commentsKeptElsewhere, followDocumentComments } from './document'
-// Forevector: Paper's list controls and resolve toast; this device's read state.
+// Paper's list controls and resolve toast; this device's read state.
 import { announceResolved, commentListState } from './list-state'
 import type { MentionPerson } from './mentions/links'
 import { followThreadReads } from './read-state'
@@ -46,7 +46,7 @@ export const useComments = createGlobalState(() => {
   const deleteRequested = createEventHook<string>()
   const { listQuery, listShowResolved, listAuthor, listPage, listSort } = commentListState()
   const showOnCanvas = computed(() => appPreferences.value.comments.showOnCanvas)
-  // Forevector: whether the next card puts the caret in its reply: not from a row (Paper).
+  // Whether the next card puts the caret in its reply: not from a row (Paper).
   const focusReplyOnOpen = ref(true)
 
   // Another document is open: nothing from the last one stays open or half-written.
@@ -76,14 +76,14 @@ export const useComments = createGlobalState(() => {
   })
   const canComment = computed(() => {
     const store = storeRef.value
-    // Forevector: someone whose room role is to view reads comments and writes none.
+    // Someone whose room role is to view reads comments and writes none.
     if (store && !roleComments(roomForStore(store)?.role.value)) return false
     return kept.value?.canComment ?? true
   })
-  // Forevector: pictures go with comments the document keeps; a server keeping them takes text.
+  // Pictures go with comments the document keeps; a server keeping them takes text.
   const canAttach = computed(() => canComment.value && !kept.value)
 
-  // Unread where a server keeps the comments; Forevector: elsewhere by this device (read-state).
+  // Unread where a server keeps the comments; Elsewhere by this device (read-state).
   const { isUnread, markUnread } = followThreadReads({
     store: storeRef,
     threads,
@@ -122,7 +122,7 @@ export const useComments = createGlobalState(() => {
     return open
   }
 
-  // Forevector: a comment or reply may carry pictures, whose bytes go among the document's images.
+  // A comment or reply may carry pictures, whose bytes go among the document's images.
   function addThread(text: string, images: readonly CommentImageDraft[] = []) {
     const place = draft.value
     const body = text.trim()
@@ -157,7 +157,7 @@ export const useComments = createGlobalState(() => {
     update(threadId, (thread) => replyToCommentThread(thread, entry))
   }
 
-  /** Forevector: resolving closes the thread's card and says so, with Undo (Paper's toast). */
+  /** Resolving closes the thread's card and says so, with Undo (Paper's toast). */
   function setResolved(threadId: string, resolved: boolean) {
     if (!canComment.value) return
     update(threadId, (thread) => resolveCommentThread(thread, resolved, now()))
@@ -186,7 +186,7 @@ export const useComments = createGlobalState(() => {
   }
 
   /**
-   * Show a thread: its page, centered on its pin, with its card open. Forevector: at 100%, the
+   * Show a thread: its page, centered on its pin, with its card open. At 100%, the
    * reply left alone, as Paper opens a row; only this tab's view moves (lead decision 1).
    */
   async function focusThread(threadId: string) {

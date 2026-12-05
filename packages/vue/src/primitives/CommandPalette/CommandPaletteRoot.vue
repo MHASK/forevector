@@ -67,7 +67,7 @@ function select(item: CommandPaletteItem) {
 </script>
 
 <template>
-  <!-- Forevector: emits `search` with what is typed, for a host's searched group (types.ts), and -->
+  <!-- Emits `search` with what is typed, for a host's searched group (types.ts), and -->
   <!-- highlights the first result again when results that come later leave none highlighted. -->
   <ListboxRoot
     ref="listbox"

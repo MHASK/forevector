@@ -1,6 +1,6 @@
 import { onScopeDispose, watch } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@onnich/std/errors'
 
 import { saveDocument } from '@/app/cloud/integration'
 import {

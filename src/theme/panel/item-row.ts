@@ -1,5 +1,5 @@
 /**
- * Forevector: a fill, stroke or effect row as the measured colour row: the field, then its 24px
+ * A fill, stroke or effect row as the measured colour row: the field, then its 24px
  * buttons straight after it with no gap (a 208px field and two buttons fill the 256 row). Rows sit
  * 8 apart, the panel's 32px pitch.
  */

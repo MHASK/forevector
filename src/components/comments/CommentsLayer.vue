@@ -4,11 +4,11 @@ import { ContextMenuContent, ContextMenuPortal, PopoverContent, PopoverPortal } 
 import { tv } from 'tailwind-variants'
 import { computed, provide, ref, shallowRef, useTemplateRef, watch } from 'vue'
 
-import { worldRectToScreen, type ViewportTransform } from '@open-pencil/core/geometry'
-import type { CommentThread } from '@open-pencil/scene-graph'
-import { commentAnchor } from '@open-pencil/scene-graph/comments'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { worldRectToScreen, type ViewportTransform } from '@onnich/core/geometry'
+import type { CommentThread } from '@onnich/scene-graph'
+import { commentAnchor } from '@onnich/scene-graph/comments'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { commentPreview } from '@/app/comments/format'
 import { useComments } from '@/app/comments/use'
@@ -53,7 +53,7 @@ const { canvasEl, drawn = null } = defineProps<{
   drawn?: ViewportTransform | null
 }>()
 
-// Forevector: comment mode in the measured reference's look and behaviour
+// Comment mode in the measured reference's look and behaviour
 // (plans/figma-comments-spec.md §1): pins are 30px faces centred on their spots, never clustered,
 // the newest on top; a pin's first message shows beside it under the pointer; the frame under the
 // pointer is outlined as the one a click attaches to, and an open comment's frame is ringed in
@@ -323,7 +323,7 @@ function onOpenChange(open: boolean) {
     @contextmenu.stop
     @wheel="forwardWheel"
   >
-    <!-- Forevector: the frame an open or new comment is on, ringed in dots. -->
+    <!-- The frame an open or new comment is on, ringed in dots. -->
     <div
       v-if="frameMark"
       :class="ui.frameMark()"
@@ -340,7 +340,7 @@ function onOpenChange(open: boolean) {
       :class="layerUI.pins()"
       :style="{ transform: `translate(${placement.panX}px, ${placement.panY}px)` }"
     >
-      <!-- Forevector: a review's pin carries its eye mark, and under the pointer outlines the
+      <!-- A review's pin carries its eye mark, and under the pointer outlines the
            frames it covers (forevector/reviews). -->
       <AppContextMenuRoot v-for="pin in pins" :key="pin.thread.id" :modal="false">
         <AppContextMenuTrigger as-child>
@@ -412,7 +412,7 @@ function onOpenChange(open: boolean) {
           @escape-key-down="onCardEscape"
           @interact-outside="onCardOutside"
         >
-          <!-- Forevector: comments carry pictures, a new comment has a card of its own with only
+          <!-- Comments carry pictures, a new comment has a card of its own with only
                Close in its header, and a review has a card of its own (forevector/reviews). -->
           <section
             v-if="draftAt"

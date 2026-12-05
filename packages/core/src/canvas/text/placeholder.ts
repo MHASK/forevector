@@ -1,7 +1,7 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { labelledConnector } from '@open-pencil/scene-graph/connectors'
-import { BLACK } from '@open-pencil/scene-graph/constants'
-import { generatedFrameOwner, stickySublayers } from '@open-pencil/scene-graph/generated'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { labelledConnector } from '@onnich/scene-graph/connectors'
+import { BLACK } from '@onnich/scene-graph/constants'
+import { generatedFrameOwner, stickySublayers } from '@onnich/scene-graph/generated'
 
 /** An empty text drawn as `placeholder`, black at 30%, as FigJam draws its placeholders. */
 function withPlaceholder(node: SceneNode, placeholder: string): SceneNode {

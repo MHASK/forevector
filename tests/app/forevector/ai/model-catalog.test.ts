@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { AIProviderDef } from '@open-pencil/core/constants'
+import type { AIProviderDef } from '@onnich/core/constants'
 
 import type { AIModelConnection, AIModelProfile } from '@/app/ai/models/types'
 import {

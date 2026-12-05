@@ -3,7 +3,7 @@ import { describe, expect, test } from 'bun:test'
 import { publishExample, sameImages, type GalleryClient } from '#cloud-examples/gallery'
 import { strToU8, zipSync } from 'fflate'
 
-import type { DocumentCredit, DocumentSummary, DocumentVersion } from '@open-pencil/cloud/contract'
+import type { DocumentCredit, DocumentSummary, DocumentVersion } from '@onnich/cloud/contract'
 
 const WORKSPACE = '0f6b1c1e-6a8e-4b8e-9a4f-3c2d1e0f9a8b'
 const NOW = '2026-11-13T00:00:00.000Z'

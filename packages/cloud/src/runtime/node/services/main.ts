@@ -3,14 +3,13 @@ import dedent from 'dedent'
 
 import { startNodeServices } from './server'
 
-// Forevector: Tomadora's names, and its repository in place of upstream's guide.
 if (process.argv.includes('--help') || process.argv.includes('-h')) {
   console.log(dedent`
-    Usage: tomadora-services
+    Usage: onnich-services
 
-    Runs the reference AI service for a self-hosted Tomadora Cloud. Settings come from the
+    Runs the reference AI service for a self-hosted Onnich Cloud. Settings come from the
     environment:
-      TOMADORA_SERVICES_CONFIG  the services TOML file (required)
+      ONNICH_SERVICES_CONFIG  the services TOML file (required)
       PORT, HOST                where to listen (default 8788 on 0.0.0.0)
     plus the secrets the TOML names. See https://github.com/MHASK/forevector
   `)
@@ -18,7 +17,7 @@ if (process.argv.includes('--help') || process.argv.includes('-h')) {
 }
 
 const relay = await startNodeServices()
-console.log(`Tomadora services listening on ${relay.url}`)
+console.log(`Onnich services listening on ${relay.url}`)
 
 let stopping: Promise<void> | undefined
 

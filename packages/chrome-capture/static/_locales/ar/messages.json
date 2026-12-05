@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Tomadora Capture"
+    "message": "Onnich Capture"
   },
   "extDescription": {
-    "message": "انسخ صفحة ويب أو جزءًا منها، والصقها في Tomadora طبقاتٍ يمكنك تعديلها. لا يغادر شيء جهازك."
+    "message": "انسخ صفحة ويب أو جزءًا منها، والصقها في Onnich طبقاتٍ يمكنك تعديلها. لا يغادر شيء جهازك."
   },
   "actionTitle": {
-    "message": "انسخ هذه الصفحة إلى Tomadora"
+    "message": "انسخ هذه الصفحة إلى Onnich"
   },
   "commandCapturePage": {
     "message": "نسخ الصفحة كاملة"
@@ -21,7 +21,7 @@
     "message": "اختيار عنصر"
   },
   "popupHint": {
-    "message": "ثم الصقها في ملف Tomadora."
+    "message": "ثم الصقها في ملف Onnich."
   },
   "popupPrivacy": {
     "message": "لا يغادر شيء جهازك."
@@ -30,7 +30,7 @@
     "message": "جارٍ النسخ…"
   },
   "statusCopied": {
-    "message": "تم النسخ. الصقه في ملف Tomadora."
+    "message": "تم النسخ. الصقه في ملف Onnich."
   },
   "statusTooLarge": {
     "message": "هذه الصفحة أكبر من أن تُنسخ (أكثر من 15 ميغابايت). اختر جزءًا منها بدلًا من ذلك."

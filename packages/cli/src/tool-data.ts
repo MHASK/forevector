@@ -1,13 +1,10 @@
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { pendingFigPageOfNode } from '@open-pencil/core/io/formats/fig'
-import {
-  createCanvasKitRasterCodec,
-  headlessRenderNodes
-} from '@open-pencil/core/io/formats/raster'
-import { ALL_TOOLS } from '@open-pencil/core/tools'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { isRecord } from '@open-pencil/std/records'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { pendingFigPageOfNode } from '@onnich/core/io/formats/fig'
+import { createCanvasKitRasterCodec, headlessRenderNodes } from '@onnich/core/io/formats/raster'
+import { ALL_TOOLS } from '@onnich/core/tools'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { isRecord } from '@onnich/std/records'
 
 import { isAppMode, requireFile, rpc } from '#cli/app/client'
 import { appPageTargetRPCArgs, requestedPage, type PageCLIArgs } from '#cli/app/target'

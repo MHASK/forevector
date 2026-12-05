@@ -1,4 +1,4 @@
-import type { ImageAspect } from '@open-pencil/core/tools'
+import type { ImageAspect } from '@onnich/core/tools'
 
 export const IMAGE_PROVIDER_IDS = ['openai', 'google', 'recraft', 'fal'] as const
 

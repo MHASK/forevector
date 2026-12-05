@@ -1,16 +1,16 @@
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { Effect, SceneNode } from '@open-pencil/scene-graph'
-import { OPEN_PENCIL_PLUGIN_DATA, withPluginData } from '@open-pencil/scene-graph/plugin-data'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import type { Effect, SceneNode } from '@onnich/scene-graph'
+import { ONNICH_PLUGIN_DATA, withPluginData } from '@onnich/scene-graph/plugin-data'
 import {
   restoreShaderEffects,
   shaderEffectNotes,
   type ShaderEffectsRecord
-} from '@open-pencil/scene-graph/shaders'
+} from '@onnich/scene-graph/shaders'
 
 import { readNodeChangePluginData } from './plugin-data'
 
 /**
- * Forevector: a layer's shader effects in a `.fig` file. Kiwi has no effect type for them, and
+ * A layer's shader effects in a `.fig` file. Kiwi has no effect type for them, and
  * Figma's own shader effect names a shader from its library, which ours are not, so the record
  * leaves them out of its effects and notes each one, whole, at its place among them; the file
  * reopens with them there. Figma shows the layer without them.
@@ -21,7 +21,7 @@ export function applyShaderEffectsPluginData(
   const notes = shaderEffectNotes(node.effects)
   node.pluginData = withPluginData(
     node.pluginData,
-    OPEN_PENCIL_PLUGIN_DATA.shaderEffects,
+    ONNICH_PLUGIN_DATA.shaderEffects,
     notes.length > 0 ? { effects: notes } : undefined
   )
 }
@@ -30,7 +30,7 @@ export function applyShaderEffectsPluginData(
 export function extractShaderEffects(
   nc: Pick<NodeChange, 'pluginData'>
 ): ShaderEffectsRecord | undefined {
-  return readNodeChangePluginData(nc, OPEN_PENCIL_PLUGIN_DATA.shaderEffects)
+  return readNodeChangePluginData(nc, ONNICH_PLUGIN_DATA.shaderEffects)
 }
 
 /**

@@ -1,10 +1,10 @@
 import { afterAll, describe, expect, test } from 'bun:test'
 
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { SceneGraph, type Fill, type SceneNode } from '@open-pencil/scene-graph'
-import { DEFAULT_GRADIENT_TRANSFORM } from '@open-pencil/scene-graph/gradient'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SkiaRenderer } from '@onnich/core/canvas'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import { SceneGraph, type Fill, type SceneNode } from '@onnich/scene-graph'
+import { DEFAULT_GRADIENT_TRANSFORM } from '@onnich/scene-graph/gradient'
+import { expectDefined } from '@onnich/test-support/assert'
 
 const WIDTH = 400
 const HEIGHT = 40

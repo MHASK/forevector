@@ -16,7 +16,7 @@ const GRANTS_FILE: &str = "file-grants.json";
 const MAX_GRANTS: usize = 2000;
 /// The partial file a save writes before moving it over the document.
 const SAVING_SUFFIX: &str = ".saving";
-/// Forevector: marks a kept folder grant that reaches into its subfolders, as a canvas project's
+/// Marks a kept folder grant that reaches into its subfolders, as a canvas project's
 /// folder picked in the folder dialog does, so it is given again whole at the next launch.
 const RECURSIVE_SUFFIX: &str = "\0recursive";
 
@@ -63,7 +63,7 @@ pub fn restore<R: Runtime>(app: &AppHandle<R>) {
         let tauri::fs::Event::PathAllowed(path) = event else {
             return;
         };
-        // Forevector: a folder given with its subfolders is kept as such.
+        // A folder given with its subfolders is kept as such.
         let mut kept = path.to_string_lossy().into_owned();
         if path.is_dir() && reaches_inside(&handle, path) {
             kept.push_str(RECURSIVE_SUFFIX);
@@ -81,7 +81,7 @@ pub fn restore<R: Runtime>(app: &AppHandle<R>) {
     });
 }
 
-/// Forevector: whether a folder's grant reaches into its subfolders, which the grant's event does
+/// Whether a folder's grant reaches into its subfolders, which the grant's event does
 /// not say: a path two levels down is allowed only then.
 fn reaches_inside<R: Runtime>(app: &AppHandle<R>, folder: &Path) -> bool {
     app.fs_scope().is_allowed(folder.join("a").join("b"))
@@ -156,10 +156,10 @@ pub fn allow_save_partial<R: Runtime>(
     Ok(partial)
 }
 
-/// Forevector: the longest name Home's Rename and Duplicate give a file, before its extension.
+/// The longest name Home's Rename and Duplicate give a file, before its extension.
 const MAX_SIBLING_NAME: usize = 200;
 
-/// Forevector: where a file or folder called `name` beside `path` is, with `path`'s extension, as
+/// Where a file or folder called `name` beside `path` is, with `path`'s extension, as
 /// Home's Rename and Duplicate name one: none for a name with a separator, a character a desktop
 /// system refuses, a leading dot (hidden) or a trailing dot or space, or no name at all.
 pub(crate) fn sibling_path(path: &Path, name: &str) -> Option<PathBuf> {
@@ -181,7 +181,7 @@ pub(crate) fn sibling_path(path: &Path, name: &str) -> Option<PathBuf> {
     Some(parent.join(file))
 }
 
-/// Forevector: gives the editor a new file called `name` beside `path`, a file it was given, to
+/// Gives the editor a new file called `name` beside `path`, a file it was given, to
 /// move `path` to or write a copy into (Home's Rename and Duplicate); the path, which no file
 /// holds yet. A name another file has is refused with `taken`.
 #[tauri::command]

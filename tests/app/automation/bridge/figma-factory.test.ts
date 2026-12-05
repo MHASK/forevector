@@ -1,8 +1,8 @@
 import 'fake-indexeddb/auto'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'bun:test'
 
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
+import { SkiaRenderer } from '@onnich/core/canvas'
+import { getCanvasKit } from '@onnich/core/canvaskit'
 
 import { makeFigmaFromStore } from '@/app/automation/bridge/figma-factory'
 import { createAutomationCommandHandlers } from '@/app/automation/bridge/handlers'
@@ -111,7 +111,7 @@ function viewOf(tab: ReturnType<typeof createTab>) {
   return { panX, panY, zoom }
 }
 
-// Forevector: an agent's `zoom_to_fit`, `set_viewport`, and `figma.viewport` move a view of its
+// An agent's `zoom_to_fit`, `set_viewport`, and `figma.viewport` move a view of its
 // own, which people see as its presence and follow if they choose; the canvas never moves.
 describe('figma.viewport in the app', () => {
   function agentView(tab: ReturnType<typeof createTab>) {

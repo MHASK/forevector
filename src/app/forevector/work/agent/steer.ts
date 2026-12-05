@@ -9,7 +9,7 @@ import type { Chat } from '@ai-sdk/vue'
 import type { UIMessage } from 'ai'
 import { computed, shallowRef } from 'vue'
 
-import { messageStores } from '@open-pencil/vue/i18n'
+import { messageStores } from '@onnich/vue/i18n'
 
 import type { AIChatInstance } from '@/app/ai/chat/instance'
 import type { QueuedMessageKind } from '@/app/ai/chat/queue'
@@ -27,8 +27,6 @@ function submissionMessages() {
     runSetup: ai.aiSetupRun,
     agentSetup: {
       'companion-missing': ai.chatPiCompanionMissing,
-      'companion-outdated': ai.chatPiCompanionOutdated,
-      'mcp-outdated': ai.chatMCPOutdated,
       'pi-sign-in': ai.chatPiSignIn,
       'pi-model': ai.chatPiModel
     }
@@ -66,7 +64,7 @@ export async function sendWaiting(options: {
 
 /** Puts `text` in `instance`'s queue as a steer or a follow-up; false when there is none. */
 export function enqueueSteer(
-  instance: AIChatInstance,
+  instance: Pick<AIChatInstance, 'queue'>,
   text: string,
   kind: QueuedMessageKind
 ): boolean {
@@ -80,6 +78,6 @@ export function enqueueSteer(
 }
 
 /** The newest message waiting in `instance`'s queue, as the person wrote it. */
-export function lastWaiting(instance: AIChatInstance): string | null {
+export function lastWaiting(instance: Pick<AIChatInstance, 'queue'>): string | null {
   return instance.queue.queuedMessages.value.at(-1)?.submission.displayText ?? null
 }

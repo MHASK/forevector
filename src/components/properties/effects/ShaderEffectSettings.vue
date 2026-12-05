@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-import type { Effect } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import type { ShaderEffectNumberSetting } from '@open-pencil/scene-graph/shaders'
-import type { EffectChange } from '@open-pencil/vue/controls/effects'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { Effect } from '@onnich/scene-graph'
+import type { Color } from '@onnich/scene-graph/primitives'
+import type { ShaderEffectNumberSetting } from '@onnich/scene-graph/shaders'
+import type { EffectChange } from '@onnich/vue/controls/effects'
+import { useMessages } from '@onnich/vue/i18n'
 
 import ColorInput from '@/components/ColorPicker/ColorInput.vue'
 import ValueSlider from '@/components/forevector/design/ValueSlider.vue'
@@ -42,7 +42,7 @@ function setColor(key: string, color: Color) {
 </script>
 
 <template>
-  <!-- Forevector: a shader effect's settings as the panel's shader rows: each number its label
+  <!-- A shader effect's settings as the panel's shader rows: each number its label
   over a slider and a 56px field, each colour a colour row. -->
   <div class="flex flex-col gap-2" data-slot="shader-effect-settings">
     <template v-for="setting in settings" :key="setting.key">

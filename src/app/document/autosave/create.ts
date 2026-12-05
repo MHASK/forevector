@@ -18,6 +18,12 @@ type AutosaveOptions = {
   saveCurrentDocument: (version: number) => Promise<void>
   /** An automatic save failed; nobody is waiting on it to say so. */
   onFailed?: (error: unknown) => void
+  /**
+   * Resolves once input stops, which a save after edits waits for, then saving the
+   * document as it is by then: one under a gesture or as it dropped held the main thread for a
+   * frame of 150 ms.
+   */
+  whenInputStops?: () => Promise<unknown>
 }
 
 export function createAutosave({
@@ -26,7 +32,8 @@ export function createAutosave({
   getSavedVersion,
   hasWritableSource,
   saveCurrentDocument,
-  onFailed
+  onFailed,
+  whenInputStops
 }: AutosaveOptions) {
   let requestedVersion: number | null = null
   let saving: Promise<void> | null = null
@@ -78,7 +85,8 @@ export function createAutosave({
   const stop = watchDebounced(
     currentVersion,
     (version) => {
-      saveInBackground(version)
+      if (!whenInputStops) saveInBackground(version)
+      else void whenInputStops().then(() => saveInBackground(currentVersion()))
     },
     {
       debounce: () => (state.roomKeepsEdits ? CHECKPOINT_INTERVAL_MS : EDIT_SAVE_DELAY_MS),

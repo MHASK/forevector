@@ -3,9 +3,9 @@ import { STROKE_ALIGN, STROKE_CAP, STROKE_JOIN } from '#design-jsx/enums'
 import type { LayerProps } from '#design-jsx/schema'
 import { omit } from 'es-toolkit'
 
-import type { ColorProfile, SceneNode, Stroke } from '@open-pencil/scene-graph'
-import { parseColor } from '@open-pencil/scene-graph/color'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { ColorProfile, SceneNode, Stroke } from '@onnich/scene-graph'
+import { parseColor } from '@onnich/scene-graph/color'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 /** One entry of the `strokes` prop; enums are lowercase, as `blendMode` is. */
 export interface StrokeValue {

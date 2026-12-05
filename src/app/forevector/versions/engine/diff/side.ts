@@ -1,5 +1,5 @@
 /**
- * Forevector: one side of a diff (base, main or branch) with the lookups the diff makes of it:
+ * One side of a diff (base, main or branch) with the lookups the diff makes of it:
  * fields with their defaults, names, pages, top-level frames, paths and paint order.
  */
 import { encodedEqual, entryOf } from '../codec'

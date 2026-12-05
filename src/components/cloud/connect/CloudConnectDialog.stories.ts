@@ -63,7 +63,7 @@ const meta = {
           :open="true"
           v-model:kind="kind"
           v-model:address="address"
-          official="cloud.openpencil.dev"
+          official="onnich.com"
           :step="args.step"
           :choosing="args.choosing"
           :server="args.server"
@@ -102,7 +102,7 @@ export const SignIn: Story = {
     step: 'sign-in',
     choosing: false,
     server: {
-      host: 'cloud.openpencil.dev',
+      host: 'onnich.com',
       methods: ['google', 'apple', 'github'],
       emailPassword: EMAIL_PASSWORD,
       approvalRequired: false

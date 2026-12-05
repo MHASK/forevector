@@ -5,16 +5,12 @@ import type {
   FlowNode,
   FlowSubgraph,
   Flowchart
-} from '@open-pencil/mermaid'
-import type { Fill, SceneGraph, SceneNode, Stroke, StrokeCap } from '@open-pencil/scene-graph'
-import {
-  connectorSublayers,
-  createConnector,
-  freeEndpoint
-} from '@open-pencil/scene-graph/connectors'
-import { BLACK } from '@open-pencil/scene-graph/constants'
-import { createShapeWithText, shapeWithTextLabel } from '@open-pencil/scene-graph/generated'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/mermaid'
+import type { Fill, SceneGraph, SceneNode, Stroke, StrokeCap } from '@onnich/scene-graph'
+import { connectorSublayers, createConnector, freeEndpoint } from '@onnich/scene-graph/connectors'
+import { BLACK } from '@onnich/scene-graph/constants'
+import { createShapeWithText, shapeWithTextLabel } from '@onnich/scene-graph/generated'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import { newLayerDefaults } from '#core/editor/shapes/defaults'
 import { layoutAuthoredNodes } from '#core/layout'

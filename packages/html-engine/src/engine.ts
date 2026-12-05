@@ -1,8 +1,8 @@
 import * as v from 'valibot'
 
-import type { DesignResourceFetch } from '@open-pencil/dom-css'
-import { createMutex } from '@open-pencil/std/async'
-import { DEADLINE_MS, untilAborted } from '@open-pencil/std/timing'
+import type { DesignResourceFetch } from '@onnich/dom-css'
+import { createMutex } from '@onnich/std/async'
+import { DEADLINE_MS, untilAborted } from '@onnich/std/timing'
 
 import { EXPORTS } from './exports'
 import { imageStandIn, rasterImageSize } from './images'

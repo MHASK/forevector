@@ -3,13 +3,13 @@ import { join } from 'node:path'
 
 import { bound, named, VARIABLES } from '#core-tests/helpers/html/kit'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { FIXTURES } from '@onnich/test-support/paths'
 
 import { readHTMLDocument } from '#core/io/formats/html/import'
 import { fontManager } from '#core/text/font/manager'
 
-const FAMILY = 'OpenPencil Field Text'
+const FAMILY = 'Onnich Field Text'
 
 beforeAll(async () => {
   const font = await Bun.file(join(FIXTURES, 'fonts', 'InterVariable-Latin.ttf')).arrayBuffer()

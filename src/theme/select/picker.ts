@@ -1,4 +1,4 @@
-import { panelFieldBase } from '@open-pencil/theme'
+import { panelFieldBase } from '@onnich/theme'
 
 import { floatingMotion, floatingSurface } from '../overlay'
 

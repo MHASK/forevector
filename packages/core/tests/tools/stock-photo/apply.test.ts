@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { SceneGraph, type NodeType } from '@open-pencil/scene-graph'
-import { copyFills } from '@open-pencil/scene-graph/copy'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { SceneGraph, type NodeType } from '@onnich/scene-graph'
+import { copyFills } from '@onnich/scene-graph/copy'
 
 import { applyPhotos } from '#core/tools/stock-photo/apply'
 import type { StockPhotoProvider, StockPhotoSearchOptions } from '#core/tools/stock-photo/providers'

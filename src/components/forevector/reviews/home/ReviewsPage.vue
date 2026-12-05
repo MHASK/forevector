@@ -10,9 +10,9 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed, ref, useTemplateRef } from 'vue'
 
-import { MINUTE_MS } from '@open-pencil/std/timing'
-import { useLocale, useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { MINUTE_MS } from '@onnich/std/timing'
+import { useLocale, useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { useCollabIdentity } from '@/app/collab/identity'
 import { reviewGroups, reviewMatches, type ReviewGroupId } from '@/app/forevector/reviews/home'

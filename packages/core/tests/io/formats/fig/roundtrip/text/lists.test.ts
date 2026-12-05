@@ -1,11 +1,11 @@
 import { beforeAll, expect, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { fontManager } from '@open-pencil/core/text'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type TextParagraphStyle } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { fontManager } from '@onnich/core/text'
+import { parseFigBuffer } from '@onnich/fig'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph, type TextParagraphStyle } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 const LIST: TextParagraphStyle[] = [
   { listType: 'NONE', indentation: 0, paragraphSpacing: 24, paragraphIndent: 30 },

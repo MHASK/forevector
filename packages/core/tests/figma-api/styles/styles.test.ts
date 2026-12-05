@@ -2,12 +2,12 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 
 import { createAPI } from '#core-tests/helpers/figma-api'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { getSharedStyles } from '@open-pencil/scene-graph/shared-styles'
-import { reconcileVariableBindings } from '@open-pencil/scene-graph/variables'
-import { registerTestFont } from '@open-pencil/test-support/fonts/bundled'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { parseFigBuffer } from '@onnich/fig'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { getSharedStyles } from '@onnich/scene-graph/shared-styles'
+import { reconcileVariableBindings } from '@onnich/scene-graph/variables'
+import { registerTestFont } from '@onnich/test-support/fonts/bundled'
 
 import { graphOf } from '#core/figma-api/graph'
 

@@ -1,4 +1,4 @@
-import type { Canvas, Color, Font } from '@open-pencil/canvaskit'
+import type { Canvas, Color, Font } from '@onnich/canvaskit'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 
@@ -19,7 +19,7 @@ export interface TextPill {
   fill: Color
   textColor: Color
   /**
-   * Forevector: digits in equal cells, as tabular figures set them, so a size label holds its
+   * Digits in equal cells, as tabular figures set them, so a size label holds its
    * width and its digits stay put while a layer is resized. Canvas text has no font features, so
    * the cells are laid out here (`tabularRuns`).
    */
@@ -35,7 +35,7 @@ export interface TabularRun {
 const DIGITS = '0123456789'
 
 /**
- * Forevector: lays a line out with tabular figures. Each digit takes a cell as wide as the widest
+ * Lays a line out with tabular figures. Each digit takes a cell as wide as the widest
  * digit and is centred in it; the text between digits keeps its own measured width (and kerning,
  * being measured as one run). `measure` gives a string's advance width.
  */

@@ -12,8 +12,8 @@ import { teammateTools } from '#mcp/tool/teammates/call'
 import { workTools } from '#mcp/tool/work/call'
 
 /**
- * Forevector: the tools Tomadora adds to the MCP server, registered through one call in
- * `registration.ts` so that upstream file keeps a single hook.
+ * The tools Onnich adds to the MCP server, registered through one call in
+ * `registration.ts` so that file keeps a single hook.
  */
 
 /** `registerTools`'s own `register`. */

@@ -1,5 +1,5 @@
 {
-  "name": "@open-pencil/dom-css",
+  "name": "@onnich/dom-css",
   "version": "0.18.0-beta.1",
   "license": "Apache-2.0",
   "type": "module",
@@ -69,19 +69,18 @@
     "url": "git+https://github.com/MHASK/forevector.git",
     "directory": "packages/dom-css"
   },
-  "funding": "https://ko-fi.com/dannote",
   "publishConfig": {
     "access": "public",
     "provenance": true
   },
   "peerDependencies": {
-    "@open-pencil/scene-graph": "workspace:*"
+    "@onnich/scene-graph": "workspace:*"
   },
   "devDependencies": {
     "@iconify/react": "^6.0.2",
     "@iconify/vue": "^5.0.1",
-    "@open-pencil/package-artifacts-tools": "workspace:*",
-    "@open-pencil/test-support": "workspace:*",
+    "@onnich/package-artifacts-tools": "workspace:*",
+    "@onnich/test-support": "workspace:*",
     "@types/bun": "^1.3.14",
     "@types/css-tree": "^3.2.0",
     "@types/cssesc": "^3.0.2",
@@ -99,8 +98,8 @@
   },
   "dependencies": {
     "@acemir/cssom": "^0.9.31",
-    "@open-pencil/emit": "workspace:*",
-    "@open-pencil/std": "workspace:*",
+    "@onnich/emit": "workspace:*",
+    "@onnich/std": "workspace:*",
     "css-tree": "^3.2.1",
     "cssesc": "^3.0.0",
     "dedent": "^1.7.2",

@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import type { FigUnreadVariable } from '@open-pencil/fig'
+import type { FigUnreadVariable } from '@onnich/fig'
 import {
   collectionPluginDataNodeChange,
   easingToKiwi,
@@ -11,18 +11,18 @@ import {
   variableAlias,
   variableMetadataNodeChange,
   safeColor
-} from '@open-pencil/fig/node-change'
-import type { GUID } from '@open-pencil/kiwi/fig'
-import type { NodeChange, VariableDataEntry } from '@open-pencil/kiwi/fig/codec'
-import { guidToString, stringToGuid } from '@open-pencil/kiwi/fig/guid'
+} from '@onnich/fig/node-change'
+import type { GUID } from '@onnich/kiwi/fig'
+import type { NodeChange, VariableDataEntry } from '@onnich/kiwi/fig/codec'
+import { guidToString, stringToGuid } from '@onnich/kiwi/fig/guid'
 import type {
   SceneGraph,
   SceneNode,
   VariableFormulaNode,
   VariableCollectionMode,
   VariableValue
-} from '@open-pencil/scene-graph'
-import { fractionalPosition, orderKeyBetween } from '@open-pencil/scene-graph/order-keys'
+} from '@onnich/scene-graph'
+import { fractionalPosition, orderKeyBetween } from '@onnich/scene-graph/order-keys'
 import {
   deletedVariablesOf,
   modesDefaultFirst,
@@ -34,7 +34,7 @@ import {
   inferFormulaType,
   variableFormulaSchema,
   variableColorExpressionSchema
-} from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/variables'
 
 /**
  * Identity allocation shared by the two writers. The document exporter and the clipboard
@@ -105,7 +105,7 @@ export function assignVariableGuids(
 
 /**
  * Where Figma lists each mode: where the file saved it, and a new mode after the rest. A
- * collection made in OpenPencil lists its modes in their order.
+ * collection made in Onnich lists its modes in their order.
  */
 function modeSortPositions(modes: readonly VariableCollectionMode[]) {
   if (modes.every((mode) => !mode.sortPosition))

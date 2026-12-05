@@ -28,8 +28,8 @@ export class CloudServiceError extends Error {
     readonly status: number,
     readonly code?: ServiceErrorCode
   ) {
-    // Forevector: the product's name, here and below.
-    super(`Tomadora services request failed with HTTP ${status}`)
+    // The product's name, here and below.
+    super(`Onnich services request failed with HTTP ${status}`)
   }
 }
 
@@ -38,7 +38,7 @@ export class CloudServiceInsecureEndpointError extends Error {
   override readonly name = 'CloudServiceInsecureEndpointError'
 
   constructor(readonly url: string) {
-    super('Tomadora services and billing are reached only over HTTPS')
+    super('Onnich services and billing are reached only over HTTPS')
   }
 }
 

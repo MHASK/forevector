@@ -1,6 +1,6 @@
 # Settings for compose.self-hosted.yml: one machine, open email sign-up, mail captured by Mailpit.
 # tomadora-cloud.example.toml documents every setting.
-# Forevector: Tomadora's names.
+# Onnich's names.
 schema_version = 2
 
 [deployment]
@@ -32,7 +32,7 @@ trusted_device_lifetime_days = 14
 
 [authentication.passkeys]
 enabled = true
-rp_name = "Tomadora"
+rp_name = "Onnich"
 
 [authentication.trusted_proxies]
 headers = []
@@ -56,7 +56,7 @@ purge_grace_days = 7
 
 [email]
 transport = "smtp"
-from = "Tomadora Cloud <cloud@localhost>"
+from = "Onnich Cloud <cloud@localhost>"
 
 [email.smtp]
 host = "mailpit"

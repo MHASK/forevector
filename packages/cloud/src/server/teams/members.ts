@@ -6,9 +6,9 @@ import { recordWorkspaceEvent } from './audit'
 import { forgetWorkspaceMember } from './teams'
 
 /**
- * Forevector: the workspace member service, with every change to who belongs to a workspace written
+ * The workspace member service, with every change to who belongs to a workspace written
  * to its audit log, and the team, project, and group roles of someone who leaves taken away. It
- * wraps the upstream service rather than editing it, which reads what a change replaces before
+ * wraps `WorkspaceMemberService` rather than editing it, which reads what a change replaces before
  * making it and records it once the change succeeded.
  */
 export function auditedWorkspaceMembers(

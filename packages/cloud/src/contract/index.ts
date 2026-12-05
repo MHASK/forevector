@@ -94,7 +94,7 @@ export {
   cloudPresenceSchema,
   collaborationPrincipalSchema,
   collaborationTicketSchema,
-  // Forevector: room passes, which show a peer's role in a peer-to-peer room.
+  // Room passes, which show a peer's role in a peer-to-peer room.
   collaborationTicketRequestSchema,
   projectRoomPassRequestSchema,
   projectRoomPassRoom,
@@ -109,11 +109,11 @@ export {
   type CloudPresence,
   type CollaborationPrincipal,
   type CollaborationTicket,
-  // Forevector: a canvas room's presence, which its viewers send too.
+  // A canvas room's presence, which its viewers send too.
   VIEWER_PRESENCE_CHANNELS
 } from './collaboration'
 export * from './relay'
-// Forevector: what a team server hands editors for peer-to-peer rooms.
+// What a team server hands editors for peer-to-peer rooms.
 export * from './peer-to-peer'
 export {
   accountEntitlementsResponseSchema,
@@ -128,8 +128,6 @@ export {
   CLOUD_DISCOVERY_PATH,
   CLOUD_EDITOR_VERSION_HEADER,
   CLOUD_PROTOCOL_VERSION,
-  LEGACY_CLOUD_DISCOVERY_PATH,
-  LEGACY_CLOUD_EDITOR_VERSION_HEADER,
   cloudAuthenticationSchema,
   cloudBrandingSchema,
   cloudCapabilitiesSchema,
@@ -172,13 +170,13 @@ export {
   documentImageDownloadSchema,
   documentImageLinkSchema,
   documentPermissionSchema,
-  // Forevector: view, comment, and edit, each including the ones before it.
+  // View, comment, and edit, each including the ones before it.
   DOCUMENT_PERMISSIONS,
   permissionAllows,
   imageUploadOfferSchema,
   objectUploadSchema,
   documentKindSchema,
-  // Forevector: canvas projects store bundles, not `.fig` files.
+  // Canvas projects store bundles, not `.fig` files.
   storesFigFiles,
   documentSummarySchema,
   CLOUD_DOCUMENT_CREDITS_MAX,
@@ -219,7 +217,7 @@ export {
   type DocumentImageLink,
   type DocumentPermission,
   type DocumentSummary,
-  // Forevector: the kinds a stored document is, a canvas among them.
+  // The kinds a stored document is, a canvas among them.
   type CloudDocumentKind,
   type DocumentCredit,
   type PublishedLibraryName,
@@ -329,9 +327,11 @@ export {
 export { CLOUD_PORTAL_COMMUNITY_PAGES, CLOUD_PORTAL_PAGE_ROOTS, isCloudPortalPage } from './portal'
 export * from './versions'
 export * from './libraries'
-// Forevector: teams, projects, groups, and workspace access.
+// Teams, projects, groups, and workspace access.
 export * from './teams'
-// Forevector: the server's copy of each project's work space.
+// Which room protocol a team file's live room uses.
+export * from './room-protocol'
+// The server's copy of each project's work space.
 export * from './work'
 export * from './comments'
 export * from './community'

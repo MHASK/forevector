@@ -1,8 +1,8 @@
 /**
- * Forevector: reading a history entry as a document: a team file's version from its server, a
+ * Reading a history entry as a document: a team file's version from its server, a
  * merge or an agent run from the copy this device kept of it.
  */
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import { versionBytes } from '@/app/cloud/integration'
 import type { EditorStore } from '@/app/editor/session'

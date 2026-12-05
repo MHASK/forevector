@@ -2,10 +2,10 @@
 import { computed } from 'vue'
 import type { VNode } from 'vue'
 
-import type { LayoutMode } from '@open-pencil/scene-graph'
-import { MIXED } from '@open-pencil/vue/controls/node-props'
-import { useSelectionLayout } from '@open-pencil/vue/controls/selection-layout'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { LayoutMode } from '@onnich/scene-graph'
+import { MIXED } from '@onnich/vue/controls/node-props'
+import { useSelectionLayout } from '@onnich/vue/controls/selection-layout'
+import { useMessages } from '@onnich/vue/i18n'
 
 import Tip from '@/components/ui/overlay/Tip.vue'
 import PanelGrid from '@/components/ui/panel/PanelGrid.vue'
@@ -31,7 +31,7 @@ const mode = computed(() => {
 </script>
 
 <template>
-  <!-- Forevector: the four flows as one measured segmented row across the fields, unlabelled (each
+  <!-- The four flows as one measured segmented row across the fields, unlabelled (each
   segment names itself in its tip and to assistive tech). -->
   <PanelGrid>
     <SegmentedControl

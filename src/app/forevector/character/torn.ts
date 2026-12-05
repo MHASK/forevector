@@ -26,7 +26,7 @@ import {
 } from './raster'
 
 /**
- * Forevector: the torn frame a lost page shows. A wireframe page (a header, a picture, lines of
+ * The torn frame a lost page shows. A wireframe page (a header, a picture, lines of
  * text, a button) tears down the middle; its right half breaks into pieces that fall, turning, and
  * lie on the floor; then they fly back and the frame mends, holds, and tears again.
  */

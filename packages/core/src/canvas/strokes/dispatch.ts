@@ -1,14 +1,14 @@
-import type { Canvas, Path } from '@open-pencil/canvaskit'
-import type { SceneGraph, SceneNode, VectorNetwork } from '@open-pencil/scene-graph'
+import type { Canvas, Path } from '@onnich/canvaskit'
+import type { SceneGraph, SceneNode, VectorNetwork } from '@onnich/scene-graph'
 import {
   collectArrowEndpoints,
   hasTrimmedShaft,
   trimArrowShafts
-} from '@open-pencil/scene-graph/arrow-caps'
-import { strokeSideWeights } from '@open-pencil/scene-graph/geometry'
-import type { PathTrim } from '@open-pencil/scene-graph/motion'
-import { addStrokeRunToPath, strokeRuns } from '@open-pencil/scene-graph/paths'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph/arrow-caps'
+import { strokeSideWeights } from '@onnich/scene-graph/geometry'
+import type { PathTrim } from '@onnich/scene-graph/motion'
+import { addStrokeRunToPath, strokeRuns } from '@onnich/scene-graph/paths'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import { fillGeometryPath } from '#core/canvas/boolean'
 import { unitedOutline, unitedPath } from '#core/canvas/paths/union'

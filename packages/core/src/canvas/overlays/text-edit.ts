@@ -1,8 +1,8 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { styleRunAt } from '@open-pencil/scene-graph/text'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
+import type { Canvas } from '@onnich/canvaskit'
+import type { SceneNode } from '@onnich/scene-graph'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { styleRunAt } from '@onnich/scene-graph/text'
+import { maxOf, minOf } from '@onnich/std/arrays'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { TEXT_CARET_COLOR, TEXT_CARET_WIDTH, TEXT_SELECTION_ALPHA } from '#core/constants'

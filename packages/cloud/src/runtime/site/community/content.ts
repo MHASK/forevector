@@ -13,8 +13,8 @@ export function communityDocumentDescription(document: CommunityDocument): strin
   return (
     document.description ??
     document.versions.at(0)?.description ??
-    // Forevector: the product's name.
-    `${document.name}, a file to open in Tomadora and copy into your own workspace.`
+    // The product's name.
+    `${document.name}, a file to open in Onnich and copy into your own workspace.`
   )
 }
 

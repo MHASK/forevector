@@ -124,7 +124,7 @@ export function brandGuide(kit: BrandKit, variables: ResolvedToken[] = []): stri
     GUIDE_START,
     `# ${name}: brand and design system`,
     '',
-    'Written by Tomadora from `brand.json`; edit the brand there and this block is rewritten. Every agent working in this folder follows it.',
+    'Written by Onnich from `brand.json`; edit the brand there and this block is rewritten. Every agent working in this folder follows it.',
     '',
     ...section('Design variables', variableLines(variables)),
     ...section('Colors', colorLines(kit)),
@@ -165,6 +165,18 @@ export function guideBlock(
   return GUIDE_FILES[file] === 'guide' ? brandGuide(kit, variables) : IMPORT_BLOCK
 }
 
+/** A token's value as text: JSON for an object, a list or null, and the value itself otherwise. */
+function valueText(value: unknown): string {
+  switch (typeof value) {
+    case 'object':
+      return JSON.stringify(value)
+    case 'string':
+      return value
+    default:
+      return String(value)
+  }
+}
+
 /** The design variables as agents should use them: CSS variables from the built file. */
 function variableLines(variables: ResolvedToken[]): string[] {
   if (variables.length === 0) return []
@@ -174,9 +186,7 @@ function variableLines(variables: ResolvedToken[]): string[] {
   ]
   for (const token of variables.slice(0, 300)) {
     if (token.error) continue
-    const value =
-      typeof token.value === 'object' ? JSON.stringify(token.value) : String(token.value)
-    lines.push(`- \`var(${cssVariable(token.name)})\` = ${value} (${token.type})`)
+    lines.push(`- \`var(${cssVariable(token.name)})\` = ${valueText(token.value)} (${token.type})`)
   }
   return lines
 }

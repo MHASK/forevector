@@ -1,5 +1,5 @@
-import { CloudAPIError, type CloudCommentRequests } from '@open-pencil/cloud/client'
-import type { CloudComment, CloudCommentThread } from '@open-pencil/cloud/contract'
+import { CloudAPIError, type CloudCommentRequests } from '@onnich/cloud/client'
+import type { CloudComment, CloudCommentThread } from '@onnich/cloud/contract'
 
 /** When everything the fake server keeps was written. */
 export const COMMENT_TIME = '2026-11-16T10:00:00.000Z'

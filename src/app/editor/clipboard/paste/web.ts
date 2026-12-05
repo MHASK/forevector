@@ -1,10 +1,10 @@
 import { escapeRegExp } from 'es-toolkit'
 
-import type { ClipboardSnapshot, Editor, PastedTextLink } from '@open-pencil/core'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import type { UndoEntry } from '@open-pencil/scene-graph/undo'
-import { errorMessage } from '@open-pencil/std/errors'
-import { messageStores } from '@open-pencil/vue/i18n'
+import type { ClipboardSnapshot, Editor, PastedTextLink } from '@onnich/core'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import type { UndoEntry } from '@onnich/scene-graph/undo'
+import { errorMessage } from '@onnich/std/errors'
+import { messageStores } from '@onnich/vue/i18n'
 
 import { loadHTMLImporter } from '@/app/document/io/importer'
 import { pageFetch } from '@/app/document/io/url/fetch'
@@ -18,7 +18,7 @@ import { rememberWebClipboard } from '../memory'
 import { readWebClipboard } from '../read'
 import { pasteClipboardHTML, pastePoint } from './content'
 
-/** What a copy from outside OpenPencil holds: its text and, from a web page, its HTML. */
+/** What a copy from outside Onnich holds: its text and, from a web page, its HTML. */
 export interface WebClipboard {
   html: string
   text: string
@@ -204,7 +204,7 @@ export async function pasteHTMLAsLayers(
 }
 
 /**
- * Pastes a copy from outside OpenPencil as text, as Figma does. When its HTML lays boxes out, a
+ * Pastes a copy from outside Onnich as text, as Figma does. When its HTML lays boxes out, a
  * notice offers to paste it as layers instead, taking the text back first.
  */
 export async function pasteWebClipboard(
@@ -212,7 +212,7 @@ export async function pasteWebClipboard(
   clipboard: WebClipboard,
   cursorPos?: Vector
 ): Promise<boolean> {
-  // Forevector: a capture from the Tomadora extension pastes as layers at once (`forevector/capture`).
+  // A capture from the Onnich extension pastes as layers at once (`forevector/capture`).
   const capture = captureFromClipboard(clipboard)
   if (capture) return pasteHTMLAsLayers(editor, capture.markup, pastePoint(editor, cursorPos))
   const { text, links } = pastedText(clipboard)
@@ -225,7 +225,7 @@ export async function pasteWebClipboard(
     return offered && markup ? pasteHTMLAsLayers(editor, markup, { x, y }) : false
   }
   const pastedId = await editor.pasteText(text, x, y, links)
-  // Forevector: a pasted web address offers to import its page in its place (`import-url/paste.ts`).
+  // A pasted web address offers to import its page in its place (`import-url/paste.ts`).
   const address = pastedId ? pastedWebAddress(text) : null
   if (!pastedId || (!markup && !address)) return pastedId !== null
   // The step this paste made, which the offer and its undo are about, whatever is pasted later.

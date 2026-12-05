@@ -1,4 +1,4 @@
-import type { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
+import type { useViewportKind } from '@onnich/vue/editor/viewport-kind'
 
 import { toggleChatPanel } from '@/app/ai/chat/panel'
 import type { EditorStore } from '@/app/editor/active-store'

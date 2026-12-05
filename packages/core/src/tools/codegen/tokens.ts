@@ -1,10 +1,10 @@
 import * as v from 'valibot'
 
-import { VARIABLE_TYPES, type SceneGraph, type VariableType } from '@open-pencil/scene-graph'
+import { VARIABLE_TYPES, type SceneGraph, type VariableType } from '@onnich/scene-graph'
 
 import { graphOf } from '#core/figma-api/graph'
 import type { DesignTokenFile } from '#core/io/formats/design-tokens'
-import { defineTool } from '#core/tools/schema'
+import { defineTool, noTargets } from '#core/tools/schema'
 
 export type TokenExportOptions = {
   format: 'css' | 'tailwind'
@@ -42,7 +42,7 @@ export async function exportTokenStylesheet(
   )
   if (ids.size === 0) return { css: '', tokenCount: 0, issues: [] }
 
-  const { tokenStylesheet } = await import('@open-pencil/dom-css/export')
+  const { tokenStylesheet } = await import('@onnich/dom-css/export')
   const { css, issues } = await tokenStylesheet(graph, {
     format: options.format,
     include: (variable) => ids.has(variable.id)
@@ -102,6 +102,7 @@ export const importDesignTokens = defineTool({
     ),
     styles: v.optional(v.pipe(v.boolean(), v.description('Make text and effect styles')), true)
   }),
+  targets: noTargets,
   execute: async (figma, args) => {
     const tokens = await import('#core/io/formats/design-tokens')
     const bundle = tokens.readDesignTokens(args.files)

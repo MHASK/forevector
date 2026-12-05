@@ -1,5 +1,5 @@
 /**
- * Forevector: the order Home imports files in, as Figma's file browser does. Each file is read
+ * The order Home imports files in, as Figma's file browser does. Each file is read
  * into a document in a tab of its own; where Home shows a place on a team server or in a bucket,
  * the document is uploaded there, and elsewhere it stays the file it was read from, listed in
  * Recents. The first file stays open, as Figma opens what it imported; the rest close once they

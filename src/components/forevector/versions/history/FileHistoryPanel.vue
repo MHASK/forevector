@@ -8,8 +8,8 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed, ref } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { teamFilePlace } from '@/app/forevector/team-files/place'
@@ -37,7 +37,7 @@ import historyTheme from '@/theme/forevector/versions/history'
 import FileHistoryEntry from './FileHistoryEntry.vue'
 
 /**
- * Forevector: the version history of a file in the right sidebar, for every file (plans: `diff.md`,
+ * The version history of a file in the right sidebar, for every file (plans: `diff.md`,
  * SIMPLIFIED FOR DESIGN, History), in Aura's trace timeline look: Current version first, then by
  * day, newest first, the file's saved versions, its merges ("Merged: Make onboarding dark") and its
  * agent runs ("Claude · 14 layers"). Picking one shows it read-only in place of the document;
@@ -55,7 +55,7 @@ const dates = useDateFormat()
 const history = computed(() => fileHistoryOf(shown))
 const shownId = computed(() => history.value?.preview?.entry.id ?? null)
 const restoring = ref(false)
-// Forevector: a file a team server kept from before, once it stores no team files, takes no
+// A file a team server kept from before, once it stores no team files, takes no
 // restore: its versions open to look at, and a copy saved to this device is edited instead.
 const teamFiles = useMessages('work/team-files')
 const kept = computed(() => teamFilePlace(list.document.value) === 'kept')

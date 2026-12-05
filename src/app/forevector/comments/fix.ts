@@ -1,5 +1,5 @@
 /**
- * Forevector: "Fix with agent" on a comment thread (Wave 1 item 1.5). The thread goes to this
+ * "Fix with agent" on a comment thread (Wave 1 item 1.5). The thread goes to this
  * device's own agent, the editor's chat on the document in front, as one message: what the thread
  * asks, where it is pinned, the pictures people left in it, and how to answer: make the change,
  * reply in the thread with what changed, and resolve it. Everyone in the file sees the reply and
@@ -11,11 +11,11 @@
  */
 import { nextTick } from 'vue'
 
-import { resolveEditorProfile, type EditorProfileInputs } from '@open-pencil/core'
-import { providerKind } from '@open-pencil/core/constants'
-import type { CommentImage, CommentThread, SceneGraph } from '@open-pencil/scene-graph'
-import { findLiveCommentThread, liveReplies, readComments } from '@open-pencil/scene-graph/comments'
-import { messageStores } from '@open-pencil/vue/i18n'
+import { resolveEditorProfile, type EditorProfileInputs } from '@onnich/core'
+import { providerKind } from '@onnich/core/constants'
+import type { CommentImage, CommentThread, SceneGraph } from '@onnich/scene-graph'
+import { findLiveCommentThread, liveReplies, readComments } from '@onnich/scene-graph/comments'
+import { messageStores } from '@onnich/vue/i18n'
 
 import { createImagePreviewURL } from '@/app/ai/attachment/image/prepare'
 import { MAX_IMAGE_ATTACHMENTS } from '@/app/ai/attachment/image/types'
@@ -104,7 +104,7 @@ export function commentFixConversation(brief: Pick<CommentFixBrief, 'messages'>)
 
 /** The layer a thread is pinned to as the chat links it, so the person can open it. */
 function layerLink(layer: CommentFixBrief['layer']): string {
-  return layer ? `[${layer.name}](tomadora://node/${layer.id})` : ''
+  return layer ? `[${layer.name}](onnich://node/${layer.id})` : ''
 }
 
 /**

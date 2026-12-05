@@ -1,6 +1,6 @@
 import { count, params } from '@nanostores/i18n'
 
-/** Forevector: copy for the editor's Tasks tab, after Aura's. */
+/** Copy for the editor's Tasks tab, after Aura's. */
 export const workTasksMessageDefaults = {
   tasks: 'Tasks',
   tasksDescription: 'Work for people and agents, each pointing at a file, page or frame.',

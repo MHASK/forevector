@@ -2,7 +2,7 @@ import { invoke } from '@tauri-apps/api/core'
 import { lstat, remove, rename, writeFile as tauriWrite } from '@tauri-apps/plugin-fs'
 import * as v from 'valibot'
 
-import { createMutex } from '@open-pencil/std/async'
+import { createMutex } from '@onnich/std/async'
 
 import { describeDiagnosticError, recordDocumentFailure } from '@/app/diagnostics'
 import type { DocumentKeeper } from '@/app/document/io/types'
@@ -25,7 +25,7 @@ type DocumentWriterOptions = {
   setSavedVersion: (version: number) => void
   setLastWriteTime: (time: number) => void
   /** Draws the cover storage shows of the document as it is saved, with the provider's `draw`. */
-  buildCover?: (draw: StorageCoverDrawer) => Uint8Array | null
+  buildCover?: (draw: StorageCoverDrawer) => Promise<Uint8Array | null>
   /** A desktop save replaced the file, which a watcher on the old one may no longer see. */
   onFileReplaced?: () => void
   onWriteSuccess?: (version: number) => void | Promise<void>
@@ -132,7 +132,8 @@ export function createDocumentWriter({
       if (storage) {
         // Drawn before the file is read out, from the same state the file holds.
         const draw = storageCoverDrawer(storage.providerId)
-        const coverBytes = draw ? (buildCover?.(draw) ?? null) : null
+        // Drawn over slices of the main thread, as the document stands when it ends.
+        const coverBytes = draw ? ((await buildCover?.(draw)) ?? null) : null
         await persistStorageCanvasLocally({
           ...storageLocationOf(storage),
           canvasId: storage.documentId,

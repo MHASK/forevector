@@ -1,7 +1,7 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { specBlockText } from '@open-pencil/scene-graph/generated'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { readSpecBlock } from '@open-pencil/scene-graph/specs'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { specBlockText } from '@onnich/scene-graph/generated'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import { readSpecBlock } from '@onnich/scene-graph/specs'
 
 import { recordEdit, recordEditAsync } from '#core/editor/history/edit'
 import type { EditorContext } from '#core/editor/types'

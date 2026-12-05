@@ -4,8 +4,8 @@ import type {
   ComponentPropertyDefinition,
   ComponentPropertyType,
   SceneGraph
-} from '@open-pencil/scene-graph'
-import { createComponentPropertyId } from '@open-pencil/scene-graph/components'
+} from '@onnich/scene-graph'
+import { createComponentPropertyId } from '@onnich/scene-graph/components'
 
 import { assertNodeEditable } from '#core/editor/capabilities'
 import type { EditorContext } from '#core/editor/types'

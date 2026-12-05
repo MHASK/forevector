@@ -1,8 +1,8 @@
 import { uniq } from 'es-toolkit/array'
 import { computed, onScopeDispose, watch } from 'vue'
 
-import type { ComponentPropertyDefinition, SceneNode } from '@open-pencil/scene-graph'
-import { exposedInstances, findComponentPropertyTargets } from '@open-pencil/scene-graph/components'
+import type { ComponentPropertyDefinition, SceneNode } from '@onnich/scene-graph'
+import { exposedInstances, findComponentPropertyTargets } from '@onnich/scene-graph/components'
 
 import {
   compatibleComponentPropertyDefinitions,

@@ -1,7 +1,8 @@
+export { colorTokenCSS } from './decode'
 export { exportDesignTokens, RESOLVER_FILE, STYLES_FILE, type DesignTokenExport } from './export'
 export {
   designTokenIssueMessage,
-  OPENPENCIL_EXTENSION,
+  ONNICH_EXTENSION,
   RESOLVER_VERSION,
   type DesignToken,
   type DesignTokenFile,

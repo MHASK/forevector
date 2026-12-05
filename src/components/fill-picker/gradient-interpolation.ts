@@ -1,9 +1,9 @@
 import { omit } from 'es-toolkit'
 
-import type { Fill, GradientInterpolation } from '@open-pencil/scene-graph'
+import type { Fill, GradientInterpolation } from '@onnich/scene-graph'
 
 /**
- * Forevector: the colour space each Interpolation choice blends in, as its menu row names it under
+ * The colour space each Interpolation choice blends in, as its menu row names it under
  * the choice. These are the spaces' own names, the same in every language, so no catalog has them.
  */
 export const INTERPOLATION_SPACES: Record<GradientInterpolation, string> = {

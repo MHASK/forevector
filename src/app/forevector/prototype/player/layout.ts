@@ -1,10 +1,10 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import type { Rect, Vector } from '@onnich/scene-graph/primitives'
 
 import { scrollOf, type PlayerState } from './state'
 
 /**
- * Forevector: where things are in a playing prototype: a frame placed on the window, the frames
+ * Where things are in a playing prototype: a frame placed on the window, the frames
  * inside it that scroll and how far they can, and how far each layer is moved by the scrolling
  * around it, fixed and sticky layers kept in place.
  */

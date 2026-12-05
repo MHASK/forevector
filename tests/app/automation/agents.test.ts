@@ -1,12 +1,13 @@
 import { afterEach, beforeEach, describe, expect, jest, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import {
   MCP_AGENT_GONE_MS,
   MCP_AGENT_IDLE_MS,
   SESSION_GRACE_MS,
+  SESSION_SILENT_MS,
   agentFinished,
   agentHandleOf,
   agentSessionOpened,
@@ -15,6 +16,7 @@ import {
   noteToolCall,
   readAgentSession,
   restAgents,
+  sessionAlive,
   sessionDisconnected,
   sessionReconnected,
   subagentFinished,
@@ -26,7 +28,7 @@ import {
 } from '@/app/automation/agents'
 import { createEditorStore, type EditorStore } from '@/app/editor/session'
 import { claimFrames, claimHolders } from '@/app/forevector/teammates/claims'
-import { presenceOf } from '@/app/presence/registry'
+import { presenceOf, renameAgent } from '@/app/presence/registry'
 import { appPreferences } from '@/app/settings/preferences/store'
 
 const claude: AgentSession = { session: 'session-1', kind: 'mcp', client: 'claude-code' }
@@ -206,6 +208,105 @@ describe('a session whose connection drops', () => {
   })
 })
 
+describe('a session whose program dies without a goodbye', () => {
+  const back: AgentSession = { session: 'session-back', kind: 'mcp', client: 'claude-code' }
+  const codex: AgentSession = { session: 'session-codex', kind: 'mcp', client: 'codex' }
+
+  afterEach(() => {
+    endAgentSession(back.session)
+    endAgentSession(codex.session)
+  })
+
+  /** Claude Code at work holding a frame, its bridge beating; Codex at work beside it. */
+  function crashing() {
+    const frame = store.graph.createNode('FRAME', pageId(), { width: 200, height: 200 })
+    agentStarted(store, codex, pageId())
+    agentStarted(store, claude, pageId())
+    const handle = expectDefined(agentHandleOf(store, claude), 'agent')
+    claimFrames(store, handle, [frame.id])
+    handle.update({ status: 'editing', writing: true })
+    sessionAlive(claude.session)
+    return { frame, name: handle.name }
+  }
+
+  const names = () => agents().map((agent) => agent.name)
+
+  test('leaves the room, frames and all, once its beats stop', () => {
+    const { name } = crashing()
+    expect(names()).toEqual(['Codex', name])
+    jest.advanceTimersByTime(SESSION_SILENT_MS - 1)
+    sessionAlive(claude.session)
+    jest.advanceTimersByTime(SESSION_SILENT_MS - 1)
+    expect(names()).toEqual(['Codex', name])
+    // The process is gone: no more beats.
+    jest.advanceTimersByTime(1)
+    expect(names()).toEqual(['Codex'])
+    expect(claimHolders(store)).toEqual([])
+    expect(agentHandleOf(store, claude)).toBeNull()
+  })
+
+  test('the same program coming back is the same agent, by name, not a third one', () => {
+    const { name } = crashing()
+    jest.advanceTimersByTime(SESSION_SILENT_MS)
+    agentStarted(store, back, pageId())
+    expect(names()).toEqual(['Codex', name])
+    expect(agentHandleOf(store, back)?.name).toBe(name)
+    // A program that only slept, its session the same, comes back too.
+    sessionAlive(back.session)
+    jest.advanceTimersByTime(SESSION_SILENT_MS)
+    expect(names()).toEqual(['Codex'])
+    agentStarted(store, back, pageId())
+    expect(names()).toEqual(['Codex', name])
+  })
+
+  test('another program does not take its place, and a lost agent goes for good in time', () => {
+    crashing()
+    // Mo had renamed his agent; coming back, it goes by that name again.
+    renameAgent(store, expectDefined(agentHandleOf(store, claude), 'agent').id, 'Designer')
+    jest.advanceTimersByTime(SESSION_SILENT_MS)
+    const other: AgentSession = { session: 'session-cursor', kind: 'mcp', client: 'cursor' }
+    agentStarted(store, other, pageId())
+    agentStarted(store, back, pageId())
+    expect(names()).toEqual(['Codex', 'Cursor', 'Designer'])
+    endAgentSession(other.session)
+
+    sessionAlive(back.session)
+    jest.advanceTimersByTime(SESSION_SILENT_MS)
+    jest.advanceTimersByTime(MCP_AGENT_GONE_MS)
+    agentStarted(store, back, pageId())
+    // With nothing left to take over, it starts as a new agent of its program; Codex, quiet as
+    // long, went too.
+    expect(names()).toEqual(['Claude Code'])
+  })
+
+  test('an app too busy to hear the beats does not lose the session', () => {
+    const { name } = crashing()
+    // A long task holds the app: the clock moves on, and the beats wait behind it.
+    jest.setSystemTime(Date.now() + SESSION_SILENT_MS)
+    jest.advanceTimersByTime(SESSION_SILENT_MS)
+    sessionAlive(claude.session)
+    jest.advanceTimersByTime(SESSION_SILENT_MS - 1)
+    expect(names()).toEqual(['Codex', name])
+  })
+
+  test('while the app’s own connection is down, its grace decides, not the silence', () => {
+    const { name } = crashing()
+    sessionDisconnected(claude.session)
+    jest.advanceTimersByTime(SESSION_GRACE_MS - 1)
+    expect(names()).toEqual(['Codex', name])
+    sessionReconnected(claude.session)
+    sessionAlive(claude.session)
+    jest.advanceTimersByTime(SESSION_SILENT_MS)
+    expect(names()).toEqual(['Codex'])
+  })
+
+  test('a session that never beats stays until it ends or goes quiet for long', () => {
+    agentStarted(store, claude, pageId())
+    jest.advanceTimersByTime(SESSION_SILENT_MS * 10)
+    expect(agents()).toHaveLength(1)
+  })
+})
+
 describe("the app's own ACP and Pi chats", () => {
   const status = (session: AgentSession) =>
     agents().find((agent) => agent.kind === session.kind)?.status
@@ -237,7 +338,7 @@ describe("the app's own ACP and Pi chats", () => {
   })
 })
 
-describe("a chat's agent reaching OpenPencil's tools", () => {
+describe("a chat's agent reaching Onnich's tools", () => {
   test('the chat goes on once the server says its own agent opened a session', async () => {
     const watch = watchChatAgent('0123456789abcdef')
     let connected = false
@@ -374,7 +475,7 @@ describe("a coding agent's subagents", () => {
   })
 
   test('the view moves on to another agent at work when the followed subagent finishes', () => {
-    // Forevector: following agents as they work is the person's to turn on.
+    // Following agents as they work is the person's to turn on.
     appPreferences.value.chat.followAgents = true
     try {
       reported('toolu_a1', 'subagent-a')
@@ -452,7 +553,7 @@ describe("a coding agent's subagents", () => {
     subagentFinished(CHAT, 'subagent-a')
     expect(agents()).toEqual([])
 
-    // An inner call that reaches OpenPencil after its subagent finished is the chat's own agent's.
+    // An inner call that reaches Onnich after its subagent finished is the chat's own agent's.
     expect(withSubagent({ ...acp, call: 'toolu_a1' }).subagent).toBeUndefined()
     const own = work('toolu_a1')
     expect(agents()).toHaveLength(1)

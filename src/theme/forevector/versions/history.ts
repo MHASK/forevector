@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: the version history in the right sidebar, in Aura's trace timeline look
+ * The version history in the right sidebar, in Aura's trace timeline look
  * (`ui/trace-timeline.css`, `trace/time-machine.css`), sized for the sidebar:
  * - `panel`, `list`: the sidebar's column on the ground colour, the list scrolling under the header.
  * - `day`: a day's heading, `.ui-trace-caption`'s 12px/450 muted.

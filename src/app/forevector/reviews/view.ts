@@ -1,5 +1,5 @@
 /**
- * Forevector: what the editor shows of a review (user, 2026-12-04: "Reviews"), worked out apart
+ * What the editor shows of a review (user, 2026-12-04: "Reviews"), worked out apart
  * from the components that show it: the frames a selection asks about, where the canvas menu puts
  * Request review…, a review thread as its messages and steps in order, where a review stands for
  * one person in the comments list, which reviews the panel's Reviews tab lists, the colour each
@@ -14,10 +14,10 @@ import type {
   CommentThread,
   SceneGraph,
   SceneNode
-} from '@open-pencil/scene-graph'
-import { isReviewThread, type ReviewState } from '@open-pencil/scene-graph/comments'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import type { MenuEntry } from '@open-pencil/vue/editor/menu-model'
+} from '@onnich/scene-graph'
+import { isReviewThread, type ReviewState } from '@onnich/scene-graph/comments'
+import type { Color } from '@onnich/scene-graph/primitives'
+import type { MenuEntry } from '@onnich/vue/editor/menu-model'
 
 /** The layers a review covers as frames: frames, components and their sets, and instances. */
 const FRAME_TYPES: ReadonlySet<SceneNode['type']> = new Set([

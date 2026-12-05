@@ -1,5 +1,6 @@
 import type { CloudFetch } from '#cloud/client/discovery'
 import {
+  ROOM_PROTOCOL_HEADER,
   sendsTokenSafely,
   type AccountEntitlements,
   type BillingToken,
@@ -7,7 +8,7 @@ import {
   type ServicesToken
 } from '#cloud/contract'
 
-import { anySignal, DEADLINE_MS } from '@open-pencil/std/timing'
+import { anySignal, DEADLINE_MS } from '@onnich/std/timing'
 
 import { createCommentRequests, createSharedCommentRequests } from './comments'
 import { createCommunityRequests } from './community'
@@ -16,8 +17,9 @@ import { createDocumentRequests } from './documents'
 import { createImageRequests } from './images'
 import { createLibraryRequests } from './libraries'
 import { CloudAPIError } from './response'
-// Forevector: passes to the peer-to-peer rooms of a project's files.
+// Passes to the peer-to-peer rooms of a project's files.
 import { createRoomPassRequests } from './room-passes'
+import { createRoomProtocolRequests } from './room-protocol'
 import { createSharingRequests } from './sharing'
 import { createTeamRequests } from './teams'
 import { createVersionRequests } from './versions'
@@ -31,13 +33,19 @@ export type CloudRequestOptions = {
   fetch?: CloudFetch
   signal?: AbortSignal
   accessToken?: string
+  /**
+   * The latest room protocol this editor opens team files' rooms with, named on every
+   * request (`ROOM_PROTOCOL_HEADER`). Only for servers whose discovery names room protocols:
+   * an older one's CORS would refuse the header.
+   */
+  roomProtocol?: number
 }
 
 function apiURL(baseURL: string): string {
   const url = new URL(baseURL)
   if (url.protocol !== 'https:' && url.protocol !== 'http:') {
-    // Forevector: the server product's name, here and below.
-    throw new CloudAPIError('Tomadora Cloud API URL must use HTTP or HTTPS', 0)
+    // The server product's name, here and below.
+    throw new CloudAPIError('Onnich Cloud API URL must use HTTP or HTTPS', 0)
   }
   url.pathname = url.pathname.replace(/\/$/, '')
   url.search = ''
@@ -64,11 +72,14 @@ function boundedFetch(fetch: CloudFetch = globalThis.fetch): CloudFetch {
 export function createCloudAPIClient(baseURL: string, options: CloudRequestOptions = {}) {
   // An access token goes only where nobody between can read it, as services tokens do.
   if (options.accessToken && !sendsTokenSafely(apiURL(baseURL))) {
-    throw new CloudAPIError('Tomadora Cloud takes an access token only over HTTPS', 0)
+    throw new CloudAPIError('Onnich Cloud takes an access token only over HTTPS', 0)
   }
   const contract = createCloudContractClient(apiURL(baseURL), {
     fetch: boundedFetch(options.fetch),
-    headers: options.accessToken ? { Authorization: `Bearer ${options.accessToken}` } : {},
+    headers: {
+      ...(options.accessToken && { Authorization: `Bearer ${options.accessToken}` }),
+      ...(options.roomProtocol && { [ROOM_PROTOCOL_HEADER]: String(options.roomProtocol) })
+    },
     signal: options.signal
   })
 
@@ -102,12 +113,14 @@ export function createCloudAPIClient(baseURL: string, options: CloudRequestOptio
     ...createSharedCommentRequests(contract.sharedComments),
     ...createSharingRequests(contract.sharing, contract.publicSharing),
     ...createCommunityRequests(contract.community),
-    // Forevector: teams, projects, groups, workspace sign-in, invite links, and the audit log.
+    // Teams, projects, groups, workspace sign-in, invite links, and the audit log.
     ...createTeamRequests(contract.teams),
-    // Forevector: the server's copy of each project's work space.
+    // The server's copy of each project's work space.
     ...createWorkRequests(contract.work),
-    // Forevector: passes to the peer-to-peer rooms of a project's files.
-    ...createRoomPassRequests(contract.roomPasses)
+    // Passes to the peer-to-peer rooms of a project's files.
+    ...createRoomPassRequests(contract.roomPasses),
+    // Team files' live rooms over a stored revision.
+    ...createRoomProtocolRequests(contract.roomProtocol)
   }
 }
 

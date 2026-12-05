@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { sumBy } from 'es-toolkit'
 import { computed, ref } from 'vue'
 
-import type { MetricsSnapshot } from '@open-pencil/feedback/contract'
+import type { MetricsSnapshot } from '@onnich/feedback/contract'
 
 import { presetRange } from '@/app/metrics/range'
 import type { MetricsRange } from '@/app/metrics/range'
@@ -330,7 +330,7 @@ function scope(
         top: [
           { name: 'Google', value: 1722 },
           { name: 'github.com', value: 847 },
-          { name: 'openpencil.dev', value: 467 },
+          { name: 'example.com', value: 467 },
           { name: 'Bing', value: 124 },
           { name: 'youtube.com', value: 80 }
         ]
@@ -354,12 +354,12 @@ function scope(
     npm: {
       daily: inRange(npmDaily),
       packages: [
-        { name: '@open-pencil/core', value: 21_840 },
-        { name: '@open-pencil/scene-graph', value: 9_120 },
-        { name: '@open-pencil/fig', value: 4_515 },
-        { name: '@open-pencil/vue', value: 2_960 },
-        { name: '@open-pencil/mcp', value: 1_230 },
-        { name: '@open-pencil/cli', value: 941 }
+        { name: '@onnich/core', value: 21_840 },
+        { name: '@onnich/scene-graph', value: 9_120 },
+        { name: '@onnich/fig', value: 4_515 },
+        { name: '@onnich/vue', value: 2_960 },
+        { name: '@onnich/mcp', value: 1_230 },
+        { name: '@onnich/cli', value: 941 }
       ]
     },
     usage: withUsage
@@ -415,7 +415,7 @@ const story = (frame: string, withUsage = true, withActivity = true, withCloud =
       const snapshot = computed(() => scope(range.value, withUsage, withActivity, withCloud))
       return { range, snapshot }
     },
-    template: `<div class="${frame}"><MetricsDashboard host="feedback.openpencil.dev" :snapshot="snapshot" v-model:range="range" /></div>`
+    template: `<div class="${frame}"><MetricsDashboard host="feedback.example.com" :snapshot="snapshot" v-model:range="range" /></div>`
   })
 })
 

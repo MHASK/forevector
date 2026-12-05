@@ -1,4 +1,4 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /** A pin's bubble is this many pixels square: `p-1` around a 24px avatar, or `size-8`. */
 export const COMMENT_PIN_SIZE = 32
@@ -19,14 +19,14 @@ export default {
     // A 32px speech bubble whose square corner points at the commented spot, as Figma draws it;
     // hovering opens it in place into a preview of the comment.
     // The active pin is ringed in the accent, so focus keeps the same ring rather than focusStyles.
-    // Forevector: its edge is the field border (white on a dark canvas, ink on a light one), so
+    // Its edge is the field border (white on a dark canvas, ink on a light one), so
     // the bubble reads on both and its avatar never floats loose as a coloured blob.
     pin: 'group/pin pointer-events-auto absolute flex w-max -translate-y-full cursor-pointer touch-none items-start rounded-2xl rounded-es-none bg-panel p-1 text-start shadow-md ring-1 ring-input-border outline-none select-none hover:shadow-lg focus-visible:ring-2 focus-visible:ring-accent data-[active]:ring-2 data-[active]:ring-accent data-[draft]:pointer-events-none data-[draft]:size-8 data-[draft]:bg-accent data-[dragging]:cursor-grabbing data-[dragging]:shadow-lg data-[resolved]:grayscale',
     // Grows from nothing to its content's size, so the bubble opens smoothly in both directions.
     pinPreview:
       'grid grid-cols-[0fr] grid-rows-[0fr] opacity-0 transition-[grid-template-columns,grid-template-rows,opacity] duration-150 ease-out group-hover/pin:grid-cols-[1fr] group-hover/pin:grid-rows-[1fr] group-hover/pin:opacity-100 group-focus-visible/pin:grid-cols-[1fr] group-focus-visible/pin:grid-rows-[1fr] group-focus-visible/pin:opacity-100 motion-reduce:transition-none',
     // Pins crowded together when zoomed out, as one round bubble with their count, as in Figma.
-    // Forevector: edged as a pin is.
+    // Edged as a pin is.
     cluster: [
       'pointer-events-auto absolute flex size-16 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-panel text-sm font-medium text-surface shadow-md ring-1 ring-input-border select-none hover:shadow-lg',
       focusStyles.ringStrong
@@ -56,12 +56,12 @@ export default {
     // One line with the send button beside it, growing as the comment does, as in Figma.
     // People offered for an `@`, just above the composer, as menus are drawn.
     mentions: 'absolute bottom-full inset-s-0 z-10 mb-1 w-56',
-    // Forevector: wraps, so the pictures it holds take a row of their own above the text.
+    // Wraps, so the pictures it holds take a row of their own above the text.
     composer:
       'relative flex flex-wrap items-end gap-1 rounded-lg border border-border bg-input py-1 pe-1 ps-3 focus-within:border-ring focus-within:ring-1 focus-within:ring-ring',
     composerInput:
       'max-h-40 min-w-0 flex-1 resize-none bg-transparent py-0.5 text-xs leading-5 text-surface outline-none placeholder:text-muted',
-    // Forevector: pictures in a comment: the composer's, each with a way to take it out, and a
+    // Pictures in a comment: the composer's, each with a way to take it out, and a
     // message's, each opening larger.
     composerImages: 'flex basis-full flex-wrap gap-1 pt-1 pe-2',
     composerImage:

@@ -1,7 +1,7 @@
 /*
- * Forevector: the editor's chrome and every floating surface in the compact panel's measured look
+ * The editor's chrome and every floating surface in the compact panel's measured look
  * (tokens in controls.css, generated). Unlayered and imported after aura.css, so it wins over
- * Aura's roles where they meet. Upstream components keep their semantic utilities (`text-surface`,
+ * Aura's roles where they meet. Components keep their semantic utilities (`text-surface`,
  * `bg-panel`, `border-border`, `bg-hover`); inside these surfaces those slots are re-pointed at the
  * measured values, so each part follows without its markup changing.
  */

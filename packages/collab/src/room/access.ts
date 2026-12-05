@@ -1,7 +1,7 @@
 import * as Y from 'yjs'
 
 /*
- * Forevector: who may change a peer-to-peer room's document. Peers meet without a server between
+ * Who may change a peer-to-peer room's document. Peers meet without a server between
  * them, so each one checks what the others send: a peer shows a pass that the coordination server
  * signed with its role, and its document writes are taken only as far as that role allows. A
  * peer's own client keeps to its role too, but a changed client could not get past the others.
@@ -16,11 +16,16 @@ export type PeerRole = 'view' | 'comment' | 'edit'
  */
 export const COMMENT_ROOTS: ReadonlySet<string> = new Set(['commentThreads', 'edits'])
 
-/** What a peer's proof showed: its role, and when the pass behind it runs out. */
+/** What a peer's proof showed: its role, when the pass behind it runs out, and whose it is. */
 export interface PeerGrant {
   readonly role: PeerRole
   /** In milliseconds since the epoch; a pass without it holds as long as the room lasts. */
   readonly expiresAt?: number
+  /**
+   * Whose pass it is, as its signer vouches, such as a team server's account ID; absent where
+   * whoever holds the room's key may sign passes, so none of them says who anyone is.
+   */
+  readonly subject?: string
 }
 
 /**

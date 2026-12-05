@@ -1,8 +1,8 @@
 import { uniq } from 'es-toolkit'
 
-import { canvasRootId, type Editor } from '@open-pencil/core'
-import { getAxisAlignedWorldBounds } from '@open-pencil/scene-graph/coordinate'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import { canvasRootId, type Editor } from '@onnich/core'
+import { getAxisAlignedWorldBounds } from '@onnich/scene-graph/coordinate'
+import type { Rect } from '@onnich/scene-graph/primitives'
 
 import { isPastPointerDragThreshold } from '#vue/shared/input/drag-threshold'
 import type { DragMarquee } from '#vue/shared/input/types'
@@ -20,14 +20,14 @@ function encloses(outer: Rect, inner: Rect) {
   )
 }
 
-/** Forevector: what the keys held during a marquee change, as in Figma. */
+/** What the keys held during a marquee change, as in Figma. */
 export interface MarqueeOptions {
   /** ⌘ (Ctrl elsewhere): select the nested layers the marquee touches, not their containers. */
   deep?: boolean
 }
 
 /**
- * Forevector: the innermost visible, unlocked layers under `parentId` that the marquee touches, as
+ * The innermost visible, unlocked layers under `parentId` that the marquee touches, as
  * Figma's ⌘ marquee selects: a group or frame with layers is looked into, never taken whole.
  */
 function nestedHits(editor: Editor, parentId: string, marquee: Rect, hits: string[]) {
@@ -71,7 +71,7 @@ export function handleMarqueeMove(
     }
   }
 
-  // Forevector: a Shift marquee keeps what was selected and adds what it touches.
+  // A Shift marquee keeps what was selected and adds what it touches.
   editor.select(d.keptIds ? uniq([...d.keptIds, ...hits]) : hits)
   editor.setMarquee(marquee)
 }

@@ -2,8 +2,8 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useLocale, useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { useLocale, useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { STATUS_STAGE, TASK_STATUSES } from '@/app/forevector/work/model'
 import { groupByStatus, stepStatus } from '@/app/forevector/work/tasks/view/group'
@@ -27,7 +27,7 @@ import TasksTaskMenu from './TasksTaskMenu.vue'
 import type { TaskOpen } from './types'
 
 /**
- * Forevector: the Board lens, Aura's `TasksBoardView` (aura-shell
+ * The Board lens, Aura's `TasksBoardView` (aura-shell
  * `components/tasks/TasksBoardView.tsx`) on `TaskBoard`, `TaskBoardColumn`, `TaskBoardCard` and
  * `TaskCardContent` (`components/ui/tasks-board.tsx:41-243`): a column per status with its glyph,
  * name and count, a line saying what the column is for when it is empty, and a quick add under

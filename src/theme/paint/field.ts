@@ -1,7 +1,7 @@
-import { panelFieldBase } from '@open-pencil/theme'
+import { panelFieldBase } from '@onnich/theme'
 
 /**
- * A paint row: swatch, value, opacity, and variable button in one field. Forevector: the measured
+ * A paint row: swatch, value, opacity, and variable button in one field. The measured
  * colour row, one elevated control: a 24px cell holding the 16px swatch, the hex in uppercase, and
  * inside its end a 48px opacity field in gray-2, right-aligned 6 from its edge, with no fill or
  * line of its own; a variable button follows in its 20px cell.

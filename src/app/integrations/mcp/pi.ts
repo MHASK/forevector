@@ -1,4 +1,4 @@
-import { MCP_AGENT_HEADER, OPEN_PENCIL_MCP_SERVER } from '@open-pencil/core/constants'
+import { MCP_AGENT_HEADER, ONNICH_MCP_SERVER } from '@onnich/core/constants'
 
 import { getMCPClientToken } from '@/app/automation/mcp/client-token'
 import { getMCPServerURL } from '@/app/automation/mcp/spawn'
@@ -48,7 +48,7 @@ export async function buildPiMCPServers(options?: {
   )
   return {
     ...Object.fromEntries(entries),
-    [OPEN_PENCIL_MCP_SERVER]: {
+    [ONNICH_MCP_SERVER]: {
       url: getMCPServerURL(),
       // The Pi harness chat's tool calls show as its agent rather than an outside MCP client.
       headers: {

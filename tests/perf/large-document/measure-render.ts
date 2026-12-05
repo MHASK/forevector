@@ -13,11 +13,11 @@
 
 import { CryptoHasher } from 'bun'
 
-import { createEditor } from '@open-pencil/core'
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { fontManager } from '@open-pencil/core/text'
+import { createEditor } from '@onnich/core'
+import { SkiaRenderer } from '@onnich/core/canvas'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import { parseFigFile } from '@onnich/core/io/formats/fig'
+import { fontManager } from '@onnich/core/text'
 
 import { cpuMs, printJSON, readArgs, readBytes, writeBytes } from './args'
 import { LARGE_DOCUMENT_FONTS } from './scene'

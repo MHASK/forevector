@@ -1,10 +1,10 @@
 import { expect, test } from 'bun:test'
 
-import { SceneGraph, type VariableValue } from '@open-pencil/scene-graph'
+import { SceneGraph, type VariableValue } from '@onnich/scene-graph'
 import {
   mapVariableValueReferences,
   variablesResolvingThrough
-} from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/variables'
 
 function setup() {
   const graph = new SceneGraph()

@@ -1,5 +1,5 @@
 /**
- * Forevector: what a person may do with one message of a comment thread, its first comment or a
+ * What a person may do with one message of a comment thread, its first comment or a
  * reply (user, 2026-12-04: comment-mode parity): react to it with an emoji, rewrite their own,
  * and delete it. The thread must be one of the document the comment UI follows (`useComments`),
  * so a card showing comments from elsewhere offers none of it.
@@ -16,7 +16,7 @@
 import { createGlobalState } from '@vueuse/core'
 import { computed } from 'vue'
 
-import type { CommentReaction, CommentThread } from '@open-pencil/scene-graph'
+import type { CommentReaction, CommentThread } from '@onnich/scene-graph'
 import {
   commentTimestamp,
   editCommentThread,
@@ -26,7 +26,7 @@ import {
   shownReactions,
   toggleReaction,
   writeComments
-} from '@open-pencil/scene-graph/comments'
+} from '@onnich/scene-graph/comments'
 
 import { commentsKeptElsewhere } from '@/app/comments/document'
 import { useComments } from '@/app/comments/use'

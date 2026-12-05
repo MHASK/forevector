@@ -2,8 +2,8 @@ import { expect, spyOn, test } from 'bun:test'
 
 import { computed } from 'vue'
 
-import { createEditor } from '@open-pencil/core'
-import { fontManager } from '@open-pencil/core/text'
+import { createEditor } from '@onnich/core'
+import { fontManager } from '@onnich/core/text'
 
 import { createTypographyActions } from '#vue/controls/typography/actions'
 

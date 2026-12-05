@@ -13,8 +13,8 @@ import {
 } from 'reka-ui'
 import { computed, onMounted, useTemplateRef } from 'vue'
 
-import type { DocumentVersion } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { DocumentVersion } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { canLinkToVersions, cloudVersionLinkURL } from '@/app/cloud/documents/link'
 import { duplicateVersion, editVersion, restoreVersion } from '@/app/cloud/versions/actions'

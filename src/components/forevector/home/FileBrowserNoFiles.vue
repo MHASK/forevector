@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import EmptyState from '@/components/forevector/character/EmptyState.vue'
 
 /**
- * Forevector: a place on Home with no files yet: stacked artboards with the front one selected,
+ * A place on Home with no files yet: stacked artboards with the front one selected,
  * a heading, one line, and the ways to fill it in the default slot.
  */
 const { heading, detail } = defineProps<{ heading?: string; detail?: string }>()

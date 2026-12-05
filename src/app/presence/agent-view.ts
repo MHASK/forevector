@@ -1,15 +1,15 @@
 /**
- * Forevector: an agent's own view of a document, apart from the person's. Nothing an agent does
+ * An agent's own view of a document, apart from the person's. Nothing an agent does
  * moves the person's page, selection, or viewport: the page an agent switches to, the layers it
  * selects, and where it scrolls and zooms are its own, and people see them as its presence (its
  * cursor, its selection outline, and its page in the faces). Only following the agent moves the
  * person's view there (`./registry.ts`).
  */
-import { ZOOM_MAX, ZOOM_MIN } from '@open-pencil/core/constants'
-import type { FigmaAPI, FigmaViewportHost } from '@open-pencil/core/figma-api'
-import { screenCenterInWorld, screenToWorld } from '@open-pencil/core/geometry'
-import { computeContentBounds } from '@open-pencil/core/io/formats/raster'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+import { ZOOM_MAX, ZOOM_MIN } from '@onnich/core/constants'
+import type { FigmaAPI, FigmaViewportHost } from '@onnich/core/figma-api'
+import { screenCenterInWorld, screenToWorld } from '@onnich/core/geometry'
+import { computeContentBounds } from '@onnich/core/io/formats/raster'
+import type { Rect, Vector } from '@onnich/scene-graph/primitives'
 
 import type { EditorStore } from '@/app/editor/active-store'
 

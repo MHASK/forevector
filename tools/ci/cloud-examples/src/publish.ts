@@ -1,6 +1,6 @@
 import { parseArgs } from 'node:util'
 
-import { createCloudAPIClient, discoverCloud } from '@open-pencil/cloud/client'
+import { createCloudAPIClient, discoverCloud } from '@onnich/cloud/client'
 
 import { exampleCover } from './cover'
 import { EXAMPLES } from './examples'

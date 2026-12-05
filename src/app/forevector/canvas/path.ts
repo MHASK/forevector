@@ -2,7 +2,7 @@
  * Paths, as Figma's pen and pencil make them: points joined by lines, or by curves where a point
  * has handles. The pencil's trail is thinned and smoothed into a few curved points.
  */
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import type { Rect } from './state'
 
@@ -25,7 +25,7 @@ function controls(from: PathPoint, to: PathPoint): [Vector, Vector] | null {
 function segments(points: PathPoint[], closed: boolean): [PathPoint, PathPoint][] {
   const pairs: [PathPoint, PathPoint][] = []
   for (let i = 1; i < points.length; i++) pairs.push([points[i - 1], points[i]])
-  const first = points[0]
+  const first = points.at(0)
   const last = points.at(-1)
   if (closed && first && last && points.length > 2) pairs.push([last, first])
   return pairs
@@ -33,7 +33,7 @@ function segments(points: PathPoint[], closed: boolean): [PathPoint, PathPoint][
 
 /** An SVG path's `d`, its points moved by `offset`: lines, and curves where there are handles. */
 export function pathData(points: PathPoint[], closed: boolean, offset: Vector = { x: 0, y: 0 }) {
-  const first = points[0]
+  const first = points.at(0)
   if (!first) return ''
   const at = (point: Vector) => `${round(point.x - offset.x)} ${round(point.y - offset.y)}`
   const steps = [`M${at(first)}`]
@@ -105,8 +105,9 @@ function thin(trail: Vector[], tolerance: number): Vector[] {
 export function smoothTrail(trail: Vector[], tolerance = 1): PathPoint[] {
   const points = thin(trail, tolerance)
   return points.map((point, i) => {
-    const before = points[i - 1]
-    const after = points[i + 1]
+    // The first point has none before it, and the last none after.
+    const before = points[i - 1] as Vector | undefined
+    const after = points[i + 1] as Vector | undefined
     if (!before || !after) return { x: point.x, y: point.y }
     return {
       x: point.x,

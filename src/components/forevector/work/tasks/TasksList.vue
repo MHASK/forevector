@@ -2,8 +2,8 @@
 import { tv } from 'tailwind-variants'
 import { computed, ref } from 'vue'
 
-import { useLocale, useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { useLocale, useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { branchOfTask } from '@/app/forevector/versions/model'
 import type { Churn } from '@/app/forevector/versions/types'
@@ -29,7 +29,7 @@ import TasksTaskMenu from './TasksTaskMenu.vue'
 import type { TaskOpen } from './types'
 
 /**
- * Forevector: the List lens, Aura's `TasksListView` (aura-shell `components/tasks/TasksListView.tsx`)
+ * The List lens, Aura's `TasksListView` (aura-shell `components/tasks/TasksListView.tsx`)
  * on `TaskListGroup` and `TaskListItem` (`components/ui/tasks-list.tsx:12-121`): a collapsible
  * section per status with its glyph, name, count and a New task button, an empty In review or Done
  * section left out; each 44px row leads with its status menu, priority bars and handle, ends with

@@ -5,8 +5,8 @@ import type {
   NodeChange,
   Paint,
   StyleReference
-} from '@open-pencil/kiwi/fig/codec'
-import { isUnsetGuid, stringToGuid, UNSET_GUID } from '@open-pencil/kiwi/fig/guid'
+} from '@onnich/kiwi/fig/codec'
+import { isUnsetGuid, stringToGuid, UNSET_GUID } from '@onnich/kiwi/fig/guid'
 import type {
   ColorProfile,
   ComponentPropertyDefinition,
@@ -17,17 +17,17 @@ import type {
   SceneGraph,
   SceneNode,
   TextureEffectParams
-} from '@open-pencil/scene-graph'
-import { UNSET_GLASS, UNSET_NOISE, UNSET_TEXTURE } from '@open-pencil/scene-graph/constants'
-import { findInstanceAncestor } from '@open-pencil/scene-graph/instances'
-import type { Color, GUID, Matrix } from '@open-pencil/scene-graph/primitives'
-import { nonShaderEffectIndexes } from '@open-pencil/scene-graph/shaders'
-import { sharedStyleLayers } from '@open-pencil/scene-graph/shared-styles'
+} from '@onnich/scene-graph'
+import { UNSET_GLASS, UNSET_NOISE, UNSET_TEXTURE } from '@onnich/scene-graph/constants'
+import { findInstanceAncestor } from '@onnich/scene-graph/instances'
+import type { Color, GUID, Matrix } from '@onnich/scene-graph/primitives'
+import { nonShaderEffectIndexes } from '@onnich/scene-graph/shaders'
+import { sharedStyleLayers } from '@onnich/scene-graph/shared-styles'
 import {
   EFFECT_BINDING_PROPERTIES,
   effectBindingField,
   type TextStyleLookup
-} from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/variables'
 
 import { modeledEffectIndexes } from '../paint'
 import { variableAlias } from '../variable/bindings'
@@ -65,7 +65,7 @@ export function buildStyleReferences(graph: SceneGraph): ReadonlyMap<string, Sty
 
 /**
  * The GUID a layer names a style with: the record written for the local style of that ID, or
- * the GUID the ID spells. Styles made in OpenPencil, by token import or by pasting from another
+ * the GUID the ID spells. Styles made in Onnich, by token import or by pasting from another
  * document, have IDs that spell no GUID, so only their records can name them.
  */
 export function styleReferenceGuid(
@@ -183,6 +183,28 @@ export interface SceneNodeToKiwiContext {
   ) => KiwiNodeChange[]
 }
 
+/**
+ * The GUID of an ID spelled as two runs of digits around a colon, or null; read by
+ * hand, as a save reads every layer's ID several times over.
+ */
+function digitGuid(value: string): GUID | null {
+  const colon = value.indexOf(':')
+  if (colon <= 0 || colon === value.length - 1) return null
+  let sessionID = 0
+  for (let at = 0; at < colon; at++) {
+    const digit = value.charCodeAt(at) - 48
+    if (digit < 0 || digit > 9) return null
+    sessionID = sessionID * 10 + digit
+  }
+  let localID = 0
+  for (let at = colon + 1; at < value.length; at++) {
+    const digit = value.charCodeAt(at) - 48
+    if (digit < 0 || digit > 9) return null
+    localID = localID * 10 + digit
+  }
+  return { sessionID, localID }
+}
+
 /** Figma drops a pasted layer whose GUID part is past a signed 32-bit integer. */
 const MAX_FIGMA_GUID_PART = 0x7fffffff
 
@@ -193,9 +215,8 @@ const MAX_FIGMA_GUID_PART = 0x7fffffff
  * names anything.
  */
 export function parseGuidOrNull(value: string, { wholeParts = false } = {}) {
-  if (!/^\d+:\d+$/.test(value)) return null
-  const guid = stringToGuid(value)
-  if (isUnsetGuid(guid)) return null
+  const guid = digitGuid(value)
+  if (!guid || isUnsetGuid(guid)) return null
   const max = wholeParts ? UNSET_GUID.sessionID : MAX_FIGMA_GUID_PART
   return guid.sessionID <= max && guid.localID <= max ? guid : null
 }
@@ -359,7 +380,7 @@ export function bindKiwiEffects(
   const alias = (variableId: string) =>
     variableAlias(context.graph, variableId, context.varIdToGuid)
   const indexes = modeledEffectIndexes(effects)
-  // Forevector: the record leaves shader effects out, so its nth modeled effect is the node's
+  // The record leaves shader effects out, so its nth modeled effect is the node's
   // nth other one.
   const written = nonShaderEffectIndexes(node.effects)
   return effects.map((effect, rawIndex) => {
@@ -398,7 +419,7 @@ export function createEffects(context: SceneNodeToKiwiContext, node: SceneNode):
   return bindKiwiEffects(
     context,
     node,
-    // Forevector: shader effects go in plugin data instead (`../shader-effects`).
+    // Shader effects go in plugin data instead (`../shader-effects`).
     node.effects.filter(isWrittenEffect).map((effect) => ({
       type: KIWI_EFFECT_TYPE[effect.type],
       color: context.safeColor(effect.color),
@@ -413,7 +434,7 @@ export function createEffects(context: SceneNodeToKiwiContext, node: SceneNode):
   )
 }
 
-/** Forevector: an effect a record writes among its effects: any but a shader effect. */
+/** An effect a record writes among its effects: any but a shader effect. */
 type WrittenEffect = Effect & { type: Exclude<Effect['type'], 'SHADER'> }
 
 function isWrittenEffect(effect: Effect): effect is WrittenEffect {

@@ -14,7 +14,7 @@ import {
 import { frameRect, line, plot, rect, SAMPLES_ACROSS, SAMPLES_DOWN, scratchRaster } from './raster'
 
 /**
- * Forevector: the Agent scan, which stands in for a spinner while an agent works. A card resolves
+ * The Agent scan, which stands in for a spinner while an agent works. A card resolves
  * line by line out of noise under a bright scan line, holds, dissolves, and the next one starts:
  * a pricing card, a profile card and a chart, a generic picture of something being drawn. The
  * caption naming the real step is the chat's own text under it.

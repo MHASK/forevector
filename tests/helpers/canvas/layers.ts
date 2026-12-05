@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import type * as LayerModeScenes from './layer-modes/scene'
 import { pageScene } from './page-scene'
@@ -19,8 +19,8 @@ export function layerDriver(page: () => Page) {
   /** Adds a frame with rectangles inside to the current page; returns their ids. */
   function addFrame(setup: FrameSetup): Promise<{ frame: string; children: string[] }> {
     return page().evaluate(({ children, ...frameProps }) => {
-      const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      const store = window.onnich?.getStore?.()
+      if (!store) throw new Error('Onnich store not initialized')
       const frame = store.graph.createNode('FRAME', store.state.currentPageId, frameProps)
       const ids = children.map((child) => store.graph.createNode('RECTANGLE', frame.id, child).id)
       store.requestRender()
@@ -31,8 +31,8 @@ export function layerDriver(page: () => Page) {
   /** Selects layers by id, as a click on the canvas does, revealing them in the panel. */
   function select(ids: readonly string[]): Promise<void> {
     return page().evaluate((layerIds) => {
-      const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      const store = window.onnich?.getStore?.()
+      if (!store) throw new Error('Onnich store not initialized')
       store.select([...layerIds])
     }, ids)
   }
@@ -59,9 +59,9 @@ export function layerDriver(page: () => Page) {
     renameCollection(id: string, name: string): Promise<void> {
       return page().evaluate(
         ({ collectionId, collectionName }) => {
-          const store = window.openPencil?.getStore?.()
+          const store = window.onnich?.getStore?.()
           if (!store) {
-            throw new Error('OpenPencil store not initialized')
+            throw new Error('Onnich store not initialized')
           }
           store.renameCollection(collectionId, collectionName)
         },
@@ -72,8 +72,8 @@ export function layerDriver(page: () => Page) {
     /** Where the centre of the named layer shows on the canvas, in canvas-element pixels. */
     screenCenter(name: string): Promise<Vector> {
       return page().evaluate((layerName) => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        const store = window.onnich?.getStore?.()
+        if (!store) throw new Error('Onnich store not initialized')
         const layer = store.graph
           .getChildren(store.state.currentPageId)
           .find((node) => node.name === layerName)
@@ -92,8 +92,8 @@ export function layerDriver(page: () => Page) {
      */
     selectedCorner(): Promise<Vector> {
       return page().evaluate(() => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        const store = window.onnich?.getStore?.()
+        if (!store) throw new Error('Onnich store not initialized')
         const [id] = store.state.selectedIds
         const layer = id ? store.graph.getNode(id) : undefined
         if (!layer) throw new Error('No layer selected')
@@ -122,7 +122,7 @@ export function layerDriver(page: () => Page) {
         height: 120,
         children: itemNames.map((itemName) => ({ name: itemName, width: 80, height: 80 }))
       })
-      await page().evaluate((first) => window.openPencil?.getStore?.().select([first]), items[0])
+      await page().evaluate((first) => window.onnich?.getStore?.().select([first]), items[0])
       return { frame, items }
     },
 
@@ -142,8 +142,8 @@ export function layerDriver(page: () => Page) {
     /** Driver: clears the selection, so a screenshot shows no handles. */
     clearSelection(): Promise<void> {
       return page().evaluate(() => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        const store = window.onnich?.getStore?.()
+        if (!store) throw new Error('Onnich store not initialized')
         store.clearSelection()
       })
     }

@@ -4,8 +4,8 @@ import { useEventListener } from '@vueuse/core'
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { formatShortcut } from '@open-pencil/vue/editor/commands'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { formatShortcut } from '@onnich/vue/editor/commands'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { commentNav, type NavDirection } from '@/app/forevector/versions/review/threads'
 import type { Thread } from '@/app/forevector/versions/types'
@@ -13,7 +13,7 @@ import AppButton from '@/components/ui/button/AppButton.vue'
 import threadsTheme from '@/theme/forevector/versions/review/threads'
 
 /**
- * Forevector: Previous and Next comment over the change, Aura's `CommentNav`: each shows only
+ * Previous and Next comment over the change, Aura's `CommentNav`: each shows only
  * while a thread lies that way, with how many, centred at the top and the bottom; ⌥⌘K and ⌥⌘J do
  * the same. They walk every thread on the branch in the change set's order, from the one open.
  */

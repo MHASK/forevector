@@ -1,5 +1,5 @@
 /**
- * Forevector: the desktop window's tab strip as Figma's desktop app lays it out (measured in the
+ * The desktop window's tab strip as Figma's desktop app lays it out (measured in the
  * scratchpad's plans/desktop-tabs-spec.md). Every tab starts at 64 and takes an equal share of
  * the room, up to the width its name needs (a name runs to 200 at most); tabs never get narrower
  * than 64, so past that the row scrolls. As the tabs narrow they drop what no longer fits: below

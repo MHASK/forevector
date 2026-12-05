@@ -3,8 +3,8 @@ import { useStore } from '@nanostores/vue'
 import { tv } from 'tailwind-variants'
 import { type ComponentPublicInstance, computed, useTemplateRef } from 'vue'
 
-import { locale, useMessages } from '@open-pencil/vue/i18n'
-import type { LayerNode } from '@open-pencil/vue/primitives/LayerTree'
+import { locale, useMessages } from '@onnich/vue/i18n'
+import type { LayerNode } from '@onnich/vue/primitives/LayerTree'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import {
@@ -13,7 +13,7 @@ import {
 } from '@/app/editor/design-check/layers'
 import { layerShownName, layerTextWords } from '@/app/forevector/layer-names'
 import LayerIssueMark from '@/components/design-check/LayerIssueMark.vue'
-// Forevector: who is editing inside a frame, after its name.
+// Who is editing inside a frame, after its name.
 import LayerEditingMark from '@/components/forevector/layers/LayerEditingMark.vue'
 import { COMPONENT_TYPES, nodeIcon } from '@/components/icons'
 import Tip from '@/components/ui/overlay/Tip.vue'
@@ -74,7 +74,7 @@ const fullBadgeFits = useFullModeBadgeFitsBesideName(
   [() => node.name, () => firstMode.value?.mode, moreModes, () => node.locked, () => node.visible]
 )
 /**
- * Forevector: a text layer's words follow its name in grey, quoted, as /canvas's layers show
+ * A text layer's words follow its name in grey, quoted, as /canvas's layers show
  * them; a layer still named after its words reads "Text" before them.
  */
 const textWords = computed(() => {
@@ -145,7 +145,7 @@ function returnPointerFocusToRow(event: FocusEvent) {
 
     <component :is="nodeIcon(node)" data-slot="icon" :class="styles.icon({ class: ui?.icon })" />
     <span ref="label" data-slot="label" :class="styles.label({ class: ui?.label })">
-      <!-- Forevector: a text layer's words give way before its name does, as /canvas's rows. -->
+      <!-- A text layer's words give way before its name does, as /canvas's rows. -->
       <span
         ref="name"
         data-slot="name"
@@ -156,9 +156,9 @@ function returnPointerFocusToRow(event: FocusEvent) {
       <span v-if="textWords" data-slot="detail" :class="[pane.detail, 'min-w-0 truncate']"
         >“{{ textWords }}”</span
       >
-      <!-- Forevector: who is editing inside the frame, in their colours. -->
+      <!-- Who is editing inside the frame, in their colours. -->
       <LayerEditingMark :node-id="node.id" />
-      <!-- Forevector: set up once pointed at, as the row's buttons' tooltips are. -->
+      <!-- Set up once pointed at, as the row's buttons' tooltips are. -->
       <Tip v-if="firstMode" lazy :label="modesLabel" as-child>
         <span
           ref="badge"
@@ -208,7 +208,7 @@ function returnPointerFocusToRow(event: FocusEvent) {
       </span>
     </template>
 
-    <!-- Forevector: only the row a drag points at holds an indicator. -->
+    <!-- Only the row a drag points at holds an indicator. -->
     <LayerTreeDropIndicator
       v-if="chrome.instructionTargetId === node.id"
       active

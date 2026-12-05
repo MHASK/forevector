@@ -63,7 +63,7 @@ import variablesEasing from './variables/easing.json'
 import variablesPanel from './variables/panel.json'
 import variablesTypes from './variables/types.json'
 import welcome from './welcome.json'
-// Forevector: a file's Activity tab.
+// A file's Activity tab.
 import workActivity from './work/activity.json'
 import workAgent from './work/agent.json'
 import workGit from './work/git.json'

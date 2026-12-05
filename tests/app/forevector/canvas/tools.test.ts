@@ -72,7 +72,7 @@ describe('drawing', () => {
 })
 
 describe('toolForKey', () => {
-  test('takes OpenPencil’s keys, N for a sticky note and S for a slice', () => {
+  test('takes Onnich’s keys, N for a sticky note and S for a slice', () => {
     expect(toolForKey(key('r'))).toBe('RECTANGLE')
     expect(toolForKey(key('o'))).toBe('ELLIPSE')
     expect(toolForKey(key('P', true))).toBe('PENCIL')

@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type ColorProfile } from '@open-pencil/scene-graph'
-import { convertColor } from '@open-pencil/scene-graph/color'
-import { pixelLength } from '@open-pencil/scene-graph/text'
+import { SceneGraph, type ColorProfile } from '@onnich/scene-graph'
+import { convertColor } from '@onnich/scene-graph/color'
+import { pixelLength } from '@onnich/scene-graph/text'
 
 import {
   defaultTokenImportOptions,

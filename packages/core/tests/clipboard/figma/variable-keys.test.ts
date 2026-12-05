@@ -1,10 +1,10 @@
 import { beforeAll, expect, test } from 'bun:test'
 
-import { buildFigmaClipboardHTML } from '@open-pencil/core/clipboard'
-import { parseFigmaClipboard } from '@open-pencil/fig/clipboard'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { buildFigmaClipboardHTML } from '@onnich/core/clipboard'
+import { parseFigmaClipboard } from '@onnich/fig/clipboard'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 beforeAll(async () => {
   await initCodec()
@@ -41,7 +41,7 @@ async function copied(graph: SceneGraph, rect: ReturnType<typeof boundRectangle>
   }
 }
 
-test('copies a variable made in OpenPencil by key, as Figma copies its own', async () => {
+test('copies a variable made in Onnich by key, as Figma copies its own', async () => {
   const { graph, rect } = boundRectangle()
   const { swatch, variable, collection } = await copied(graph, rect)
 

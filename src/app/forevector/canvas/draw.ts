@@ -5,7 +5,7 @@
  * SVG for what a box can't draw, marked with `data-fv-shape` so the layers name it. A click
  * without a drag makes Figma's default: a 100×100 shape, or text as wide as its words.
  */
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import { SHAPE } from './inspect'
 import { pathBounds, pathData, smoothTrail, type PathPoint } from './path'
@@ -104,8 +104,8 @@ function place(node: HTMLElement | SVGElement, parent: HTMLElement, rect: Rect):
   const positioned = view?.getComputedStyle(parent).position !== 'static'
   let { x, y } = rect
   if (parent.localName === 'body' && !positioned) {
-    x += view?.scrollX ?? 0
-    y += view?.scrollY ?? 0
+    x += view.scrollX
+    y += view.scrollY
   } else {
     // An absolute layer is placed in the nearest positioned box: the frame becomes one.
     if (!positioned) parent.style.setProperty('position', 'relative')

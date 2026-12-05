@@ -1,5 +1,5 @@
 /**
- * Forevector: Viewed marks, this device's alone and never synced: for each branch, which frames
+ * Viewed marks, this device's alone and never synced: for each branch, which frames
  * this person has looked at, by the key of the frame's render they saw (`plans/diff.md`, Viewed).
  * A mark stands while the frame's key is still the one marked; once the frame changes it reads as
  * not viewed by itself.

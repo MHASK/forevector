@@ -1,4 +1,4 @@
-// Forevector: the editor's chat is one chat instance (`instance.ts`); Home's agent pane and each
+// The editor's chat is one chat instance (`instance.ts`); Home's agent pane and each
 // agent run have their own.
 import { createChatInstance } from '@/app/ai/chat/instance'
 import { propertiesTab } from '@/app/ai/chat/panel'

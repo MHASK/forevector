@@ -1,5 +1,5 @@
 /**
- * Forevector: the work store the app runs on (`setWorkStore` at start). It holds this device's
+ * The work store the app runs on (`setWorkStore` at start). It holds this device's
  * space always, and a space per team-server project the person belongs to, each a Yjs document
  * kept in IndexedDB (`./held.ts`). Project spaces sync with the project's editors peer to peer
  * and with the server's text copy (`./sync/`); the device space stays on the device. Signed out,
@@ -95,7 +95,7 @@ export interface SyncedWorkStore extends WorkStore {
   /** The other members' devices in a space's room now, for its faces. */
   peersIn(space: SpaceId): SpacePresence[]
   /**
-   * Forevector skills: a space's document, for the team's skills kept beside its tasks
+   * Skills: a space's document, for the team's skills kept beside its tasks
    * (`src/app/forevector/skills/team.ts`); null when this device holds no such space.
    */
   spaceDoc(space: SpaceId): Y.Doc | null
@@ -335,7 +335,7 @@ export function createSyncedWorkStore(options: SyncedWorkStoreOptions): SyncedWo
           run: null,
           activity: [{ kind: 'created', ...at }],
           branch: null,
-          // Forevector versions: a direction's exploration task.
+          // Versions: a direction's exploration task.
           parent: created.parent ?? null
         })
       )
@@ -379,7 +379,7 @@ export function createSyncedWorkStore(options: SyncedWorkStoreOptions): SyncedWo
       }
     },
 
-    // Forevector versions: branch records live in the space's document beside its tasks.
+    // Versions: branch records live in the space's document beside its tasks.
     ...branchWrites({
       actor,
       now,

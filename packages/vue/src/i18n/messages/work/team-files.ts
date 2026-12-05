@@ -1,5 +1,5 @@
 /**
- * Forevector: copy for where a team file lives: on members' devices, or also on the team server
+ * Copy for where a team file lives: on members' devices, or also on the team server
  * when it stores team files (`capabilities.teamFileStorage`), and for files a server that stopped
  * storing them kept from before.
  */

@@ -1,8 +1,8 @@
 import { REPORT_FILE_RETENTION_DAYS } from '#feedback/contract'
 import type { ReportsBucket } from '#feedback/env'
 
-import { extractFigThumbnailFromReader } from '@open-pencil/fig'
-import { DAY_MS } from '@open-pencil/std/timing'
+import { extractFigThumbnailFromReader } from '@onnich/fig'
+import { DAY_MS } from '@onnich/std/timing'
 
 const PREFIX = 'reports/'
 

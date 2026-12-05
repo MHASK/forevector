@@ -1,12 +1,12 @@
 /**
- * Forevector: the right panel's Changes tab (RD's artboard 10): what changed in a review's frames,
+ * The right panel's Changes tab (RD's artboard 10): what changed in a review's frames,
  * read with the versions engine's own diff (`versionsEngine.diff`, two-way against a kept
  * snapshot), so the tab and the Review screen agree on what a change is. A reopened review splits
  * them in two: what changed after approval, then what was approved, from its start to its
  * approval. Each frame counts its layers added, changed and removed, and opens into them; one
  * goes back to its kept state with the engine's Bring back.
  */
-import type { CommentReview, CommentReviewApproval, CommentThread } from '@open-pencil/scene-graph'
+import type { CommentReview, CommentReviewApproval, CommentThread } from '@onnich/scene-graph'
 
 import type { EditorStore } from '@/app/editor/session'
 import { bringBack } from '@/app/forevector/versions/engine/bring-back'

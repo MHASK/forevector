@@ -1,13 +1,8 @@
 import { isEqual } from 'es-toolkit/predicate'
 
-import type {
-  DerivedTextGlyph,
-  Fill,
-  SceneNode,
-  TextDecorationStyle
-} from '@open-pencil/scene-graph'
-import { faceStyleKey } from '@open-pencil/scene-graph/font-style'
-import { appendAll } from '@open-pencil/std/arrays'
+import type { DerivedTextGlyph, Fill, SceneNode, TextDecorationStyle } from '@onnich/scene-graph'
+import { faceStyleKey } from '@onnich/scene-graph/font-style'
+import { appendAll } from '@onnich/std/arrays'
 
 import { characterStyles, TEXT_STYLE_KEYS, type CharacterStyle } from './character/style'
 import { fontDecorationMetricsSync, type FontDecorationMetrics } from './font/glyphs'

@@ -1,7 +1,7 @@
 import type { WebMCP } from 'webmcp-types'
 
-import { parseToolArgs, toolInputFor, toolJSONSchema, type ToolDef } from '@open-pencil/core/tools'
-import { anySignal } from '@open-pencil/std/timing'
+import { parseToolArgs, toolInputFor, toolJSONSchema, type ToolDef } from '@onnich/core/tools'
+import { anySignal } from '@onnich/std/timing'
 
 import { getWebMCPTools } from './policy'
 import { type WebMCPMode } from './schema'
@@ -34,7 +34,7 @@ export function registerWebMCPTools(
         await context.registerTool(
           {
             name: def.name,
-            description: `${def.description} Targets the active Tomadora document.`,
+            description: `${def.description} Targets the active Onnich document.`,
             inputSchema: toolJSONSchema(schema, { typeMode: 'input' }),
             annotations: { readOnlyHint: !def.mutates, untrustedContentHint: true },
             execute: async (input, options?: WebMCP.ToolExecuteCallbackOptions) => {

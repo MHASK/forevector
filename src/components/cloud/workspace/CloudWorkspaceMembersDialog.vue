@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 
-import type { WorkspaceMembers, WorkspaceRole } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { WorkspaceMembers, WorkspaceRole } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useDateFormat } from '@/app/i18n/date'
 import AccountAvatar from '@/components/presence/AccountAvatar.vue'

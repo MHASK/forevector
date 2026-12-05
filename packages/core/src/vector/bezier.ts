@@ -1,4 +1,4 @@
-import { cubicPoint } from '@open-pencil/scene-graph/geometry'
+import { cubicPoint } from '@onnich/scene-graph/geometry'
 
 import { isLineSegment, segmentToAbsolute, splitCubicAt } from './curve-math'
 import { reindexRegionLoops, remapRegions } from './regions/remap'
@@ -13,13 +13,8 @@ export {
   type NetworkNearestResult
 } from './curve-math'
 
-import type {
-  VectorNetwork,
-  VectorRegion,
-  VectorSegment,
-  VectorVertex
-} from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { VectorNetwork, VectorRegion, VectorSegment, VectorVertex } from '@onnich/scene-graph'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 function finishSplitSegment(
   network: VectorNetwork,

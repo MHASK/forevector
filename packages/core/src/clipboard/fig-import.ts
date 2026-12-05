@@ -1,13 +1,13 @@
-import { materializeFigFragment } from '@open-pencil/fig'
-import { clipboardImages } from '@open-pencil/fig/clipboard'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import { materializeFigFragment } from '@onnich/fig'
+import { clipboardImages } from '@onnich/fig/clipboard'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import type { SceneGraph } from '@onnich/scene-graph'
 import {
   captureTransferredState,
   removeGraphTransfer,
   applyGraphTransfer,
   prepareGraphTransfer
-} from '@open-pencil/scene-graph/transfer'
+} from '@onnich/scene-graph/transfer'
 
 import { heldShaderAssets, shaderAssetKey } from './shader-definitions'
 
@@ -23,7 +23,7 @@ export function prepareClipboardImport(
   const held = heldShaderAssets(graph)
   const fragment = materializeFigFragment(changes, blobs, {
     missingComponent: 'detach-empty',
-    // Forevector: images that travel with the records, so a paste between documents keeps them.
+    // Images that travel with the records, so a paste between documents keeps them.
     images: clipboardImages(changes, blobs),
     holdsShader: (asset) => held.has(shaderAssetKey(asset.key, asset.version))
   })

@@ -1,6 +1,6 @@
-import type { Canvas, Paint, Shader } from '@open-pencil/canvaskit'
-import type { Fill, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { patternTileLayout, type PatternTileLayout } from '@open-pencil/scene-graph/paints'
+import type { Canvas, Paint, Shader } from '@onnich/canvaskit'
+import type { Fill, SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { patternTileLayout, type PatternTileLayout } from '@onnich/scene-graph/paints'
 
 import { markShaded } from '#core/canvas/fills/shaded'
 import { drawingPictureRasterizedByExport } from '#core/canvas/images/exporting'

@@ -3,8 +3,8 @@ layout: page
 landing: true
 sidebar: false
 aside: false
-title: Descargar OpenPencil
-description: Descarga la app de escritorio de OpenPencil para macOS, Windows y Linux, o instálala con Homebrew.
+title: Descargar Onnich
+description: Descarga la app de escritorio de Onnich para macOS, Windows y Linux.
 ---
 
 <script setup>

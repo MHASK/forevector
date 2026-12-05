@@ -16,7 +16,7 @@ use super::{BackendError, CredentialBackend};
 pub const WINDOWS_MAX_UNITS: usize = 1280;
 
 /// Starts a header. Credentials never contain NUL, so no stored value reads as one.
-const HEADER: &str = "\0open-pencil-parts:";
+const HEADER: &str = "\0onnich-parts:";
 
 /// Which parts hold a value: their generation and how many there are.
 #[derive(Clone, Copy, Debug, PartialEq)]

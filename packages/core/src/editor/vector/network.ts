@@ -1,4 +1,4 @@
-import type { VectorNetwork } from '@open-pencil/scene-graph'
+import type { VectorNetwork } from '@onnich/scene-graph'
 
 import type { EditorContext } from '#core/editor/types'
 import { nearestPointOnNetwork, removeVertex, splitSegmentAt } from '#core/vector'

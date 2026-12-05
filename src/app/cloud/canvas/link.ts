@@ -1,5 +1,5 @@
 /**
- * Forevector: the address of a canvas project stored on a team server. It names the server by
+ * The address of a canvas project stored on a team server. It names the server by
  * its address, so the link works on any device signed in to that server, and the document by ID:
  * `/canvas?server=<server address>&cloud=<document ID>`.
  */

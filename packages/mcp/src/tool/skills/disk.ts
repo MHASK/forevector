@@ -1,5 +1,5 @@
 /**
- * Forevector: skills read from disk, for when the app cannot answer (`./prompts.ts`). The folders
+ * Skills read from disk, for when the app cannot answer (`./prompts.ts`). The folders
  * are the ones the app reads on the desktop: the shared Agent Skills folder and Claude Code's,
  * Codex's and Cursor's, in the home folder and in the server's root. Only folders that hold a
  * SKILL.md count, only files inside them are listed, and a symlink must not lead out of its

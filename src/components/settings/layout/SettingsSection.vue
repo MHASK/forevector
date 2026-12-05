@@ -7,7 +7,7 @@ import { useSettingsLayoutTheme } from '@/app/forevector/settings/layout'
 import { useSettingsSectionHeading } from './heading'
 import SettingsResetButton from './SettingsResetButton.vue'
 
-// Forevector: the Settings window lays its pages out as Aura's.
+// The Settings window lays its pages out as Aura's.
 const ui = tv(useSettingsLayoutTheme())()
 
 /**
@@ -18,7 +18,7 @@ const { modified = false, intro = false } = defineProps<{
   /** The section's setting differs from its default. */
   modified?: boolean
   /**
-   * Forevector: the page's opening section, named as the page already is: as in Aura, its heading
+   * The page's opening section, named as the page already is: as in Aura, its heading
    * is kept for screen readers only and its description reads as the sentence under the title.
    */
   intro?: boolean

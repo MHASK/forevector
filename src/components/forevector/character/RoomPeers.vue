@@ -2,8 +2,8 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { RoomStatus } from '@open-pencil/collab'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { RoomStatus } from '@onnich/collab'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { reconnectingFrame } from '@/app/forevector/character/reconnecting'
 import { ROOM_CLOCK_EPOCH, useRoomPeers } from '@/app/forevector/character/room-peers'
@@ -11,16 +11,16 @@ import { roomPeersTheme } from '@/theme/forevector/moments'
 
 import AsciiArt from './AsciiArt.vue'
 import PeerOfflineDrawing from './drawings/PeerOfflineDrawing.vue'
-import OfflineDino from './OfflineDino.vue'
+import OfflineMark from './OfflineMark.vue'
 import { useRoomCaption } from './room-caption'
 import RoomMeetingArt from './RoomMeetingArt.vue'
 
 /**
- * Forevector: a room's people in the Share popover. Devices find each other as lines drawn out to
+ * A room's people in the Share popover. Devices find each other as lines drawn out to
  * each peer who arrives. A peer who goes quiet while others stay is drawn away among them; when
  * they were the only other person, the link between you breaks and is called for a while, then
- * they are shown away. A room that can't reach its servers gets the dino. Under the picture is
- * the room's one line (`useRoomCaption`), the same the status line says.
+ * they are shown away. A room that can't reach its servers gets the mark, waiting. Under the
+ * picture is the room's one line (`useRoomCaption`), the same the status line says.
  */
 const { status, peerCount } = defineProps<{ status: RoomStatus | null; peerCount: number }>()
 const messages = useMessages('collaboration')
@@ -66,7 +66,7 @@ const dropStill = computed(() => {
 
 <template>
   <div :class="ui.root()" data-test-id="room-peers" :data-mode="mode">
-    <OfflineDino v-if="mode === 'unreachable'" size="compact" :heading="caption" />
+    <OfflineMark v-if="mode === 'unreachable'" size="compact" :heading="caption" />
 
     <template v-else-if="mode === 'dropped'">
       <AsciiArt

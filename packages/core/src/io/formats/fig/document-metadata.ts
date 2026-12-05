@@ -1,13 +1,13 @@
-import { mergePluginData, type KiwiNodeChange } from '@open-pencil/fig/node-change'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import { mergePluginData, type KiwiNodeChange } from '@onnich/fig/node-change'
+import type { SceneGraph } from '@onnich/scene-graph'
 import {
   isPluginDataEntry,
-  OPEN_PENCIL_PLUGIN_DATA,
+  ONNICH_PLUGIN_DATA,
   withoutPluginData,
   withPluginData
-} from '@open-pencil/scene-graph/plugin-data'
+} from '@onnich/scene-graph/plugin-data'
 
-const { comments, documentId, enabledLibraries } = OPEN_PENCIL_PLUGIN_DATA
+const { comments, documentId, enabledLibraries } = ONNICH_PLUGIN_DATA
 
 /**
  * The DOCUMENT record's plugin data: the root's own, the libraries it enables, and its id. With

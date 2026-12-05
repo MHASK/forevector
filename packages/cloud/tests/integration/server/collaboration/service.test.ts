@@ -56,7 +56,7 @@ describe('collaboration tickets', () => {
         { userId: 'viewer', name: 'Viewer', email: 'viewer@example.com' },
         context.documentId
       )
-      // Forevector: a workspace viewer views and comments, as Figma's viewers do; never edits.
+      // A workspace viewer views and comments, as Figma's viewers do; never edits.
       expect(ticket).toMatchObject({
         documentId: context.documentId,
         permission: 'comment',
@@ -78,7 +78,7 @@ describe('collaboration tickets', () => {
     }
   })
 
-  // Forevector: room passes, which the peers of a peer-to-peer room check each other's writes by.
+  // Room passes, which the peers of a peer-to-peer room check each other's writes by.
   test('signs a room pass of the ticket permission, bound to the key the peer asked with', async () => {
     const context = await seed()
     try {

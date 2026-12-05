@@ -13,7 +13,7 @@ import { layerClassNames, propAttribute } from '#dom-css/behaviours/states/names
 import type { StateElement, StateStyles } from '#dom-css/behaviours/states/types'
 import { camelCase } from 'es-toolkit/string'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 import {
   behaviourContract,
   behaviourProperties,
@@ -21,8 +21,8 @@ import {
   readBehaviour,
   textBinding,
   type Behaviour
-} from '@open-pencil/scene-graph/behaviours'
-import { slotPropertyId } from '@open-pencil/scene-graph/slots'
+} from '@onnich/scene-graph/behaviours'
+import { slotPropertyId } from '@onnich/scene-graph/slots'
 
 import type { SceneGraphToDesignOptions } from '../projection'
 import { claimName, identifierName } from '../storybook/names'

@@ -14,9 +14,9 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed, shallowRef, useTemplateRef } from 'vue'
 
-import { AI_PROVIDERS, IS_BROWSER } from '@open-pencil/core/constants'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { AI_PROVIDERS, IS_BROWSER } from '@onnich/core/constants'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { isConfigured } from '@/app/ai/chat/storage'
 import {
@@ -64,7 +64,7 @@ import AppCheckbox from '@/components/ui/toggle/AppCheckbox.vue'
 import theme from '@/theme/forevector/chat/model-picker'
 
 /**
- * Forevector: the composer's model picker, as Aura's chat picker (`chat/model/ManagerModelPicker.tsx`
+ * The composer's model picker, as Aura's chat picker (`chat/model/ManagerModelPicker.tsx`
  * over `ui/model-picker.tsx`): one menu of every model the chat can run on, each agent and each
  * model of each key set up. The loadout leads with ⌘1 to ⌘5 (only in the composer that has focus),
  * rows reorder by dragging or Alt+↑/↓, "Add models" chooses which show, and the model's Effort sits
@@ -115,7 +115,7 @@ function chord(row: ModelPickerRow): string | null {
 const cycleChord = mac ? '⌘⇧/' : 'Ctrl+Shift+/'
 
 /**
- * Effort: the thinking level of a model Tomadora runs itself, or the levels a coding agent offers
+ * Effort: the thinking level of a model Onnich runs itself, or the levels a coding agent offers
  * (its `thought_level`), as Aura's picker carries each agent's own.
  */
 const agentEffort = computed(() => {

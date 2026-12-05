@@ -2,8 +2,8 @@
 import { RadioGroupItem, RadioGroupRoot } from 'reka-ui'
 import { computed, ref, watch } from 'vue'
 
-import type { ProjectSummary, TeamSummary } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { ProjectSummary, TeamSummary } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import AppButton from '@/components/ui/button/AppButton.vue'
 import AppDialogCancel from '@/components/ui/dialog/AppDialogCancel.vue'
@@ -12,7 +12,7 @@ import AppFormDialog from '@/components/ui/dialog/AppFormDialog.vue'
 import { cloudTeams } from './ui'
 
 /**
- * Forevector: filing a file under a project, or back among the workspace's drafts, laid out as
+ * Filing a file under a project, or back among the workspace's drafts, laid out as
  * Figma's Move file (research/figma-sharing.md): a 480 dialog listing the places as 32px rows with
  * a 24px icon, the current one tagged, each team's projects under its name; Cancel and Move.
  */

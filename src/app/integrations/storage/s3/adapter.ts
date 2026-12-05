@@ -1,10 +1,10 @@
 import { sumBy } from 'es-toolkit'
 import * as v from 'valibot'
 
-import { LibraryRevisionConflictError } from '@open-pencil/core/library'
-import { extractFigThumbnailFromReader } from '@open-pencil/fig'
-import { appendAll } from '@open-pencil/std/arrays'
-import { errorMessage } from '@open-pencil/std/errors'
+import { LibraryRevisionConflictError } from '@onnich/core/library'
+import { extractFigThumbnailFromReader } from '@onnich/fig'
+import { appendAll } from '@onnich/std/arrays'
+import { errorMessage } from '@onnich/std/errors'
 
 import { isTauri } from '@/app/tauri/env'
 

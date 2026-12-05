@@ -1,9 +1,9 @@
-import { loadFigDataDecompressor } from '@open-pencil/kiwi/fig/container'
-import { errorMessage } from '@open-pencil/std/errors'
+import { loadFigDataDecompressor } from '@onnich/kiwi/fig/container'
+import { errorMessage } from '@onnich/std/errors'
 
 import { serializeSceneGraph } from '#core/kiwi/fig/parse/transfer'
 import { applyFigGraphEdits } from '#core/kiwi/fig/population/edits'
-import { sentLayer } from '#core/kiwi/fig/population/sparse'
+import { sentPieces } from '#core/kiwi/fig/population/sparse'
 import { createFigArchiveOperations } from '#core/kiwi/fig/session/archive/access'
 import { sendStream } from '#core/kiwi/fig/session/port-stream'
 import type {
@@ -21,10 +21,16 @@ let port: MessagePort | undefined
 /** How often a page load reports that it is still advancing. */
 const PROGRESS_INTERVAL_MS = 1000
 /**
- * New layers per piece of a page load. Forevector: half the upstream thousand, which still took
+ * New layers per piece of a page load: half of 1000, which still took
  * Chrome's main thread 50 to 70 ms to copy and apply, past a long task.
  */
 const POPULATION_CHUNK_LAYERS = 500
+/**
+ * And at most this weight (`sentLayerWeight`) a piece, about 230 layers of a typical
+ * page, so that a piece copies over and applies in a short task even when it holds long texts or
+ * drawn shapes, whose points weigh as much as hundreds of plain layers.
+ */
+const POPULATION_CHUNK_WEIGHT = 12_000
 
 function respond(message: FigSessionResponse, transfer: Transferable[] = []): void {
   port?.postMessage(message, transfer)
@@ -47,16 +53,9 @@ function populate(request: FigSessionLoadRequest): void {
   // Sent in pieces, so the main thread copies and applies a large page in tasks short enough
   // for the editor to keep responding between them.
   const { created, ...changes } = result.delta
-  for (let start = 0; start < created.length; start += POPULATION_CHUNK_LAYERS) {
-    respond({
-      type: 'population-chunk',
-      requestId,
-      // Forevector: only the fields a new layer would not start with, a tenth of them.
-      created: created
-        .slice(start, start + POPULATION_CHUNK_LAYERS)
-        .map(([, node]) => sentLayer(node))
-    })
-  }
+  // Only the fields a new layer would not start with, a tenth of them.
+  for (const piece of sentPieces(created, POPULATION_CHUNK_LAYERS, POPULATION_CHUNK_WEIGHT))
+    respond({ type: 'population-chunk', requestId, created: piece })
   respond({
     type: 'population-result',
     requestId,

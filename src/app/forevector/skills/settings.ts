@@ -11,7 +11,7 @@ export interface SkillsTeam {
 }
 
 /**
- * Forevector: sharing from Settings › Skills with the open document's project. `unshared` runs
+ * Sharing from Settings › Skills with the open document's project. `unshared` runs
  * once a skill is taken back, before the list is read again.
  */
 export function useTeamSkillSharing(unshared: (skill: Skill) => void) {

@@ -4,7 +4,7 @@
 
 Open and save native Figma files directly. The import/export pipeline uses the same Kiwi binary codec as Figma — 194 schema definitions, ~390 fields per node. Save with <kbd>⌘</kbd><kbd>S</kbd>, Save As with <kbd>⇧</kbd><kbd>⌘</kbd><kbd>S</kbd>.
 
-**Copy & paste with Figma** — select nodes in Figma, <kbd>⌘</kbd><kbd>C</kbd>, switch to Tomadora, <kbd>⌘</kbd><kbd>V</kbd>. Fills, strokes, auto-layout, text, effects, corner radii, and vector networks are preserved. Works both ways.
+**Copy & paste with Figma** — select nodes in Figma, <kbd>⌘</kbd><kbd>C</kbd>, switch to Onnich, <kbd>⌘</kbd><kbd>V</kbd>. Fills, strokes, auto-layout, text, effects, corner radii, and vector networks are preserved. Works both ways.
 
 ## Drawing & Editing
 
@@ -66,11 +66,11 @@ Open multiple documents in tabs. <kbd>⌘</kbd><kbd>T</kbd> new tab, <kbd>⌘</k
 - **Tailwind JSX** — HTML with Tailwind v4 utility classes, ready for React or Vue
 - **Copy as** — text, SVG, PNG (<kbd>⇧</kbd><kbd>⌘</kbd><kbd>C</kbd>), or JSX via context menu
 
-CLI: `openpencil export design.fig -f jsx --style tailwind`
+CLI: `onnich export design.fig -f jsx --style tailwind`
 
 ## AI Chat
 
-Press <kbd>⌘</kbd><kbd>J</kbd> to open the AI assistant. It has 100+ tools that can create shapes, set styles, manage layout, work with components and variables, run boolean operations, analyze design tokens, and export assets. Connect Anthropic, OpenAI, Google AI, OpenRouter, any compatible endpoint, or the AI your [Tomadora Cloud](/cloud/ai) server offers. A core set of tools is on by default; turn on the rest in **Settings → Tool access**.
+Press <kbd>⌘</kbd><kbd>J</kbd> to open the AI assistant. It has 100+ tools that can create shapes, set styles, manage layout, work with components and variables, run boolean operations, analyze design tokens, and export assets. Connect Anthropic, OpenAI, Google AI, OpenRouter, any compatible endpoint, or the AI your [Onnich Cloud](/cloud/ai) server offers. A core set of tools is on by default; turn on the rest in **Settings → Tool access**.
 
 Tool calls display as collapsible timeline entries. Visual verification — the assistant renders its work and checks it against your request. Full undo support for all AI mutations.
 
@@ -83,7 +83,7 @@ Connect Claude Code, Cursor, Windsurf, or any MCP client to the running app to r
 Open **Settings → AI → Connect a terminal agent** in the desktop app and run the command it shows for your agent once, for example:
 
 ```sh
-claude mcp add --scope user tomadora -- /Applications/Tomadora.app/Contents/MacOS/Tomadora mcp
+claude mcp add --scope user onnich -- /Applications/Onnich.app/Contents/MacOS/Onnich mcp
 ```
 
 See [Connect a terminal agent](/developers/mcp-server#connect) for Codex and other clients, and the [MCP Tools reference](/developers/mcp-server) for the full tool list.
@@ -93,22 +93,22 @@ See [Connect a terminal agent](/developers/mcp-server#connect) for Codex and oth
 Inspect, export, and analyze `.fig` files from the terminal:
 
 ```sh
-openpencil tree design.fig          # Node tree
-openpencil find design.fig --type TEXT  # Search
-openpencil export design.fig -f png     # Render
-openpencil analyze colors design.fig    # Color audit
-openpencil analyze clusters design.fig  # Repeated patterns
-openpencil eval design.fig -c "..."     # Figma Plugin API
+onnich tree design.fig          # Node tree
+onnich find design.fig --type TEXT  # Search
+onnich export design.fig -f png     # Render
+onnich analyze colors design.fig    # Color audit
+onnich analyze clusters design.fig  # Repeated patterns
+onnich eval design.fig -c "..."     # Figma Plugin API
 ```
 
 When the desktop app is running, omit the file to control the live editor via RPC:
 
 ```sh
-openpencil tree                     # Live document
-openpencil export -f png            # Screenshot canvas
+onnich tree                     # Live document
+onnich export -f png            # Screenshot canvas
 ```
 
-All commands support `--json`. Install: `npm install -g @open-pencil/cli` (or `bun add -g @open-pencil/cli`).
+All commands support `--json`. Install: `npm install -g @onnich/cli` (or `bun add -g @onnich/cli`).
 
 ## Real-Time Collaboration
 
@@ -125,14 +125,8 @@ P2P via WebRTC — no server required. Share a link and edit together.
 
 **Desktop** — Tauri v2, with installers around 20 MB (the Linux AppImage bundles more and is larger). macOS (signed & notarized), Windows, Linux. Native menus, offline, autosave.
 
-**Web** — runs at [cloud.openpencil.dev](https://cloud.openpencil.dev), installable as a PWA on mobile with touch-optimized UI.
-
-**Homebrew:**
-
-```sh
-brew install --cask openpencil
-```
+**Web** — runs at [onnich.com](https://onnich.com), installable as a PWA on mobile with touch-optimized UI.
 
 ## Google Fonts Fallback
 
-When a font isn't available locally, Tomadora fetches it from Google Fonts automatically. No manual installation needed when opening .fig files with unfamiliar fonts.
+When a font isn't available locally, Onnich fetches it from Google Fonts automatically. No manual installation needed when opening .fig files with unfamiliar fonts.

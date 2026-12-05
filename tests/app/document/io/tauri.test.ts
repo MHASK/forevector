@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test } from 'bun:test'
 
 import * as v from 'valibot'
 
-import { repoPath } from '@open-pencil/test-support/paths'
+import { repoPath } from '@onnich/test-support/paths'
 
 import { readReloadSource } from '@/app/document/io/reload-source'
 import { chooseTauriFigSavePath } from '@/app/document/io/save/targets'
@@ -261,7 +261,7 @@ describe('Tauri document IO helpers', () => {
     await expect(chooseTauriFigSavePath('board', 'Untitled')).resolves.toBe('/tmp/Untitled.jam')
   })
 
-  // Forevector: Save As from a branch's tab offers the file's own name, not "Untitled".
+  // Save As from a branch's tab offers the file's own name, not "Untitled".
   test('offers the document’s own name', async () => {
     await mockSaves((_cmd, args) => {
       expect(args).toMatchObject({ options: { defaultPath: 'Coffee roaster.fig' } })

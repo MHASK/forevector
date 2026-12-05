@@ -1,7 +1,7 @@
 import { promiseTimeout } from '@vueuse/core'
 import { reactive } from 'vue'
 
-import { toError } from '@open-pencil/std/errors'
+import { toError } from '@onnich/std/errors'
 
 import { connectAutomation } from '@/app/automation/bridge/server'
 import type { EditorStore } from '@/app/editor/active-store'
@@ -32,7 +32,7 @@ export interface MCPRuntimeState {
   checking: boolean
   externallyManaged: boolean
   /**
-   * Forevector: whether an editor is registered with the server, as its health last said. A server
+   * Whether an editor is registered with the server, as its health last said. A server
    * runs without one, and then agents reach no document.
    */
   editorConnected: boolean
@@ -50,13 +50,13 @@ export interface MCPRuntimeDependencies {
   getStartupFailure: () => MCPFailure | null
   getHealthFailure: () => MCPFailure | null
   /**
-   * Forevector: how long a started server gives the editor to register before Settings says it did
+   * How long a started server gives the editor to register before Settings says it did
    * not, as health checks so many times, so far apart; tests shorten it.
    */
   registrationWait?: { attempts: number; delayMs: number }
 }
 
-/** Forevector: the editor registers within moments of its server answering. */
+/** The editor registers within moments of its server answering. */
 const REGISTRATION_WAIT = { attempts: 20, delayMs: 250 }
 
 /**
@@ -117,14 +117,14 @@ export function createMCPRuntimeService(dependencies: MCPRuntimeDependencies) {
     state.agentSessionEvents = health.agentSessionEvents ?? false
     dependencies.setToolDescriptors(health.tools ?? [])
     state.status = 'running'
-    // Forevector: a server that still waits for its editor keeps saying so until one registers.
+    // A server that still waits for its editor keeps saying so until one registers.
     state.editorConnected = health.status === 'ok'
     if (state.editorConnected || state.failure?.code !== 'editor-not-connected')
       state.failure = null
   }
 
   /**
-   * Forevector: after the editor connected to a server that had no editor yet, waits for it to
+   * After the editor connected to a server that had no editor yet, waits for it to
    * register; the health it registered by, or null when it never did.
    */
   async function waitForEditor(authToken: string | null): Promise<AutomationHealth | null> {
@@ -137,7 +137,7 @@ export function createMCPRuntimeService(dependencies: MCPRuntimeDependencies) {
     return null
   }
 
-  /** Forevector: a `quiet` check, as an open page repeats it, leaves the Restart button alone. */
+  /** A `quiet` check, as an open page repeats it, leaves the Restart button alone. */
   async function refreshOperation(quiet = false): Promise<MCPRuntimeResult> {
     if (!quiet) state.checking = true
     try {
@@ -177,7 +177,7 @@ export function createMCPRuntimeService(dependencies: MCPRuntimeDependencies) {
   }
 
   /**
-   * Forevector: a restart (`confirmEditor`) is done once this editor registered with the new
+   * A restart (`confirmEditor`) is done once this editor registered with the new
    * server; the app's first start does not hold the launch's file opens back for it.
    */
   async function startOperation(confirmEditor = false): Promise<MCPRuntimeResult> {
@@ -195,7 +195,7 @@ export function createMCPRuntimeService(dependencies: MCPRuntimeDependencies) {
           disconnectAutomation = dependencies.connect(activeStore, server?.authToken ?? null)
         }
         applyHealth(health)
-        // Forevector: a restart is done once this editor registered, or says why agents reach none.
+        // A restart is done once this editor registered, or says why agents reach none.
         if (confirmEditor && disconnectAutomation && health.status !== 'ok') {
           const registered = await waitForEditor(server?.authToken ?? null)
           if (registered) applyHealth(registered)
@@ -245,7 +245,7 @@ export function createMCPRuntimeService(dependencies: MCPRuntimeDependencies) {
   return {
     state,
     refresh: () => enqueue(() => refreshOperation()),
-    /** Forevector: checks again without showing a check, for status that follows the editor. */
+    /** Checks again without showing a check, for status that follows the editor. */
     poll: () => enqueue(() => refreshOperation(true)),
     start(getStore: () => EditorStore): Promise<MCPRuntimeResult> {
       activeStore = getStore
@@ -259,7 +259,7 @@ export function createMCPRuntimeService(dependencies: MCPRuntimeDependencies) {
         if (!activeStore) {
           const error = new Error('Editor is not ready')
           state.status = 'error'
-          // Forevector: Settings shows why, rather than a bare "Error".
+          // Settings shows why, rather than a bare "Error".
           state.failure = mcpFailure('unknown', 'No editor is open to connect to the MCP server.')
           return { ok: false, error }
         }

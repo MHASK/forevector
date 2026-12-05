@@ -9,9 +9,9 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed, ref } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { errorMessage } from '@onnich/std/errors'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { STATUS_STAGE, TASK_STATUSES } from '@/app/forevector/work/model'
 import type { TaskPerson } from '@/app/forevector/work/tasks/view/people'
@@ -27,7 +27,7 @@ import selectionTheme from '@/theme/forevector/work/tasks/selection-bar'
 import { useTaskNames } from './names'
 
 /**
- * Forevector: the bar floating over the Tasks tab while tasks are picked out with Cmd or Ctrl,
+ * The bar floating over the Tasks tab while tasks are picked out with Cmd or Ctrl,
  * Aura's `BulkActionToolbar` on `TaskSelectionBar` (aura-shell
  * `components/tasks/BulkActionToolbar.tsx`, `components/ui/tasks-selection-bar.tsx`): how many are
  * picked, Move to a status, Assign to one person or nobody, then Archive; while it works it says

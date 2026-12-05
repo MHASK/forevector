@@ -4,7 +4,7 @@ import * as v from 'valibot'
 import { accessRoleSchema } from './teams'
 
 /*
- * Forevector: a project's work space, the Yjs document Home's Board and tasks keep: each file's
+ * A project's work space, the Yjs document Home's Board and tasks keep: each file's
  * stage and archived flag, and the project's tasks with their history and agent runs. Members'
  * devices hold it and sync it peer to peer; the team server keeps a text copy of it, so someone
  * alone sees the latest, and decides which teammate takes a run its runner left. Previews never

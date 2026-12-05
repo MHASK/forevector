@@ -1,5 +1,5 @@
 /**
- * The custom editor for Tomadora's documents (`.fig`, `.jam`, `.deck`): VS Code owns the file,
+ * The custom editor for Onnich's documents (`.fig`, `.jam`, `.deck`): VS Code owns the file,
  * the web app inside the editor's page edits it. The app saying its edits are unsaved makes the
  * editor dirty; saving, Save As, revert and backups ask the app for the document's file through
  * the page. A save the app starts itself, from its menu, a key or autosave, goes through the
@@ -10,13 +10,13 @@
  */
 import type * as vscode from 'vscode'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@onnich/std/errors'
 
 import type { AppURL } from '../app-url'
 import { readViewMessage, type HeardViewMessage, type HostMessage } from '../messages'
 import { Emitter, PendingRequests } from './requests'
 
-// oxlint-disable-next-line @open-pencil/structure/no-mixed-case-acronym-identifiers -- VS Code's own name.
+// oxlint-disable-next-line @onnich/structure/no-mixed-case-acronym-identifiers -- VS Code's own name.
 type URI = vscode.Uri
 
 /** How long the app may take to hand over a document's file. */
@@ -99,7 +99,7 @@ class EditorSession {
 }
 
 /** A document open in the editor: its file, and the editor showing it. */
-export class TomadoraDocument implements vscode.CustomDocument {
+export class OnnichDocument implements vscode.CustomDocument {
   /** @internal */
   session: EditorSession | null = null
   /** What the app handed over for a save it started, which the editor's save then writes. */
@@ -119,28 +119,26 @@ export class TomadoraDocument implements vscode.CustomDocument {
   }
 }
 
-export class TomadoraEditorProvider implements vscode.CustomEditorProvider<TomadoraDocument> {
-  private readonly changed = new Emitter<
-    vscode.CustomDocumentContentChangeEvent<TomadoraDocument>
-  >()
+export class OnnichEditorProvider implements vscode.CustomEditorProvider<OnnichDocument> {
+  private readonly changed = new Emitter<vscode.CustomDocumentContentChangeEvent<OnnichDocument>>()
   readonly onDidChangeCustomDocument = this.changed.event
-  private readonly documents = new Set<TomadoraDocument>()
+  private readonly documents = new Set<OnnichDocument>()
 
   constructor(private readonly deps: HostDeps) {}
 
   async openCustomDocument(
     uri: URI,
     { backupId, untitledDocumentData }: vscode.CustomDocumentOpenContext
-  ): Promise<TomadoraDocument> {
+  ): Promise<OnnichDocument> {
     // A backup holds the edits that were unsaved when the editor last closed.
     const source = backupId ? this.deps.parseURI(backupId) : uri
     const bytes = untitledDocumentData ?? (await this.deps.readFile(source))
-    const document = new TomadoraDocument(uri, bytes)
+    const document = new OnnichDocument(uri, bytes)
     this.documents.add(document)
     return document
   }
 
-  resolveCustomEditor(document: TomadoraDocument, panel: vscode.WebviewPanel): void {
+  resolveCustomEditor(document: OnnichDocument, panel: vscode.WebviewPanel): void {
     const { deps } = this
     panel.webview.options = { enableScripts: true, localResourceRoots: [deps.scriptRoot] }
     const session = new EditorSession(
@@ -177,7 +175,7 @@ export class TomadoraEditorProvider implements vscode.CustomEditorProvider<Tomad
   }
 
   private receive(
-    document: TomadoraDocument,
+    document: OnnichDocument,
     session: EditorSession,
     message: HeardViewMessage
   ): void {
@@ -212,7 +210,7 @@ export class TomadoraEditorProvider implements vscode.CustomEditorProvider<Tomad
    * Keeps what the app saved through the editor's own save, which writes `pendingSave`. When the
    * editor did not save, as when it was not dirty, the bytes are written here instead.
    */
-  async keep(document: TomadoraDocument, bytes: Uint8Array): Promise<void> {
+  async keep(document: OnnichDocument, bytes: Uint8Array): Promise<void> {
     document.pendingSave = bytes
     try {
       await this.deps.saveEditor(document.uri)
@@ -226,12 +224,12 @@ export class TomadoraEditorProvider implements vscode.CustomEditorProvider<Tomad
     await this.write(document, document.uri, bytes)
   }
 
-  private sessionOf(document: TomadoraDocument): EditorSession {
+  private sessionOf(document: OnnichDocument): EditorSession {
     if (!document.session) throw new Error(this.deps.strings.editorClosed)
     return document.session
   }
 
-  private async write(document: TomadoraDocument, target: URI, bytes: Uint8Array) {
+  private async write(document: OnnichDocument, target: URI, bytes: Uint8Array) {
     await this.deps.writeFile(target, bytes)
     if (target.toString() !== document.uri.toString()) return
     document.bytes = bytes
@@ -239,7 +237,7 @@ export class TomadoraEditorProvider implements vscode.CustomEditorProvider<Tomad
   }
 
   async saveCustomDocument(
-    document: TomadoraDocument,
+    document: OnnichDocument,
     cancellation?: vscode.CancellationToken
   ): Promise<void> {
     const pending = document.pendingSave
@@ -250,7 +248,7 @@ export class TomadoraEditorProvider implements vscode.CustomEditorProvider<Tomad
   }
 
   async saveCustomDocumentAs(
-    document: TomadoraDocument,
+    document: OnnichDocument,
     destination: URI,
     cancellation?: vscode.CancellationToken
   ): Promise<void> {
@@ -259,7 +257,7 @@ export class TomadoraEditorProvider implements vscode.CustomEditorProvider<Tomad
     await this.write(document, destination, bytes)
   }
 
-  async revertCustomDocument(document: TomadoraDocument): Promise<void> {
+  async revertCustomDocument(document: OnnichDocument): Promise<void> {
     const bytes = await this.deps.readFile(document.uri)
     document.bytes = bytes
     document.pendingSave = null
@@ -272,7 +270,7 @@ export class TomadoraEditorProvider implements vscode.CustomEditorProvider<Tomad
    * counts its edits saved there, as any export does; the editor stays dirty until it saves.
    */
   async backupCustomDocument(
-    document: TomadoraDocument,
+    document: OnnichDocument,
     { destination }: vscode.CustomDocumentBackupContext,
     cancellation?: vscode.CancellationToken
   ): Promise<vscode.CustomDocumentBackup> {

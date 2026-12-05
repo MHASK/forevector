@@ -2,12 +2,8 @@ import { ownerVariants } from '#dom-css/behaviours/states/model'
 import type { StateElement } from '#dom-css/behaviours/states/types'
 import { camelCase } from 'es-toolkit/string'
 
-import type {
-  ComponentPropertyReferenceField,
-  SceneGraph,
-  SceneNode
-} from '@open-pencil/scene-graph'
-import { behaviourProperties, findLayerByPath } from '@open-pencil/scene-graph/behaviours'
+import type { ComponentPropertyReferenceField, SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { behaviourProperties, findLayerByPath } from '@onnich/scene-graph/behaviours'
 
 import { claimName, identifierName } from '../storybook/names'
 

@@ -1,12 +1,12 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@onnich/scene-graph'
 import {
   compatibleComponentPropertyDefinitions,
   instanceSwapOptions,
   mergedComponentPropertyValue
-} from '@open-pencil/vue/controls/component-props'
-import { MIXED } from '@open-pencil/vue/controls/node-props'
+} from '@onnich/vue/controls/component-props'
+import { MIXED } from '@onnich/vue/controls/node-props'
 
 describe('component property control model', () => {
   test('requires identical ordered property IDs and types', () => {

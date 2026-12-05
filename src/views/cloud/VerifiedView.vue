@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { usePortal } from '@/app/cloud-portal/context'
 import PortalNotice from '@/components/cloud-portal/auth/PortalNotice.vue'

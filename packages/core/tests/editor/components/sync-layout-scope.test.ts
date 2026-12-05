@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { layOutScopesOnce } from '@open-pencil/core/layout'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { layOutScopesOnce } from '@onnich/core/layout'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { createComponentSyncScheduler } from '#core/editor/components/sync'
 
@@ -49,7 +49,7 @@ function createGraph() {
 }
 
 describe('component sync layout scope', () => {
-  // Forevector: a component edit lays out the component and its instances, not their pages.
+  // A component edit lays out the component and its instances, not their pages.
   test('lays out only the component and its instances, including cross-page ones', async () => {
     const {
       graph,

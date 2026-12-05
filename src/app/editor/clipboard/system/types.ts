@@ -1,8 +1,8 @@
-import type { ClipboardPayload, CopyOptions } from '@open-pencil/core'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { ClipboardPayload, CopyOptions } from '@onnich/core'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import type { EditorStore } from '@/app/editor/active-store'
-export type { ClipboardPayload } from '@open-pencil/core'
+export type { ClipboardPayload } from '@onnich/core'
 
 /** What Paste did: put something in, found nothing it can paste, or could not read the clipboard. */
 export type PasteResult = 'pasted' | 'empty' | 'unavailable'

@@ -1,5 +1,5 @@
 /**
- * Forevector: the steps of setting up a workspace or a team in the first run's frame, as Aura's
+ * The steps of setting up a workspace or a team in the first run's frame, as Aura's
  * SetupFlow lists them down the left. A workspace is named, then invites people, then gets its
  * first project; a team is named, then gets its first project. Inviting and the project can each
  * be skipped; the last step lands on Home in what was made.

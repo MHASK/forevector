@@ -34,7 +34,7 @@ export interface CopiedReferenceOptions {
 }
 
 /**
- * Forevector: `reactions` with each action that goes to a layer sent where `resolve` says, the
+ * `reactions` with each action that goes to a layer sent where `resolve` says, the
  * same list when none moves. A copied interaction goes to the copy of its frame, as a connector's
  * end follows its copied layer, and keeps going to a frame the copy leaves behind.
  */
@@ -122,7 +122,7 @@ export function resolvedReferences(
     const nodeId = endpoint?.nodeId ? resolve.endpoint(endpoint.nodeId) : null
     if (endpoint && nodeId && nodeId !== endpoint.nodeId) changes[field] = { ...endpoint, nodeId }
   }
-  // Forevector: so does a prototype interaction's destination.
+  // So does a prototype interaction's destination.
   const reactions = remapReactionDestinations(node.reactions, resolve.endpoint)
   if (reactions !== node.reactions) changes.reactions = reactions
   if (resolve.link) {

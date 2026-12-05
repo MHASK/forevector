@@ -2,8 +2,8 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { inputValue } from '@open-pencil/vue/shared/dom-events'
+import { useMessages } from '@onnich/vue/i18n'
+import { inputValue } from '@onnich/vue/shared/dom-events'
 
 import { useColorPickerPanelContext } from '@/components/color-picker-panel/context'
 import { parseFormattedValue } from '@/components/color-picker-panel/value-format'
@@ -36,7 +36,7 @@ function commit(event: Event) {
 </script>
 
 <template>
-  <!-- Forevector: the colour in the chosen format and its alpha, all selected when the picker
+  <!-- The colour in the chosen format and its alpha, all selected when the picker
   opens, and the format button that chooses the colour model the picker keeps: OKLCH, HSL, RGB
   and Hex as measured, then HSB. -->
   <div :class="styles.value()">

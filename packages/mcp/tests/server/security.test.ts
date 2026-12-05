@@ -6,9 +6,9 @@ import { dirname, join } from 'node:path'
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client'
 import * as v from 'valibot'
 
-import { toolNumber } from '@open-pencil/core/tools'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { toolNumber } from '@onnich/core/tools'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { startServer } from '#mcp/server'
 import { parseDiscoveryInfo } from '#mcp/transport/discovery'
@@ -17,7 +17,7 @@ import { DESKTOP_APP_ORIGINS, parseCORSOrigins, resolveCORSOrigins } from '#mcp/
 import { connectMockBrowser, readHealth, waitForBrowserRegistration } from '../helpers/server'
 
 const isUnix = process.platform !== 'win32'
-const SOCKET_DIR = join(tmpdir(), `openpencil-test-server-${process.pid}`)
+const SOCKET_DIR = join(tmpdir(), `onnich-test-server-${process.pid}`)
 const TEST_AUTH_TOKEN = 'test-auth-token'
 const NO_AUTH_TOKEN = null as string | null
 let testCounter = 0
@@ -33,7 +33,7 @@ function testSocketPath(): string | null {
 
 describe('MCP server CORS', () => {
   test('accepts authenticated health preflight from the configured worktree origin', async () => {
-    const origin = 'https://feature.open-pencil.localhost'
+    const origin = 'https://feature.onnich.localhost'
     const handle = await startServer({
       httpPort: 0,
       withTcp: true,

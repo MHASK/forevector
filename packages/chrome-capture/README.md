@@ -1,10 +1,10 @@
-# Tomadora Capture
+# Onnich Capture
 
-A Chrome extension that copies a web page, or one part of it, so that it pastes into Tomadora as layers.
+A Chrome extension that copies a web page, or one part of it, so that it pastes into Onnich as layers.
 
 - **Copy this page** (toolbar popup, or Alt+Shift+P): copies the whole page as it shows now, including content that scripts built after loading.
 - **Pick a part** (toolbar popup, or Alt+Shift+E): hover to outline an element, then click to copy it. Esc stops.
-- Paste with ⌘V / Ctrl+V on Tomadora's canvas, on the web or the desktop app.
+- Paste with ⌘V / Ctrl+V on Onnich's canvas, on the web or the desktop app.
 
 ## What it copies
 

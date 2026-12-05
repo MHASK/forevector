@@ -28,7 +28,7 @@ const { placement = 'below', align = 'start', ui } = defineProps<AppSelectConten
 
 const styles = computed(() => useSelectUI({ ...ui, contentVariants: { placement } }))
 /**
- * Forevector: the menu is built the first time it opens. Reka builds a closed select's options too,
+ * The menu is built the first time it opens. Reka builds a closed select's options too,
  * so its value can name the chosen one; ours are named by their triggers, and the design panel's
  * closed selects cost a row of components for each option on every selection.
  */

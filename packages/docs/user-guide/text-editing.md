@@ -61,7 +61,7 @@ The buttons under **Resizing** in the Layout section choose how the box follows 
 
 Click the font name in Typography, then type to search. Each font in the list shows in its own typeface, with where it comes from.
 
-Which fonts you can choose depends on where you run OpenPencil:
+Which fonts you can choose depends on where you run Onnich:
 
 - **Desktop app**: the fonts on your computer, and fonts from Google Fonts, Fontsource, Bunny Fonts, and Fontshare. Downloaded fonts are kept for next time.
 - **Browser**: Fontsource, Bunny Fonts, and Fontshare. Chrome and Edge also show the fonts on your computer once you allow it.
@@ -76,7 +76,7 @@ A variable font, such as Inter, can be drawn at any weight, width, or other sett
 
 ## When a Font Is Missing
 
-When a file uses a font OpenPencil can't load, a note shows above the canvas. Open it to see which fonts are missing and what shows instead.
+When a file uses a font Onnich can't load, a note shows above the canvas. Open it to see which fonts are missing and what shows instead.
 
 - **Select layers** selects the text that uses them.
 - **Retry fonts** tries again, for example after you allow access to your computer's fonts or turn on another source.

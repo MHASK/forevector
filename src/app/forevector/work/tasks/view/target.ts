@@ -1,5 +1,5 @@
 /**
- * Forevector: where a task points and which space it belongs to. A task points at a file, or a page
+ * Where a task points and which space it belongs to. A task points at a file, or a page
  * or a frame in it (`TaskTarget`). The create dialog carries each level with its name, as the
  * context chips under Aura's new-task fields (`.ui-workspaces-create-context`, aura-shell
  * `components/ui/workspaces-create.css:54-75`); taking a chip off drops that level and the ones

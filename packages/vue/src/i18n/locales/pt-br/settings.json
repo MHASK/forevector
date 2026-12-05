@@ -9,7 +9,7 @@
   "animationsSystem": "Seguir o sistema",
   "animationsOff": "Desativadas",
   "windowFrame": "Barra de título",
-  "windowFrameDescription": "Compacta coloca as abas na barra de título, com os botões de janela do próprio Tomadora.",
+  "windowFrameDescription": "Compacta coloca as abas na barra de título, com os botões de janela do próprio Onnich.",
   "windowFrameCompact": "Compacta",
   "windowFrameSystem": "Sistema",
   "accentColor": "Cor de destaque",
@@ -133,5 +133,11 @@
   "nudgeAmount": "Distância de deslocamento",
   "nudgeAmountDescription": "Quanto as teclas de seta movem uma seleção.",
   "smallNudge": "Deslocamento pequeno",
-  "bigNudge": "Deslocamento grande"
+  "bigNudge": "Deslocamento grande",
+  "renderer": "Renderizador",
+  "rendererDescription": "Como a tela é desenhada neste dispositivo. A GPU é mais rápida em arquivos grandes.",
+  "rendererAuto": "Automático",
+  "rendererGpu": "GPU (beta)",
+  "rendererClassic": "Clássico",
+  "rendererGpuUnavailable": "A GPU precisa de WebGPU ou WebGL 2, que este dispositivo não tem, então a tela usa o Clássico."
 }

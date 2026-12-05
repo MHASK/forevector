@@ -1,5 +1,5 @@
 /**
- * Forevector: the first local edit to a tab's document, seen before it changes anything. The
+ * The first local edit to a tab's document, seen before it changes anything. The
  * graph tells its change observers about each node, variable and collection an edit is about to
  * change (`SceneGraph.observeNodeChanges`), the same way undo keeps what a node was, so the
  * document is still as it was when the edit is noticed: a copy taken then is main before the
@@ -10,8 +10,8 @@
  * file or a page, layout, instances following their components, a merge into main
  * (`withMainWrites`), and the document node's own records, as comments a server keeps.
  */
-import { isFigPagePending } from '@open-pencil/core/io/formats/fig'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { isFigPagePending } from '@onnich/core/io/formats/fig'
+import { SceneGraph } from '@onnich/scene-graph'
 
 import type { EditorStore } from '@/app/editor/session'
 

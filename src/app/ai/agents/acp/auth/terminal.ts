@@ -1,6 +1,6 @@
-import type { ACPAgentDef } from '@open-pencil/core/constants'
-import { createDeferred } from '@open-pencil/std/async'
-import { MINUTE_MS } from '@open-pencil/std/timing'
+import type { ACPAgentDef } from '@onnich/core/constants'
+import { createDeferred } from '@onnich/std/async'
+import { MINUTE_MS } from '@onnich/std/timing'
 
 import { resolveSpawnTarget } from '@/app/ai/agents/setup/discovery'
 import { startHostProgram } from '@/app/tauri/host'

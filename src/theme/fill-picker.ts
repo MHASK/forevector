@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: the fill picker's controls in the measured look. Its strip tabs and gradient maker
+ * The fill picker's controls in the measured look. Its strip tabs and gradient maker
  * have themes of their own (theme/forevector/paint); here are the mesh point and the image and
  * video sliders: a 12px rail in gray-5 with radius 6 reaching 10 past the thumb's travel, the
  * filled range at white 25% from the origin, the origin a 4px snap dot, and a 20 x 12 pill thumb

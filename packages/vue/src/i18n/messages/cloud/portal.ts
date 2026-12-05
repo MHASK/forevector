@@ -2,25 +2,25 @@ import { count, params } from '@nanostores/i18n'
 
 /** Copy for the pages a Cloud server shows on its own address. */
 export const cloudPortalMessageDefaults = {
-  productName: 'Tomadora Cloud',
+  productName: 'Onnich Cloud',
   help: 'Help',
   loading: 'Loading…',
   unavailableTitle: 'This server isn’t answering',
   unavailableDescription: 'Check the address, or try again in a moment.',
   tryAgain: 'Try again',
 
-  welcomeTitle: 'Design together in Tomadora',
+  welcomeTitle: 'Design together in Onnich',
   welcomeDescription:
     'Sign in here to find your team and work on files together. Files stay on your devices.',
   useWithoutAccount: 'Use without an account',
   withoutAccountNote: 'Without an account, files stay on this device.',
   openEditor: 'Open editor',
 
-  signInTitle: 'Sign in to Tomadora Cloud',
+  signInTitle: 'Sign in to Onnich Cloud',
   signInToHost: params('Sign in to {host}'),
   signUpTitle: 'Create your account',
   returnsTo: params('Then you go back to {destination}.'),
-  returnsToDesktop: 'the Tomadora app',
+  returnsToDesktop: 'the Onnich app',
   returnsToEditor: 'the editor',
   /** A sign-in provider's button; `provider` is its name, such as Google. */
   continueWith: params('Continue with {provider}'),
@@ -39,12 +39,12 @@ export const cloudPortalMessageDefaults = {
   errorPasswordTooShort: params('Use at least {count} characters.'),
   errorPasswordsDiffer: 'The passwords don’t match.',
   verifiedTitle: 'Email verified',
-  verifiedDescription: 'Go back to Tomadora to finish signing in. You can close this tab.',
+  verifiedDescription: 'Go back to Onnich to finish signing in. You can close this tab.',
   signIn: 'Sign in',
   createAccount: 'Create account',
   haveAccount: 'Already have an account?',
-  newHere: 'New to Tomadora Cloud?',
-  /** Forevector: the server's own pages name it, as the editor's connect dialog does. */
+  newHere: 'New to Onnich Cloud?',
+  /** The server's own pages name it, as the editor's connect dialog does. */
   newOnHost: params('New to {host}?'),
   createAnAccount: 'Create an account',
   approvalTitle: 'An administrator reviews new accounts',
@@ -124,22 +124,22 @@ export const cloudPortalMessageDefaults = {
   resetSentTitle: 'Check your email',
   resetSentDescription: params('If {email} has an account here, a reset link is on its way.'),
 
-  deviceTitle: 'Sign in to the Tomadora app?',
-  deviceDescription: params('The Tomadora app asks to use your account, {email}.'),
+  deviceTitle: 'Sign in to the Onnich app?',
+  deviceDescription: params('The Onnich app asks to use your account, {email}.'),
   deviceCheckCode: 'Check that the app shows this code',
   deviceWarningTitle: 'Only approve a sign-in you started',
   deviceWarningDescription:
-    'If you didn’t just sign in to Tomadora on a computer, deny this request.',
+    'If you didn’t just sign in to Onnich on a computer, deny this request.',
   approve: 'Approve',
   deny: 'Deny',
   deviceApprovedTitle: 'You’re signed in',
   deviceApprovedDescription:
-    'Go back to the Tomadora app; it has already picked this up. You can close this tab.',
+    'Go back to the Onnich app; it has already picked this up. You can close this tab.',
   deviceDeniedTitle: 'Sign-in denied',
   deviceDeniedDescription:
     'The app wasn’t signed in. If you didn’t start this, someone may know your password; change it in your account settings.',
   deviceExpiredTitle: 'This code has expired',
-  deviceExpiredDescription: 'Start signing in from the Tomadora app again to get a new code.',
+  deviceExpiredDescription: 'Start signing in from the Onnich app again to get a new code.',
   accountSettings: 'Account settings',
 
   sectionAccount: 'Your account',
@@ -248,7 +248,7 @@ export const cloudPortalMessageDefaults = {
   signOutOtherSessionsDescription:
     'Every browser and app signed in to your account, except this one, has to sign in again.',
   thisSession: 'This session',
-  desktopApp: 'Tomadora app',
+  desktopApp: 'Onnich app',
   unknownBrowser: 'Unknown browser',
   browserOn: params('{browser} on {system}'),
   lastActive: params('Active {when}'),
@@ -266,7 +266,7 @@ export const cloudPortalMessageDefaults = {
   methodPasskey: 'a passkey',
   methodTwoStep: 'two-step sign-in',
   methodEmailLink: 'an email link',
-  methodDesktop: 'the Tomadora app',
+  methodDesktop: 'the Onnich app',
   methodOther: 'another provider',
 
   waysToSignIn: 'Ways to sign in',
@@ -440,7 +440,7 @@ export const cloudPortalMessageDefaults = {
   serverSection: 'Server',
   serverSectionDescription: 'Set in the server’s configuration file.',
   deployment: 'Deployment',
-  deploymentOfficial: 'Tomadora Cloud',
+  deploymentOfficial: 'Onnich Cloud',
   deploymentSelfHosted: 'Self-hosted',
   newAccounts: 'New accounts',
   enrollmentOpen: 'Anyone can join',

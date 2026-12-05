@@ -1,7 +1,8 @@
+import type { Color } from '../primitives'
 import type { Effect, LayerFilter, LayerFilterType } from '../types'
 
 /**
- * Forevector: CSS-style layer filters. Each one draws as CSS's filter function of the same name
+ * CSS-style layer filters. Each one draws as CSS's filter function of the same name
  * (Filter Effects Module Level 1, § 13): a colour matrix for every type but blur, which is a
  * Gaussian of the amount as its deviation. They run in order, each on the last one's result,
  * clamped in between, in sRGB, as CSS's shorthand functions run.
@@ -193,6 +194,8 @@ export function layerFilterMatrix(
     case 'HUE_ROTATE':
       return rgb(hueRotateMatrix(amount))
   }
+  // A type this build does not know, as from a newer file, draws no matrix.
+  return null
 }
 
 /** feColorMatrix type="saturate" of `s`. */
@@ -237,10 +240,7 @@ export function identityColorMatrix(): ColorMatrix20 {
  * `color` (unpremultiplied, 0 to 1) through `matrix`, clamped to 0–1 as a filter primitive's
  * result is. The renderer leaves this to Skia; tests and exports read colours with it.
  */
-export function applyColorMatrix(
-  matrix: ColorMatrix20,
-  color: { r: number; g: number; b: number; a: number }
-): { r: number; g: number; b: number; a: number } {
+export function applyColorMatrix(matrix: ColorMatrix20, color: Color): Color {
   const row = (i: number) =>
     Math.min(
       1,

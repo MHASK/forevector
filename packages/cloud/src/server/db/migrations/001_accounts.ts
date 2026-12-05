@@ -56,7 +56,7 @@ export async function up(database: Kysely<unknown>): Promise<void> {
     .addColumn('source', 'text', required)
     .addColumn('created_at', 'timestamptz', now)
     .execute()
-  // OpenPencil's own rate limits; Better Auth keeps its own in `rate_limit`.
+  // Onnich's own rate limits; Better Auth keeps its own in `rate_limit`.
   await database.schema
     .createTable('api_rate_limit')
     .addColumn('key_hash', 'text', (column) => column.primaryKey())

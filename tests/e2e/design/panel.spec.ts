@@ -1,4 +1,4 @@
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { expect, expectInViewport, test, useEditorSetup } from '#tests/e2e/fixtures'
 import { propertyItems, propertySection } from '#tests/helpers/properties'
@@ -27,8 +27,8 @@ function effectsSection() {
 
 function getNode(id: string) {
   return editor.page.evaluate((nodeId) => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const n = store.graph.getNode(nodeId)
     if (!n) return null
     return {
@@ -51,16 +51,16 @@ function getNode(id: string) {
 
 function getSelectedId() {
   return editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     return [...store.state.selectedIds][0] ?? null
   })
 }
 
 function getSelectedIds() {
   return editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     return [...store.state.selectedIds]
   })
 }

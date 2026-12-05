@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Tomadora Capture"
+    "message": "Onnich Capture"
   },
   "extDescription": {
-    "message": "Скопируйте веб-страницу или её часть и вставьте в Tomadora как редактируемые слои. Ничего не покидает ваш компьютер."
+    "message": "Скопируйте веб-страницу или её часть и вставьте в Onnich как редактируемые слои. Ничего не покидает ваш компьютер."
   },
   "actionTitle": {
-    "message": "Скопировать эту страницу для Tomadora"
+    "message": "Скопировать эту страницу для Onnich"
   },
   "commandCapturePage": {
     "message": "Скопировать всю страницу"
@@ -21,7 +21,7 @@
     "message": "Выбрать элемент"
   },
   "popupHint": {
-    "message": "Затем вставьте её в файл Tomadora."
+    "message": "Затем вставьте её в файл Onnich."
   },
   "popupPrivacy": {
     "message": "Ничего не покидает ваш компьютер."
@@ -30,7 +30,7 @@
     "message": "Копирование…"
   },
   "statusCopied": {
-    "message": "Скопировано. Вставьте это в файл Tomadora."
+    "message": "Скопировано. Вставьте это в файл Onnich."
   },
   "statusTooLarge": {
     "message": "Эта страница слишком большая для копирования (более 15 МБ). Выберите её часть."

@@ -1,14 +1,11 @@
 import { compact } from 'es-toolkit'
 import { computed, shallowRef, toValue, watch, type MaybeRefOrGetter } from 'vue'
 
-import type { LayerMatch } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { isAbortError } from '@open-pencil/std/errors'
-import { useMessages } from '@open-pencil/vue/i18n'
-import type {
-  CommandPaletteGroup,
-  CommandPaletteItem
-} from '@open-pencil/vue/primitives/CommandPalette'
+import type { LayerMatch } from '@onnich/core'
+import type { SceneNode } from '@onnich/scene-graph'
+import { isAbortError } from '@onnich/std/errors'
+import { useMessages } from '@onnich/vue/i18n'
+import type { CommandPaletteGroup, CommandPaletteItem } from '@onnich/vue/primitives/CommandPalette'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import { focusNodesOnTheirPage } from '@/app/editor/selection/focus'
@@ -22,7 +19,7 @@ import { activeTab } from '@/app/tabs'
 import { sceneNodeIcon } from '@/components/icons'
 
 /**
- * Forevector: the command palette's layer finder. What is typed is looked for in every page's
+ * The command palette's layer finder. What is typed is looked for in every page's
  * layer names, text and IDs, as the Find pane looks (`app/forevector/search/run.ts`), each page
  * loaded as the search reaches it; Enter selects the layer and zooms to it on its page. A pasted
  * ID comes first, then the matches in page order, as the layers panel lists them.

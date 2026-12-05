@@ -1,5 +1,5 @@
-import { CloudAPIError } from '@open-pencil/cloud/client'
-import { messageStores } from '@open-pencil/vue/i18n'
+import { CloudAPIError } from '@onnich/cloud/client'
+import { messageStores } from '@onnich/vue/i18n'
 
 import type { StorageLocation } from '@/app/integrations/storage'
 
@@ -7,7 +7,7 @@ import { cloudConnection } from '../sessions/connection'
 import { CLOUD_STORAGE_PROVIDER_ID } from '../sessions/token'
 
 /*
- * Forevector: whether a team server stores team files (`capabilities.teamFileStorage`, off unless
+ * Whether a team server stores team files (`capabilities.teamFileStorage`, off unless
  * the deployment turns it on). One that doesn't only coordinates: team files live on members'
  * devices and sync peer to peer, and the files it stored before stay readable, view only.
  */

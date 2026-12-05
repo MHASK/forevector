@@ -1,13 +1,13 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { getWorldMatrix } from '@onnich/scene-graph/coordinate'
+import type { VisualBounds } from '@onnich/scene-graph/geometry'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { mapVisualBounds } from '#core/geometry/render-bounds'
 import { exportBounds } from '#core/io/formats/raster/render'
 
 /**
- * Forevector: the page region a layer's thumbnail covers. A layer straight on the page takes what
+ * The page region a layer's thumbnail covers. A layer straight on the page takes what
  * the canvas measures it to draw, which the canvas keeps from frame to frame and measures again
  * only as the layer changes; measuring a large layer anew, as its export does, cost as much as
  * drawing it small. That measure takes a soft shadow out to where its blur fades, a few pixels past

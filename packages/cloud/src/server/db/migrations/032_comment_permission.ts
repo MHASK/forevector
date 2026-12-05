@@ -3,7 +3,7 @@ import { sql, type Kysely } from 'kysely'
 import { replaceChecks } from './schema'
 
 /**
- * Forevector: a file can be shared to comment on, between viewing and editing: a link, a person's
+ * A file can be shared to comment on, between viewing and editing: a link, a person's
  * grant, an invitation, and a group's grant each take `comment`, and viewing no longer includes
  * commenting. A rollback refuses while anything grants `comment`, rather than turn it into more
  * or less access than was given; change those to view or edit first.

@@ -1,94 +1,44 @@
 import { isEqual } from 'es-toolkit'
 import { toRaw } from 'vue'
 
-import { resizedPathTextGlyphs, type Editor } from '@open-pencil/core'
-import { computeAllLayouts } from '@open-pencil/core/layout'
-import { calibratePathTextLayout, reflowPathTextGlyphs } from '@open-pencil/core/text'
-import type { SceneNode, DerivedTextGlyph, TextPathData } from '@open-pencil/scene-graph'
+import type { Editor } from '@onnich/core'
+import type { SceneNode } from '@onnich/scene-graph'
 import {
   canvasDeltaInLayer,
   placeInResizedFrame,
   selectionPlacement,
   type LayerPlacement,
   type SelectionPlacement
-} from '@open-pencil/scene-graph/coordinate'
+} from '@onnich/scene-graph/coordinate'
 import {
   cloneVectorNetwork,
   copyDerivedGlyphs,
   copyGeometryPaths,
   copyStrokes
-} from '@open-pencil/scene-graph/copy'
-import { findInstanceAncestor, recordInstanceOverride } from '@open-pencil/scene-graph/instances'
+} from '@onnich/scene-graph/copy'
+import { findInstanceAncestor, recordInstanceOverride } from '@onnich/scene-graph/instances'
 import {
   cloneInstanceOverrideState,
   type InstanceOverrideState
-} from '@open-pencil/scene-graph/instances/overrides'
-import { recapturedAspectRatio } from '@open-pencil/scene-graph/layout'
-import { FITTED_CONTAINER_TYPES } from '@open-pencil/scene-graph/node-defaults'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph/instances/overrides'
+import { recapturedAspectRatio } from '@onnich/scene-graph/layout'
+import { FITTED_CONTAINER_TYPES } from '@onnich/scene-graph/node-defaults'
+import type { Rect } from '@onnich/scene-graph/primitives'
 import {
   computeConstrainedResizeChanges,
   scaledGeometryChanges,
   type ResizeSnapshot
-} from '@open-pencil/scene-graph/resize'
-import { markSourceFieldsEdited } from '@open-pencil/scene-graph/source-metadata'
+} from '@onnich/scene-graph/resize'
+import { markSourceFieldsEdited } from '@onnich/scene-graph/source-metadata'
 
 import { centredResizedRect } from '#vue/shared/input/resize/centred'
+import { laidOutAsChanged, leftInPlace } from '#vue/shared/input/resize/changed'
 import { keepChildrenInPlace, keepsChildrenInPlace } from '#vue/shared/input/resize/frame-only'
+import { reflowedPathTextChanges } from '#vue/shared/input/resize/path-text'
 import { draggedSizing, layerSizing } from '#vue/shared/input/resize/sizing'
 import { layerSnapSource, resizedRect } from '#vue/shared/input/resize/snap'
 import { optionalEditorState } from '#vue/shared/input/snap/resolve'
 import type { DragResize } from '#vue/shared/input/types'
-
-/**
- * Resize path-text glyphs without baking anisotropic scale into fontSize.
- * commandsBlob stays in font units; paint multiplies by fontSize then scaleX/Y.
- * Accumulating scaleX/Y (not fontSize *= avg) keeps non-uniform stretch correct
- * under rotation — see drawDerivedText transform order.
- */
-/**
- * Figma resize semantics for imported text-on-path: constant font size,
- * text laid out again along the scaled path (resizedPathTextGlyphs). Used
- * instead of geometric glyph/silhouette scaling whenever the node still has
- * its layout path. Baked node-level silhouettes cannot follow re-placed
- * glyphs, so strokeGeometry is cleared — the renderer rebuilds silhouettes
- * per glyph — and stroke weight stays constant like the font size.
- */
-function reflowedPathTextChanges(
-  node: SceneNode | undefined,
-  orig: Pick<ResizeSnapshot, 'textPathData' | 'textPathBox' | 'derivedTextGlyphs' | 'strokes'>,
-  sx: number,
-  sy: number
-): Partial<SceneNode> | null {
-  if (!orig.textPathData || !orig.textPathBox || !orig.derivedTextGlyphs?.length) return null
-  const box = {
-    x: orig.textPathBox.x * sx,
-    y: orig.textPathBox.y * sy,
-    width: orig.textPathBox.width * sx,
-    height: orig.textPathBox.height * sy
-  }
-  const glyphs =
-    (node && resizedPathTextGlyphs(node, orig.derivedTextGlyphs, orig.textPathBox, box)) ??
-    movedPathTextGlyphs(orig.derivedTextGlyphs, orig.textPathData, orig.textPathBox, box)
-  if (!glyphs) return null
-  return {
-    derivedTextGlyphs: glyphs,
-    textPathBox: box,
-    strokeGeometry: [],
-    strokes: copyStrokes(orig.strokes)
-  }
-}
-
-/** Without the font, the old glyphs move along the path, keeping their spacing. */
-function movedPathTextGlyphs(
-  glyphs: DerivedTextGlyph[],
-  data: TextPathData,
-  origBox: Rect,
-  box: Rect
-): DerivedTextGlyph[] | null {
-  const layout = calibratePathTextLayout(glyphs, data, origBox)
-  return layout ? reflowPathTextGlyphs(glyphs, data, layout, box) : null
-}
 
 /**
  * The ratio a drag keeps, as Figma's handles keep it: a locked layer keeps its own unless Control
@@ -121,7 +71,7 @@ function resizedPlacement(
   // Control sets a lock aside even when Shift keeps the same ratio; the commit stores the size.
   d.freesLock = d.lockedAspectRatio !== null && ctrlKey
   const delta = canvasDeltaInLayer(placement, cx - d.startX, cy - d.startY)
-  // Forevector: ⌥ resizes from the centre, as in Figma.
+  // ⌥ resizes from the centre, as in Figma.
   const rect = (centred ? centredResizedRect : resizedRect)(
     d.handle,
     origRect,
@@ -135,7 +85,7 @@ function resizedPlacement(
 }
 
 /**
- * Forevector: what the modifiers held during a resize add to Shift and Control, as in Figma: ⌥
+ * What the modifiers held during a resize add to Shift and Control, as in Figma: ⌥
  * resizes from the centre and ⌘ (Ctrl elsewhere) resizes a frame alone, its children staying
  * where they are on the canvas.
  */
@@ -261,7 +211,7 @@ export function applyResize(
   shiftKey: boolean,
   editor: Editor,
   ctrlKey = false,
-  // Forevector: ⌥ and ⌘ while resizing.
+  // ⌥ and ⌘ while resizing.
   modifiers: ResizeModifiers = {}
 ) {
   // Drag state lives in Vue-reactive input state; nested arrays read through
@@ -297,45 +247,48 @@ export function applyResizedRect(
   newRect: Rect,
   changes: Partial<SceneNode>,
   editor: Editor,
-  // Forevector: ⌘ keeps a frame's children where they are.
+  // ⌘ keeps a frame's children where they are.
   { keepsChildren = false }: ResizeModifiers = {}
 ) {
-  d.appliedRect = { ...newRect }
-  d.origSizing ??= layerSizing(node)
-  d.appliedSizing = draggedSizing(editor.graph, node, d.origSizing, d.origRect, newRect)
-  Object.assign(changes, d.appliedSizing)
-  markResized(d, newRect, editor)
-  if (d.origRect.width > 0 && d.origRect.height > 0) {
-    const reflow = reflowedPathTextChanges(
-      node,
-      {
-        textPathData: d.origTextPathData,
-        textPathBox: d.origTextPathBox,
-        derivedTextGlyphs: d.origDerivedTextGlyphs,
-        strokes: d.origStrokes
-      },
-      newRect.width / d.origRect.width,
-      newRect.height / d.origRect.height
-    )
-    if (reflow) Object.assign(changes, reflow)
-  }
-  editor.graph.updateNodePreview(d.nodeId, changes)
-  if (changes.fillGeometry || changes.strokeGeometry || changes.vectorNetwork) {
-    editor.renderer?.invalidateVectorPath(d.nodeId)
-  }
+  // Layout reaches only the layers the preview changed (`./changed`).
+  laidOutAsChanged(editor.graph, d.nodeId, (layOut) => {
+    d.appliedRect = { ...newRect }
+    d.origSizing ??= layerSizing(node)
+    d.appliedSizing = draggedSizing(editor.graph, node, d.origSizing, d.origRect, newRect)
+    Object.assign(changes, d.appliedSizing)
+    markResized(d, newRect, editor)
+    if (d.origRect.width > 0 && d.origRect.height > 0) {
+      const reflow = reflowedPathTextChanges(
+        node,
+        {
+          textPathData: d.origTextPathData,
+          textPathBox: d.origTextPathBox,
+          derivedTextGlyphs: d.origDerivedTextGlyphs,
+          strokes: d.origStrokes
+        },
+        newRect.width / d.origRect.width,
+        newRect.height / d.origRect.height
+      )
+      if (reflow) Object.assign(changes, reflow)
+    }
+    editor.graph.updateNodePreview(d.nodeId, changes)
+    if (changes.fillGeometry || changes.strokeGeometry || changes.vectorNetwork) {
+      editor.renderer?.invalidateVectorPath(d.nodeId)
+    }
 
-  // Forevector: ⌘ resizes a frame alone, as in Figma: its children keep their place and size.
-  if (keepsChildren && keepsChildrenInPlace(node)) {
-    keepChildrenInPlace(d, node, newRect, changes, startingTurn(d) ?? node, editor)
-    editor.graph.runPreviewUpdates(() => computeAllLayouts(editor.graph, d.nodeId))
-    return
-  }
-  // Two passes around the layout run: the first sizes children so layout can
-  // resolve HUG/FILL, the second re-applies against the settled boxes.
-  applyConstrainedChildren(d, newRect, editor)
-  editor.graph.runPreviewUpdates(() => computeAllLayouts(editor.graph, d.nodeId))
-  applyConstrainedChildren(d, newRect, editor)
-  editor.graph.runPreviewUpdates(() => computeAllLayouts(editor.graph, d.nodeId))
+    // ⌘ resizes a frame alone, as in Figma: its children keep their place and size.
+    if (keepsChildren && keepsChildrenInPlace(node)) {
+      keepChildrenInPlace(d, node, newRect, changes, startingTurn(d) ?? node, editor)
+      layOut()
+      return
+    }
+    // Two passes around the layout run: the first sizes children so layout can
+    // resolve HUG/FILL, the second re-applies against the settled boxes.
+    applyConstrainedChildren(d, newRect, editor)
+    layOut()
+    applyConstrainedChildren(d, newRect, editor)
+    layOut()
+  })
 }
 
 /**
@@ -418,6 +371,10 @@ function restoreEditedFields(d: DragResize, editor: Editor) {
 function restoreResizePreview(d: DragResize, editor: Editor) {
   editor.graph.updateNodePreview(d.nodeId, d.origRect)
   for (const [childId, orig] of d.origChildren ?? []) {
+    // A layer the resize left in place is as it was; putting back each of thousands
+    // held up a large frame's drop.
+    const child = editor.graph.getNode(childId)
+    if (child && leftInPlace(child, orig)) continue
     editor.graph.updateNodePreview(childId, {
       x: orig.x,
       y: orig.y,
@@ -440,15 +397,18 @@ function restoreResizePreview(d: DragResize, editor: Editor) {
 export function cancelResizePreview(dragState: DragResize, editor: Editor) {
   const d = toRaw(dragState)
   optionalEditorState(editor)?.snapGuides.splice(0)
-  restoreResizePreview(d, editor)
-  // The preview scaled the layer's own geometry too, which a commit would have replaced.
-  editor.graph.updateNodePreview(d.nodeId, startingGeometry(d))
-  if (d.origSizing) editor.graph.updateNodePreview(d.nodeId, d.origSizing)
-  const turn = startingTurn(d)
-  if (turn) editor.graph.updateNodePreview(d.nodeId, turn)
-  editor.renderer?.invalidateVectorPath(d.nodeId)
-  restoreEditedFields(d, editor)
-  editor.graph.runPreviewUpdates(() => computeAllLayouts(editor.graph, d.nodeId))
+  // Only what was put back is laid out again (`./changed`).
+  laidOutAsChanged(editor.graph, d.nodeId, (layOut) => {
+    restoreResizePreview(d, editor)
+    // The preview scaled the layer's own geometry too, which a commit would have replaced.
+    editor.graph.updateNodePreview(d.nodeId, startingGeometry(d))
+    if (d.origSizing) editor.graph.updateNodePreview(d.nodeId, d.origSizing)
+    const turn = startingTurn(d)
+    if (turn) editor.graph.updateNodePreview(d.nodeId, turn)
+    editor.renderer?.invalidateVectorPath(d.nodeId)
+    restoreEditedFields(d, editor)
+    layOut()
+  })
   editor.requestRender()
 }
 
@@ -536,9 +496,12 @@ function commitResizeGeometry(d: DragResize, editor: Editor) {
 
   if (d.origChildren) {
     const finalChildren = new Map<string, Partial<SceneNode>>()
+    // Only the layers the resize placed elsewhere are written, saved, and undone.
+    const placed = new Map<string, ResizeSnapshot>()
     for (const [childId, original] of d.origChildren) {
       const child = editor.graph.getNode(childId)
-      if (!child) continue
+      if (!child || leftInPlace(child, original)) continue
+      placed.set(childId, original)
       // Constraints turn a layer over when its frame shrinks it past zero.
       finalChildren.set(childId, {
         ...snapshotResizeFinal(child, original.strokeGeometry.length > 0),
@@ -556,7 +519,7 @@ function commitResizeGeometry(d: DragResize, editor: Editor) {
       RECT_FIELDS.filter((key) => finalChanges[key] !== d.origRect[key]),
       [...finalChildren.keys()],
       () => {
-        // Forevector: laid out once, not once around each layer the resize placed.
+        // Laid out once, not once around each layer the resize placed.
         editor.deferringLayout(() =>
           editor.graph.preserveSourceMetadataDuring(() => {
             editor.updateNode(d.nodeId, finalChanges)
@@ -569,7 +532,7 @@ function commitResizeGeometry(d: DragResize, editor: Editor) {
     )
     clearResizedRawGeometry(editor, d.nodeId)
     for (const [childId] of finalChildren) clearResizedRawGeometry(editor, childId)
-    editor.commitGroupResize(d.nodeId, d.origRect, d.origChildren)
+    editor.commitGroupResize(d.nodeId, d.origRect, placed)
     editor.requestRepaint()
   } else {
     editor.graph.updateNodePreview(d.nodeId, d.origRect)

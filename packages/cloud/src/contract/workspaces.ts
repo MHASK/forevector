@@ -86,7 +86,7 @@ export const createdWorkspaceInvitationSchema = v.object({
 export type CreatedWorkspaceInvitation = v.InferOutput<typeof createdWorkspaceInvitationSchema>
 
 /**
- * Forevector: an invitation to a workspace waiting for the signed-in account, addressed to its
+ * An invitation to a workspace waiting for the signed-in account, addressed to its
  * verified email, which it may accept without the link the email carried.
  */
 export const pendingWorkspaceInvitationSchema = v.object({
@@ -107,7 +107,7 @@ export const pendingWorkspaceInvitationsSchema = v.object({
 })
 export type PendingWorkspaceInvitations = v.InferOutput<typeof pendingWorkspaceInvitationsSchema>
 
-/** Forevector: the workspace an accepted invitation joined, and the role held there now. */
+/** The workspace an accepted invitation joined, and the role held there now. */
 export const joinedWorkspaceSchema = v.object({
   workspaceId: v.pipe(v.string(), v.uuid()),
   role: workspaceRoleSchema

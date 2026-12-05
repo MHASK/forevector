@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { CloudAccessTokenAccess } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { CloudAccessTokenAccess } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { portalForm, portalPublic } from '@/components/cloud-portal/ui'
 import AppButton from '@/components/ui/button/AppButton.vue'

@@ -30,7 +30,7 @@ const styles = computed(() => tv(theme)({ component }))
 </script>
 
 <template>
-  <!-- Forevector: the slots follow the component flag, so a retained header that next shows a
+  <!-- The slots follow the component flag, so a retained header that next shows a
   plain layer drops the component colour. -->
   <header
     data-slot="root"

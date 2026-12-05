@@ -4,8 +4,8 @@ import {
   isToolExposed,
   isToolForDocuments,
   toolChangesDocument
-} from '@open-pencil/core/tools'
-import type { DocumentKind } from '@open-pencil/scene-graph'
+} from '@onnich/core/tools'
+import type { DocumentKind } from '@onnich/scene-graph'
 
 import type { ToolAccessEntry } from '@/app/automation/tool-access/types'
 
@@ -33,7 +33,7 @@ const defaultNames = new Set([
   'lint_fix',
   // Lets the model look at what it built.
   'export_image',
-  // Forevector: pictures from the person's own image service, with the brand's imagery guidance.
+  // Pictures from the person's own image service, with the brand's imagery guidance.
   'generate_image',
   'list_pages',
   'create_page',

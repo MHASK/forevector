@@ -5,13 +5,13 @@ import type {
   NodeType,
   SceneGraph,
   SceneNode
-} from '@open-pencil/scene-graph'
+} from '@onnich/scene-graph'
 import {
   readBehaviour,
   renameBehaviourProperties,
   withBehaviour
-} from '@open-pencil/scene-graph/behaviours'
-import { remapCopiedReferences } from '@open-pencil/scene-graph/transfer'
+} from '@onnich/scene-graph/behaviours'
+import { remapCopiedReferences } from '@onnich/scene-graph/transfer'
 
 /**
  * Fields a layer keeps when its code is rendered again: its place in the tree and the identity

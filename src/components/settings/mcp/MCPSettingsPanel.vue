@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 
-import { AUTOMATION_HTTP_PORT } from '@open-pencil/core/constants'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { AUTOMATION_HTTP_PORT } from '@onnich/core/constants'
+import { useMessages } from '@onnich/vue/i18n'
 
-import { useMCPServerSetup } from '@/app/ai/agents/setup/use'
 import { restartFixesMCPFailure } from '@/app/automation/mcp/failure'
 import {
   isMCPPort,
@@ -16,7 +15,6 @@ import {
 } from '@/app/automation/mcp/preferences'
 import { localMCPAvailable, mcpRuntime } from '@/app/automation/mcp/runtime'
 import { useMCPSettings } from '@/app/automation/mcp/settings/use'
-import { needsMCPInstall } from '@/app/automation/mcp/setup-prompt'
 import { openToolAccessSettings, toolAccessCounts } from '@/app/automation/tool-access/settings/use'
 import { canRunHostProcesses } from '@/app/tauri/capabilities'
 import { isTauri } from '@/app/tauri/env'
@@ -43,7 +41,7 @@ const restarting = computed(() => mcpRuntime.status === 'starting' || mcpRuntime
 const alertRestarts = computed(() =>
   Boolean(mcpRuntime.failure && restartFixesMCPFailure(mcpRuntime.failure))
 )
-// Forevector: a server no editor registered with runs, but agents reach no document through it.
+// A server no editor registered with runs, but agents reach no document through it.
 const waitingForEditor = computed(
   () => mcpRuntime.status === 'running' && !mcpRuntime.editorConnected
 )
@@ -79,10 +77,6 @@ const portValid = computed(() => isMCPPort(Number(portDraft.value)))
 function commitPort() {
   if (portValid.value) mcpPort.value = Number(portDraft.value)
 }
-// Checked only while the failure is one an install fixes.
-const serverSetup = useMCPServerSetup(() =>
-  Boolean(mcpRuntime.failure && needsMCPInstall(mcpRuntime.failure))
-)
 </script>
 
 <template>
@@ -118,7 +112,7 @@ const serverSetup = useMCPServerSetup(() =>
             <AppStatus :tone="statusTone">{{ statusMessage }}</AppStatus>
           </template>
           <template v-if="mcpRuntime.version" #description>
-            <!-- Forevector: descriptions read at the row's own size, code at 12px, as Aura's. -->
+            <!-- Descriptions read at the row's own size, code at 12px, as Aura's. -->
             <span class="block"
               >{{ automation.version }} <code class="text-xs">{{ mcpRuntime.version }}</code></span
             >
@@ -215,12 +209,9 @@ const serverSetup = useMCPServerSetup(() =>
       <MCPFailureAlert
         v-if="mcpRuntime.failure"
         :failure="mcpRuntime.failure"
-        :setup="serverSetup.state.value"
         :restarting="restarting"
         :externally-managed="mcpRuntime.externallyManaged"
-        @install="serverSetup.install"
         @restart="restart"
-        @check="serverSetup.check"
       />
     </template>
   </SettingsSection>

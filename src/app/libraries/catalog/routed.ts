@@ -4,8 +4,8 @@ import {
   type LibraryCatalog,
   type LibrarySummary,
   type PublishLibraryInput
-} from '@open-pencil/core/library'
-import { DEADLINE_MS, withDeadline } from '@open-pencil/std/timing'
+} from '@onnich/core/library'
+import { DEADLINE_MS, withDeadline } from '@onnich/std/timing'
 
 import type { LibraryPublicationState } from './cloud'
 import type { LocalLibraryCatalog } from './local'

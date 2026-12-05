@@ -36,7 +36,7 @@
   "stdioEnabled": "استخدام هذا الخادم",
   "stdioContinue": "متابعة",
   "stdioApproveTitle": "هل تسمح بتشغيل هذا الأمر؟",
-  "stdioApproveDescription": "يشغّل Tomadora هذا البرنامج عندما يحتاج نموذج إلى أدواته، بصلاحياتك على هذا الكمبيوتر. اسمح به فقط إذا كنت تثق به.",
+  "stdioApproveDescription": "يشغّل Onnich هذا البرنامج عندما يحتاج نموذج إلى أدواته، بصلاحياتك على هذا الكمبيوتر. اسمح به فقط إذا كنت تثق به.",
   "stdioApproveVariables": "مع تعيين {names}.",
   "stdioAllow": "السماح",
   "stdioBack": "رجوع",

@@ -1,17 +1,17 @@
 import { describe, expect, test } from 'bun:test'
 
-import { renderTree } from '@open-pencil/core/design-jsx'
+import { renderTree } from '@onnich/core/design-jsx'
 import {
   createSpecNode,
   readSpecMarkdown,
   renderSpecMarkdown,
   replaceInMarkdown
-} from '@open-pencil/core/specs'
-import { Component, Rectangle } from '@open-pencil/design-jsx'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { generatedFrameText } from '@open-pencil/scene-graph/generated'
-import { readSpecBlock } from '@open-pencil/scene-graph/specs'
-import { makeSceneGraph } from '@open-pencil/test-support/scene'
+} from '@onnich/core/specs'
+import { Component, Rectangle } from '@onnich/design-jsx'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { generatedFrameText } from '@onnich/scene-graph/generated'
+import { readSpecBlock } from '@onnich/scene-graph/specs'
+import { makeSceneGraph } from '@onnich/test-support/scene'
 
 import { blockMarkdown, parseSpecBlock } from '#core/specs/parse'
 import { codeBlock, textBlock } from '#core/specs/text'
@@ -46,7 +46,7 @@ async function written(graph: SceneGraph, node: SceneNode): Promise<string[]> {
 const CANONICAL = [
   '# Title',
   '### Smaller heading',
-  'Some **bold**, *italic*, ~~gone~~ and `code` with a [link](https://openpencil.dev).',
+  'Some **bold**, *italic*, ~~gone~~ and `code` with a [link](https://example.com).',
   'A paragraph\nover two lines.',
   '- one\n- two\n  - nested',
   '1. first\n2. second',

@@ -100,8 +100,8 @@ describe('document sharing invitations integration', () => {
       })
       const email = createTransactionalEmailService(context.runtime.database, {
         encryptionSecret: 'outbox-test-secret-at-least-32-characters',
-        // Forevector: Tomadora's names.
-        from: 'Tomadora <cloud@example.com>'
+        // Onnich's names.
+        from: 'Onnich <cloud@example.com>'
       })
       const sharing = createDocumentSharingService(context.runtime.database, {
         publicURL: 'https://cloud.example.com',

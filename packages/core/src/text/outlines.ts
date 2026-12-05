@@ -1,13 +1,13 @@
-import type { CharacterStyleOverride, FontVariation, SceneNode } from '@open-pencil/scene-graph'
-import { faceStyleKey } from '@open-pencil/scene-graph/font-style'
-import { rangeFontStyle } from '@open-pencil/scene-graph/shared-styles'
+import type { CharacterStyleOverride, FontVariation, SceneNode } from '@onnich/scene-graph'
+import { faceStyleKey } from '@onnich/scene-graph/font-style'
+import { rangeFontStyle } from '@onnich/scene-graph/shared-styles'
 import {
   estimatedLineStep,
   styleRunAt,
   textLengthPixels,
   textVerticalOffset
-} from '@open-pencil/scene-graph/text'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@onnich/scene-graph/text'
+import { appendAll } from '@onnich/std/arrays'
 
 import { drawnFontVariations } from '#core/text/font/families'
 import {

@@ -21,6 +21,24 @@ export interface SceneGraphEvents {
     index: number,
     previousParentId: string | null
   ) => void
+  /**
+   * The field changes one batch of a collaborator's changes made
+   * (`applyPeerChangesDuring`), each layer's merged into one, after that batch's own
+   * `node:updated` events: a consumer that redraws or forwards changes can take them per batch.
+   */
+  'nodes:updated': (changes: ReadonlyMap<string, Partial<SceneNode>>) => void
+  /**
+   * The changes one layout pass published (`withLayoutMutations`), each layer's
+   * merged into one, after the pass's own `node:updated` events: what a resize or an edit moved
+   * by layout, as one batch, separate from a collaborator's (`nodes:updated`).
+   */
+  'layout:updated': (changes: ReadonlyMap<string, Partial<SceneNode>>) => void
+  /**
+   * A page whose layers were still to be read from its file finished loading them;
+   * their `node:created` events came first. A consumer that keeps something of each page can
+   * count that page as changed once, instead of layer by layer.
+   */
+  'page:loaded': (pageId: string) => void
 }
 
 export type SceneGraphEventHandlers = Partial<{
@@ -35,6 +53,12 @@ export type SceneGraphEventHandlers = Partial<{
     index: number,
     previousParentId: string | null
   ) => void
+  /** `nodes:updated`, a collaborator's batch. */
+  peerUpdated: (changes: ReadonlyMap<string, Partial<SceneNode>>) => void
+  /** `layout:updated`, a layout pass's batch. */
+  layoutUpdated: (changes: ReadonlyMap<string, Partial<SceneNode>>) => void
+  /** `page:loaded`. */
+  pageLoaded: (pageId: string) => void
 }>
 
 /** The document's records besides its nodes, which edits report changing as they do nodes. */
@@ -165,11 +189,11 @@ export type NodeType =
   | 'SPEC'
   /**
    * A Figma shader's definition on the internal page, which a shader paint names: its library key,
-   * version and property definitions. OpenPencil keeps it for Figma and never draws it.
+   * version and property definitions. Onnich keeps it for Figma and never draws it.
    */
   | 'CODE_COMPONENT'
   /**
-   * Forevector: Figma's slice, an area of the canvas marked for export. It draws nothing; its
+   * Figma's slice, an area of the canvas marked for export. It draws nothing; its
    * export draws whatever shows inside it.
    */
   | 'SLICE'
@@ -216,7 +240,7 @@ export interface GradientStop {
 }
 
 /**
- * Forevector: the colour space a gradient blends its stops in: the plain sRGB blend, OKLab
+ * The colour space a gradient blends its stops in: the plain sRGB blend, OKLab
  * ("Average color") or OKLCH ("Nearest hue"); see `paints/interpolation`.
  */
 export type GradientInterpolation = 'SRGB' | 'OKLAB' | 'OKLCH'
@@ -248,7 +272,7 @@ export interface Fill {
   gradientStops?: GradientStop[]
   gradientTransform?: GradientTransform
   /**
-   * Forevector: the space a gradient blends in; none is the plain sRGB blend. Drawn and written
+   * The space a gradient blends in; none is the plain sRGB blend. Drawn and written
    * with sampled stops, the author's stops staying as they are (`paints/interpolation`).
    */
   gradientInterpolation?: GradientInterpolation
@@ -386,7 +410,7 @@ export interface Effect {
     | 'GLASS'
     | 'NOISE'
     | 'TEXTURE'
-    // Forevector: a shader drawn over what the layer draws (`shader`); `.fig` keeps it as plugin data.
+    // A shader drawn over what the layer draws (`shader`); `.fig` keeps it as plugin data.
     | 'SHADER'
   color: Color
   offset: Vector
@@ -403,11 +427,11 @@ export interface Effect {
   noise?: NoiseEffectParams
   /** Set on a `TEXTURE` effect, and only there. */
   texture?: TextureEffectParams
-  /** Forevector: set on a `SHADER` effect, and only there. */
+  /** Set on a `SHADER` effect, and only there. */
   shader?: ShaderEffectParams
 }
 
-// Forevector: shader effects, drawn by the renderer's own programs (`scene-graph/shaders/effects`).
+// Shader effects, drawn by the renderer's own programs (`scene-graph/shaders/effects`).
 /** The shaders a `SHADER` effect can draw over a layer. */
 export type ShaderEffectKind =
   | 'PIXELATE'
@@ -429,7 +453,7 @@ export interface ShaderEffectParams {
   values: Record<string, number | Color>
 }
 
-// Forevector: CSS-style layer filters, kept apart from Figma's effects.
+// CSS-style layer filters, kept apart from Figma's effects.
 /** A CSS filter function a layer can be drawn through, as `filter` names it in CSS. */
 export type LayerFilterType =
   | 'BLUR'
@@ -690,7 +714,7 @@ export interface PluginRelaunchDataEntry {
 
 /**
  * One derived glyph outline for display (path text / missing-font fidelity).
- * Figma import is one producer; OpenPencil editing and reflow can regenerate it.
+ * Figma import is one producer; Onnich editing and reflow can regenerate it.
  * commandsBlob is in font units; paint multiplies by fontSize (and scaleX/Y).
  */
 export interface TextPathData {
@@ -800,7 +824,7 @@ export interface SourceLibraryPublication {
 }
 
 /**
- * Forevector: a picture attached to a comment or reply. Its bytes are among the document's images
+ * A picture attached to a comment or reply. Its bytes are among the document's images
  * under `hash`, so they travel with the file and a room as paint images do.
  */
 export interface CommentImage {
@@ -812,7 +836,7 @@ export interface CommentImage {
 }
 
 /**
- * Forevector: someone asked to review: a person, or an agent, which works for `owner`. `id` is
+ * Someone asked to review: a person, or an agent, which works for `owner`. `id` is
  * stable within the review: `person:<account or name>` or `agent:<name>:<owner>`.
  */
 export interface CommentReviewer {
@@ -827,10 +851,10 @@ export interface CommentReviewer {
   logo?: string
 }
 
-/** Forevector: where a reviewer stands in the current round. */
+/** Where a reviewer stands in the current round. */
 export type CommentReviewStatus = 'waiting' | 'approved' | 'changes'
 
-/** Forevector: the covered frames as they were when every reviewer approved, for See changes. */
+/** The covered frames as they were when every reviewer approved, for See changes. */
 export interface CommentReviewApproval {
   /** The round approved: how many times the review had reopened before. */
   round: number
@@ -842,7 +866,7 @@ export interface CommentReviewApproval {
 }
 
 /**
- * Forevector: a review is a comment thread pinned to the frames it covers, with reviewers. Their
+ * A review is a comment thread pinned to the frames it covers, with reviewers. Their
  * decisions and its reopening are replies carrying a `review` event, so decisions people make at
  * once all stay when copies merge; this part says what is reviewed and by whom.
  */
@@ -864,7 +888,7 @@ export interface CommentReview {
   opened?: CommentReviewApproval | null
 }
 
-/** Forevector: a step of a review, carried by a reply. */
+/** A step of a review, carried by a reply. */
 export interface CommentReviewEvent {
   /** `asked`: the person who asked asks again, which starts a new round. */
   kind: 'approved' | 'changes' | 'reopened' | 'asked'
@@ -876,7 +900,7 @@ export interface CommentReviewEvent {
 }
 
 /**
- * Forevector: the people reacting to a comment or reply with one emoji. `at` keeps when each
+ * The people reacting to a comment or reply with one emoji. `at` keeps when each
  * person last added or took back this emoji, someone who took it back staying there without
  * being in `by`, so copies merge with additions and removals both kept (`merge.ts`).
  */
@@ -898,13 +922,13 @@ export interface CommentReply {
   agent?: string
   /** Markdown: bold, italic, strikethrough, links and lists. */
   text: string
-  /** Forevector: pictures attached to it. */
+  /** Pictures attached to it. */
   images?: CommentImage[]
-  /** Forevector: the review step it records, for a review thread's decisions. */
+  /** The review step it records, for a review thread's decisions. */
   review?: CommentReviewEvent
-  /** Forevector: when its author last changed its text; the latest edit wins when copies merge. */
+  /** When its author last changed its text; the latest edit wins when copies merge. */
   editedAt?: string
-  /** Forevector: emoji people reacted with. */
+  /** Emoji people reacted with. */
   reactions?: CommentReaction[]
   createdAt: string
   deleted?: boolean
@@ -932,11 +956,11 @@ export interface CommentThread {
   agent?: string
   /** Markdown: bold, italic, strikethrough, links and lists. */
   text: string
-  /** Forevector: pictures attached to the thread's first comment. */
+  /** Pictures attached to the thread's first comment. */
   images?: CommentImage[]
-  /** Forevector: when its author last changed the first comment's text. */
+  /** When its author last changed the first comment's text. */
   editedAt?: string
-  /** Forevector: emoji people reacted to the first comment with. */
+  /** Emoji people reacted to the first comment with. */
   reactions?: CommentReaction[]
   createdAt: string
   /** Bumped on every change. */
@@ -945,7 +969,7 @@ export interface CommentThread {
   resolvedAt?: string | null
   /** Deleted threads stay as tombstones so a stale copy cannot bring them back. */
   deleted?: boolean
-  /** Forevector: what a review thread reviews and who reviews it. */
+  /** What a review thread reviews and who reviews it. */
   review?: CommentReview
   replies: CommentReply[]
 }
@@ -969,7 +993,7 @@ export interface SceneNode {
   fills: Fill[]
   strokes: Stroke[]
   effects: Effect[]
-  // Forevector: CSS-style filters; `.fig` files keep them as plugin data.
+  // CSS-style filters; `.fig` files keep them as plugin data.
   filters: LayerFilter[]
   layoutGrids: LayoutGrid[]
   guides: CanvasGuide[]
@@ -1152,7 +1176,7 @@ export interface SceneNode {
   animation: LayerAnimation | null
   /**
    * The layer's keyframe tracks by the address of what each animates, such as `opacity`,
-   * `motion/translationX` or `fills/0/color` (`@open-pencil/scene-graph/motion`).
+   * `motion/translationX` or `fills/0/color` (`@onnich/scene-graph/motion`).
    */
   keyframeTracks: Record<string, KeyframeTrack>
   /** How the frame's timeline plays when it set its own; null plays the defaults. */
@@ -1166,7 +1190,7 @@ export interface SceneNode {
    * as FigJam does once the shape's height was set.
    */
   shapeTruncates: boolean
-  // Forevector: prototyping, as Figma keeps it on layers and pages.
+  // Prototyping, as Figma keeps it on layers and pages.
   /** What triggers on the layer do while its prototype plays, in order. */
   reactions: PrototypeReaction[]
   /** On a frame at the top of a page: the flow that starts at it; null for none. */
@@ -1347,7 +1371,7 @@ export interface Easing {
   spring?: Spring
 }
 
-// Forevector: the prototype model, by the names Figma's plugin API gives it.
+// The prototype model, by the names Figma's plugin API gives it.
 
 /** What starts a prototype interaction. */
 export const PROTOTYPE_TRIGGER_TYPES = [
@@ -1427,12 +1451,12 @@ export type PrototypeAction =
       /** Where a manually placed overlay opens, from the top left of the layer that opened it. */
       overlayOffset: Vector | null
     }
-  /** An action Tomadora does not run yet, such as setting a variable; a saved file keeps it. */
+  /** An action Onnich does not run yet, such as setting a variable; a saved file keeps it. */
   | { type: 'UNSUPPORTED'; kind: string }
 
 /** A trigger and the actions it runs, in order. */
 export interface PrototypeReaction {
-  /** Its ID, by which a saved file keeps what Tomadora does not model. */
+  /** Its ID, by which a saved file keeps what Onnich does not model. */
   id: string
   trigger: PrototypeTrigger
   actions: PrototypeAction[]
@@ -1524,7 +1548,7 @@ export interface VariableFormula {
   value: VariableFormulaNode
 }
 /**
- * An imported expression OpenPencil cannot evaluate, kept as the file wrote it so saving writes it
+ * An imported expression Onnich cannot evaluate, kept as the file wrote it so saving writes it
  * back. `references` holds one entry per alias in `value`, in the order the format walks them, and
  * `null` where the alias names a variable this document does not have. `modes` holds the mode id of
  * each mode key in `value`, in the same walk order.

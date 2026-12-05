@@ -1,12 +1,12 @@
-import type { Canvas, Path } from '@open-pencil/canvaskit'
-import type { SceneNode, Stroke, StrokeCap, VectorNetwork } from '@open-pencil/scene-graph'
+import type { Canvas, Path } from '@onnich/canvaskit'
+import type { SceneNode, Stroke, StrokeCap, VectorNetwork } from '@onnich/scene-graph'
 import {
   collectArrowEndpoints,
   hasTrimmedShaft,
   lineStrokeEnds,
   trimArrowShafts
-} from '@open-pencil/scene-graph/arrow-caps'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph/arrow-caps'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 import {

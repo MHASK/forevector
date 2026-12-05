@@ -189,12 +189,12 @@ describe('ping', () => {
     const response = await service.request('/ping', {
       method: 'OPTIONS',
       headers: {
-        Origin: 'https://cloud.openpencil.dev',
+        Origin: 'https://onnich.com',
         'Access-Control-Request-Method': 'POST',
         'Access-Control-Request-Headers': 'Content-Type'
       }
     })
 
-    expect(response.headers.get('Access-Control-Allow-Origin')).toBe('https://cloud.openpencil.dev')
+    expect(response.headers.get('Access-Control-Allow-Origin')).toBe('https://onnich.com')
   })
 })

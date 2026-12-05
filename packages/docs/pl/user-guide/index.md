@@ -1,12 +1,12 @@
 ---
 layout: doc
 title: Podręcznik użytkownika
-description: Jak projektować w OpenPencil — poruszanie się po edytorze, rysowanie, systemy projektowe, AI oraz sprawdzanie i udostępnianie pracy.
+description: Jak projektować w Onnich — poruszanie się po edytorze, rysowanie, systemy projektowe, AI oraz sprawdzanie i udostępnianie pracy.
 ---
 
 # Podręcznik użytkownika
 
-Jak projektować w OpenPencil, w podziale na to, co chcesz zrobić. Jesteś tu pierwszy raz? Zacznij od strony [Rozpoczęcie pracy](/pl/getting-started).
+Jak projektować w Onnich, w podziale na to, co chcesz zrobić. Jesteś tu pierwszy raz? Zacznij od strony [Rozpoczęcie pracy](/pl/getting-started).
 
 ::: tip Skróty klawiszowe
 Niektóre strony pokazują skróty dla Twojej klawiatury, którą możesz zmienić na końcu paska bocznego. Pozostałe używają klawiszy Maca: <kbd>⌘</kbd> to <kbd>Ctrl</kbd> w Windows i Linuksie, <kbd>⌥</kbd> to <kbd>Alt</kbd>, a <kbd>⇧</kbd> to <kbd>Shift</kbd>.
@@ -14,7 +14,7 @@ Niektóre strony pokazują skróty dla Twojej klawiatury, którą możesz zmieni
 
 ## Pierwsze kroki
 
-- [Rozpoczęcie pracy](/pl/getting-started) — otwórz OpenPencil, poznaj edytor i utwórz pierwszy projekt
+- [Rozpoczęcie pracy](/pl/getting-started) — otwórz Onnich, poznaj edytor i utwórz pierwszy projekt
 - [Tworzenie responsywnej karty](./responsive-card) — pierwszy projekt krok po kroku: karta, która dopasowuje się do każdej szerokości
 - [Przejście z Figmy](./coming-from-figma) — przenieś pliki i warstwy z Figmy i zobacz, co działa inaczej
 - [Przejście z pen.dev](./coming-from-pen-dev) — otwieraj pliki `.pen` i pracuj dalej ze swoim agentem AI
@@ -50,16 +50,15 @@ Niektóre strony pokazują skróty dla Twojej klawiatury, którą możesz zmieni
 - [Sprawdzanie projektów](./checking-designs) — znajdowanie tekstu trudnego do odczytania, elementów zbyt małych do dotknięcia i kolorów, które powinny używać zmiennej
 - [Eksportowanie](./exporting) — obrazy, PDF, slajdy i kopiowanie do innych aplikacji
 - [Współpraca](./collaboration) — wspólna edycja pliku z innymi osobami
-- [OpenPencil Cloud](/cloud/) — pliki w OpenPencil Cloud lub na serwerze Twojego zespołu
+- [Onnich Cloud](/cloud/) — pliki w Onnich Cloud lub na serwerze Twojego zespołu
 - [Przechowywanie w chmurze](./cloud-storage) — pliki i biblioteki we własnym zasobniku zgodnym z S3
 
-## O OpenPencil
+## O Onnich
 
-- [Funkcje](/pl/overview/features) — co potrafi OpenPencil
-- [Porównanie](/pl/overview/comparison/) — jak wypada na tle innych narzędzi projektowych
-- [Prywatność](/pl/overview/privacy) — co OpenPencil wysyła przez sieć i jak to wyłączyć
+- [Funkcje](/pl/overview/features) — co potrafi Onnich
+- [Prywatność](/pl/overview/privacy) — co Onnich wysyła przez sieć i jak to wyłączyć
 
 ## Referencja
 
 - [Skróty klawiszowe](/reference/keyboard-shortcuts) — wszystkie skróty, dla Maca oraz dla Windows i Linuksa
-- [Matryca funkcji Figma](/pl/reference/figma-compatibility) — które funkcje Figmy obsługuje OpenPencil
+- [Matryca funkcji Figma](/pl/reference/figma-compatibility) — które funkcje Figmy obsługuje Onnich

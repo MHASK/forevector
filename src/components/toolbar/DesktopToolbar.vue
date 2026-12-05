@@ -3,16 +3,16 @@ import { ToolbarRoot } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { EditorToolDef, Tool } from '@open-pencil/core'
+import type { EditorToolDef, Tool } from '@onnich/core'
 import {
   getToolbarToolSelection,
   isToolbarToolActive,
   toolbarOrientation,
   toolbarPopupSide,
   ToolbarItem
-} from '@open-pencil/vue/primitives/Toolbar'
-import type { ToolbarAlign, ToolbarSide } from '@open-pencil/vue/primitives/Toolbar'
-import { toolbarToolTestId } from '@open-pencil/vue/testing'
+} from '@onnich/vue/primitives/Toolbar'
+import type { ToolbarAlign, ToolbarSide } from '@onnich/vue/primitives/Toolbar'
+import { toolbarToolTestId } from '@onnich/vue/testing'
 
 import type { ToolbarAction, ToolbarItem as ToolbarLayoutItem } from '@/app/editor/toolbar/layout'
 import { toolTip } from '@/app/editor/toolbar/shortcuts'
@@ -64,7 +64,7 @@ defineSlots<{
   action(props: { action: ToolbarAction; side: ToolbarSide; align: ToolbarAlign }): unknown
   /** Pickers whose buttons are hidden, anchored to the toolbar's edge that faces the canvas. */
   hidden(props: { side: ToolbarSide; align: ToolbarAlign }): unknown
-  /** Forevector: what follows the tools in the bar, such as Actions and the mode switch. */
+  /** What follows the tools in the bar, such as Actions and the mode switch. */
   end(): unknown
 }>()
 </script>

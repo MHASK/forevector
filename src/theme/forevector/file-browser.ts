@@ -1,7 +1,7 @@
-import { focusStyles, panelFieldBase } from '@open-pencil/theme'
+import { focusStyles, panelFieldBase } from '@onnich/theme'
 
 /**
- * Forevector: Home keeps the file browser's layout (a 240-wide sidebar, the places in Figma's
+ * Home keeps the file browser's layout (a 240-wide sidebar, the places in Figma's
  * order, the page's header over its files) drawn with Aura's parts, copied value for value from
  * aura-shell `components/ui`: the sidebar is Aura's app navigation (`interface.css`
  * `.ui-sidebar*`, `app-navigation.css`), the header Aura's page header (`workspaces-page.css`
@@ -19,10 +19,12 @@ import { focusStyles, panelFieldBase } from '@open-pencil/theme'
  * muted text with a 16px icon 8 before the label; the 5% lift under the pointer, and the chosen
  * row on it in the sidebar's text colour.
  */
-const sidebarItem = [
-  'group flex h-8 w-full shrink-0 cursor-pointer items-center gap-2 rounded-md border-none bg-transparent px-2 py-1.5 text-start text-sm text-sidebar-muted hover:bg-hover data-[active=true]:bg-hover data-[active=true]:text-sidebar-fg',
+const sidebarItemBase = [
+  'group flex h-8 cursor-pointer items-center gap-2 rounded-md border-none bg-transparent px-2 py-1.5 text-start text-sm text-sidebar-muted hover:bg-hover data-[active=true]:bg-hover data-[active=true]:text-sidebar-fg',
   focusStyles.ring
 ]
+/** A row on its own takes the sidebar's width. */
+const sidebarItem = [sidebarItemBase, 'w-full shrink-0']
 
 /**
  * Aura's account switcher (app-navigation.css:7-24): a 32-tall row, 8 between its parts, the name
@@ -63,54 +65,31 @@ export default {
     bare: 'flex min-h-0 min-w-0 flex-1 flex-col',
     phone: 'mb-4 flex flex-col gap-2',
 
-    // The projects, Aura's workspace list (aura-shell `components/nav/roster/RepositoryGroup.tsx`,
-    // `RosterGroupHeader.tsx:103-116`). Its heading folds every project (`.ui-roster-group-header`).
-    projects: 'flex shrink-0 flex-col px-1.5 pt-2 pb-1',
-    projectsCaret:
-      'ms-auto size-3 shrink-0 opacity-0 group-hover/head:opacity-100 group-focus-within/head:opacity-100 data-[open=false]:-rotate-90 data-[open=false]:opacity-100 rtl:data-[open=false]:rotate-90',
-    // `.ui-navigation-section > header` (patterns.css:1205-1212; visual-refinements.css:404-414):
-    // 30 tall, 2 above and 4 below, padded 4, radius 6, the 5% lift under the pointer; its +
-    // shows on hover or focus (:436-442).
-    project: 'group/project flex flex-col',
-    projectHead:
-      'relative mt-0.5 mb-1 flex min-h-7.5 items-center gap-0 rounded-md px-1 text-sidebar-muted hover:bg-hover',
-    // `.ui-navigation-title` (patterns.css:1213-1227; visual-refinements.css:415-425): 8 between its
-    // parts, padded 6 2, 14px at weight 600 in the sidebar's muted text, 36 tall for a repository.
-    projectTitle: [
-      'flex min-h-9 min-w-0 flex-1 cursor-pointer items-center gap-2 border-0 bg-transparent px-0.5 py-1.5 text-start text-sm font-semibold text-sidebar-muted',
-      focusStyles.ring
-    ],
-    // `.ui-repository-icon` (interface.css:897-916; visual-refinements.css:443-448, 533-543): the
-    // project's 16px mark, its 12px chevron in its place while the title is hovered.
-    projectMark: 'relative inline-grid size-4 shrink-0 place-items-center',
-    projectIcon: 'size-4 group-hover/project:invisible',
-    projectChevron: 'absolute inset-0 m-auto hidden size-3 group-hover/project:block',
-    // Its name, cut short with an ellipsis. Aura's rule grows it, pushing the count to the end;
-    // 24.png sets the count beside the name ("Quickstart 6"), as it is here.
-    projectName: 'min-w-0 truncate',
-    // `.ui-navigation-title small` (patterns.css:1228-1231): its count while folded, 11px mono at 70%.
-    projectCount: 'font-mono text-2xs font-normal opacity-70',
-    // `> header > .ui-button:last-child` (visual-refinements.css:436-442): Aura's 24px ghost icon
-    // button. Aura's rule shows it on hover; its sidebar in the user's 24.png shows it on every
-    // project, as it is here.
-    projectAdd: 'inline-flex size-6 shrink-0',
-    // `.ui-roster-row > .ui-sidebar-item .ui-sidebar-item-target` (roster.css:9-12): a row in a
-    // project, 36 tall, padded 6 10 6 20.
-    projectItem: [sidebarItem, 'h-9 ps-5 pe-2.5'],
-    projectItemIcon: 'size-3.5 shrink-0',
-    // The disclosure row, quieter than the rows it reveals (roster.css:37-41).
-    projectMore: [sidebarItem, 'h-9 ps-5 pe-2.5 text-xs text-muted'],
-
     // The sidebar (`.ui-sidebar`, interface.css:815-825): the sidebar colour and its text, a 1px
     // line at its end. As wide as the splitter panel it fills (`FileBrowserLayout.vue`): 240 inside
-    // that line at first, as the file browser's, and wider as it is dragged.
+    // that line at first, as the file browser's, and wider as it is dragged. Every row in it cuts
+    // its name short, so it only ever scrolls up and down.
     root: 'flex h-full w-full min-w-0 flex-col overflow-y-auto border-e border-border bg-panel text-sidebar-fg',
-    // The account in the sidebar's 40px top row (`.ui-sidebar-header`, interface.css:830-837).
-    account: 'flex h-10 shrink-0 items-center',
-    accountTrigger: [navAccount, 'px-3', focusStyles.ring],
-    accountName: 'min-w-0 flex-1 truncate font-medium',
-    accountChevron: 'size-3.5 shrink-0',
-    accountIcon: navAvatar,
+    // The workspace switcher, which holds the account too, in the sidebar's 40px top row
+    // (`.ui-sidebar-header`, interface.css:830-837), drawn as Aura's account switcher with its
+    // letter avatar, or this device's screen in its place.
+    switcher: 'flex h-10 shrink-0 items-center',
+    switcherTrigger: [navAccount, 'px-3', focusStyles.ring],
+    switcherMark: navAvatar,
+    switcherDevice: 'size-3',
+    switcherName: 'min-w-0 flex-1 truncate font-medium',
+    switcherChevron: 'size-3.5 shrink-0',
+    // Its menu (menu.ts): the workspaces as a choice, the chosen one checked at the row's start as
+    // the app's other menus of choices check theirs, in the place of the other rows' 14px icons, so
+    // every label starts 26 in; each name cut short.
+    switcherMenu: 'w-56',
+    switcherOption: 'relative ps-6.5',
+    switcherCheck: 'absolute inset-s-2 flex size-3.5 items-center justify-center',
+    switcherOptionName: 'min-w-0 truncate',
+    switcherAccount: 'flex items-center gap-2 pb-1.5',
+    switcherAccountText: 'min-w-0',
+    switcherAccountName: 'block truncate text-xs text-surface',
+    switcherAccountDetail: 'block truncate',
     // Aura's sidebar search (`.ui-settings-search`, interface.css:2226-2232): 8 around a 28px field
     // on the page colour, its 16px glyph in the muted text (`.ui-input-group`, interface.css:336-356).
     search: 'shrink-0 p-2',
@@ -132,6 +111,9 @@ export default {
     actions: 'me-1 flex items-center gap-0.5',
     items: 'flex flex-col gap-0.5',
     item: sidebarItem,
+    // A row after a control at its start, such as a team after its fold: it takes the room left
+    // rather than the sidebar's whole width, so the row ends where the sidebar does.
+    rowItem: [sidebarItemBase, 'min-w-0 flex-1'],
     // The top rows, Recents and Community, are padded 6 at their sides (app-navigation.css:45-47).
     primaryItem: [sidebarItem, 'px-1.5'],
     icon: 'size-4 shrink-0',
@@ -140,31 +122,14 @@ export default {
     strong: 'min-w-0 flex-1 truncate font-[550]',
     // A row's trailing count (`.ui-sidebar-item-trailing`, interface.css:964-968).
     trailing: 'ms-auto max-w-24 shrink-0 truncate text-xs text-muted tabular-nums',
-    attention: 'size-4 text-warning',
-    initial: navAvatar,
-    // The workspace switcher, drawn as Aura's account switcher with its letter avatar; 12 from the
-    // sidebar's edge, as Aura's, inside the group's 6.
-    team: [navAccount, 'px-1.5', focusStyles.ring],
-    teamMark: navAvatar,
-    teamName: 'min-w-0 flex-1 truncate font-medium',
-    teamChevron: 'size-3.5 shrink-0',
+    attention: 'size-4 shrink-0 text-warning',
     // A row with an action that shows on hover, such as Drafts' new file: Aura's row actions
     // (`.ui-sidebar-item-actions`, interface.css:969-978), 4 from the end on the muted colour.
     itemRow: 'group/row relative flex items-center',
     itemAction:
       'absolute inset-e-1 rounded bg-panel opacity-0 group-hover/row:opacity-100 group-focus-within/row:opacity-100 pointer-coarse:opacity-100',
-    // The storage line under the places, as Aura's notice at the sidebar's foot
-    // (`.ui-shell-notice-stack`, shell-notice.css:1-9; `.ui-session-banner`, patterns.css:516-526):
-    // 12px muted text padded 10 12 on the muted colour in a 1px line, radius 6, its lead in the text
-    // colour at weight 500 (shell-notice.css:24-27).
-    card: [
-      'mx-2 mb-2 flex shrink-0 cursor-pointer items-center gap-2 rounded-md border border-border bg-panel px-3 py-2.5 text-start text-xs text-muted data-[active=true]:bg-hover',
-      focusStyles.ring
-    ],
-    cardBody: 'flex min-w-0 flex-1 flex-col',
-    cardTitle: 'truncate font-medium text-surface',
-    cardDetail: 'truncate',
-    cardChevron: 'size-4 shrink-0',
+    // The workspace's teams and their projects after Starred, a group as Starred is.
+    teams: 'flex shrink-0 flex-col px-1.5 pb-3',
     // Starred: a group that folds (`SidebarGroup`, sidebar.tsx:117-161), its title row lifting under
     // the pointer and its 12px chevron at the row's end, shown on hover and turned while folded
     // (interface.css:885-896).

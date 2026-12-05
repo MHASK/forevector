@@ -1,7 +1,7 @@
 import { onMounted } from 'vue'
 
-import { acpAgentFor } from '@open-pencil/core/constants'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { acpAgentFor } from '@onnich/core/constants'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { agentCommands } from '@/app/ai/agents/acp/commands'
 import {
@@ -42,7 +42,7 @@ export function useComposerCompletions() {
     const review = { name: 'review', description: ai.value.reviewCommand, hint: null }
     const agentId = acpAgentFor(providerID.value)?.id
     if (agentId) {
-      // Forevector: `/directions` is no longer offered, Reviews having replaced tasks, but the chat
+      // `/directions` is no longer offered, Reviews having replaced tasks, but the chat
       // still takes it when typed (`work/agent/chat-directions.ts`), so an agent's own command of
       // that name stays out.
       const own = (agentCommands.value[agentId] ?? []).filter(

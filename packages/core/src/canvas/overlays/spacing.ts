@@ -1,5 +1,5 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SnapGuide, SnapSpacing, SpacingSpan } from '@open-pencil/scene-graph/snap'
+import type { Canvas } from '@onnich/canvaskit'
+import type { SnapGuide, SnapSpacing, SpacingSpan } from '@onnich/scene-graph/snap'
 
 import { cachedGlyphWidth } from '#core/canvas/labels/paragraphs'
 import { drawTextPill } from '#core/canvas/labels/pill'
@@ -19,7 +19,7 @@ const SPACING_TICK = 3
 const SPACING_LABEL_OFFSET = 4
 
 /**
- * Forevector: Figma's equal-spacing markers, which a move that snapped to equal spacing shows: a
+ * Figma's equal-spacing markers, which a move that snapped to equal spacing shows: a
  * line across every equal space, closed by ticks at both ends, with the gap's value beside it.
  */
 export function drawSpacingGuide(

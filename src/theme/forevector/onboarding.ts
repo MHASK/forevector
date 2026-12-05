@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: the first run, as Aura's SetupFlow (aura-shell `components/ui/onboarding.css` and
+ * The first run, as Aura's SetupFlow (aura-shell `components/ui/onboarding.css` and
  * `cloud-onboarding.css`, `setup-flow.tsx`, `onboarding/OnboardingShell.tsx`):
  *
  * - `.ui-onboarding`: the whole window, on `--ui-bg`; its setup clears the window controls with

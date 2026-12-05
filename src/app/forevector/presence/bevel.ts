@@ -1,9 +1,9 @@
-import { mixColor, PRESENCE_BEVEL, type PresenceBevel } from '@open-pencil/core/canvas'
-import { colorToCSS } from '@open-pencil/scene-graph/color'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import { mixColor, PRESENCE_BEVEL, type PresenceBevel } from '@onnich/core/canvas'
+import { colorToCSS } from '@onnich/scene-graph/color'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 /*
- * Forevector: the canvas's bevel for a person's colour (`canvas/presence/shading.ts`) as CSS, for
+ * The canvas's bevel for a person's colour (`canvas/presence/shading.ts`) as CSS, for
  * what the page draws itself in their colour: your own chat bubble and the faces in Layers. The
  * same token values, so a face in the panel and a label on the canvas are lit alike.
  */

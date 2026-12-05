@@ -9,7 +9,7 @@
   "bareRepo": "{repo} n’a pas de dossier de travail où enregistrer",
   "detachedHead": "{repo} n’est sur aucune branche. Passez sur une branche, puis réessayez.",
   "repoBusy": "{repo} est au milieu d’un merge ou d’un rebase. Terminez-le, puis réessayez.",
-  "newerFormat": "Ce fichier a été enregistré par une version plus récente de Tomadora : il s’ouvre en lecture seule.",
+  "newerFormat": "Ce fichier a été enregistré par une version plus récente d’Onnich : il s’ouvre en lecture seule.",
   "openFolderTitle": "Ouvrir un dossier .tomadora",
   "notGitFile": "Choisissez un dossier dont le nom se termine par .tomadora",
   "notInRepository": "Ce dossier n’est dans aucun dépôt git",

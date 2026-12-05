@@ -6,7 +6,7 @@ description: Conservez vos documents et bibliothèques de composants dans votre 
 
 # Stockage cloud
 
-OpenPencil peut conserver vos documents dans un bucket qui vous appartient, sur n’importe quel service compatible S3 : AWS S3, Backblaze B2, Cloudflare R2, MinIO et d’autres. Aucun serveur OpenPencil ne s’intercale : l’éditeur communique directement avec votre bucket, avec vos propres clés d’accès.
+Onnich peut conserver vos documents dans un bucket qui vous appartient, sur n’importe quel service compatible S3 : AWS S3, Backblaze B2, Cloudflare R2, MinIO et d’autres. Aucun serveur Onnich ne s’intercale : l’éditeur communique directement avec votre bucket, avec vos propres clés d’accès.
 
 ## Connecter un bucket
 
@@ -27,7 +27,7 @@ Exemples de points de terminaison :
 - Cloudflare R2 : `https://<account-id>.r2.cloudflarestorage.com`
 - MinIO : `http://localhost:9000`, ou l’adresse où écoute votre serveur
 
-Sélectionnez **Tester la connexion** pour vérifier le point de terminaison, les clés et le bucket avant d’enregistrer, puis **Enregistrer**. OpenPencil ajoute lui-même le bucket au point de terminaison, sous la forme `{endpoint}/{bucket}/{key}` : n’incluez donc pas le nom du bucket dans le point de terminaison.
+Sélectionnez **Tester la connexion** pour vérifier le point de terminaison, les clés et le bucket avant d’enregistrer, puis **Enregistrer**. Onnich ajoute lui-même le bucket au point de terminaison, sous la forme `{endpoint}/{bucket}/{key}` : n’incluez donc pas le nom du bucket dans le point de terminaison.
 
 Dans l’app de bureau, les clés d’accès sont conservées dans le gestionnaire d’identifiants du système. Dans le navigateur, elles sont chiffrées dans le stockage du navigateur, ou conservées seulement jusqu’à la fin de la session quand **Paramètres → Général → Mémoriser les clés API sur cet appareil** est désactivé.
 
@@ -35,21 +35,21 @@ Dans l’app de bureau, les clés d’accès sont conservées dans le gestionnai
 
 Le navigateur ne peut joindre qu’un bucket qui accepte les requêtes provenant de l’origine de la page : l’app web a donc besoin d’une règle CORS sur le bucket. L’app de bureau envoie ses requêtes de façon native et n’en a pas besoin.
 
-Ajoutez une règle comme celle-ci, avec les origines depuis lesquelles vous ouvrez OpenPencil :
+Ajoutez une règle comme celle-ci, avec les origines depuis lesquelles vous ouvrez Onnich :
 
 ```json
 [
   {
     "AllowedHeaders": ["*"],
     "AllowedMethods": ["GET", "PUT", "POST", "DELETE", "HEAD"],
-    "AllowedOrigins": ["https://cloud.openpencil.dev"],
+    "AllowedOrigins": ["https://onnich.com"],
     "ExposeHeaders": ["ETag", "Content-Range", "x-amz-request-id", "x-amz-id-2", "x-amz-version-id"],
     "MaxAgeSeconds": 3600
   }
 ]
 ```
 
-L’app web passe de app.openpencil.dev à cloud.openpencil.dev : à une règle créée pour l’ancienne adresse, il faut ajouter la nouvelle. Définissez-la dans la console AWS, dans **Permissions → Cross-origin resource sharing** du bucket, dans le tableau de bord Cloudflare, dans **Settings → CORS policy** du bucket R2, ou avec la CLI de votre fournisseur. Quand la règle manque, **Tester la connexion** indique que le navigateur n’a pas pu joindre le bucket depuis le site actuel.
+L’app web passe de onnich.com à onnich.com : à une règle créée pour l’ancienne adresse, il faut ajouter la nouvelle. Définissez-la dans la console AWS, dans **Permissions → Cross-origin resource sharing** du bucket, dans le tableau de bord Cloudflare, dans **Settings → CORS policy** du bucket R2, ou avec la CLI de votre fournisseur. Quand la règle manque, **Tester la connexion** indique que le navigateur n’a pas pu joindre le bucket depuis le site actuel.
 
 ## Enregistrer un document dans le stockage
 
@@ -71,7 +71,7 @@ Le bucket peut aussi contenir des bibliothèques de composants. Dans **Ressource
 
 ## Contenu du bucket
 
-OpenPencil n’écrit que sous deux préfixes et ne touche pas au reste du bucket :
+Onnich n’écrit que sous deux préfixes et ne touche pas au reste du bucket :
 
 - `open_pencil_storage/canvases/` — chaque document sous la forme `<id>.fig`, avec son nom et sa date de modification dans `<id>.meta.json`.
 - `open-pencil/libraries/` — le `manifest.json` de chaque bibliothèque et ses révisions publiées.

@@ -1,18 +1,13 @@
 import { expect, setDefaultTimeout, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { computeImageHash } from '@open-pencil/scene-graph/images'
-import {
-  createMeshPaint,
-  meshOfPaint,
-  uniformMesh,
-  withMeshPaints
-} from '@open-pencil/scene-graph/mesh'
-import { stillContentKey } from '@open-pencil/scene-graph/paints'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { collectAllNodes } from '@open-pencil/test-support/fig/traversal'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph } from '@onnich/scene-graph'
+import { computeImageHash } from '@onnich/scene-graph/images'
+import { createMeshPaint, meshOfPaint, uniformMesh, withMeshPaints } from '@onnich/scene-graph/mesh'
+import { stillContentKey } from '@onnich/scene-graph/paints'
+import { expectDefined } from '@onnich/test-support/assert'
+import { collectAllNodes } from '@onnich/test-support/fig/traversal'
 
 setDefaultTimeout(60_000)
 
@@ -20,7 +15,7 @@ const MESH = uniformMesh(3, 2, (column) => ({ r: column / 2, g: 0.2, b: 1 - colu
 
 /**
  * A mesh paint is an image paint of its still frame with the mesh in plugin data, so a `.fig`
- * archive keeps both: Figma draws the frame, and OpenPencil reads the mesh back under the frame's
+ * archive keeps both: Figma draws the frame, and Onnich reads the mesh back under the frame's
  * SHA-1, which Figma names images by.
  */
 test('a mesh fill keeps its frame and mesh through a .fig archive', async () => {

@@ -3,11 +3,11 @@ import {
   NO_HOST_RESTRICTIONS,
   type DocumentChange,
   type EditorProfileInputs
-} from '@open-pencil/core'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { ALL_TOOLS, type ToolDef } from '@open-pencil/core/tools'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { UndoManager } from '@open-pencil/scene-graph/undo'
+} from '@onnich/core'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { ALL_TOOLS, type ToolDef } from '@onnich/core/tools'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import { UndoManager } from '@onnich/scene-graph/undo'
 
 /** The tool definition named `name`. */
 export function tool(name: string): ToolDef {

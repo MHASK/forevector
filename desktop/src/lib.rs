@@ -11,14 +11,14 @@ mod credentials;
 mod explicit_sync;
 mod files;
 mod fonts;
-// Forevector: design files saved to a git folder, committed with libgit2 (`git/`).
+// Design files saved to a git folder, committed with libgit2 (`git/`).
 mod git;
 mod host;
 mod icons;
-// Forevector: Remove background on this Mac, with Apple's Vision framework (`images/`).
+// Remove background on this Mac, with Apple's Vision framework (`images/`).
 mod images;
 mod launch;
-// Forevector: `Tomadora mcp`, which MCP clients start (`main.rs`).
+// `Onnich mcp`, which MCP clients start (`main.rs`).
 pub mod mcp_stdio;
 mod menu;
 mod network;
@@ -56,13 +56,12 @@ fn discovery_for_sandbox<R: tauri::Runtime>(
     if capabilities.host_processes {
         return;
     }
-    // Forevector: the server's folder is the app's own, named for its bundle identifier, and
-    // `tomadora` on Linux; one an older server started keeps an old name
+    // The server's folder is the app's own, named for its bundle identifier, and
+    // `onnich` on Linux; one an older server started keeps an old name
     // (`packages/mcp/src/transport/paths.ts`).
     for (name, unix_name) in [
         ("com.touchstage.forevector", "tomadora"),
         ("Tomadora", "tomadora"),
-        ("OpenPencil", "openpencil"),
     ] {
         let paths = [
             app.path()
@@ -103,7 +102,7 @@ pub fn run() {
 
     let mut builder = tauri::Builder::default();
 
-    // Forevector: the key that signs this build's updates comes from its build environment, as
+    // The key that signs this build's updates comes from its build environment, as
     // its feeds do (`updates::build_feeds`); `self_update` is off without them.
     if let Some(feeds) = updates::build_feeds().filter(|_| capabilities.self_update) {
         builder = builder.plugin(
@@ -152,7 +151,7 @@ pub fn run() {
         .manage(launch::PendingCloudLinks::default())
         .manage(host::HostProcesses::default())
         .manage(files::grants::FileGrants::default())
-        // Forevector: each git folder's known files and watcher (`git/`).
+        // Each git folder's known files and watcher (`git/`).
         .manage(git::GitFolders::default())
         .manage(host::permission::Permissions::default())
         // A reload starts the editor afresh: the programs the old page started go with it.
@@ -171,23 +170,23 @@ pub fn run() {
             host::host_write,
             host::host_kill,
             host::mcp_tokens,
-            // Forevector: MCP servers a person adds, approved before they run (`host/user_mcp.rs`).
+            // MCP servers a person adds, approved before they run (`host/user_mcp.rs`).
             host::user_mcp::mcp_stdio_approve,
             host::user_mcp::mcp_stdio_forget,
             host::user_mcp::mcp_stdio_approval,
             host::permission::permission_questions,
             host::permission::permission_answer,
-            // Forevector: the editor's chat shows agents' questions and answers them.
+            // The editor's chat shows agents' questions and answers them.
             host::permission::permission_pending,
             host::permission::permission_reply,
             files::clipboard::clipboard_image_files,
             files::clipboard::read_clipboard_image_file,
             files::fig::compress_fig_canvas,
             files::grants::allow_save_partial,
-            // Forevector: Home's Rename and Duplicate for a file on this device.
+            // Home's Rename and Duplicate for a file on this device.
             files::grants::allow_sibling,
             files::grants::read_document_asset,
-            // Forevector: files saved to a git folder (`git/`).
+            // Files saved to a git folder (`git/`).
             git::git_open,
             git::git_init,
             git::git_identity,
@@ -217,10 +216,11 @@ pub fn run() {
             credential_write,
             agents::mcp::mcp_lookup,
             mcp_stdio::mcp_launcher,
-            // Forevector: one-click connect (Settings › AI, "Connect a terminal agent").
+            // One-click connect (Settings › AI, "Connect a terminal agent").
             agents::connect::agent_config_preview,
             agents::connect::agent_config_write,
             agents::connect::open_cursor_install,
+            agents::connect::claude_code_old_entries,
             agents::skills::skill_folders,
             agents::skills::project_skill_folders,
             agents::skills::skill_folder_file,
@@ -238,7 +238,7 @@ pub fn run() {
             read_font_file,
             icons::sf_symbols_catalogue,
             icons::sf_symbols_render,
-            // Forevector: Remove background on this Mac (`images/`).
+            // Remove background on this Mac (`images/`).
             images::image_remove_background,
             images::image_remove_background_available,
             proxy_http_request,
@@ -249,7 +249,7 @@ pub fn run() {
             set_native_menu_disabled,
             native_menu_checked,
             set_native_menu_checked,
-            // Forevector: View › Interface scale's current scale, and the scale itself.
+            // View › Interface scale's current scale, and the scale itself.
             set_native_menu_label,
             system::zoom::set_interface_scale,
             launch::take_pending_open,
@@ -314,7 +314,7 @@ pub fn run() {
             #[cfg(windows)]
             let builder = builder.decorations(false);
             let window = builder.build()?;
-            // Forevector: at the interface scale it last had, before its page paints.
+            // At the interface scale it last had, before its page paints.
             system::zoom::restore(&window);
             #[cfg(windows)]
             app.manage(system::snap_layouts::SnapLayouts::default());
@@ -346,7 +346,7 @@ pub fn run() {
             // - Windows / Linux: the link is argv, and the plugin parses it in its own
             //   setup (`handle_cli_arguments`).
             // - macOS: AppKit delivers the GetURL event *before* the app's setup. Traced
-            //   on a cold `open openpencil://…`: `RunEvent::Opened` at T+0.085 s, this
+            //   on a cold `open onnich://…`: `RunEvent::Opened` at T+0.085 s, this
             //   closure at T+0.342 s, and `on_open_url` never fired.
             //
             // In all three cases the URL survives only in the plugin's `current`, so it

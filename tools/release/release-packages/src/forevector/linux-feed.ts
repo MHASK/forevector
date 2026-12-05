@@ -1,7 +1,7 @@
 import { assetURL, type UpdaterFeed } from './feed.ts'
 
 /**
- * Forevector: what the Linux app adds to a release (`linux.ts`): an x86-64 .deb and AppImage, each
+ * What the Linux app adds to a release (`linux.ts`): an x86-64 .deb and AppImage, each
  * signed with the updater key, and their entries in the `latest.json` the macOS release writes.
  */
 export const LINUX_TARGET = 'x86_64-unknown-linux-gnu'

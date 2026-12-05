@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { importSVG } from '@open-pencil/core/tools'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { importSVG } from '@onnich/core/tools'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 async function importVectors(svg: string) {
   const graph = new SceneGraph()

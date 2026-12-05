@@ -1,4 +1,4 @@
-import { Frame, Rectangle, type TreeNode } from '@open-pencil/design-jsx'
+import { Frame, Rectangle, type TreeNode } from '@onnich/design-jsx'
 
 import type { WelcomeCopy } from '../copy'
 import {
@@ -14,7 +14,7 @@ import {
   type ColumnSpec
 } from '../kit'
 
-/** Forevector: the welcome file's column A, designing with a terminal agent. */
+/** The welcome file's column A, designing with a terminal agent. */
 export function agentColumn(copy: WelcomeCopy): ColumnSpec {
   const { t } = copy
   return {

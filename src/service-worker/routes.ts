@@ -1,4 +1,4 @@
-import { isCloudPortalPage } from '@open-pencil/cloud/contract'
+import { isCloudPortalPage } from '@onnich/cloud/contract'
 
 /** Where a server answers on its own, besides a Cloud server's portal: its API, discovery, and OAuth callbacks. */
 const SERVER_PATH_ROOTS = ['/api/', '/.well-known/', '/oauth/']

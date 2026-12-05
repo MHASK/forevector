@@ -1,5 +1,5 @@
 /**
- * Forevector: a script layer's record as a file keeps it (`./model.ts`). A frame whose children a
+ * A script layer's record as a file keeps it (`./model.ts`). A frame whose children a
  * Design JSX script builds keeps the script and the values it reads as one plugin-data entry, so
  * it saves with the file, copies with the frame and travels in a room with the layer.
  */

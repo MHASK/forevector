@@ -1,6 +1,6 @@
 <script lang="ts">
 /**
- * Forevector: the 20px chevron cell at the end of a type field (size, line height, letter
+ * The 20px chevron cell at the end of a type field (size, line height, letter
  * spacing) and the presets it lists; `separated` starts a new group under a rule.
  */
 export interface PresetOption {
@@ -13,7 +13,7 @@ export interface PresetOption {
 <script setup lang="ts">
 import { SelectSeparator } from 'reka-ui'
 
-import { useRetainedPopup } from '@open-pencil/vue/lifecycle/retention'
+import { useRetainedPopup } from '@onnich/vue/lifecycle/retention'
 
 import AppSelectContent from '@/components/ui/select/AppSelectContent.vue'
 import AppSelectItem from '@/components/ui/select/AppSelectItem.vue'

@@ -1,5 +1,5 @@
 /**
- * Forevector: reading and writing a space's Yjs document (layout in `./schema.ts`). Every value
+ * Reading and writing a space's Yjs document (layout in `./schema.ts`). Every value
  * read is checked against the work schemas, since a peer on another build may have written it;
  * what does not pass reads as absent. Writers keep the history caps: the newest 20 stage moves
  * of each file and the newest 200 events of each task.
@@ -162,9 +162,9 @@ export function readTask(map: Y.Map<unknown>): TaskRecord | null {
             TASK_EVENTS_KEPT
           )
         : [],
-    // Forevector versions: the branch the task owns.
+    // Versions: the branch the task owns.
     branch: typeof branch === 'string' ? branch : null,
-    // Forevector versions: the exploration task this one is a direction of.
+    // Versions: the exploration task this one is a direction of.
     parent: typeof parent === 'string' ? parent : null
   }
 }
@@ -208,7 +208,7 @@ export function writePreviewHash(roots: SpaceRoots, file: FileKey, hash: string 
   roots.previews.set(file, hash)
 }
 
-/** Forevector: takes a file's entry out of the space, its stage moves too, as a re-key does. */
+/** Takes a file's entry out of the space, its stage moves too, as a re-key does. */
 export function clearFile(roots: SpaceRoots, file: FileKey): void {
   roots.stages.delete(file)
   roots.archived.delete(file)

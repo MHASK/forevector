@@ -1,4 +1,4 @@
-import { repoPath } from '@open-pencil/test-support/paths'
+import { repoPath } from '@onnich/test-support/paths'
 
 export function cloudPackagePath(...segments: string[]): string {
   return repoPath('packages/cloud', ...segments)

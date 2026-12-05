@@ -49,7 +49,7 @@ const rawCloudServerConfigSchema = v.object({
   minimumEditorVersion: v.optional(cloudEditorVersionSchema),
   relayURL: v.optional(websocketURLSchema),
   /**
-   * Forevector: what signed-in editors use for peer-to-peer rooms (`src/server/collaboration/ice.ts`).
+   * What signed-in editors use for peer-to-peer rooms (`src/server/collaboration/ice.ts`).
    * Without it the server offers them neither signalling nor STUN/TURN.
    */
   peerToPeer: v.optional(
@@ -129,8 +129,8 @@ const rawCloudServerConfigSchema = v.object({
   passkeysEnabled: v.optional(v.boolean(), false),
   recoveryCodesEnabled: v.optional(v.boolean(), false),
   mfaTrustedDeviceDays: v.optional(v.pipe(v.number(), v.integer(), v.minValue(0)), 14),
-  // Forevector: named for the product by default.
-  passkeyRPName: v.optional(v.pipe(v.string(), v.trim(), v.minLength(1)), 'Tomadora'),
+  // Named for the product by default.
+  passkeyRPName: v.optional(v.pipe(v.string(), v.trim(), v.minLength(1)), 'Onnich'),
   captchaProvider: v.optional(v.literal('cloudflare-turnstile')),
   captchaSiteKey: optionalTextSchema,
   captchaSecretKey: optionalTextSchema,
@@ -191,25 +191,32 @@ const rawCloudServerConfigSchema = v.object({
     7 * 24 * 60 * 60_000
   ),
   /**
-   * Forevector: whether the server stores team files: documents, versions, thumbnails, images,
+   * Whether the server stores team files: documents, versions, thumbnails, images,
    * and live rooms' state. Off, it only coordinates, and what it stored before stays readable
    * but takes no new writes (`src/server/documents/storage.ts`). Deployments set it through
    * `[documents] team_file_storage`, which is off unless they turn it on; a configuration built in
-   * code keeps upstream's stored documents unless it says otherwise.
+   * code keeps storing documents unless it says otherwise.
    */
   teamFileStorage: v.optional(v.boolean(), true),
   /**
-   * Forevector: the most a collaboration room's document may hold on a runtime that sets no lower
+   * The most a collaboration room's document may hold on a runtime that sets no lower
    * ceiling of its own (`[collaboration] maximum_room_bytes`); the Node server's default bounds
    * its relay worker's memory (`src/runtime/node/relay-resources.ts`).
    */
   collaborationMaximumRoomBytes: v.optional(v.pipe(v.number(), v.integer(), v.minValue(1))),
   /**
-   * Forevector: whether the relay logs rooms' joins, departures, and traffic, as counts only
+   * Whether the relay logs rooms' joins, departures, and traffic, as counts only
    * (`[collaboration] activity_logs`, on unless turned off).
    */
   collaborationActivityLogs: v.optional(v.boolean(), true),
-  /** The OpenPencil services editors reach with tokens this server signs; see `src/contract/services.ts`. */
+  /**
+   * Whether the server moves team files' live rooms to room protocol 2, which holds
+   * only the edits made over a stored revision, as editors on 2 open them
+   * (`src/server/collaboration/room-protocol`). Off, files stay on protocol 1, and files already on
+   * 2 stay there. Deployments set it through `[collaboration] room_protocol_v2`.
+   */
+  roomProtocolV2: v.optional(v.boolean(), true),
+  /** The Onnich services editors reach with tokens this server signs; see `src/contract/services.ts`. */
   servicesEndpoint: v.optional(httpURLSchema),
   /** The PKCS #8 PEM of the P-256 key that signs service tokens. */
   servicesSigningKey: optionalTextSchema,

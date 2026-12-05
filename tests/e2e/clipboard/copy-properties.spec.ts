@@ -1,4 +1,4 @@
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { expect, test, useEditorSetup } from '#tests/e2e/fixtures'
 const editor = useEditorSetup()
@@ -18,8 +18,8 @@ async function drawRects() {
   await editor.canvas.clearCanvas()
   await editor.canvas.drawRect(SOURCE.x, SOURCE.y, SOURCE.width, SOURCE.height)
   const sourceId = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const [id] = store.state.selectedIds
     if (!id) throw new Error('The drawn rectangle was not selected')
     store.updateNode(id, { cornerRadius: 12, opacity: 0.5 })
@@ -38,8 +38,8 @@ async function selectAt(rect: typeof SOURCE) {
 
 function selectedLook() {
   return editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const [id] = store.state.selectedIds
     const node = id ? store.graph.getNode(id) : undefined
     return node ? { id, cornerRadius: node.cornerRadius, opacity: node.opacity } : null
@@ -48,8 +48,8 @@ function selectedLook() {
 
 function layerCount() {
   return editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     return store.graph.getChildren(store.state.currentPageId).length
   })
 }
@@ -88,7 +88,7 @@ test('Paste properties reads an ordinary copy of a layer', async () => {
   await expect.poll(selectedLook).toMatchObject({ cornerRadius: 12, opacity: 0.5 })
 })
 
-// Forevector: Copy and Paste properties sit in the canvas menu itself, after the pastes.
+// Copy and Paste properties sit in the canvas menu itself, after the pastes.
 test('the canvas menu copies and pastes properties', async () => {
   await drawRects()
   const box = expectDefined(await editor.canvas.canvas.boundingBox(), 'canvas bounds')

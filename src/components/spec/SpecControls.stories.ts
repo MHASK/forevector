@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { expect, userEvent, within } from 'storybook/test'
 import { ref } from 'vue'
 
-import type { SpecMark } from '@open-pencil/core'
-import type { SpecBlockType } from '@open-pencil/core/specs'
+import type { SpecMark } from '@onnich/core'
+import type { SpecBlockType } from '@onnich/core/specs'
 
 import SpecControls from './SpecControls.vue'
 

@@ -21,8 +21,8 @@ test('automatic text direction follows the letters after Arabic-Indic numbers', 
 
 test('complex text fills preserve native paragraph layout', async () => {
   await editor.page.evaluate(async () => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const pageId = store.state.currentPageId
 
     store.graph.createNode('FRAME', pageId, {
@@ -90,8 +90,8 @@ test('complex text fills preserve native paragraph layout', async () => {
 
 test('text decoration styles and OpenType features', async () => {
   await editor.page.evaluate(async () => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const pageId = store.state.currentPageId
 
     store.graph.createNode('FRAME', pageId, {
@@ -209,8 +209,8 @@ test('a decoration takes all the paints of the range that ends it', async () => 
 
 test('text case by character range', async () => {
   await editor.page.evaluate(async () => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const pageId = store.state.currentPageId
     const fills = [
       {

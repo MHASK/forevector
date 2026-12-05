@@ -1,7 +1,7 @@
 import { params } from '@nanostores/i18n'
 
 /**
- * Forevector: copy for a project's Activity on Home, each row "Name · did what · where · time", and
+ * Copy for a project's Activity on Home, each row "Name · did what · where · time", and
  * the "is editing" marks on frames and in the Layers panel.
  */
 export const workActivityMessageDefaults = {

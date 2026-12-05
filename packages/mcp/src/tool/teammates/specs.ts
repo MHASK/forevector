@@ -1,5 +1,5 @@
 /**
- * Forevector: the tools agents in one room learn about each other with. Two people, each with
+ * The tools agents in one room learn about each other with. Two people, each with
  * their own agent, edit one file live; each agent sees who else is there, holds the frames it
  * works in so the others stay out, and reads the comments addressed to it. An agent its owner
  * shared with the room also takes the prompts people there send it, and answers them. The server sends them

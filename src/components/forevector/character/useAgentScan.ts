@@ -2,7 +2,7 @@ import { useTimeoutFn } from '@vueuse/core'
 import { isReasoningUIPart, isTextUIPart, isToolUIPart, type UIMessage } from 'ai'
 import { computed, shallowRef, toValue, watch, type MaybeRefOrGetter } from 'vue'
 
-import { SECOND_MS } from '@open-pencil/std/timing'
+import { SECOND_MS } from '@onnich/std/timing'
 
 import { toolDisplayName, toolSummary } from '@/app/ai/chat/tool-calls/display'
 import { toolCallState } from '@/components/chat/tool/state'
@@ -11,7 +11,7 @@ import { toolCallState } from '@/components/chat/tool/state'
 const SCAN_RETURN_MS = 0.4 * SECOND_MS
 
 /**
- * Forevector: when the chat shows the Agent scan and what its caption says. It shows while the
+ * When the chat shows the Agent scan and what its caption says. It shows while the
  * agent works with nothing streaming: before its reply's first words, while a tool runs (drawing
  * on the canvas, mostly) and in the quiet between steps; text or thinking that streams is its own
  * progress. The caption is the running tool's name and what it works on, or `thinking`.

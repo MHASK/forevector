@@ -5,9 +5,9 @@ import {
   type SessionUpdate
 } from '@agentclientprotocol/sdk/unstable'
 
-import type { ACPAgentDef } from '@open-pencil/core/constants'
-import { createDeferred, type Deferred } from '@open-pencil/std/async'
-import { errorMessage } from '@open-pencil/std/errors'
+import type { ACPAgentDef } from '@onnich/core/constants'
+import { createDeferred, type Deferred } from '@onnich/std/async'
+import { errorMessage } from '@onnich/std/errors'
 
 import { connectAgent, type AgentLaunch } from '@/app/ai/agents/acp/connection'
 import type { OwnToolsLink, OwnToolsOutcome } from '@/app/ai/agents/acp/tools'
@@ -20,7 +20,7 @@ export interface AuthSessionOptions {
   statusTimeoutMs?: number
   /** How long an agent may take to answer `initialize` before it counts as stuck. */
   initializeTimeoutMs?: number
-  /** Also checks, for a signed-in agent, that a session reaches OpenPencil's tools. */
+  /** Also checks, for a signed-in agent, that a session reaches Onnich's tools. */
   tools?: ToolsProbe
 }
 
@@ -41,7 +41,7 @@ export interface AgentAuthCheck {
   methods: AgentAuthMethod[]
   /** The ACP program that answered, to tell a supported adapter from another with its name. */
   adapter: { name: string; version: string } | null
-  /** Whether a session reached OpenPencil's tools; null when not checked or not signed in. */
+  /** Whether a session reached Onnich's tools; null when not checked or not signed in. */
   tools: OwnToolsOutcome | null
 }
 

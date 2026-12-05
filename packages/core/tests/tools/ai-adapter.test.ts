@@ -2,10 +2,10 @@ import { describe, expect, test } from 'bun:test'
 
 import { tool } from 'ai'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { ALL_TOOLS, isToolExposed, toolsToAI } from '@open-pencil/core/tools'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined, expectFills } from '@open-pencil/test-support/assert'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { ALL_TOOLS, isToolExposed, toolsToAI } from '@onnich/core/tools'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined, expectFills } from '@onnich/test-support/assert'
 type AdapterTool = { execute(args: Record<string, unknown>): Promise<unknown>; description: string }
 type SDKTool = {
   execute(args: Record<string, unknown>, call: { toolCallId: string }): Promise<unknown>

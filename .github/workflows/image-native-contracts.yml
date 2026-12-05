@@ -1,12 +1,8 @@
 name: Build native contracts CI image
 
+# Publishes only when run by hand, never on a push.
 on:
   workflow_dispatch:
-  push:
-    branches: [master]
-    paths:
-      - 'tools/ci/images/native-contracts/Dockerfile'
-      - '.github/workflows/image-native-contracts.yml'
 
 permissions:
   contents: read
@@ -38,8 +34,8 @@ jobs:
           context: tools/ci/images/native-contracts
           push: true
           tags: |
-            ghcr.io/open-pencil/native-contracts-ci:ubuntu-24.04
-            ghcr.io/open-pencil/native-contracts-ci:${{ github.sha }}
+            ghcr.io/mhask/native-contracts-ci:ubuntu-24.04
+            ghcr.io/mhask/native-contracts-ci:${{ github.sha }}
           # No layer cache: each build installs the packages current that day, which is how a rebuild
           # brings their security updates.
           no-cache: true

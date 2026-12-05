@@ -1,13 +1,9 @@
 import { diffLines, type ChangeObject } from 'diff'
 import { compact, uniq } from 'es-toolkit/array'
 
-import {
-  graphFromDocumentChange,
-  isEmptyDocumentChange,
-  type DocumentChange
-} from '@open-pencil/core'
-import { diffPageLayersJSX } from '@open-pencil/core/tools'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import { graphFromDocumentChange, isEmptyDocumentChange, type DocumentChange } from '@onnich/core'
+import { diffPageLayersJSX } from '@onnich/core/tools'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import { changePreviewSize } from '@/app/ai/chat/preferences'
 import type { EditorStore } from '@/app/editor/active-store'

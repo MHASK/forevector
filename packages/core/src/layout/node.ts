@@ -1,16 +1,16 @@
-import type { GridTrack, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { GridTrack, SceneGraph, SceneNode } from '@onnich/scene-graph'
 import {
   enforcedAspectRatio,
   heldHugAxes,
   includedStrokeWeights,
   layoutSizingInParent
-} from '@open-pencil/scene-graph/layout'
+} from '@onnich/scene-graph/layout'
 import {
   type AlignContent,
   type AlignItems,
   type GridTrack as LayoutTrack,
   LayoutNode
-} from '@open-pencil/taffy'
+} from '@onnich/taffy'
 
 /**
  * A layout node with auto layout's defaults where they differ from CSS's, as Figma lays layers

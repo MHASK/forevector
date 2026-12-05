@@ -13,12 +13,12 @@ import {
   type VariableCollection,
   type VariableScope,
   type VariableValue
-} from '@open-pencil/scene-graph'
-import { copyEffects } from '@open-pencil/scene-graph/copy'
-import { findInstanceAncestor } from '@open-pencil/scene-graph/instances'
-import { createDefaultSourceMetadata } from '@open-pencil/scene-graph/node-defaults'
-import { effectBindingTarget } from '@open-pencil/scene-graph/variables'
-import { randomHex } from '@open-pencil/std/random'
+} from '@onnich/scene-graph'
+import { copyEffects } from '@onnich/scene-graph/copy'
+import { findInstanceAncestor } from '@onnich/scene-graph/instances'
+import { createDefaultSourceMetadata } from '@onnich/scene-graph/node-defaults'
+import { effectBindingTarget } from '@onnich/scene-graph/variables'
+import { randomHex } from '@onnich/std/random'
 
 import { reconcileVariableLayouts } from '#core/layout/variables'
 

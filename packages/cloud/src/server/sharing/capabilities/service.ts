@@ -15,7 +15,7 @@ import { recordDocumentEvent } from '#cloud/server/teams/audit'
 import type { Kysely, UpdateObject } from 'kysely'
 import * as v from 'valibot'
 
-import { randomHex } from '@open-pencil/std/random'
+import { randomHex } from '@onnich/std/random'
 
 import { advanceCollaborationEpoch, requireSharingAccess } from '../access'
 import { shareContract } from '../contracts'
@@ -166,7 +166,7 @@ export function createCapabilityService(
           })
           .returningAll()
           .executeTakeFirstOrThrow()
-        // Forevector: the workspace's audit log.
+        // The workspace's audit log.
         await recordDocumentEvent(transaction, {
           documentId,
           actorId: userId,
@@ -203,7 +203,7 @@ export function createCapabilityService(
         changes.expiresAt = input.expiresAt ? new Date(input.expiresAt) : null
       }
       const row = await updateActiveShare(userId, documentId, shareId, changes)
-      // Forevector: the workspace's audit log.
+      // The workspace's audit log.
       await recordDocumentEvent(database, {
         documentId,
         actorId: userId,
@@ -241,7 +241,7 @@ export function createCapabilityService(
           .returningAll()
           .executeTakeFirst()
         if (!updated) throw new DocumentNotFoundError()
-        // Forevector: the workspace's audit log.
+        // The workspace's audit log.
         await recordDocumentEvent(transaction, {
           documentId,
           actorId: userId,
@@ -266,7 +266,7 @@ export function createCapabilityService(
           .executeTakeFirst()
         if (Number(result.numUpdatedRows) === 0) throw new DocumentNotFoundError()
         await advanceCollaborationEpoch(transaction, documentId)
-        // Forevector: the workspace's audit log.
+        // The workspace's audit log.
         await recordDocumentEvent(transaction, {
           documentId,
           actorId: userId,

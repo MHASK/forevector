@@ -1,30 +1,32 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "openpencil-feedback",
+  "name": "tomadora-feedback",
   "main": "src/index.ts",
   "compatibility_date": "2026-10-01",
-  "routes": [{ "pattern": "feedback.openpencil.dev", "custom_domain": true }],
+  "routes": [{ "pattern": "feedback.onnich.com", "custom_domain": true }],
   "workers_dev": false,
   "observability": { "enabled": true, "head_sampling_rate": 0.1 },
   "vars": {
     "POSTHOG_HOST": "https://eu.i.posthog.com",
     // What the daily metrics snapshot records: this repository's stars, downloads, and traffic,
     // this npm organization's package downloads, and Cloudflare's visits to these hostnames in
-    // the openpencil.dev zone.
-    "GITHUB_REPOSITORY": "open-pencil/open-pencil",
-    "NPM_ORG": "open-pencil",
-    "SITE_ZONE_ID": "6a1c3366d17c9cdefab66cf5dd4e1cbe",
-    "SITE_HOSTS": "openpencil.dev,app.openpencil.dev,cloud.openpencil.dev",
+    // the zone (the website, the web app, and the team server, in that order; onnich.com is
+    // all three). Onnich does not deploy this Worker; the zone, the database, and
+    // the PostHog project are left empty until it does.
+    "GITHUB_REPOSITORY": "MHASK/forevector",
+    "NPM_ORG": "onnich",
+    "SITE_ZONE_ID": "",
+    "SITE_HOSTS": "onnich.com",
     // The PostHog project the metrics dashboard's usage numbers come from.
     "POSTHOG_APP_HOST": "https://eu.posthog.com",
-    "POSTHOG_PROJECT_ID": "267806"
+    "POSTHOG_PROJECT_ID": ""
   },
-  // Created with `wrangler d1 create feedback --jurisdiction eu`, so rows stay in the EU.
+  // Create it with `wrangler d1 create feedback` and put its ID here before deploying.
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "feedback",
-      "database_id": "80bf0aec-f868-4ca0-bea1-d18eaac86ebb",
+      "database_id": "",
       "migrations_dir": "migrations"
     }
   ],
@@ -34,13 +36,11 @@
     { "name": "INGEST_LIMITER", "namespace_id": "1002", "simple": { "limit": 60, "period": 60 } },
     { "name": "REPORT_LIMITER", "namespace_id": "1004", "simple": { "limit": 10, "period": 60 } }
   ],
-  // Files attached to error and problem reports. Created with
-  // `wrangler r2 bucket create openpencil-reports --jurisdiction eu`, so they stay in the EU.
   // Cloud's Worker, for the daily usage counts its internal API reports.
-  "services": [{ "binding": "CLOUD", "service": "openpencil-cloud" }],
-  "r2_buckets": [
-    { "binding": "REPORTS", "bucket_name": "openpencil-reports", "jurisdiction": "eu" }
-  ],
+  "services": [{ "binding": "CLOUD", "service": "tomadora-cloud" }],
+  // Files attached to error and problem reports, created with
+  // `wrangler r2 bucket create tomadora-reports`.
+  "r2_buckets": [{ "binding": "REPORTS", "bucket_name": "tomadora-reports" }],
   // The metrics dashboard, built by `vite build --mode metrics` at the repository root. Its page
   // lives under admin/, which always runs the Worker first so Access is checked; only the
   // public brand artwork is served directly.
@@ -59,7 +59,7 @@
       "GITHUB_TOKEN",
       "CLOUDFLARE_ANALYTICS_TOKEN",
       "POSTHOG_PERSONAL_KEY",
-      // Cloud's usage report token, the same value as OPENPENCIL_CLOUD_USAGE_TOKEN on Cloud.
+      // Cloud's usage report token, the same value as ONNICH_CLOUD_USAGE_TOKEN on Cloud.
       "CLOUD_SERVICE_TOKEN",
       // Not secret, but set per deployment once the Access application in front of /admin exists.
       "ACCESS_TEAM_DOMAIN",

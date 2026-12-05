@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import type { LayoutGrid, LayoutMode, LayoutSizing, SceneNode } from '@open-pencil/scene-graph'
+import type { LayoutGrid, LayoutMode, LayoutSizing, SceneNode } from '@onnich/scene-graph'
 import {
   aspectRatioLockEditable,
   counterAxisSpacingOf,
@@ -15,8 +15,8 @@ import {
   layoutGridColor,
   layoutGridCount,
   layoutGridPattern
-} from '@open-pencil/scene-graph/layout'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph/layout'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import {
   prepareFollowedFieldEdit,
@@ -299,7 +299,7 @@ function padding(
 
 /**
  * How auto layout places children along its direction, as Figma's schema lists the options. Figma
- * also takes `SPACE_AROUND` and `SPACE_EVENLY`, which OpenPencil's layout does not draw yet.
+ * also takes `SPACE_AROUND` and `SPACE_EVENLY`, which Onnich's layout does not draw yet.
  */
 const primaryAxisAlignSchema = v.picklist(['MIN', 'MAX', 'CENTER', 'SPACE_BETWEEN'])
 

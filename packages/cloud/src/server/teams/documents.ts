@@ -56,7 +56,7 @@ async function advanceEpoch(database: Transaction<CloudDatabase>, documentId: st
 }
 
 /**
- * Forevector: where a file is filed, which groups it is shared with, and who sees the library
+ * Where a file is filed, which groups it is shared with, and who sees the library
  * published from it.
  */
 export function createTeamDocumentsService(database: Kysely<CloudDatabase>) {

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { CLOUD_COMMUNITY_PATH } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { CLOUD_COMMUNITY_PATH } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { usePortal } from '@/app/cloud-portal/context'
 import { useSiteIdentity, type SiteLinkTarget } from '@/app/cloud-portal/identity'
@@ -20,7 +20,7 @@ import SiteLink from './SiteLink.vue'
 import { siteFooter } from './ui'
 
 /**
- * The official site's footer, as openpencil.dev's: the product's line, its links in columns, the
+ * The official site's footer: the product's line, its links in columns, the
  * legal links, and the copyright with the license and the language.
  */
 const portal = usePortal()
@@ -44,7 +44,7 @@ const columns = computed<Array<{ title: string; links: SiteLinkTarget[] }>>(() =
   {
     title: communityMessages.value.siteResources,
     links: [
-      // Forevector: no guides to link yet (`DOCS_URL`).
+      // No guides to link yet (`DOCS_URL`).
       ...(DOCS_URL
         ? [{ label: communityMessages.value.siteDocs, href: DOCS_URL, external: true }]
         : []),
@@ -52,7 +52,7 @@ const columns = computed<Array<{ title: string; links: SiteLinkTarget[] }>>(() =
         ? [{ label: communityMessages.value.siteCloudDocs, href: CLOUD_DOCS_URL, external: true }]
         : []),
       { label: 'GitHub', href: REPOSITORY_URL, external: true },
-      // Forevector: no community to link yet (`COMMUNITY_URL`).
+      // No community to link yet (`COMMUNITY_URL`).
       ...(COMMUNITY_URL ? [{ label: 'Discord', href: COMMUNITY_URL, external: true }] : [])
     ]
   },

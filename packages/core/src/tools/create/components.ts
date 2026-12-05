@@ -1,10 +1,10 @@
 import * as v from 'valibot'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@onnich/std/errors'
 
 import type { FigmaComponentNode, FigmaNodeProxy } from '#core/figma-api'
-import { OpenPencilAPI } from '#core/openpencil-api'
-import { toolNumber, defineTool, nodeSummary, requireNodes } from '#core/tools/schema'
+import { OnnichAPI } from '#core/onnich-api'
+import { toolNumber, defineTool, noTargets, nodeSummary, requireNodes } from '#core/tools/schema'
 
 export const createInstance = defineTool({
   name: 'create_instance',
@@ -16,6 +16,8 @@ export const createInstance = defineTool({
     x: v.optional(toolNumber(v.pipe(v.number(), v.description('X position')))),
     y: v.optional(toolNumber(v.pipe(v.number(), v.description('Y position'))))
   }),
+  // The instance goes on the page; the component it is of stays as it is.
+  targets: noTargets,
   execute: (figma, args) => {
     const component = figma.getNodeById(args.component_id)
     if (!component) return { error: `Component "${args.component_id}" not found` }
@@ -71,6 +73,8 @@ export const exposeInstanceSwap = defineTool({
     ),
     property_name: v.optional(v.pipe(v.string(), v.description('Property name')))
   }),
+  // The instances change; the candidates are only named.
+  targets: (_figma, { instance_ids }) => instance_ids,
   execute: (figma, { instance_ids, candidate_ids, property_name }) => {
     const slots = instance_ids
       .map((id) => figma.getNodeById(id))
@@ -83,9 +87,7 @@ export const exposeInstanceSwap = defineTool({
     if (candidates.length !== candidate_ids.length)
       return { error: 'One or more candidate IDs were not found' }
     try {
-      return nodeSummary(
-        new OpenPencilAPI(figma).exposeInstanceSwap(slots, candidates, property_name)
-      )
+      return nodeSummary(new OnnichAPI(figma).exposeInstanceSwap(slots, candidates, property_name))
     } catch (error) {
       return { error: errorMessage(error) }
     }

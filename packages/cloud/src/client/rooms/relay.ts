@@ -14,8 +14,8 @@ import {
   createActionRegistry,
   type JoinCollabRoom,
   MAX_COLLAB_MESSAGE_BYTES
-} from '@open-pencil/collab'
-import { BACKOFF, backoffDelay } from '@open-pencil/std/timing'
+} from '@onnich/collab'
+import { BACKOFF, backoffDelay } from '@onnich/std/timing'
 
 /** The relay announces everyone in the room in its welcome, so nobody is still on the way. */
 const RELAY_DISCOVERY_MS = 1000
@@ -80,7 +80,7 @@ export function relayReconnectDelay(attempt: number): number {
 }
 
 /**
- * Joins rooms through an OpenPencil Cloud relay. The relay is a peer too: it holds the room's
+ * Joins rooms through an Onnich Cloud relay. The relay is a peer too: it holds the room's
  * document, so a newcomer gets it without anyone else online, and it drops writes from viewers.
  */
 export function createCloudRelayJoin(options: CloudRelayOptions): JoinCollabRoom {

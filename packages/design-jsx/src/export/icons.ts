@@ -1,12 +1,12 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { colorToHex8 } from '@open-pencil/scene-graph/color'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { colorToHex8 } from '@onnich/scene-graph/color'
 import {
   isIconModified,
   isPlacedIconName,
   isNamedIcon,
   readIcon,
   readIconTint
-} from '@open-pencil/scene-graph/icons'
+} from '@onnich/scene-graph/icons'
 
 import type { JSXProp } from './props'
 

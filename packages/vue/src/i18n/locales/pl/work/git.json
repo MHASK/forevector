@@ -9,7 +9,7 @@
   "bareRepo": "{repo} nie ma folderu roboczego, w którym można zapisać",
   "detachedHead": "{repo} nie jest na żadnej gałęzi. Przełącz się na gałąź i spróbuj ponownie.",
   "repoBusy": "{repo} jest w trakcie merge’a lub rebase’a. Dokończ go i spróbuj ponownie.",
-  "newerFormat": "Ten plik zapisała nowsza wersja Tomadora, więc otwiera się tylko do odczytu.",
+  "newerFormat": "Ten plik zapisała nowsza wersja Onnich, więc otwiera się tylko do odczytu.",
   "openFolderTitle": "Otwórz folder .tomadora",
   "notGitFile": "Wybierz folder, którego nazwa kończy się na .tomadora",
   "notInRepository": "Ten folder nie jest w repozytorium git",

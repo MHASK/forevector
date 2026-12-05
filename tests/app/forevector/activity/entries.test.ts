@@ -1,9 +1,22 @@
 import { describe, expect, test } from 'bun:test'
 
-import { REMOTE_BACKLOG_ORIGIN, REMOTE_ORIGIN, ROOM_UPLOAD_ORIGIN } from '@open-pencil/collab'
-import { SceneGraph, type CommentThread } from '@open-pencil/scene-graph'
+import * as Y from 'yjs'
 
-import { isLiveEdit, placeOf, recordEdits, type EditAuthor } from '@/app/forevector/activity/edits'
+import {
+  overlayMaps,
+  REMOTE_BACKLOG_ORIGIN,
+  REMOTE_ORIGIN,
+  ROOM_UPLOAD_ORIGIN
+} from '@onnich/collab'
+import { SceneGraph, type CommentThread } from '@onnich/scene-graph'
+
+import {
+  changedLayers,
+  isLiveEdit,
+  placeOf,
+  recordEdits,
+  type EditAuthor
+} from '@/app/forevector/activity/edits'
 import { activityByDay, fileActivity } from '@/app/forevector/activity/entries'
 
 const ben: EditAuthor = {
@@ -62,6 +75,25 @@ describe('who edited where', () => {
     expect(isLiveEdit({ local: false, origin: REMOTE_BACKLOG_ORIGIN })).toBe(false)
     // A copy kept on the device arrives under its own origin.
     expect(isLiveEdit({ local: false, origin: { name: 'indexeddb' } })).toBe(false)
+  })
+})
+
+describe('the layers a room edit is about', () => {
+  test('in a protocol 2 room, the layers whose fields changed and the ones deleted', () => {
+    const ydoc = new Y.Doc()
+    const { edits, gone } = overlayMaps(ydoc)
+    const seen: string[][] = []
+    const note = (events: Y.YEvent<Y.AbstractType<unknown>>[]) =>
+      seen.push([...changedLayers(events)].sort())
+    edits.observeDeep(note)
+    gone.observeDeep(note)
+    ydoc.transact(() => {
+      edits.set('1:2\u001fname', 'Card')
+      edits.set('1:2\u001fx', 10)
+      edits.set('1:3\u001fnew', true)
+    })
+    gone.set('1:4', 1)
+    expect(seen).toEqual([['1:2', '1:3'], ['1:4']])
   })
 })
 

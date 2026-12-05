@@ -4,7 +4,7 @@ import type {
   LayerFilterType,
   ShaderEffectKind,
   ShaderEffectParams
-} from '@open-pencil/scene-graph'
+} from '@onnich/scene-graph'
 import {
   BLACK,
   DEFAULT_GLASS,
@@ -12,9 +12,9 @@ import {
   DEFAULT_NOISE_COLOR,
   DEFAULT_TEXTURE,
   UNSET_NOISE
-} from '@open-pencil/scene-graph/constants'
-import { LAYER_FILTER_SPECS, LAYER_FILTER_TYPES } from '@open-pencil/scene-graph/paints'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph/constants'
+import { LAYER_FILTER_SPECS, LAYER_FILTER_TYPES } from '@onnich/scene-graph/paints'
+import type { Color } from '@onnich/scene-graph/primitives'
 import {
   initialShaderEffectValues,
   isShaderEffectKind,
@@ -25,12 +25,12 @@ import {
   withShaderEffectValue,
   type ShaderEffectNumberSetting,
   type ShaderEffectSetting
-} from '@open-pencil/scene-graph/shaders'
-import type { EffectChange } from '@open-pencil/vue/controls/effects'
-import type { MessagesOf } from '@open-pencil/vue/i18n'
+} from '@onnich/scene-graph/shaders'
+import type { EffectChange } from '@onnich/vue/controls/effects'
+import type { MessagesOf } from '@onnich/vue/i18n'
 
 /**
- * Forevector: the panel's Shadow, Inner shadow, and Filters sections, as the measured reference
+ * The panel's Shadow, Inner shadow, and Filters sections, as the measured reference
  * splits effects. Shadows keep their own sections; blurs, glass, noise, and texture sit in Filters
  * beside the CSS-style layer filters.
  */

@@ -12,8 +12,8 @@ import { WEB_APP_ORIGIN } from '@/constants'
 
 describe('cloud S3 CORS helpers', () => {
   test('builds XML with required methods and wildcard headers', () => {
-    const xml = buildCORSConfigurationXML(['https://app.openpencil.dev', 'http://localhost:1420'])
-    expect(xml).toContain('<AllowedOrigin>https://app.openpencil.dev</AllowedOrigin>')
+    const xml = buildCORSConfigurationXML(['https://app.example.com', 'http://localhost:1420'])
+    expect(xml).toContain('<AllowedOrigin>https://app.example.com</AllowedOrigin>')
     expect(xml).toContain('<AllowedOrigin>http://localhost:1420</AllowedOrigin>')
     expect(xml).toContain('<AllowedMethod>GET</AllowedMethod>')
     expect(xml).toContain('<AllowedMethod>PUT</AllowedMethod>')
@@ -43,10 +43,10 @@ describe('cloud S3 CORS helpers', () => {
           })
         )
       ),
-      buildCORSConfigurationJSON(['https://app.openpencil.dev'])
+      buildCORSConfigurationJSON(['https://app.example.com'])
     )
     expect(json).toHaveLength(1)
-    expect(json[0]?.AllowedOrigins).toContain('https://app.openpencil.dev')
+    expect(json[0]?.AllowedOrigins).toContain('https://app.example.com')
     expect(json[0]?.ExposeHeaders).toEqual(expect.arrayContaining(['ETag', 'Content-Range']))
     expect(json[0]?.AllowedMethods).toEqual(
       expect.arrayContaining(['GET', 'PUT', 'POST', 'DELETE', 'HEAD'])
@@ -60,8 +60,12 @@ describe('cloud S3 CORS helpers', () => {
     )
     const origins = collectCloudCORSOrigins()
     expect(origins).toContain(WEB_APP_ORIGIN)
-    expect(origins).toContain('https://*.tomadora.com')
-    expect(origins.some((origin) => origin.includes('openpencil'))).toBe(false)
+    expect(origins).toContain('https://*.onnich.com')
+    expect(
+      origins
+        .filter((origin) => origin.startsWith('https://'))
+        .every((origin) => origin === WEB_APP_ORIGIN || origin === 'https://*.onnich.com')
+    ).toBe(true)
     expect(origins).toContain('http://localhost:*')
     expect(origins).toContain('http://127.0.0.1:*')
   })

@@ -1,9 +1,9 @@
 /**
- * W3C Design Tokens (DTCG 2025.10) as OpenPencil reads and writes them: one token file per
+ * W3C Design Tokens (DTCG 2025.10) as Onnich reads and writes them: one token file per
  * collection mode, a resolver document tying them together, and a file of composite style tokens.
  */
 
-/** The `$type` values OpenPencil writes, plus `string`, which Figma reads and writes. */
+/** The `$type` values Onnich writes, plus `string`, which Figma reads and writes. */
 export type DesignTokenType =
   | 'color'
   | 'dimension'
@@ -61,16 +61,16 @@ export function designTokenIssueMessage(issue: DesignTokenIssue): string {
 }
 
 /**
- * The key the app's own token data is kept under in `$extensions`. Forevector: the rebranded key;
- * files upstream wrote under {@link LEGACY_OPENPENCIL_EXTENSION} are read through `ownExtension`.
+ * The key the app's own token data is kept under in `$extensions`. The rebranded key;
+ * files written under the older {@link LEGACY_ONNICH_EXTENSION} are read through `ownExtension`.
  */
-export const OPENPENCIL_EXTENSION = 'com.tomadora'
-/** The key upstream kept its own token data under, still read from files it wrote. */
-const LEGACY_OPENPENCIL_EXTENSION = 'dev.openpencil'
+export const ONNICH_EXTENSION = 'com.tomadora'
+/** The older key for the app's own token data, still read from files written under it. */
+const LEGACY_ONNICH_EXTENSION = 'dev.openpencil'
 
-/** The app's own data in a token's or file's `$extensions`, under its key or upstream's. */
+/** The app's own data in a token's or file's `$extensions`, under its key or the older one. */
 export function ownExtension(extensions: Record<string, unknown>): unknown {
-  return extensions[OPENPENCIL_EXTENSION] ?? extensions[LEGACY_OPENPENCIL_EXTENSION]
+  return extensions[ONNICH_EXTENSION] ?? extensions[LEGACY_ONNICH_EXTENSION]
 }
 
 /** The resolver document version DTCG 2025.10 requires. */

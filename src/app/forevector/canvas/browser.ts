@@ -2,7 +2,7 @@
  * The browser features the canvas uses that not every browser has: picking a folder to work in,
  * picking a color from the screen, and saving a file.
  */
-import { isAbortError } from '@open-pencil/std/errors'
+import { isAbortError } from '@onnich/std/errors'
 
 import { downloadBlob } from '@/app/document/io/browser'
 

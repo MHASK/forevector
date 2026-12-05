@@ -1,14 +1,13 @@
 {
-  "name": "@open-pencil/theme",
+  "name": "@onnich/theme",
   "version": "0.18.0-beta.1",
-  "description": "OpenPencil's look as Tailwind CSS: the design tokens, light and dark, and tailwind-variants configs for buttons, inputs, alerts, links, settings, and Cloud's pages. No framework and no runtime dependencies; bring Tailwind CSS 4 and tailwind-variants.",
+  "description": "Onnich's look as Tailwind CSS: the design tokens, light and dark, and tailwind-variants configs for buttons, inputs, alerts, links, settings, and Cloud's pages. No framework and no runtime dependencies; bring Tailwind CSS 4 and tailwind-variants.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/MHASK/forevector.git",
     "directory": "packages/theme"
   },
-  "funding": "https://ko-fi.com/dannote",
   "files": [
     "dist",
     "src",
@@ -45,7 +44,7 @@
     "typecheck": "bunx tsc --noEmit -p tsconfig.json"
   },
   "devDependencies": {
-    "@open-pencil/package-artifacts-tools": "workspace:*",
+    "@onnich/package-artifacts-tools": "workspace:*",
     "@types/bun": "^1.3.14",
     "tsdown": "^0.22.14",
     "typescript": "npm:@typescript/typescript6@^6.0.2"

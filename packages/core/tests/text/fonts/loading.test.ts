@@ -2,11 +2,11 @@
 
 import { describe, test, expect } from 'bun:test'
 
-import type { CanvasKit, TypefaceFontProvider } from '@open-pencil/canvaskit'
-import { fontManager, isVariableFont, FontManager } from '@open-pencil/core/text'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { fetchStub } from '@open-pencil/test-support/fetch'
+import type { CanvasKit, TypefaceFontProvider } from '@onnich/canvaskit'
+import { fontManager, isVariableFont, FontManager } from '@onnich/core/text'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
+import { fetchStub } from '@onnich/test-support/fetch'
 function pageId(graph: SceneGraph) {
   return graph.getPages()[0].id
 }

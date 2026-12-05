@@ -11,7 +11,7 @@ import {
   runtimeRevisions
 } from '#release/forevector/mcp-notices'
 
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools'
+import { resolveWorkspaceRoot } from '@onnich/package-artifacts-tools'
 
 const root = await resolveWorkspaceRoot(import.meta.dirname)
 
@@ -53,8 +53,8 @@ describe('the notices the app carries for its MCP server', () => {
     expect(() => bunLicense('0.0.1')).toThrow('bun-v0.0.1/LICENSE.md')
   })
 
-  test('list each npm package a build read, and the forks among the workspace’s packages', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'tomadora-notices-'))
+  test('list each npm package a build read, and the workspace’s prebuilt packages', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'onnich-notices-'))
     try {
       const store = join(dir, 'node_modules/.bun/@scope+lib@1.0.0/node_modules/@scope/lib')
       write(join(store, 'package.json'), '{"name":"@scope/lib","version":"1.0.0","license":"MIT"}')

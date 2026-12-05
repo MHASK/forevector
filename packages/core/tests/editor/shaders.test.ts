@@ -1,14 +1,14 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { stillContentKey } from '@open-pencil/scene-graph/paints'
+import { createEditor } from '@onnich/core'
+import { SceneGraph } from '@onnich/scene-graph'
+import { stillContentKey } from '@onnich/scene-graph/paints'
 import {
   createShaderPaint,
   shaderOfPaint,
   withShaderPaints,
   type ShaderPreset
-} from '@open-pencil/scene-graph/shaders'
+} from '@onnich/scene-graph/shaders'
 
 const AURORA: ShaderPreset = { components: [{ type: 'Aurora' }] }
 const SWIRL: ShaderPreset = { components: [{ type: 'Swirl' }] }

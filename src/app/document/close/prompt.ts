@@ -6,7 +6,7 @@ import { IS_TAURI } from '@/constants'
 import { confirmDocumentClose, type ClosableDocument, type CloseChoice } from './controller'
 import { chooseNativeDocumentClose } from './native'
 
-// Forevector: `note` is a line about the document, as a branch's work not yet merged (close-note.ts).
+// `note` is a line about the document, as a branch's work not yet merged (close-note.ts).
 export const closePrompt = shallowRef<{ documentName: string; note?: string | null } | null>(null)
 let resolvePrompt: ((choice: CloseChoice) => void) | null = null
 let pending = Promise.resolve()

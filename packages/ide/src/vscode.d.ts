@@ -3,7 +3,7 @@
  * (`@types/vscode`, which the repository does not install). The editor provides the module at run
  * time; the build leaves it out (`--external vscode`).
  */
-/* oxlint-disable @open-pencil/structure/no-mixed-case-acronym-identifiers -- VS Code's own names. */
+/* oxlint-disable @onnich/structure/no-mixed-case-acronym-identifiers -- VS Code's own names. */
 declare module 'vscode' {
   export interface Disposable {
     dispose(): unknown

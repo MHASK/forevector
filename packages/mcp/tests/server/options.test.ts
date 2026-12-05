@@ -8,14 +8,10 @@ import { join } from 'node:path'
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client'
 import * as v from 'valibot'
 
-import {
-  MCP_AGENT_HEADER,
-  MCP_DEFERS_TOOLS_HEADER,
-  MCP_CHAT_HEADER
-} from '@open-pencil/core/constants'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { MAX_LAYOUT_SPACING } from '@open-pencil/scene-graph/layout'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { MCP_AGENT_HEADER, MCP_DEFERS_TOOLS_HEADER, MCP_CHAT_HEADER } from '@onnich/core/constants'
+import { SceneGraph } from '@onnich/scene-graph'
+import { MAX_LAYOUT_SPACING } from '@onnich/scene-graph/layout'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { startServer, type ServerHandle } from '#mcp/server'
 import { createToolDescriptors, getMCPToolDefinitions } from '#mcp/tool/manifest'
@@ -32,8 +28,8 @@ import {
 } from '../helpers/server'
 
 const isUnix = process.platform !== 'win32'
-const SOCKET_DIR = join(tmpdir(), `openpencil-test-server-${process.pid}`)
-const TEST_MCP_ROOT = join(tmpdir(), 'open-pencil-mcp-root')
+const SOCKET_DIR = join(tmpdir(), `onnich-test-server-${process.pid}`)
+const TEST_MCP_ROOT = join(tmpdir(), 'onnich-mcp-root')
 const TEST_AUTH_TOKEN = 'test-auth-token'
 const TEST_CLIENT_AUTH_TOKEN = 'test-client-token'
 let testCounter = 0
@@ -1049,13 +1045,6 @@ describe('MCP sessions as agents', () => {
       // The notice reaches the app over its socket after the DELETE is answered.
       for (let attempt = 0; attempt < 50 && !closed(); attempt++) await Bun.sleep(10)
       expect(closed()?.args).toEqual({ session: agent.session })
-    })
-  })
-
-  test('an agent set up before the header was renamed still marks its session', async () => {
-    await withAgentClient({ 'x-openpencil-agent': 'acp' }, async (client, browser) => {
-      await client.callTool({ name: 'get_page_tree', arguments: {} })
-      expect(agentOf(browser)).toMatchObject({ kind: 'acp' })
     })
   })
 

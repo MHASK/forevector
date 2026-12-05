@@ -61,7 +61,7 @@ export function createAppRateLimiters(database: Kysely<CloudDatabase>, config: C
     }),
     // The gallery's own budget, across its paths, in place of the per-path public one.
     communityLimiter: publicLimiter(CLOUD_RATE_LIMITS.communityRead, { route: true }),
-    // Forevector: credentials for peer-to-peer rooms, per account.
+    // Credentials for peer-to-peer rooms, per account.
     peerToPeerLimiter: createActorRateLimiter(
       database,
       config.authSecret,

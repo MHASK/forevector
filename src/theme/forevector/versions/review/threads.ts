@@ -1,5 +1,5 @@
 /**
- * Forevector: a comment thread, Aura's thread card value for value (aura-shell
+ * A comment thread, Aura's thread card value for value (aura-shell
  * `pr/thread/PrThreadCard.tsx` + `pr-thread.css`, `ui/diff-review.css`):
  * - `card` + `active` + `resolved`: a card radius 8 with a line; the open one with `--ui-ring` at
  *   its edge; a resolved thread at 60%.

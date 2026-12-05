@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { computed, nextTick, shallowRef, useTemplateRef, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { filterShortcutSections, shortcutSheetOpen } from '@/app/forevector/shortcuts/sheet'
 import IconButton from '@/components/ui/button/IconButton.vue'
@@ -40,7 +40,7 @@ function close() {
 </script>
 
 <template>
-  <!-- Forevector: the keyboard shortcuts sheet, the reference's Hotkeys sheet, which ⌃⇧? and
+  <!-- The keyboard shortcuts sheet, the reference's Hotkeys sheet, which ⌃⇧? and
        Help › Keyboard shortcuts open (app/forevector/shortcuts/sheet). It floats beside the work
        and stays until closed; Escape in it closes it. -->
   <section

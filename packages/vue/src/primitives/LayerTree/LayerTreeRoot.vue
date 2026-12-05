@@ -38,7 +38,7 @@ const {
 } = useLayerTreeRows(editor)
 const selectedIds = computed(() => editor.state.selectedIds)
 /**
- * Forevector: the slot's selected ids, one set kept in step with the selection. The slot renders
+ * The slot's selected ids, one set kept in step with the selection. The slot renders
  * every visible row, so handing it each new selection drew all of them again; rows read
  * `isSelected` from their own item, and a slot that reads this set's members still follows them.
  */
@@ -81,7 +81,7 @@ function scrollToNode(id: string) {
 }
 
 function onSelectionChanged(ids: string[], previous: readonly string[] = []) {
-  // Forevector: a selection that only lost layers, as when someone else deletes one, opens and
+  // A selection that only lost layers, as when someone else deletes one, opens and
   // scrolls nothing, so the list stays where the person left it.
   const shrank = ids.every((id) => previous.includes(id))
   if (!shrank) expandSelectionAncestors(ids)

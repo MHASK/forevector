@@ -1,9 +1,9 @@
 /**
- * Forevector: the rules every part of versions reads the same way: a task's derived stage, when a
+ * The rules every part of versions reads the same way: a task's derived stage, when a
  * branch may merge, branch names, and which branches a file has. The model is described in
  * `types.ts`.
  */
-import { MINUTE_MS } from '@open-pencil/std/timing'
+import { MINUTE_MS } from '@onnich/std/timing'
 
 import { STATUS_STAGE } from '@/app/forevector/work/model'
 import type { FileKey, Stage, Task, WorkSnapshot } from '@/app/forevector/work/types'

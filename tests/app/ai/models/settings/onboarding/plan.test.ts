@@ -33,15 +33,15 @@ describe('planOnboarding', () => {
     expect(plan.connections).toEqual(['acp:codex'])
   })
 
-  test('runs design and review on Pi and takes vision from an API account', () => {
+  test('runs design and review on a coding agent and takes vision from an API account', () => {
     const plan = planOnboarding(
-      answers({ goals: ['design', 'vision'], access: ['harness:pi', 'openai'] }),
+      answers({ goals: ['design', 'vision'], access: ['acp:claude-code', 'openai'] }),
       desktop
     )
-    expect(plan.design).toMatchObject({ providerID: 'harness:pi', modelID: '' })
+    expect(plan.design).toMatchObject({ providerID: 'acp:claude-code', modelID: '' })
     expect(plan.vision).toMatchObject({ providerID: 'openai' })
     expect(plan.review).toBe('design')
-    expect(plan.connections).toEqual(['harness:pi', 'openai'])
+    expect(plan.connections).toEqual(['acp:claude-code', 'openai'])
   })
 
   test('ignores agents outside the desktop app', () => {

@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Tomadora Capture"
+    "message": "Onnich Capture"
   },
   "extDescription": {
-    "message": "Copie uma página da web, ou parte dela, e cole no Tomadora como camadas editáveis. Nada sai do seu computador."
+    "message": "Copie uma página da web, ou parte dela, e cole no Onnich como camadas editáveis. Nada sai do seu computador."
   },
   "actionTitle": {
-    "message": "Copiar esta página para o Tomadora"
+    "message": "Copiar esta página para o Onnich"
   },
   "commandCapturePage": {
     "message": "Copiar a página inteira"
@@ -21,7 +21,7 @@
     "message": "Escolher um elemento"
   },
   "popupHint": {
-    "message": "Depois, cole em um arquivo do Tomadora."
+    "message": "Depois, cole em um arquivo do Onnich."
   },
   "popupPrivacy": {
     "message": "Nada sai do seu computador."
@@ -30,7 +30,7 @@
     "message": "Copiando…"
   },
   "statusCopied": {
-    "message": "Copiado. Cole em um arquivo do Tomadora."
+    "message": "Copiado. Cole em um arquivo do Onnich."
   },
   "statusTooLarge": {
     "message": "Esta página é grande demais para copiar (mais de 15 MB). Escolha uma parte dela."

@@ -4,9 +4,9 @@ import { noop } from 'es-toolkit/function'
 import { tv } from 'tailwind-variants'
 import { computed, onMounted, onUnmounted, shallowRef, useTemplateRef, watch } from 'vue'
 
-import type { CanvasView, EditorState } from '@open-pencil/core'
-import type { PrototypeReaction, PrototypeTriggerType } from '@open-pencil/scene-graph'
-import { useCanvas } from '@open-pencil/vue/canvas/surface'
+import type { CanvasView, EditorState } from '@onnich/core'
+import type { PrototypeReaction, PrototypeTriggerType } from '@onnich/scene-graph'
+import { useCanvas } from '@onnich/vue/canvas/surface'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { deviceOutline } from '@/app/forevector/prototype/device'
@@ -41,7 +41,7 @@ import { useCopyPrototypeLink } from './copy-link'
 import { usePrototypeLabels } from './labels'
 
 /**
- * Forevector: a prototype played over the editor, as Figma's presentation view: the flow's first
+ * A prototype played over the editor, as Figma's presentation view: the flow's first
  * frame in the page's device, drawn by its own canvas on the page's background. Presses, hovers,
  * drags, keys and delays run the interactions; the wheel scrolls; R starts over, the arrow keys
  * step through the page's frames, Escape leaves. Nothing here changes the document or the

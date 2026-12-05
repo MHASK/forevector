@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import type { VectorNetwork } from '@open-pencil/scene-graph'
-import { createResizeSnapshot } from '@open-pencil/scene-graph/resize'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { createEditor } from '@onnich/core'
+import type { VectorNetwork } from '@onnich/scene-graph'
+import { createResizeSnapshot } from '@onnich/scene-graph/resize'
+import { getNodeOrThrow } from '@onnich/test-support/assert'
 
 const originalVectorNetwork: VectorNetwork = {
   vertices: [

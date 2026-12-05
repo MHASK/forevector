@@ -12,7 +12,7 @@ import { CampaignMarkdownImage, parseCampaignMarkdown } from './markdown'
 /**
  * A campaign's Markdown body, drawn as text: it parses with the campaign rules
  * (`./markdown.ts`) rather than chat's, and renders with the app's Markdown elements, except
- * that links open only on openpencil.dev and images draw nothing.
+ * that links open only where `isCampaignLink` allows and images draw nothing.
  */
 const {
   content,

@@ -1,4 +1,4 @@
-// Forevector: renders forevector-cloud.toml from the environment compose.yml gives the server,
+// Renders forevector-cloud.toml from the environment compose.yml gives the server,
 // then starts the server with it. `${NAME}` outside comments takes the variable's value; lines
 // between `# @if NAME` and `# @end` stay only when NAME is set. Secrets never pass through here: the server reads them
 // from the environment itself, as the TOML names them.
@@ -45,7 +45,5 @@ writeFileSync(RENDERED, render(readFileSync(TEMPLATE, 'utf8'), process.env), { m
 for (const [name, value] of Object.entries(process.env)) {
   if (value === '') Reflect.deleteProperty(process.env, name)
 }
-// The server reads TOMADORA_CLOUD_CONFIG first; OPENPENCIL_CLOUD_CONFIG serves older images.
-process.env.TOMADORA_CLOUD_CONFIG = RENDERED
-process.env.OPENPENCIL_CLOUD_CONFIG = RENDERED
+process.env.ONNICH_CLOUD_CONFIG = RENDERED
 await import('/app/server.mjs')

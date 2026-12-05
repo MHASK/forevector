@@ -1,5 +1,5 @@
 /**
- * Forevector: a person's avatar, Aura's `.ui-avatar` (aura-shell `components/ui/interface.css:1639-1660`)
+ * A person's avatar, Aura's `.ui-avatar` (aura-shell `components/ui/interface.css:1639-1660`)
  * value for value: a 40px circle that clips its picture, or their letters at 14px in the text
  * colour on `--ui-muted` (`muted-fill`). In an assignee stack it is Aura's
  * `.ui-assignee-stack .ui-avatar` (`components/ui/assignee-stack.css:9-27`): 20px in a 1px ring of

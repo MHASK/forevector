@@ -19,9 +19,7 @@ export function pixelGridDriver(page: () => Page) {
     },
 
     snapsToPixelGrid() {
-      return page().evaluate(
-        () => window.openPencil?.getStore?.().state.snappingPreferences.pixelGrid
-      )
+      return page().evaluate(() => window.onnich?.getStore?.().state.snappingPreferences.pixelGrid)
     }
   }
 }

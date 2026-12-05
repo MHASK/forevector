@@ -1,5 +1,5 @@
 /**
- * Forevector: the Tasks tab's sections and lanes, one per status in Aura's order (aura-shell
+ * The Tasks tab's sections and lanes, one per status in Aura's order (aura-shell
  * `components/tasks/taskGrouping.tsx`). The board keeps every lane; the list drops In review and
  * Done while they are empty (`TasksListView.tsx`, the `g.total === 0` check), since those fill
  * last, and Canceled with them. Statuses are read through the stage each wears, so a status added

@@ -4,7 +4,7 @@ import {
   communityDocumentsSchema,
   type CommunityDocument
 } from '#cloud/contract'
-// eslint-disable-next-line @open-pencil/structure/no-mixed-case-acronym-identifiers -- Upstream export spelling.
+// eslint-disable-next-line @onnich/structure/no-mixed-case-acronym-identifiers -- Upstream export spelling.
 import { createHead, transformHtmlTemplate as transformHTMLTemplate } from 'unhead/server'
 import * as v from 'valibot'
 

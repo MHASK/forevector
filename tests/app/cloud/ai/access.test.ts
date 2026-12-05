@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, mock, spyOn, test } from 'bun:test'
 
-import { CLOUD_SERVICES_CONTRACT_VERSION } from '@open-pencil/cloud/contract'
-import { fetchStub } from '@open-pencil/test-support/fetch'
+import { CLOUD_SERVICES_CONTRACT_VERSION } from '@onnich/cloud/contract'
+import { fetchStub } from '@onnich/test-support/fetch'
 
 import { cloudAIWorkspaces, firstCloudAIWorkspace } from '@/app/cloud/ai/access'
 import { addCloudServer, cloudServers, removeCloudServer } from '@/app/cloud/servers/store'
@@ -48,7 +48,7 @@ beforeEach(() => {
     fetchStub(async (input) => {
       const url = new URL(input instanceof Request ? input.url : String(input))
       switch (url.pathname) {
-        // Forevector: Tomadora's names.
+        // Onnich's names.
         case '/.well-known/tomadora':
           return Response.json({
             ...cloudDiscoveryFixture(ORIGIN),

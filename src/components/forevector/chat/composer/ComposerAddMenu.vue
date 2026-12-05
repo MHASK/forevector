@@ -7,8 +7,8 @@ import {
 } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 
-import { formatShortcut } from '@open-pencil/vue/editor/commands'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { formatShortcut } from '@onnich/vue/editor/commands'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { CHAT_COMPOSER_KEYS } from '@/components/chat/composer/keys'
 import AppDropdownMenuRoot from '@/components/ui/menu/AppDropdownMenuRoot.vue'
@@ -18,7 +18,7 @@ import Tip from '@/components/ui/overlay/Tip.vue'
 import composerTheme from '@/theme/forevector/chat/composer'
 
 /**
- * Forevector: the composer's ＋, Aura's `ComposerAddMenu` (aura-shell
+ * The composer's ＋, Aura's `ComposerAddMenu` (aura-shell
  * `components/ui/composer-tools.tsx` 172-268): a ghost 24px button that opens, above it and to its
  * end, what can go with a message: the selected layers as mentions, and images (⌘U). The chosen
  * row runs once the menu has closed, so focus lands where that row puts it rather than back on

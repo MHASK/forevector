@@ -1,10 +1,10 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@onnich/scene-graph'
 import {
   getAxisAlignedBoundsInParent,
   placeInResizedFrame,
   selectionPlacement
-} from '@open-pencil/scene-graph/coordinate'
-import { FITTED_CONTAINER_TYPES } from '@open-pencil/scene-graph/node-defaults'
+} from '@onnich/scene-graph/coordinate'
+import { FITTED_CONTAINER_TYPES } from '@onnich/scene-graph/node-defaults'
 
 import { recordEdit } from '#core/editor/history/edit'
 import { refitContainers } from '#core/editor/structure/group/bounds'
@@ -12,7 +12,7 @@ import type { EditorContext } from '#core/editor/types'
 import { computeAllLayouts } from '#core/layout'
 
 /**
- * Forevector: Resize to fit (⌥⇧⌘R), as in Figma: a frame shrinks or grows to the outer bounds of
+ * Resize to fit (⌥⇧⌘R), as in Figma: a frame shrinks or grows to the outer bounds of
  * its layers, which stay where they are on the canvas; an auto layout frame hugs them on both
  * axes; a group or boolean takes its layers' bounds again.
  */

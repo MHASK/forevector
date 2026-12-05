@@ -1,11 +1,11 @@
 /**
- * Forevector: which steps an agent takes only once the person allows them (plan section 6.5):
+ * Which steps an agent takes only once the person allows them (plan section 6.5):
  * archiving files, moving them between projects, moving more than ten files to a stage at once,
  * assigning people to a task, handing a task to another agent run, closing a document without
  * saving it, and saving one to a path. Everything else runs without asking: it is undone with
  * the same tool, and every write is kept in the file's or the task's history.
  */
-import { isRecord, type UnknownRecord } from '@open-pencil/std/records'
+import { isRecord, type UnknownRecord } from '@onnich/std/records'
 
 /** The kinds of step that ask first, each with its own question. */
 export const WORK_RISKS = [
@@ -64,7 +64,7 @@ export function classifyWorkRisk(
       return added.length > 0 ? { kind: 'assign-people', count: added.length } : null
     }
     case 'start_agent_task':
-    // Forevector versions: an outside agent taking a task asks as handing it to an agent does.
+    // Versions: an outside agent taking a task asks as handing it to an agent does.
     case 'claim_task':
       return { kind: 'start-agent', count: 1 }
     case 'close_document':

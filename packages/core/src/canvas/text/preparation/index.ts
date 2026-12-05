@@ -1,6 +1,6 @@
-import type { TypefaceFontProvider } from '@open-pencil/canvaskit'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { normalizeColor, toExtendedSRGB } from '@open-pencil/scene-graph/color'
+import type { TypefaceFontProvider } from '@onnich/canvaskit'
+import type { SceneNode } from '@onnich/scene-graph'
+import { normalizeColor, toExtendedSRGB } from '@onnich/scene-graph/color'
 
 import type { TextLayout } from '#core/canvas/text/layout'
 import { buildParagraph } from '#core/canvas/text/layout/build'
@@ -71,7 +71,7 @@ function drawVariant(color: Float32Array, halfLeading: boolean): string {
 }
 
 /**
- * Forevector: the colour a text of one plain solid fill draws its paragraph in, as `paintFills`
+ * The colour a text of one plain solid fill draws its paragraph in, as `paintFills`
  * sets the fill paint for it; null for text drawn any other way.
  */
 function solidTextColor(r: TextRenderer, node: SceneNode): Float32Array | null {
@@ -95,7 +95,7 @@ function solidTextColor(r: TextRenderer, node: SceneNode): Float32Array | null {
 }
 
 /**
- * Forevector: lends `consume` the paragraph a text of one plain solid fill is drawn with, shaping
+ * Lends `consume` the paragraph a text of one plain solid fill is drawn with, shaping
  * it at most once for its drawing, its glyph coverage and its ink. The paragraph is laid out as
  * drawn and must not be laid out again. Undefined, without calling `consume`, for other text.
  */

@@ -14,8 +14,8 @@ import IconComponent from '~icons/lucide/component'
 import IconStyles from '~icons/lucide/palette'
 import IconVariables from '~icons/lucide/variable'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { fvMessages } from '@/app/forevector/messages'
 import { brandPage, showBrandPage, type BrandPage } from '@/app/forevector/workspace'

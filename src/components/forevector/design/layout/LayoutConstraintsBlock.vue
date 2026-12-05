@@ -2,10 +2,10 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { ConstraintType } from '@open-pencil/scene-graph'
-import { MIXED } from '@open-pencil/vue/controls/node-props'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { ConstraintsControlRoot } from '@open-pencil/vue/primitives/ConstraintsControl'
+import type { ConstraintType } from '@onnich/scene-graph'
+import { MIXED } from '@onnich/vue/controls/node-props'
+import { useMessages } from '@onnich/vue/i18n'
+import { ConstraintsControlRoot } from '@onnich/vue/primitives/ConstraintsControl'
 
 import { useLayoutRows } from '@/app/forevector/design/use-layout-rows'
 import PanelReveal from '@/components/forevector/design/PanelReveal.vue'
@@ -42,7 +42,7 @@ function optionsWithMixed(
 </script>
 
 <template>
-  <!-- Forevector: constraints inside Layout, only where they apply: a layer in a frame without
+  <!-- Constraints inside Layout, only where they apply: a layer in a frame without
   auto layout, or one absolute in an auto layout. They ease in and out as that changes. The two
   selects stack 8 apart in the wide column, each with its line glyph, and the 80 x 56 pad sits
   beside them. -->

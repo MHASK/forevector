@@ -12,12 +12,12 @@ import {
 } from '#cloud-tests/helpers/relay'
 import type { CollaborationRelay } from '#cloud/server'
 
-import { COLLAB_ACTIONS, RELAY_SERVER_PEER } from '@open-pencil/collab'
+import { COLLAB_ACTIONS, RELAY_SERVER_PEER } from '@onnich/collab'
 import {
   decodeAutomationMessage,
   encodeAutomationMessage,
   type AutomationMessage
-} from '@open-pencil/collab/automation'
+} from '@onnich/collab/automation'
 
 const documentId = crypto.randomUUID()
 const alice = user('alice')

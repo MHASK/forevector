@@ -12,13 +12,13 @@ import {
   type VNode
 } from 'vue'
 
-import type { LayerTreeVirtualizer } from '@open-pencil/vue/primitives/LayerTree'
+import type { LayerTreeVirtualizer } from '@onnich/vue/primitives/LayerTree'
 
 import { nextRowMatch } from './row-keys'
 import { provideLayerRows, type RowAlign } from './rows-context'
 
 /**
- * Forevector: the layers list's rows, drawn for the part of the list in view, as Reka's tree
+ * The layers list's rows, drawn for the part of the list in view, as Reka's tree
  * virtualizer draws them, but keyed by layer. Reka keyed each row by its place and its layer
  * together, so every row below a layer opened or closed, as selecting a nested layer opens its
  * parents, was built anew; here such a row is moved and kept. All rows are one height, so their

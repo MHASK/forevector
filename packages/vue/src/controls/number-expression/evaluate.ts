@@ -65,7 +65,7 @@ class ArithmeticParser {
   }
 
   /**
-   * Forevector: `^` raises to a power, as Figma's fields take it: binding tighter than a sign and
+   * `^` raises to a power, as Figma's fields take it: binding tighter than a sign and
    * from the right, so `-2^2` is −4 and `2^3^2` is 2⁹.
    */
   private parsePower(): number {
@@ -126,7 +126,7 @@ export function evaluateNumberExpression(
       : { ok: false, error: 'non-finite' }
   }
 
-  // Forevector: `^2` squares the current value, as `*2` doubles it.
+  // `^2` squares the current value, as `*2` doubles it.
   const relative = /^[+\-*/^]/.test(source)
   if (relative && mixed) return { ok: false, error: 'relative-requires-value' }
   if (relative && !Number.isFinite(current)) return { ok: false, error: 'non-finite' }

@@ -5,7 +5,7 @@ import { computed } from 'vue'
 import spinnerTheme from '@/theme/forevector/ascii-spinner'
 
 /**
- * Forevector: Aura's waiting mark (`ascii-spinner.tsx`), drawn in the text's colour: six dots
+ * Aura's waiting mark (`ascii-spinner.tsx`), drawn in the text's colour: six dots
  * pulsing in turn, `size` pixels square (Aura's default 12).
  */
 const { size = 12 } = defineProps<{ size?: number }>()

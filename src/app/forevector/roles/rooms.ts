@@ -1,8 +1,8 @@
 import { useLocalStorage } from '@vueuse/core'
 import * as v from 'valibot'
 
-import type { PeerRole } from '@open-pencil/collab'
-import { messageStores } from '@open-pencil/vue/i18n'
+import type { PeerRole } from '@onnich/collab'
+import { messageStores } from '@onnich/vue/i18n'
 
 import { toast } from '@/app/shell/ui'
 import { IS_BROWSER } from '@/constants'
@@ -23,7 +23,7 @@ import { isTeamRoom, teamRoomAccess } from './team'
 import { testRoomAccess } from './test-source'
 
 /*
- * Forevector: which access a live room has on this device. A project file's room takes passes
+ * Which access a live room has on this device. A project file's room takes passes
  * from its project's team server (`./team.ts`); a room a link opened, or this device made, takes
  * the passes its link carries (`./links.ts`), which this device keeps so a reload stays in; a room
  * from before those links takes anyone's edits.
@@ -64,11 +64,9 @@ export function keptCapability(roomId: string): string | null {
 export function keepCapability(roomId: string, text: string): void {
   const known = kept.value[roomId]
   if (known && known !== text && carriesMore(known, text)) return
-  const next = Object.fromEntries(Object.entries(kept.value).filter(([room]) => room !== roomId))
-  next[roomId] = text
-  const rooms = Object.keys(next)
-  for (const room of rooms.slice(0, Math.max(0, rooms.length - MAX_KEPT))) delete next[room]
-  kept.value = next
+  const entries = Object.entries(kept.value).filter(([room]) => room !== roomId)
+  entries.push([roomId, text])
+  kept.value = Object.fromEntries(entries.slice(Math.max(0, entries.length - MAX_KEPT)))
 }
 
 /** Keeps the capability a pasted or opened link to `roomId` carries; whether it carried one. */
@@ -122,22 +120,31 @@ export async function roomShareURL(url: string, roomId: string, role: PeerRole):
   return text ? withCapability(url, text) : url
 }
 
+/**
+ * Whether this page can make keys: outside a secure context, such as a page served over plain
+ * HTTP, `crypto.subtle` is missing, though its type says it is always there.
+ */
+function canMakeKeys(): boolean {
+  const crypto = globalThis.crypto as Partial<Crypto> | undefined
+  return crypto?.subtle !== undefined
+}
+
 let ready: RoomKeyCapability | null = null
 let preparing = false
 
 /** Makes the next shared room's key ahead, so Share has a room to put the file in at once. */
 export function prepareRoomKey(): void {
-  if (ready || preparing || !globalThis.crypto?.subtle) return
+  if (ready || preparing || !canMakeKeys()) return
   preparing = true
-  createRoomKey()
-    .then((room) => {
-      ready = room
-      return undefined
-    })
-    .catch((error: unknown) => console.warn('[Live sharing] No room key', error))
-    .finally(() => {
+  void (async () => {
+    try {
+      ready = await createRoomKey()
+    } catch (error: unknown) {
+      console.warn('[Live sharing] No room key', error)
+    } finally {
       preparing = false
-    })
+    }
+  })()
 }
 
 /**

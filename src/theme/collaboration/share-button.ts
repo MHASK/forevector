@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: Share is the measured top bar's one button, an elevated 24px control: the control
+ * Share is the measured top bar's one button, an elevated 24px control: the control
  * wash and its bevel shadow, radius 6, padded 8, its word 12/12 at weight 500 in gray-1, pressing
  * to the pressed wash. Its glyph stays for assistive layouts but is not drawn, as the measured
  * button carries only the word. Joining keeps the warning wash so the wait reads.

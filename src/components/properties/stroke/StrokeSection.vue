@@ -1,20 +1,17 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-import type { Fill, SceneNode, Stroke } from '@open-pencil/scene-graph'
-import { colorToHexRaw } from '@open-pencil/scene-graph/color'
-import { SIDE_STROKE_TYPES } from '@open-pencil/scene-graph/node-defaults'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { useColorBindingProvider } from '@open-pencil/vue/controls/binding-provider'
-import { applySolidStrokeColor, applyStrokePaint } from '@open-pencil/vue/controls/color-model'
-import { MIXED, useNodeProps } from '@open-pencil/vue/controls/node-props'
-import { useOkHCL } from '@open-pencil/vue/controls/okhcl'
-import { useStrokeControls } from '@open-pencil/vue/controls/stroke'
-import { useMessages } from '@open-pencil/vue/i18n'
-import {
-  BindableValueRoot,
-  type BindableValueActions
-} from '@open-pencil/vue/primitives/BindableValue'
+import type { Fill, SceneNode, Stroke } from '@onnich/scene-graph'
+import { colorToHexRaw } from '@onnich/scene-graph/color'
+import { SIDE_STROKE_TYPES } from '@onnich/scene-graph/node-defaults'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { useColorBindingProvider } from '@onnich/vue/controls/binding-provider'
+import { applySolidStrokeColor, applyStrokePaint } from '@onnich/vue/controls/color-model'
+import { MIXED, useNodeProps } from '@onnich/vue/controls/node-props'
+import { useOkHCL } from '@onnich/vue/controls/okhcl'
+import { useStrokeControls } from '@onnich/vue/controls/stroke'
+import { useMessages } from '@onnich/vue/i18n'
+import { BindableValueRoot, type BindableValueActions } from '@onnich/vue/primitives/BindableValue'
 
 import FillPicker from '@/components/fill-picker/FillPicker.vue'
 import StyleField from '@/components/forevector/styles/StyleField.vue'
@@ -117,9 +114,9 @@ function onToggleSides(nodes: readonly SceneNode[]) {
   >
     <PanelSection :label="panels.stroke" :empty="!isMixed && items.length === 0">
       <template #actions>
-        <!-- Forevector: the style picker makes, edits and manages styles (styles authoring). -->
+        <!-- The style picker makes, edits and manages styles (styles authoring). -->
         <StyleHeaderButton kind="stroke" :label="panels.strokeStyle" />
-        <!-- Forevector: the measured Outline head carries the stroke settings beside add. -->
+        <!-- The measured Outline head carries the stroke settings beside add. -->
         <StrokeSettingsPopover v-if="isMixed && advancedActive" />
         <StrokeSettingsPopover
           v-else-if="advancedActive && items.length > 0"
@@ -135,7 +132,7 @@ function onToggleSides(nodes: readonly SceneNode[]) {
 
       <p v-if="isMixed" class="text-2xs text-gray-2">{{ panels.mixedStrokesHelp }}</p>
 
-      <!-- Forevector: the measured first row, the weight (stacked lines) and the position (a
+      <!-- The measured first row, the weight (stacked lines) and the position (a
       square with its centre dot) side by side, then the sides toggle; the colour rows follow. -->
       <div
         v-if="!isMixed && items.length > 0"

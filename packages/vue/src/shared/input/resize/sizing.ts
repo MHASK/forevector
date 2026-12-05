@@ -1,12 +1,12 @@
 import { pick } from 'es-toolkit'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 import {
   layoutSizing,
   layoutSizingUpdates,
   type LayoutSizingAxis
-} from '@open-pencil/scene-graph/layout'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph/layout'
+import type { Rect } from '@onnich/scene-graph/primitives'
 
 const SIZING_FIELDS = [
   'primaryAxisSizing',

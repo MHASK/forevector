@@ -1,15 +1,15 @@
 import { isEqual } from 'es-toolkit/predicate'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { stillFramePixels, stillContentKey } from '@open-pencil/scene-graph/paints'
-import type { Size } from '@open-pencil/scene-graph/primitives'
+import type { SceneNode } from '@onnich/scene-graph'
+import { stillFramePixels, stillContentKey } from '@onnich/scene-graph/paints'
+import type { Size } from '@onnich/scene-graph/primitives'
 import {
   isShaderFrameCurrent,
   readShaderPaints,
   shaderOfPaint,
   withShaderPaints,
   type ShaderPaint
-} from '@open-pencil/scene-graph/shaders'
+} from '@onnich/scene-graph/shaders'
 
 import type { EditorContext, EditorOptions } from '#core/editor/types'
 

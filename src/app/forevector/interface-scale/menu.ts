@@ -1,10 +1,10 @@
 /**
- * Forevector: View › Interface scale in the app's menus (`src/app/shell/menu/schema/view.ts`):
+ * View › Interface scale in the app's menus (`src/app/shell/menu/schema/view.ts`):
  * its labels, its actions, and its first item, which shows the scale. The schema shows it only in
  * the desktop app (`desktop`).
  */
-import type { MenuEntry } from '@open-pencil/vue/editor/menu-model'
-import type { MessagesOf } from '@open-pencil/vue/i18n'
+import type { MenuEntry } from '@onnich/vue/editor/menu-model'
+import type { MessagesOf } from '@onnich/vue/i18n'
 
 import {
   INTERFACE_SCALE_CURRENT_ID,

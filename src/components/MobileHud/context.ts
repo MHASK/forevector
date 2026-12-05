@@ -6,8 +6,8 @@ import IconImageDown from '~icons/lucide/image-down'
 import IconSave from '~icons/lucide/save'
 import IconZoomIn from '~icons/lucide/zoom-in'
 
-import { useEditorCommands } from '@open-pencil/vue/editor/commands'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useEditorCommands } from '@onnich/vue/editor/commands'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { isCloudBinding, openCloudShare, saveDocument } from '@/app/cloud/integration'
 import { DEFAULT_COLLAB_STATE, useCollabInjected } from '@/app/collab/use'
@@ -112,7 +112,7 @@ function createMobileHudContext() {
     if (!collab) return
     const roomId = collabState.value.roomId ?? collab.shareCurrentDoc()
     if (!roomId) return
-    // Forevector: a room's link carries its access, here an edit link's.
+    // A room's link carries its access, here an edit link's.
     const link = await roomShareURL(getShareURL(roomId), roomId, 'edit')
     const sent = await send(link, store.state.documentName)
     if (sent === 'copied') toast.info(notifications.value.linkCopied)

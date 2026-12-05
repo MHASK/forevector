@@ -1,5 +1,5 @@
-import type { SharedStyleKind, VariableType } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { SharedStyleKind, VariableType } from '@onnich/scene-graph'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 /** A style of a library the file uses and does not hold yet, which applying brings in. */
 export interface LibraryStyleOption {

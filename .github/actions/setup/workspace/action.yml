@@ -62,7 +62,7 @@ runs:
         key: bun-${{ inputs.cache-scope }}-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock') }}
         restore-keys: bun-${{ inputs.cache-scope }}-${{ runner.os }}-${{ runner.arch }}-
 
-    # The releases of OpenPencil's forks that packages pin in release.json (tools/release/fork-releases).
+    # The releases of Onnich's forks that packages pin in release.json (tools/release/fork-releases).
     # The install's postinstall keeps files whose hashes match their pins, so only a new pin downloads.
     - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:

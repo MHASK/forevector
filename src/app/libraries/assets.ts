@@ -1,14 +1,14 @@
 import { shallowRef } from 'vue'
 
-import { importLibraryAssets, type ComponentLibraryRevision } from '@open-pencil/core/library'
-import type { SceneGraph, SharedStyleKind, VariableType } from '@open-pencil/scene-graph'
-import { variableAssetKey } from '@open-pencil/scene-graph/asset-keys'
-import { sharedStyleTypeForKind } from '@open-pencil/scene-graph/shared-styles'
+import { importLibraryAssets, type ComponentLibraryRevision } from '@onnich/core/library'
+import type { SceneGraph, SharedStyleKind, VariableType } from '@onnich/scene-graph'
+import { variableAssetKey } from '@onnich/scene-graph/asset-keys'
+import { sharedStyleTypeForKind } from '@onnich/scene-graph/shared-styles'
 import type {
   LibraryAssetSource,
   LibraryStyleOption,
   LibraryVariableOption
-} from '@open-pencil/vue/controls/library-assets'
+} from '@onnich/vue/controls/library-assets'
 
 import type { EditorStore } from '@/app/editor/session'
 

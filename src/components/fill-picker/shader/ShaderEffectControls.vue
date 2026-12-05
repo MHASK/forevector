@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-import { colorToHexRaw, parseColor } from '@open-pencil/scene-graph/color'
-import type { Color, Vector } from '@open-pencil/scene-graph/primitives'
-import type { ShaderComponent } from '@open-pencil/scene-graph/shaders'
-import { provideColorSpace } from '@open-pencil/vue/controls/color-model'
+import { colorToHexRaw, parseColor } from '@onnich/scene-graph/color'
+import type { Color, Vector } from '@onnich/scene-graph/primitives'
+import type { ShaderComponent } from '@onnich/scene-graph/shaders'
+import { provideColorSpace } from '@onnich/vue/controls/color-model'
 import {
   fillStops,
   seedStops,
@@ -12,8 +12,8 @@ import {
   stopsFill,
   type ShaderEffect,
   type ShaderPropControl
-} from '@open-pencil/vue/controls/shader'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@onnich/vue/controls/shader'
+import { useMessages } from '@onnich/vue/i18n'
 
 import ColorInput from '@/components/ColorPicker/ColorInput.vue'
 import GradientEditor from '@/components/fill-picker/GradientEditor.vue'
@@ -29,7 +29,7 @@ import AppCheckbox from '@/components/ui/toggle/AppCheckbox.vue'
 /**
  * The settings of one effect of a shader, generated from the props the `shaders` library
  * describes, color stops as a gradient fill's. Props it has no control for are edited in the
- * preset's JSON. Forevector: laid out as the measured panel's shader parameters: each number its
+ * preset's JSON. Laid out as the measured panel's shader parameters: each number its
  * label over a slider and a 56px field, a choice of up to three as segments, colors as colour rows.
  */
 const { effect, component } = defineProps<{
@@ -101,7 +101,7 @@ function selectValue(prop: ShaderPropControl): string | number {
   return typeof current === 'string' || typeof current === 'number' ? current : ''
 }
 
-/** Forevector: a choice of up to three shows as segments, as the measured panel's Type does. */
+/** A choice of up to three shows as segments, as the measured panel's Type does. */
 function segmentOptions(prop: ShaderPropControl) {
   if (prop.kind !== 'select' || prop.options.length > 3) return null
   return prop.options.map((option) => ({ value: String(option.value), label: option.label }))

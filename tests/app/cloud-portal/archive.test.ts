@@ -2,12 +2,12 @@ import { describe, expect, test } from 'bun:test'
 
 import { unzipSync } from 'fflate'
 
-import { cloudChecksum } from '@open-pencil/cloud/client'
-import type { CloudCommentThread } from '@open-pencil/cloud/contract'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { readComments } from '@open-pencil/scene-graph/comments'
+import { cloudChecksum } from '@onnich/cloud/client'
+import type { CloudCommentThread } from '@onnich/cloud/contract'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph } from '@onnich/scene-graph'
+import { readComments } from '@onnich/scene-graph/comments'
 
 import { saveAccountArchive } from '@/app/cloud-portal/archive'
 

@@ -1,9 +1,9 @@
 import { computed, ref, type Ref } from 'vue'
 
-import type { Fill, GradientStop, GradientTransform } from '@open-pencil/scene-graph'
-import { DEFAULT_GRADIENT_TRANSFORM } from '@open-pencil/scene-graph/gradient'
-import { densifyGradientStops } from '@open-pencil/scene-graph/paints'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Fill, GradientStop, GradientTransform } from '@onnich/scene-graph'
+import { DEFAULT_GRADIENT_TRANSFORM } from '@onnich/scene-graph/gradient'
+import { densifyGradientStops } from '@onnich/scene-graph/paints'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import { linearGradientCSS, useColorSpaces } from '#vue/controls/color-model/space'
 import { useColorModel } from '#vue/controls/color-model/use'
@@ -39,7 +39,7 @@ export function useGradientStops(fill: Ref<Fill>, onUpdate: (fill: Fill) => void
   })
 
   const spaces = useColorSpaces()
-  // Forevector: the bar blends as the canvas does, in OKLab or OKLCH when the paint is set to.
+  // The bar blends as the canvas does, in OKLab or OKLCH when the paint is set to.
   const barBackground = computed(() =>
     stops.value.length
       ? linearGradientCSS(

@@ -21,8 +21,8 @@ async function createTauriEditorPage(page: Page) {
 
 function pageChildren(page: Page): Promise<PageChildSummary[]> {
   return page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     return store.graph.getChildren(store.state.currentPageId).map((node) => ({
       name: node.name,
       type: node.type
@@ -32,8 +32,8 @@ function pageChildren(page: Page): Promise<PageChildSummary[]> {
 
 function selectedCount(page: Page): Promise<number> {
   return page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     return store.state.selectedIds.size
   })
 }
@@ -253,7 +253,7 @@ test('Tauri menu Paste says when the clipboard holds nothing it can paste', asyn
 
   await pasteFromCanvasMenu(page, canvas)
 
-  await expect(page.getByText('The clipboard holds nothing OpenPencil can paste.')).toBeVisible()
+  await expect(page.getByText('The clipboard holds nothing Onnich can paste.')).toBeVisible()
   await expect(page.getByText('Clipboard access is blocked in this browser context')).toHaveCount(0)
   expect(await pageChildren(page)).toEqual([])
 })

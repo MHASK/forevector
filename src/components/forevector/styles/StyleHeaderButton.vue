@@ -4,7 +4,7 @@
  * Layout guide headers: while the selection uses no style, it opens the style picker, whose "+"
  * makes one from the selection.
  */
-import type { SharedStyleKind } from '@open-pencil/scene-graph'
+import type { SharedStyleKind } from '@onnich/scene-graph'
 
 import IconButton from '@/components/ui/button/IconButton.vue'
 

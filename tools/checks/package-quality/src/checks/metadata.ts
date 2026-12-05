@@ -5,7 +5,7 @@ import {
   readPackageManifest,
   validateManifest,
   type PackageDiagnostic
-} from '@open-pencil/package-artifacts-tools'
+} from '@onnich/package-artifacts-tools'
 
 import { validateFunding } from './funding'
 

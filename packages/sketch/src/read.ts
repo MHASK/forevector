@@ -1,6 +1,6 @@
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { FontFamilyStyle } from '@open-pencil/scene-graph/font-style'
-import { internalCanvas } from '@open-pencil/scene-graph/shared-styles'
+import { SceneGraph } from '@onnich/scene-graph'
+import type { FontFamilyStyle } from '@onnich/scene-graph/font-style'
+import { internalCanvas } from '@onnich/scene-graph/shared-styles'
 
 import { readSketchArchive, type SketchArchive } from './archive'
 import { createAssets } from './assets'

@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { ArcData } from '@open-pencil/scene-graph'
-import { isWholeEllipse } from '@open-pencil/scene-graph/outline'
+import type { ArcData } from '@onnich/scene-graph'
+import { isWholeEllipse } from '@onnich/scene-graph/outline'
 
 const arc = (startingAngle: number, endingAngle: number, innerRadius = 0): ArcData => ({
   startingAngle,

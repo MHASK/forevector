@@ -1,7 +1,7 @@
 import { computed, ref, shallowRef } from 'vue'
 
-import { CloudAPIError } from '@open-pencil/cloud/client'
-import type { WorkspaceMembers, WorkspaceRole } from '@open-pencil/cloud/contract'
+import { CloudAPIError } from '@onnich/cloud/client'
+import type { WorkspaceMembers, WorkspaceRole } from '@onnich/cloud/contract'
 
 import { openWorkspaceSetup } from '@/app/forevector/workspace-setup/state'
 import { homeLocation } from '@/app/home/location'
@@ -47,7 +47,7 @@ export const newWorkspaceBusy = ref(false)
 export const newWorkspaceFailure = ref<WorkspaceFailure | null>(null)
 
 export function openNewWorkspace(serverId: string): void {
-  // Forevector: a new workspace is set up a step at a time in a full-window flow, not a dialog.
+  // A new workspace is set up a step at a time in a full-window flow, not a dialog.
   openWorkspaceSetup({ kind: 'workspace', serverId })
   newWorkspaceServerId.value = serverId
   newWorkspaceFailure.value = null
@@ -82,7 +82,7 @@ export type SentInvitation = { invitationId: string; link: string }
 
 export const membersOpen = ref(false)
 const membersTarget = shallowRef<MembersTarget | null>(null)
-/** Forevector: the workspace Members was opened for, which its full-window page manages. */
+/** The workspace Members was opened for, which its full-window page manages. */
 export const membersPlace = computed(() => membersTarget.value)
 export const workspaceMembers = shallowRef<WorkspaceMembers | null>(null)
 export const membersLoading = ref(false)

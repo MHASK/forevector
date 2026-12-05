@@ -1,7 +1,7 @@
 import { compact } from 'es-toolkit'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { getNodeLocalMatrix, getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { getNodeLocalMatrix, getWorldMatrix } from '@onnich/scene-graph/coordinate'
 import {
   blurReach,
   geometryBlobBounds,
@@ -17,16 +17,17 @@ import {
   unionVisualBounds,
   type VisualBounds,
   widestBlurRadius
-} from '@open-pencil/scene-graph/geometry'
-import { isVisibleMask, maskRuns } from '@open-pencil/scene-graph/masks'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import { clipsChildren } from '@open-pencil/scene-graph/node-defaults'
-import { combinedFilterBlurSigma, paintShows } from '@open-pencil/scene-graph/paints'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { shaderEffectsReach, shaderEffectsSampleRadius } from '@open-pencil/scene-graph/shaders'
-import { textLinesReach } from '@open-pencil/scene-graph/text'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
+} from '@onnich/scene-graph/geometry'
+import { isVisibleMask, maskRuns } from '@onnich/scene-graph/masks'
+import Matrix, { type Mat3 } from '@onnich/scene-graph/matrix'
+import { clipsChildren } from '@onnich/scene-graph/node-defaults'
+import { combinedFilterBlurSigma, paintShows } from '@onnich/scene-graph/paints'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import { shaderEffectsReach, shaderEffectsSampleRadius } from '@onnich/scene-graph/shaders'
+import { textLinesReach } from '@onnich/scene-graph/text'
+import { maxOf, minOf } from '@onnich/std/arrays'
 
+import { networkHull } from '#core/geometry/network-hull'
 import { mayHoldEmoji } from '#core/text/emoji'
 import { measureTextInk } from '#core/text/ink'
 
@@ -176,14 +177,25 @@ function ownPaint(node: SceneNode, reach: EffectReach): VisualBounds | null {
     ...node.fillGeometry,
     ...(outside ? node.strokeGeometry : [])
   ])
-  if (!geometry) return drawn
-  const paths: VisualBounds = {
-    minX: geometry.x,
-    minY: geometry.y,
-    maxX: geometry.x + geometry.width,
-    maxY: geometry.y + geometry.height
-  }
+  const paths: VisualBounds | null = geometry
+    ? {
+        minX: geometry.x,
+        minY: geometry.y,
+        maxX: geometry.x + geometry.width,
+        maxY: geometry.y + geometry.height
+      }
+    : drawnNetwork(node, reach)
+  if (!paths) return drawn
   return unionVisualBounds(drawn, strokedWithoutSavedPaths(node, paths, stroke, reach)) ?? drawn
+}
+
+/**
+ * Where a vector with no saved fill paths draws, as the canvas draws it from its
+ * vector network, which may reach past the layer's box. Counted for `drawn` reach only.
+ */
+function drawnNetwork(node: SceneNode, reach: EffectReach): VisualBounds | null {
+  if (reach !== 'drawn' || node.fillGeometry.length > 0 || !node.vectorNetwork) return null
+  return networkHull(node.vectorNetwork)
 }
 
 /**
@@ -251,13 +263,13 @@ function withEffects(
       bounds = swept(bounds, matrix, { minX: -by, minY: -by, maxX: by, maxY: by })
     }
   }
-  // Forevector: a layer's blur filters blur its effects too, as CSS's `filter` does, and its
+  // A layer's blur filters blur its effects too, as CSS's `filter` does, and its
   // shader effects move its ink as far as they reach.
   const by = textureReach(node) + filterBlurReach(node) + shaderEffectsReach(node.effects)
   return by > 0 ? swept(bounds, matrix, { minX: -by, minY: -by, maxX: by, maxY: by }) : bounds
 }
 
-/** Forevector: how far past what a layer draws its blur filters leave ink (`kernelReach`). */
+/** How far past what a layer draws its blur filters leave ink (`kernelReach`). */
 export function filterBlurReach(node: Pick<SceneNode, 'filters'>): number {
   return kernelReach(combinedFilterBlurSigma(node.filters))
 }
@@ -283,7 +295,7 @@ export function textureReach(node: SceneNode): number {
  * shadows too, grows all of it to where its kernel ends (`blurReach`).
  */
 function withDrawnEffects(node: SceneNode, content: VisualBounds, matrix: Mat3): VisualBounds {
-  // Forevector: shader effects move the layer's ink as far as they reach.
+  // Shader effects move the layer's ink as far as they reach.
   const blur = drawnLayerBlurReach(node) + textureReach(node) + shaderEffectsReach(node.effects)
   return swept(withDrawnShadows(node, content, matrix), matrix, {
     minX: -blur,
@@ -313,12 +325,12 @@ export function drawnLayerBlurReach(node: SceneNode): number {
       reach = Math.max(reach, blurReach(widestBlurRadius(effect)))
     }
   }
-  // Forevector: blur filters blur the blurred layer again, so their reach adds to its.
+  // Blur filters blur the blurred layer again, so their reach adds to its.
   return reach + filterBlurReach(node)
 }
 
 /**
- * Forevector: how far past the viewport a node's layer reads what it draws: as far as its blur
+ * How far past the viewport a node's layer reads what it draws: as far as its blur
  * leaves ink, and as far as its shader effects read.
  */
 export function drawnLayerReadReach(node: SceneNode): number {

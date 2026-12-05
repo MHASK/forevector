@@ -22,7 +22,7 @@ import {
 import { SignJWT } from 'jose'
 import * as Y from 'yjs'
 
-import { decodeRoomUpdate, MAX_COLLAB_MESSAGE_BYTES } from '@open-pencil/collab'
+import { decodeRoomUpdate, MAX_COLLAB_MESSAGE_BYTES } from '@onnich/collab'
 
 export const relaySecret = 'relay-test-secret-at-least-32-characters'
 

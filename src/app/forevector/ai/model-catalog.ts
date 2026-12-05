@@ -1,17 +1,12 @@
 import { useLocalStorage } from '@vueuse/core'
 import { ref, type Ref } from 'vue'
 
-import {
-  AI_PROVIDERS,
-  IS_BROWSER,
-  providerKind,
-  type AIProviderDef
-} from '@open-pencil/core/constants'
+import { AI_PROVIDERS, IS_BROWSER, providerKind, type AIProviderDef } from '@onnich/core/constants'
 
 import type { AIModelConnection, AIModelProfile, AIModelProfileId } from '@/app/ai/models/types'
 
 /**
- * Forevector: the composer's model picker as Aura's (aura-shell `chat/model/catalogOptions.ts`,
+ * The composer's model picker as Aura's (aura-shell `chat/model/catalogOptions.ts`,
  * `lib/modelLoadout.ts`): every model the chat can run on is one row, keyed by its connection and
  * model, so the loadout the picker shows, reorders and saves is one list of those keys. The
  * loadout leads, in its own order, with ⌘1 to ⌘5; the rest of the catalog follows.

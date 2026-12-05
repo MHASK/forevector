@@ -10,8 +10,8 @@ import {
   type ResumeSessionResponse
 } from '@agentclientprotocol/sdk/unstable'
 
-import { ACP_AGENTS } from '@open-pencil/core/constants'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { ACP_AGENTS } from '@onnich/core/constants'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { isModeRefusal } from '@/app/ai/agents/acp/options'
 import {
@@ -152,7 +152,7 @@ test('a chat without a saved session starts a new one', async () => {
   expect(fake.resumed).toEqual([])
 })
 
-test('a saved session resumes with the same folder and OpenPencil tools', async () => {
+test('a saved session resumes with the same folder and Onnich tools', async () => {
   const fake = connection()
   const opened = await openAgentSession(fake, resuming, resumes, { ...request, resume: 'saved' })
   expect(opened).toEqual({ sessionId: 'saved', model: 'sonnet', choices: {}, resumed: true })
@@ -300,7 +300,7 @@ test('an agent that offers no modes refuses a chat that names one', async () => 
     choices: { mode: 'plan' },
     resume: null
   })
-  expect(opening).rejects.toThrow(`${claude.name} does not let Tomadora choose its mode.`)
+  expect(opening).rejects.toThrow(`${claude.name} does not let Onnich choose its mode.`)
   await opening.catch(() => undefined)
   expect(fake.configured).toEqual([])
 })
@@ -413,7 +413,7 @@ test('a session opens on the mode it had when the person keeps the agent asking'
   const refusal = {
     code: -32602,
     message: 'The mode was not allowed.',
-    data: { openpencil: 'mode-refused' }
+    data: { onnich: 'mode-refused' }
   }
   const refusing = {
     ...fake,

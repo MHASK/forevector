@@ -7,7 +7,7 @@ import { OFFERS_CANVAS } from '@/app/forevector/kinds'
 import { openWelcomeFileFromMenu } from '@/app/forevector/welcome/file'
 
 /**
- * Forevector: the files Home offers to start from, in its Get started strip and on Resources'
+ * The files Home offers to start from, in its Get started strip and on Resources'
  * Templates: the tour, which is the welcome file, and the sample canvas.
  */
 export type StarterTemplate = 'tour' | 'sample'

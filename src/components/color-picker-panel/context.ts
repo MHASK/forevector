@@ -1,15 +1,15 @@
 import { computed, inject, provide, proxyRefs } from 'vue'
 import type { InjectionKey, ShallowUnwrapRef } from 'vue'
 
-import { okhclToRGBA, parseColor, type OkHCLColor } from '@open-pencil/scene-graph/color'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import { okhclToRGBA, parseColor, type OkHCLColor } from '@onnich/scene-graph/color'
+import type { Color } from '@onnich/scene-graph/primitives'
 import {
   mapHueChange,
   useColorModel,
   useColorSpaces,
   type OkHCLControls
-} from '@open-pencil/vue/controls/color-model'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@onnich/vue/controls/color-model'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { hueChangeMode } from '@/components/color-picker-panel/hue-mode'
 import {
@@ -27,7 +27,7 @@ interface ColorPanelProps {
 
 type ColorPanelEmit = (event: 'update', color: Color) => void
 
-/** Forevector: whether two colours match to well under a step of any field. */
+/** Whether two colours match to well under a step of any field. */
 function sameColor(left: Color, right: Color) {
   return (['r', 'g', 'b', 'a'] as const).every((key) => Math.abs(left[key] - right[key]) < 1e-6)
 }
@@ -36,7 +36,7 @@ function createColorPickerPanelContext(props: ColorPanelProps, emit: ColorPanelE
   const panels = useMessages('panels')
   const color = computed(() => props.color)
   /**
-   * Forevector: the colour the picker opened with, for its Previous swatch. The panel is made as
+   * The colour the picker opened with, for its Previous swatch. The panel is made as
    * its popover opens, so this is the colour at that moment.
    */
   const previous = { ...props.color }
@@ -62,11 +62,11 @@ function createColorPickerPanelContext(props: ColorPanelProps, emit: ColorPanelE
   const spaces = useColorSpaces()
 
   /**
-   * Forevector: the format list, in the measured order, with Hex always on it; the formats the
+   * The format list, in the measured order, with Hex always on it; the formats the
    * caller offers keep their place, OkHCL under its CSS name OKLCH.
    */
   const formatOptions = computed(() => {
-    const labels: Record<string, string> = {
+    const labels: Partial<Record<string, string>> = {
       okhcl: pickers.value.formatOklch,
       hsl: panels.value.colorFormatHsl,
       rgb: panels.value.colorFormatRgb,
@@ -74,7 +74,7 @@ function createColorPickerPanelContext(props: ColorPanelProps, emit: ColorPanelE
       hsb: panels.value.colorFormatHsb
     }
     const offered = new Map(fieldOptions.value.map((option) => [option.value, option.label]))
-    offered.set('hex', labels.hex)
+    offered.set('hex', pickers.value.formatHex)
     const ordered: string[] = PICKER_FORMAT_ORDER.filter((value) => offered.has(value))
     const rest = [...offered.keys()].filter((value) => !ordered.includes(value))
     return [...ordered, ...rest].map((value) => ({
@@ -83,7 +83,7 @@ function createColorPickerPanelContext(props: ColorPanelProps, emit: ColorPanelE
     }))
   })
 
-  /** Forevector: the value field's text, the colour in the chosen format and its alpha. */
+  /** The value field's text, the colour in the chosen format and its alpha. */
   const valueText = computed(() =>
     formatValueText(colorModel.format.value, {
       hex: colorModel.hex.value,
@@ -100,7 +100,7 @@ function createColorPickerPanelContext(props: ColorPanelProps, emit: ColorPanelE
   }
 
   /**
-   * Forevector: an OkHCL edit of several channels; a picker without OkHCL controls takes it as
+   * An OkHCL edit of several channels; a picker without OkHCL controls takes it as
    * the colour it makes.
    */
   function updateOkHCL(patch: Partial<OkHCLColor>) {
@@ -115,7 +115,7 @@ function createColorPickerPanelContext(props: ColorPanelProps, emit: ColorPanelE
   let hueResult: Color | null = null
 
   /**
-   * Forevector: an OkHCL hue change from the strip or the H field, brought inside the profile as
+   * An OkHCL hue change from the strip or the H field, brought inside the profile as
    * the hue menu asks. Each change maps from the colour the run of hue changes started from, so
    * dragging through a hue that shows less chroma and back gives the colour back whole; any
    * other edit starts a new run.
@@ -128,7 +128,7 @@ function createColorPickerPanelContext(props: ColorPanelProps, emit: ColorPanelE
     updateOkHCL({ h: next.h, c: next.c, l: next.l })
   }
 
-  /** Forevector: a colour typed into the value field, in whichever format it is written. */
+  /** A colour typed into the value field, in whichever format it is written. */
   function updateValue(parsed: ParsedValueText) {
     if (parsed.model === 'okhcl') {
       updateOkHCL(parsed.alpha === undefined ? parsed.okhcl : { ...parsed.okhcl, a: parsed.alpha })

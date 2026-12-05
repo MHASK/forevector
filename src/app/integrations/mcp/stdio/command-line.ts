@@ -1,5 +1,5 @@
 /**
- * Forevector: a stdio MCP server's arguments and variables as a person types them, and its
+ * A stdio MCP server's arguments and variables as a person types them, and its
  * command line as the approval shows it. No shell reads it: quotes only keep a word with spaces
  * together, and nothing is expanded.
  */

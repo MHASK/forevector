@@ -1,16 +1,12 @@
 import { uniq } from 'es-toolkit/array'
 import { watch } from 'vue'
 
-import type { CanvasKit, SkPicture } from '@open-pencil/canvaskit'
-import {
-  recordJSXPreview,
-  stageJSXPreview,
-  type StagedJSXPreview
-} from '@open-pencil/core/design-jsx'
-import { computeContentBounds } from '@open-pencil/core/io/formats/raster'
-import type { JSXPreviewNode } from '@open-pencil/design-jsx'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+import type { CanvasKit, SkPicture } from '@onnich/canvaskit'
+import { recordJSXPreview, stageJSXPreview, type StagedJSXPreview } from '@onnich/core/design-jsx'
+import { computeContentBounds } from '@onnich/core/io/formats/raster'
+import type { JSXPreviewNode } from '@onnich/design-jsx'
+import type { SceneGraph } from '@onnich/scene-graph'
+import type { Rect, Vector } from '@onnich/scene-graph/primitives'
 
 import {
   getActiveEditorStoreOrNull,

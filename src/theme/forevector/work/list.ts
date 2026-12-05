@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: Home's list, Aura's `CloudHome` (aura-shell `components/ui/cloud-home.tsx`) drawn
+ * Home's list, Aura's `CloudHome` (aura-shell `components/ui/cloud-home.tsx`) drawn
  * value for value from its rules in `components/ui/cloud-patterns.css`: the 40px toolbar with the
  * search, the teammates' faces, the filters and Create; the rows 44 tall over hairlines; and the
  * empty state. Aura's breakpoints are the window's (1280 and 1100); Home's list sits beside the
@@ -73,7 +73,7 @@ export default {
     glyph: 'size-4 shrink-0',
     // `.ui-cloud-home-row-title` (:1710-1718).
     rowTitle: 'min-w-0 flex-1 truncate text-sm font-[450]',
-    // Forevector: Rename edits the name in place, in the name's own type, the field marked by the
+    // Rename edits the name in place, in the name's own type, the field marked by the
     // focus ring's 1px line, as a focused row is.
     rowTitleInput:
       '-mx-1 h-7 min-w-0 flex-1 rounded-sm border-0 bg-transparent px-1 text-sm font-[450] text-surface outline-1 -outline-offset-1 outline-ring',

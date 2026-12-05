@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { hasInstanceOverride } from '@open-pencil/scene-graph/instances'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { hasInstanceOverride } from '@onnich/scene-graph/instances'
+import { expectDefined, getNodeOrThrow } from '@onnich/test-support/assert'
 
 import { parseDocument } from '../helpers/document'
 import { copyOf } from '../helpers/instances'

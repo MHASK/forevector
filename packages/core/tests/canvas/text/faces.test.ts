@@ -3,11 +3,11 @@ import { join } from 'node:path'
 
 import { fakeGoogleFonts, withGoogleFonts } from '#core-tests/helpers/google-fonts'
 
-import type { CanvasKit, TypefaceFontProvider } from '@open-pencil/canvaskit'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import type { CanvasKit, TypefaceFontProvider } from '@onnich/canvaskit'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import { createDefaultNode } from '@onnich/scene-graph/node-defaults'
+import { expectDefined } from '@onnich/test-support/assert'
+import { FIXTURES } from '@onnich/test-support/paths'
 
 import { buildParagraph } from '#core/canvas/text'
 import { getCanvasKit } from '#core/canvaskit'

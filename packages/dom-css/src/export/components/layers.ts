@@ -5,8 +5,8 @@ import type { StateElement, StateNode, StateStyles } from '#dom-css/behaviours/s
 import type { DesignDocument, DesignElement, DesignNode } from '#dom-css/types'
 import { zip } from 'es-toolkit/array'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { appendAll } from '@open-pencil/std/arrays'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { appendAll } from '@onnich/std/arrays'
 
 import { extractImageAssets, type ExportHTMLFile } from '../bundle'
 import { serializedElements, serializeHTML } from '../html'

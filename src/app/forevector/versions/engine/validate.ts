@@ -1,12 +1,12 @@
 /**
- * Forevector: the structural check a merge must pass (diff.md § Merge). It reports parent cycles,
+ * The structural check a merge must pass (diff.md § Merge). It reports parent cycles,
  * layers outside the tree, instances whose main component is gone, bindings to variables and
  * uses of styles the document no longer holds, and children listed twice. A merge refuses when
  * it would add a problem that was not there before; problems the document already had stay
  * its own.
  */
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { referencedStyleIds, sharedStyleLayers } from '@open-pencil/scene-graph/shared-styles'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { referencedStyleIds, sharedStyleLayers } from '@onnich/scene-graph/shared-styles'
 
 import type { GraphProblem } from './types'
 

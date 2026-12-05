@@ -9,7 +9,7 @@ import windowTheme from '@/theme/forevector/versions/review/window'
 import ReviewPage from './ReviewPage.vue'
 
 /**
- * Forevector: the Review page over the whole window, as Settings lies over it
+ * The Review page over the whole window, as Settings lies over it
  * (`SettingsWindow.vue`) and as Aura's pull request view fills its `FullscreenOverlay`. It opens on
  * a branch from the file header's branch menu, a task's detail and a Board card (`openReview`),
  * and Escape takes the window back to the file. One page per branch: opening another starts over.

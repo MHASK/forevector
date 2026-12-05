@@ -16,7 +16,7 @@ async function roomPassErrors<T>(options: { next: () => Promise<T> }): Promise<T
 }
 
 /**
- * Forevector: passes to the peer-to-peer rooms of a project's files, for the signed-in person. No
+ * Passes to the peer-to-peer rooms of a project's files, for the signed-in person. No
  * access token reaches it: it is not among the routes `#cloud/server/api/tokens` lets one through.
  */
 export function createRoomPassProcedures(collaboration: CollaborationTicketService) {

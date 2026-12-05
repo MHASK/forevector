@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { portalPublic } from '@/components/cloud-portal/ui'
 import { CLOUD_DOCS_URL } from '@/constants'

@@ -2,7 +2,7 @@
 import { MenubarRoot } from 'reka-ui'
 import { computed, ref } from 'vue'
 
-import { useOverlayOpen } from '@open-pencil/vue/lifecycle/overlays'
+import { useOverlayOpen } from '@onnich/vue/lifecycle/overlays'
 
 // Reka's menubar root, counted as an open overlay while one of its menus is open. Its value is
 // the open menu, empty when none is; a value the parent passes decides, as on Reka's root.

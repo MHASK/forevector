@@ -1,5 +1,5 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { Canvas } from '@onnich/canvaskit'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import { drawGuides } from '#core/canvas/guides/draw'
 import { drawIssueHighlight, drawIssueMarkers } from '#core/canvas/issues/draw'
@@ -187,7 +187,7 @@ export function drawOverlayPass(
   r.profiler.beginPhase('render:selection')
   drawSelectionOrEditHandles(r, canvas, graph, selectedIds, overlays)
   if (measuring) drawMeasurements(r, canvas, graph, selectedIds, overlays.hoveredNodeId)
-  // Forevector: the hovered layer's name chip, over the selection's outline.
+  // The hovered layer's name chip, over the selection's outline.
   drawHoverNameChip(r, canvas, graph, hoveredNodeId, selectedIds, overlays)
   r.profiler.endPhase('render:selection')
 

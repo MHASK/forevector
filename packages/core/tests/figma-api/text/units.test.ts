@@ -1,10 +1,10 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { lineHeightPixels, percentLength, pixelLength } from '@open-pencil/scene-graph/text'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { registerTestFont } from '@open-pencil/test-support/fonts/bundled'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { SceneGraph } from '@onnich/scene-graph'
+import { lineHeightPixels, percentLength, pixelLength } from '@onnich/scene-graph/text'
+import { expectDefined } from '@onnich/test-support/assert'
+import { registerTestFont } from '@onnich/test-support/fonts/bundled'
 
 beforeAll(() => registerTestFont())
 
@@ -74,7 +74,7 @@ describe('text units in the plugin API', () => {
   })
 
   // Plugin typings allow only the object; untyped eval scripts may still pass a number.
-  test('a bare number still sets pixels and null automatic, as earlier OpenPencil scripts wrote them', () => {
+  test('a bare number still sets pixels and null automatic, as earlier Onnich scripts wrote them', () => {
     const { node, raw } = text()
     Reflect.set(node, 'lineHeight', 18)
     Reflect.set(node, 'letterSpacing', 1)

@@ -1,12 +1,12 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { fontManager } from '@open-pencil/core/text'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { expectDefined, expectFills } from '@open-pencil/test-support/assert'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { fontManager } from '@onnich/core/text'
+import { SceneGraph } from '@onnich/scene-graph'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { expectDefined, expectFills } from '@onnich/test-support/assert'
 
-// Results recorded from the same scripts run in live Figma (2026-10-11). OpenPencil reports
+// Results recorded from the same scripts run in live Figma (2026-10-11). Onnich reports
 // lengths in pixels, as its node getters do, and paints in the shape `fills` returns.
 function styledText(characters = 'Hello world\nSecond') {
   const api = new FigmaAPI(new SceneGraph())

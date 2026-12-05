@@ -3,9 +3,9 @@ import { useHead } from '@unhead/vue'
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
-import { cloudCommunityPagePath, type CommunityDocument } from '@open-pencil/cloud/contract'
-import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { cloudCommunityPagePath, type CommunityDocument } from '@onnich/cloud/contract'
+import { useViewportKind } from '@onnich/vue/editor/viewport-kind'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useCommunityDocuments } from '@/app/cloud-portal/community'
 import { usePortal } from '@/app/cloud-portal/context'

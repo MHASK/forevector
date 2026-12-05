@@ -1,5 +1,5 @@
 /**
- * Forevector: who the Review page names. You are "You"; an agent goes by its profile's name; a
+ * Who the Review page names. You are "You"; an agent goes by its profile's name; a
  * teammate by their name as the project's members list them (as the Tasks tab names people,
  * `work/tasks/view/people.ts`), else by their id.
  */

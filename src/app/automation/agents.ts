@@ -1,12 +1,14 @@
 import * as v from 'valibot'
 
-import { colorToHex } from '@open-pencil/scene-graph/color'
-import { createDeferred } from '@open-pencil/std/async'
-import { isRecord } from '@open-pencil/std/records'
+import { AGENT_SESSION_HEARTBEAT_MS, AGENT_SESSION_SILENT_MS } from '@onnich/collab/automation'
+import { colorToHex } from '@onnich/scene-graph/color'
+import { createDeferred } from '@onnich/std/async'
+import { isRecord } from '@onnich/std/records'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import { agentNamesIn, outsideAgentName } from '@/app/forevector/automation/agent-names'
 import { agentDisplayName } from '@/app/forevector/teammates/label'
+import { roomAgentBack, roomAgentLeft } from '@/app/forevector/teammates/room-agent/share'
 import { createAgentView, type AgentView } from '@/app/presence/agent-view'
 import {
   addAgent,
@@ -23,11 +25,21 @@ export const MCP_AGENT_IDLE_MS = 20_000
 /** A session that never says goodbye, such as one whose client crashed, is dropped after this. */
 export const MCP_AGENT_GONE_MS = 10 * 60_000
 /**
- * Forevector: how long a session's agents stay after the connection its calls came over closed,
+ * How long a session's agents stay after the connection its calls came over closed,
  * as when another window takes the MCP server and this one takes it back: their presence, frames
  * and shared-session place wait for the session to call again (`sessionDisconnected`).
  */
 export const SESSION_GRACE_MS = 30_000
+/**
+ * How long a session that says it is alive (`sessionAlive`) may go quiet before its program
+ * counts as gone, as a crashed or killed client's does; its agents then leave (`lose`).
+ */
+export const SESSION_SILENT_MS = AGENT_SESSION_SILENT_MS
+/**
+ * How late a timer may fire before it counts as the app having been busy, rather than the session
+ * quiet.
+ */
+const LATE_TIMER_MS = 1_000
 const MAX_SESSION_ID = 128
 /** Argument and result fields that name the layers a tool works on. */
 const NODE_ID_FIELDS = ['id', 'ids', 'node_id', 'node_ids', 'parent_id', 'root_id', 'target_id']
@@ -67,7 +79,7 @@ interface SessionAgent {
   /** The ACP session of the subagent this agent shows, or undefined for the session's own agent. */
   subagent: string | undefined
   handle: AgentHandle
-  /** Forevector: the page it chose, what it selected, and its own pan and zoom; never the person's. */
+  /** The page it chose, what it selected, and its own pan and zoom; never the person's. */
   view: AgentView
   kind: AgentSession['kind']
   /**
@@ -75,14 +87,19 @@ interface SessionAgent {
    * ends, so a call from an earlier reply, or from an agent this one replaced, is ignored.
    */
   replies: number
-  /** Forevector: an outside agent changed the document since its last commit (`commitStretch`). */
+  /** An outside agent changed the document since its last commit (`commitStretch`). */
   edited?: boolean
-  /** Forevector: the program the session runs, "claude-code", to know it again (`adoptAgent`). */
+  /** The program the session runs, "claude-code", to know it again (`adoptAgent`). */
   client: string | undefined
-  /** Forevector: set while its connection is gone, until it calls again or the grace runs out. */
+  /** Set while its connection is gone, until it calls again or the grace runs out. */
   graceTimer?: ReturnType<typeof setTimeout>
   idleTimer?: ReturnType<typeof setTimeout>
   goneTimer?: ReturnType<typeof setTimeout>
+  /**
+   * Set once its program went quiet (`lose`): it is out of the room, and waits under its name for
+   * the program to come back (`adoptAgent`) until the timer runs out.
+   */
+  lost?: { name: string; program: string | undefined; timer: ReturnType<typeof setTimeout> }
 }
 
 /**
@@ -90,6 +107,9 @@ interface SessionAgent {
  * subagents in every document they work in; tool calls name their document.
  */
 const sessionAgents = new Set<SessionAgent>()
+
+/** When each session that beats (`sessionAlive`) counts as gone, unless it beats again. */
+const heartbeats = new Map<string, ReturnType<typeof setTimeout>>()
 
 /** For each app chat, the subagent's ACP session that made each tool call its agent reported. */
 const subagentCalls = new Map<string, Map<string, string>>()
@@ -111,16 +131,17 @@ function findAgent(store: EditorStore, session: AgentSession): SessionAgent | un
 }
 
 /**
- * Forevector: an outside agent waiting out its grace in `store` that a new session of the same
- * program takes over, as when its client's bridge restarted: the new session keeps the agent's
- * name, presence, frames and shared-session place. Every agent here is this app's person's, so
- * the program names it, with its owner, "Claude Code · Mo".
+ * An outside agent waiting out its grace in `store`, or gone with its program (`lose`), that a
+ * new session of the same program takes over, as when its client's bridge restarted or the client
+ * came back after a crash: the new session keeps the agent's name, and its frames and presence
+ * while it still has them, and so its place in the room's shared session. Every agent here is
+ * this app's person's, so the program names it, with its owner, "Claude Code · Mo".
  */
 function adoptAgent(store: EditorStore, session: AgentSession): SessionAgent | undefined {
   if (session.kind !== 'mcp' || session.subagent) return undefined
   for (const agent of sessionAgents) {
     if (agent.store !== store || agent.kind !== 'mcp' || agent.subagent) continue
-    if (!agent.graceTimer || agent.client !== session.client) continue
+    if (!(agent.graceTimer || agent.lost) || agent.client !== session.client) continue
     clearTimeout(agent.graceTimer)
     agent.graceTimer = undefined
     agent.session = session.session
@@ -129,20 +150,35 @@ function adoptAgent(store: EditorStore, session: AgentSession): SessionAgent | u
   return undefined
 }
 
+/** A lost agent's program called again: it is back in the room under its name, where it was. */
+function revive(agent: SessionAgent): void {
+  const { lost, store } = agent
+  if (!lost) return
+  clearTimeout(lost.timer)
+  agent.lost = undefined
+  const handle = addAgent(store, agent.kind, agent.client || undefined)
+  renameAgent(store, handle.id, lost.name)
+  if (lost.program) handle.update({ agent: lost.program })
+  roomAgentBack(store, agent.handle.id, handle.id)
+  agent.handle = handle
+  agent.view = createAgentView(store, agent.view.pageId, (presence) => handle.update(presence))
+}
+
 function sessionAgent(store: EditorStore, session: AgentSession): SessionAgent {
   let agent = findAgent(store, session) ?? adoptAgent(store, session)
-  // Forevector: calling again ends its grace (`sessionDisconnected`).
+  if (agent) revive(agent)
+  // Calling again ends its grace (`sessionDisconnected`).
   clearTimeout(agent?.graceTimer)
   if (agent) agent.graceTimer = undefined
   if (!agent) {
     const handle = addAgent(store, session.kind, session.client || undefined)
-    // Forevector: an agent from outside the app goes by its program's name, as "Claude Code".
+    // An agent from outside the app goes by its program's name, as "Claude Code".
     const outside =
       session.kind === 'mcp'
         ? outsideAgentName(session.client, agentNamesIn(store, handle.id))
         : null
     if (outside) renameAgent(store, handle.id, outside)
-    // Forevector: and says which program it is, which the room shows with its owner's name.
+    // And says which program it is, which the room shows with its owner's name.
     if (outside) handle.update({ agent: outside.replace(/ \d+$/, '') })
     agent = {
       session: session.session,
@@ -161,13 +197,14 @@ function sessionAgent(store: EditorStore, session: AgentSession): SessionAgent {
   return agent
 }
 
-/** Forevector: the session's agent in `store`, once it worked there (`forevector/teammates/`). */
+/** The session's agent in `store`, once it worked there (`forevector/teammates/`). */
 export function agentHandleOf(store: EditorStore, session: AgentSession): AgentHandle | null {
-  return findAgent(store, session)?.handle ?? null
+  const agent = findAgent(store, session)
+  return agent && !agent.lost ? agent.handle : null
 }
 
 /**
- * Forevector: the session's agent in `store`, shown there from now on as at work on `pageId`, as
+ * The session's agent in `store`, shown there from now on as at work on `pageId`, as
  * a tool call shows it; for the teammate commands, which answer for it (`forevector/teammates/`).
  */
 export function ensureSessionAgent(
@@ -180,11 +217,12 @@ export function ensureSessionAgent(
 }
 
 /**
- * Forevector: the view of the session's agent in `store`, which its calls' page switches,
+ * The view of the session's agent in `store`, which its calls' page switches,
  * selections and scrolling move instead of the person's; null before its first call there.
  */
 export function agentViewOf(store: EditorStore, session: AgentSession): AgentView | null {
-  return findAgent(store, session)?.view ?? null
+  const agent = findAgent(store, session)
+  return agent && !agent.lost ? agent.view : null
 }
 
 /** The page the session's agent switched to in `store`, while that page is still there. */
@@ -205,7 +243,7 @@ export function moveAgentTo(store: EditorStore, session: AgentSession, pageId: s
 }
 
 /**
- * Forevector: an outside agent's stretch of edits ended, as it rests or leaves: one git commit
+ * An outside agent's stretch of edits ended, as it rests or leaves: one git commit
  * with it as co-author (`forevector/teammates/run-commit.ts`). The app's own chats commit when
  * their reply ends (`src/app/ai/reply/run.ts`).
  */
@@ -221,13 +259,45 @@ function commitStretch(agent: SessionAgent): void {
   )
 }
 
-function remove(agent: SessionAgent): void {
+/**
+ * The agent leaves the room: its presence and the frames it held go, and a shared-session prompt
+ * it was working on waits again for the session's next agent (`roomAgentLeft`), or for it, when
+ * it is `returning` with its program.
+ */
+function leaveRoom(agent: SessionAgent, returning = false): void {
   commitStretch(agent)
   clearTimeout(agent.graceTimer)
+  agent.graceTimer = undefined
   clearTimeout(agent.idleTimer)
   clearTimeout(agent.goneTimer)
+  roomAgentLeft(agent.store, agent.handle.id, returning)
   agent.handle.remove()
+}
+
+function remove(agent: SessionAgent): void {
+  clearTimeout(agent.lost?.timer)
+  // A lost agent left the room already; its place in the shared session goes now.
+  if (agent.lost) roomAgentLeft(agent.store, agent.handle.id)
+  else leaveRoom(agent)
   sessionAgents.delete(agent)
+}
+
+/**
+ * The agent's program went quiet without a goodbye, as a crashed client does: the agent leaves
+ * the room at once, and an outside client's waits under its name for its program to come back
+ * (`adoptAgent`) for as long as a quiet session's agent would have stayed.
+ */
+function lose(agent: SessionAgent): void {
+  if (agent.lost) return
+  if (agent.kind !== 'mcp' || agent.subagent) {
+    remove(agent)
+    return
+  }
+  const { store, handle } = agent
+  const program = presenceOf(store).agents.value.find((entry) => entry.id === handle.id)?.agent
+  const name = handle.name
+  leaveRoom(agent, true)
+  agent.lost = { name, program, timer: setTimeout(() => remove(agent), MCP_AGENT_GONE_MS) }
 }
 
 function rest(agent: SessionAgent): void {
@@ -301,9 +371,9 @@ export function agentFinished(
 ): void {
   const agent = findAgent(store, session)
   // A call that was running when its chat's reply ended lands without bringing the agent back
-  // or moving it away from what a later reply works on, and one whose subagent finished has no
-  // agent left to show it.
-  if (!agent || work.reply !== agent.replies) return
+  // or moving it away from what a later reply works on, and one whose subagent finished, or
+  // whose program went quiet meanwhile, has no agent left to show it.
+  if (!agent || agent.lost || work.reply !== agent.replies) return
   if (work.edited) agent.edited = true
   const placement = agentPlacement(store, work.nodeIds, work.pageId)
   agent.handle.update({
@@ -392,7 +462,7 @@ export function subagentAgent(store: EditorStore, subagent: string): SubagentAge
 
 /**
  * `session` with the subagent that made its call, when its chat's ACP updates already named it.
- * A call that reaches OpenPencil before its update stays with the session's own agent: a tool
+ * A call that reaches Onnich before its update stays with the session's own agent: a tool
  * call never waits for the update.
  */
 export function withSubagent(session: AgentSession): AgentSession {
@@ -424,18 +494,21 @@ export function agentSessionOpened(args: unknown): void {
 }
 
 /**
- * Forevector: the last connection a session's calls came over closed, as when another window
+ * The last connection a session's calls came over closed, as when another window
  * took the MCP server: its agents stay for `SESSION_GRACE_MS`, presence, frames and all, and
  * leave only if it has not called again by then. Another window registering never ends a session.
  */
 export function sessionDisconnected(sessionId: string): void {
+  // Its beats cannot reach this window now; the grace decides instead.
+  clearTimeout(heartbeats.get(sessionId))
+  heartbeats.delete(sessionId)
   for (const agent of sessionAgents) {
-    if (agent.session !== sessionId || agent.graceTimer) continue
+    if (agent.session !== sessionId || agent.graceTimer || agent.lost) continue
     agent.graceTimer = setTimeout(() => remove(agent), SESSION_GRACE_MS)
   }
 }
 
-/** Forevector: the session called again: its agents waiting out their grace stay. */
+/** The session called again: its agents waiting out their grace stay. */
 export function sessionReconnected(sessionId: string): void {
   for (const agent of sessionAgents) {
     if (agent.session !== sessionId || !agent.graceTimer) continue
@@ -446,6 +519,34 @@ export function sessionReconnected(sessionId: string): void {
 
 /** A session ended, as its client or the server says: its agents leave every document now. */
 export function endAgentSession(sessionId: string): void {
+  clearTimeout(heartbeats.get(sessionId))
+  heartbeats.delete(sessionId)
   // Removing entries while iterating a Set is safe: visited ones stay visited.
   for (const agent of sessionAgents) if (agent.session === sessionId) remove(agent)
+}
+
+/**
+ * The session's program says it is alive, as an MCP client's bridge does every
+ * `AGENT_SESSION_HEARTBEAT_MS` (`packages/mcp/src/stdio/heartbeat.ts`): should it go quiet for
+ * `SESSION_SILENT_MS`, its agents leave every document (`lose`). A session that never says it
+ * leaves as before, when it ends or after `MCP_AGENT_GONE_MS`.
+ */
+export function sessionAlive(sessionId: string): void {
+  clearTimeout(heartbeats.get(sessionId))
+  heartbeats.set(sessionId, quietAfter(sessionId, SESSION_SILENT_MS))
+}
+
+function quietAfter(sessionId: string, ms: number): ReturnType<typeof setTimeout> {
+  const due = Date.now() + ms
+  return setTimeout(() => {
+    // Firing late, the timer ran once the app was free again, with the session's beats maybe
+    // still waiting behind it: they get one more beat's time to land.
+    if (Date.now() - due > LATE_TIMER_MS) {
+      heartbeats.set(sessionId, quietAfter(sessionId, AGENT_SESSION_HEARTBEAT_MS))
+      return
+    }
+    heartbeats.delete(sessionId)
+    // Losing entries while iterating a Set is safe: visited ones stay visited.
+    for (const agent of sessionAgents) if (agent.session === sessionId) lose(agent)
+  }, ms)
 }

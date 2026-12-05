@@ -3,7 +3,7 @@ import { useEventListener } from '@vueuse/core'
 import { HoverCardRoot } from 'reka-ui'
 import { computed, ref } from 'vue'
 
-import { useOverlayOpen, type OverlayKind } from '@open-pencil/vue/lifecycle/overlays'
+import { useOverlayOpen, type OverlayKind } from '@onnich/vue/lifecycle/overlays'
 
 // Reka's hover card root, as `AppPopoverRoot` wraps the popover's. Like Reka's root, an `open` the
 // parent passes decides, and without one the card keeps its own, from `defaultOpen`; its other

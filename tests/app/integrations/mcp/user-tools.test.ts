@@ -1,5 +1,9 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
+import type { Tool } from 'ai'
+
+import { expectDefined } from '@onnich/test-support/assert'
+
 import { mcpStdioSettings } from '@/app/integrations/mcp/stdio/store'
 import type { MCPStdioServer } from '@/app/integrations/mcp/stdio/types'
 import {
@@ -85,10 +89,12 @@ describe('stdio servers for direct models', () => {
     expect(Object.keys(tools)).toEqual(['mcp_Echo_box_echo'])
     expect(fake.started).toEqual([{ kind: 'mcpStdio', server: 'mcps-echo' }])
     // A ToolSet's tools take any input, which its type cannot say.
-    const echo = tools.mcp_Echo_box_echo as unknown as {
-      execute: (input: unknown, options: unknown) => Promise<unknown>
-    }
-    const result = await echo.execute({ text: 'hi' }, { toolCallId: 'call-1', messages: [] })
+    const echo = tools.mcp_Echo_box_echo as Tool<{ text: string }, unknown>
+    const execute = expectDefined(echo.execute)
+    const result = await execute(
+      { text: 'hi' },
+      { toolCallId: 'call-1', messages: [], context: undefined }
+    )
     expect(result).toEqual({ result: 'echo: hi' })
   })
 })

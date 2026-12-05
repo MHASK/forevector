@@ -2,7 +2,7 @@
 import { ScrollAreaRoot, ScrollAreaScrollbar, ScrollAreaThumb, ScrollAreaViewport } from 'reka-ui'
 import { computed, ref } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { RoomChatSession } from '@/app/forevector/teammates/room-agent/chat'
 import { roomChatId } from '@/app/forevector/teammates/room-agent/chat'
@@ -55,7 +55,7 @@ const { arrivedState } = useScrollFollowing(
 </script>
 
 <template>
-  <!-- Forevector: a room's shared agent session in the chat's place, in the chat's own look:
+  <!-- A room's shared agent session in the chat's place, in the chat's own look:
        prompts as requests, the agent's answers as replies, and the chat's composer to prompt it.
        Who wrote to whom and where a prompt stands sit over each, in the transcript's muted 2xs. -->
   <div

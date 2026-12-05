@@ -4,9 +4,9 @@ import { switchSet } from '#dom-css-tests/behaviours/fixtures/controls'
 import { layerComponents, layerMarkup } from '#dom-css/export'
 import { compileTailwindCSS } from '#dom-css/import/tailwind'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { withIcon } from '@open-pencil/scene-graph/icons'
-import { fileText } from '@open-pencil/test-support/dom-css'
+import { SceneGraph } from '@onnich/scene-graph'
+import { withIcon } from '@onnich/scene-graph/icons'
+import { fileText } from '@onnich/test-support/dom-css'
 
 function card(graph: SceneGraph, name: string) {
   const frame = graph.createNode('FRAME', graph.getPages()[0].id, {

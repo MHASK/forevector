@@ -126,11 +126,11 @@ export {
   signCollaborationTicket,
   type CollaborationTicketClaims,
   type CollaborationTicketService,
-  // Forevector: room passes, which peers of a peer-to-peer room check each other's writes by.
+  // Room passes, which peers of a peer-to-peer room check each other's writes by.
   roomPassKey,
   signRoomPass
 } from './collaboration'
-// Forevector: the server's copy of each project's work space.
+// The server's copy of each project's work space.
 export {
   claimInSpace,
   createWorkService,

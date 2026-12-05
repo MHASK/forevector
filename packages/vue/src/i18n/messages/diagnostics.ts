@@ -59,7 +59,7 @@ export const diagnosticsMessageDefaults = {
   retentionRange: params('Enter a whole number from {min} to {max}.'),
   retentionDescription: 'Keep up to this many recent events locally.',
   description:
-    'Store technical events locally to help troubleshoot Tomadora. Prompts, design content, credentials, and API keys are excluded.',
+    'Store technical events locally to help troubleshoot Onnich. Prompts, design content, credentials, and API keys are excluded.',
   localDiagnostics: 'Local diagnostics',
   localDiagnosticsDescription: 'Keep recent technical events on this device.',
   usageHistory: 'Usage history',
@@ -72,9 +72,9 @@ export const diagnosticsMessageDefaults = {
   cleared: 'Diagnostics cleared.',
   copyFailed: 'Could not copy diagnostics to the clipboard.',
   saveFailed: 'Could not save diagnostics.',
-  sharingTitle: 'Sharing with Tomadora',
+  sharingTitle: 'Sharing with Onnich',
   sharingDescription:
-    'What this app sends to the Tomadora team. Your designs, file names, prompts, and keys are never sent.',
+    'What this app sends to the Onnich team. Your designs, file names, prompts, and keys are never sent.',
   sharingPing: 'Daily anonymous ping',
   sharingPingDescription:
     'Once a day: the app version, operating system, and whether it runs on desktop or the web. No ID.',
@@ -82,19 +82,19 @@ export const diagnosticsMessageDefaults = {
   sharingUsageStatsDescription:
     'Which features and file formats are used, under a random ID that names no person. Off unless you agree.',
   sharingDetails: 'What is sent',
-  sharingUnofficialBuild: 'Tomadora sends nothing: no pings and no usage stats.',
+  sharingUnofficialBuild: 'Onnich sends nothing: no pings and no usage stats.',
   sharingDisabledByEnvironment:
     'Turned off by TOMADORA_TELEMETRY or DO_NOT_TRACK in your environment.',
-  sharingQuestionTitle: 'Help improve Tomadora?',
+  sharingQuestionTitle: 'Help improve Onnich?',
   sharingQuestionDescription:
-    'Share anonymous usage stats: app launches, file formats, and features used. Never your designs, file names, or prompts. They show us what to build next and that Tomadora is used, which keeps it funded.',
+    'Share anonymous usage stats: app launches, file formats, and features used. Never your designs, file names, or prompts. They show us what to build next and that Onnich is used, which keeps it funded.',
   sharingQuestionDecline: 'No thanks',
   sharingQuestionAccept: 'Share stats',
   sharingQuestionAccepted: 'Thank you. You can change this in Privacy settings.',
   sharingQuestionDeclined: 'Usage stats stay off. You can change this in Privacy settings.',
-  supportTitle: 'Support Tomadora',
+  supportTitle: 'Support Onnich',
   supportDescription:
-    'Enjoying Tomadora? It’s free and open source, and a donation helps speed up its development and covers the servers and services it runs on.',
+    'Enjoying Onnich? It’s free and open source, and a donation helps speed up its development and covers the servers and services it runs on.',
   supportNotNow: 'Not now',
   supportDonate: 'Donate',
   /** Puts off a message from Forevector, such as an offer or a donation ask, until later. */
@@ -105,9 +105,9 @@ export const diagnosticsMessageDefaults = {
   reportErrorTitle: 'Report this error',
   reportProblemTitle: 'Report a problem',
   reportErrorDescription:
-    'Send this error to the Tomadora team so it can be fixed. Nothing is sent until you choose Send report.',
+    'Send this error to the Onnich team so it can be fixed. Nothing is sent until you choose Send report.',
   reportProblemDescription:
-    'Tell the Tomadora team what went wrong. Nothing is sent until you choose Send report.',
+    'Tell the Onnich team what went wrong. Nothing is sent until you choose Send report.',
   reportNoteError: 'What were you doing? (optional)',
   reportNoteProblem: 'What happened?',
   reportNotePlaceholder: 'What you did, what happened, and what you expected instead.',
@@ -119,14 +119,14 @@ export const diagnosticsMessageDefaults = {
     'The last 50 events from Diagnostics, such as errors and timings. Never chat messages or tool output.',
   reportDocument: 'Attach this document',
   reportDocumentDescription:
-    'Uploads the whole design as a .fig file. Only the Tomadora team can open it, and it is deleted after 90 days.',
+    'Uploads the whole design as a .fig file. Only the Onnich team can open it, and it is deleted after 90 days.',
   reportPreview: 'What will be sent',
   reportSend: 'Send report',
   reportSent: 'Report sent. Thank you.',
   reportFailed: 'Could not send the report. Check your connection and try again.',
   reportFilesFailed: 'The report was sent, but the document could not be uploaded.',
   reportDocumentFailed: 'The document could not be attached. You can send the report without it.',
-  reportPanic: 'Tomadora hit an internal error the last time it ran.',
-  reportCrashed: 'Tomadora closed unexpectedly after an error.',
-  reportUnexpectedError: 'Something went wrong in Tomadora.'
+  reportPanic: 'Onnich hit an internal error the last time it ran.',
+  reportCrashed: 'Onnich closed unexpectedly after an error.',
+  reportUnexpectedError: 'Something went wrong in Onnich.'
 } as const

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, toRef, useTemplateRef, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   useCloudAccountForm,

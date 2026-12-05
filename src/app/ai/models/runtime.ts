@@ -1,8 +1,8 @@
 import type { LanguageModel } from 'ai'
 import { ref } from 'vue'
 
-import { acpAgentFor, providerKind } from '@open-pencil/core/constants'
-import type { ACPAgentDef, ReasoningEffort } from '@open-pencil/core/constants'
+import { acpAgentFor, providerKind } from '@onnich/core/constants'
+import type { ACPAgentDef, ReasoningEffort } from '@onnich/core/constants'
 
 import {
   createLanguageModel,
@@ -12,8 +12,8 @@ import {
 import { resolveProviderModel } from '@/app/ai/models/reasoning/floors'
 import { modelConnection, resolveAIModelRole } from '@/app/ai/models/store'
 import type { AIModelConnection, AIModelRole, ResolvedAIModelRole } from '@/app/ai/models/types'
-import { cloudModelConfig } from '@/app/ai/providers/openpencil/model'
-import { OPENPENCIL_AI_PROVIDER } from '@/app/ai/providers/openpencil/provider'
+import { cloudModelConfig } from '@/app/ai/providers/onnich/model'
+import { ONNICH_AI_PROVIDER } from '@/app/ai/providers/onnich/provider'
 import type { ModelCredentialStore } from '@/app/ai/providers/types'
 import { cloudAIClient } from '@/app/cloud/integration'
 import { appCredentialServices } from '@/app/settings/credentials/app'
@@ -100,11 +100,11 @@ export class CloudAIUnavailableError extends Error {
   override readonly name = 'CloudAIUnavailableError'
 
   constructor() {
-    super('Tomadora Cloud AI is unavailable')
+    super('Onnich Cloud AI is unavailable')
   }
 }
 
-async function openPencilLanguageModel(resolved: ResolvedAIModelRole): Promise<LanguageModel> {
+async function onnichLanguageModel(resolved: ResolvedAIModelRole): Promise<LanguageModel> {
   const workspaceId = resolved.connection.cloudWorkspaceId ?? ''
   const client = cloudAIClient(workspaceId)
   if (!client) throw new CloudAIUnavailableError()
@@ -131,8 +131,8 @@ export async function createAIModelRuntime(role: AIModelRole): Promise<AIModelRu
     return { kind, role: resolved, agent, model: profileModelID(resolved.profile) }
   }
 
-  if (resolved.connection.providerID === OPENPENCIL_AI_PROVIDER) {
-    return { kind: 'direct', role: resolved, model: await openPencilLanguageModel(resolved) }
+  if (resolved.connection.providerID === ONNICH_AI_PROVIDER) {
+    return { kind: 'direct', role: resolved, model: await onnichLanguageModel(resolved) }
   }
 
   const apiKey = await resolveModelConnectionAPIKey(resolved.connection.id)

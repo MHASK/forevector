@@ -11,7 +11,7 @@ import IconMinus from '~icons/lucide/minus'
 import IconPilcrow from '~icons/lucide/pilcrow'
 import IconTextQuote from '~icons/lucide/text-quote'
 
-import type { SpecInsertKind } from '@open-pencil/vue/canvas/text-edit'
+import type { SpecInsertKind } from '@onnich/vue/canvas/text-edit'
 
 /** The glyph each kind of spec block shows beside its name, in the Block field and the `/` menu. */
 export const SPEC_BLOCK_ICONS: Record<SpecInsertKind, Component> = {

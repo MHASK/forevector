@@ -3,7 +3,7 @@ import { createColumnHelper } from '@tanstack/vue-table'
 import { computed, h, ref } from 'vue'
 import IconPlug from '~icons/lucide/plug'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { usePortalRows, type PortalTableFeatures } from '@/app/cloud-portal/list'
 import SettingsSection from '@/components/settings/layout/SettingsSection.vue'

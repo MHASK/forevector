@@ -1,8 +1,8 @@
 import { createEventHook } from '@vueuse/core'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { errorMessage } from '@open-pencil/std/errors'
-import { nextShownFrame } from '@open-pencil/vue/shared/frame'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { errorMessage } from '@onnich/std/errors'
+import { nextShownFrame } from '@onnich/vue/shared/frame'
 
 import { applyImportedDocument } from '@/app/document/io/imported-document'
 import {
@@ -33,7 +33,7 @@ import {
 export type OpeningTab = { store: EditorStore; created: boolean; from: Tab | undefined }
 
 /**
- * The tab a document opens in: the untouched empty design in front, or a new one. Forevector: a
+ * The tab a document opens in: the untouched empty design in front, or a new one. A
  * document opened behind always gets a new tab, leaving the one in front as it is.
  */
 export function reusableTabStore({ activate = true }: TabOpenOptions = {}): OpeningTab {
@@ -105,7 +105,7 @@ const documentShown = createEventHook<EditorStore>()
 export const onTabDocumentShown = documentShown.on
 /**
  * Puts an imported graph into a tab's store and shows it where it was left, or its first page
- * fitted; `prepare` runs once the document is in, before the page is shown. Forevector: with
+ * fitted; `prepare` runs once the document is in, before the page is shown. With
  * `activate: false` the tab is behind the one in front and has no canvas, so the page is made
  * current without waiting to be drawn, and placed in view once the tab is first shown.
  */
@@ -147,13 +147,13 @@ export async function showImportedGraph(
     }
   })
   load?.signal.throwIfAborted()
-  // Forevector: the document is in; branches arm here, for a tab behind too (`showBehind`).
+  // The document is in; branches arm here, for a tab behind too (`showBehind`).
   tellDocumentIn(store)
   void documentShown.trigger(store)
 }
 
 /**
- * Forevector: makes the page current in a tab with no canvas, so tools and agents work on it at
+ * Makes the page current in a tab with no canvas, so tools and agents work on it at
  * once, and places it in view, as `showImportedGraph` does, once a canvas first shows the tab.
  * A tab closed before it is shown never gets a canvas, and its view is never placed.
  */
@@ -170,7 +170,7 @@ async function showBehind(
   })
   load?.signal.throwIfAborted()
   if (prepared) store.commitPageSwitch(prepared)
-  // Forevector: an agent edits a tab it opened behind before anyone shows it.
+  // An agent edits a tab it opened behind before anyone shows it.
   tellDocumentIn(store)
   void placeOnceShown(store, graph, remembered)
 }

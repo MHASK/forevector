@@ -12,9 +12,9 @@ const CLOUD_PLACES: ReadonlySet<HomeLocation['kind']> = new Set(['workspace', 's
 /** A Home location as the sidebar and the phone menu name it. */
 export type HomeLocationView =
   | { kind: 'recent'; id: 'recent' }
-  // Forevector: the Board, beside Home.
+  // The Board, beside Home.
   | { kind: 'board'; id: 'board' }
-  // Forevector: Home › Reviews.
+  // Home › Reviews.
   | { kind: 'reviews'; id: 'reviews' }
   | { kind: 'drafts'; id: 'drafts' }
   | { kind: 'community'; id: 'community' }
@@ -67,13 +67,13 @@ export function useHomeLocations() {
     const first = workspaces.value.at(0)
     if (defaultsToWorkspace.value && first) return { kind: 'workspace', id: first.id }
     const chosen = homeLocation.value
-    // Forevector: the Board is gone from Home (user, 2026-12-04: "Reviews"); it opens Recent.
+    // The Board is gone from Home (user, 2026-12-04: "Reviews"); it opens Recent.
     if (chosen.kind === 'board') return { kind: 'recent' }
     if (waitsForCloud.value) return chosen
     if ((chosen.kind === 'shared' || chosen.kind === 'trash') && !cloud.signedIn.value) {
       return { kind: 'recent' }
     }
-    // Forevector: Community is the server's gallery once it has one.
+    // Community is the server's gallery once it has one.
     const gallery = workspaces.value.find((entry) => entry.public)
     if (chosen.kind === 'community' && gallery) return { kind: 'workspace', id: gallery.id }
     if (chosen.kind === 'workspace' && !workspaces.value.some((entry) => entry.id === chosen.id)) {

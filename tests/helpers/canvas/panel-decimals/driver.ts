@@ -25,7 +25,7 @@ export function panelDecimalsDriver(page: () => Page) {
     select(pick: (ids: SceneIds) => string | string[]) {
       const picked = pick(scene())
       return page().evaluate(
-        (select) => window.openPencil?.getStore?.().select(select),
+        (select) => window.onnich?.getStore?.().select(select),
         Array.isArray(picked) ? picked : [picked]
       )
     },
@@ -37,7 +37,7 @@ export function panelDecimalsDriver(page: () => Page) {
     binding(pick: (ids: SceneIds) => string, field: string) {
       return page().evaluate(
         ({ id, field }) => {
-          const store = window.openPencil?.getStore?.()
+          const store = window.onnich?.getStore?.()
           const variableId = store?.graph.getNode(id)?.boundVariables[field]
           const variable = variableId ? store?.getVariable(variableId) : undefined
           return { variableId: variableId ?? null, values: variable?.valuesByMode ?? null }
@@ -50,7 +50,7 @@ export function panelDecimalsDriver(page: () => Page) {
     boundValue(pick: (ids: SceneIds) => string, field: string) {
       return page().evaluate(
         ({ id, field }) => {
-          const store = window.openPencil?.getStore?.()
+          const store = window.onnich?.getStore?.()
           const node = store?.graph.getNode(id)
           const variableId = node?.boundVariables[field]
           if (!store || !node || !variableId) return null

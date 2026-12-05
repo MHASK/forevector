@@ -2,7 +2,7 @@ import { CLOUD_DESKTOP_CLIENT_PREFIX, type CloudDiscovery } from '#cloud/contrac
 import { joinURL } from 'ufo'
 import * as v from 'valibot'
 
-import { sleep } from '@open-pencil/std/timing'
+import { sleep } from '@onnich/std/timing'
 
 import type { CloudFetch } from './discovery'
 
@@ -61,7 +61,6 @@ export async function requestCloudDeviceAuthorization(
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      // Forevector: `tomadora-desktop:`, where upstream sends `openpencil-desktop:`.
       client_id: `${CLOUD_DESKTOP_CLIENT_PREFIX}${connectionId}`,
       scope: 'openid profile'
     })

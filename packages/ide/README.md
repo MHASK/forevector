@@ -1,10 +1,10 @@
-# Tomadora for VS Code and Cursor
+# Onnich for VS Code and Cursor
 
-Opens Tomadora design files (`.fig`, `.jam`, `.deck`) in an editor tab, using the Tomadora web app you run. The file stays on your disk: the editor reads it, the app edits it inside the tab, and saving writes it back.
+Opens Onnich design files (`.fig`, `.jam`, `.deck`) in an editor tab, using the Onnich web app you run. The file stays on your disk: the editor reads it, the app edits it inside the tab, and saving writes it back.
 
 ## How it works
 
-- The editor tab is a webview that frames the Tomadora web app at the address in the `tomadora.appUrl` setting. It names its own origin as the app's embedder, and the app answers only that origin.
+- The editor tab is a webview that frames the Onnich web app at the address in the `tomadora.appUrl` setting. It names its own origin as the app's embedder, and the app answers only that origin.
 - The extension sends the file's bytes to the app. Unsaved edits in the app mark the tab as dirty.
 - Saving from the editor (⌘S with the tab focused, File › Save, Save As, or the prompt when closing) asks the app for the document and writes it.
 - Saving inside the app (⌘S while the app has focus, its menu, or autosave) runs the editor's own Save, so the tab is clean afterwards.
@@ -17,7 +17,7 @@ Opens Tomadora design files (`.fig`, `.jam`, `.deck`) in an editor tab, using th
 
 | Setting | Default | Notes |
 | --- | --- | --- |
-| `tomadora.appUrl` | empty | The Tomadora web app, such as `http://localhost:1440` for a dev server on this computer. Use plain http only for `localhost`, `127.0.0.1`, `[::1]` or `*.localhost`. Any other host needs https. Addresses with a name or password are refused. Files open only once this is set. |
+| `tomadora.appUrl` | empty | The Onnich web app, such as `http://localhost:1440` for a dev server on this computer. Use plain http only for `localhost`, `127.0.0.1`, `[::1]` or `*.localhost`. Any other host needs https. Addresses with a name or password are refused. Files open only once this is set. |
 
 The app at that address must:
 
@@ -42,14 +42,14 @@ There is no `.vsix`, and nothing is published.
 1. Start the web app: `bun run dev` at the repository root serves it at `http://localhost:1440`.
 2. Build this package (see above).
 3. Run `code --extensionDevelopmentPath="$PWD/packages/ide" --disable-extensions /path/to/a/folder/with/a.fig`. For Cursor, run `cursor --extensionDevelopmentPath=…` instead.
-4. Open a `.fig` file. The tab says the address isn't set and offers **Open Settings**. Set **Tomadora: App URL** to `http://localhost:1440`. The tab reloads the app and opens the file.
+4. Open a `.fig` file. The tab says the address isn't set and offers **Open Settings**. Set **Onnich: App URL** to `http://localhost:1440`. The tab reloads the app and opens the file.
 5. Draw a rectangle. The tab shows the dirty dot.
 6. Press ⌘S with the app focused. The dot clears, and the file on disk changes (check its modified time).
 7. Draw again, then click the tab title so the editor has focus and press ⌘S. The file is written again.
-8. Run **File › Save As…** to a new name, and check that the new file opens in Tomadora.
+8. Run **File › Save As…** to a new name, and check that the new file opens in Onnich.
 9. Draw again, then run **File › Revert File**. The drawing goes, and the saved file shows.
 10. Draw again, then quit the editor with hot exit on (the default). Reopen it: the tab comes back dirty, with the drawing.
-11. Stop the dev server and reopen the file. After about 15 seconds, the tab says Tomadora isn't answering. Start the server again: the tab connects.
+11. Stop the dev server and reopen the file. After about 15 seconds, the tab says Onnich isn't answering. Start the server again: the tab connects.
 12. Set the address to `http://example.com`. The tab says the address can't be used, since plain http is for this computer only.
 
 ### Limits

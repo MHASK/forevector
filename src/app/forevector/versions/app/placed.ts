@@ -1,5 +1,5 @@
 /**
- * Forevector: a save gave a tab's document a place of its own from now on: a draft saved to a file
+ * A save gave a tab's document a place of its own from now on: a draft saved to a file
  * with Save As, a new document saved to a Cloud workspace or a storage bucket, a file saved to
  * storage with Save to. Branches arm the auto-branch then, as for a document opened from there
  * (`document-in.ts`), so the first edit after the save branches. The saves a person or an agent

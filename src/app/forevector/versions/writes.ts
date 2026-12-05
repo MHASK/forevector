@@ -1,5 +1,5 @@
 /**
- * Forevector: the work store's branch writes (`BranchWrites`), one set of rules for the memory
+ * The work store's branch writes (`BranchWrites`), one set of rules for the memory
  * store and the synced store. Branch records live in each space's Yjs document (`space.ts`); a
  * write that moves its task's stage writes the task's status in the same change, through the
  * store's own task write, so the task's history records it as any status move.

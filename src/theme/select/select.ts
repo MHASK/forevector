@@ -1,11 +1,11 @@
-import { panelFieldBase } from '@open-pencil/theme'
+import { panelFieldBase } from '@onnich/theme'
 
 import { floatingMotion, floatingSurface } from '../overlay'
 
 /**
  * Every select list shares one row anatomy: the check sits in a fixed gutter, so labels never
  * shift between checked and unchecked rows, and group headings line up with the labels below them.
- * Forevector: the measured select. The trigger is the elevated control with the value 6 in (24
+ * The measured select. The trigger is the elevated control with the value 6 in (24
  * after a prefix icon) and a 20px chevron cell at its end. The list is the measured menu: padded 4
  * above and below, rows 24 tall padded 3.5 20 4.5 8 at 12/16, a 12px check column 4 before the
  * label holding a 10px check, groups parted by a gray-5 line inset 24 and 8 with 6 around it, and

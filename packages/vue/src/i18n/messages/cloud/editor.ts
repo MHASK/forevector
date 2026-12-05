@@ -2,7 +2,7 @@ import { count, params } from '@nanostores/i18n'
 
 /** Copy for Forevector Cloud inside the editor: connecting, sharing, syncing, and Home. */
 export const cloudMessageDefaults = {
-  productName: 'Tomadora Cloud',
+  productName: 'Onnich Cloud',
   continue: 'Continue',
   tryAgain: 'Try again',
   signIn: 'Sign in',
@@ -11,7 +11,7 @@ export const cloudMessageDefaults = {
   server: 'Server',
   share: 'Share',
   viewOnly: 'View only',
-  // Forevector: someone a file is shared with to comment on.
+  // Someone a file is shared with to comment on.
   commentOnly: 'Can comment',
   canEdit: 'Can edit',
   canView: 'Can view',
@@ -23,14 +23,14 @@ export const cloudMessageDefaults = {
     'Someone saved a newer version while you had unsent changes. Nothing is lost until you choose.',
 
   // Connect
-  connectHeading: 'Connect to Tomadora Cloud',
+  connectHeading: 'Connect to Onnich Cloud',
   connectDescription: 'Keep files in sync across devices and invite people to edit with you.',
   connectServerHeading: 'Connect your team’s server',
-  connectServerDescription: 'Enter the address your team uses for Tomadora Cloud.',
+  connectServerDescription: 'Enter the address your team uses for Onnich Cloud.',
   checkingServer: 'Checking the server…',
   signInHeading: params('Sign in to {name}'),
   onHost: params('On {host}.'),
-  /** Forevector: above the link to create an account, naming the team server. */
+  /** Above the link to create an account, naming the team server. */
   newOnHost: params('New to {host}?'),
   verifyDescription: params('We sent a link to {email}.'),
   verifyNote: 'Open the link in that email, then come back here. Signing in finishes on its own.',
@@ -39,10 +39,10 @@ export const cloudMessageDefaults = {
   deviceHeading: 'Confirm in your browser',
   deviceDescription: params('Approve this sign-in on {host}.'),
   deviceDescriptionNoHost: 'Approve this sign-in on the server.',
-  officialDescription: params('Hosted by Tomadora · {host}'),
+  officialDescription: params('Hosted by Onnich · {host}'),
   selfHostedLabel: 'Your team’s server',
-  selfHostedDescription: 'A self-hosted Tomadora Cloud',
-  // Forevector: the other way in, beside the team server's providers.
+  selfHostedDescription: 'A self-hosted Onnich Cloud',
+  // The other way in, beside the team server's providers.
   useOwnServer: 'Use your company’s server',
   serverAddress: 'Server address',
   errorInvalidAddressHeading: 'Enter the server’s web address',
@@ -50,20 +50,20 @@ export const cloudMessageDefaults = {
     'Use the address your team gave you, such as https://cloud.example.com.',
   errorUnreachableHeading: 'Couldn’t reach this server',
   errorUnreachableDescription: 'Check the address and your connection, then try again.',
-  errorNotCloudHeading: 'This isn’t a Tomadora Cloud server',
+  errorNotCloudHeading: 'This isn’t a Onnich Cloud server',
   errorNotCloudDescription:
-    'The address answered, but not as Tomadora Cloud. Ask your team for the right one.',
+    'The address answered, but not as Onnich Cloud. Ask your team for the right one.',
   errorServerOutdatedHeading: 'This server needs an update',
   errorServerOutdatedDescription:
-    'It runs an older version of Tomadora Cloud than this app supports.',
-  errorEditorOutdatedHeading: 'Update Tomadora to use this server',
-  errorEditorOutdatedDescription: 'This server needs a newer version of Tomadora than this one.',
+    'It runs an older version of Onnich Cloud than this app supports.',
+  errorEditorOutdatedHeading: 'Update Onnich to use this server',
+  errorEditorOutdatedDescription: 'This server needs a newer version of Onnich than this one.',
   editorOutdatedBanner: params(
-    '{host} needs a newer version of Tomadora. Update to keep working with your files there.'
+    '{host} needs a newer version of Onnich. Update to keep working with your files there.'
   ),
-  updateOpenPencil: 'Update Tomadora',
+  updateOnnich: 'Update Onnich',
   movingBanner: params(
-    'Tomadora is moving to {host} on {date}. Files kept in this browser stay here: save them to Cloud or download them first.'
+    'Onnich is moving to {host} on {date}. Files kept in this browser stay here: save them to Cloud or download them first.'
   ),
   movingOpen: 'Open in Cloud',
   errorDeniedHeading: 'Sign-in was denied',
@@ -90,7 +90,7 @@ export const cloudMessageDefaults = {
   invitedYou: params('{name} invited you'),
   invitationEditDescription: params('To edit a document on {host}.'),
   invitationViewDescription: params('To view a document on {host}.'),
-  // Forevector: an invitation to comment on a document.
+  // An invitation to comment on a document.
   invitationCommentDescription: params('To comment on a document on {host}.'),
   invitationWorkspaceDescription: params('To join a workspace on {host}.'),
   joinWorkspace: 'Join workspace',
@@ -144,21 +144,21 @@ export const cloudMessageDefaults = {
 
   // Share
   shareHeading: params('Share “{name}”'),
-  // Forevector: Figma's share dialog and its Share settings view.
+  // Figma's share dialog and its Share settings view.
   shareThisFile: 'Share this file',
   shareSettings: 'Share settings',
   shareWhoCanAccess: 'Who can access',
   shareWhatCanTheyDo: 'What can they do',
   shareCanEdit: 'can edit',
   shareCanView: 'can view',
-  // Forevector: commenting, between viewing and editing.
+  // Commenting, between viewing and editing.
   shareCanComment: 'can comment',
   shareView: 'View',
   shareComment: 'Comment',
   shareEdit: 'Edit',
-  shareDescriptionInWorkspace: params('In {workspace} on Tomadora Cloud'),
-  shareDescription: 'On Tomadora Cloud',
-  // Forevector: Figma's wording.
+  shareDescriptionInWorkspace: params('In {workspace} on Onnich Cloud'),
+  shareDescription: 'On Onnich Cloud',
+  // Figma's wording.
   shareAddPeople: 'Add comma separated emails to invite',
   shareEmailAddress: 'Email address',
   shareNewPeoplePermission: 'Permission for new people',
@@ -168,14 +168,14 @@ export const cloudMessageDefaults = {
   shareInvited: 'Invited',
   shareInvitationExpires: params('Invitation expires {date}'),
   shareAccessFor: params('Access for {name}'),
-  // Forevector: Figma's wording.
+  // Figma's wording.
   shareOwner: 'owner',
   shareRemoveAccess: 'Remove',
   shareEveryoneIn: params('Everyone in {workspace}'),
   shareMemberCount: count({ one: '{count} member', many: '{count} members' }),
   shareWorkspacePermissionTip: 'Set by the workspace; change it in the workspace’s settings',
   shareGeneralAccess: 'General access',
-  // Forevector: Figma's wording.
+  // Figma's wording.
   shareRestricted: 'People invited to file',
   shareAnyoneWithLink: 'Anyone',
   shareLinkDetail: 'Anyone who has the link can open this file without signing in.',
@@ -192,7 +192,7 @@ export const cloudMessageDefaults = {
   shareResetLinkTip:
     'This link was made on another device. Resetting it makes a new link and the old one stops working.',
   shareResetLink: 'Reset link',
-  // Forevector: Figma's wording, shown in a toast.
+  // Figma's wording, shown in a toast.
   shareLinkCopied: 'Link copied to clipboard',
   shareCopyLink: 'Copy link',
   shareCopyEmbed: 'Copy embed code',
@@ -271,7 +271,7 @@ export const cloudMessageDefaults = {
   statusOpenWorkspace: 'Open workspace',
 
   // Workspaces
-  homeNewWorkspace: 'New workspace',
+  homeNewWorkspace: 'New workspace…',
   homeMembers: 'Members',
   newWorkspaceHeading: 'New workspace',
   newWorkspaceDescription: 'A place to keep designs with your team. You manage who joins it.',
@@ -341,8 +341,8 @@ export const cloudMessageDefaults = {
   settingsEmptyDescription:
     'Keep files in sync across devices and edit them with others. Documents on this device stay where they are.',
   settingsConnectServer: 'Connect a server',
-  settingsOfficialDescription: 'Hosted by Tomadora, nothing to set up.',
-  settingsSelfHostedDescription: 'A self-hosted Tomadora Cloud, at the address your team uses.',
+  settingsOfficialDescription: 'Hosted by Onnich, nothing to set up.',
+  settingsSelfHostedDescription: 'A self-hosted Onnich Cloud, at the address your team uses.',
   settingsOnHome: 'On Home',
   settingsSignInExpired: 'Sign-in expired',
   settingsSignInExpiredFor: params('Sign-in expired for {email}'),
@@ -372,6 +372,7 @@ export const cloudMessageDefaults = {
   homeLocations: 'Locations',
   homeRecent: 'Recent',
   homeAccount: params('Account: {email}'),
+  homeSwitcher: params('{workspace}, signed in as {email}'),
   homeAccountSettings: 'Account settings',
   homeConnectAnotherServer: 'Connect another server…',
   homeAttentionTip: 'A file here needs a choice',
@@ -406,7 +407,7 @@ export const cloudMessageDefaults = {
   homeSignIn: 'Sign in…',
   homeStorage: 'Storage',
   homeStorageSettings: 'Storage settings',
-  homeCloudOnHost: params('Tomadora Cloud · {host}'),
+  homeCloudOnHost: params('Onnich Cloud · {host}'),
   homeUsageUsed: params('{used} used'),
   homeUsageOf: params('{used} of {total}'),
   // Every workspace an account owns shares its plan's storage, so this counts all of them.
@@ -459,7 +460,7 @@ export const cloudMessageDefaults = {
   documentLinkFailed: 'Couldn’t open this document. Ask its owner for access.',
   commentLinkFailed: 'Couldn’t find this comment. It may have been deleted.',
   documentLinkUnknownServer: params('Sign in to {host} first to open this link.'),
-  /** Forevector: a `forevector://cloud?url=<server>` link named a server this app is signed in to. */
+  /** A `forevector://cloud?url=<server>` link named a server this app is signed in to. */
   serverLinkConnected: params('You’re already connected to {host}.'),
   shareOpenedInBrowser: 'Opened in the browser',
   openInDesktopApp: 'Open in the desktop app',

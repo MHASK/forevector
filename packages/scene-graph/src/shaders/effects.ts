@@ -3,7 +3,7 @@ import type { Color } from '../primitives'
 import type { Effect, ShaderEffectKind, ShaderEffectParams } from '../types'
 
 /**
- * Forevector: shader effects, which draw a shader over everything a layer draws, as a filter
+ * Shader effects, which draw a shader over everything a layer draws, as a filter
  * does: pixelate, halftone, dither and the like. The renderer draws each with a program of its
  * own (`core/canvas/shader-effects`), so the canvas, exports and thumbnails show it the same
  * everywhere, a headless export included. A shader fill (`./model`) is the other kind of

@@ -1,12 +1,12 @@
-import { timingToCSS } from '@open-pencil/dom-css/export'
+import { timingToCSS } from '@onnich/dom-css/export'
 import {
   VARIABLE_TYPES,
   type SceneGraph,
   type Variable,
   type VariableType
-} from '@open-pencil/scene-graph'
-import { colorToHex } from '@open-pencil/scene-graph/color'
-import { easingText, formatVariableFormula, isEasing } from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph'
+import { colorToHex } from '@onnich/scene-graph/color'
+import { easingText, formatVariableFormula, isEasing } from '@onnich/scene-graph/variables'
 
 import { exportTokenStylesheet, type TokenExport } from '#core/tools/codegen/tokens'
 

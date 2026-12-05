@@ -87,6 +87,17 @@ export const lint = defineTool({
   }
 })
 
+/** The fixes lint_fix applies: each finding's fix, or with `suggestions` its first suggestion. */
+function fixRequests(
+  figma: FigmaAPI,
+  args: LintScope & { suggestions: boolean }
+): LintFixRequest[] {
+  return runLint(figma, args).messages.flatMap((message) => {
+    const fix = message.fix ?? (args.suggestions ? message.suggestions?.[0] : undefined)
+    return fix ? [{ nodeId: message.nodeId, fix }] : []
+  })
+}
+
 export const lintFix = defineTool({
   name: 'lint_fix',
   description:
@@ -102,12 +113,10 @@ export const lintFix = defineTool({
       false
     )
   }),
+  // The layers it would fix.
+  targets: (figma, args) => fixRequests(figma, args).map((request) => request.nodeId),
   execute: (figma, args) => {
-    const requests: LintFixRequest[] = runLint(figma, args).messages.flatMap((message) => {
-      const fix = message.fix ?? (args.suggestions ? message.suggestions?.[0] : undefined)
-      return fix ? [{ nodeId: message.nodeId, fix }] : []
-    })
-    const applied = applyLintFixes(graphFixTarget(graphOf(figma)), requests)
+    const applied = applyLintFixes(graphFixTarget(graphOf(figma)), fixRequests(figma, args))
     return { applied, remaining: summarize(runLint(figma, args)) }
   }
 })

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useSettingsLayoutTheme, useSettingsPageTitle } from '@/app/forevector/settings/layout'
 import { AppDialogBody } from '@/components/ui/dialog'
@@ -18,7 +18,7 @@ const { searchLabel } = defineProps<{ searchLabel: string }>()
 const search = defineModel<string>('search', { required: true })
 const show = defineModel<CapabilityFilter>('show', { required: true })
 
-// Forevector: laid out by the settings layout theme, so the Settings window aligns it with its pages.
+// Laid out by the settings layout theme, so the Settings window aligns it with its pages.
 const layout = useSettingsLayoutTheme().slots
 const title = useSettingsPageTitle()
 const common = useMessages('common')

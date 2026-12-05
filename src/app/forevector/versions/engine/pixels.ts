@@ -1,9 +1,9 @@
 /**
- * Forevector: comparing two drawn images (diff.md § Pixels). Changed pixels are gathered into
+ * Comparing two drawn images (diff.md § Pixels). Changed pixels are gathered into
  * cells, cells into rectangles, and touching rectangles merged, so a review shows a few boxes
  * rather than a speckle.
  */
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+import type { Rect, Vector } from '@onnich/scene-graph/primitives'
 
 import type { FramePixels } from './types'
 

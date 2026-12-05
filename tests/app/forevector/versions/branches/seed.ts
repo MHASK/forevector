@@ -1,7 +1,7 @@
 /**
  * Branch tests' work: a memory work store for Ana on a clock, and a task on Onboarding's main.
  */
-import { MINUTE_MS } from '@open-pencil/std/timing'
+import { MINUTE_MS } from '@onnich/std/timing'
 
 import { createMemoryWorkStore, DEVICE_SPACE_INFO } from '@/app/forevector/work/memory'
 import { DEVICE_SPACE } from '@/app/forevector/work/model'

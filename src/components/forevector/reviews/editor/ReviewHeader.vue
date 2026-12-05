@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import CommentCardHeader from '@/components/forevector/comments/CommentCardHeader.vue'
 
@@ -11,7 +11,7 @@ const text = useMessages('reviews/editor')
 </script>
 
 <template>
-  <!-- Forevector: a review card's header: the eye and "Review", then the comment card's 32px
+  <!-- A review card's header: the eye and "Review", then the comment card's 32px
        header buttons, the thread's actions and close (forevector/comments). -->
   <CommentCardHeader review @close="emit('close')">
     <template #label>

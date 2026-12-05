@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { tv } from 'tailwind-variants'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { Task } from '@/app/forevector/work/types'
 import boardTheme from '@/theme/forevector/work/tasks/board'
 
 /**
- * Forevector: the small facts a task's card or row carries besides its title, Aura's `TaskFact`s
+ * The small facts a task's card or row carries besides its title, Aura's `TaskFact`s
  * (aura-shell `components/ui/tasks-board.tsx:245-263`, `components/tasks/taskFacts.tsx:26-100`):
  * the agent it is handed to, with Aura's bot glyph, and where it points, a frame or a file. Each
  * shows only when it has something to say.

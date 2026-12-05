@@ -1,9 +1,9 @@
 /**
- * Forevector: ⇧C shows or hides the comments on the canvas and says which with a toast, "Comments
+ * ⇧C shows or hides the comments on the canvas and says which with a toast, "Comments
  * hidden" or "Comments shown", as the measured reference does (plans/figma-comments-spec.md §1.1).
  * Pressing it again replaces the last one rather than stacking another.
  */
-import { messageStores } from '@open-pencil/vue/i18n'
+import { messageStores } from '@onnich/vue/i18n'
 
 import { useComments } from '@/app/comments/use'
 import { toast } from '@/app/shell/ui'

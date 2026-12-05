@@ -1,9 +1,9 @@
 /**
- * Forevector: the file header's line after a save on a branch, under the detail line in its 12px
+ * The file header's line after a save on a branch, under the detail line in its 12px
  * muted text (`sidebar.headerDetail`): where the save went and when the file changes, then a
  * quiet "Review & merge" in the sidebar's text color, as the branch menu's "Back to main".
  */
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 export default {
   slots: {

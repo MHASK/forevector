@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { expect, userEvent, within } from 'storybook/test'
 import { ref } from 'vue'
 
-import type { Easing } from '@open-pencil/scene-graph'
+import type { Easing } from '@onnich/scene-graph'
 
 import EasingEditor from './EasingEditor.vue'
 

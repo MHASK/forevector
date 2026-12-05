@@ -1,16 +1,16 @@
 /**
- * Forevector: a web address pasted on the canvas. It pastes as text, as any text does, and a
+ * A web address pasted on the canvas. It pastes as text, as any text does, and a
  * notice offers to import the page it names in its place: on the desktop as the page's scripts
  * built it (`render.ts`), in the browser as the HTML its site sends, which says so. The page lands
  * as one frame the size of the window it was laid out in, where the text was, as one paste.
  * Only an address the person may import from (`address.ts`): a pasted address counts as given by
  * the person, so this computer's own pages are offered and its network's never.
  */
-import type { Editor } from '@open-pencil/core'
-import { remoteFileTitle } from '@open-pencil/core/io/remote'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { errorMessage } from '@open-pencil/std/errors'
-import { messageStores } from '@open-pencil/vue/i18n'
+import type { Editor } from '@onnich/core'
+import { remoteFileTitle } from '@onnich/core/io/remote'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import { errorMessage } from '@onnich/std/errors'
+import { messageStores } from '@onnich/vue/i18n'
 
 import { loadHTMLImporter } from '@/app/document/io/importer'
 import { pageFetch } from '@/app/document/io/url/fetch'

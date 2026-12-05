@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { CheckboxIndicator, CheckboxRoot } from 'reka-ui'
 
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /** Named by `ariaLabel`, or by visible text through `ariaLabelledby`. */
 const {
@@ -22,7 +22,7 @@ const {
 >()
 
 const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>()
-// Forevector: the measured checkbox, the elevated control at 16px with radius 5 under its own
+// The measured checkbox, the elevated control at 16px with radius 5 under its own
 // shadow stack (a brighter inner rim than a field), no border; checked, it keeps its fill and draws
 // a 10px check in gray-1.
 </script>

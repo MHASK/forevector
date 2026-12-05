@@ -1,7 +1,7 @@
-import type { Path, PathBuilder } from '@open-pencil/canvaskit'
-import type { SceneGraph, SceneNode, Stroke } from '@open-pencil/scene-graph'
-import { nodeHasRadius } from '@open-pencil/scene-graph/corners'
-import { borderWeights, drawsStroke, type SideWeights } from '@open-pencil/scene-graph/geometry'
+import type { Path, PathBuilder } from '@onnich/canvaskit'
+import type { SceneGraph, SceneNode, Stroke } from '@onnich/scene-graph'
+import { nodeHasRadius } from '@onnich/scene-graph/corners'
+import { borderWeights, drawsStroke, type SideWeights } from '@onnich/scene-graph/geometry'
 
 import { baseShapePath, makeBooleanOperationPath, strokeSourcePath } from '#core/canvas/boolean'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

@@ -4,7 +4,7 @@ import type { Chat } from '@ai-sdk/vue'
 import type { UIMessage } from 'ai'
 import { ref, shallowRef } from 'vue'
 
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { asDouble } from '@onnich/test-support/doubles'
 
 import { AgentSetupError } from '@/app/ai/agents/setup/readiness'
 import { useChatSubmission } from '@/app/ai/chat/submission/use'
@@ -17,8 +17,6 @@ const messages = ref({
   runSetup: 'Run guided setup',
   agentSetup: {
     'companion-missing': 'Companion missing',
-    'companion-outdated': 'Companion outdated',
-    'mcp-outdated': 'MCP outdated',
     'pi-sign-in': 'Pi sign-in',
     'pi-model': 'Pi model'
   }
@@ -50,10 +48,10 @@ describe('useChatSubmission', () => {
 
   test('names the setup problem that stopped an agent chat and offers guided setup', async () => {
     const { chat, reportError, openSetup } = submission(async () => {
-      throw new AgentSetupError('mcp-outdated')
+      throw new AgentSetupError('companion-missing')
     })
     expect(await chat.submit(message)).toBe(false)
-    expect(reportError).toHaveBeenCalledWith('MCP outdated', {
+    expect(reportError).toHaveBeenCalledWith('Companion missing', {
       label: 'Run guided setup',
       run: openSetup
     })

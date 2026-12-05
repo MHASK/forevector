@@ -12,7 +12,7 @@ import DesignPanelAgentFaces from '@/components/forevector/design/DesignPanelAge
 import VoiceCallControl from '@/components/voice-call/VoiceCallControl.vue'
 
 /**
- * Forevector: the right panel's top row, as the measured top bar's (panel-spec § 18a): your own
+ * The right panel's top row, as the measured top bar's (panel-spec § 18a): your own
  * face first, then the other people in the file, overlapping, and Share at the end. Pointing at
  * your face names you; leaving a room is in Share's popover. Cloud documents share through their
  * server, the rest through a peer-to-peer room. Your own agents at work show here too, so you can

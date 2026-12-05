@@ -1,7 +1,7 @@
 import type { DocumentDownload } from '#cloud/contract'
 import { joinURL, withQuery } from 'ufo'
 
-import { anySignal, DEADLINE_MS } from '@open-pencil/std/timing'
+import { anySignal, DEADLINE_MS } from '@onnich/std/timing'
 
 import { createCloudAPIClient } from './api'
 import { discoverCloud, type CloudFetch } from './discovery'

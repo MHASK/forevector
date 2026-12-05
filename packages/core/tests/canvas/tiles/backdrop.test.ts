@@ -2,10 +2,10 @@ import { beforeAll, describe, expect, mock, test } from 'bun:test'
 
 import { asDouble, expectRgbaPixels } from '#core-tests/canvas/helpers'
 
-import type { Image as CKImage } from '@open-pencil/canvaskit'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { Image as CKImage } from '@onnich/canvaskit'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { SkiaRenderer } from '#core/canvas'
 import { RenderChunkIndex, RenderChunkPictureCache } from '#core/canvas/renderer/chunks'

@@ -8,9 +8,9 @@ import {
   type VariableCollection,
   type VariableType,
   type VariableValue
-} from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useFlatReorderDrag } from '@open-pencil/vue/shared/drag'
+} from '@onnich/scene-graph'
+import { useMessages } from '@onnich/vue/i18n'
+import { useFlatReorderDrag } from '@onnich/vue/shared/drag'
 
 import {
   parseTokenValueText,

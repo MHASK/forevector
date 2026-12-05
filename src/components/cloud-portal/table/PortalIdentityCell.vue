@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { focusStyles } from '@open-pencil/theme'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { focusStyles } from '@onnich/theme'
+import { useMessages } from '@onnich/vue/i18n'
 
 import AccountAvatar from '@/components/presence/AccountAvatar.vue'
 

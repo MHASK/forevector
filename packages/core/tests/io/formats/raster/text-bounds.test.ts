@@ -1,13 +1,10 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import {
-  createCanvasKitRasterCodec,
-  headlessRenderNodes
-} from '@open-pencil/core/io/formats/raster'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { createCanvasKitRasterCodec, headlessRenderNodes } from '@onnich/core/io/formats/raster'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { fontManager } from '#core/text/font/manager'
 

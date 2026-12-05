@@ -1,26 +1,30 @@
-//! Forevector: what one-click connect writes into another app's MCP settings, as text. Each merge
-//! puts Tomadora's own server entry in and leaves the rest of the file as it was, byte for byte, so
+//! What one-click connect writes into another app's MCP settings, as text. Each merge
+//! puts Onnich's own server entry in and leaves the rest of the file as it was, byte for byte, so
 //! the preview can show the exact change; `check_change` checks that again before the write.
 //! Scanning stops only at ASCII delimiters, so every index it returns is on a character boundary.
-//! An entry under the server's old name that is this app's own gives way to Tomadora's, so the
+//! An entry under one of the server's old names that is this app's own gives way to Onnich's, so the
 //! file never holds the server twice.
+
+use std::path::Path;
 
 use serde::Serialize;
 
-use super::{launcher_args, CODEX_APPROVE_KEY, OLD_SERVER_NAME, SERVER_NAME};
+use super::{
+    launcher_args, CODEX_APPROVE_KEY, OLD_EXECUTABLE_NAMES, OLD_SERVER_NAMES, SERVER_NAME,
+};
 
 /// The port the app's MCP server takes unless Settings moves it; `AUTOMATION_HTTP_PORT` in
 /// `packages/core`.
 const DEFAULT_PORT: u16 = 7600;
 
-/// The server entry an MCP client starts: this app's own launcher (`Tomadora mcp`).
+/// The server entry an MCP client starts: this app's own launcher (`Onnich mcp`).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ServerEntry {
     pub command: String,
     pub args: Vec<String>,
 }
 
-/// Why a file is left alone: it is not valid, or it holds Tomadora in a form not safe to edit.
+/// Why a file is left alone: it is not valid, or it holds Onnich in a form not safe to edit.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum MergeRefusal {
@@ -50,8 +54,25 @@ fn is_app_url(url: &str, port: u16) -> bool {
     })
 }
 
+/// Whether `command` starts this app's launcher: `launcher` itself, or this app's executable under
+/// a name it had before (`OLD_EXECUTABLE_NAMES`), wherever it is. An entry an older build added
+/// names a program an update renamed; a copy of the older app still installed reaches the same
+/// server, through the same data folder.
+fn is_launcher(command: &str, launcher: &str) -> bool {
+    command == launcher
+        || Path::new(command)
+            .file_stem()
+            .and_then(std::ffi::OsStr::to_str)
+            .is_some_and(|stem| {
+                OLD_EXECUTABLE_NAMES
+                    .iter()
+                    .any(|old| stem.eq_ignore_ascii_case(old))
+            })
+}
+
 /// Whether a server entry, by its `command`, `args`, and `url`, is this app's own: the launcher
-/// `entry` starts, or the app's server on this machine at the port `entry` names.
+/// `entry` starts, or an older build's (`is_launcher`), or the app's server on this machine at the
+/// port `entry` names.
 fn is_this_app(
     command: Option<&str>,
     args: Option<&[&str]>,
@@ -59,7 +80,9 @@ fn is_this_app(
     entry: &ServerEntry,
 ) -> bool {
     match (command, url) {
-        (Some(command), None) => command == entry.command && args.is_some_and(launcher_args),
+        (Some(command), None) => {
+            is_launcher(command, &entry.command) && args.is_some_and(launcher_args)
+        }
         (None, Some(url)) => is_app_url(url, entry_port(entry)),
         _ => false,
     }
@@ -315,8 +338,8 @@ fn member_removal(members: &[JsonMember], index: usize) -> Option<(usize, usize,
     }
 }
 
-/// Claude Desktop's settings with `mcpServers.tomadora` set to `entry`: put in place of an entry
-/// of that name, else in place of this app's entry under the old name, else added after the other
+/// Claude Desktop's settings with `mcpServers.onnich` set to `entry`: put in place of an entry
+/// of that name, else in place of this app's entry under an old name, else added after the other
 /// servers; a missing or empty file becomes a new one.
 pub fn merge_claude_desktop(old: Option<&str>, entry: &ServerEntry) -> Merged {
     let Some(old) = old.filter(|text| !is_blank(text)) else {
@@ -351,15 +374,18 @@ pub fn merge_claude_desktop(old: Option<&str>, entry: &ServerEntry) -> Merged {
         Some(servers) => {
             let (inner, _) =
                 object_members(old, servers.value_start).ok_or(MergeRefusal::Malformed)?;
-            let earlier = inner
-                .iter()
-                .rposition(|member| member.key == OLD_SERVER_NAME)
-                .filter(|_| {
-                    root_object
-                        .get("mcpServers")
-                        .and_then(|servers| servers.get(OLD_SERVER_NAME))
-                        .is_some_and(|server| json_is_this_app(server, entry))
-                });
+            // This app's entry under the first of the old names that holds one.
+            let earlier = OLD_SERVER_NAMES.iter().find_map(|old| {
+                inner
+                    .iter()
+                    .rposition(|member| member.key == *old)
+                    .filter(|_| {
+                        root_object
+                            .get("mcpServers")
+                            .and_then(|servers| servers.get(*old))
+                            .is_some_and(|server| json_is_this_app(server, entry))
+                    })
+            });
             match (
                 inner.iter().rposition(|member| member.key == SERVER_NAME),
                 earlier,
@@ -490,7 +516,7 @@ fn index_outside_quotes(text: &str, char: u8) -> Option<usize> {
     None
 }
 
-/// A dotted key's parts (`mcp_servers."tomadora"` is `mcp_servers`, `tomadora`); None if odd.
+/// A dotted key's parts (`mcp_servers."onnich"` is `mcp_servers`, `onnich`); None if odd.
 pub fn toml_key_path(text: &str) -> Option<Vec<String>> {
     let mut parts = Vec::new();
     let mut rest = text.trim();
@@ -576,7 +602,7 @@ fn toml_string(value: &str) -> String {
     json_string(value).replace('\u{7f}', "\\u007F")
 }
 
-/// Tomadora's table for Codex, with its tools approved for Codex when `approve`.
+/// Onnich's table for Codex, with its tools approved for Codex when `approve`.
 pub fn codex_table(entry: &ServerEntry, approve: bool) -> Vec<String> {
     let args = entry
         .args
@@ -684,18 +710,19 @@ fn tables_named(lines: &[&str], name: &'static str) -> Result<Vec<LineRange>, Me
     Ok(scan.ours)
 }
 
-/// The lines of this app's table under the server's old name, when the file holds one in table
-/// form; none when it holds another server by that name, or names it in a form not safe to edit.
+/// The lines of this app's table under the first of the server's old names that holds one, in
+/// table form; none when the file holds another server by that name, or names it in a form not
+/// safe to edit.
 fn earlier_tables(old: Option<&str>, lines: &[&str], entry: &ServerEntry) -> Vec<LineRange> {
     let config = old.and_then(|text| text.parse::<toml::Table>().ok());
-    let ours = config
-        .as_ref()
-        .and_then(|config| config.get("mcp_servers")?.get(OLD_SERVER_NAME))
-        .is_some_and(|server| toml_is_this_app(server, entry));
-    if !ours {
-        return Vec::new();
-    }
-    tables_named(lines, OLD_SERVER_NAME).unwrap_or_default()
+    let name = OLD_SERVER_NAMES.into_iter().find(|name| {
+        config
+            .as_ref()
+            .and_then(|config| config.get("mcp_servers")?.get(*name))
+            .is_some_and(|server| toml_is_this_app(server, entry))
+    });
+    name.and_then(|name| tables_named(lines, name).ok())
+        .unwrap_or_default()
 }
 
 /// Blank lines that would stand doubled once the tables at `ranges` go: the one after each, when
@@ -716,7 +743,7 @@ fn split_lines(text: &str) -> Vec<&str> {
         .collect()
 }
 
-/// Codex's settings with `[mcp_servers.tomadora]` set to `entry`: put in place of that table and
+/// Codex's settings with `[mcp_servers.onnich]` set to `entry`: put in place of that table and
 /// its own subtables, else in place of this app's table under the old name, else added at the
 /// end. A file that names the server some other way, with dotted keys or an inline table, is
 /// refused rather than guessed at.
@@ -770,7 +797,7 @@ pub fn merge_codex(old: Option<&str>, entry: &ServerEntry, approve: bool) -> Mer
 mod tests {
     use super::*;
 
-    const APP: &str = "/Applications/Tomadora.app/Contents/MacOS/Tomadora";
+    const APP: &str = "/Applications/Onnich.app/Contents/MacOS/Onnich";
 
     fn entry(args: &[&str]) -> ServerEntry {
         ServerEntry {
@@ -789,7 +816,7 @@ mod tests {
             let file = merge_claude_desktop(old, &entry(&["mcp"])).unwrap();
             assert_eq!(
                 json(&file),
-                serde_json::json!({ "mcpServers": { "tomadora": { "command": APP, "args": ["mcp"] } } })
+                serde_json::json!({ "mcpServers": { "onnich": { "command": APP, "args": ["mcp"] } } })
             );
             assert!(file.contains("      \"args\": [\"mcp\"]\n"));
             assert!(file.ends_with("}\n"));
@@ -812,11 +839,11 @@ mod tests {
         let parsed = json(&file);
         assert_eq!(parsed["globalShortcut"], "Alt+Space");
         assert_eq!(parsed["mcpServers"]["github"]["env"]["TOKEN"], "x");
-        assert_eq!(parsed["mcpServers"]["tomadora"]["command"], APP);
+        assert_eq!(parsed["mcpServers"]["onnich"]["command"], APP);
         let head = old[..old.find("    }").unwrap()].trim_end();
         assert!(file.starts_with(head));
         assert!(file.contains(&format!(
-            "        \"tomadora\": {{\n            \"command\": \"{APP}\","
+            "        \"onnich\": {{\n            \"command\": \"{APP}\","
         )));
     }
 
@@ -826,24 +853,24 @@ mod tests {
             merge_claude_desktop(Some("{\n  \"theme\": \"dark\"\n}\n"), &entry(&["mcp"])).unwrap();
         assert_eq!(
             json(&merged),
-            serde_json::json!({ "theme": "dark", "mcpServers": { "tomadora": { "command": APP, "args": ["mcp"] } } })
+            serde_json::json!({ "theme": "dark", "mcpServers": { "onnich": { "command": APP, "args": ["mcp"] } } })
         );
         assert_eq!(
             merged,
-            format!("{{\n  \"theme\": \"dark\",\n  \"mcpServers\": {{\n    \"tomadora\": {{\n      \"command\": \"{APP}\",\n      \"args\": [\"mcp\"]\n    }}\n  }}\n}}\n")
+            format!("{{\n  \"theme\": \"dark\",\n  \"mcpServers\": {{\n    \"onnich\": {{\n      \"command\": \"{APP}\",\n      \"args\": [\"mcp\"]\n    }}\n  }}\n}}\n")
         );
         assert!(merge_claude_desktop(Some("{}"), &entry(&["mcp"]))
             .unwrap()
-            .contains("\"tomadora\""));
+            .contains("\"onnich\""));
         assert_eq!(
             json(&merge_claude_desktop(Some("{\"mcpServers\": {}}"), &entry(&["mcp"])).unwrap()),
-            serde_json::json!({ "mcpServers": { "tomadora": { "command": APP, "args": ["mcp"] } } })
+            serde_json::json!({ "mcpServers": { "onnich": { "command": APP, "args": ["mcp"] } } })
         );
     }
 
     #[test]
     fn claude_desktop_replaces_an_earlier_entry_in_place() {
-        let old = "{\n  \"mcpServers\": {\n    \"tomadora\": { \"command\": \"/old/Tomadora\", \"args\": [\"mcp\"] },\n    \"other\": { \"command\": \"x\" }\n  }\n}\n";
+        let old = "{\n  \"mcpServers\": {\n    \"onnich\": { \"command\": \"/old/Onnich\", \"args\": [\"mcp\"] },\n    \"other\": { \"command\": \"x\" }\n  }\n}\n";
         let ported = entry(&["mcp", "--port", "7640"]);
         let merged = merge_claude_desktop(Some(old), &ported).unwrap();
         let parsed = json(&merged);
@@ -854,12 +881,12 @@ mod tests {
             .cloned()
             .collect();
         assert_eq!(keys.len(), 2);
-        assert!(merged.find("\"tomadora\"").unwrap() < merged.find("\"other\"").unwrap());
+        assert!(merged.find("\"onnich\"").unwrap() < merged.find("\"other\"").unwrap());
         assert_eq!(
-            parsed["mcpServers"]["tomadora"]["args"],
+            parsed["mcpServers"]["onnich"]["args"],
             serde_json::json!(["mcp", "--port", "7640"])
         );
-        assert!(!merged.contains("/old/Tomadora"));
+        assert!(!merged.contains("/old/Onnich"));
         // Running it again changes nothing.
         assert_eq!(
             merge_claude_desktop(Some(&merged), &ported).unwrap(),
@@ -895,11 +922,11 @@ mod tests {
         let file = merge_codex(None, &entry(&["mcp"]), false).unwrap();
         assert_eq!(
             file,
-            format!("[mcp_servers.tomadora]\ncommand = \"{APP}\"\nargs = [\"mcp\"]\n")
+            format!("[mcp_servers.onnich]\ncommand = \"{APP}\"\nargs = [\"mcp\"]\n")
         );
         let parsed: toml::Table = file.parse().unwrap();
         assert_eq!(
-            parsed["mcp_servers"]["tomadora"]["command"].as_str(),
+            parsed["mcp_servers"]["onnich"]["command"].as_str(),
             Some(APP)
         );
     }
@@ -915,7 +942,7 @@ mod tests {
             Some("npx")
         );
         assert_eq!(
-            parsed["mcp_servers"]["tomadora"]["args"][0].as_str(),
+            parsed["mcp_servers"]["onnich"]["args"][0].as_str(),
             Some("mcp")
         );
         assert_eq!(parsed["model"].as_str(), Some("gpt-5"));
@@ -928,7 +955,7 @@ mod tests {
         assert!(!asked.contains(CODEX_APPROVE_KEY));
         let parsed: toml::Table = approved.parse().unwrap();
         assert_eq!(
-            parsed["mcp_servers"]["tomadora"][CODEX_APPROVE_KEY].as_str(),
+            parsed["mcp_servers"]["onnich"][CODEX_APPROVE_KEY].as_str(),
             Some("approve")
         );
         // Switching it off again takes the line out.
@@ -940,11 +967,11 @@ mod tests {
 
     #[test]
     fn codex_replaces_an_earlier_table_and_its_subtables_in_place() {
-        let old = "model = \"o3\"\n\n[mcp_servers.tomadora]\ncommand = \"/old/Tomadora\"\nargs = [\"mcp\"]\n\n[mcp_servers.tomadora.env]\nA = \"b\"\n\n# The design tool\n[mcp_servers.figma]\ncommand = \"npx\"\n";
+        let old = "model = \"o3\"\n\n[mcp_servers.onnich]\ncommand = \"/old/Onnich\"\nargs = [\"mcp\"]\n\n[mcp_servers.onnich.env]\nA = \"b\"\n\n# The design tool\n[mcp_servers.figma]\ncommand = \"npx\"\n";
         let merged = merge_codex(Some(old), &entry(&["mcp"]), true).unwrap();
         assert_eq!(
             merged,
-            format!("model = \"o3\"\n\n[mcp_servers.tomadora]\ncommand = \"{APP}\"\nargs = [\"mcp\"]\ndefault_tools_approval_mode = \"approve\"\n\n# The design tool\n[mcp_servers.figma]\ncommand = \"npx\"\n")
+            format!("model = \"o3\"\n\n[mcp_servers.onnich]\ncommand = \"{APP}\"\nargs = [\"mcp\"]\ndefault_tools_approval_mode = \"approve\"\n\n# The design tool\n[mcp_servers.figma]\ncommand = \"npx\"\n")
         );
         assert_eq!(
             merge_codex(Some(&merged), &entry(&["mcp"]), true).unwrap(),
@@ -958,7 +985,7 @@ mod tests {
         let merged = merge_claude_desktop(Some(&old), &entry(&["mcp"])).unwrap();
         assert_eq!(
             merged,
-            format!("{{\n  \"mcpServers\": {{\n    \"tomadora\": {{\n      \"command\": \"{APP}\",\n      \"args\": [\"mcp\"]\n    }},\n    \"other\": {{ \"command\": \"x\" }}\n  }}\n}}\n")
+            format!("{{\n  \"mcpServers\": {{\n    \"onnich\": {{\n      \"command\": \"{APP}\",\n      \"args\": [\"mcp\"]\n    }},\n    \"other\": {{ \"command\": \"x\" }}\n  }}\n}}\n")
         );
         assert_eq!(
             merge_claude_desktop(Some(&merged), &entry(&["mcp"])).unwrap(),
@@ -968,28 +995,28 @@ mod tests {
 
     #[test]
     fn claude_desktop_drops_this_apps_old_entry_beside_the_current_one() {
-        for (first, second) in [("open-pencil", "tomadora"), ("tomadora", "open-pencil")] {
+        for (first, second) in [("open-pencil", "onnich"), ("onnich", "open-pencil")] {
             let old = format!("{{\n  \"mcpServers\": {{\n    \"{first}\": {{ \"command\": \"{APP}\", \"args\": [\"mcp\"] }},\n    \"{second}\": {{ \"command\": \"{APP}\", \"args\": [\"mcp\"] }},\n    \"other\": {{ \"command\": \"x\" }}\n  }}\n}}\n");
             let merged = json(&merge_claude_desktop(Some(&old), &entry(&["mcp"])).unwrap());
             let mut names: Vec<_> = merged["mcpServers"].as_object().unwrap().keys().collect();
             names.sort();
-            assert_eq!(names, ["other", "tomadora"], "{old}");
+            assert_eq!(names, ["onnich", "other"], "{old}");
         }
     }
 
     #[test]
     fn claude_desktop_leaves_another_server_under_the_old_name_alone() {
         for other in [
-            r#"{ "command": "npx", "args": ["-y", "@open-pencil/mcp"] }"#,
+            r#"{ "command": "npx", "args": ["-y", "@acme/design-mcp"] }"#,
             r#"{ "command": "/Applications/Elsewhere.app/Contents/MacOS/Elsewhere", "args": ["mcp"] }"#,
-            r#"{ "command": "/Applications/Tomadora.app/Contents/MacOS/Tomadora", "args": ["serve"] }"#,
+            r#"{ "command": "/Applications/Onnich.app/Contents/MacOS/Onnich", "args": ["serve"] }"#,
             r#"{ "url": "https://tools.example.com/mcp" }"#,
             r#"{ "url": "http://127.0.0.1:7700/mcp" }"#,
         ] {
             let old = format!("{{\n  \"mcpServers\": {{\n    \"open-pencil\": {other}\n  }}\n}}\n");
             let merged = json(&merge_claude_desktop(Some(&old), &entry(&["mcp"])).unwrap());
             assert_eq!(merged["mcpServers"]["open-pencil"], json(other), "{other}");
-            assert_eq!(merged["mcpServers"]["tomadora"]["command"], APP);
+            assert_eq!(merged["mcpServers"]["onnich"]["command"], APP);
         }
     }
 
@@ -1000,60 +1027,60 @@ mod tests {
         let merged = merge_codex(Some(old), &ported, false).unwrap();
         assert_eq!(
             merged,
-            format!("model = \"o3\"\n\n[mcp_servers.tomadora]\ncommand = \"{APP}\"\nargs = [\"mcp\", \"--port\", \"7640\"]\n\n[mcp_servers.figma]\ncommand = \"npx\"\n")
+            format!("model = \"o3\"\n\n[mcp_servers.onnich]\ncommand = \"{APP}\"\nargs = [\"mcp\", \"--port\", \"7640\"]\n\n[mcp_servers.figma]\ncommand = \"npx\"\n")
         );
         assert_eq!(merge_codex(Some(&merged), &ported, false).unwrap(), merged);
     }
 
     #[test]
     fn codex_drops_this_apps_old_table_beside_the_current_one() {
-        let old = format!("model = \"o3\"\n\n[mcp_servers.tomadora]\ncommand = \"{APP}\"\nargs = [\"mcp\"]\n\n[mcp_servers.open-pencil]\ncommand = \"{APP}\"\nargs = [\"mcp\"]\n\n[mcp_servers.figma]\ncommand = \"npx\"\n");
+        let old = format!("model = \"o3\"\n\n[mcp_servers.onnich]\ncommand = \"{APP}\"\nargs = [\"mcp\"]\n\n[mcp_servers.open-pencil]\ncommand = \"{APP}\"\nargs = [\"mcp\"]\n\n[mcp_servers.figma]\ncommand = \"npx\"\n");
         let merged = merge_codex(Some(&old), &entry(&["mcp"]), false).unwrap();
         assert_eq!(
             merged,
-            format!("model = \"o3\"\n\n[mcp_servers.tomadora]\ncommand = \"{APP}\"\nargs = [\"mcp\"]\n\n[mcp_servers.figma]\ncommand = \"npx\"\n")
+            format!("model = \"o3\"\n\n[mcp_servers.onnich]\ncommand = \"{APP}\"\nargs = [\"mcp\"]\n\n[mcp_servers.figma]\ncommand = \"npx\"\n")
         );
     }
 
     #[test]
     fn codex_leaves_another_server_under_the_old_name_alone() {
         for (old, why) in [
-            ("[mcp_servers.open-pencil]\ncommand = \"npx\"\nargs = [\"-y\", \"@open-pencil/mcp\"]\n", "another program"),
+            ("[mcp_servers.open-pencil]\ncommand = \"npx\"\nargs = [\"-y\", \"@acme/design-mcp\"]\n", "another program"),
             ("[mcp_servers.open-pencil]\nurl = \"http://127.0.0.1:7700/mcp\"\n", "another port"),
             ("[mcp_servers.open-pencil]\nurl = \"https://tools.example.com/mcp\"\n", "another machine"),
             ("mcp_servers.open-pencil.url = \"http://127.0.0.1:7600/mcp\"\n", "a form not safe to edit"),
         ] {
             let merged = merge_codex(Some(old), &entry(&["mcp"]), false).unwrap();
             assert!(merged.starts_with(old), "{why}");
-            assert!(merged.contains("[mcp_servers.tomadora]"), "{why}");
+            assert!(merged.contains("[mcp_servers.onnich]"), "{why}");
         }
     }
 
     #[test]
     fn codex_keeps_windows_line_endings_and_quotes_a_windows_path() {
         let windows = ServerEntry {
-            command: "C:\\Program Files\\Tomadora\\Tomadora.exe".to_owned(),
+            command: "C:\\Program Files\\Onnich\\Onnich.exe".to_owned(),
             args: vec!["mcp".to_owned()],
         };
         let merged = merge_codex(Some("model = \"o3\"\r\n"), &windows, false).unwrap();
         assert_eq!(
             merged,
-            "model = \"o3\"\r\n\r\n[mcp_servers.tomadora]\r\ncommand = \"C:\\\\Program Files\\\\Tomadora\\\\Tomadora.exe\"\r\nargs = [\"mcp\"]\r\n"
+            "model = \"o3\"\r\n\r\n[mcp_servers.onnich]\r\ncommand = \"C:\\\\Program Files\\\\Onnich\\\\Onnich.exe\"\r\nargs = [\"mcp\"]\r\n"
         );
         let parsed: toml::Table = merged.parse().unwrap();
         assert_eq!(
-            parsed["mcp_servers"]["tomadora"]["command"].as_str(),
+            parsed["mcp_servers"]["onnich"]["command"].as_str(),
             Some(windows.command.as_str())
         );
     }
 
     #[test]
-    fn codex_refuses_tomadora_named_in_a_form_it_cannot_edit_safely() {
+    fn codex_refuses_onnich_named_in_a_form_it_cannot_edit_safely() {
         let ours = entry(&["mcp"]);
         for old in [
-            "mcp_servers.tomadora.command = \"x\"\n",
-            "[mcp_servers]\ntomadora = { command = \"x\" }\n",
-            "[mcp_servers]\ntomadora.command = \"x\"\n",
+            "mcp_servers.onnich.command = \"x\"\n",
+            "[mcp_servers]\nonnich = { command = \"x\" }\n",
+            "[mcp_servers]\nonnich.command = \"x\"\n",
             "mcp_servers = { other = { command = \"x\" } }\n",
             "[[mcp_servers]]\nname = \"x\"\n",
         ] {
@@ -1081,8 +1108,8 @@ mod tests {
     #[test]
     fn reads_dotted_keys_the_way_toml_does() {
         assert_eq!(
-            toml_key_path("mcp_servers . \"tomadora\""),
-            Some(vec!["mcp_servers".to_owned(), "tomadora".to_owned()])
+            toml_key_path("mcp_servers . \"onnich\""),
+            Some(vec!["mcp_servers".to_owned(), "onnich".to_owned()])
         );
         assert_eq!(
             toml_key_path("'a.b'.c"),

@@ -1,8 +1,8 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneNode, SceneGraph } from '@open-pencil/scene-graph'
-import type { Mat3 } from '@open-pencil/scene-graph/matrix'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { shownStatusState } from '@open-pencil/scene-graph/statuses'
+import type { Canvas } from '@onnich/canvaskit'
+import type { SceneNode, SceneGraph } from '@onnich/scene-graph'
+import type { Mat3 } from '@onnich/scene-graph/matrix'
+import type { Rect } from '@onnich/scene-graph/primitives'
+import { shownStatusState } from '@onnich/scene-graph/statuses'
 
 import type { RenderOverlays, SkiaRenderer } from '#core/canvas/renderer/skia'
 import { SECTION_TITLE_RADIUS } from '#core/constants'
@@ -261,14 +261,14 @@ export function drawFrameTitles(
       layout.fontWeight
     )
     drawTitleStatus(r, canvas, graph, node, layout, textWidth, transform.width * r.zoom, matrix)
-    // Forevector: the open task on a top-level frame, `#4` and its stage, after its name and status.
+    // The open task on a top-level frame, `#4` and its stage, after its name and status.
     const noted = drawFrameNote(r, canvas, graph, node, {
       layout,
       after: textWidth + room,
       screenWidth: transform.width * r.zoom,
       color: () => frameTitleColor(r, graph, node, layout, highlighted, overlays?.rotationPreview)
     })
-    // Forevector: who is editing inside the frame, after its name, status and task.
+    // Who is editing inside the frame, after its name, status and task.
     drawFrameEditors(r, canvas, graph, node, {
       layout,
       after: noted,

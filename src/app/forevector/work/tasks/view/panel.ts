@@ -1,5 +1,5 @@
 /**
- * Forevector: the right panel's Tasks tab, Aura's details-panel Tasks tab (aura-shell
+ * The right panel's Tasks tab, Aura's details-panel Tasks tab (aura-shell
  * `components/rightrail/RightRail.tsx:119`, opened by `setRightRailTab("tasks")` in `App.tsx:1731`
  * and `:4033`): whether it is the tab shown, and a new task asked for from elsewhere, such as the
  * canvas menu's "Add task", for the tab to open its create dialog on.

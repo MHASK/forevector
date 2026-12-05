@@ -1,9 +1,11 @@
-import type { OkHCLColor } from '@open-pencil/scene-graph/color'
+import { compact } from 'es-toolkit/array'
+
+import type { OkHCLColor } from '@onnich/scene-graph/color'
 
 import { parseValueText } from '@/components/color-picker-panel/model-rows'
 
 /**
- * Forevector: the colour formats the picker's format list offers, in the measured order: OKLCH
+ * The colour formats the picker's format list offers, in the measured order: OKLCH
  * first (our OkHCL format is OkLCh, so it is listed once, under the CSS name), then HSL, RGB and
  * Hex, then HSB, which the measured list lacks but the picker still edits.
  */
@@ -24,20 +26,30 @@ const round = (value: number, decimals = 1) => {
   return Math.round(value * factor) / factor
 }
 
+/** A colour model's text in the value field: its name, then its channels, space separated. */
+const modelText = (name: string, channels: readonly (number | string)[]) =>
+  `${name}(${channels.join(' ')})`
+
+/** The value field's text for `format`, without the alpha. */
+function colorText(format: string, source: ValueTextSource): string {
+  const { okhcl, rgb, hsl, hsb } = source
+  switch (format) {
+    case 'okhcl':
+      return modelText('oklch', [`${round(okhcl.l * 100)}%`, round(okhcl.c, 3), round(okhcl.h)])
+    case 'hsl':
+      return modelText('hsl', [round(hsl.h), `${round(hsl.s)}%`, `${round(hsl.l)}%`])
+    case 'hsb':
+      return modelText('hsb', [round(hsb.h), `${round(hsb.s)}%`, `${round(hsb.b)}%`])
+    case 'rgb':
+      return modelText('rgb', [Math.round(rgb.r), Math.round(rgb.g), Math.round(rgb.b)])
+    default:
+      return source.hex.toUpperCase()
+  }
+}
+
 /** The value field's text for `format`: the colour in that model, then its alpha after a slash. */
 export function formatValueText(format: string, source: ValueTextSource): string {
-  const { okhcl, rgb, hsl, hsb } = source
-  const value =
-    format === 'okhcl'
-      ? `oklch(${round(okhcl.l * 100)}% ${round(okhcl.c, 3)} ${round(okhcl.h)})`
-      : format === 'hsl'
-        ? `hsl(${round(hsl.h)} ${round(hsl.s)}% ${round(hsl.l)}%)`
-        : format === 'hsb'
-          ? `hsb(${round(hsb.h)} ${round(hsb.s)}% ${round(hsb.b)}%)`
-          : format === 'rgb'
-            ? `rgb(${Math.round(rgb.r)} ${Math.round(rgb.g)} ${Math.round(rgb.b)})`
-            : source.hex.toUpperCase()
-  return `${value} / ${Math.round(source.alpha * 100)}%`
+  return `${colorText(format, source)} / ${Math.round(source.alpha * 100)}%`
 }
 
 /** A colour typed into the value field: hex, OkLCh, or components in the document's profile. */
@@ -79,12 +91,14 @@ export function parseFormattedValue(text: string): ParsedValueText | null {
   if (hex) return { model: 'hex', ...hex }
   const match = text.trim().match(FUNCTION_TEXT)
   if (!match) return null
-  const [, name, inner, outerAlpha, outerPercent] = match
-  const [channelText, innerAlpha] = inner.split('/')
-  const tokens = channelText
-    .trim()
-    .split(/[\s,]+/)
-    .filter(Boolean)
+  const [, name, inner] = match
+  // A group the text left out, and an alpha with no slash before it, are undefined.
+  const outerAlpha = match.at(3)
+  const outerPercent = match.at(4)
+  const parts = inner.split('/')
+  const channelText = parts[0]
+  const innerAlpha = parts.at(1)
+  const tokens = compact(channelText.trim().split(/[\s,]+/))
   if (tokens.length < 3) return null
   const channels = tokens.slice(0, 4).map((token) => ({
     value: Number(token.replace(/(%|deg)$/i, '')),

@@ -1,4 +1,4 @@
-// Forevector: room activity, the internal metrics listener, and the event loop's lag warning.
+// Room activity, the internal metrics listener, and the event loop's lag warning.
 import { describe, expect, test } from 'bun:test'
 
 import { relayTicket, user } from '#cloud-tests/helpers/relay'
@@ -13,7 +13,7 @@ import {
 import { createRoomActivity } from '#cloud/runtime/node/relay-activity'
 import type { CloudLogFields } from '#cloud/server/logging'
 
-import { COLLAB_ACTIONS } from '@open-pencil/collab'
+import { COLLAB_ACTIONS } from '@onnich/collab'
 
 const welcome = encodeRelayServerFrame({ type: 'welcome', peerId: 'p', peers: [] })
 
@@ -142,11 +142,11 @@ describe('internal metrics', () => {
 
   test('listens on loopback port 8789 unless told otherwise, and nowhere when off', () => {
     expect(internalMetricsAddress({})).toEqual({ port: 8789, host: '127.0.0.1' })
-    expect(internalMetricsAddress({ TOMADORA_CLOUD_METRICS_PORT: '9100' })).toEqual({
+    expect(internalMetricsAddress({ ONNICH_CLOUD_METRICS_PORT: '9100' })).toEqual({
       port: 9100,
       host: '127.0.0.1'
     })
-    expect(internalMetricsAddress({ TOMADORA_CLOUD_METRICS_PORT: 'off' })).toBeNull()
+    expect(internalMetricsAddress({ ONNICH_CLOUD_METRICS_PORT: 'off' })).toBeNull()
   })
 
   test('leaves a port another server holds, rather than failing', async () => {

@@ -2,7 +2,7 @@
 import { basename } from 'pathe'
 import { computed, ref } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { gitInitChoice, startRepositoryAndSave } from '@/app/forevector/git/open'
 import AppButton from '@/components/ui/button/AppButton.vue'
@@ -33,7 +33,7 @@ async function submit() {
 </script>
 
 <template>
-  <!-- Forevector: Save to a git folder picked a folder in no repository; asks before starting one. -->
+  <!-- Save to a git folder picked a folder in no repository; asks before starting one. -->
   <AppFormDialog
     v-model:open="open"
     :heading="t.initHeading"

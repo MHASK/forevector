@@ -281,7 +281,7 @@ export function parseColor(value: string): RGB | null {
   const text = value.trim().toLowerCase()
   const hex = /^#([\da-f]{3,8})$/.exec(text)?.[1]
   if (hex) {
-    const full = hex.length <= 4 ? [...hex].map((c) => c + c).join('') : hex
+    const full = hex.length <= 4 ? hex.replaceAll(/./g, '$&$&') : hex
     return [0, 2, 4].map((at) => Number.parseInt(full.slice(at, at + 2), 16)) as RGB
   }
   const rgb = /^rgba?\(([^)]+)\)$/.exec(text)?.[1]

@@ -1,5 +1,5 @@
 /**
- * Forevector: the walk through a conversation's sent messages, as Aura's composer answers the arrow
+ * The walk through a conversation's sent messages, as Aura's composer answers the arrow
  * keys (aura-shell `components/composer/usePromptRecall.ts`): Up at the start of the field steps
  * back, keeping what was typed; Down at its end steps forward and, past the newest, puts back what
  * was typed. Only a bare arrow with the caret at the field's edge walks.

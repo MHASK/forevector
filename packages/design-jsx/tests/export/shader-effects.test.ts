@@ -2,11 +2,11 @@ import { describe, expect, test } from 'bun:test'
 
 import { createDesignJSXRenderer, sceneNodeToJSX, shaderEffect } from '#design-jsx/index'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@onnich/scene-graph'
 
 import { makeGraph, pageId } from './helpers'
 
-// Forevector: shader effects write their kind and settings, and read back the same.
+// Shader effects write their kind and settings, and read back the same.
 
 const renderer = createDesignJSXRenderer<never>({
   icon: () => Promise.resolve(null),

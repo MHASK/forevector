@@ -1,5 +1,5 @@
 /**
- * Forevector: the design memory's records as a file keeps them (`./model.ts`): the frames pinned
+ * The design memory's records as a file keeps them (`./model.ts`): the frames pinned
  * as the team's look, the rules people wrote, and the rules agents suggested for a person to take
  * or leave. Each record is one plugin-data entry on the document node, so it saves with the file
  * and travels in a room entry by entry: two people writing different rules at once both keep

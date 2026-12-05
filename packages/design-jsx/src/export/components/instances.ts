@@ -2,15 +2,15 @@ import { DESIGN_JSX_SUPPORTED_PROPERTIES } from '#design-jsx/definitions'
 import { designJSXHelpers } from '#design-jsx/helpers/index'
 import { countBy, isEmptyObject, isEqual } from 'es-toolkit'
 
-import { es } from '@open-pencil/emit'
+import { es } from '@onnich/emit'
 import type {
   ComponentPropertyDefinition,
   ComponentPropertyReference,
   SceneGraph,
   SceneNode
-} from '@open-pencil/scene-graph'
-import { componentPropertyDefinitions } from '@open-pencil/scene-graph/components'
-import { INSTANCE_OVERRIDE_FIELDS, instanceMainComponent } from '@open-pencil/scene-graph/instances'
+} from '@onnich/scene-graph'
+import { componentPropertyDefinitions } from '@onnich/scene-graph/components'
+import { INSTANCE_OVERRIDE_FIELDS, instanceMainComponent } from '@onnich/scene-graph/instances'
 
 import { collectProps, positionProps } from '../props'
 import { evaluatedValue, plainValue, type JSXProp, type JSXValue } from '../value'

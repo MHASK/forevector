@@ -1,6 +1,6 @@
 import { uniq } from 'es-toolkit'
 
-import { EDITOR_TOOLS, type EditorToolDef, type Tool } from '@open-pencil/core'
+import { EDITOR_TOOLS, type EditorToolDef, type Tool } from '@onnich/core'
 
 /** Toolbar buttons that run a command instead of switching the tool. */
 export const TOOLBAR_ACTIONS = ['insert-icon'] as const
@@ -26,7 +26,7 @@ export const PINNED_TOOLBAR_ENTRY: ToolbarEntry = 'SELECT'
 const HIDDEN_BY_DEFAULT: readonly ToolbarEntry[] = ['STICKY', 'SHAPE_WITH_TEXT', 'CONNECTOR']
 
 /**
- * Forevector: Figma UI3's toolbelt, in its order and flyouts: Move tools (Move, Hand, Scale),
+ * Figma UI3's toolbelt, in its order and flyouts: Move tools (Move, Hand, Scale),
  * Region tools (Frame, Section), Shape tools, Creation tools (Pen, Pencil), Text, Spec, Comment.
  * Tools Figma's toolbelt does not show stay in the layout, hidden, so Customize toolbar offers them.
  */

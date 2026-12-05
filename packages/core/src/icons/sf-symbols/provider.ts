@@ -1,8 +1,8 @@
 import * as v from 'valibot'
 
-import { parseColor } from '@open-pencil/scene-graph/color'
-import type { IconOptions } from '@open-pencil/scene-graph/icons'
-import { parseSVGPath } from '@open-pencil/scene-graph/parse-path'
+import { parseColor } from '@onnich/scene-graph/color'
+import type { IconOptions } from '@onnich/scene-graph/icons'
+import { parseSVGPath } from '@onnich/scene-graph/parse-path'
 
 import { tintedIconPath } from '#core/icons/artwork'
 import { resolveIconOptions } from '#core/icons/options'

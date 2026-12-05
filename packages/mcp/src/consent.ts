@@ -2,7 +2,7 @@ import { createInterface } from 'node:readline'
 
 import * as v from 'valibot'
 
-import { createDeferred } from '@open-pencil/std/async'
+import { createDeferred } from '@onnich/std/async'
 
 /** Whether a tool reads a file or writes one. */
 export type PathAccess = 'read' | 'write'
@@ -52,7 +52,7 @@ const answerSchema = v.pipe(
 )
 
 /**
- * Forevector: a step of a work tool the person allows first, such as archiving files or handing
+ * A step of a work tool the person allows first, such as archiving files or handing
  * a task to an agent (`src/app/forevector/work/tools/risk.ts` in the app, which says which).
  */
 export interface WorkConsentRequest {
@@ -75,7 +75,7 @@ export type WorkConsent = (request: WorkConsentRequest) => Promise<void>
 const workConsents = new WeakMap<PathConsent, WorkConsent>()
 
 /**
- * Forevector: the work consent that goes with `consent`: the one `stdioPathConsent` asks over the
+ * The work consent that goes with `consent`: the one `stdioPathConsent` asks over the
  * same streams. A consent without one, or no consent, lets every work step through, as a server
  * without a path consent lets every path inside its root through.
  */
@@ -97,7 +97,7 @@ export function workConsentSummary(request: Pick<WorkConsentRequest, 'action' | 
  * which neither the editor nor an agent can answer. An answer holds for the server's lifetime,
  * so saving the same file again does not ask again.
  *
- * Forevector: a work step asks over the same streams (`workConsentFor`), with the line
+ * A work step asks over the same streams (`workConsentFor`), with the line
  * `{ type: 'consent', id, tool, access: 'write', path, client, kind: 'work', risk, action, detail }`,
  * whose `path` is a one-line summary so a host that reads only file questions still shows what is
  * asked. Each work step asks again: allowing one archive does not allow the next.

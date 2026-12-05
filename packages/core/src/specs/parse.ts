@@ -5,7 +5,7 @@ import components from 'comark/plugins/components'
 import taskList from 'comark/plugins/task-list'
 import { renderMarkdown } from 'comark/render'
 
-import type { SpecBlock, SpecBlockKind } from '@open-pencil/scene-graph/specs'
+import type { SpecBlock, SpecBlockKind } from '@onnich/scene-graph/specs'
 
 import { isMarkdownElement, markdownChildren } from '#core/text/markdown/tree'
 
@@ -67,7 +67,7 @@ interface ParseHooks {
 /** Hands `found` the line ranges of the top-level reference definitions, before they are dropped. */
 function definitionLines(found: (lines: [number, number][]) => void): MarkdownExitPlugin {
   return (md) => {
-    md.core.ruler.before('strip_references', 'open-pencil-spec-definitions', (state) => {
+    md.core.ruler.before('strip_references', 'onnich-spec-definitions', (state) => {
       found(
         state.tokens.flatMap((token) =>
           token.type === 'reference_definition' && token.level === 0 && token.map ? [token.map] : []
@@ -81,11 +81,10 @@ function definitionLines(found: (lines: [number, number][]) => void): MarkdownEx
 function parser(hooks: ParseHooks = {}) {
   const plugins: ComarkPlugin[] = [components(), attributes(), taskList()]
   const { tokens, definitions } = hooks
-  if (tokens)
-    plugins.push({ name: 'open-pencil-spec-blocks', post: (state) => tokens(state.tokens) })
+  if (tokens) plugins.push({ name: 'onnich-spec-blocks', post: (state) => tokens(state.tokens) })
   if (definitions)
     plugins.push({
-      name: 'open-pencil-spec-definitions',
+      name: 'onnich-spec-definitions',
       markdownItPlugins: [definitionLines(definitions)]
     })
   return createMarkdownParser({ plugins })

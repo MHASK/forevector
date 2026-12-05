@@ -3,7 +3,7 @@ import { useElementSize, useEventListener } from '@vueuse/core'
 import { tv } from 'tailwind-variants'
 import { computed, onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   AGENT_PANE_BODY_MIN,
@@ -22,7 +22,7 @@ import agentTheme from '@/theme/forevector/work/agent'
 import HomeAgentPanel from './HomeAgentPanel.vue'
 
 /**
- * Forevector: Home's list with the agent docked at its end, Aura's `HomeAuraLayout` (aura-shell
+ * Home's list with the agent docked at its end, Aura's `HomeAuraLayout` (aura-shell
  * `components/home/HomeAuraLayout.tsx`): the list keeps the room it needs (360) and the pane takes
  * a width that can be dragged (320 to 720), bounded against the row it sits in, so a narrow
  * window never squeezes the list to a sliver. The divider is Aura's `PaneResizer`

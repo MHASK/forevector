@@ -1,31 +1,31 @@
 import { readFile, realpath, stat } from 'node:fs/promises'
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 
-import type { SkiaRenderer } from '@open-pencil/core/canvas'
-import { flushPendingComponentSync, startPendingComponentSync } from '@open-pencil/core/figma-api'
-import { BUILTIN_IO_FORMATS, IORegistry, isTomadoraFolderName } from '@open-pencil/core/io'
+import type { SkiaRenderer } from '@onnich/core/canvas'
+import { flushPendingComponentSync, startPendingComponentSync } from '@onnich/core/figma-api'
+import { BUILTIN_IO_FORMATS, IORegistry, isOnnichFolderName } from '@onnich/core/io'
 import {
   figThumbnailPageId,
   pendingFigPageOfNode,
   populateAllFigPages,
   populateFigPage
-} from '@open-pencil/core/io/formats/fig'
-import { headlessHTMLReader } from '@open-pencil/core/io/formats/html/import'
-import { headlessRenderer } from '@open-pencil/core/io/formats/raster'
+} from '@onnich/core/io/formats/fig'
+import { headlessHTMLReader } from '@onnich/core/io/formats/html/import'
+import { headlessRenderer } from '@onnich/core/io/formats/raster'
 import {
   computeAllLayouts,
   installTextMeasurer,
   layOutPreparedText,
   sizeAutoResizingText
-} from '@open-pencil/core/layout'
-import { writeFileAtomic } from '@open-pencil/core/node/fs'
+} from '@onnich/core/layout'
+import { writeFileAtomic } from '@onnich/core/node/fs'
 import {
   installTextInkMeasurer,
   prepareGraphFonts,
   type DocumentFontStatus
-} from '@open-pencil/core/text'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { collectSceneMutation } from '@open-pencil/scene-graph/mutation-impact'
+} from '@onnich/core/text'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { collectSceneMutation } from '@onnich/scene-graph/mutation-impact'
 
 import type { RequestedPage } from '#cli/app/target'
 import { installSystemFonts } from '#cli/fonts/system'
@@ -78,18 +78,18 @@ function documentImportReader(filePath: string) {
 }
 
 /**
- * Forevector: the file a document is read from: a `.tomadora` folder is read through its
+ * The file a document is read from: a `.tomadora` folder is read through its
  * `document.json`, which names every other file relative to the folder.
  */
 async function documentEntryFile(filePath: string): Promise<string> {
-  if (!isTomadoraFolderName(filePath)) return filePath
+  if (!isOnnichFolderName(filePath)) return filePath
   const info = await stat(filePath).catch(() => null)
   return info?.isDirectory() ? join(filePath, 'document.json') : filePath
 }
 
 export async function loadDocument(filePath: string): Promise<SceneGraph> {
   installSystemFonts()
-  // Forevector: a `.tomadora` folder reads through its `document.json`.
+  // A `.tomadora` folder reads through its `document.json`.
   const entryFile = await documentEntryFile(filePath)
   const bytes = new Uint8Array(await readFile(entryFile))
   // A format laid out as it is read places its layers by their text's size, which is measured

@@ -1,12 +1,12 @@
 <!--
-  Forevector: the last step: the first project, which Home then opens on. A new workspace has no
+  The last step: the first project, which Home then opens on. A new workspace has no
   team yet, so the project's team, named after the workspace and open to all in it, comes first.
   Skipping lands on Home without one.
 -->
 <script setup lang="ts">
 import { computed, onMounted, useId, useTemplateRef } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { WorkspaceSetup } from '@/app/forevector/workspace-setup/use'
 import AppButton from '@/components/ui/button/AppButton.vue'

@@ -8,9 +8,9 @@ import type {
   SceneGraph,
   SceneNode,
   TextLength
-} from '@open-pencil/scene-graph'
-import { BLACK } from '@open-pencil/scene-graph/constants'
-import { isDrawnPaint } from '@open-pencil/scene-graph/paints'
+} from '@onnich/scene-graph'
+import { BLACK } from '@onnich/scene-graph/constants'
+import { isDrawnPaint } from '@onnich/scene-graph/paints'
 import {
   hasTextList,
   listNumberFormat,
@@ -23,8 +23,8 @@ import {
   textParagraphRanges,
   type TextListItem,
   type TextParagraphRange
-} from '@open-pencil/scene-graph/text'
-import { resolveNodeTextDirection } from '@open-pencil/scene-graph/text/direction'
+} from '@onnich/scene-graph/text'
+import { resolveNodeTextDirection } from '@onnich/scene-graph/text/direction'
 
 import type { DesignElement, DesignNode, DesignStyleDeclaration } from '../types'
 import { cssColor, fillToCSS, letterSpacingToCSS, lineHeightToCSS, showsOnlyShaders } from './css'

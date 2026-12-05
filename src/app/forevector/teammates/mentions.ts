@@ -1,12 +1,12 @@
 /**
- * Forevector: comments addressed to an agent, which it reads with `get_mentions`. Anyone in the
+ * Comments addressed to an agent, which it reads with `get_mentions`. Anyone in the
  * room writes "@Codex · Nblessing" in a comment or a reply, as a person is mentioned; the comment
  * reaches every app with the room's document, and the app running that agent answers it from
  * there. A mention matches the agent's name in the room however its separator was typed
  * ("@Codex Nblessing", "@codex - nblessing"), and the program's name alone when no other agent
  * in the room goes by it. A mention the agent replied to after is answered.
  */
-import { liveReplies, readComments } from '@open-pencil/scene-graph/comments'
+import { liveReplies, readComments } from '@onnich/scene-graph/comments'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import { presenceOf } from '@/app/presence/registry'

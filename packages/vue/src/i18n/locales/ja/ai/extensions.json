@@ -36,7 +36,7 @@
   "stdioEnabled": "このサーバーを使う",
   "stdioContinue": "続ける",
   "stdioApproveTitle": "このコマンドの実行を許可しますか？",
-  "stdioApproveDescription": "モデルがツールを必要とするとき、Tomadora はこのプログラムをあなたの権限で起動します。信頼できる場合にのみ許可してください。",
+  "stdioApproveDescription": "モデルがツールを必要とするとき、Onnich はこのプログラムをあなたの権限で起動します。信頼できる場合にのみ許可してください。",
   "stdioApproveVariables": "{names} を設定して実行します。",
   "stdioAllow": "許可",
   "stdioBack": "戻る",

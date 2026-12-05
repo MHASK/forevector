@@ -23,7 +23,7 @@ import { createBetterAuthAdapter, parseCloudServerConfig } from '#cloud/server'
 import { CLOUD_RATE_LIMITS, PostgresRateLimitStore } from '#cloud/server/rate-limit'
 import * as v from 'valibot'
 
-import { HOUR_MS, MINUTE_MS } from '@open-pencil/std/timing'
+import { HOUR_MS, MINUTE_MS } from '@onnich/std/timing'
 
 const config = parseCloudServerConfig({ ...accountAuthenticationConfig, oauthEnabled: true })
 const resource = cloudMCPResource(config.publicURL)

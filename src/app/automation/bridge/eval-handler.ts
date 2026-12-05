@@ -1,6 +1,6 @@
-import type { FigmaAPI } from '@open-pencil/core/figma-api'
-import { compileScript } from '@open-pencil/core/tools'
-import { isRecord } from '@open-pencil/std/records'
+import type { FigmaAPI } from '@onnich/core/figma-api'
+import { compileScript } from '@onnich/core/tools'
+import { isRecord } from '@onnich/std/records'
 
 import { agentViewOf, readAgentSession, withSubagent } from '@/app/automation/agents'
 import type { AutomationTarget } from '@/app/automation/bridge/target'
@@ -15,7 +15,7 @@ type FigmaFactory = (
 ) => FigmaAPI
 
 /**
- * Forevector: the view of the agent whose session sent the script, once it is at work in the
+ * The view of the agent whose session sent the script, once it is at work in the
  * document, which the script's page switches, selections and scrolling move. Without one they
  * stay the script's own; the person's view never moves.
  */

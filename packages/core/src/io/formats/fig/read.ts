@@ -1,7 +1,7 @@
-import type { FigPageManifestEntry } from '@open-pencil/kiwi/fig'
-import { loadFigDataDecompressor } from '@open-pencil/kiwi/fig/container'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { toError } from '@open-pencil/std/errors'
+import type { FigPageManifestEntry } from '@onnich/kiwi/fig'
+import { loadFigDataDecompressor } from '@onnich/kiwi/fig/container'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { toError } from '@onnich/std/errors'
 
 import { IS_BROWSER } from '#core/constants'
 import { deserializeSceneGraph } from '#core/kiwi/fig/parse/transfer'

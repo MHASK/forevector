@@ -1,11 +1,11 @@
 /**
- * Forevector: the approval the status menu and Dev Mode show for the selection: who marked the one
+ * The approval the status menu and Dev Mode show for the selection: who marked the one
  * selected layer Ready for dev and when, and whether it changed since.
  */
 import type { ComputedRef } from 'vue'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { useSceneComputed } from '@onnich/vue/internal/scene-computed'
 
 import { useEditorStore } from '@/app/editor/active-store'
 

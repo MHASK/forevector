@@ -1,8 +1,8 @@
 import type { BaseNode } from '@figma/plugin-typings/plugin-api-standalone'
 import * as v from 'valibot'
 
-import { computeBounds } from '@open-pencil/scene-graph/geometry'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+import { computeBounds } from '@onnich/scene-graph/geometry'
+import type { Rect, Vector } from '@onnich/scene-graph/primitives'
 
 import { ZOOM_MAX, ZOOM_MIN } from '#core/constants'
 import type { FigmaNodeProxy } from '#core/figma-api/proxy'
@@ -22,7 +22,7 @@ export interface FigmaViewportHost {
   fit(pageId: string, bounds: Rect): void
 }
 
-/** A node a script passes: one of the API's, typed as Figma's or as OpenPencil's proxy. */
+/** A node a script passes: one of the API's, typed as Figma's or as Onnich's proxy. */
 type ViewportNode = BaseNode | FigmaNodeProxy
 
 /** Figma's `figma.viewport`, checked against its `ViewportAPI` in `compatibility.ts`. */

@@ -15,12 +15,21 @@ const idSchema = v.pipe(v.string(), v.nonEmpty())
  * one without a token to invite the editor to register.
  */
 /**
- * Forevector: the close code a server ends an editor's socket with when a newer editor registered
+ * The close code a server ends an editor's socket with when a newer editor registered
  * in its place. The superseded editor waits until its person comes back to it, focusing its window
  * or tab, before it registers again; reconnecting at once would take the server back from the newer
  * editor, which would do the same, and agents' calls would fail while the two traded places.
  */
 export const AUTOMATION_SUPERSEDED_CLOSE_CODE = 4001
+
+/**
+ * How often an MCP client's bridge tells the editor its session is alive (`agent_session_alive`),
+ * and how long the editor goes without hearing it before the session's agents leave: a client that
+ * crashed or was killed says no goodbye, and its agents must not hold frames and prompts for
+ * minutes.
+ */
+export const AGENT_SESSION_HEARTBEAT_MS = 2_000
+export const AGENT_SESSION_SILENT_MS = 6_000
 
 export const automationRegisterSchema = v.object({
   type: v.literal('register'),

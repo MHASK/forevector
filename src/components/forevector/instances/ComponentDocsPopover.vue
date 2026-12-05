@@ -7,10 +7,10 @@
 import { PopoverClose, PopoverContent, PopoverPortal, PopoverTrigger } from 'reka-ui'
 import { ref, watch } from 'vue'
 
-import { getNodeEditCapability } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useRetainedPopup } from '@open-pencil/vue/lifecycle/retention'
+import { getNodeEditCapability } from '@onnich/core'
+import type { SceneNode } from '@onnich/scene-graph'
+import { useMessages } from '@onnich/vue/i18n'
+import { useRetainedPopup } from '@onnich/vue/lifecycle/retention'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import AppButton from '@/components/ui/button/AppButton.vue'

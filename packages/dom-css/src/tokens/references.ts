@@ -1,6 +1,6 @@
-import type { Effect, SceneGraph, SceneNode, Variable } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { effectBindingTarget, type EffectBindingProperty } from '@open-pencil/scene-graph/variables'
+import type { Effect, SceneGraph, SceneNode, Variable } from '@onnich/scene-graph'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { effectBindingTarget, type EffectBindingProperty } from '@onnich/scene-graph/variables'
 
 import { collectionVariables, variableCSSNames, variableNamespace } from './names'
 import { modeAttribute } from './stylesheet'

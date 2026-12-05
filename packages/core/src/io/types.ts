@@ -1,5 +1,5 @@
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import type { SceneGraph, SceneNode, ColorProfile } from '@open-pencil/scene-graph'
+import type { CanvasKit } from '@onnich/canvaskit'
+import type { SceneGraph, SceneNode, ColorProfile } from '@onnich/scene-graph'
 
 import type { SkiaRenderer } from '#core/canvas'
 import type { IconProvider } from '#core/icons'
@@ -96,16 +96,16 @@ export interface SVGExportOptions {
   colorSpace?: ColorProfile
   /** Receives each effect the export leaves out because SVG cannot draw it. */
   onWarning?: (warning: ExportEffectWarning) => void
-  /** Forevector: Figma's "Include id attribute", each layer's name as its element's `id`. */
+  /** Figma's "Include id attribute", each layer's name as its element's `id`. */
   layerIds?: boolean
-  /** Forevector: size the drawing to the layers' boxes rather than everything they draw. */
+  /** Size the drawing to the layers' boxes rather than everything they draw. */
   useAbsoluteBounds?: boolean
   /**
-   * Forevector: Figma's "Outline text", glyphs as paths; needs the host's renderer, without which
+   * Figma's "Outline text", glyphs as paths; needs the host's renderer, without which
    * text stays `<text>`.
    */
   outlineText?: boolean
-  /** Forevector: Figma's "Simplify stroke", aligned strokes on boxes and ellipses without a clip. */
+  /** Figma's "Simplify stroke", aligned strokes on boxes and ellipses without a clip. */
   simplifyStroke?: boolean
 }
 

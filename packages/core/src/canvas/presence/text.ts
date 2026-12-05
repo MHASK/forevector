@@ -1,6 +1,6 @@
-import type { Canvas, Paragraph } from '@open-pencil/canvaskit'
-import { faceLoadKey } from '@open-pencil/scene-graph/font-style'
-import { detectTextDirection } from '@open-pencil/scene-graph/text/direction'
+import type { Canvas, Paragraph } from '@onnich/canvaskit'
+import { faceLoadKey } from '@onnich/scene-graph/font-style'
+import { detectTextDirection } from '@onnich/scene-graph/text/direction'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { drawEmojiAt } from '#core/canvas/text/emoji'
@@ -11,7 +11,7 @@ import { makeParagraphBuilder } from '#core/text/font/collection'
 import { resolveParagraphFontFamilies } from '#core/text/font/families'
 
 /*
- * Forevector: the text of cursor labels and chat bubbles, shaped as other canvas labels are
+ * The text of cursor labels and chat bubbles, shaped as other canvas labels are
  * (fallback fonts, right-to-left names), with what those lack: letter spacing for the hairline
  * tags, and more than one line for a chat message. A handful of cursors are on screen at once, so
  * a small cache per renderer keeps their paragraphs between frames.

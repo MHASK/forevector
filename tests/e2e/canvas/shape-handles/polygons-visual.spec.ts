@@ -7,8 +7,8 @@ const editor = useEditorSetupWithClear('/?test&no-chrome&no-rulers')
 
 test('rounded and smoothed polygons and stars', async () => {
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const shapes: Array<{
       type: 'POLYGON' | 'STAR'
       pointCount: number

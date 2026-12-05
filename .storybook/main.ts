@@ -1,7 +1,7 @@
 import type { StorybookConfig } from '@storybook/vue3-vite'
 import type { PluginOption } from 'vite'
 
-import { ensureBrandAssets } from '@open-pencil/brand-tools'
+import { ensureBrandAssets } from '@onnich/brand-tools'
 
 function flattenPlugins(plugins: PluginOption[]): PluginOption[] {
   return plugins.flatMap((plugin) => (Array.isArray(plugin) ? flattenPlugins(plugin) : [plugin]))
@@ -21,7 +21,7 @@ const config: StorybookConfig = {
     // Storybook's template plugin aliases `vue` as a prefix, which sends `vue/server-renderer`,
     // what email previews render with, to the compiling build too; the alias below replaces it.
     const excludedPluginPrefixes = [
-      'open-pencil-automation',
+      'onnich-automation',
       'vite-plugin-pwa',
       'storybook:vue-template-compilation'
     ]

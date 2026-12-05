@@ -1,8 +1,8 @@
 import { afterEach, expect, mock, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import type { SkiaRenderer } from '@open-pencil/core/canvas'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { createEditor } from '@onnich/core'
+import type { SkiaRenderer } from '@onnich/core/canvas'
+import { SceneGraph } from '@onnich/scene-graph'
 
 import { fontManager } from '#core/text/font/manager'
 
@@ -37,7 +37,7 @@ test('text held back while its fonts were prepared is drawn again once the last 
   expect(redrawNode.mock.calls).toEqual([[text.id, editor.graph]])
 })
 
-// Forevector: a page prepared before it shows, as on a switch back, drew nothing without it.
+// A page prepared before it shows, as on a switch back, drew nothing without it.
 test('text held back while nothing drew it is not drawn again', () => {
   const { editor, redrawNode, text } = setup()
   fontManager.blockNodesUntilFontsResolve(editor.graph, [text.id])

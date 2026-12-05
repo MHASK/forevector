@@ -10,7 +10,7 @@ import {
 } from 'reka-ui'
 import { ref } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useJoinRoom } from '@/app/collab/join'
 import { showOpenURLDialog } from '@/app/document/io/url/dialog'
@@ -25,7 +25,7 @@ import { usePopoverUI } from '@/components/ui/overlay/popover'
 import { fileBrowser } from './ui'
 
 /**
- * Forevector: the header's More pill, as Figma's: what Home offers besides creating, which is
+ * The header's More pill, as Figma's: what Home offers besides creating, which is
  * importing files into the place Home shows, opening a file or a web page by its address, and
  * joining someone's room by its link or ID, a prototype link among them.
  */

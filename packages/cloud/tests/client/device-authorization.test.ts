@@ -3,7 +3,7 @@ import { describe, expect, test } from 'bun:test'
 import { pollCloudDeviceToken, requestCloudDeviceAuthorization } from '#cloud/client'
 import type { CloudDeviceAuthorization, CloudFetch } from '#cloud/client'
 import type { CloudDiscovery } from '#cloud/contract'
-// Forevector: Tomadora's names.
+// Onnich's names.
 import * as v from 'valibot'
 
 const requestBodySchema = v.pipe(v.string(), v.parseJson(), v.object({ client_id: v.string() }))

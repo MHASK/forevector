@@ -13,7 +13,7 @@ const discoveryFileSchema = v.pipe(
   v.object({ httpPort: v.number(), authToken: v.string() })
 )
 
-const NOT_INSTALLED = 'MCP automation is not installed'
+const NOT_INSTALLED = 'This build of Onnich doesn’t include the MCP server'
 
 async function openMCPSettings(): Promise<void> {
   // The platform shortcut is how the existing native settings spec opens Settings.
@@ -25,7 +25,11 @@ async function openMCPSettings(): Promise<void> {
       ),
     { timeout: 10_000, timeoutMsg: 'Settings did not open' }
   )
-  await (await $('[data-test-id="settings-section-mcp"]')).click()
+  // MCP is a page under AI, drawn only while AI or one of its pages is open.
+  await (await $('[data-test-id="settings-section-ai"]')).click()
+  const mcp = await $('[data-test-id="settings-section-mcp"]')
+  await mcp.waitForDisplayed({ timeout: 10_000 })
+  await mcp.click()
   await browser.waitUntil(
     () =>
       browser.execute(() =>
@@ -107,17 +111,17 @@ describe('native MCP server lifecycle', () => {
 
   it('uses the server it resolves, or reports why it cannot', async () => {
     await browser.waitUntil(
-      async () => browser.execute(() => Boolean(window.openPencil?.getStore?.())),
-      { timeout: 30_000, timeoutMsg: 'OpenPencil editor did not initialize' }
+      async () => browser.execute(() => Boolean(window.onnich?.getStore?.())),
+      { timeout: 30_000, timeoutMsg: 'Onnich editor did not initialize' }
     )
     await openMCPSettings()
 
-    // The app resolves the binary through the PATH it derives from the login
-    // shell, so assert what it resolved rather than injecting a fixture.
+    // The app starts only the server bundled beside its executable, so assert
+    // what it found rather than injecting a fixture.
     const lookup = await invokeNative<{ available: boolean; path: string | null }>('mcp_lookup')
 
     if (!lookup.available || !lookup.path) {
-      // Without a global install the reason must be the install itself.
+      // Without the bundled server the reason must be the missing server.
       await waitForStatus('Error')
       assert.equal(await mcpAlert(), NOT_INSTALLED)
       return
@@ -129,14 +133,14 @@ describe('native MCP server lifecycle', () => {
       const detail = await mcpFailureDetail()
       assert.match(
         detail ?? '',
-        /requires @open-pencil\/mcp|major\.minor compatibility/,
+        /major\.minor compatibility/,
         `resolved ${lookup.path} but failed without a version explanation: ${detail}`
       )
       return
     }
 
     await waitForStatus('Running')
-    const discoveryPath = process.env.OPENPENCIL_MCP_DISCOVERY_PATH
+    const discoveryPath = process.env.ONNICH_MCP_DISCOVERY_PATH
     assert.ok(discoveryPath, 'discovery path missing from the wdio configuration')
     const discovery = v.parse(discoveryFileSchema, readFileSync(discoveryPath, 'utf8'))
     assert.ok(discovery.authToken, 'discovery file omitted the auth token')
@@ -148,7 +152,7 @@ describe('native MCP server lifecycle', () => {
     assert.equal(health.status, 200)
     assert.equal(v.parse(healthSchema, await health.text()).status, 'ok')
 
-    // Hiding the resolved binary must report the missing install, and restoring
+    // Hiding the bundled binary must report the missing server, and restoring
     // it must recover without relaunching the app.
     const hidden = `${lookup.path}.native-test-hidden`
     renameSync(lookup.path, hidden)

@@ -11,7 +11,7 @@ import { parseHarnessRequest } from '#harness/protocol'
 import { HarnessSessionService } from '#harness/service'
 import { FileResumeStateStore } from '#harness/session-store'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@onnich/std/errors'
 
 import packageJSON from '../package.json' with { type: 'json' }
 
@@ -24,9 +24,9 @@ if (process.argv.includes('--version')) {
 const writeProtocol = reserveProtocolOutput()
 
 const stateRoot =
-  process.env.OPENPENCIL_HARNESS_STATE_DIR ?? join(homedir(), '.open-pencil', 'harness-sessions')
-const agentDir = process.env.OPENPENCIL_HARNESS_AGENT_DIR
-const apiKey = process.env.OPENPENCIL_HARNESS_API_KEY
+  process.env.ONNICH_HARNESS_STATE_DIR ?? join(homedir(), '.onnich', 'harness-sessions')
+const agentDir = process.env.ONNICH_HARNESS_AGENT_DIR
+const apiKey = process.env.ONNICH_HARNESS_API_KEY
 const backendOptions: PiHarnessBackendOptions = {}
 if (agentDir) backendOptions.agentDir = agentDir
 if (apiKey) backendOptions.apiKey = apiKey

@@ -1,5 +1,5 @@
 import { detectPlatform, matchesKeyboardEvent, type HotkeyChord } from '@tanstack/hotkeys'
-// Forevector: comment text renders its single line breaks (`commentLineBreaksPlugin`).
+// Comment text renders its single line breaks (`commentLineBreaksPlugin`).
 import { defineComarkPlugin, type Node } from 'comark'
 import { findKey } from 'es-toolkit'
 
@@ -158,7 +158,7 @@ export function commentPreview(text: string): string {
     .trim()
 }
 
-/** Forevector: elements whose text keeps its own lines: code. */
+/** Elements whose text keeps its own lines: code. */
 const KEEPS_OWN_LINES = new Set(['pre', 'code'])
 
 function withLineBreaks(nodes: readonly Node[]): Node[] {
@@ -177,7 +177,7 @@ function withLineBreaks(nodes: readonly Node[]): Node[] {
 }
 
 /**
- * Forevector: a single line break in a comment shows as one, as Shift+Enter wrote it, where
+ * A single line break in a comment shows as one, as Shift+Enter wrote it, where
  * Markdown would run the lines together as a soft break (user, 2026-12-04: "line breaks must
  * survive posting"). Code keeps its own lines; bold, italic, links and lists stay as they are.
  */

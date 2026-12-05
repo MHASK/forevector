@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneGraphEvents, SceneNode } from '@open-pencil/scene-graph'
-import { TRANSFORM_FIELDS } from '@open-pencil/scene-graph/fields'
+import type { SceneGraph, SceneGraphEvents, SceneNode } from '@onnich/scene-graph'
+import { TRANSFORM_FIELDS } from '@onnich/scene-graph/fields'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { markFlowChanged } from '#core/layout/derived'
@@ -110,7 +110,7 @@ function invalidateRenderersForChange(
     if (Object.keys(changes).some((key) => TILED_CHUNK_TOPOLOGY_KEYS.has(key as keyof SceneNode))) {
       renderer.tiledScene.invalidateStructure(id, graph.getNode(id)?.parentId ?? null)
     } else {
-      // Forevector: the fields changed, so a container's own change keeps its contents' pictures.
+      // The fields changed, so a container's own change keeps its contents' pictures.
       renderer.tiledScene.invalidateNode(id, graph, Object.keys(changes))
     }
   }

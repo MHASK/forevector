@@ -1,10 +1,10 @@
-import { createDocumentGraph } from '@open-pencil/core'
-import { renderRoots } from '@open-pencil/core/design-jsx'
-import { setPageBackgrounds } from '@open-pencil/core/figma-api'
-import type { TreeNode } from '@open-pencil/design-jsx'
-import { Fragment } from '@open-pencil/design-jsx/jsx-runtime'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { colorToFill } from '@open-pencil/scene-graph/color'
+import { createDocumentGraph } from '@onnich/core'
+import { renderRoots } from '@onnich/core/design-jsx'
+import { setPageBackgrounds } from '@onnich/core/figma-api'
+import type { TreeNode } from '@onnich/design-jsx'
+import { Fragment } from '@onnich/design-jsx/jsx-runtime'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { colorToFill } from '@onnich/scene-graph/color'
 
 import {
   changeAnimation,
@@ -24,7 +24,7 @@ import type { WelcomeCopy } from './copy'
 import { column, COLUMN, FONT, LOOK, words } from './kit'
 
 /**
- * Forevector: the welcome file, built as a document graph from design JSX: a title, then six
+ * The welcome file, built as a document graph from design JSX: a title, then six
  * columns side by side, each a numbered tour of one part of the app with examples to select, and
  * beside the last a section with the two screens column D wires into a prototype. Text is
  * measured by whichever editor canvas is open, so build it while one is (`file.ts`).

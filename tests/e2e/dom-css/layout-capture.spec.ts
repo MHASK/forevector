@@ -6,7 +6,7 @@ import {
   type DesignDocument,
   type DesignElement,
   type DesignNode
-} from '@open-pencil/dom-css'
+} from '@onnich/dom-css'
 
 import {
   browserImportedLayers,
@@ -43,7 +43,7 @@ function captured(
   })
 }
 
-test.describe('@open-pencil/dom-css browser layout capture', () => {
+test.describe('@onnich/dom-css browser layout capture', () => {
   test('records grid and flex boxes in document coordinates', async ({ page }) => {
     const document = await captured(
       page,
@@ -175,11 +175,11 @@ test.describe('@open-pencil/dom-css browser layout capture', () => {
   test('runs none of the page’s event handlers', async ({ page }) => {
     await browserImportedLayerSummaries(
       page,
-      `<img src="missing.png" onerror="top.openPencilImportRan = true"><svg onload="top.openPencilImportRan = true"></svg>`,
+      `<img src="missing.png" onerror="top.onnichImportRan = true"><svg onload="top.onnichImportRan = true"></svg>`,
       VIEWPORT
     )
 
-    expect(await page.evaluate(() => 'openPencilImportRan' in window)).toBe(false)
+    expect(await page.evaluate(() => 'onnichImportRan' in window)).toBe(false)
   })
 
   test('numbers generated content with the page’s CSS counters', async ({ page }) => {

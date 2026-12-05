@@ -5,8 +5,8 @@ import { useRouter } from 'vue-router'
 import IconFrame from '~icons/lucide/frame'
 import IconPenTool from '~icons/lucide/pen-tool'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { listWorkspaceLibraries, useHomeCloud } from '@/app/cloud/integration'
 import { useEditedTime } from '@/app/forevector/edited'
@@ -19,7 +19,7 @@ import FileBrowserTabs from './FileBrowserTabs.vue'
 import { fileBrowser } from './ui'
 
 /**
- * Forevector: Resources, laid out as Figma's: tabs for the team's component libraries and its
+ * Resources, laid out as Figma's: tabs for the team's component libraries and its
  * templates, each listing only what there is. Libraries are those published in the team server's
  * workspaces, or, signed out, this browser's. Templates are the tour, and the sample canvas
  * while canvases are offered.

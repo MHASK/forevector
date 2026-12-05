@@ -1,4 +1,4 @@
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import type { Rect } from '@onnich/scene-graph/primitives'
 
 import { expect, test, useEditorSetupWithClear } from '#tests/e2e/fixtures'
 
@@ -9,8 +9,8 @@ const editor = useEditorSetupWithClear('/?test&no-chrome')
 async function selectLayer(box: Rect, rotation = 0) {
   await editor.page.evaluate(
     ({ box, rotation }) => {
-      const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      const store = window.onnich?.getStore?.()
+      if (!store) throw new Error('Onnich store not initialized')
       const layer = store.graph.createNode('RECTANGLE', store.state.currentPageId, {
         ...box,
         rotation,

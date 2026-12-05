@@ -1,5 +1,5 @@
 <!--
-  Forevector: making a workspace or a team, in the first run's frame: the steps down the left,
+  Making a workspace or a team, in the first run's frame: the steps down the left,
   each reached one open again, one page beside them. It ends on Home in what was made; Close at
   the title bar's end leaves it there, keeping what the steps so far made.
 -->
@@ -7,7 +7,7 @@
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { cloudConnection } from '@/app/cloud/sessions/connection'
 import { selectHomeScope, type HomeScope } from '@/app/cloud/teams/browser'

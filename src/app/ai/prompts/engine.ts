@@ -65,7 +65,7 @@ function tidy(text: string): string {
 
 /**
  * The prompt `id`, filled with `variables`: the person's own template when they wrote one, else
- * OpenPencil's. A template of theirs that cannot render gives way to OpenPencil's, so a mistake
+ * Onnich's. A template of theirs that cannot render gives way to Onnich's, so a mistake
  * in Settings never stops the work it is for.
  */
 export async function renderPrompt<Id extends TemplatePrompt>(

@@ -1,4 +1,4 @@
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { expect, test } from '#tests/e2e/fixtures'
 import { CanvasHelper } from '#tests/helpers/canvas'
@@ -13,7 +13,7 @@ test('a move the host cancels mid-drag goes back and leaves no new step', async 
   await canvas.pressKey('v')
   const read = () =>
     page.evaluate(() => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.onnich?.getStore?.()
       const [id] = store?.state.selectedIds ?? []
       const node = id ? store?.graph.getNode(id) : undefined
       return { x: node?.x, y: node?.y, undo: store?.undo.undoLabel }
@@ -25,7 +25,7 @@ test('a move the host cancels mid-drag goes back and leaves no new step', async 
   await page.mouse.down()
   await page.mouse.move(box.x + 200, box.y + 170, { steps: 5 })
   expect((await read()).x).not.toBe(before.x)
-  await page.evaluate(() => window.openPencil?.getStore?.().cancelGesture())
+  await page.evaluate(() => window.onnich?.getStore?.().cancelGesture())
   await page.mouse.move(box.x + 240, box.y + 200, { steps: 5 })
   await page.mouse.up()
 

@@ -7,7 +7,7 @@ import { computed, nextTick, onBeforeUnmount, shallowRef, useTemplateRef, watch 
  * screen space, the artboards' titles and the outlines of what is hovered and selected. Focused
  * view shows one artboard alone, fitted or filling the width.
  */
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import { viewOnly } from '@/app/forevector/canvas/cloud'
 import {

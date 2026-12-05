@@ -3,6 +3,8 @@
  * into its parts, shadows and borders join theirs), Tailwind v4 theme namespaces, and the nested
  * objects JS and JSON output use.
  */
+import { colorTokenCSS } from '@onnich/core/io/formats/design-tokens'
+
 import { type ResolvedToken } from './tokens'
 
 type JSONObject = Record<string, unknown>
@@ -24,6 +26,11 @@ export function cssVariable(name: string, prefix = ''): string {
   return `--${prefix ? `${prefix}-` : ''}${kebab(name)}`
 }
 
+/** A color as CSS: a string as written, a DTCG color object as the token import reads it. */
+function colorCSS(value: unknown): string {
+  return typeof value === 'string' ? value : (colorTokenCSS(value) ?? String(value))
+}
+
 function shadowText(value: unknown): string {
   const one = (shadow: unknown) => {
     if (!isObject(shadow)) return String(shadow)
@@ -34,7 +41,7 @@ function shadowText(value: unknown): string {
       shadow.blur ?? 0
     ]
     const spread = shadow.spread ?? 0
-    return `${inset}${parts.map(px).join(' ')} ${px(spread)} ${String(shadow.color ?? '#000')}`
+    return `${inset}${parts.map(px).join(' ')} ${px(spread)} ${colorCSS(shadow.color ?? '#000')}`
   }
   return Array.isArray(value) ? value.map(one).join(', ') : one(value)
 }
@@ -63,11 +70,9 @@ export function cssDeclarations(token: ResolvedToken, prefix = ''): [string, str
   }
   if (token.type === 'shadow') return [[name, shadowText(value)]]
   if (token.type === 'border' && isObject(value)) {
+    const style: unknown = value.style ?? 'solid'
     return [
-      [
-        name,
-        `${px(value.width ?? 1)} ${String(value.style ?? 'solid')} ${String(value.color ?? 'currentColor')}`
-      ]
+      [name, `${px(value.width ?? 1)} ${String(style)} ${colorCSS(value.color ?? 'currentColor')}`]
     ]
   }
   if (token.type === 'cubicBezier' && Array.isArray(value))
@@ -77,6 +82,7 @@ export function cssDeclarations(token: ResolvedToken, prefix = ''): [string, str
 
 function cssValue(type: string, value: unknown): string {
   if (Array.isArray(value)) return value.map(String).join(', ')
+  if (type === 'color') return colorCSS(value)
   if (
     typeof value === 'number' &&
     (type === 'dimension' || type === 'fontSize' || type === 'letterSpacing')

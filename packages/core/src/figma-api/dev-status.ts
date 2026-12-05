@@ -8,7 +8,7 @@ import {
   statusPlacement,
   STATUS_NODE_TYPES,
   type FigmaDevStatus
-} from '@open-pencil/scene-graph/statuses'
+} from '@onnich/scene-graph/statuses'
 
 import { graphOf } from '#core/figma-api/graph'
 

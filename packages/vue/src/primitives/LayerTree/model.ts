@@ -1,11 +1,11 @@
 import { isEmptyObject, isEqual, pick } from 'es-toolkit'
 import { toRaw } from 'vue'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { embedsLayer, isGeneratedFrame } from '@open-pencil/scene-graph/generated'
-import { readIcon } from '@open-pencil/scene-graph/icons'
-import type { ShapeWithTextType } from '@open-pencil/scene-graph/shape-with-text'
-import { slotPropertyId } from '@open-pencil/scene-graph/slots'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { embedsLayer, isGeneratedFrame } from '@onnich/scene-graph/generated'
+import { readIcon } from '@onnich/scene-graph/icons'
+import type { ShapeWithTextType } from '@onnich/scene-graph/shape-with-text'
+import { slotPropertyId } from '@onnich/scene-graph/slots'
 
 import { LAYER_OUTLINE_FIELDS } from '#vue/primitives/LayerTree/context'
 import type {
@@ -40,7 +40,7 @@ function showsImage(node: SceneNode): boolean {
   )
 }
 
-/** Forevector: whether the layer shows a video fill or stroke, marked apart from images. */
+/** Whether the layer shows a video fill or stroke, marked apart from images. */
 function showsVideo(node: SceneNode): boolean {
   return [...node.fills, ...node.strokes].some(
     (paint) => paint.type === 'VIDEO' && paint.visible && paint.opacity > 0

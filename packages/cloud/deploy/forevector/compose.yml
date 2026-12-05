@@ -51,7 +51,7 @@ services:
       SMTP_HOST: ${SMTP_HOST:-mailpit}
       SMTP_PORT: ${SMTP_PORT:-1025}
       SMTP_SECURE: ${SMTP_SECURE:-false}
-      SMTP_FROM: ${SMTP_FROM:-Tomadora <forevector@localhost>}
+      SMTP_FROM: ${SMTP_FROM:-Onnich <forevector@localhost>}
       DATABASE_URL: postgresql://forevector:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/forevector
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Set BETTER_AUTH_SECRET in .env (openssl rand -hex 32)}
       S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:?Set S3_ACCESS_KEY_ID in .env}
@@ -59,11 +59,8 @@ services:
       TURN_SECRET: ${TURN_SECRET:?Set TURN_SECRET in .env (openssl rand -hex 32)}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
-      # The server reads the TOMADORA_ names first; the OPENPENCIL_ ones serve older images.
-      TOMADORA_CLOUD_SMTP_USER: ${SMTP_USER:-}
-      TOMADORA_CLOUD_SMTP_PASSWORD: ${SMTP_PASSWORD:-}
-      OPENPENCIL_CLOUD_SMTP_USER: ${SMTP_USER:-}
-      OPENPENCIL_CLOUD_SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      ONNICH_CLOUD_SMTP_USER: ${SMTP_USER:-}
+      ONNICH_CLOUD_SMTP_PASSWORD: ${SMTP_PASSWORD:-}
     volumes:
       - ./forevector-cloud.toml:/etc/forevector/forevector-cloud.toml:ro
       - ./start.mjs:/etc/forevector/start.mjs:ro

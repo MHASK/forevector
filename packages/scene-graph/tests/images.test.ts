@@ -5,6 +5,7 @@ import { fromUint8Array, toUint8Array } from 'js-base64'
 import {
   computeImageHash,
   coverImageTransform,
+  hashImagesAhead,
   imageDataURL,
   imageHeader,
   imageMimeType,
@@ -12,7 +13,7 @@ import {
   isSVGFile,
   parseDataURL,
   svgDataURL
-} from '@open-pencil/scene-graph/images'
+} from '@onnich/scene-graph/images'
 
 describe('computeImageHash', () => {
   test('names bytes by their SHA-1, as Figma names images', () => {
@@ -20,6 +21,15 @@ describe('computeImageHash', () => {
       'a9993e364706816aba3e25717850c26c9cd0d89d'
     )
     expect(computeImageHash(new Uint8Array())).toBe('da39a3ee5e6b4b0d3255bfef95601890afd80709')
+  })
+
+  test('finds the hashes of images hashed ahead, a view by its own bytes', async () => {
+    const whole = new TextEncoder().encode('xxabcxx')
+    const view = whole.subarray(2, 5)
+    const image = new TextEncoder().encode('image bytes')
+    await hashImagesAhead([view, image])
+    expect(computeImageHash(view)).toBe('a9993e364706816aba3e25717850c26c9cd0d89d')
+    expect(computeImageHash(image)).toBe(computeImageHash(image.slice()))
   })
 })
 

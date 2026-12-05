@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { getNodeEditCapability, resolveEditorProfile } from '@open-pencil/core'
-import { isGeneratedFrame, layerMoves, layerResizes } from '@open-pencil/scene-graph/generated'
-import { readIcon } from '@open-pencil/scene-graph/icons'
-import { useEditorCommands } from '@open-pencil/vue/editor/commands'
-import { useSelectionState } from '@open-pencil/vue/editor/selection-state'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
-import { afterCanvasFrame } from '@open-pencil/vue/lifecycle/retention'
+import { getNodeEditCapability, resolveEditorProfile } from '@onnich/core'
+import { isGeneratedFrame, layerMoves, layerResizes } from '@onnich/scene-graph/generated'
+import { readIcon } from '@onnich/scene-graph/icons'
+import { useEditorCommands } from '@onnich/vue/editor/commands'
+import { useSelectionState } from '@onnich/vue/editor/selection-state'
+import { useMessages } from '@onnich/vue/i18n'
+import { useSceneComputed } from '@onnich/vue/internal/scene-computed'
+import { afterCanvasFrame } from '@onnich/vue/lifecycle/retention'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { openLibraryReview, useLibraryService } from '@/app/libraries'
@@ -19,6 +19,7 @@ import DesignLayerTypeTitle from '@/components/forevector/design/DesignLayerType
 import DesignSelectionActions from '@/components/forevector/design/DesignSelectionActions.vue'
 import DesignStatusControl from '@/components/forevector/design/DesignStatusControl.vue'
 import DesignStylesSection from '@/components/forevector/design/DesignStylesSection.vue'
+import PanelStage from '@/components/forevector/design/PanelStage.vue'
 import ComponentDocsPopover from '@/components/forevector/instances/ComponentDocsPopover.vue'
 import ComponentDocsSummary from '@/components/forevector/instances/ComponentDocsSummary.vue'
 import CreateComponentMenu from '@/components/forevector/instances/CreateComponentMenu.vue'
@@ -111,16 +112,16 @@ const panels = useMessages('panels')
 </script>
 
 <template>
-  <!-- Forevector: the panel follows a press on the canvas once the canvas shows it
+  <!-- The panel follows a press on the canvas once the canvas shows it
   (`afterCanvasFrame`). -->
-  <!-- Forevector: every body scrolls 160px past its last section, as the measured panel does. -->
+  <!-- Every body scrolls 160px past its last section, as the measured panel does. -->
   <!-- Frame tool presets replace selection properties, matching Figma. -->
   <div v-if="activeTool === 'FRAME'" class="flex-1 overflow-x-hidden overflow-y-auto pb-40">
     <FramePresetsSection />
   </div>
 
   <!-- Multi-select summary -->
-  <!-- Forevector: retained as the single selection's is, so selecting many layers again after
+  <!-- Retained as the single selection's is, so selecting many layers again after
   none or one updates its sections instead of building them all anew. -->
   <RetainedPanel :active="activeTool !== 'FRAME' && multiCount > 1">
     <div data-test-id="design-panel-multi" class="flex-1 overflow-x-hidden overflow-y-auto pb-40">
@@ -132,28 +133,32 @@ const panels = useMessages('panels')
           {{ panels.selectedCount({ count: String(multiCount) }) }}
         </span>
         <template #actions>
-          <!-- Forevector: the status sits in the header, as Figma UI3's Ready for dev toggle. -->
+          <!-- The status sits in the header, as Figma UI3's Ready for dev toggle. -->
           <DesignStatusControl />
-          <!-- Forevector: Figma UI3's Create component options for several layers. -->
+          <!-- Figma UI3's Create component options for several layers. -->
           <CreateComponentMenu />
           <SelectionActionsControl :show-boolean-operations="showBooleanOperations" />
         </template>
       </PanelHeader>
-      <ComponentPropertiesSection />
+      <!-- The sections under the header are built a slice each, the first time the
+      panel opens (`PanelStage`). -->
+      <PanelStage><ComponentPropertiesSection /></PanelStage>
       <!-- A deck places and sizes its slides. -->
-      <!-- Forevector: Position, Constraints and Layout are one Layout section, as measured. -->
-      <SelectionLayoutSection v-if="selectionMoves" />
-      <ScaleSection v-if="activeTool === 'SCALE'" />
-      <template v-if="freeStyle">
-        <AppearanceSection />
-        <TypographySection />
-        <FillSection />
-        <StrokeSection />
-        <EffectsSection />
-        <SelectionColorsSection />
-      </template>
-      <LayoutGridSection v-if="supportsLayoutGuides" />
-      <ExportSection />
+      <!-- Position, Constraints and Layout are one Layout section, as measured. -->
+      <PanelStage><SelectionLayoutSection v-if="selectionMoves" /></PanelStage>
+      <PanelStage>
+        <ScaleSection v-if="activeTool === 'SCALE'" />
+        <AppearanceSection v-if="freeStyle" />
+      </PanelStage>
+      <PanelStage><TypographySection v-if="freeStyle" /></PanelStage>
+      <PanelStage><FillSection v-if="freeStyle" /></PanelStage>
+      <PanelStage><StrokeSection v-if="freeStyle" /></PanelStage>
+      <PanelStage><EffectsSection v-if="freeStyle" /></PanelStage>
+      <PanelStage><SelectionColorsSection v-if="freeStyle" /></PanelStage>
+      <PanelStage>
+        <LayoutGridSection v-if="supportsLayoutGuides" />
+        <ExportSection />
+      </PanelStage>
     </div>
   </RetainedPanel>
 
@@ -164,11 +169,11 @@ const panels = useMessages('panels')
       data-test-id="design-panel-single"
       class="flex-1 overflow-x-hidden overflow-y-auto pb-40"
     >
-      <!-- Forevector: on a branch, a changed property's section says main's value on hover. -->
+      <!-- On a branch, a changed property's section says main's value on hover. -->
       <MainValueHover />
-      <!-- Forevector: right-clicking an overridden section offers its Reset, as Figma's. -->
+      <!-- Right-clicking an overridden section offers its Reset, as Figma's. -->
       <OverrideSectionMenu />
-      <!-- Forevector: Figma UI3 titles the selection by its kind ("Rectangle", "Frame ▾", whose
+      <!-- Figma UI3 titles the selection by its kind ("Rectangle", "Frame ▾", whose
       menu also holds the frame's preset sizes); a component or instance keeps its name. -->
       <PanelHeader
         :component="isComponentType"
@@ -177,7 +182,7 @@ const panels = useMessages('panels')
         <span role="heading" aria-level="2" class="min-w-0">
           <!-- A swap linked to a property shows the property in place of the layer, as Figma does. -->
           <PropertyBoundField v-if="swapLinked" field="INSTANCE_SWAP" compact />
-          <!-- Forevector: an instance's name opens Figma's Swap instance menu. -->
+          <!-- An instance's name opens Figma's Swap instance menu. -->
           <InstanceSwapPicker v-else-if="node.type === 'INSTANCE'" :node="node" />
           <template v-else-if="isComponentType">{{ node.name }}</template>
           <DesignLayerTypeTitle
@@ -196,7 +201,7 @@ const panels = useMessages('panels')
           >
             <icon-lucide-diamond-plus class="size-3.5" />
           </IconButton>
-          <!-- Forevector: the component's description and documentation link. -->
+          <!-- The component's description and documentation link. -->
           <ComponentDocsPopover
             v-if="node.type === 'COMPONENT' || node.type === 'COMPONENT_SET'"
             :node="node"
@@ -226,58 +231,72 @@ const panels = useMessages('panels')
               <icon-lucide-unlink class="size-3.5" />
             </IconButton>
           </template>
-          <!-- Forevector: Figma UI3's status toggle, Create component and More actions. -->
+          <!-- Figma UI3's status toggle, Create component and More actions. -->
           <DesignStatusControl />
           <DesignSelectionActions />
         </template>
       </PanelHeader>
-      <!-- Forevector: the component's description and link, an instance's from its main. -->
-      <ComponentDocsSummary v-if="isComponentType || node.type === 'INSTANCE'" :node="node" />
+      <!-- The sections under the header are built a slice each, the first time the
+      panel opens (`PanelStage`). -->
+      <PanelStage>
+        <!-- The component's description and link, an instance's from its main. -->
+        <ComponentDocsSummary v-if="isComponentType || node.type === 'INSTANCE'" :node="node" />
 
-      <TextContentSection v-if="node.type === 'TEXT'" :node-id="node.id" />
-      <ComponentPropertiesSection v-if="node.type === 'INSTANCE'" />
-      <VariantAuthoringSection
-        v-if="
-          node.type === 'COMPONENT_SET' ||
-          (node.type === 'COMPONENT' &&
-            node.parentId &&
-            store.graph.getNode(node.parentId)?.type === 'COMPONENT_SET')
-        "
-      />
+        <TextContentSection v-if="node.type === 'TEXT'" :node-id="node.id" />
+        <ComponentPropertiesSection v-if="node.type === 'INSTANCE'" />
+        <VariantAuthoringSection
+          v-if="
+            node.type === 'COMPONENT_SET' ||
+            (node.type === 'COMPONENT' &&
+              node.parentId &&
+              store.graph.getNode(node.parentId)?.type === 'COMPONENT_SET')
+          "
+        />
+      </PanelStage>
 
-      <ComponentPropertyListSection />
-      <SlotAuthoringSection />
-      <BehaviourPanel v-if="node.type === 'COMPONENT' || node.type === 'COMPONENT_SET'" />
-      <!-- Forevector: where a component is used, and a frame's outdated components (versions). -->
-      <DesignUsedIn />
+      <PanelStage>
+        <ComponentPropertyListSection />
+        <SlotAuthoringSection />
+        <BehaviourPanel v-if="node.type === 'COMPONENT' || node.type === 'COMPONENT_SET'" />
+        <!-- Where a component is used, and a frame's outdated components (versions). -->
+        <DesignUsedIn />
+      </PanelStage>
 
-      <!-- Forevector: a frame's presets live in the header's Frame ▾ menu, as in Figma UI3. -->
+      <!-- A frame's presets live in the header's Frame ▾ menu, as in Figma UI3. -->
 
-      <IconSection />
-      <StickySection />
-      <SpecSection v-if="node.type === 'SPEC'" :node-id="node.id" />
-      <ShapeWithTextSection />
-      <ConnectorSection />
+      <PanelStage>
+        <IconSection />
+        <StickySection />
+        <SpecSection v-if="node.type === 'SPEC'" :node-id="node.id" />
+        <ShapeWithTextSection />
+        <ConnectorSection />
+      </PanelStage>
       <!-- A connector is placed and shaped by its ends, and styled by its line; a deck places its slides. -->
       <!-- A sticky note's size follows its text and its scale; Figma leaves W and H read-only. -->
-      <!-- Forevector: Position, Constraints and Layout are one Layout section, as measured. -->
-      <LayoutSection
-        v-if="node.type !== 'CONNECTOR' && layerMoves(node)"
-        :resizes="layerResizes(node)"
-      />
-      <ScaleSection v-if="activeTool === 'SCALE'" />
-      <template v-if="freeStyle">
-        <AppearanceSection />
-        <MaskSection />
-        <TypographySection v-if="node.type === 'TEXT'" />
-        <FillSection />
-        <StrokeSection />
-        <EffectsSection />
-        <SelectionColorsSection />
-      </template>
-      <LayoutGridSection v-if="supportsLayoutGuides" />
+      <!-- Position, Constraints and Layout are one Layout section, as measured. -->
+      <PanelStage>
+        <LayoutSection
+          v-if="node.type !== 'CONNECTOR' && layerMoves(node)"
+          :resizes="layerResizes(node)"
+        />
+      </PanelStage>
+      <PanelStage>
+        <ScaleSection v-if="activeTool === 'SCALE'" />
+        <template v-if="freeStyle">
+          <AppearanceSection />
+          <MaskSection />
+        </template>
+      </PanelStage>
+      <PanelStage><TypographySection v-if="freeStyle && node.type === 'TEXT'" /></PanelStage>
+      <PanelStage><FillSection v-if="freeStyle" /></PanelStage>
+      <PanelStage><StrokeSection v-if="freeStyle" /></PanelStage>
+      <PanelStage><EffectsSection v-if="freeStyle" /></PanelStage>
+      <PanelStage><SelectionColorsSection v-if="freeStyle" /></PanelStage>
+      <PanelStage>
+        <LayoutGridSection v-if="supportsLayoutGuides" />
 
-      <ExportSection />
+        <ExportSection />
+      </PanelStage>
     </div>
   </RetainedPanel>
 
@@ -286,7 +305,7 @@ const panels = useMessages('panels')
     data-test-id="design-panel-empty"
     class="flex-1 overflow-x-hidden overflow-y-auto pb-40"
   >
-    <!-- Forevector: Figma UI3's sections with nothing selected: Page, Styles, Export. Variables
+    <!-- Figma UI3's sections with nothing selected: Page, Styles, Export. Variables
     live under Brand in the rail, the statuses, color profile and compression in the file's menu. -->
     <PageSection />
     <SlideSizeSection v-if="filmstrip" />

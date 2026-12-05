@@ -1,16 +1,16 @@
 import { isEqual } from 'es-toolkit/predicate'
 
-import type { Effect as KiwiEffect, NodeChange, Paint } from '@open-pencil/kiwi/fig/codec'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { scaleGeometryPaths } from '@open-pencil/scene-graph/copy'
+import type { Effect as KiwiEffect, NodeChange, Paint } from '@onnich/kiwi/fig/codec'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { scaleGeometryPaths } from '@onnich/scene-graph/copy'
 import {
   assignmentOverrideField,
   bindingOverrideField,
   setInstanceOverride,
   variableModeOverrideField
-} from '@open-pencil/scene-graph/instances/overrides'
-import { createDefaultSourceMetadata } from '@open-pencil/scene-graph/node-defaults'
-import { EFFECT_BINDING_PROPERTIES, effectBindingField } from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/instances/overrides'
+import { createDefaultSourceMetadata } from '@onnich/scene-graph/node-defaults'
+import { EFFECT_BINDING_PROPERTIES, effectBindingField } from '@onnich/scene-graph/variables'
 
 import { nodeChangeToProps } from '../node-change'
 import { modeledEffectIndexes } from '../node-change/paint'

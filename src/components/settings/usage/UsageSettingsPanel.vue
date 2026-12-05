@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useDiagnosticsSettings } from '@/app/diagnostics/settings'
 import { useUsageSettings } from '@/app/usage/settings/use'
@@ -36,7 +36,7 @@ const totals = computed(() => {
 
 <template>
   <SettingsSection intro data-test-id="settings-usage-panel">
-    <!-- Forevector: the page's opening section, named as the page is, reads as its intro. -->
+    <!-- The page's opening section, named as the page is, reads as its intro. -->
     <template #title>{{ settings.usage }}</template>
     <template #description>{{ diagnosticMessages.usageDescription }}</template>
 
@@ -55,7 +55,7 @@ const totals = computed(() => {
       </SettingsRow>
     </SettingsGroup>
 
-    <!-- Forevector: totals and models read as Aura's table of facts: a hairline per line, the name
+    <!-- Totals and models read as Aura's table of facts: a hairline per line, the name
          muted at the start and the figure at the end; the note under them is a help line. -->
     <dl class="mt-2 mb-4 flex flex-col text-sm">
       <div

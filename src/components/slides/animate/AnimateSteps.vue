@@ -2,9 +2,9 @@
 import { tv } from 'tailwind-variants'
 import { computed, nextTick, ref, useTemplateRef, watch, type ComponentPublicInstance } from 'vue'
 
-import { layerAnimationDirection, type LayerAnimation } from '@open-pencil/scene-graph/slides'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useFlatReorderDrag } from '@open-pencil/vue/shared/drag'
+import { layerAnimationDirection, type LayerAnimation } from '@onnich/scene-graph/slides'
+import { useMessages } from '@onnich/vue/i18n'
+import { useFlatReorderDrag } from '@onnich/vue/shared/drag'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import IconButton from '@/components/ui/button/IconButton.vue'

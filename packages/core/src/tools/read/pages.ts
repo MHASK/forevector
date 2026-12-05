@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import { computeBounds } from '@open-pencil/scene-graph/geometry'
+import { computeBounds } from '@onnich/scene-graph/geometry'
 
 import { graphOf } from '#core/figma-api/graph'
 import { defineTool, nodeNotFound } from '#core/tools/schema'
@@ -28,7 +28,7 @@ export const listPages = defineTool({
 export const switchPage = defineTool({
   name: 'switch_page',
 
-  // Forevector: in the app an agent's page is its own; the people in the document keep theirs.
+  // In the app an agent's page is its own; the people in the document keep theirs.
   description:
     'Switch to a different page by name or ID. In the app it is the page your calls work on; people keep the page they look at and see you on yours.',
   execution: { kind: 'async', mutation: 'view' },

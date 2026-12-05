@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { h } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { TaskPriority } from '@/app/forevector/work/types'
 import statusTheme from '@/theme/forevector/work/tasks/status'
@@ -10,7 +10,7 @@ import statusTheme from '@/theme/forevector/work/tasks/status'
 import { useTaskNames } from './names'
 
 /**
- * Forevector: a task's priority as Aura's three rising bars (`TaskPriorityGlyph`, aura-shell
+ * A task's priority as Aura's three rising bars (`TaskPriorityGlyph`, aura-shell
  * `components/ui/tasks-status.tsx:88-116`), lit up to the level, all three red when urgent, drawn
  * bare at the size of the status glyph beside it.
  */

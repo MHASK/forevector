@@ -4,8 +4,8 @@
  */
 import { omit } from 'es-toolkit'
 
-import type { Fill, SceneNode, Stroke } from '@open-pencil/scene-graph'
-import type { EditorShortcut } from '@open-pencil/vue/editor/keyboard'
+import type { Fill, SceneNode, Stroke } from '@onnich/scene-graph'
+import type { EditorShortcut } from '@onnich/vue/editor/keyboard'
 
 import type { EditorStore } from '@/app/editor/active-store'
 

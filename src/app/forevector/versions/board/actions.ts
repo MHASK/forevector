@@ -1,12 +1,12 @@
 /**
- * Forevector: what a Board card does. Its one next step runs through the branch lifecycle
+ * What a Board card does. Its one next step runs through the branch lifecycle
  * (`@/app/forevector/versions/app`): Start makes the task's branch from main and opens it, Request
  * review snapshots the head as the next round, Merge merges once its gates pass; Address feedback
  * opens the review's conversation, and Archive archives the task. Opening a card opens its branch,
  * else what the task points at. `openFile` opens the task's file the way Home does, for a file a
  * task cannot open by itself (a browser's file opened from a handle).
  */
-import { sleep } from '@open-pencil/std/timing'
+import { sleep } from '@onnich/std/timing'
 
 import { branches } from '@/app/forevector/versions/app'
 import { mainSourceOf, tabShowingMain } from '@/app/forevector/versions/app/tabs'

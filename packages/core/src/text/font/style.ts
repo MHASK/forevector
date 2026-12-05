@@ -8,7 +8,7 @@ import {
   type FontFamilyStyle,
   parseFontStyle,
   styleSpelling
-} from '@open-pencil/scene-graph/font-style'
+} from '@onnich/scene-graph/font-style'
 
 const FONT_WEIGHTS = Object.keys(FONT_WEIGHT_NAMES)
   .map(Number)

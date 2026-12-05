@@ -2,9 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import { getTool, setupToolTest } from '#core-tests/helpers/tools'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { recordInstanceOverride } from '@open-pencil/scene-graph/instances'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { recordInstanceOverride } from '@onnich/scene-graph/instances'
+import { expectDefined } from '@onnich/test-support/assert'
 
 /** An edit on a layer of an instance, recorded as the editor records one. */
 function override(graph: SceneGraph, id: string, changes: Partial<SceneNode>) {

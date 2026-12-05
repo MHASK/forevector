@@ -16,7 +16,8 @@ import {
   storeFromFiles,
   storeFromSingleFile,
   type ResolvedToken,
-  type TokenStore
+  type TokenStore,
+  type TokenType
 } from '@/app/forevector/canvas/brand/token/tokens'
 import {
   addMode,
@@ -327,6 +328,45 @@ describe('code', () => {
       set: 'x'
     }
     expect(cssDeclarations(shadow)).toEqual([['--shadow-card', '0 2px 8px 0 #0003']])
+  })
+
+  test('colors written as DTCG objects come out as CSS colors', () => {
+    const token = (name: string, type: TokenType, value: unknown): ResolvedToken => ({
+      name,
+      type,
+      value,
+      description: '',
+      set: 'x'
+    })
+    const shadow = token('shadow.card', 'shadow', {
+      x: 0,
+      y: 2,
+      blur: 8,
+      color: { colorSpace: 'srgb', components: [0, 0, 0], alpha: 0.2 }
+    })
+    expect(cssDeclarations(shadow)).toEqual([
+      ['--shadow-card', '0 2px 8px 0 color(srgb 0 0 0 / 0.2)']
+    ])
+    const border = token('border.focus', 'border', {
+      width: 2,
+      style: 'dashed',
+      color: { colorSpace: 'display-p3', components: [1, 0, 0] }
+    })
+    expect(cssDeclarations(border)).toEqual([
+      ['--border-focus', '2px dashed color(display-p3 1 0 0 / 1)']
+    ])
+    const accent = token('color.accent', 'color', {
+      colorSpace: 'oklch',
+      components: [0.6, 0.2, 250],
+      alpha: 1
+    })
+    expect(cssDeclarations(accent)).toEqual([['--color-accent', 'oklch(0.6 0.2 250 / 1)']])
+    const named = token('color.mark', 'color', {
+      colorSpace: 'hsv',
+      components: [0, 0, 0],
+      hex: '#123456'
+    })
+    expect(cssDeclarations(named)).toEqual([['--color-mark', '#123456']])
   })
 
   test('JS and JSON outputs parse', () => {

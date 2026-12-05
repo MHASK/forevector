@@ -1,10 +1,10 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 import {
   parseCSSTransformOrigin,
   parseCSSTransforms,
   type CSSTransformStyle
-} from '@open-pencil/scene-graph/css'
-import Matrix from '@open-pencil/scene-graph/matrix'
+} from '@onnich/scene-graph/css'
+import Matrix from '@onnich/scene-graph/matrix'
 
 import type { DesignStyleDeclaration } from '../types'
 import { pickStyle } from './css-values'

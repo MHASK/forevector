@@ -6,7 +6,7 @@ import {
   renderTransactionalEmail,
   type EmailLocale,
   type TransactionalEmailKind
-} from '@open-pencil/cloud/email'
+} from '@onnich/cloud/email'
 
 import EmailPreview from './examples/EmailPreview.vue'
 

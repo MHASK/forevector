@@ -1,12 +1,12 @@
 ---
 layout: doc
 title: Guida utente
-description: Come progettare in OpenPencil — orientarsi, disegnare, design system, IA, verificare e condividere il tuo lavoro.
+description: Come progettare in Onnich — orientarsi, disegnare, design system, IA, verificare e condividere il tuo lavoro.
 ---
 
 # Guida utente
 
-Come progettare in OpenPencil, con le pagine raggruppate in base a ciò che vuoi fare. Sei nuovo? Inizia da [Per iniziare](/it/getting-started).
+Come progettare in Onnich, con le pagine raggruppate in base a ciò che vuoi fare. Sei nuovo? Inizia da [Per iniziare](/it/getting-started).
 
 ::: tip Scorciatoie
 Alcune pagine mostrano le scorciatoie per la tua tastiera, che puoi cambiare in fondo alla barra laterale. Le altre usano i tasti del Mac: <kbd>⌘</kbd> corrisponde a <kbd>Ctrl</kbd> su Windows e Linux, <kbd>⌥</kbd> ad <kbd>Alt</kbd> e <kbd>⇧</kbd> a <kbd>Shift</kbd>.
@@ -14,7 +14,7 @@ Alcune pagine mostrano le scorciatoie per la tua tastiera, che puoi cambiare in 
 
 ## Primi passi
 
-- [Per iniziare](/it/getting-started) — apri OpenPencil, impara a orientarti e crea un primo design
+- [Per iniziare](/it/getting-started) — apri Onnich, impara a orientarti e crea un primo design
 - [Creare una scheda adattiva](./responsive-card) — un primo progetto, passo dopo passo: una scheda che si adatta a qualsiasi larghezza
 - [Arrivare da Figma](./coming-from-figma) — porta i tuoi file e livelli Figma, e scopri cosa funziona diversamente
 - [Arrivare da pen.dev](./coming-from-pen-dev) — apri i file `.pen` e continua a lavorare con il tuo agente IA
@@ -50,16 +50,15 @@ Alcune pagine mostrano le scorciatoie per la tua tastiera, che puoi cambiare in 
 - [Verificare i design](./checking-designs) — trovare testo difficile da leggere, controlli troppo piccoli da toccare e colori che dovrebbero usare una variabile
 - [Esportazione](./exporting) — immagini, PDF, slide e copia in altre app
 - [Collaborazione](./collaboration) — modificare un file insieme ad altre persone
-- [OpenPencil Cloud](/cloud/) — file su OpenPencil Cloud o sul server del tuo team
+- [Onnich Cloud](/cloud/) — file su Onnich Cloud o sul server del tuo team
 - [Archiviazione cloud](./cloud-storage) — file e librerie nel tuo bucket compatibile con S3
 
-## Informazioni su OpenPencil
+## Informazioni su Onnich
 
-- [Funzionalità](/it/overview/features) — cosa sa fare OpenPencil
-- [Confronto](/it/overview/comparison/) — come si confronta con altri strumenti di design
-- [Privacy](/it/overview/privacy) — cosa invia OpenPencil in rete, e come disattivarlo
+- [Funzionalità](/it/overview/features) — cosa sa fare Onnich
+- [Privacy](/it/overview/privacy) — cosa invia Onnich in rete, e come disattivarlo
 
 ## Riferimento
 
 - [Scorciatoie da tastiera](/reference/keyboard-shortcuts) — tutte le scorciatoie, per Mac e per Windows e Linux
-- [Matrice funzionalità Figma](/it/reference/figma-compatibility) — quali funzionalità di Figma supporta OpenPencil
+- [Matrice funzionalità Figma](/it/reference/figma-compatibility) — quali funzionalità di Figma supporta Onnich

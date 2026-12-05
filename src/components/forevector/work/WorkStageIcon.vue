@@ -7,7 +7,7 @@ import type { ComponentUI } from '@/components/ui/types'
 import workStageTheme from '@/theme/forevector/work/stage'
 
 /**
- * Forevector: a stage's glyph, Aura's `WorkspaceStageIcon` (aura-shell
+ * A stage's glyph, Aura's `WorkspaceStageIcon` (aura-shell
  * `components/ui/workspace-preview-card.tsx`): Lucide's dashed circle, check and crossed circle for
  * Backlog, Done and Canceled, and Aura's own half and three-quarter discs for In progress and In
  * review (`icon-fv-*`). A task's status wears its stage through `STATUS_STAGE`. Decorative unless

@@ -3,7 +3,7 @@ import { useTextareaAutosize } from '@vueuse/core'
 import { tv } from 'tailwind-variants'
 import { computed, nextTick, onMounted, ref, useTemplateRef } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   commentFormatForKey,

@@ -1,13 +1,15 @@
 /**
- * Forevector: an agent session shared with the room. The person running an agent shares it
+ * An agent session shared with the room. The person running an agent shares it
  * (`shareAgent`); everyone in the room then sees its transcript live and can prompt it, and a
  * prompt travels peer to peer to the host's app, which queues it for the agent. The agent takes
  * prompts one at a time (`takeNextPrompt`, the MCP tool `get_room_messages`) and answers each
  * (`replyToPrompt`, `reply_room_message`); while it works, later prompts wait. The host may pause
  * sharing, and approves prompts as it chooses: each person's first (the default), every one, or
- * none. A prompt runs with its author's role in the room (`actingRoleOf`, checked in `../role.ts`),
- * and the agent's permission asks still go only to the host, as asks never leave the host's app.
- * The host keeps the transcript; peers keep what it sends them while they are in the room.
+ * none. Who a person is comes from the room, never from the name they go by, which anyone can take
+ * (`RoomAgentLink.identityOf`): an approval holds for that person only. A prompt runs with its
+ * author's role in the room (`actingFor`, checked in `../role.ts`), and the agent's permission asks
+ * still go only to the host, as asks never leave the host's app. The host keeps the transcript;
+ * peers keep what it sends them while they are in the room.
  */
 import { shallowRef, type ShallowRef } from 'vue'
 
@@ -30,12 +32,20 @@ export interface RoomAgentLink {
   send(message: RoomAgentMessage, peerId?: string): void
   /** The role the room gave a peer; `edit` in a room without roles. */
   roleOf(peerId: string): AgentRole
-  /** A peer's name in the room. */
+  /**
+   * Who a peer is: its account where the room's passes vouch for one, else the peer itself for
+   * as long as it stays; never its name.
+   */
+  identityOf(peerId: string): string
+  /** A peer's name in the room, told apart from anyone else's of the same name. */
   nameOf(peerId: string): string
   /** Our own name in the room. */
   ourName(): string
-  /** Tells the host a prompt waits for its approval, wherever it is looking. */
-  waiting?(entry: TranscriptEntry): void
+  /**
+   * Tells the host a prompt waits for its approval, wherever it is looking; returns what takes
+   * the notice away once the prompt is approved or declined, here or elsewhere.
+   */
+  waiting?(entry: TranscriptEntry): () => void
 }
 
 /** The session this app shares: which of its agents, paused or not, and whose prompts wait. */
@@ -60,11 +70,17 @@ interface RoomAgentState {
   share: ShallowRef<HostShare | null>
   /** The transcript of the session this app shares. */
   entries: ShallowRef<readonly TranscriptEntry[]>
-  /** People whose prompts no longer wait for approval, by name. */
+  /** Who sent each prompt of the transcript, by identity, which never leaves this app. */
+  senders: Map<string, string>
+  /** People whose prompts no longer wait for approval, by identity (`RoomAgentLink.identityOf`). */
   approved: Set<string>
+  /** What takes away each waiting prompt's notice, by the prompt's ID. */
+  notices: Map<string, () => void>
   remote: ShallowRef<ReadonlyMap<string, RemoteSession>>
   /** Whose prompt each agent works on now, which it acts within. */
   acting: Map<string, { name: string; role: AgentRole }>
+  /** Our agents gone with their program, which may come back to them (`roomAgentLeft`). */
+  away: Set<string>
   link: RoomAgentLink | null
 }
 
@@ -79,9 +95,12 @@ export function roomAgentOf(store: EditorStore): RoomAgentState {
     state = {
       share: shallowRef<HostShare | null>(null),
       entries: shallowRef<readonly TranscriptEntry[]>([]),
+      senders: new Map(),
       approved: new Set(),
+      notices: new Map(),
       remote: shallowRef<ReadonlyMap<string, RemoteSession>>(new Map()),
       acting: new Map(),
+      away: new Set(),
       link: null
     }
     states.set(store, state)
@@ -124,6 +143,8 @@ function isSharedAgent(store: EditorStore, agentId: string): boolean {
   const share = state.share.value
   if (!share) return false
   if (share.agentId === agentId) return true
+  // Gone with its program, it may come back (`roomAgentBack`); until then nobody takes its place.
+  if (state.away.has(share.agentId)) return false
   if (localAgentName(store, share.agentId) !== null) return false
   if (identityOf(store, agentId) !== share.identity) return false
   state.share.value = { ...share, agentId }
@@ -164,11 +185,20 @@ function bounded(entries: readonly TranscriptEntry[]): readonly TranscriptEntry[
 /** Puts `entry` in the hosted transcript, or replaces the one with its ID, and tells the room. */
 function putEntry(store: EditorStore, entry: TranscriptEntry): void {
   const state = roomAgentOf(store)
+  if (entry.status !== 'approval') {
+    state.notices.get(entry.id)?.()
+    state.notices.delete(entry.id)
+  }
   const index = state.entries.value.findIndex((existing) => existing.id === entry.id)
   state.entries.value =
     index === -1
       ? bounded([...state.entries.value, entry])
       : state.entries.value.map((existing, at) => (at === index ? entry : existing))
+  // Who sent a prompt the transcript let go of is forgotten with it.
+  if (state.senders.size > state.entries.value.length) {
+    const kept = new Set(state.entries.value.map((existing) => existing.id))
+    for (const id of state.senders.keys()) if (!kept.has(id)) state.senders.delete(id)
+  }
   state.link?.send({ type: 'entry', entry })
 }
 
@@ -188,11 +218,14 @@ export function shareAgent(store: EditorStore, agentId: string): void {
   announce(store)
 }
 
-/** Stops sharing: waiting prompts are declined, and the room no longer sees the session. */
+/**
+ * Stops sharing: prompts not yet answered are declined, the one the agent works on too, as no
+ * answer can reach the room any more, and the room no longer sees the session.
+ */
 export function stopSharing(store: EditorStore): void {
   const state = roomAgentOf(store)
   for (const entry of state.entries.value) {
-    if (entry.status === 'approval' || entry.status === 'queued') {
+    if (entry.status === 'approval' || entry.status === 'queued' || entry.status === 'running') {
       putEntry(store, { ...entry, status: 'declined' })
     }
   }
@@ -217,12 +250,13 @@ export function setApproval(store: EditorStore, approval: ApprovalMode): void {
   announce(store)
 }
 
-/** The host lets a waiting prompt through; with "first" approval, its author's later ones too. */
+/** The host lets a waiting prompt through; with "first" approval, its sender's later ones too. */
 export function approvePrompt(store: EditorStore, id: string): void {
   const state = roomAgentOf(store)
   const entry = state.entries.value.find((candidate) => candidate.id === id)
   if (entry?.status !== 'approval') return
-  state.approved.add(entry.author)
+  const sender = state.senders.get(entry.id)
+  if (sender) state.approved.add(sender)
   putEntry(store, { ...entry, status: 'queued' })
 }
 
@@ -232,22 +266,30 @@ export function declinePrompt(store: EditorStore, id: string): void {
   putEntry(store, { ...entry, status: 'declined' })
 }
 
-/** A prompt reaches the hosted session: queued, waiting for approval, or declined. */
+/** Who the host is among the senders of its own session's prompts. */
+const HOST_SENDER = 'host'
+
+/**
+ * A prompt reaches the hosted session: queued, waiting for approval, or declined. `sender` is who
+ * sent it, as the room says when it arrives (`RoomAgentLink.identityOf`); `author`, the name it
+ * shows with.
+ */
 function hostPrompt(
   store: EditorStore,
-  prompt: { id: string; text: string; author: string; role: AgentRole; own: boolean }
+  prompt: { id: string; text: string; author: string; sender: string; role: AgentRole }
 ): void {
   const state = roomAgentOf(store)
   const share = state.share.value
   if (state.entries.value.some((entry) => entry.id === prompt.id)) return
   const waiting = state.entries.value.filter(
     (entry) =>
-      entry.author === prompt.author && (entry.status === 'approval' || entry.status === 'queued')
+      state.senders.get(entry.id) === prompt.sender &&
+      (entry.status === 'approval' || entry.status === 'queued')
   ).length
   const waits =
-    !prompt.own &&
+    prompt.sender !== HOST_SENDER &&
     (share?.approval === 'every' ||
-      (share?.approval === 'first' && !state.approved.has(prompt.author)))
+      (share?.approval === 'first' && !state.approved.has(prompt.sender)))
   let status: EntryStatus = waits ? 'approval' : 'queued'
   if (!share || share.paused || waiting >= MAX_WAITING_PER_PERSON) status = 'declined'
   const entry: TranscriptEntry = {
@@ -260,8 +302,10 @@ function hostPrompt(
     status,
     role: prompt.role
   }
+  state.senders.set(entry.id, prompt.sender)
   putEntry(store, entry)
-  if (status === 'approval') state.link?.waiting?.(entry)
+  const notice = status === 'approval' ? state.link?.waiting?.(entry) : undefined
+  if (notice) state.notices.set(entry.id, notice)
 }
 
 /**
@@ -275,7 +319,7 @@ export function sendPrompt(store: EditorStore, hostPeerId: string | null, text: 
   if (!trimmed) return id
   const author = state.link?.ourName() ?? ''
   if (hostPeerId === null) {
-    hostPrompt(store, { id, text: trimmed, author, role: 'edit', own: true })
+    hostPrompt(store, { id, text: trimmed, author, sender: HOST_SENDER, role: 'edit' })
     return id
   }
   const session = state.remote.value.get(hostPeerId)
@@ -347,12 +391,14 @@ export function receiveRoomAgent(
       return
     case 'prompt':
       if (!state.link) return
+      // Who sent it is asked of the room as it arrives, so a peer who renamed itself to someone
+      // approved is still itself.
       hostPrompt(store, {
         id: message.id,
         text: message.text,
         author: state.link.nameOf(peerId),
-        role: state.link.roleOf(peerId),
-        own: false
+        sender: state.link.identityOf(peerId),
+        role: state.link.roleOf(peerId)
       })
   }
 }
@@ -377,6 +423,32 @@ export function linkRoomAgent(store: EditorStore, link: RoomAgentLink): () => vo
     if (state.link === link) state.link = null
     state.remote.value = new Map()
   }
+}
+
+/**
+ * Our agent `agentId` left, as its program closed or crashed: if it is the agent this app shares,
+ * the prompt it was working on waits again, ahead of later ones, for the session's next agent, so
+ * no prompt stays running for an agent that is gone. One `returning`, gone with a program that may
+ * come back to it (`roomAgentBack`), keeps its place meanwhile, which another session of the same
+ * program would otherwise take (`isSharedAgent`).
+ */
+export function roomAgentLeft(store: EditorStore, agentId: string, returning = false): void {
+  const state = roomAgentOf(store)
+  if (returning) state.away.add(agentId)
+  else state.away.delete(agentId)
+  const acting = state.acting.delete(agentId)
+  if (!acting && state.share.value?.agentId !== agentId) return
+  for (const entry of state.entries.value) {
+    if (entry.status === 'running') putEntry(store, { ...entry, status: 'queued' })
+  }
+}
+
+/** Our agent that went away with its program (`roomAgentLeft`) is back, as `agentId` now. */
+export function roomAgentBack(store: EditorStore, previousId: string, agentId: string): void {
+  const state = roomAgentOf(store)
+  if (!state.away.delete(previousId)) return
+  const share = state.share.value
+  if (share?.agentId === previousId) state.share.value = { ...share, agentId }
 }
 
 /** Whose prompt our agent `agentId` works on now, and the role it acts within. */

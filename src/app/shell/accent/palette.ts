@@ -1,24 +1,24 @@
 import { maxBy } from 'es-toolkit'
 
-import type { SelectionTheme } from '@open-pencil/core/canvas'
+import type { SelectionTheme } from '@onnich/core/canvas'
 import {
   colorToHex,
   contrastRatio,
   okhclToRGBA,
   parseColor,
   rgbaToOkHCL
-} from '@open-pencil/scene-graph/color'
-import { WHITE } from '@open-pencil/scene-graph/constants'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { minOf } from '@open-pencil/std/arrays'
+} from '@onnich/scene-graph/color'
+import { WHITE } from '@onnich/scene-graph/constants'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { minOf } from '@onnich/std/arrays'
 
 import type { AccentPreference, AccentPreset } from './schema'
 
-/** Forevector: Aura's tan, the first swatch, is the accent until someone picks another. */
+/** Aura's tan, the first swatch, is the accent until someone picks another. */
 export const DEFAULT_ACCENT: Readonly<AccentPreference> = { kind: 'preset', preset: 'sand' }
 
 /**
- * The base of each preset. Forevector: sand is Aura's accent, its link tan (`--ui-link`, which
+ * The base of each preset. Sand is Aura's accent, its link tan (`--ui-link`, which
  * Aura's `components/ui/interface.css` makes `--color-accent`), and draws in Aura's own colours as
  * they are ({@link AURA_ACCENT}); green is the emerald of Aura's older styles.css layer. The others
  * stay dark enough that white text reads on their accent surfaces.
@@ -52,7 +52,7 @@ export type AccentToken = (typeof ACCENT_TOKENS)[number]
 type DerivedToken = Exclude<AccentToken, '--color-on-accent' | '--color-on-primary'>
 
 /**
- * Forevector: the sand preset is Aura's accent family copied as Aura's `components/ui/interface.css`
+ * The sand preset is Aura's accent family copied as Aura's `components/ui/interface.css`
  * sets it, not derived. The accent, focus and a selected control are `--color-accent`
  * (`--ui-link`, lines 24 and 138) with `--color-accent-foreground` on it (`--ui-bg`, lines 9 and
  * 123); a selected row is `--ui-hover` (lines 19 and 133), as `.ui-sidebar-item[data-selected]`
@@ -105,8 +105,8 @@ const REFERENCE_TOKENS: Readonly<Record<AccentTheme, Readonly<Record<DerivedToke
 }
 
 /**
- * Forevector: the default accent's canvas selection, in either theme: the measured panel's focus
- * blue, `color-focus` of the dark theme in `tokens/tomadora-controls.tokens.json` (the same value
+ * The default accent's canvas selection, in either theme: the measured panel's focus
+ * blue, `color-focus` of the dark theme in `tokens/onnich-controls.tokens.json` (the same value
  * as `--color-focus` in `src/theme/forevector/controls.css`), with white text on its size label. The
  * outline, handles, size label, hover, marquee and constraint lines then share the blue of the
  * panel's focus outline, menu highlight and constraint pad.
@@ -253,7 +253,7 @@ export function deriveAccentPalette(base: Color, theme: AccentTheme): AccentPale
 
 /**
  * The accent family a preference draws in `theme`: Aura's own for sand, derived from the base for
- * every other preset and a custom colour. Forevector: sand selects on the canvas in the measured
+ * every other preset and a custom colour. Sand selects on the canvas in the measured
  * blue; a chosen preset or custom colour selects in its own hue.
  */
 export function accentPalette(preference: AccentPreference, theme: AccentTheme): AccentPalette {

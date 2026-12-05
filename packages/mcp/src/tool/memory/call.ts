@@ -1,5 +1,5 @@
 /**
- * Forevector: the design memory's tools as the server registers them (`./specs`). Each goes to
+ * The design memory's tools as the server registers them (`./specs`). Each goes to
  * the app as a command on the document the call names, or the one the session works on, with the
  * session's stamp, so a suggestion says which agent made it. `get_design_memory` sends the
  * references' previews back as images, with the rest of the answer as text.
@@ -7,7 +7,7 @@
 import type { ServerContext } from '@modelcontextprotocol/server'
 import * as v from 'valibot'
 
-import { isRecord } from '@open-pencil/std/records'
+import { isRecord } from '@onnich/std/records'
 
 import { fail, ok, type MCPContent, type MCPResult } from '#mcp/result'
 import { MEMORY_TOOLS, type MemoryToolName } from '#mcp/tool/memory/specs'

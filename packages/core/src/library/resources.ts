@@ -6,28 +6,28 @@ import type {
   Variable,
   VariableCollection,
   VariableCollectionMode
-} from '@open-pencil/scene-graph'
+} from '@onnich/scene-graph'
 import {
   collectionAssetKey,
   derivedAssetVersion,
   styleAssetKey,
   variableAssetKey
-} from '@open-pencil/scene-graph/asset-keys'
-import { cloneNodeProps } from '@open-pencil/scene-graph/copy'
-import { copyImages } from '@open-pencil/scene-graph/images'
-import { remapInstanceOverrideState } from '@open-pencil/scene-graph/instances/overrides'
+} from '@onnich/scene-graph/asset-keys'
+import { cloneNodeProps } from '@onnich/scene-graph/copy'
+import { copyImages } from '@onnich/scene-graph/images'
+import { remapInstanceOverrideState } from '@onnich/scene-graph/instances/overrides'
 import {
   internalCanvas,
   newSharedStyleId,
   sharedStyleLayers
-} from '@open-pencil/scene-graph/shared-styles'
+} from '@onnich/scene-graph/shared-styles'
 import {
   layerDependencies,
   remappedResourceReferences,
   variableDependencies,
   type ResourceReferences
-} from '@open-pencil/scene-graph/transfer'
-import { mapVariableValueReferences } from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/transfer'
+import { mapVariableValueReferences } from '@onnich/scene-graph/variables'
 
 import { reconcileVariableLayouts } from '#core/layout/variables'
 

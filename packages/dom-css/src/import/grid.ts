@@ -1,4 +1,4 @@
-import type { GridTrack, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { GridTrack, SceneGraph, SceneNode } from '@onnich/scene-graph'
 import {
   parseCSSAlignItems,
   parseCSSAlignSelf,
@@ -6,8 +6,8 @@ import {
   parseCSSJustifyContent,
   parseCSSNumber,
   splitCSSValue
-} from '@open-pencil/scene-graph/css'
-import { layoutSizingUpdates } from '@open-pencil/scene-graph/layout'
+} from '@onnich/scene-graph/css'
+import { layoutSizingUpdates } from '@onnich/scene-graph/layout'
 
 import type { DesignStyleDeclaration } from '../types'
 import { contentInsets } from './box'

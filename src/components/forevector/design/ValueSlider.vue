@@ -34,7 +34,7 @@ const rangeWidth = computed(() => {
 </script>
 
 <template>
-  <!-- Forevector: the measured slider beside a value field; the field keeps exact entry and
+  <!-- The measured slider beside a value field; the field keeps exact entry and
   values past the slider end, which the slider shows pinned at its end. The rail reaches 10 past
   the thumb travel each side, so the filled range runs from the rail start to the thumb centre. -->
   <SliderRoot

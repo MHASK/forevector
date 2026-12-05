@@ -1,13 +1,13 @@
-import type { Effect, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { getNodeLocalMatrix, getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
+import type { Effect, SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { getNodeLocalMatrix, getWorldMatrix } from '@onnich/scene-graph/coordinate'
 import {
   blurReach,
   unionVisualBounds,
   type VisualBounds,
   widestBlurRadius
-} from '@open-pencil/scene-graph/geometry'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph/geometry'
+import Matrix, { type Mat3 } from '@onnich/scene-graph/matrix'
+import type { Rect } from '@onnich/scene-graph/primitives'
 
 import { glassSampleRadius } from '#core/canvas/glass/shader'
 import { projectedNode, type RotationPreview } from '#core/geometry'

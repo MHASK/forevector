@@ -1,6 +1,6 @@
 import { describe, expect, mock, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@onnich/scene-graph'
 
 import { createGraphEventSubscription, type GraphEventRenderer } from '#core/editor/graph-events'
 
@@ -107,7 +107,7 @@ describe('graph event picture invalidation integration', () => {
       ]
     })
 
-    // Forevector: with the fields changed, so a container's own change keeps its contents'.
+    // With the fields changed, so a container's own change keeps its contents'.
     expect(renderer.tiledScene.invalidateNode).toHaveBeenCalledWith(node.id, graph, ['effects'])
   })
 

@@ -4,9 +4,9 @@ import {
   collectGraphFontRequirements,
   fontManager,
   textNeededFallbackScripts
-} from '@open-pencil/core/text'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { repoPath } from '@open-pencil/test-support/paths'
+} from '@onnich/core/text'
+import { SceneGraph } from '@onnich/scene-graph'
+import { repoPath } from '@onnich/test-support/paths'
 
 function pageId(graph: SceneGraph): string {
   return graph.getPages()[0].id

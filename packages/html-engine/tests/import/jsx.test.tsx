@@ -1,10 +1,10 @@
-/** @jsxImportSource @open-pencil/dom-css */
+/** @jsxImportSource @onnich/dom-css */
 
 import { describe, expect, it } from 'bun:test'
 
-import { jsxToSceneGraph, tailwindJSXToSceneGraph } from '@open-pencil/dom-css'
-import { jsx } from '@open-pencil/dom-css/browser'
-import { tailwindCardClasses } from '@open-pencil/test-support/dom-css'
+import { jsxToSceneGraph, tailwindJSXToSceneGraph } from '@onnich/dom-css'
+import { jsx } from '@onnich/dom-css/browser'
+import { tailwindCardClasses } from '@onnich/test-support/dom-css'
 
 import { engineRuntime } from '../helpers/engine'
 
@@ -12,7 +12,7 @@ describe('JSX through the HTML engine', () => {
   it('runs JSX through CSS runtime styles before scene graph conversion', async () => {
     const graph = await jsxToSceneGraph(
       <article class="card">
-        <h1 class="title">OpenPencil</h1>
+        <h1 class="title">Onnich</h1>
       </article>,
       {
         runtime: engineRuntime(),
@@ -54,7 +54,7 @@ describe('JSX through the HTML engine', () => {
     const classes = [...tailwindCardClasses]
     const graph = await tailwindJSXToSceneGraph(
       <article class={classes.join(' ')}>
-        <h1>OpenPencil</h1>
+        <h1>Onnich</h1>
       </article>,
       classes,
       { runtime: engineRuntime() }
@@ -72,7 +72,7 @@ describe('JSX through the HTML engine', () => {
     const graph = await jsxToSceneGraph(
       jsx('article', {
         class: 'card',
-        children: jsx('h1', { class: 'title', children: 'OpenPencil' })
+        children: jsx('h1', { class: 'title', children: 'Onnich' })
       }),
       {
         runtime: engineRuntime(),
@@ -97,7 +97,7 @@ describe('JSX through the HTML engine', () => {
     const graph = await tailwindJSXToSceneGraph(
       jsx('article', {
         class: classes.join(' '),
-        children: jsx('h1', { children: 'OpenPencil' })
+        children: jsx('h1', { children: 'Onnich' })
       }),
       classes,
       { runtime: engineRuntime() }

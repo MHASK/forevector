@@ -2,10 +2,10 @@ import { useDocumentVisibility } from '@vueuse/core'
 import { onScopeDispose, watch } from 'vue'
 import type { Ref } from 'vue'
 
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import type { Editor } from '@open-pencil/core'
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import type { ColorProfile } from '@open-pencil/scene-graph'
+import type { CanvasKit } from '@onnich/canvaskit'
+import type { Editor, EditorState } from '@onnich/core'
+import { SkiaRenderer } from '@onnich/core/canvas'
+import type { ColorProfile } from '@onnich/scene-graph'
 
 import { supportsWideGamutPresentation } from '#vue/canvas/surface/color-space'
 import {
@@ -185,10 +185,24 @@ export function createCanvasSurfaceManager({
     return renderer.tiledScenePending || renderer.tiledSceneBackgroundPending
   }
 
+  /** The GPU scene draws the scene layer's frames it can (Settings › Renderer). */
+  function drawReplacedScene(view: EditorState, renderer: SkiaRenderer): boolean {
+    const replacement = options?.layer === 'scene' ? options.sceneReplacement : undefined
+    const canvas = canvasRef.value
+    if (!canvas || !replacement?.active(view, renderer)) return false
+    const frame = replacement.render(view, canvas)
+    renderLoop.markRendered()
+    options?.onFrame?.({ panX: view.panX, panY: view.panY, zoom: view.zoom })
+    reportPresented(frame)
+    if (frame.pending) renderLoop.markDirty()
+    return true
+  }
+
   function renderNow() {
     if (!state.renderer || isDestroyed()) return
     state.renderer.overlayObstacles = overlayObstacles()
     const view = options?.getRenderState?.() ?? editor.state
+    if (drawReplacedScene(view, state.renderer)) return
     state.renderer.renderFromEditorState(
       view,
       editor.graph,

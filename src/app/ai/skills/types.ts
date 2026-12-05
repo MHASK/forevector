@@ -11,13 +11,14 @@ export interface SkillDefinition {
 }
 
 /**
- * Where skills come from: uploaded to OpenPencil, the folders around the open document, the
- * shared Agent Skills folder, Claude Code's. Forevector: also the project's team skills, shared
+ * Where skills come from: uploaded to Onnich, the folders around the open document, the
+ * shared Agent Skills folder, Claude Code's. Also the project's team skills, shared
  * peer to peer in its space (`team`), Codex's and Cursor's folders, and the design skills the app
- * ships (`tomadora`).
+ * ships (`tomadora`). The ids are stored in preferences, so they keep the names they were saved
+ * with.
  */
 export type SkillSourceID =
-  | 'openpencil'
+  | 'uploaded'
   | 'team'
   | 'project'
   | 'agents'

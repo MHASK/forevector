@@ -1,14 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { Effect } from '@open-pencil/scene-graph'
-import { UNSET_TEXTURE } from '@open-pencil/scene-graph/constants'
-import {
-  type EffectChange,
-  grainSizeChange,
-  textureChange
-} from '@open-pencil/vue/controls/effects'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { Effect } from '@onnich/scene-graph'
+import { UNSET_TEXTURE } from '@onnich/scene-graph/constants'
+import { type EffectChange, grainSizeChange, textureChange } from '@onnich/vue/controls/effects'
+import { useMessages } from '@onnich/vue/i18n'
 
 import NumberField from '@/components/inputs/NumberField.vue'
 import VariableNumberField from '@/components/properties/VariableNumberField.vue'
@@ -63,7 +59,7 @@ function radiusChange(radius: number): Partial<Effect> {
       disabled
     />
   </PanelFieldGroup>
-  <!-- Forevector: the Filters row's slider can show the radius instead. -->
+  <!-- The Filters row's slider can show the radius instead. -->
   <PanelFieldGroup v-if="showRadius" :label="panels.radius">
     <VariableNumberField
       :aria-label="panels.radius"

@@ -1,6 +1,6 @@
 /**
- * Forevector: a tab's open version history, for every file (plans: `diff.md`, SIMPLIFIED FOR
- * DESIGN, History), as upstream's team-file history does it (`src/app/cloud/versions/history.ts`):
+ * A tab's open version history, for every file (plans: `diff.md`, SIMPLIFIED FOR
+ * DESIGN, History), as the team-file history does it (`src/app/cloud/versions/history.ts`):
  * the document is read-only while the history is open; an entry picked shows in its own read-only
  * editor in place of the document, which carries on beneath; closing shows the document again.
  */

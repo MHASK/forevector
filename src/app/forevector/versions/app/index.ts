@@ -1,5 +1,5 @@
 /**
- * Forevector: branches in the app. `branches` is the lifecycle the branch menu, the review screens
+ * Branches in the app. `branches` is the lifecycle the branch menu, the review screens
  * and agents call (`lifecycle.ts`), over the app's work store, this device's snapshots, its tabs
  * and storage, and the engine. `startBranches` runs while the editor is open: it arms the
  * auto-branch on each file's main once its tab's document is in or a save gives it a place of its
@@ -8,7 +8,7 @@
  */
 import { watch } from 'vue'
 
-import { messageStores } from '@open-pencil/vue/i18n'
+import { messageStores } from '@onnich/vue/i18n'
 
 import { resolveDocumentIdentity } from '@/app/document/identity'
 import type { EditorStore } from '@/app/editor/session'

@@ -1,4 +1,4 @@
-import { type CollabRoomTransport, createActionRegistry } from '@open-pencil/collab'
+import { type CollabRoomTransport, createActionRegistry } from '@onnich/collab'
 
 import { appRuntimeConfig } from '@/app/runtime/config'
 import { COLLAB_APP_ID, IS_BROWSER } from '@/constants'
@@ -120,7 +120,7 @@ export function joinTestCollabRoom(roomId: string): CollabRoomTransport {
   })
 
   return {
-    // Forevector: peers' proofs of their room passes name whom they are for.
+    // Peers' proofs of their room passes name whom they are for.
     selfId: peerId,
     makeAction: actions.makeAction,
     onPeerJoin(handler) {

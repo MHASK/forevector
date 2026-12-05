@@ -1,11 +1,11 @@
 /**
- * Forevector: what a person does with a finished agent run, by its mode (`versions/agents/mode.ts`):
+ * What a person does with a finished agent run, by its mode (`versions/agents/mode.ts`):
  * an Own-copy run's branch opens in its review, where a person merges it; Send back asks for
  * changes there and the agent goes on on the same branch; Take over makes the branch theirs;
  * Revert run closes it. A Live run's edits go back from its log (`LiveRunLog.vue`). Directions
  * start several Own-copy runs of one task to compare.
  */
-import { messageStores } from '@open-pencil/vue/i18n'
+import { messageStores } from '@onnich/vue/i18n'
 
 import { appAgentBranchHost } from '@/app/forevector/versions/agents/app/host'
 import {

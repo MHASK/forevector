@@ -28,10 +28,10 @@ export function resolveDiagnosticsRetention(value: unknown): DiagnosticsRetentio
   return clamp(whole, DIAGNOSTICS_RETENTION_MIN, DIAGNOSTICS_RETENTION_MAX)
 }
 
-const diagnosticsEnabled = useLocalStorage('open-pencil:diagnostics-enabled', true)
-const usageEnabled = useLocalStorage('open-pencil:usage-enabled', true)
+const diagnosticsEnabled = useLocalStorage('onnich:diagnostics-enabled', true)
+const usageEnabled = useLocalStorage('onnich:usage-enabled', true)
 const diagnosticsRetention = useLocalStorage<DiagnosticsRetention>(
-  'open-pencil:diagnostics-retention',
+  'onnich:diagnostics-retention',
   500,
   { serializer: { read: (value) => resolveDiagnosticsRetention(value), write: String } }
 )

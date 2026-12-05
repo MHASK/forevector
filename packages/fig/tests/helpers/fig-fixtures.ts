@@ -7,7 +7,7 @@ import {
   getSchemaBytes,
   initCodec,
   type NodeChange
-} from '@open-pencil/kiwi/fig/codec'
+} from '@onnich/kiwi/fig/codec'
 
 /** A `.fig` archive of `records`, as a file read from disk gives it. */
 export async function figArchiveOf(records: NodeChange[]): Promise<ArrayBuffer> {

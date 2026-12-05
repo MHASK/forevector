@@ -3,7 +3,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, test } from 'bun:test
 import { Window } from 'happy-dom'
 import { effectScope } from 'vue'
 
-import { createEditor, type Editor } from '@open-pencil/core'
+import { createEditor, type Editor } from '@onnich/core'
 
 import { bindNudgeKeys } from '#vue/editor/keyboard/nudge'
 

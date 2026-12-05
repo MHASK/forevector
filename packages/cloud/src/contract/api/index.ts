@@ -3,6 +3,7 @@ import { communityContract } from './community'
 import { documentsContract } from './documents'
 import { librariesContract } from './libraries'
 import { roomPassesContract } from './room-passes'
+import { roomProtocolContract } from './room-protocol'
 import { publicSharingContract, sharingContract } from './sharing'
 import { teamsContract } from './teams'
 import { documentToolsContract } from './tools'
@@ -36,12 +37,14 @@ export { publicSharingContract, sharingContract } from './sharing'
 export { documentToolsContract } from './tools'
 export { versionsContract } from './versions'
 export { sessionContract, workspacesContract } from './workspaces'
-// Forevector: teams, projects, groups, and workspace access.
+// Teams, projects, groups, and workspace access.
 export { TEAM_ERRORS, teamsContract } from './teams'
-// Forevector: the server's copy of each project's work space.
+// The server's copy of each project's work space.
 export { WORK_ERRORS, workContract } from './work'
-// Forevector: passes to the peer-to-peer rooms of a project's files.
+// Passes to the peer-to-peer rooms of a project's files.
 export { ROOM_PASS_ERRORS, roomPassesContract } from './room-passes'
+// Team files' live rooms over a stored revision.
+export { ROOM_PROTOCOL_ERRORS, roomProtocolContract } from './room-protocol'
 export {
   CLOUD_API_ERROR_STATUS,
   DOCUMENT_ERRORS,
@@ -67,12 +70,14 @@ export const cloudAPIContract = {
   sharing: sharingContract,
   workspaces: workspacesContract,
   session: sessionContract,
-  // Forevector: teams, projects, groups, and workspace access.
+  // Teams, projects, groups, and workspace access.
   teams: teamsContract,
-  // Forevector: the server's copy of each project's work space.
+  // The server's copy of each project's work space.
   work: workContract,
-  // Forevector: passes to the peer-to-peer rooms of a project's files.
-  roomPasses: roomPassesContract
+  // Passes to the peer-to-peer rooms of a project's files.
+  roomPasses: roomPassesContract,
+  // Team files' live rooms over a stored revision.
+  roomProtocol: roomProtocolContract
 }
 
 /** The Cloud API that anyone may call, through a share link or the community gallery. */

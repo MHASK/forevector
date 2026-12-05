@@ -1,15 +1,15 @@
 /**
- * Forevector: the PDF's Producer. The prebuilt CanvasKit this package pins (`packages/canvaskit`)
+ * The PDF's Producer. The prebuilt CanvasKit this package pins (`packages/canvaskit`)
  * writes `OpenPencil (Skia/PDF)` there, as a literal string in the Info dictionary with its
  * parentheses escaped, and no XMP metadata. The value is rewritten in place, byte for byte, so
  * every offset in the cross-reference table still points at its object: the new string needs no
- * escapes and is two bytes shorter, and two spaces after it, between tokens, make up the length.
+ * escapes and is shorter, and spaces after it, between tokens, make up the length.
  */
 
 const SKIA_PRODUCER = '/Producer (OpenPencil \\(Skia/PDF\\))'
 /** What a PDF names as its Producer. */
-export const PDF_PRODUCER = 'Tomadora via Skia/PDF'
-const PRODUCER = `/Producer (${PDF_PRODUCER})  `
+export const PDF_PRODUCER = 'Onnich via Skia/PDF'
+const PRODUCER = `/Producer (${PDF_PRODUCER})`.padEnd(SKIA_PRODUCER.length)
 
 /** Length of an entry of a cross-reference table, its line end included. */
 const XREF_ENTRY_LENGTH = 20
@@ -26,10 +26,10 @@ function objectOffset(text: string, id: number): number | null {
 }
 
 /**
- * The PDF with Skia's Producer in its Info dictionary replaced by Tomadora's, at the same length;
+ * The PDF with Skia's Producer in its Info dictionary replaced by Onnich's, at the same length;
  * the PDF as it was when its Info dictionary does not hold Skia's.
  */
-export function withTomadoraProducer(data: Uint8Array): Uint8Array {
+export function withOnnichProducer(data: Uint8Array): Uint8Array {
   const text = new TextDecoder('latin1').decode(data)
   const info = /\/Info (\d+) 0 R/.exec(text.slice(text.lastIndexOf('trailer')))
   const start = info ? objectOffset(text, Number(info[1])) : null

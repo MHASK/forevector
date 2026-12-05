@@ -2,18 +2,18 @@ import { describe, expect, test } from 'bun:test'
 
 import { converter, differenceEuclidean, interpolate } from 'culori'
 
-import type { Fill, GradientStop } from '@open-pencil/scene-graph'
-import { fitIntoProfile } from '@open-pencil/scene-graph/color'
+import type { Fill, GradientStop } from '@onnich/scene-graph'
+import { fitIntoProfile } from '@onnich/scene-graph/color'
 import {
   densifyGradientStops,
   gradientInterpolationRecords,
   GRADIENT_INTERPOLATION_TOLERANCE,
   hasPerceptualInterpolation,
   restoreGradientInterpolation
-} from '@open-pencil/scene-graph/paints'
-import { OPEN_PENCIL_PLUGIN_DATA } from '@open-pencil/scene-graph/plugin-data'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@onnich/scene-graph/paints'
+import { ONNICH_PLUGIN_DATA } from '@onnich/scene-graph/plugin-data'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { expectDefined } from '@onnich/test-support/assert'
 
 const toOklch = converter('oklch')
 const toOklab = converter('oklab')
@@ -249,7 +249,7 @@ describe('paints that blend in OKLab or OKLCH', () => {
     expect(gradientInterpolationRecords({ fills: [gradient()], strokes: [] })).toBeUndefined()
 
     // The note survives the plugin-data encoding a .fig file stores it in.
-    const field = OPEN_PENCIL_PLUGIN_DATA.gradientInterpolation
+    const field = ONNICH_PLUGIN_DATA.gradientInterpolation
     expect(field.decode(field.encode(records ?? []))).toEqual(records)
 
     const file = node.fills.map(written)

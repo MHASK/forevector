@@ -2,10 +2,10 @@ import { describe, expect, test } from 'bun:test'
 
 import type { LanguageModel } from 'ai'
 
-import { ACP_AGENTS } from '@open-pencil/core/constants'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { ACP_AGENTS } from '@onnich/core/constants'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
+import { asDouble } from '@onnich/test-support/doubles'
 
 import {
   askModel,
@@ -77,11 +77,11 @@ function reviewer(
 describe('a design review', () => {
   test('shows the Review model the selection rendered, with its structure and lint', async () => {
     const { card, store, rendered } = design()
-    const model = reviewer([{ findings: '- Pad the [Card](tomadora://node/x).', zoomInto: [] }])
+    const model = reviewer([{ findings: '- Pad the [Card](onnich://node/x).', zoomInto: [] }])
     const review = await reviewDesign(store, { focus: 'spacing' }, model.dependencies)
 
     expect(review).toEqual({
-      findings: '- Pad the [Card](tomadora://node/x).',
+      findings: '- Pad the [Card](onnich://node/x).',
       nodeIds: [card.id],
       focus: 'spacing'
     })

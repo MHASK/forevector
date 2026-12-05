@@ -3,7 +3,7 @@ import { ContextMenuContent, ContextMenuItem, ContextMenuPortal } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import AppContextMenuRoot from '@/components/ui/menu/AppContextMenuRoot.vue'
 import AppContextMenuTrigger from '@/components/ui/menu/AppContextMenuTrigger.vue'
@@ -13,7 +13,7 @@ import documentEntryTheme, { documentMenu } from '@/theme/home/document-entry'
 import { fileBrowser } from './ui'
 
 /**
- * Forevector: a project as the reference dashboard's folder card, a 48px row in the files' grid
+ * A project as the reference dashboard's folder card, a 48px row in the files' grid
  * with its mark and name only, or a row in the list with what it holds. Drawn as a file's entry
  * is, so cards and rows of both kinds line up. No star on the card, as the reference has none: a
  * starred project shows a star after its name, and its menu (right-click, Shift+F10 or the Menu

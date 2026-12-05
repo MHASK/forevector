@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { asDouble } from '@onnich/test-support/doubles'
 
 import {
   documentIdentity,

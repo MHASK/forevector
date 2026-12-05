@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { createEditorStore } from '@/app/editor/session/create'
 import { addAgent, localAgentColor, presenceOf } from '@/app/presence/registry'

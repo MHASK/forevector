@@ -7,11 +7,12 @@ import {
   createCloudAPIClient,
   downloadCloudDocument,
   sharedCloudRoomImages
-} from '@open-pencil/cloud/client'
-import { randomHex } from '@open-pencil/std/random'
+} from '@onnich/cloud/client'
+import { randomHex } from '@onnich/std/random'
 
 import { useCollabIdentity } from '@/app/collab/identity'
 import type { EditorStore } from '@/app/editor/session'
+import { roomProtocolFor } from '@/app/forevector/rooms/protocol'
 import { storageFetch } from '@/app/integrations/storage/s3/fetch'
 import {
   allTabs,
@@ -31,7 +32,7 @@ import { cloudFetch, cloudServerFetch, discoverCloudServer } from '../sessions/c
 
 /** Who this browser is to rooms it joins from links, kept so a guest stays the same person. */
 const guestId = IS_BROWSER
-  ? useLocalStorage('open-pencil:cloud-guest-id', randomHex(16))
+  ? useLocalStorage('onnich:cloud-guest-id', randomHex(16))
   : ref(randomHex(16))
 
 export type CloudShareLink = { shareId: string; server: string; secret: string }
@@ -43,7 +44,9 @@ export async function shareLinkClient(link: CloudShareLink) {
   const discovery = await discoverCloudServer(url)
   const server = cloudServers.value.find((candidate) => candidate.url === url)
   const client = createCloudAPIClient(discovery.apiURL, {
-    fetch: server ? cloudServerFetch(server.id) : cloudFetch
+    fetch: server ? cloudServerFetch(server.id) : cloudFetch,
+    // With the room protocol this editor opens files' rooms with.
+    roomProtocol: roomProtocolFor(discovery)
   })
   return { client, discovery, serverId: server?.id ?? null }
 }
@@ -116,7 +119,7 @@ export async function openCloudShareLink(link: CloudShareLink): Promise<'opened'
     throw error
   }
   const { document, resolution } = shared
-  // Forevector: a canvas project opens in the canvas, for someone signed in with access to it.
+  // A canvas project opens in the canvas, for someone signed in with access to it.
   if (document.document.kind === 'canvas') {
     const server = normalizeCloudServerURL(link.server)
     if (resolution.principal.kind !== 'user' || !server) return 'sign-in'
@@ -137,7 +140,7 @@ export async function openCloudShareLink(link: CloudShareLink): Promise<'opened'
     setGuestLinkTab(store, { link, canEditSignedIn: resolution.linkPermission === 'edit' })
   }
   // Without a room nothing else sets the permission, and a reused tab may have been view-only.
-  // Forevector: a comment link opens read-only with the Comment tool kept.
+  // A comment link opens read-only with the Comment tool kept.
   store.setHostRestrictions({ comments: resolution.permission === 'comment' })
   store.setReadOnly(resolution.permission !== 'edit')
   if (!discovery.capabilities.collaboration) return 'opened'

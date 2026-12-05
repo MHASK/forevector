@@ -2,8 +2,8 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { CommentThread } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { CommentThread } from '@onnich/scene-graph'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useComments } from '@/app/comments/use'
 import { useEditorStore } from '@/app/editor/active-store'
@@ -33,7 +33,7 @@ function choose(kind: 'approved' | 'changes') {
 
 <template>
   <div v-if="shown" :class="ui.decisions()">
-    <!-- Forevector: a reviewer's decision, with what they wrote in the reply box said first; only
+    <!-- A reviewer's decision, with what they wrote in the reply box said first; only
          a reviewer who may comment sees it. -->
     <button
       type="button"

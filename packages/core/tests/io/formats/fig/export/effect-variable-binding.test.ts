@@ -1,12 +1,12 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer, patchFigArchive, readStreamBytes } from '@open-pencil/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type Effect } from '@open-pencil/scene-graph'
-import { reconcileVariableBindings } from '@open-pencil/scene-graph/variables'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { multipliedVariable } from '@open-pencil/test-support/fig/variable-expressions'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { parseFigBuffer, patchFigArchive, readStreamBytes } from '@onnich/fig'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph, type Effect } from '@onnich/scene-graph'
+import { reconcileVariableBindings } from '@onnich/scene-graph/variables'
+import { expectDefined } from '@onnich/test-support/assert'
+import { multipliedVariable } from '@onnich/test-support/fig/variable-expressions'
 
 const SHADOW: Effect = {
   type: 'DROP_SHADOW',

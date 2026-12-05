@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { computed } from 'vue'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { createMemoryWorkStore, DEVICE_SPACE_INFO } from '@/app/forevector/work/memory'
 import {

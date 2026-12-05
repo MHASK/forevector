@@ -1,12 +1,13 @@
-import type { SkPicture } from '@open-pencil/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
+import type { SkPicture } from '@onnich/canvaskit'
+import type { SceneGraph } from '@onnich/scene-graph'
+import type { VisualBounds } from '@onnich/scene-graph/geometry'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { measureTextDetail, tileTextDetail } from '#core/canvas/text/draw/low-detail'
 
 import { MAX_CHUNK_NODES, subtreeBounds } from './build'
 import type { RenderChunk } from './index'
+import { ChunkReadying } from './prepare'
 import { recordRenderChunk } from './record'
 
 interface CachedChunkPicture {
@@ -15,7 +16,7 @@ interface CachedChunkPicture {
   /** The detail the picture's image previews were chosen for; none when it drew no preview. */
   previewDetail: number | null
   /**
-   * Forevector: the detail from which the picture's text, drawn unshaped where too small to read,
+   * The detail from which the picture's text, drawn unshaped where too small to read,
    * must be shaped; Infinity when it shaped all its text.
    */
   textDetailUpTo: number
@@ -49,6 +50,8 @@ export class RenderChunkPictureCache {
    * picture keeps its layers until the chunk is recorded again, as its tiles still show them.
    */
   private readonly drawnLayers = new Map<string, Map<string, VisualBounds>>()
+  /** Chunks drawn a few layers a frame before they are first recorded. */
+  private readonly readying = new ChunkReadying()
 
   /**
    * A picture holds for the renderer's fonts, and, when it drew image previews, for a detail no
@@ -82,6 +85,7 @@ export class RenderChunkPictureCache {
     } else {
       this.drawnLayers.delete(chunk.id)
     }
+    this.readying.markReady(renderer, chunk.id)
     this.entries.set(chunk.id, {
       picture: recorded.picture,
       fontGeneration: renderer.fontGeneration,
@@ -89,6 +93,29 @@ export class RenderChunkPictureCache {
       textDetailUpTo: validUpTo
     })
     return recorded.picture
+  }
+
+  /**
+   * Readies `chunk` for drawing, at least one of its layers and more until `timeUp`
+   * (`./prepare`); true once it can be recorded or drawn without a cold start.
+   */
+  prepare(
+    renderer: SkiaRenderer,
+    graph: SceneGraph,
+    chunk: RenderChunk,
+    timeUp: () => boolean
+  ): boolean {
+    return this.readying.step(renderer, graph, chunk, timeUp)
+  }
+
+  /** Whether `chunk` has layers to ready before it is drawn. */
+  needsPreparing(renderer: SkiaRenderer, chunk: RenderChunk): boolean {
+    return this.readying.needed(renderer, chunk)
+  }
+
+  /** Layers readied so far; a frame that readied some made progress. */
+  get readiedLayers(): number {
+    return this.readying.layers
   }
 
   /** Whether `chunk`'s picture is recorded for the renderer's current fonts and detail. */
@@ -122,6 +149,7 @@ export class RenderChunkPictureCache {
     for (const entry of this.entries.values()) entry.picture.delete()
     this.entries.clear()
     this.drawnLayers.clear()
+    this.readying.clear()
   }
 
   size(): number {

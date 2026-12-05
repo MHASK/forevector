@@ -1,12 +1,12 @@
 /**
- * Forevector: the version history of the document a tab shows: its entries by day, newest first,
+ * The version history of the document a tab shows: its entries by day, newest first,
  * with which of them this device can open; a team file's versions loaded from its server.
  */
 import { computedAsync } from '@vueuse/core'
 import { computed, ref, shallowRef, toValue, watch, type MaybeRefOrGetter } from 'vue'
 
-import type { DocumentVersion } from '@open-pencil/cloud/contract'
-import { errorMessage } from '@open-pencil/std/errors'
+import type { DocumentVersion } from '@onnich/cloud/contract'
+import { errorMessage } from '@onnich/std/errors'
 
 import { isCloudBinding, listVersions } from '@/app/cloud/integration'
 import type { EditorStore } from '@/app/editor/session'

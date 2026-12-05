@@ -3,7 +3,7 @@ import type { ChatStatus, UIMessage } from 'ai'
 import { ScrollAreaRoot, ScrollAreaScrollbar, ScrollAreaThumb, ScrollAreaViewport } from 'reka-ui'
 import { computed, provide, ref } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { attachmentsForMessage } from '@/app/ai/attachment/presentation/store'
 import type { AttachmentPresentation } from '@/app/ai/attachment/presentation/types'
@@ -86,7 +86,7 @@ const running = computed(() => status === 'submitted' || status === 'streaming')
  * they think, and most send no thinking text, or send it only once a stretch of it ends.
  */
 const isThinking = computed(() => (sending !== null && !compacting) || running.value)
-/** Forevector: a spinner and the agent's step stand in for the typing dots while nothing streams. */
+/** A spinner and the agent's step stand in for the typing dots while nothing streams. */
 const scan = useAgentScan(
   () => messages,
   isThinking,
@@ -236,7 +236,7 @@ const { arrivedState, resumeFollowing } = useScrollFollowing(
           {{ ai.reviewing }}
         </p>
 
-        <!-- Shown while the AI works, below whatever it has sent so far. Forevector: the spinner
+        <!-- Shown while the AI works, below whatever it has sent so far. The spinner
              and, in plain words, the step the agent is on, while no words or thinking stream. -->
         <p
           v-if="scan.shown.value"

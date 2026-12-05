@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useShapeWithText } from '@open-pencil/vue/controls/shape-with-text'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useShapeWithText } from '@onnich/vue/controls/shape-with-text'
+import { useMessages } from '@onnich/vue/i18n'
 
 import PanelSection from '@/components/ui/panel/PanelSection.vue'
 

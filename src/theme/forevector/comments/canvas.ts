@@ -1,4 +1,4 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 import { floatingSurface } from '@/theme/overlay'
 
@@ -12,7 +12,7 @@ const dialogButton = [
 ]
 
 /**
- * Forevector: comments on the canvas in the measured reference's look (plans/figma-comments-spec.md
+ * Comments on the canvas in the measured reference's look (plans/figma-comments-spec.md
  * §2.1), in the compact panel's tokens (forevector/controls.css):
  *
  * - **Pin** (`pin`, `pinFace`): a 30px white circle, a 3px white ring around the author's 24px

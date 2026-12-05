@@ -1,6 +1,6 @@
 import { computed, ref, shallowRef, watch } from 'vue'
 
-import { IS_TAURI } from '@open-pencil/core/constants'
+import { IS_TAURI } from '@onnich/core/constants'
 
 import { useTeamSkillSharing } from '@/app/forevector/skills/settings'
 
@@ -63,7 +63,7 @@ export function useSkillsSettings() {
   const selectedKey = ref<string | null>(null)
   /** The details stay on the skill they showed while they slide away. */
   const detailOpen = ref(false)
-  // Forevector: sharing with the open document's project (`forevector/skills/settings.ts`).
+  // Sharing with the open document's project (`forevector/skills/settings.ts`).
   const teamSharing = useTeamSkillSharing((skill) => {
     if (selectedKey.value === skillPreferenceKey(skill)) close()
   })
@@ -99,10 +99,10 @@ export function useSkillsSettings() {
         (entry) => entry.source === id
       )
     // Uploads, the document's folders, then the user's: the order a repeated name resolves in.
-    // Forevector: the project's team skills after uploads, the app's own design skills last.
+    // The project's team skills after uploads, the app's own design skills last.
     const teamSkills = team.value || skills.some((skill) => skill.source === 'team')
     return [
-      source('openpencil', null),
+      source('uploaded', null),
       ...(teamSkills ? [source('team', null)] : []),
       ...projectSkillsFolders.value.map(({ path, location }) =>
         group(

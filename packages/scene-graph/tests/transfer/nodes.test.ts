@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { readBehaviour, withBehaviour } from '@open-pencil/scene-graph/behaviours'
-import { variableModeOverrideField } from '@open-pencil/scene-graph/instances/overrides'
-import { prepareNodeTransfer, type NodeTransferReferences } from '@open-pencil/scene-graph/transfer'
+import { SceneGraph } from '@onnich/scene-graph'
+import { readBehaviour, withBehaviour } from '@onnich/scene-graph/behaviours'
+import { variableModeOverrideField } from '@onnich/scene-graph/instances/overrides'
+import { prepareNodeTransfer, type NodeTransferReferences } from '@onnich/scene-graph/transfer'
 
 const references = (): NodeTransferReferences => ({
   nodes: new Map([['component', 'new-component']]),

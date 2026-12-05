@@ -8,7 +8,7 @@
 import { useEventListener } from '@vueuse/core'
 import { computed, watch, type CSSProperties } from 'vue'
 
-import { colorToCSS } from '@open-pencil/scene-graph/color'
+import { colorToCSS } from '@onnich/scene-graph/color'
 
 import { livePeers, localPointer } from '@/app/forevector/canvas/presence'
 import { pointer } from '@/app/forevector/canvas/spacing'

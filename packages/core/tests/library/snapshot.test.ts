@@ -1,14 +1,14 @@
 import { expect, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
 import {
   canonicalLibraryNode,
   createLibraryRevision,
   discoverPublishableLibraryChanges
-} from '@open-pencil/core/library'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { registerTestFont } from '@open-pencil/test-support/fonts/bundled'
+} from '@onnich/core/library'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph } from '@onnich/scene-graph'
+import { registerTestFont } from '@onnich/test-support/fonts/bundled'
 
 // With a font at hand, saving shapes text and reading it back gives the text the height its
 // lines reach, which the graph it came from never measured. That cache is no change to publish.

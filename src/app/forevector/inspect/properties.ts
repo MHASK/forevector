@@ -13,13 +13,13 @@ import type {
   SceneNode,
   SharedStyleType,
   TextLength
-} from '@open-pencil/scene-graph'
-import { colorToHex } from '@open-pencil/scene-graph/color'
-import { getAxisAlignedWorldBounds } from '@open-pencil/scene-graph/coordinate'
-import { standardStyleName } from '@open-pencil/scene-graph/font-style'
-import { layoutSizing } from '@open-pencil/scene-graph/layout'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@onnich/scene-graph'
+import { colorToHex } from '@onnich/scene-graph/color'
+import { getAxisAlignedWorldBounds } from '@onnich/scene-graph/coordinate'
+import { standardStyleName } from '@onnich/scene-graph/font-style'
+import { layoutSizing } from '@onnich/scene-graph/layout'
+import type { Rect } from '@onnich/scene-graph/primitives'
+import { appendAll } from '@onnich/std/arrays'
 
 import { formatLength, formatNumber, type InspectUnits } from './units'
 

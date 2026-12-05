@@ -48,7 +48,7 @@ function scaledEffects(effects: readonly Effect[], scale: number): Effect[] {
     }))
 }
 
-/** Forevector: a shader effect's sizes and distances are lengths too. */
+/** A shader effect's sizes and distances are lengths too. */
 function withScaledShader(effect: Effect, scale: number): Effect {
   if (!effect.shader) return effect
   return { ...effect, shader: scaledShaderEffect(effect.shader, scale) }
@@ -238,7 +238,7 @@ export function scaleNodeChanges(
     borderLeftWeight: node.borderLeftWeight * scale,
     strokeMiterLimit: node.strokeMiterLimit,
     effects: scaledEffects(node.effects, scale),
-    // Forevector: a blur filter's deviation is a length; the other filters are factors.
+    // A blur filter's deviation is a length; the other filters are factors.
     filters: node.filters.map((filter) =>
       filter.type === 'BLUR' ? { ...filter, amount: filter.amount * scale } : { ...filter }
     ),

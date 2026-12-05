@@ -1,14 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 
-import { sceneGraphToDesignDocument } from '@open-pencil/dom-css/export'
-import { designDocumentToSceneGraph } from '@open-pencil/dom-css/scene-graph'
-import {
-  computedCardDocument,
-  expectElement,
-  findTextElement
-} from '@open-pencil/test-support/dom-css'
+import { sceneGraphToDesignDocument } from '@onnich/dom-css/export'
+import { designDocumentToSceneGraph } from '@onnich/dom-css/scene-graph'
+import { computedCardDocument, expectElement, findTextElement } from '@onnich/test-support/dom-css'
 
-describe('@open-pencil/dom-css conversion', () => {
+describe('@onnich/dom-css conversion', () => {
   it('projects a DesignDOM card into a scene graph', () => {
     const graph = designDocumentToSceneGraph(computedCardDocument)
     const page = graph.getPages()[0]
@@ -26,7 +22,7 @@ describe('@open-pencil/dom-css conversion', () => {
 
     const title = card ? graph.getChildren(card.id)[0] : undefined
     expect(title?.type).toBe('TEXT')
-    expect(title?.text).toBe('OpenPencil')
+    expect(title?.text).toBe('Onnich')
     expect(title?.fontSize).toBe(24)
     expect(title?.fontWeight).toBe(700)
   })

@@ -1,12 +1,12 @@
 /**
- * Forevector: how long ago a file was active, as Aura's Home and Board say it: the age ladder of
+ * How long ago a file was active, as Aura's Home and Board say it: the age ladder of
  * aura-shared `relativeTime.ts:128-145` (now, 42s, 9m, 3h, 5d, 3w) up to a month, then the day
  * (`workspacesModel.ts:125-131`, `calendarDate.ts:50-80`), with the year once it is another year's.
  * A row says the age alone, as Aura's drops " ago" (`cloud-home.tsx:429`); a card says it in full
  * (`workspace-preview-card.tsx:105`). Units come from `Intl` in the reader's language, which in
  * English reads exactly as Aura's.
  */
-import { DAY_MS, HOUR_MS, MINUTE_MS, SECOND_MS } from '@open-pencil/std/timing'
+import { DAY_MS, HOUR_MS, MINUTE_MS, SECOND_MS } from '@onnich/std/timing'
 
 const NOW_MS = 5 * SECOND_MS
 const WEEK_MS = 7 * DAY_MS

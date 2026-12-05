@@ -2,7 +2,7 @@ import type { Ink } from './ascii'
 import { ellipse, polyline, type Raster } from './raster'
 
 /**
- * Forevector: paths through a grid's cells (x, y pairs, a row counting two column widths): curves,
+ * Paths through a grid's cells (x, y pairs, a row counting two column widths): curves,
  * their lengths, points and pieces along them, and packets travelling them.
  */
 

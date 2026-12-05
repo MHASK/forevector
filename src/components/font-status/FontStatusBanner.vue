@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useDocumentFontStatus } from '@/app/editor/fonts/status'
 import { openReplaceFontsDialog } from '@/app/forevector/fonts/dialog'
@@ -11,7 +11,7 @@ import Tip from '@/components/ui/overlay/Tip.vue'
 const fonts = useMessages('fonts')
 const expanded = ref(false)
 const { status, retrying, retry, selectAffectedNodes } = useDocumentFontStatus()
-// Forevector: faces still loading read as loading, and as unavailable only once their load fails.
+// Faces still loading read as loading, and as unavailable only once their load fails.
 const issues = computed(() => status.value.issues.filter((issue) => !issue.loading))
 const loading = computed(() => status.value.issues.filter((issue) => issue.loading).length)
 </script>
@@ -29,8 +29,10 @@ const loading = computed(() => status.value.issues.filter((issue) => issue.loadi
   <div
     v-else-if="issues.length > 0"
     data-test-id="font-status-banner"
-    class="border-b border-warning-border bg-warning-bg text-xs text-warning"
+    class="border-b border-warning-surface-border bg-warning-surface text-xs text-on-warning-surface"
   >
+    <!-- On Aura's warning surface, the quiet strip Aura shows about the open file
+         (theme/aura.css), not its yellow, which the light theme could not read. -->
     <div class="flex items-center gap-2 px-3 py-1.5">
       <icon-lucide-triangle-alert class="size-3.5 shrink-0" />
       <button
@@ -41,11 +43,11 @@ const loading = computed(() => status.value.issues.filter((issue) => issue.loadi
       >
         {{ issues.length === 1 ? fonts.issueFound : fonts.issuesFound({ count: issues.length }) }}
       </button>
-      <!-- Forevector: Replace fonts, as Figma's Missing fonts alert offers it. -->
+      <!-- Replace fonts, as Figma's Missing fonts alert offers it. -->
       <button
         type="button"
         data-test-id="font-status-replace"
-        class="shrink-0 rounded px-1.5 py-0.5 font-medium text-warning-action transition-colors hover:bg-warning/20"
+        class="shrink-0 rounded px-1.5 py-0.5 font-medium transition-colors hover:bg-hover"
         @click="openReplaceFontsDialog"
       >
         {{ fonts.replaceFonts }}
@@ -53,7 +55,7 @@ const loading = computed(() => status.value.issues.filter((issue) => issue.loadi
       <button
         type="button"
         data-test-id="font-status-select"
-        class="shrink-0 rounded px-1.5 py-0.5 font-medium text-warning-action transition-colors hover:bg-warning/20"
+        class="shrink-0 rounded px-1.5 py-0.5 font-medium transition-colors hover:bg-hover"
         @click="selectAffectedNodes"
       >
         {{ fonts.selectAffectedLayers }}
@@ -61,7 +63,7 @@ const loading = computed(() => status.value.issues.filter((issue) => issue.loadi
       <button
         type="button"
         data-test-id="font-status-retry"
-        class="shrink-0 rounded px-1.5 py-0.5 font-medium text-warning-action transition-colors hover:bg-warning/20 disabled:opacity-50"
+        class="shrink-0 rounded px-1.5 py-0.5 font-medium transition-colors hover:bg-hover disabled:opacity-50"
         :disabled="retrying"
         @click="retry"
       >
@@ -70,7 +72,7 @@ const loading = computed(() => status.value.issues.filter((issue) => issue.loadi
       <button
         type="button"
         :aria-label="expanded ? fonts.collapseIssues : fonts.expandIssues"
-        class="flex size-5 shrink-0 items-center justify-center rounded hover:bg-warning/20"
+        class="flex size-5 shrink-0 items-center justify-center rounded hover:bg-hover"
         @click="expanded = !expanded"
       >
         <icon-lucide-chevron-up v-if="expanded" class="size-3.5" />
@@ -78,7 +80,7 @@ const loading = computed(() => status.value.issues.filter((issue) => issue.loadi
       </button>
     </div>
 
-    <div v-if="expanded" class="grid gap-1 border-t border-warning-border px-3 py-2">
+    <div v-if="expanded" class="grid gap-1 border-t border-warning-surface-border px-3 py-2">
       <div
         v-for="issue in issues"
         :key="`${issue.family}:${issue.name}`"
@@ -103,6 +105,6 @@ const loading = computed(() => status.value.issues.filter((issue) => issue.loadi
       </div>
     </div>
   </div>
-  <!-- Forevector: the Missing fonts dialog, opened here or from Text > Replace fonts… -->
+  <!-- The Missing fonts dialog, opened here or from Text > Replace fonts… -->
   <ReplaceFontsDialog />
 </template>

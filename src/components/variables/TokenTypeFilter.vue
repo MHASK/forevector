@@ -8,8 +8,8 @@ import {
 } from 'reka-ui'
 import { computed } from 'vue'
 
-import { VARIABLE_TYPES, type VariableType } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { VARIABLE_TYPES, type VariableType } from '@onnich/scene-graph'
+import { useMessages } from '@onnich/vue/i18n'
 
 import IconButton from '@/components/ui/button/IconButton.vue'
 import AppDropdownMenuRoot from '@/components/ui/menu/AppDropdownMenuRoot.vue'

@@ -1,5 +1,5 @@
 /**
- * Forevector: what the Review's branch-clash note reads of the file's other open branches. A
+ * What the Review's branch-clash note reads of the file's other open branches. A
  * branch's latest round lists the pieces it changed (`Round.pieceIds`, kept on every device); when
  * the list was capped, or the round is older than the list, the round's snapshot and the branch's
  * base are read where this device holds them. Null pieces when neither is here.

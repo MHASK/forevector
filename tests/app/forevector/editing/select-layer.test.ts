@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { createEditor, type Editor } from '@open-pencil/core'
-import type { EditorCommandId } from '@open-pencil/vue/editor/commands'
-import type { MenuEntry } from '@open-pencil/vue/editor/menu-model'
+import { createEditor, type Editor } from '@onnich/core'
+import type { EditorCommandId } from '@onnich/vue/editor/commands'
+import type { MenuEntry } from '@onnich/vue/editor/menu-model'
 
 import {
   buildCanvasMenu,

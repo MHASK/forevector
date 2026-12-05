@@ -1,7 +1,7 @@
-import type { Image } from '@open-pencil/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
+import type { Image } from '@onnich/canvaskit'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { getWorldMatrix } from '@onnich/scene-graph/coordinate'
+import type { VisualBounds } from '@onnich/scene-graph/geometry'
 
 import type {
   RenderChunk,
@@ -14,7 +14,7 @@ import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { boundsOf } from './lift-bounds'
 
 /**
- * Forevector: which layers a drag lifts over the tiles, and what each holds when it is lifted
+ * Which layers a drag lifts over the tiles, and what each holds when it is lifted
  * (`./lifted`).
  */
 

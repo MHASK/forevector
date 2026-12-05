@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import { matchesKeyboardEvent, type HotkeyChord } from '@tanstack/hotkeys'
 import { toRaw } from 'vue'
 
-import type { EditorShortcut } from '@open-pencil/vue/editor/keyboard'
+import type { EditorShortcut } from '@onnich/vue/editor/keyboard'
 
 import { interfaceScaleShortcuts } from '@/app/forevector/interface-scale/keys'
 import { desktopInterfaceScale } from '@/app/forevector/interface-scale/state'

@@ -1,5 +1,5 @@
 /**
- * Forevector: a space as this device holds it: its document and its previews document, each kept
+ * A space as this device holds it: its document and its previews document, each kept
  * in IndexedDB (`fv-space-<id>`, as a file room's copy is) so the space opens without a network
  * and edits made offline wait there until they sync.
  */

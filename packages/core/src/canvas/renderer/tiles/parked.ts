@@ -1,5 +1,5 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
+import type { SceneGraph } from '@onnich/scene-graph'
+import type { VisualBounds } from '@onnich/scene-graph/geometry'
 
 import {
   changeStaysWithinLayer,
@@ -16,7 +16,7 @@ import {
 } from './structure'
 
 /**
- * Forevector: pages shown before the current one, kept with their chunk index so switching back
+ * Pages shown before the current one, kept with their chunk index so switching back
  * shows the tiles and pictures still cached instead of building them all again. A change made
  * while a page is away is recorded with it and applied when it shows again, as the current page's
  * changes are at its next frame.

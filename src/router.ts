@@ -16,9 +16,9 @@ const editorViews = once(() => import('./views/editor'))
 const EditorLayout = () => editorViews().then((views) => views.EditorLayout)
 const WorkspaceView = () => editorViews().then((views) => views.WorkspaceView)
 const EmbedView = () => import('./views/embed/EmbedView.vue')
-// Forevector: the artboard canvas (HTML artboards, `.dc.html` projects) runs without the editor.
+// The artboard canvas (HTML artboards, `.dc.html` projects) runs without the editor.
 const CanvasView = () => import('./components/forevector/canvas/CanvasView.vue')
-// Forevector: an address with no page shows the lost page rather than an empty window.
+// An address with no page shows the lost page rather than an empty window.
 const LostRoute = () => import('./components/forevector/home/NotFoundRoute.vue')
 
 const router = createRouter({
@@ -26,7 +26,7 @@ const router = createRouter({
   routes: [
     // A Cloud document inside another site's page, read-only, without the editor around it. A
     // build without Cloud has none, and bundles none of the embed.
-    ...(__OPENPENCIL_CLOUD__
+    ...(__ONNICH_CLOUD__
       ? [
           { path: '/embed/share/:shareId', component: EmbedView },
           { path: '/embed/community/:documentId', component: EmbedView }
@@ -35,7 +35,7 @@ const router = createRouter({
     {
       path: '/canvas',
       component: CanvasView,
-      // Forevector: on the desktop a canvas address opens in a tab of its own, beside Home.
+      // On the desktop a canvas address opens in a tab of its own, beside Home.
       async beforeEnter(to) {
         const { routeCanvasToTab } = await import('./app/forevector/canvas/tabs')
         return routeCanvasToTab(to.query) ? { path: '/' } : true
@@ -57,7 +57,7 @@ const router = createRouter({
         { path: 'demo', component: WorkspaceView, meta: { demo: true } },
         // A peer-to-peer room, joined by its ID.
         { path: 'rooms/:roomId', component: WorkspaceView },
-        // Forevector: a prototype link: the room's file, read-only, played as a prototype.
+        // A prototype link: the room's file, read-only, played as a prototype.
         { path: 'proto/:roomId', component: WorkspaceView, meta: { prototype: true } },
         // Cloud invitations and links; the app takes their secret out of the address on start.
         { path: 'invitations/:invitationId', component: WorkspaceView },
@@ -69,7 +69,7 @@ const router = createRouter({
         { path: 'community/:documentId/open', component: WorkspaceView }
       ]
     },
-    // Forevector: the app's own file name is its start, as a window opened on it asks for.
+    // The app's own file name is its start, as a window opened on it asks for.
     { path: '/index.html', redirect: (to) => ({ path: '/', query: to.query, hash: to.hash }) },
     { path: '/:lost(.*)*', component: LostRoute }
   ]

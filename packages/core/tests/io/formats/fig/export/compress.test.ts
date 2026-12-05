@@ -6,9 +6,9 @@ import {
   exportFigFile,
   setFigCanvasCompressor,
   type FigCanvasParts
-} from '@open-pencil/core/io/formats/fig'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { storeImageBytes } from '@open-pencil/test-support/scene'
+} from '@onnich/core/io/formats/fig'
+import { SceneGraph } from '@onnich/scene-graph'
+import { storeImageBytes } from '@onnich/test-support/scene'
 
 import { buildFigCanvas } from '#core/io/formats/fig/export/compress'
 

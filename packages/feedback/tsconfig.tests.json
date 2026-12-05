@@ -5,9 +5,9 @@
     "paths": {
       "#feedback/*": ["./src/*"],
       "#feedback-tests/*": ["./tests/*"],
-      "@open-pencil/std/*": ["../std/src/*"],
-      "@open-pencil/cloud/contract": ["../cloud/src/contract/index.ts"],
-      "@open-pencil/cloud/email": ["../cloud/src/email/index.ts"],
+      "@onnich/std/*": ["../std/src/*"],
+      "@onnich/cloud/contract": ["../cloud/src/contract/index.ts"],
+      "@onnich/cloud/email": ["../cloud/src/email/index.ts"],
       "#cloud/*": ["../cloud/src/*"]
     }
   },

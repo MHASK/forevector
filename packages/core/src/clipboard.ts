@@ -2,7 +2,7 @@ import {
   embedClipboardImages,
   encodeFigmaClipboard,
   type FigmaClipboardAssetType
-} from '@open-pencil/fig/clipboard'
+} from '@onnich/fig/clipboard'
 import {
   figmaLineHeight,
   placeKeyframeTracks,
@@ -12,19 +12,19 @@ import {
   sceneNodeToKiwi,
   makeDocumentNodeChange,
   makeCanvasNodeChange
-} from '@open-pencil/fig/node-change'
-import type { GUID } from '@open-pencil/kiwi/fig'
-import { initCodec, type NodeChange as KiwiNodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+} from '@onnich/fig/node-change'
+import type { GUID } from '@onnich/kiwi/fig'
+import { initCodec, type NodeChange as KiwiNodeChange } from '@onnich/kiwi/fig/codec'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 import {
   collectionAssetKey,
   derivedAssetVersion,
   variableAssetKey
-} from '@open-pencil/scene-graph/asset-keys'
-import { fractionalPosition } from '@open-pencil/scene-graph/order-keys'
-import { ownsSlotContent } from '@open-pencil/scene-graph/slots'
-import { appendAll } from '@open-pencil/std/arrays'
-import { randomInt } from '@open-pencil/std/random'
+} from '@onnich/scene-graph/asset-keys'
+import { fractionalPosition } from '@onnich/scene-graph/order-keys'
+import { ownsSlotContent } from '@onnich/scene-graph/slots'
+import { appendAll } from '@onnich/std/arrays'
+import { randomInt } from '@onnich/std/random'
 
 import {
   collectComponentPropertyIds,
@@ -70,7 +70,7 @@ export function importClipboardNodes(
 /**
  * The document as the clipboard writes it. Figma names the variables and collections a paste
  * uses by key, and keeps a binding to one it knows only by key as a remote variable, as it does
- * for its own clipboard; variables made in OpenPencil have no key, so they take one derived from
+ * for its own clipboard; variables made in Onnich have no key, so they take one derived from
  * their ID here, for this copy only. Figma keeps the first value it pasted for a key and version,
  * so the version follows their content and an edited variable pastes with its new value.
  */

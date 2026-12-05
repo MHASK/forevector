@@ -10,9 +10,9 @@ import {
 } from '#oxlint-plugin/rules/typescript'
 import { definePlugin } from '@oxlint/plugins'
 
-/** OpenPencil's types and assertions rules, named `@open-pencil/types/<rule>`. Every rule is off until a configuration turns it on. */
+/** Onnich's types and assertions rules, named `@onnich/types/<rule>`. Every rule is off until a configuration turns it on. */
 export default definePlugin({
-  meta: { name: '@open-pencil/types' },
+  meta: { name: '@onnich/types' },
   rules: {
     'no-broad-double-cast': noBroadDoubleCast,
     'no-broad-unknown-assertions': noBroadUnknownTypeAssertions,

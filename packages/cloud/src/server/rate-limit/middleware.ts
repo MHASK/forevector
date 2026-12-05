@@ -44,7 +44,7 @@ export const CLOUD_RATE_LIMITS = {
     actorLimit: 60
   },
   workspaceCreation: { namespace: 'workspace-creation', windowMs: 60_000, limit: 30 },
-  // Forevector: TURN and signalling credentials. An editor asks again only as they near expiry or
+  // TURN and signalling credentials. An editor asks again only as they near expiry or
   // its rooms change; each answer is a new TURN username, so per-user TURN quotas lean on this.
   peerToPeer: { namespace: 'peer-to-peer', windowMs: 3_600_000, limit: 60 },
   documentCreation: {
@@ -240,6 +240,6 @@ function setBudgetHeaders(context: Context, use: RateLimitUse, windowMs: number)
 export function routeParamResource(name: string) {
   return (context: Context): string =>
     // Lowercased as validation lowercases UUIDs, so one row's spellings share a budget.
-    // eslint-disable-next-line @open-pencil/security/no-unvalidated-route-params -- a counter name, hashed, never queried.
+    // eslint-disable-next-line @onnich/security/no-unvalidated-route-params -- a counter name, hashed, never queried.
     context.req.param(name)?.toLowerCase() ?? 'unknown'
 }

@@ -2,8 +2,8 @@
 import { tv } from 'tailwind-variants'
 import { computed, useTemplateRef } from 'vue'
 
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { Rect } from '@onnich/scene-graph/primitives'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   bothSides,
@@ -25,7 +25,7 @@ import CommentNav from '../threads/CommentNav.vue'
 import ScreenCanvas from './ScreenCanvas.vue'
 
 /**
- * Forevector: the Review screen's centre (plans: `diff.md`, Simplified for design): the open
+ * The Review screen's centre (plans: `diff.md`, Simplified for design): the open
  * screen's bar (its page and name, Side by side or Slider, Zoom to fit) over the screen before and
  * after, with Previous and Next comment over it.
  */

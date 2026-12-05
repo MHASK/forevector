@@ -7,8 +7,8 @@ import {
   tokenNumberToCSS,
   variableCSSNames,
   variableUnit
-} from '@open-pencil/dom-css/export'
-import type { Variable } from '@open-pencil/scene-graph'
+} from '@onnich/dom-css/export'
+import type { Variable } from '@onnich/scene-graph'
 
 function token(name: string, overrides: Partial<Variable> = {}): Variable {
   return {

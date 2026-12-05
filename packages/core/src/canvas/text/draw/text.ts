@@ -1,6 +1,6 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { Fill, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { textVerticalOffset } from '@open-pencil/scene-graph/text'
+import type { Canvas } from '@onnich/canvaskit'
+import type { Fill, SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { textVerticalOffset } from '@onnich/scene-graph/text'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { withTextParagraph } from '#core/canvas/text'
@@ -93,7 +93,7 @@ export function drawTextOwnPaints(
   graph: SceneGraph
 ): void {
   if (!drawsOwnPaintsApart(node) || !node.fills.some((fill) => fill.visible)) return
-  // Forevector: text too small to read drew whole in the layer's fills.
+  // Text too small to read drew whole in the layer's fills.
   if (drawsLowDetailText(r, node)) return
   if ((drawsSaved(r, node) && drawsSavedText(node)) || !laysOutText(r, node)) return
   canvas.save()
@@ -106,7 +106,7 @@ export function drawTextOwnPaints(
  * over the blank squares the editor's layout gives them.
  */
 export function drawTextEmoji(r: SkiaRenderer, canvas: Canvas, node: SceneNode): void {
-  // Forevector: text too small to read draws no emoji over it.
+  // Text too small to read draws no emoji over it.
   if (drawsLowDetailText(r, node)) return
   const saved = drawsSaved(r, node) && drawsSavedText(node)
   if (!saved && !drawsLaidOutText(r, node)) return
@@ -164,7 +164,7 @@ export function renderText(r: SkiaRenderer, canvas: Canvas, node: SceneNode, fil
 
   canvas.save()
 
-  // Forevector: text too small to read where a tile draws it is not shaped.
+  // Text too small to read where a tile draws it is not shaped.
   if (drawLowDetailText(r, canvas, node, fill) || drawSavedText(r, canvas, node, fill)) {
     canvas.restore()
     return

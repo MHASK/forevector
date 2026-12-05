@@ -1,8 +1,8 @@
-import type { SceneNode, VectorNetwork } from '@open-pencil/scene-graph'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import { computeAccurateBounds } from '@open-pencil/scene-graph/geometry'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import { transformVectorNetwork } from '@open-pencil/scene-graph/vector-network'
+import type { SceneNode, VectorNetwork } from '@onnich/scene-graph'
+import { getWorldMatrix } from '@onnich/scene-graph/coordinate'
+import { computeAccurateBounds } from '@onnich/scene-graph/geometry'
+import Matrix from '@onnich/scene-graph/matrix'
+import { transformVectorNetwork } from '@onnich/scene-graph/vector-network'
 
 import type { EditorContext } from '#core/editor/types'
 

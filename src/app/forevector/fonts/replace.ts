@@ -3,8 +3,8 @@
  * can be found nowhere, how many layers use each, a replacement suggested for each, and the
  * replacing itself, across every page and the file's text styles in one undo step.
  */
-import type { Editor } from '@open-pencil/core'
-import { DEFAULT_FONT_FAMILY } from '@open-pencil/core/constants'
+import type { Editor } from '@onnich/core'
+import { DEFAULT_FONT_FAMILY } from '@onnich/core/constants'
 import {
   collectFontRequirements,
   documentFontStatus,
@@ -17,17 +17,17 @@ import {
   type FamilyFace,
   type FontFallbackScript,
   type FontManager
-} from '@open-pencil/core/text'
+} from '@onnich/core/text'
 import type {
   CharacterStyleOverride,
   FontVariation,
   SceneGraph,
   SceneNode,
   StyleRun
-} from '@open-pencil/scene-graph'
-import { faceStyleKey } from '@open-pencil/scene-graph/font-style'
-import { findInstanceAncestor } from '@open-pencil/scene-graph/instances'
-import { rangeFontStyle, sharedStyleLayers } from '@open-pencil/scene-graph/shared-styles'
+} from '@onnich/scene-graph'
+import { faceStyleKey } from '@onnich/scene-graph/font-style'
+import { findInstanceAncestor } from '@onnich/scene-graph/instances'
+import { rangeFontStyle, sharedStyleLayers } from '@onnich/scene-graph/shared-styles'
 
 /** A face text is set in: its family, the style it loads as, its name, weight, and slant. */
 export interface TextFaceUse {

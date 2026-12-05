@@ -1,16 +1,16 @@
 import { uniq } from 'es-toolkit/array'
 import { pick } from 'es-toolkit/object'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@onnich/scene-graph'
 import {
   findInstanceAncestor,
   instanceOverrideFields,
   recordInstanceOverride
-} from '@open-pencil/scene-graph/instances'
-import { cloneInstanceOverrideState } from '@open-pencil/scene-graph/instances/overrides'
-import { styleDetachmentChanges } from '@open-pencil/scene-graph/shared-styles'
-import { strokeLineChanges } from '@open-pencil/scene-graph/strokes'
-import { regionFillChanges } from '@open-pencil/scene-graph/vector-network'
+} from '@onnich/scene-graph/instances'
+import { cloneInstanceOverrideState } from '@onnich/scene-graph/instances/overrides'
+import { styleDetachmentChanges } from '@onnich/scene-graph/shared-styles'
+import { strokeLineChanges } from '@onnich/scene-graph/strokes'
+import { regionFillChanges } from '@onnich/scene-graph/vector-network'
 
 import {
   applyBoundVisibilityEdit,
@@ -60,7 +60,7 @@ function undoneFields(changes: Partial<SceneNode>): (keyof SceneNode)[] {
 }
 
 /**
- * Forevector: fields layout never reads: how a layer paints, and its name. Changing a fill on a
+ * Fields layout never reads: how a layer paints, and its name. Changing a fill on a
  * thousand selected layers laid out around each of them.
  */
 const PAINT_ONLY_FIELDS: ReadonlySet<string> = new Set([
@@ -108,7 +108,7 @@ export function createNodeActions(ctx: EditorContext) {
     if (changes.variableModes) reconcileVariableLayouts(ctx.graph, { subtrees: [id] })
     if (changes.visible !== undefined) refitGroupsAroundLayers(ctx, [id])
     if (changes.booleanOperation !== undefined) refitContainers(ctx, [id])
-    // Forevector: paint, such as a fill or a corner radius, moves and sizes nothing.
+    // Paint, such as a fill or a corner radius, moves and sizes nothing.
     if (changesMoreThanModes(changes) && !changesOnlyPaint(changes)) {
       ctx.runLayoutForNode(id)
     }

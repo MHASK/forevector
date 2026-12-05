@@ -1,7 +1,7 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import type { GroupFitOptions } from '@open-pencil/scene-graph/group-bounds'
-import { createDefaultSourceMetadata } from '@open-pencil/scene-graph/node-defaults'
-import { internalCanvas, newSharedStyleId } from '@open-pencil/scene-graph/shared-styles'
+import type { SceneNode } from '@onnich/scene-graph'
+import type { GroupFitOptions } from '@onnich/scene-graph/group-bounds'
+import { createDefaultSourceMetadata } from '@onnich/scene-graph/node-defaults'
+import { internalCanvas, newSharedStyleId } from '@onnich/scene-graph/shared-styles'
 
 import { sharedStyleNodesInOrder } from '#core/editor/styles/order'
 import { applyLayerChanges } from '#core/figma-api/accessors/utils'
@@ -95,7 +95,7 @@ function createStyle<T extends FigmaStyleType>(owner: StyleOwner, type: T): Styl
 /** The document's own styles of `type`, in the order they were made, as Figma lists them. */
 function localStyles<T extends FigmaStyleType>(owner: StyleOwner, type: T): StyleClasses[T][] {
   const styles: StyleClasses[T][] = []
-  // Forevector: in the Local styles list's order, so scripts see the styles as the panel lists them.
+  // In the Local styles list's order, so scripts see the styles as the panel lists them.
   for (const node of sharedStyleNodesInOrder(graphOf(owner))) {
     if (node.sharedStyleType === STYLE_TYPES[type] && node.source.id)
       styles.push(handle(owner, type, node.source.id))

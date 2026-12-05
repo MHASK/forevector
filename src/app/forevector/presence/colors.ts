@@ -1,9 +1,9 @@
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import { PRESENCE_PALETTE } from '@/theme/forevector/presence/palette'
 
 /*
- * Forevector: which colour a person wears in a room. Each person keeps one colour (a device keeps
+ * Which colour a person wears in a room. Each person keeps one colour (a device keeps
  * the one it first drew, an account the one its id gives), so teammates learn who is who. Two
  * people on the same colour in one room would read as one, so whoever came in later takes the
  * first free colour while they share the room, and keeps their own everywhere else.

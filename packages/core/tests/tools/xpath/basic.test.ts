@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { matchByXPath, nodeToXPath, queryByXPath } from '@open-pencil/core/xpath'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { matchByXPath, nodeToXPath, queryByXPath } from '@onnich/core/xpath'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 function setup() {
   const graph = new SceneGraph()
   const figma = new FigmaAPI(graph)

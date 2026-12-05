@@ -1,13 +1,13 @@
 import { uniq } from 'es-toolkit'
 
-import { resolveEditorProfile, type Editor } from '@open-pencil/core'
-import { SNAP_THRESHOLD_SCREEN_PX } from '@open-pencil/core/constants'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { getAxisAlignedWorldBounds, getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
-import { computeSnap, type SnapGuide, type SnapOptions } from '@open-pencil/scene-graph/snap'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
+import { resolveEditorProfile, type Editor } from '@onnich/core'
+import { SNAP_THRESHOLD_SCREEN_PX } from '@onnich/core/constants'
+import type { SceneNode } from '@onnich/scene-graph'
+import { getAxisAlignedWorldBounds, getWorldMatrix } from '@onnich/scene-graph/coordinate'
+import Matrix from '@onnich/scene-graph/matrix'
+import type { Rect, Vector } from '@onnich/scene-graph/primitives'
+import { computeSnap, type SnapGuide, type SnapOptions } from '@onnich/scene-graph/snap'
+import { maxOf, minOf } from '@onnich/std/arrays'
 
 export interface PixelSnapResult {
   delta: Vector
@@ -55,7 +55,7 @@ export interface ObjectPixelSnapResult {
 function deduplicateGuides(guides: SnapGuide[]): SnapGuide[] {
   const merged = new Map<string, SnapGuide>()
   for (const guide of guides) {
-    // Forevector: equal-spacing markers are their own guide, one per axis, never merged with a line.
+    // Equal-spacing markers are their own guide, one per axis, never merged with a line.
     const key = guide.spacing ? `spacing:${guide.axis}` : `${guide.axis}:${guide.position}`
     const current = merged.get(key)
     if (!current) merged.set(key, { ...guide })
@@ -118,7 +118,7 @@ export function resolveObjectPixelSnap(
   editor: Editor,
   explicitTargets: ExplicitSnapTarget[] = [],
   geometryTargets: GeometrySnapTarget[] = [],
-  // Forevector: a move also snaps to equal spacing (`computeSnap`'s `spacing`).
+  // A move also snaps to equal spacing (`computeSnap`'s `spacing`).
   options: SnapOptions = {}
 ): ObjectPixelSnapResult {
   const threshold = snappingThreshold(editor)

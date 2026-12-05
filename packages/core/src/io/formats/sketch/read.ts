@@ -1,5 +1,5 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { buildSketchGraph, readSketchArchive, type SketchArchive } from '@open-pencil/sketch'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { buildSketchGraph, readSketchArchive, type SketchArchive } from '@onnich/sketch'
 
 import type { ReadDocumentInput } from '#core/io/types'
 import { registerEmbeddedFonts, type EmbeddedFont } from '#core/text/font/embedded'

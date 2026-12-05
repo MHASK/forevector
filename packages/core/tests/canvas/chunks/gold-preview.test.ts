@@ -1,9 +1,9 @@
 import { beforeAll, expect, setDefaultTimeout, test } from 'bun:test'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { sharedGoldPreviewFixture } from '@open-pencil/test-support/fig/fixtures'
-import { HEAVY_TEST_TIMEOUT_MS } from '@open-pencil/test-support/heavy'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
+import { sharedGoldPreviewFixture } from '@onnich/test-support/fig/fixtures'
+import { HEAVY_TEST_TIMEOUT_MS } from '@onnich/test-support/heavy'
 
 import { RenderChunkIndex } from '#core/canvas/renderer/chunks'
 setDefaultTimeout(HEAVY_TEST_TIMEOUT_MS)

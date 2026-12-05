@@ -2,9 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import { figArchiveOf } from '#fig-tests/helpers/fig-fixtures'
 
-import { createFigDocumentSession } from '@open-pencil/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import { createFigDocumentSession } from '@onnich/fig'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { guid } from '@onnich/test-support/fig/guid'
 
 const records: NodeChange[] = [
   { guid: guid(0), type: 'DOCUMENT' },

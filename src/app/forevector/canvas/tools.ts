@@ -1,10 +1,10 @@
 /**
- * The artboard canvas's tools: OpenPencil's own (their names, keys and flyouts, as Figma's
- * toolbelt groups them) and the canvas's sticky note and slice, which OpenPencil's editor has
+ * The artboard canvas's tools: Onnich's own (their names, keys and flyouts, as Figma's
+ * toolbelt groups them) and the canvas's sticky note and slice, which Onnich's editor has
  * no tool for. Each group is one toolbar button; a flyout lists its tools.
  */
-import { TOOL_SHORTCUTS, type Tool } from '@open-pencil/core'
-import { formatShortcut, isShortcut } from '@open-pencil/vue/editor/commands'
+import { TOOL_SHORTCUTS, type Tool } from '@onnich/core'
+import { formatShortcut, isShortcut } from '@onnich/vue/editor/commands'
 
 export type CanvasTool =
   | Extract<
@@ -51,7 +51,7 @@ export function isCanvasTool(tool: string): tool is CanvasTool {
   return CANVAS_TOOL_SET.has(tool)
 }
 
-/** The keys that pick them: OpenPencil's, N for a sticky note and S for a slice, as Figma's. */
+/** The keys that pick them: Onnich's, N for a sticky note and S for a slice, as Figma's. */
 export const CANVAS_TOOL_KEYS: Readonly<Partial<Record<string, CanvasTool>>> = {
   ...Object.fromEntries(
     Object.entries(TOOL_SHORTCUTS).flatMap(([key, tool]) =>

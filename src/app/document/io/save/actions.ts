@@ -1,4 +1,4 @@
-import { messageStores } from '@open-pencil/vue/i18n'
+import { messageStores } from '@onnich/vue/i18n'
 
 import { downloadBlob } from '@/app/document/io/browser'
 import { isFileWriteRefused } from '@/app/document/io/capability'
@@ -20,7 +20,7 @@ type SaveActionsOptions = Omit<DocumentSourceAccess, 'getSavedVersion'> & {
   buildFigStream: () => Promise<ReadableStream<Uint8Array>>
   startWatchingFile: () => void
   /** Draws the cover storage shows of the document as it is saved, with the provider's `draw`. */
-  buildCover?: (draw: StorageCoverDrawer) => Uint8Array | null
+  buildCover?: (draw: StorageCoverDrawer) => Promise<Uint8Array | null>
   onWriteSuccess?: (version: number) => void | Promise<void>
   onDownloadSuccess?: (version: number) => void | Promise<void>
 }
@@ -103,7 +103,7 @@ export function createSaveActions({
 
   async function saveFigFileAs() {
     if (IS_TAURI) {
-      // Forevector: offered under the document's own name.
+      // Offered under the document's own name.
       const path = await chooseTauriFigSavePath(state.documentKind, state.documentName)
       if (!path) return false
       setStorageBinding(null)

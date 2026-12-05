@@ -3,17 +3,18 @@ import { useIntervalFn } from '@vueuse/core'
 import { tv } from 'tailwind-variants'
 import { computed, onMounted, shallowRef } from 'vue'
 
-import { ACP_AGENTS, type ACPAgentID } from '@open-pencil/core/constants'
-import { errorMessage } from '@open-pencil/std/errors'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { ACP_AGENTS, type ACPAgentID } from '@onnich/core/constants'
+import { errorMessage } from '@onnich/std/errors'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { mcpRuntime, pollMCPRuntime, restartMCPRuntime } from '@/app/automation/mcp/runtime'
 import {
-  addToClaudeCode,
   CLAUDE_DESKTOP_NAME,
+  claudeCodeOldEntries,
   connectPlan,
   openCursorInstall,
   previewConnect,
+  replaceInClaudeCode,
   writeConnect,
   type ClaudeCodeRunState,
   type ConfigTarget,
@@ -23,6 +24,7 @@ import {
 } from '@/app/forevector/automation/agent-connect'
 import { editorLink, reconnectEditor } from '@/app/forevector/automation/editor-link'
 import {
+  claudeCodeRemoveCommand,
   launcherArgs,
   launcherPort,
   readMCPLauncher,
@@ -40,8 +42,8 @@ import TerminalAgentsCursorDialog from './TerminalAgentsCursorDialog.vue'
 import TerminalAgentsRunDialog from './TerminalAgentsRunDialog.vue'
 
 /**
- * Forevector: "Connect a terminal agent" in Settings > AI: whether agents reach this window, and
- * the command that adds Tomadora to Claude Code, to Codex, and to any other MCP client, each run
+ * "Connect a terminal agent" in Settings > AI: whether agents reach this window, and
+ * the command that adds Onnich to Claude Code, to Codex, and to any other MCP client, each run
  * once. The commands start the launcher of the app itself, so they hold no token and outlast
  * restarts. On the desktop, one-click connect does it for the person: it writes the settings of
  * Claude Desktop and Codex after a preview of the exact change, opens the install link of Cursor,
@@ -190,10 +192,15 @@ const runState = shallowRef<ClaudeCodeRunState>('idle')
 const runOutput = shallowRef('')
 const runError = shallowRef<string | null>(null)
 const claudeCodeAdded = shallowRef(false)
-function showRun(): void {
+const runRemovals = shallowRef<string[]>([])
+const runCommands = computed(() =>
+  setup.value ? [...runRemovals.value.map(claudeCodeRemoveCommand), setup.value.claudeCode] : []
+)
+async function showRun(): Promise<void> {
   runState.value = 'idle'
   runOutput.value = ''
   runError.value = null
+  runRemovals.value = await claudeCodeOldEntries().catch(() => [])
   runOpen.value = true
 }
 async function run(): Promise<void> {
@@ -201,7 +208,7 @@ async function run(): Promise<void> {
   runOutput.value = ''
   runError.value = null
   try {
-    const result = await addToClaudeCode(launcherPort())
+    const result = await replaceInClaudeCode(runRemovals.value, launcherPort())
     runOutput.value = result.output
     runState.value = result.code === 0 ? 'done' : 'failed'
     if (result.code === 0) claudeCodeAdded.value = true
@@ -363,7 +370,7 @@ async function run(): Promise<void> {
     <TerminalAgentsRunDialog
       v-model:open="runOpen"
       :name="agentName('claude-code')"
-      :command="setup.claudeCode"
+      :commands="runCommands"
       :state="runState"
       :output="runOutput"
       :error="runError"

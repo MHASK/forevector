@@ -22,14 +22,14 @@ export {
   isEndpoint,
   NODE_HIT_THRESHOLD
 } from '#vue/shared/input/vector/hit-test'
-import { editsHandlesOnly, type Editor, type NodeEditState } from '@open-pencil/core'
+import { editsHandlesOnly, type Editor, type NodeEditState } from '@onnich/core'
 import {
   nearestPointOnNetwork,
   regionVertexIndices,
   splitSegmentAt,
   vectorHandleId
-} from '@open-pencil/core/vector'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/core/vector'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 export function handleNodeEditDown(
   e: MouseEvent,

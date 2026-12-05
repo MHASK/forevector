@@ -36,7 +36,7 @@ export const collaborationMessageDefaults = {
   othersWaiting: params('Also waiting: {names}'),
   unreachableTitle: 'Can’t reach the room’s servers',
   unreachableDescription:
-    'Check your internet connection. Tomadora keeps trying and opens the file once it connects.',
+    'Check your internet connection. Onnich keeps trying and opens the file once it connects.',
   waitingTitle: 'Waiting for someone who has this file',
   waitingDescription:
     'Rooms aren’t stored on a server. The file lives on the devices of the people who’ve been in the room, so it can only open while one of them is online.',
@@ -74,7 +74,7 @@ export const collaborationMessageDefaults = {
   nobodyInCall: 'Nobody is in the call yet.',
   voiceDeniedTitle: 'Microphone access is blocked',
   voiceDeniedDescription:
-    'Allow Tomadora to use the microphone in your browser or system settings, then try again.',
+    'Allow Onnich to use the microphone in your browser or system settings, then try again.',
   voiceNoMicrophoneTitle: 'No microphone found',
   voiceNoMicrophoneDescription: 'Connect a microphone, then try again.',
   voiceUnavailableTitle: 'Can’t open the microphone',
@@ -82,7 +82,7 @@ export const collaborationMessageDefaults = {
     'Another app may be using it. Choose another microphone or close that app, then try again.',
   voiceUnsupportedTitle: 'Voice calls aren’t available here',
   voiceUnsupportedDescription: 'This browser can’t use a microphone.',
-  // Forevector: where live-sharing rooms meet and relay, set in Settings.
+  // Where live-sharing rooms meet and relay, set in Settings.
   liveSharingServersTitle: 'Live sharing servers',
   liveSharingServersDescription:
     'Rooms find each other through a signaling server and connect through STUN and TURN servers. A team server you’re signed in to provides them; otherwise enter your own.',
@@ -104,7 +104,7 @@ export const collaborationMessageDefaults = {
   liveSharingNotSetUpDescription:
     'Sign in to your team’s server, or enter a signaling server in Settings.',
   liveSharingSettings: 'Live sharing settings',
-  // Forevector: people meeting in a room, drawn in characters.
+  // People meeting in a room, drawn in characters.
   characterYou: 'you',
   peerWentQuiet: params('{name} went quiet.'),
   peerEditsStay: 'Your edits stay on this device.',
@@ -112,13 +112,13 @@ export const collaborationMessageDefaults = {
   peerAway: params('{name} is away'),
   peerAwayDetail: params('Your edits stay here and sync when {name} is back.'),
   peerAwayLabel: params('{name}, away'),
-  // Forevector: someone else deleted the page you were on, so the view went to the page beside it.
+  // Someone else deleted the page you were on, so the view went to the page beside it.
   pageGoneMoved: params('The page you were on was deleted. You’re on {page} now.'),
-  // Forevector: cursor chat, a short message beside your cursor that everyone in the room sees.
+  // Cursor chat, a short message beside your cursor that everyone in the room sees.
   cursorChatPlaceholder: 'Say something',
   cursorChat: 'Cursor chat',
   cursorChatHint: 'Press / to chat',
-  // Forevector: an agent session shared with the room, which everyone reads and prompts.
+  // An agent session shared with the room, which everyone reads and prompts.
   sharedAgent: 'Shared agent',
   shareAgent: 'Share',
   shareAgentHint:

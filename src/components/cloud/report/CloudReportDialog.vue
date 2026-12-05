@@ -2,11 +2,8 @@
 import * as v from 'valibot'
 import { computed } from 'vue'
 
-import {
-  DOCUMENT_REPORT_DESCRIPTION_MAX,
-  type DocumentReportReason
-} from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { DOCUMENT_REPORT_DESCRIPTION_MAX, type DocumentReportReason } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import AppButton from '@/components/ui/button/AppButton.vue'
 import AppDialogCancel from '@/components/ui/dialog/AppDialogCancel.vue'

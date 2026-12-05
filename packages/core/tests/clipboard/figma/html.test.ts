@@ -1,13 +1,13 @@
 import { beforeAll, describe, expect, it } from 'bun:test'
 
-import { buildFigmaClipboardHTML, importClipboardNodes } from '@open-pencil/core/clipboard'
-import { fontManager } from '@open-pencil/core/text'
-import { parseFigmaClipboard } from '@open-pencil/fig/clipboard'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { slotPropertyId } from '@open-pencil/scene-graph/slots'
-import { pixelLength } from '@open-pencil/scene-graph/text'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { buildFigmaClipboardHTML, importClipboardNodes } from '@onnich/core/clipboard'
+import { fontManager } from '@onnich/core/text'
+import { parseFigmaClipboard } from '@onnich/fig/clipboard'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph } from '@onnich/scene-graph'
+import { slotPropertyId } from '@onnich/scene-graph/slots'
+import { pixelLength } from '@onnich/scene-graph/text'
+import { expectDefined } from '@onnich/test-support/assert'
 function expectFigmaEditableTextDefaults(
   textNode: NonNullable<Awaited<ReturnType<typeof parseFigmaClipboard>>>['nodes'][number]
 ) {

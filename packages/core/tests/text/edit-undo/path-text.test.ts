@@ -2,8 +2,8 @@ import { describe, test, expect } from 'bun:test'
 
 import { setupTextEdit } from '#core-tests/helpers/text/edit'
 
-import type { DerivedTextGlyph } from '@open-pencil/scene-graph'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import type { DerivedTextGlyph } from '@onnich/scene-graph'
+import { expectDefined, getNodeOrThrow } from '@onnich/test-support/assert'
 
 import { fontManager } from '#core/text/font/manager'
 

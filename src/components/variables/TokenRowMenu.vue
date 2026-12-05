@@ -9,8 +9,8 @@ import {
   ContextMenuSubTrigger
 } from 'reka-ui'
 
-import { formatShortcut } from '@open-pencil/vue/editor/commands'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { formatShortcut } from '@onnich/vue/editor/commands'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { TOKEN_MOVE_KEYS, type TokenMove } from '@/app/forevector/variables/move'
 import AppContextMenuRoot from '@/components/ui/menu/AppContextMenuRoot.vue'
@@ -52,7 +52,7 @@ const dangerItem = useMenuUI({ item: 'justify-start gap-2 text-error' }).item
 
 <template>
   <AppContextMenuRoot>
-    <!-- Forevector: a wrapper of its own, not the list itself. As the list, the trigger's closed
+    <!-- A wrapper of its own, not the list itself. As the list, the trigger's closed
          state marked it a closing menu, so the canvas took the list's keys (Delete, the Move
          keys) from it. -->
     <AppContextMenuTrigger as="div" class="contents">
@@ -106,7 +106,7 @@ const dangerItem = useMenuUI({ item: 'justify-start gap-2 text-error' }).item
               </ContextMenuSubContent>
             </ContextMenuPortal>
           </ContextMenuSub>
-          <!-- Forevector: the reference's Move up, down, first and last, with its keys
+          <!-- The reference's Move up, down, first and last, with its keys
                (app/forevector/variables/move). -->
           <ContextMenuSeparator :class="menu.separator" />
           <ContextMenuItem

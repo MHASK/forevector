@@ -9,7 +9,7 @@
   "bareRepo": "{repo} no tiene una carpeta de trabajo donde guardar",
   "detachedHead": "{repo} no está en ninguna rama. Cambia a una rama y vuelve a intentarlo.",
   "repoBusy": "{repo} está en medio de un merge o un rebase. Termínalo y vuelve a intentarlo.",
-  "newerFormat": "Este archivo se guardó con una versión más reciente de Tomadora, así que se abre en solo lectura.",
+  "newerFormat": "Este archivo se guardó con una versión más reciente de Onnich, así que se abre en solo lectura.",
   "openFolderTitle": "Abrir una carpeta .tomadora",
   "notGitFile": "Elige una carpeta cuyo nombre termine en .tomadora",
   "notInRepository": "Esa carpeta no está en un repositorio git",

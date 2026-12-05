@@ -1,7 +1,7 @@
 {
-  "name": "@open-pencil/oxlint-plugin",
+  "name": "@onnich/oxlint-plugin",
   "version": "0.18.0-beta.1",
-  "description": "OpenPencil's code conventions as Oxlint rules: validated JSON, Valibot schema placement, no broad casts, no silent catches, no secrets in logs or URLs, and more.",
+  "description": "Onnich's code conventions as Oxlint rules: validated JSON, Valibot schema placement, no broad casts, no silent catches, no secrets in logs or URLs, and more.",
   "keywords": [
     "lint",
     "oxlint",
@@ -13,7 +13,6 @@
     "url": "git+https://github.com/MHASK/forevector.git",
     "directory": "packages/oxlint-plugin"
   },
-  "funding": "https://ko-fi.com/dannote",
   "files": [
     "dist",
     "src",
@@ -92,6 +91,6 @@
     "node": ">=22"
   },
   "devDependencies": {
-    "@open-pencil/package-artifacts-tools": "workspace:*"
+    "@onnich/package-artifacts-tools": "workspace:*"
   }
 }

@@ -1,4 +1,4 @@
-import { nodeToXPath } from '@open-pencil/core/xpath'
+import { nodeToXPath } from '@onnich/core/xpath'
 
 import type { AutomationTarget } from '@/app/automation/bridge/target'
 

@@ -6,12 +6,12 @@ import { join } from 'node:path'
 import { fromUint8Array } from 'js-base64'
 import * as v from 'valibot'
 
-import { renderJSX } from '@open-pencil/core/design-jsx'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { ALL_TOOLS } from '@open-pencil/core/tools'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { imageDataURL } from '@open-pencil/scene-graph/images'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { renderJSX } from '@onnich/core/design-jsx'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { ALL_TOOLS } from '@onnich/core/tools'
+import { SceneGraph } from '@onnich/scene-graph'
+import { imageDataURL } from '@onnich/scene-graph/images'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import type { PathConsent } from '#mcp/consent'
 import { createMCPSessionManager } from '#mcp/server/sessions'
@@ -286,7 +286,7 @@ describe('MCP tool file input', () => {
     expect(sent).toEqual([])
   })
 
-  // Forevector: video fills take a clip and an optional poster frame, each as a file.
+  // Video fills take a clip and an optional poster frame, each as a file.
   const clip = new Uint8Array([0, 0, 0, 0x18, 0x66, 0x74, 0x79, 0x70])
   const video = { id: '0:1', videoHash: 'clip', imageHash: 'poster', scaleMode: 'FILL' }
 
@@ -490,7 +490,7 @@ describe('work tools', () => {
     const { commands, documentArgs, call, list } = await server({ work: { approval: null } })
     const listed = await list()
     expect(listed).toEqual(expect.arrayContaining(['list_files', 'archive_files', 'get_brand']))
-    // Forevector reviews: tasks, the Board and file stages are no longer offered.
+    // Reviews: tasks, the Board and file stages are no longer offered.
     for (const hidden of ['set_file_stage', 'list_tasks', 'claim_task', 'split_task']) {
       expect(listed).not.toContain(hidden)
     }
@@ -508,7 +508,7 @@ describe('work tools', () => {
   })
 })
 
-// Forevector: an agent's HTML as layers; the app lays it out, the server only reads the page.
+// An agent's HTML as layers; the app lays it out, the server only reads the page.
 describe('MCP import_html', () => {
   const page = '<title>Card</title><div style="display:flex;gap:8px">Hi</div>'
 

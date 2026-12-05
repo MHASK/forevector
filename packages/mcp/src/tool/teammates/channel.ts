@@ -1,5 +1,5 @@
 /**
- * Forevector: prompts from the room's shared agent session, pushed to Claude Code over its
+ * Prompts from the room's shared agent session, pushed to Claude Code over its
  * channels (`notifications/claude/channel`, research preview), so an agent waiting at its prompt
  * hears them without polling `get_room_messages`. The bridge asks the app now and then for the
  * prompts waiting for its agent (`peek_room_messages`, which takes none) and pushes each new one

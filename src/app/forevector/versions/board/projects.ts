@@ -1,5 +1,5 @@
 /**
- * Forevector: the project a Board card is filed under, for the Board's project tabs: its file's
+ * The project a Board card is filed under, for the Board's project tabs: its file's
  * project when Home lists the file, else the server project whose space holds the task, else this
  * device's drafts.
  */

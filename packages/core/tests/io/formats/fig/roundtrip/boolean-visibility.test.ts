@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test'
 
-import { parseFigBuffer } from '@open-pencil/fig'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { parseFigBuffer } from '@onnich/fig'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { createEditor } from '#core/editor/create'
 import { FigmaAPI } from '#core/figma-api'

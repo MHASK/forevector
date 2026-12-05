@@ -1,5 +1,5 @@
 /**
- * Forevector: a git folder changed on disk by someone other than this app, such as an agent
+ * A git folder changed on disk by someone other than this app, such as an agent
  * editing a frame file or a `git pull` in a terminal. A tab with nothing unsaved, and not in a
  * live room, reloads the file at once. Otherwise the tab keeps what is on screen and its header
  * says "Changed on disk · Reload", quietly, until the person reloads or saves over it.

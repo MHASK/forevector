@@ -1,7 +1,7 @@
 import { focusStyles } from '#theme/focus/styles'
 
 /**
- * The app's button: a colour, a variant, a size, and a shape. Forevector: the measured buttons. A
+ * The app's button: a colour, a variant, a size, and a shape. The measured buttons. A
  * neutral outline, soft or subtle button is the elevated control (the 6% wash and its four-layer
  * shadow, no border), labels 12px at weight 500 on a 12px line; pressed, it takes the pressed
  * wash, and hovering leaves it as it is. A solid one is the high-contrast button; a ghost one has

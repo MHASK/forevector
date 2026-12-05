@@ -74,7 +74,7 @@
   "animationsSystem": "Segui il sistema",
   "animationsOff": "Disattivate",
   "windowFrame": "Barra del titolo",
-  "windowFrameDescription": "Compatta mette le schede nella barra del titolo, con i pulsanti della finestra di Tomadora.",
+  "windowFrameDescription": "Compatta mette le schede nella barra del titolo, con i pulsanti della finestra di Onnich.",
   "windowFrameCompact": "Compatta",
   "windowFrameSystem": "Sistema",
   "accentColor": "Colore di accento",
@@ -133,5 +133,11 @@
   "nudgeAmount": "Passo di spostamento",
   "nudgeAmountDescription": "Di quanto i tasti freccia spostano una selezione.",
   "smallNudge": "Spostamento piccolo",
-  "bigNudge": "Spostamento grande"
+  "bigNudge": "Spostamento grande",
+  "renderer": "Motore di rendering",
+  "rendererDescription": "Come viene disegnata la tela su questo dispositivo. La GPU è più veloce con i file grandi.",
+  "rendererAuto": "Automatico",
+  "rendererGpu": "GPU (beta)",
+  "rendererClassic": "Classico",
+  "rendererGpuUnavailable": "La GPU richiede WebGPU o WebGL 2, che questo dispositivo non ha, quindi la tela usa Classico."
 }

@@ -1,6 +1,6 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { guideOwnersOnPage } from '@open-pencil/scene-graph/guides'
+import type { Canvas } from '@onnich/canvaskit'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { guideOwnersOnPage } from '@onnich/scene-graph/guides'
 
 import { dashEffect } from '#core/canvas/overlays/outline'
 import type { RenderOverlays, SkiaRenderer } from '#core/canvas/renderer/skia'

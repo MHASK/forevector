@@ -3,16 +3,16 @@ import type { UIMessageChunk } from 'ai'
 import { isEmptyObject, omit } from 'es-toolkit'
 import * as v from 'valibot'
 
-import { OPEN_PENCIL_MCP_SERVER } from '@open-pencil/core/constants'
-import { appendAll } from '@open-pencil/std/arrays'
-import type { JSONObject } from '@open-pencil/std/json'
+import { ONNICH_MCP_SERVER } from '@onnich/core/constants'
+import { appendAll } from '@onnich/std/arrays'
+import type { JSONObject } from '@onnich/std/json'
 
 import { createReplyStream, type ReplyToolCall } from '@/app/ai/reply/stream'
 
 type ToolCallReport = Extract<SessionUpdate, { sessionUpdate: 'tool_call' | 'tool_call_update' }>
 
 /**
- * How a tool call shows in the chat. OpenPencil's own MCP tools take their plain names, input,
+ * How a tool call shows in the chat. Onnich's own MCP tools take their plain names, input,
  * and result, as the built-in chat's do; another server's tools keep the MCP `mcp__server__tool`
  * form and result.
  */
@@ -25,10 +25,10 @@ interface ToolIdentity {
   input?: unknown
 }
 
-const OWN_PREFIX = `mcp__${OPEN_PENCIL_MCP_SERVER}__`
-const GROK_OWN_PREFIX = `${OPEN_PENCIL_MCP_SERVER}__`
-const ANTIGRAVITY_OWN_TITLE = `Run mcp_${OPEN_PENCIL_MCP_SERVER}_`
-/** The tool OpenPencil's MCP server gives agents that defer tools; see `ACPAgentDef.defersMCPTools`. */
+const OWN_PREFIX = `mcp__${ONNICH_MCP_SERVER}__`
+const GROK_OWN_PREFIX = `${ONNICH_MCP_SERVER}__`
+const ANTIGRAVITY_OWN_TITLE = `Run mcp_${ONNICH_MCP_SERVER}_`
+/** The tool Onnich's MCP server gives agents that defer tools; see `ACPAgentDef.defersMCPTools`. */
 const CALL_TOOL = 'call_mcp_tool'
 const callToolInputSchema = v.object({
   toolName: v.string(),
@@ -87,7 +87,7 @@ function codexIdentity(update: ToolCallReport): ToolIdentity | null {
     return null
   }
   const { server, tool } = input.output
-  return server === OPEN_PENCIL_MCP_SERVER
+  return server === ONNICH_MCP_SERVER
     ? { name: tool, kind: 'own', input: input.output.arguments ?? {} }
     : { name: `mcp__${server}__${tool}`, kind: 'mcp', input: input.output.arguments ?? {} }
 }
@@ -108,7 +108,7 @@ function cursorIdentity(update: ToolCallReport): ToolIdentity | null {
   const input = v.safeParse(cursorMCPInputSchema, update.rawInput)
   if (!input.success) return null
   const { providerIdentifier: server, toolName: tool, args } = input.output
-  return server === OPEN_PENCIL_MCP_SERVER
+  return server === ONNICH_MCP_SERVER
     ? { name: tool, kind: 'own', input: args ?? {} }
     : { name: `mcp__${server}__${tool}`, kind: 'mcp', input: args ?? {} }
 }
@@ -126,7 +126,7 @@ function grokIdentity(update: ToolCallReport): ToolIdentity | null {
 
 /**
  * Antigravity CLI titles an MCP call `Run mcp_<server>_<tool>` and adds a `toolSummary` of its own
- * to the input. Server and tool names may hold underscores, so only OpenPencil's server, whose
+ * to the input. Server and tool names may hold underscores, so only Onnich's server, whose
  * name is known, splits off; another server's calls keep the agent's title.
  */
 function antigravityIdentity(update: ToolCallReport): ToolIdentity | null {
@@ -152,7 +152,7 @@ function identify(update: ToolCallReport): ToolIdentity {
   )
 }
 
-/** Whether a tool call goes to OpenPencil's own MCP server. */
+/** Whether a tool call goes to Onnich's own MCP server. */
 export function isOwnToolCall(update: ToolCallReport): boolean {
   return identify(update).kind === 'own'
 }
@@ -185,7 +185,7 @@ function blockText(blocks: unknown[]): string | undefined {
 }
 
 /**
- * An OpenPencil tool's result as the built-in chat holds it: the JSON object the tool returned,
+ * An Onnich tool's result as the built-in chat holds it: the JSON object the tool returned,
  * with an exported image as `base64` and `mimeType`.
  */
 function ownToolOutput(blocks: unknown[]): unknown {
@@ -205,7 +205,7 @@ function ownToolOutput(blocks: unknown[]): unknown {
   return output
 }
 
-/** An OpenPencil tool reports a failure as `{ "error": … }` text. */
+/** An Onnich tool reports a failure as `{ "error": … }` text. */
 function ownToolError(blocks: unknown[]): string | undefined {
   const text = blockText(blocks)
   if (text === undefined) return undefined
@@ -280,7 +280,7 @@ export function createUpdateMapper(idPrefix: string) {
   const unnamed = new Map<string, string | undefined>()
 
   function callOf(id: string, identity: ToolIdentity, title: string | undefined): ReplyToolCall {
-    // The agent's own tools keep its title; OpenPencil's are named by the tool.
+    // The agent's own tools keep its title; Onnich's are named by the tool.
     return { id, name: identity.name, title: identity.kind === 'agent' ? title : undefined }
   }
 

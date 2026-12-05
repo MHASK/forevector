@@ -4,13 +4,13 @@ import type {
   CollaborationTicket,
   CollaborationTicketRequest,
   RoomKey
-} from '@open-pencil/cloud/contract'
-import type { PeerRole, RoomAccess } from '@open-pencil/collab'
+} from '@onnich/cloud/contract'
+import type { PeerRole, RoomAccess } from '@onnich/collab'
 
 import { createPeerKey, lesserRole, signPassProof, verifyPassProof, type PeerKey } from './pass'
 
 /*
- * Forevector: a peer-to-peer room's access for one tab: the pass it holds, which it proves to each
+ * A peer-to-peer room's access for one tab: the pass it holds, which it proves to each
  * peer it meets, and the check of theirs (`packages/collab/src/room/access.ts` gives a peer the
  * document and takes its writes only as far as its pass allows, and only until it runs out). A
  * pass comes from the coordination server, which signs the person's role, or from the room's own
@@ -69,11 +69,17 @@ const MAX_TIMER_MS = 2 ** 31 - 1
 export function createRoomAccess({
   room,
   source,
-  limit
+  limit,
+  accounts = false
 }: {
   room: string
   source: RoomPassSource
   limit?: PeerRole
+  /**
+   * Whether the room's passes name whose they are, as only a server that signs every one does;
+   * a link's room key signs passes for anyone who holds it, so a subject there proves nothing.
+   */
+  accounts?: boolean
 }): RoomRoleAccess {
   const role = shallowRef<PeerRole | null>(null)
   let ownKey: Promise<PeerKey> | null = null
@@ -164,7 +170,9 @@ export function createRoomAccess({
       const issuerKey = (await grant())?.passKey ?? passKey
       if (!issuerKey) return null
       const claims = await verifyPassProof(proof, { issuerKey, room, from: peerId, to: self })
-      return claims ? { role: claims.role, expiresAt: claims.exp * 1000 } : null
+      if (!claims) return null
+      const shown = { role: claims.role, expiresAt: claims.exp * 1000 }
+      return accounts ? { ...shown, subject: claims.sub } : shown
     },
     onRenew(handler) {
       renewals.add(handler)

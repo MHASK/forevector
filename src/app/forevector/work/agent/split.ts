@@ -1,5 +1,5 @@
 /**
- * Forevector: divide and conquer (Wave 1). A task started with "Split across agents" runs a
+ * Divide and conquer (Wave 1). A task started with "Split across agents" runs a
  * planning agent: it reads the page and splits the work into parts, one per frame, each a sub-task
  * of the task (`parent`) pointing at its frame. Any member's agent then takes a part: this device's
  * agent the first ones (`take`), a teammate's in the app with Start in agent, or an agent outside

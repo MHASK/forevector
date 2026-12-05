@@ -1,15 +1,11 @@
 /**
- * Forevector: a file's reviews summed up for Home › Reviews (`./space.ts`), written to the file's
+ * A file's reviews summed up for Home › Reviews (`./space.ts`), written to the file's
  * work space by whichever device has the file open, as its comments change. A summary carries
  * what Home's row shows and groups by: title, number, who asked, where each reviewer stands, how
  * many frames, and when it last changed.
  */
-import type { CommentReviewer, CommentThread } from '@open-pencil/scene-graph'
-import {
-  commentThreadNumbers,
-  isReviewThread,
-  reviewState
-} from '@open-pencil/scene-graph/comments'
+import type { CommentReviewer, CommentThread } from '@onnich/scene-graph'
+import { commentThreadNumbers, isReviewThread, reviewState } from '@onnich/scene-graph/comments'
 
 import type { EditorStore } from '@/app/editor/session'
 import { taskFileKey, taskSpaceOf } from '@/app/forevector/work/tasks/view/target'

@@ -1,8 +1,8 @@
 /**
- * Forevector: "Restore this layer", the canvas menu's item while the version history shows an
+ * "Restore this layer", the canvas menu's item while the version history shows an
  * entry: each selected layer comes back into the document as the entry has it, as one undo step.
  */
-import type { MenuEntry } from '@open-pencil/vue/editor/menu-model'
+import type { MenuEntry } from '@onnich/vue/editor/menu-model'
 
 import type { EditorStore } from '@/app/editor/session'
 import { toast } from '@/app/shell/ui'

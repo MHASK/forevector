@@ -11,7 +11,7 @@ import {
 } from '#package-quality/smoke/runtime'
 import { measurePhase } from '#package-quality/timing'
 
-import type { CommandRequest } from '@open-pencil/package-artifacts-tools'
+import type { CommandRequest } from '@onnich/package-artifacts-tools'
 
 test('public imports retain separate bounded Node and Bun invocations and their exclusions', async () => {
   const requests: CommandRequest[] = []
@@ -24,17 +24,17 @@ test('public imports retain separate bounded Node and Bun invocations and their 
         exports: { '.': './index.js', './extra': './extra.js', './theme.css': './theme.css' }
       },
       {
-        name: '@open-pencil/mcp',
+        name: '@onnich/mcp',
         version: '1.0.0',
         exports: { '.': './index.js', './stdio': './stdio.js' }
       },
       {
-        name: '@open-pencil/core',
+        name: '@onnich/core',
         version: '1.0.0',
         exports: { './runtime-assets/install': './dist/runtime-assets/install.js' }
       },
       {
-        name: '@open-pencil/cloud',
+        name: '@onnich/cloud',
         version: '1.0.0',
         exports: { './runtime/cloudflare': './dist/runtime-cloudflare.js' }
       }
@@ -62,7 +62,7 @@ test('public imports retain separate bounded Node and Bun invocations and their 
       'await import("@fixture/library/extra")',
       // A stylesheet is looked for where its export points, rather than imported.
       publicImportCheck('@fixture/library/theme.css'),
-      'await import("@open-pencil/mcp")'
+      'await import("@onnich/mcp")'
     ])
     for (const request of calls) {
       expect(request.cwd).toBe('/fixture')
@@ -76,7 +76,7 @@ test('public imports retain separate bounded Node and Bun invocations and their 
 test.each(['node', 'bun'] as const)(
   'a stylesheet export fails in %s while its file is missing or a directory, and passes once shipped',
   async (runtime) => {
-    const consumer = await mkdtemp(join(tmpdir(), 'open-pencil-stylesheet-'))
+    const consumer = await mkdtemp(join(tmpdir(), 'onnich-stylesheet-'))
     try {
       const library = join(consumer, 'node_modules', '@fixture', 'library')
       await mkdir(library, { recursive: true })

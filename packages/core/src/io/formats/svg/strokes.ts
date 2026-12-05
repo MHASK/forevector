@@ -1,4 +1,4 @@
-import type { SceneNode, Stroke } from '@open-pencil/scene-graph'
+import type { SceneNode, Stroke } from '@onnich/scene-graph'
 
 import { booleanOutlines } from './boolean/outline'
 import type { SVGExportContext } from './defs'
@@ -64,7 +64,7 @@ export function alignedStrokeElement(
   strokeAttrs: Attrs,
   ctx: SVGExportContext
 ): SVGNode[] {
-  // Forevector: Figma's "Simplify stroke" writes a box's or ellipse's stroke without a clip.
+  // Figma's "Simplify stroke" writes a box's or ellipse's stroke without a clip.
   const simplified = ctx.simplifyStroke ? simplifiedStrokeElement(node, stroke, strokeAttrs) : null
   if (simplified) return [simplified]
   const outline = closedOutlinePath(node, ctx)

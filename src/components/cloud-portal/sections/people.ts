@@ -1,5 +1,5 @@
-import type { CloudPortalClient } from '@open-pencil/cloud/client'
-import type { CloudAdminUser, EnrollmentStatus } from '@open-pencil/cloud/contract'
+import type { CloudPortalClient } from '@onnich/cloud/client'
+import type { CloudAdminUser, EnrollmentStatus } from '@onnich/cloud/contract'
 
 import type { useDateFormat } from '@/app/i18n/date'
 

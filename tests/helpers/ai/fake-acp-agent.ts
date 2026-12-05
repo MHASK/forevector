@@ -10,7 +10,7 @@ import {
   type SetSessionConfigOptionRequest
 } from '@agentclientprotocol/sdk/unstable'
 
-import { createDeferred } from '@open-pencil/std/async'
+import { createDeferred } from '@onnich/std/async'
 
 import type { AgentLaunch } from '@/app/ai/agents/acp/connection'
 

@@ -1,5 +1,5 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { computeImageHash } from '@open-pencil/scene-graph/images'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { computeImageHash } from '@onnich/scene-graph/images'
 
 import type { FileFormat } from './model'
 

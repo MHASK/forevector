@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: the measured value slider (Radius): a 24px row holding a 12px rail in gray-5 with
+ * The measured value slider (Radius): a 24px row holding a 12px rail in gray-5 with
  * radius 6 that reaches 10 past the thumb's travel, the range from the start in the slider fill
  * (white or black at 25%), and a 20 x 12 pill thumb in solid near-white with the thumb shadow.
  * Mixed or disabled values draw the rail alone.

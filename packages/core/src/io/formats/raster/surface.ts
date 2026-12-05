@@ -1,6 +1,6 @@
-import type { Canvas, CanvasKit, Surface } from '@open-pencil/canvaskit'
-import type { ColorProfile, SceneGraph } from '@open-pencil/scene-graph'
-import Matrix from '@open-pencil/scene-graph/matrix'
+import type { Canvas, CanvasKit, Surface } from '@onnich/canvaskit'
+import type { ColorProfile, SceneGraph } from '@onnich/scene-graph'
+import Matrix from '@onnich/scene-graph/matrix'
 
 import type { SkiaRenderer } from '#core/canvas'
 import { drawingExport } from '#core/canvas/images/exporting'
@@ -99,7 +99,39 @@ function drawRaster<T>(
   target: RasterTarget,
   read: (surface: Surface) => T | null
 ): T | null {
-  const { graph, pageId, width, height, setup, overlays } = target
+  const raster = openRaster(ck, renderer, target)
+  if (!raster) return null
+  try {
+    raster.draw(() => {
+      renderer.renderSceneToCanvas(raster.canvas, target.graph, target.pageId, target.overlays)
+    })
+    return raster.finish(read)
+  } finally {
+    raster.dispose()
+  }
+}
+
+/**
+ * A raster surface being drawn, which `drawRaster` draws at once and `./parts` over
+ * slices of the main thread. Each `draw` runs with the export's image and pattern state, which
+ * the renderer gives back between them.
+ */
+export interface OpenRaster {
+  /** The raster's canvas, placed by the target's `setup`. */
+  readonly canvas: Canvas
+  draw(draw: () => void): void
+  /** The drawing scaled down to the target's size, handed to `read`. */
+  finish<T>(read: (surface: Surface) => T | null): T | null
+  dispose(): void
+}
+
+/** A surface for `target`, supersampled when it is small enough; null without one. */
+export function openRaster(
+  ck: CanvasKit,
+  renderer: SkiaRenderer,
+  target: RasterTarget
+): OpenRaster | null {
+  const { graph, width, height, setup } = target
   const oversized = oversizedRaster(width, height)
   if (oversized) throw new RangeError(oversized)
   const renderScale =
@@ -119,57 +151,75 @@ function drawRaster<T>(
     ck.Free(pixels)
     return null
   }
+  const canvas = surface.getCanvas()
+  canvas.scale(renderScale, renderScale)
+  setup(canvas)
+  const output = renderScale > 1 ? supersampledOutput(canvas, renderScale) : null
+  let open = true
 
-  const drawnFor = renderer.images.supersampledOutput
-  try {
-    const canvas = surface.getCanvas()
-    canvas.scale(renderScale, renderScale)
-    setup(canvas)
-    renderer.images.supersampledOutput =
-      renderScale > 1 ? supersampledOutput(canvas, renderScale) : null
-    withExportPatternTiles(renderer, graph, () =>
-      drawingExport(renderer.images, { canvas, rasterPixelsPerDeviceUnit: 1 }, () =>
-        renderer.renderSceneToCanvas(canvas, graph, pageId, overlays)
+  return {
+    canvas,
+    draw(draw) {
+      const drawnFor = renderer.images.supersampledOutput
+      renderer.images.supersampledOutput = output
+      try {
+        withExportPatternTiles(renderer, graph, () =>
+          drawingExport(renderer.images, { canvas, rasterPixelsPerDeviceUnit: 1 }, draw)
+        )
+      } finally {
+        renderer.images.supersampledOutput = drawnFor
+      }
+    },
+    finish(read) {
+      surface.flush()
+      const highResImage = surface.makeImageSnapshot()
+      const downsamplePixels = ck.Malloc(Uint8Array, width * height * 4)
+      // Colors blend in the document's profile; the image is converted into the one asked for.
+      const downsampleSurface = ck.MakeRasterDirectSurface(
+        documentImageInfo(ck, target.colorSpace ?? profile, width, height),
+        downsamplePixels,
+        width * 4
       )
-    )
-    surface.flush()
-
-    const highResImage = surface.makeImageSnapshot()
-    const downsamplePixels = ck.Malloc(Uint8Array, width * height * 4)
-    // Colors blend in the document's profile; the image is converted into the one asked for.
-    const downsampleSurface = ck.MakeRasterDirectSurface(
-      documentImageInfo(ck, target.colorSpace ?? profile, width, height),
-      downsamplePixels,
-      width * 4
-    )
-    if (!downsampleSurface) {
-      ck.Free(downsamplePixels)
-      highResImage.delete()
-      return null
+      if (!downsampleSurface) {
+        ck.Free(downsamplePixels)
+        highResImage.delete()
+        return null
+      }
+      try {
+        const downsampleCanvas = downsampleSurface.getCanvas()
+        downsampleCanvas.clear(ck.TRANSPARENT)
+        downsampleCanvas.drawImageRectOptions(
+          highResImage,
+          ck.LTRBRect(0, 0, renderWidth, renderHeight),
+          ck.LTRBRect(0, 0, width, height),
+          ck.FilterMode.Linear,
+          ck.MipmapMode.None,
+          null
+        )
+        downsampleSurface.flush()
+        highResImage.delete()
+        return read(downsampleSurface)
+      } finally {
+        downsampleSurface.dispose()
+        ck.Free(downsamplePixels)
+      }
+    },
+    dispose() {
+      if (!open) return
+      open = false
+      surface.dispose()
+      ck.Free(pixels)
     }
-    try {
-      const downsampleCanvas = downsampleSurface.getCanvas()
-      downsampleCanvas.clear(ck.TRANSPARENT)
-      downsampleCanvas.drawImageRectOptions(
-        highResImage,
-        ck.LTRBRect(0, 0, renderWidth, renderHeight),
-        ck.LTRBRect(0, 0, width, height),
-        ck.FilterMode.Linear,
-        ck.MipmapMode.None,
-        null
-      )
-      downsampleSurface.flush()
-      highResImage.delete()
-      return read(downsampleSurface)
-    } finally {
-      downsampleSurface.dispose()
-      ck.Free(downsamplePixels)
-    }
-  } finally {
-    renderer.images.supersampledOutput = drawnFor
-    surface.dispose()
-    ck.Free(pixels)
   }
+}
+
+/** Reads a finished raster of `target` as `encoding` says, for `./parts`. */
+export function encodedRaster(
+  ck: CanvasKit,
+  target: Pick<RasterTarget, 'width' | 'height'>,
+  encoding: RasterEncoding
+): (surface: Surface) => Uint8Array<ArrayBuffer> | null {
+  return (surface) => encodeSurface(ck, surface, target.width, target.height, encoding)
 }
 
 function encodeSurface(

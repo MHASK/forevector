@@ -20,7 +20,7 @@ async function renderRaster(
     format: options.format,
     quality: options.quality,
     trimTransparent: request.target.scope === 'page' || request.target.scope === 'document',
-    // Forevector: a slice's area, in place of what its layers cover.
+    // A slice's area, in place of what its layers cover.
     bounds: target.bounds
   }
 

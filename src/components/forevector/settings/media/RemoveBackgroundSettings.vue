@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useRemoveBackgroundSettings } from '@/app/forevector/images/background/settings'
 import type { BackgroundProviderID } from '@/app/forevector/images/background/types'
@@ -45,7 +45,7 @@ async function save() {
 </script>
 
 <template>
-  <!-- Forevector: Remove background's settings, laid out as the other image services': who
+  <!-- Remove background's settings, laid out as the other image services': who
   removes backgrounds, then the service's key, which vectorization shares. -->
   <form
     class="flex min-h-0 min-w-0 flex-1 flex-col"

@@ -33,8 +33,8 @@ describe('transactional email delivery', () => {
     expect(
       await transport.send({
         deliveryId: 'delivery-id',
-        // Forevector: Tomadora's names.
-        from: 'Tomadora <cloud@example.com>',
+        // Onnich's names.
+        from: 'Onnich <cloud@example.com>',
         replyTo: 'hello@example.com',
         to: 'recipient@example.com',
         subject: 'Invitation',
@@ -45,7 +45,7 @@ describe('transactional email delivery', () => {
     ).toMatchObject({ transportMessageId: 'message-id' })
     expect(sent).toHaveLength(1)
     expect(sent[0]).toMatchObject({
-      from: 'Tomadora <cloud@example.com>',
+      from: 'Onnich <cloud@example.com>',
       replyTo: 'hello@example.com',
       to: 'recipient@example.com',
       headers: { 'X-Tomadora-Delivery-ID': 'delivery-id' }
@@ -71,7 +71,7 @@ describe('transactional email delivery', () => {
       text: 'Invitation',
       headers: {}
     }
-    for (const from of ['Tomadora <cloud@Mail.Example.com>', 'cloud@mail.example.com', '']) {
+    for (const from of ['Onnich <cloud@Mail.Example.com>', 'cloud@mail.example.com', '']) {
       await transport.send({ ...envelope, from })
     }
     expect(messageIds).toEqual([

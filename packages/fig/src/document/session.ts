@@ -1,6 +1,6 @@
 import { uniq } from 'es-toolkit'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import type { MaterializedComponentOccurrence } from '../instance-overrides/source-children'
 import { figArchiveRecordInfo, type FigArchiveRecordInfo } from '../record-patch'
@@ -154,6 +154,12 @@ export function createFigDocumentSession(
     })
     return true
   }
+  function droppedRecordIds(): string[] {
+    return uniq([
+      ...(resume?.checkpoint.droppedRecordIds ?? []),
+      ...archive.reader.droppedRecords()
+    ])
+  }
   return {
     checkpoint(): FigSessionCheckpoint {
       return structuredClone({
@@ -167,12 +173,14 @@ export function createFigDocumentSession(
           checkpointComponent(component)
         ]),
         savedVariants: savedVariants.bySetLayer(),
-        droppedRecordIds: uniq([
-          ...(resume?.checkpoint.droppedRecordIds ?? []),
-          ...archive.reader.droppedRecords()
-        ])
+        droppedRecordIds: droppedRecordIds()
       } satisfies FigSessionCheckpoint)
     },
+    /**
+     * The records a component loop repair left out, as the checkpoint lists them,
+     * without copying the rest of the checkpoint.
+     */
+    droppedRecordIds,
     /** The saved variants of the set a layer is, when a load has left some of them unbuilt. */
     savedVariants(setLayerId: string): readonly SavedVariant[] {
       return savedVariants.ofSetLayer(setLayerId)

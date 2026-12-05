@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 
-import { repoPath } from '@open-pencil/test-support/paths'
+import { repoPath } from '@onnich/test-support/paths'
 
 import {
   CAPTURE_FORMAT_VERSION,
@@ -14,7 +14,7 @@ import {
 const APP_READER = repoPath('src/app/forevector/capture/clipboard.ts')
 
 describe('the capture format', () => {
-  test('matches what Tomadora reads', () => {
+  test('matches what Onnich reads', () => {
     const reader = readFileSync(APP_READER, 'utf8')
     expect(reader).toContain(`CAPTURE_MARKER = '${CAPTURE_MARKER}'`)
     expect(reader).toContain(`CAPTURE_META_NAME = '${CAPTURE_META_NAME}'`)

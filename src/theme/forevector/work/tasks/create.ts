@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: the new-task dialog, Aura's `TasksCreateDialog` on the new-workspace frame (aura-shell
+ * The new-task dialog, Aura's `TasksCreateDialog` on the new-workspace frame (aura-shell
  * `components/ui/tasks-create.tsx`, `tasks-create.css`, `workspaces-create.css`) value for value:
  * - `content`: `.ui-workspaces-create` (workspaces-create.css:3-11), 720 wide at most, radius 12,
  *   unpadded, on `--ui-sidebar`.

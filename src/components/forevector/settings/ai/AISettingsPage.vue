@@ -3,8 +3,8 @@ import { TabsContent, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { computed, ref, shallowRef, useTemplateRef, onUnmounted } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { modelProviderName } from '@/app/ai/models/provider-name'
 import type { OnboardingAccess } from '@/app/ai/models/settings/onboarding/plan'
@@ -42,7 +42,7 @@ import settingsAITheme from '@/theme/forevector/settings-ai'
 import { settingsSelectUI } from '@/theme/settings/controls'
 
 /**
- * Forevector: Settings > AI, laid out as Aura's Settings > Agents (`settings/AgentsTab.tsx`): one
+ * Settings > AI, laid out as Aura's Settings > Agents (`settings/AgentsTab.tsx`): one
  * tab per coding agent on this computer, then "API keys" and "Local server". An agent's tab opens on
  * its Authentication (`AgentAuthSection`): the method cards where the same company offers a plan and
  * a key, the sign-in line with Refresh, and the sign-in button or key field under it; then whether
@@ -366,7 +366,7 @@ function keyName(row: AIConnectRow): string {
               </AppButton>
             </template>
 
-            <!-- The same company's API key, which Tomadora runs itself. -->
+            <!-- The same company's API key, which Onnich runs itself. -->
             <template v-else>
               <div v-if="keyRow(row)?.state === 'connected'" :class="ui.status()">
                 <span :class="ui.statusText()">{{ t.noteConnected }}</span>
@@ -457,7 +457,7 @@ function keyName(row: AIConnectRow): string {
         />
       </SettingsRow>
 
-      <!-- Forevector: the command that adds Tomadora to a terminal agent, on the desktop. -->
+      <!-- The command that adds Onnich to a terminal agent, on the desktop. -->
       <TerminalAgentsSection v-if="connect.desktop" />
 
       <SettingsAdvanced>

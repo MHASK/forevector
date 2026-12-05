@@ -12,7 +12,7 @@ export interface SnapGuide {
   /** Points along the guide that lined up, marked with a cross: a guide through path vertices. */
   marks?: number[]
   /**
-   * Forevector: equal spacing a move snapped to, drawn as Figma's spacing markers instead of a
+   * Equal spacing a move snapped to, drawn as Figma's spacing markers instead of a
    * line: every space along `axis` that shares the gap. `position` is then the gap, and
    * `from`/`to` the stretch the spaces cover.
    */
@@ -34,7 +34,7 @@ export interface SnapSpacing {
 }
 
 export interface SnapOptions {
-  /** Forevector: also snap to equal spacing between siblings, as a move does in Figma. */
+  /** Also snap to equal spacing between siblings, as a move does in Figma. */
   spacing?: boolean
 }
 
@@ -55,7 +55,7 @@ export function computeSnap(
   movingBounds: Rect,
   allNodes: SceneNode[],
   threshold = DEFAULT_SNAP_THRESHOLD,
-  // Forevector: equal spacing is opt-in, for moves.
+  // Equal spacing is opt-in, for moves.
   options: SnapOptions = {}
 ): SnapResult {
   const targets = allNodes.filter((n) => !movingIds.has(n.id))
@@ -134,7 +134,7 @@ export function computeSnap(
     }
   }
 
-  // Forevector: equal spacing between siblings competes with alignment on each axis.
+  // Equal spacing between siblings competes with alignment on each axis.
   if (options.spacing) {
     ;({ bestDx, bestDy } = applySpacingSnap(movingBounds, targets, threshold, guides, {
       bestDx,
@@ -165,7 +165,7 @@ export function computeSelectionBounds(nodes: SceneNode[]): Rect | null {
   return { x: minX, y: minY, width: maxX - minX, height: maxY - minY }
 }
 
-// Forevector: equal-spacing snaps, as Figma's moves make them.
+// Equal-spacing snaps, as Figma's moves make them.
 
 type SpacingAxis = 'x' | 'y'
 

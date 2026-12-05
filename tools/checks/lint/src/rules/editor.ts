@@ -94,17 +94,17 @@ const noDirectGraphEmitterSubscriptions = {
   }
 } satisfies RuleDefinition
 
-const noDirectOpenPencilBrowserStore = {
+const noDirectOnnichBrowserStore = {
   meta: {
     docs: {
-      description: 'Disallow direct window.openPencil.store access'
+      description: 'Disallow direct window.onnich.store access'
     }
   },
   create(context) {
-    function isOpenPencilMember(node: TSESTree.Expression): boolean {
+    function isOnnichMember(node: TSESTree.Expression): boolean {
       return (
         node?.type === 'MemberExpression' &&
-        staticPropertyName(node.property) === 'openPencil' &&
+        staticPropertyName(node.property) === 'onnich' &&
         ((node.object?.type === 'Identifier' && node.object.name === 'window') ||
           (node.object?.type === 'Identifier' && node.object.name === 'globalThis'))
       )
@@ -113,32 +113,40 @@ const noDirectOpenPencilBrowserStore = {
     return {
       MemberExpression(node) {
         if (staticPropertyName(node.property) !== 'store') return
-        if (!isOpenPencilMember(node.object)) return
+        if (!isOnnichMember(node.object)) return
         context.report({
           node,
-          message:
-            'Use window.openPencil.getStore() instead of accessing window.openPencil.store directly.'
+          message: 'Use window.onnich.getStore() instead of accessing window.onnich.store directly.'
         })
       }
     }
   }
 } satisfies RuleDefinition
 
-const noDirectOpenPencilWindowInternals = {
+/**
+ * Globals that share the prefix but are not the editor's internals: the capabilities the desktop
+ * shell injects (read by `src/app/tauri/capabilities.ts`) and the native tests' event recorder.
+ */
+const SHELL_GLOBALS = new Set([
+  '__ONNICH_DESKTOP_CAPABILITIES__',
+  '__ONNICH_NATIVE_EVENT_RECORDER__'
+])
+
+const noDirectOnnichWindowInternals = {
   meta: {
     docs: {
-      description: 'Disallow direct access to private OpenPencil window internals'
+      description: 'Disallow direct access to private Onnich window internals'
     }
   },
   create(context) {
     return {
       MemberExpression(node) {
         const name = staticPropertyName(node.property)
-        if (!name?.startsWith('__OPEN_PENCIL')) return
+        if (!name?.startsWith('__ONNICH') || SHELL_GLOBALS.has(name)) return
         context.report({
           node,
           message:
-            'Do not access window.__OPEN_PENCIL* directly. Use src/app/browser-bridge.ts or tests/helpers/store.ts instead.'
+            'Do not access window.__ONNICH* directly. Use src/app/browser-bridge.ts or tests/helpers/store.ts instead.'
         })
       }
     }
@@ -340,7 +348,7 @@ const noStructuredCloneSceneArrays = {
           if (props.has(arg.property.name)) {
             context.report({
               node,
-              message: `Use the typed copy helper instead of structuredClone for '${arg.property.name}'. Import from '@open-pencil/core'.`
+              message: `Use the typed copy helper instead of structuredClone for '${arg.property.name}'. Import from '@onnich/core'.`
             })
           }
         }
@@ -383,8 +391,8 @@ const noDirectSelectionToolStateMutation = {
 export {
   noZoomInSceneDrawing,
   noDirectGraphEmitterSubscriptions,
-  noDirectOpenPencilBrowserStore,
-  noDirectOpenPencilWindowInternals,
+  noDirectOnnichBrowserStore,
+  noDirectOnnichWindowInternals,
   noInlinePromptConstants,
   noDocumentChangeCapture,
   noEditorProfileInputs,

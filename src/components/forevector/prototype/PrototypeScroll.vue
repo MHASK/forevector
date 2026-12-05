@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { OverflowDirection, ScrollBehavior, SceneNode } from '@open-pencil/scene-graph'
+import type { OverflowDirection, ScrollBehavior, SceneNode } from '@onnich/scene-graph'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import PanelFieldGroup from '@/components/ui/panel/PanelFieldGroup.vue'
@@ -11,7 +11,7 @@ import AppSelect from '@/components/ui/select/AppSelect.vue'
 import { usePrototypeLabels } from './labels'
 
 /**
- * Forevector: Figma UI3's Scroll behavior section: which ways a frame's content scrolls past its
+ * Figma UI3's Scroll behavior section: which ways a frame's content scrolls past its
  * edges, and whether a layer scrolls with its frame, stays fixed, or sticks at its top. Every
  * selected layer takes the change, in one undo step.
  */

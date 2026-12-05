@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { refAutoReset, useClipboard } from '@vueuse/core'
 
-import { focusStyles } from '@open-pencil/theme'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { focusStyles } from '@onnich/theme'
+import { useMessages } from '@onnich/vue/i18n'
 
 /**
  * A value in Dev Mode's Inspect tab, which copies itself on a click and says so in place for a

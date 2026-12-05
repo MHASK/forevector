@@ -7,11 +7,11 @@ import {
   MoveOnlyLayersError,
   ReadOnlyDocumentError,
   resolveEditorProfile
-} from '@open-pencil/core'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { ALL_TOOLS } from '@open-pencil/core/tools'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+} from '@onnich/core'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { ALL_TOOLS } from '@onnich/core/tools'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import { getNodeOrThrow } from '@onnich/test-support/assert'
 
 import { MOVE_ACTIONS, PATH_EDIT_ACTIONS, POSITION_ACTIONS } from '#core/editor/read-only/actions'
 

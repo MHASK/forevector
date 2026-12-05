@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { parseSketchFile, readSketchArchive } from '@open-pencil/sketch'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { repoPath } from '@open-pencil/test-support/paths'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { parseSketchFile, readSketchArchive } from '@onnich/sketch'
+import { expectDefined } from '@onnich/test-support/assert'
+import { repoPath } from '@onnich/test-support/paths'
 
 import { savedSource } from './helpers/saved'
 

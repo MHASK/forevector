@@ -1,7 +1,7 @@
 import { tryOnScopeDispose } from '@vueuse/core'
 import { computed, ref, watch } from 'vue'
 
-import { acpAgentFor, type ACPAgentDef, type ModelOption } from '@open-pencil/core/constants'
+import { acpAgentFor, type ACPAgentDef, type ModelOption } from '@onnich/core/constants'
 
 import {
   rememberAgentOffer,

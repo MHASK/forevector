@@ -1,16 +1,22 @@
 import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
 
-import { roleAdmitsUpdate, updateRoots, type PeerRole, type RoomAccess } from '#collab/room/access'
+import {
+  roleAdmitsUpdate,
+  updateRoots,
+  type PeerGrant,
+  type PeerRole,
+  type RoomAccess
+} from '#collab/room/access'
 import { connectCollabRoom } from '#collab/room/connection'
 import { Awareness } from 'y-protocols/awareness'
 import * as Y from 'yjs'
 
-import { createMemoryRooms } from '@open-pencil/test-support/collab/memory-transport'
+import { createMemoryRooms } from '@onnich/test-support/collab/memory-transport'
 
 const ROOM = 'eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee'
 
-/** A plain pass's holder: its role, and when its pass runs out unless renewed. */
-type PlainPass = { role: PeerRole | null; expiresAt?: number }
+/** A plain pass's holder: its role, when its pass runs out unless renewed, and whose it is. */
+type PlainPass = { role: PeerRole | null; expiresAt?: number; subject?: string }
 
 /**
  * Passes as plain text, `role:from:to:expiresAt`, which a peer takes only when it names the peer
@@ -23,14 +29,17 @@ function plainAccess(pass: PlainPass): RoomAccess & { renew(expiresAt: number): 
     present: (peerId, self) =>
       Promise.resolve(
         pass.role
-          ? new TextEncoder().encode(`${pass.role}:${self}:${peerId}:${pass.expiresAt ?? ''}`)
+          ? new TextEncoder().encode(
+              `${pass.role}:${self}:${peerId}:${pass.expiresAt ?? ''}:${pass.subject ?? ''}`
+            )
           : null
       ),
     verify(proof, peerId, self) {
-      const [shown, from, to, end] = new TextDecoder().decode(proof).split(':')
+      const [shown, from, to, end, subject] = new TextDecoder().decode(proof).split(':')
       if (from !== peerId || to !== self) return Promise.resolve(null)
       const role = shown === 'edit' || shown === 'comment' ? shown : 'view'
-      return Promise.resolve(end ? { role, expiresAt: Number(end) } : { role })
+      const grant: PeerGrant = end ? { role, expiresAt: Number(end) } : { role }
+      return Promise.resolve(subject ? { ...grant, subject } : grant)
     },
     onRenew(handler) {
       renewals.add(handler)
@@ -46,11 +55,12 @@ function plainAccess(pass: PlainPass): RoomAccess & { renew(expiresAt: number): 
 function connect(
   rooms: ReturnType<typeof createMemoryRooms>,
   role: PeerRole | null,
-  expiresAt?: number
+  expiresAt?: number,
+  subject?: string
 ) {
   const ydoc = new Y.Doc()
   const awareness = new Awareness(ydoc)
-  const access = plainAccess({ role, expiresAt })
+  const access = plainAccess({ role, expiresAt, subject })
   const connection = connectCollabRoom({
     roomId: ROOM,
     ydoc,
@@ -62,7 +72,10 @@ function connect(
   return { ydoc, awareness, connection, access }
 }
 
-const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+const wait = (ms: number) =>
+  new Promise((resolve) => {
+    setTimeout(resolve, ms)
+  })
 
 const nodes = (doc: Y.Doc) => doc.getMap<Y.Map<unknown>>('nodes')
 const threads = (doc: Y.Doc) => doc.getMap<Y.Map<unknown>>('commentThreads')
@@ -164,6 +177,18 @@ describe('room access', () => {
     await rooms.settle()
     expect(nodes(commenter.ydoc).has('0:1')).toBe(false)
     expect(warn).toHaveBeenCalled()
+  })
+
+  test('knows whose pass a peer showed while it stays, and nobody’s for a pass that names none', async () => {
+    const rooms = createMemoryRooms()
+    const editor = connect(rooms, 'edit')
+    const member = connect(rooms, 'edit', undefined, 'user-ben')
+    await rooms.settle()
+    expect(editor.connection.subjectOf('peer-2')).toBe('user-ben')
+    expect(member.connection.subjectOf('peer-1')).toBeUndefined()
+    await member.connection.room.leave()
+    await rooms.settle()
+    expect(editor.connection.subjectOf('peer-2')).toBeUndefined()
   })
 
   test('drops every document write from a viewer, comments included', async () => {

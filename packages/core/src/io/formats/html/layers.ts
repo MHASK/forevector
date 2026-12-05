@@ -1,4 +1,4 @@
-import type { DesignDocument, DesignViewport } from '@open-pencil/dom-css'
+import type { DesignDocument, DesignViewport } from '@onnich/dom-css'
 import {
   applyCSSTransforms,
   applyStacking,
@@ -8,13 +8,13 @@ import {
   placeLayersFromLayout,
   type HTMLTheme,
   type LayerSources
-} from '@open-pencil/dom-css/scene-graph'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { WHITE } from '@open-pencil/scene-graph/constants'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import { parseCSSColor } from '@open-pencil/scene-graph/css'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { maxOf } from '@open-pencil/std/arrays'
+} from '@onnich/dom-css/scene-graph'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { WHITE } from '@onnich/scene-graph/constants'
+import { getWorldMatrix } from '@onnich/scene-graph/coordinate'
+import { parseCSSColor } from '@onnich/scene-graph/css'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { maxOf } from '@onnich/std/arrays'
 
 import { setPageBackgrounds } from '#core/figma-api/page-backgrounds'
 import { subtreeRenderBounds } from '#core/geometry/render-bounds'

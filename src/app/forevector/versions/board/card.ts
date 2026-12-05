@@ -1,11 +1,11 @@
 /**
- * Forevector: a task as a card of the Board, the task that owns its change set (plans:
+ * A task as a card of the Board, the task that owns its change set (plans:
  * `versions-build.md`, Decisions). Aura draws every workspace as one `WorkspaceOverview` row and
  * decides each of its fields in one place (aura-shell `components/workspaces/workspacesOverview.ts`);
  * this is that place for a task: its derived stage, its churn, who is on it, and its one next
  * step. A field nothing has said stays empty rather than guessed. Plain data in, plain data out.
  */
-import { MINUTE_MS } from '@open-pencil/std/timing'
+import { MINUTE_MS } from '@onnich/std/timing'
 
 import { runOpen } from '@/app/forevector/work/model'
 import type { FileKey, Stage, Task, TaskStatus, WorkSnapshot } from '@/app/forevector/work/types'

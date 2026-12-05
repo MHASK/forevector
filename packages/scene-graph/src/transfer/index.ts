@@ -11,7 +11,7 @@ export {
 export {
   instanceSwapPropertyIds,
   remapCopiedReferences,
-  // Forevector: prototype interactions follow their copied frames.
+  // Prototype interactions follow their copied frames.
   remapReactionDestinations,
   resolvedReferences,
   type CopiedReferenceOptions,

@@ -543,7 +543,6 @@ de:settings.prompts
 fr:settings.cloud
 fr:settings.prompts
 it:settings.cloud
-pt-br:ai.aiSetupPiCompanion
 pt-br:ai.chatReferenceSkills
 pt-br:ai.chatSettings
 pt-br:ai.cloudWorkspace
@@ -996,3 +995,18 @@ de:ai/extensions.stdioName
 fr:ai/extensions.stdioArgs
 it:ai/extensions.teamSource
 it:ai/extensions.teamRow
+de:settings.renderer
+es:settings.rendererGpu
+it:settings.rendererGpu
+pl:settings.rendererGpu
+pt-br:settings.rendererGpu
+ar:updates.readyVersion
+de:updates.readyVersion
+es:updates.readyVersion
+fr:updates.readyVersion
+it:updates.readyVersion
+ja:updates.readyVersion
+pl:updates.readyVersion
+pt-br:updates.readyVersion
+ru:updates.readyVersion
+zh-cn:updates.readyVersion

@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { setTextMeasurer } from '@open-pencil/core/layout'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { STICKY_COLORS, stickySublayers } from '@open-pencil/scene-graph/generated'
-import { lineHeightPixels, percentLength } from '@open-pencil/scene-graph/text'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor } from '@onnich/core'
+import { setTextMeasurer } from '@onnich/core/layout'
+import type { SceneNode } from '@onnich/scene-graph'
+import { STICKY_COLORS, stickySublayers } from '@onnich/scene-graph/generated'
+import { lineHeightPixels, percentLength } from '@onnich/scene-graph/text'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { applyGeneratedTextNameEdit } from '#core/editor/text/name'
 function setup() {

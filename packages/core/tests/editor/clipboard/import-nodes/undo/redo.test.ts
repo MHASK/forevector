@@ -2,10 +2,10 @@ import { describe, expect, it } from 'bun:test'
 
 import { createClipboardGraph } from '#core-tests/helpers/clipboard'
 
-import { importClipboardNodes } from '@open-pencil/core/clipboard'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { importClipboardNodes } from '@onnich/core/clipboard'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import type { SceneNode } from '@onnich/scene-graph'
+import { getNodeOrThrow } from '@onnich/test-support/assert'
 
 describe('importClipboardNodes: undo redo', () => {
   it('undo removes all imported nodes including children', () => {

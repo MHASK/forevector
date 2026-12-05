@@ -1,5 +1,5 @@
 /**
- * Forevector: the page Home's Board stands on, Aura's `WorkspacesPage` and its header (aura-shell
+ * The page Home's Board stands on, Aura's `WorkspacesPage` and its header (aura-shell
  * `components/ui/workspaces-page.css:4-30`) value for value: the page colour under the text colour
  * at 14px, and a 40px bar on the sidebar colour over a hairline, padded 12, 8 between its parts,
  * the page's name first and its actions at the end.

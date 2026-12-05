@@ -1,4 +1,4 @@
-// Forevector: the relay worker's setup in tests (`relay-thread.test.ts`): an in-memory store, and a
+// The relay worker's setup in tests (`relay-thread.test.ts`): an in-memory store, and a
 // document whose room ends the worker as it loads, as one too large for its heap would.
 import { memoryStateStore, relaySecret } from '#cloud-tests/helpers/relay'
 import type { RelayWorkerSetup } from '#cloud/runtime/node/relay-thread'

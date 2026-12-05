@@ -15,3 +15,20 @@ test('a GUID part past 31 bits names a component property but not a layer', () =
   for (const value of ['4294967296:1', '4294967295:4294967295', 'prop:abc', '1:2:3'])
     expect([value, parseGuidOrNull(value, { wholeParts: true })]).toEqual([value, null])
 })
+
+test('a GUID is two runs of digits around one colon', () => {
+  expect(parseGuidOrNull('007:0')).toEqual({ sessionID: 7, localID: 0 })
+  for (const value of [
+    '',
+    ':',
+    '1:',
+    ':1',
+    '1 :2',
+    '1:2 ',
+    '-1:2',
+    '1:+2',
+    'VariableID:1:2',
+    '1.5:2'
+  ])
+    expect([value, parseGuidOrNull(value)]).toEqual([value, null])
+})

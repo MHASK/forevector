@@ -5,9 +5,9 @@
  */
 import { tv } from 'tailwind-variants'
 
-import type { Effect, SceneNode } from '@open-pencil/scene-graph'
-import { useEffectsControls } from '@open-pencil/vue/controls/effects'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { Effect, SceneNode } from '@onnich/scene-graph'
+import { useEffectsControls } from '@onnich/vue/controls/effects'
+import { useMessages } from '@onnich/vue/i18n'
 
 import ColorInput from '@/components/ColorPicker/ColorInput.vue'
 import NumberField from '@/components/inputs/NumberField.vue'

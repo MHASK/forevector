@@ -1,11 +1,11 @@
 /**
- * Forevector: the instances in a frame whose library component lags the library's latest
+ * The instances in a frame whose library component lags the library's latest
  * revision, for the Design panel's quiet "Outdated components" line. A library with an update
  * waiting names its latest revision; an instance whose component came from an earlier one is
  * outdated.
  */
-import type { LibraryUpdateSummary } from '@open-pencil/core/library'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { LibraryUpdateSummary } from '@onnich/core/library'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 /** How many instances inside `rootId` copy a library component older than its latest revision. */
 export function outdatedInstances(

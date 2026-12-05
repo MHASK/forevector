@@ -5,8 +5,8 @@ import {
   useEditorCommands,
   type EditorCommand,
   type EditorCommandId
-} from '@open-pencil/vue/editor/commands'
-import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
+} from '@onnich/vue/editor/commands'
+import { useViewportKind } from '@onnich/vue/editor/viewport-kind'
 
 import { createPlaceMenuActions } from '@/app/document/io/place'
 import { useEditorStore } from '@/app/editor/active-store'
@@ -98,7 +98,7 @@ export function useEditorMenu() {
       if (store.state.selectedIds.size > 0) void store.exportSelection(1, 'fig')
     },
     ...createHandoffMenuActions(store), // Forevector
-    // Forevector: Edit > Find… and Text > Replace fonts…, from the desktop menu too.
+    // Edit > Find… and Text > Replace fonts…, from the desktop menu too.
     find: () => openLayerSearch(store),
     'text.replace-fonts': openReplaceFontsDialog,
     autosave: () => {

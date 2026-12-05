@@ -4,8 +4,8 @@ import { computed, ref, shallowRef } from 'vue'
 import {
   DOCUMENT_VERSION_DESCRIPTION_MAX_LENGTH,
   DOCUMENT_VERSION_NAME_MAX_LENGTH
-} from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { editVersion, saveVersion } from '@/app/cloud/versions/actions'
 import {

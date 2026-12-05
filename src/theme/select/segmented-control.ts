@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: the measured segmented control. A 24px track of the toggle wash with radius 7 and
+ * The measured segmented control. A 24px track of the toggle wash with radius 7 and
  * 1px inside it; segments are 22 tall with radius 6 and split the track evenly. The chosen segment
  * stands up: the toggle fill under the toggle shadow, its label gray-1 at weight 465 drawn 0.007em
  * tight; the others have no fill and gray-3 labels. Labels are 12px, icons 14px.

@@ -1,10 +1,10 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { embedsLayer, isGeneratedFrame } from '@open-pencil/scene-graph/generated'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { embedsLayer, isGeneratedFrame } from '@onnich/scene-graph/generated'
 
 import { countTextMatches, includesNeedle, searchNeedle } from './text'
 
 /**
- * Forevector: layer search, as Figma's Find and replace searches a file: layer names and the
+ * Layer search, as Figma's Find and replace searches a file: layer names and the
  * characters of text layers, kept to kinds of layer if asked, in the order the layers panel lists
  * them. A search walks a page a slice at a time, so a front end can keep a large file responsive
  * while it searches; the CLI's and MCP's `find_nodes` share it.

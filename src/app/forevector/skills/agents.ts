@@ -1,5 +1,5 @@
 /**
- * Forevector: the app's skills for agents outside it. The MCP server offers each skill the chat
+ * The app's skills for agents outside it. The MCP server offers each skill the chat
  * offers, uploaded, the team's, in a folder or built in, as a prompt, and its SKILL.md and files
  * as resources (`packages/mcp/src/tool/skills/`); it asks the app for them with these commands,
  * so every agent gets the same skills as the app's own chat, the person's switches applied.
@@ -58,7 +58,7 @@ function skillNamed(skills: readonly Skill[], name: string): Skill {
   const skill = skills.find((entry) => entry.name === name)
   if (skill) return skill
   const names = skills.map((entry) => entry.name).join(', ')
-  throw new Error(`No skill named "${name}" is on in Tomadora. On: ${names || 'none'}.`)
+  throw new Error(`No skill named "${name}" is on in Onnich. On: ${names || 'none'}.`)
 }
 
 /** The bridge commands, spread into `createAutomationCommandHandlers`' table. */

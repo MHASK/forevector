@@ -1,7 +1,7 @@
 import { params } from '@nanostores/i18n'
 
 /**
- * Forevector: copy for setting up a workspace or a team a step at a time, joining a workspace
+ * Copy for setting up a workspace or a team a step at a time, joining a workspace
  * from an invitation, and the full-window pages that manage a workspace's people and settings.
  */
 export const cloudSetupMessageDefaults = {

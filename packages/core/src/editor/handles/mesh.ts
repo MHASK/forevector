@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { meshOfPaint } from '@open-pencil/scene-graph/mesh'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { meshOfPaint } from '@onnich/scene-graph/mesh'
 
 import type { MeshEdit } from '#core/editor/types'
 import {

@@ -9,7 +9,7 @@ export interface EditorToolDef {
 
 export const EDITOR_TOOLS: EditorToolDef[] = [
   { key: 'SELECT', label: 'Move', shortcut: 'V', flyout: ['SELECT', 'SCALE'] },
-  // Forevector: Figma's region tools, Slice among them.
+  // Figma's region tools, Slice among them.
   { key: 'FRAME', label: 'Frame', shortcut: 'F', flyout: ['FRAME', 'SECTION', 'SLICE'] },
   {
     key: 'RECTANGLE',
@@ -36,7 +36,7 @@ export const TOOL_SHORTCUTS: Partial<Record<string, Tool>> = {
   F: 'FRAME',
   A: 'FRAME',
   'Shift+S': 'SECTION',
-  S: 'SLICE', // Forevector: Figma's Slice key
+  S: 'SLICE', // Figma's Slice key
   R: 'RECTANGLE',
   O: 'ELLIPSE',
   L: 'LINE',

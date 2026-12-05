@@ -7,8 +7,8 @@ import {
   COMMENT_NAME_MAX_LENGTH,
   importCommentThreadsSchema,
   type CloudCommentThread
-} from '@open-pencil/cloud/contract'
-import type { CommentThread } from '@open-pencil/scene-graph'
+} from '@onnich/cloud/contract'
+import type { CommentThread } from '@onnich/scene-graph'
 
 import {
   acknowledged,

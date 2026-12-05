@@ -2,9 +2,9 @@ import { expect, test } from 'bun:test'
 
 import { defineComponent, h, KeepAlive, nextTick, ref, watchEffect } from 'vue'
 
-import { createEditor } from '@open-pencil/core'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { createTestRenderer, hostNode } from '@open-pencil/test-support/vue/renderer'
+import { createEditor } from '@onnich/core'
+import { expectDefined } from '@onnich/test-support/assert'
+import { createTestRenderer, hostNode } from '@onnich/test-support/vue/renderer'
 
 import { usePropScrub } from '#vue/controls/prop-scrub/use'
 import { useUndoBatch } from '#vue/controls/undo-batch/use'

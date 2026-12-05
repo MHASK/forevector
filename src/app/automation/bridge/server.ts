@@ -5,17 +5,17 @@ import {
   AUTOMATION_SUPERSEDED_CLOSE_CODE,
   automationMessageTextSchema,
   type AutomationMessage
-} from '@open-pencil/collab/automation'
-import { errorMessage } from '@open-pencil/std/errors'
-import { randomHex } from '@open-pencil/std/random'
+} from '@onnich/collab/automation'
+import { errorMessage } from '@onnich/std/errors'
+import { randomHex } from '@onnich/std/random'
 /**
  * Browser-side automation handler.
  *
  * Connects to the bridge via WebSocket, receives RPC requests,
  * executes them against the live EditorStore, and sends results back.
  */
-import { isRecord } from '@open-pencil/std/records'
-import { SECOND_MS } from '@open-pencil/std/timing'
+import { isRecord } from '@onnich/std/records'
+import { SECOND_MS } from '@onnich/std/timing'
 
 import { readAgentSession, sessionDisconnected, sessionReconnected } from '@/app/automation/agents'
 import { makeFigmaFromStore } from '@/app/automation/bridge/figma-factory'
@@ -61,7 +61,7 @@ export function connectAutomation(
   let reconnectTimer: ReturnType<typeof setTimeout> | undefined
   let intentionalDisconnect = false
   let stopWaitingForFocus: (() => void) | null = null
-  // Forevector: what Settings shows of this window's link to the server (`editor-link`).
+  // What Settings shows of this window's link to the server (`editor-link`).
   const bridge = {}
 
   const { handleRequest: handleAutomationRequest } = createAutomationCommandHandlers(
@@ -120,7 +120,7 @@ export function connectAutomation(
           const sockets = sessionSockets.get(session.session) ?? new Set<WebSocket>()
           sockets.add(socket)
           sessionSockets.set(session.session, sockets)
-          // Forevector: back within its grace, its agents carry on as they were.
+          // Back within its grace, its agents carry on as they were.
           sessionReconnected(session.session)
         }
         const controller = new AbortController()
@@ -160,7 +160,7 @@ export function connectAutomation(
         }
       }
       // Sessions that reached the app only over this connection cannot any more; ones that also
-      // came another way, such as over a newer connection, stay. Forevector: theirs wait out a
+      // came another way, such as over a newer connection, stay. Theirs wait out a
       // grace period rather than leave at once, as this window may take the server back, and
       // only the session's own end (`agent_session_closed`) ends it.
       for (const [id, sockets] of sessionSockets) {
@@ -172,7 +172,7 @@ export function connectAutomation(
         reportEditorLink(bridge, intentionalDisconnect ? 'off' : 'connecting')
         return
       }
-      // Forevector: a newer editor took the server; take it back only once this one is in use again.
+      // A newer editor took the server; take it back only once this one is in use again.
       if (event.code === AUTOMATION_SUPERSEDED_CLOSE_CODE) {
         reportEditorLink(bridge, 'taken')
         reconnectWhenFocused()
@@ -190,7 +190,7 @@ export function connectAutomation(
   }
 
   /**
-   * Forevector: registers again once the person comes back to this editor, focusing its window or
+   * Registers again once the person comes back to this editor, focusing its window or
    * showing its tab, so the MCP server follows the editor in use rather than the last to reconnect.
    */
   function reconnectWhenFocused() {
@@ -215,7 +215,7 @@ export function connectAutomation(
   }
 
   /**
-   * Forevector: registers again at once, as Settings' "Connect this window" asks: on the open
+   * Registers again at once, as Settings' "Connect this window" asks: on the open
    * socket, or on a new one when the last closed, without waiting for the reconnect delay.
    */
   function registerNow() {
@@ -231,7 +231,7 @@ export function connectAutomation(
   }
 
   /**
-   * Forevector: coming back to the window connects at once when the server went away meanwhile,
+   * Coming back to the window connects at once when the server went away meanwhile,
    * as after it restarted, rather than on the next retry; a window another editor took over is
    * `reconnectWhenFocused`'s.
    */

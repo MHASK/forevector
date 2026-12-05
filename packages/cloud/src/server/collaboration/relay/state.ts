@@ -1,6 +1,6 @@
 import * as Y from 'yjs'
 
-import { encodeSyncReplyFromUpdate } from '@open-pencil/collab'
+import { encodeSyncReplyFromUpdate } from '@onnich/collab'
 
 /**
  * A room's document as the relay holds it: encoded V2 updates, never a `Y.Doc`. A document's

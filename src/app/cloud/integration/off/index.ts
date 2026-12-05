@@ -1,13 +1,13 @@
 import { noop } from 'es-toolkit'
 import { computed, ref, shallowRef } from 'vue'
 
-import type { CloudServicesClient } from '@open-pencil/cloud/client'
+import type { CloudServicesClient } from '@onnich/cloud/client'
 import type {
   DocumentVersion,
   PendingWorkspaceInvitation,
   StarredItem
-} from '@open-pencil/cloud/contract'
-import type { LibraryCatalog, LibrarySummary } from '@open-pencil/core/library'
+} from '@onnich/cloud/contract'
+import type { LibraryCatalog, LibrarySummary } from '@onnich/core/library'
 
 import type { CloudAIWorkspace } from '@/app/cloud/ai/access'
 import type { CloudCanvasDestination } from '@/app/cloud/canvas/destinations'
@@ -32,19 +32,19 @@ import type { LocalCanvasMeta } from '@/app/storage/local-store'
 import type { SaveDestination, SaveFailure } from '@/app/storage/save-to/model'
 
 /**
- * What a build without Cloud (`VITE_OPENPENCIL_CLOUD=off`) resolves `@/app/cloud/integration`
+ * What a build without Cloud (`VITE_ONNICH_CLOUD=off`) resolves `@/app/cloud/integration`
  * to: the same names, offering nothing. Only types come from Cloud's modules, so none of its code
  * is bundled.
  */
 export const CLOUD_INCLUDED: boolean = false
 
-// Forevector: without Cloud, a new stored document is never filed under a project.
+// Without Cloud, a new stored document is never filed under a project.
 export { createStoredDocument as createCloudDocument } from '@/app/storage/workspace/create'
 
 // Still the identifier Home and Save to compare locations with; no provider registers it.
 export { CLOUD_STORAGE_PROVIDER_ID } from '@/app/cloud/sessions/token'
 
-/** The tour lives in OpenPencil Cloud's gallery, which a build without Cloud cannot reach. */
+/** The tour lives in Onnich Cloud's gallery, which a build without Cloud cannot reach. */
 export async function fetchOfficialTour(): Promise<Uint8Array | null> {
   return null
 }
@@ -67,7 +67,7 @@ export function pairedWithAgent(): boolean {
   return false
 }
 
-/** No account on OpenPencil Cloud without Cloud. */
+/** No account on Onnich Cloud without Cloud. */
 export const officialCloudSignedIn = computed(() => false)
 
 export type { CloudAIWorkspace } from '@/app/cloud/ai/access'
@@ -104,14 +104,14 @@ export function startCloud(): () => void {
   return noop
 }
 
-/** Forevector: without Cloud no server stores team files, and no place is a server's. */
+/** Without Cloud no server stores team files, and no place is a server's. */
 export function cloudStoresTeamFiles(_serverId: string): boolean {
   return false
 }
 export function isCoordinationOnlyPlace(_location: StorageLocation | null | undefined): boolean {
   return false
 }
-/** Forevector: without Cloud no team server signs passes to a project's rooms. */
+/** Without Cloud no team server signs passes to a project's rooms. */
 export function projectRoomPassSource(
   _serverId: string,
   _projectId: string,
@@ -142,7 +142,7 @@ export function openCloudShare(): boolean {
 }
 export const openVersionDialog = noop
 export const openVersionHistory = noop
-// Forevector: the file history's team versions; none without Cloud.
+// The file history's team versions; none without Cloud.
 export async function listVersions(): Promise<{ versions: never[]; nextCursor: null }> {
   return { versions: [], nextCursor: null }
 }
@@ -152,7 +152,7 @@ export async function versionBytes(): Promise<Uint8Array> {
 export async function restoreVersion(): Promise<void> {
   throw new Error('This build has no Cloud')
 }
-// Forevector versions: no team file is open without Cloud, so a branch never leaves one's room
+// Versions: no team file is open without Cloud, so a branch never leaves one's room
 // and a merge never names one's version.
 export const leaveCloudRoom: (store: EditorStore) => void = noop
 export async function uploadCloudDocument(_store: EditorStore): Promise<boolean> {
@@ -199,7 +199,7 @@ export function useHomeCloud() {
   }
 }
 
-// Forevector: without Cloud, the first run has no sign-in or team step, and no invitation.
+// Without Cloud, the first run has no sign-in or team step, and no invitation.
 export function useOnboardingSignIn(): OnboardingSignIn {
   return {
     host: computed(() => null),
@@ -242,7 +242,7 @@ export const cloudInvitationOpen = ref(false)
 export const acceptCloudInvitation = (): Promise<void> => Promise.resolve()
 export const dismissCloudInvitation = noop
 
-// Forevector: without Cloud, no layer has a team server's link, Share, or sync state.
+// Without Cloud, no layer has a team server's link, Share, or sync state.
 export function cloudLayerLinkURL(): string | null {
   return null
 }
@@ -258,7 +258,7 @@ export function useCloudDocumentStatus() {
   }
 }
 
-// Forevector: without Cloud, Home has no file on a team server to act on, nor an account there.
+// Without Cloud, Home has no file on a team server to act on, nor an account there.
 export const openCloudCanvasDocument = async (..._args: unknown[]): Promise<never> => withoutCloud()
 export const signedInCloud = async (..._args: unknown[]): Promise<never> => withoutCloud()
 export function cloudCanvasPath(): string {
@@ -269,7 +269,7 @@ export function findCloudServer(_id: string): CloudServer | null {
 }
 export const homeCloudAccount = computed<CloudAccount | null>(() => null)
 
-// Forevector: without Cloud, no canvas project is stored on a team server.
+// Without Cloud, no canvas project is stored on a team server.
 export type { CanvasFolder } from '@/app/cloud/canvas/bundle'
 export type { CloudCanvasDestination } from '@/app/cloud/canvas/destinations'
 export type {
@@ -306,7 +306,7 @@ export function cloudCanvasFailureOf(_error: unknown): CloudCanvasFailure {
   return 'unavailable'
 }
 
-// Forevector: without Cloud, nothing is starred on a team server.
+// Without Cloud, nothing is starred on a team server.
 export const cloudStarredChanged = ref(0)
 export async function listCloudStarred(
   _serverId: string,
@@ -331,7 +331,7 @@ export const openCloudCanvasLink = async (..._args: unknown[]): Promise<never> =
 export const saveCloudCanvasDocument = async (..._args: unknown[]): Promise<never> => withoutCloud()
 export const cloudCanvasRoom = async (..._args: unknown[]): Promise<never> => withoutCloud()
 
-// Forevector: without Cloud, Home's list and Board have no server's files to show.
+// Without Cloud, Home's list and Board have no server's files to show.
 export type { HomeCloudFile, HomeCloudMember } from '@/app/cloud/home-files'
 export const homeCloudFilesRevision = ref(0)
 export function homeCloudLocation(serverId: string, workspaceId: string): StorageLocation {
@@ -352,7 +352,7 @@ export async function loadHomeCloudPreview(
 export const openHomeCloudFile = async (..._args: unknown[]): Promise<never> => withoutCloud()
 export const moveHomeCloudFile = noop
 
-// Forevector: without Cloud, work spaces stay on this device.
+// Without Cloud, work spaces stay on this device.
 export function cloudWorkLink(): WorkLink | null {
   return null
 }

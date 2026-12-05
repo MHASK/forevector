@@ -5,8 +5,8 @@ import {
   createSelectiveLibraryRevision,
   discoverPublishableLibraryChanges,
   MemoryLibraryCatalog
-} from '@open-pencil/core/library'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
+} from '@onnich/core/library'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
 
 import { createEditorStore } from '@/app/editor/session'
 import { LibraryService } from '@/app/libraries/service'

@@ -33,7 +33,7 @@ const meta = {
     components: { CloudDocumentStatus, IconButton, IconSettings },
     setup: () => ({ args }),
     template: statusToolbarTemplate(
-      `<CloudDocumentStatus :state="args.state" :view-only="args.viewOnly" :at-storage-limit="args.atStorageLimit" :can-manage-plan="args.canManagePlan" :not-live="args.notLive" :can-rejoin="args.canRejoin" :saved-ago="args.savedAgo" workspace="Design team" host="cloud.openpencil.dev" />
+      `<CloudDocumentStatus :state="args.state" :view-only="args.viewOnly" :at-storage-limit="args.atStorageLimit" :can-manage-plan="args.canManagePlan" :not-live="args.notLive" :can-rejoin="args.canRejoin" :saved-ago="args.savedAgo" workspace="Design team" host="onnich.com" />
           <IconButton label="Settings"><IconSettings class="size-3.5" /></IconButton>`,
       'h-80'
     )

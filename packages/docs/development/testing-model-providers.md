@@ -5,7 +5,7 @@ description: How to check whether a provider works from the browser and streams 
 
 # Testing a Model Provider
 
-The AI chat talks to the provider straight from the app, with no OpenPencil server in between. A provider works in the **web app** only if it sends CORS headers, and a model is only useful to the chat if it streams **tool calls** the AI SDK can parse. Providers document neither, and both change without notice, so test the deployment you care about rather than trusting a catalog or an old result. What users need to know is in [Models and Providers](/user-guide/models-and-providers).
+The AI chat talks to the provider straight from the app, with no Onnich server in between. A provider works in the **web app** only if it sends CORS headers, and a model is only useful to the chat if it streams **tool calls** the AI SDK can parse. Providers document neither, and both change without notice, so test the deployment you care about rather than trusting a catalog or an old result. What users need to know is in [Models and Providers](/user-guide/models-and-providers).
 
 ## Browser access
 
@@ -14,7 +14,7 @@ The desktop app fetches through the native shell and is not subject to CORS; onl
 ### The common failure
 
 A provider that answers the `OPTIONS` preflight correctly but omits `Access-Control-Allow-Origin`
-on the **actual response** will fail in the browser with a generic `Failed to fetch`. OpenPencil
+on the **actual response** will fail in the browser with a generic `Failed to fetch`. Onnich
 surfaces that as _"Could not reach this endpoint from the browser"_ — which is indistinguishable
 from a wrong API key. **Always verify with curl before assuming the app is at fault.**
 
@@ -48,7 +48,7 @@ configuration is owner-readable only and is removed on exit.
 set -euo pipefail
 BASE="https://api.example.com/v1"
 MODEL="MODEL"
-ORIGIN="https://openpencil.dev"
+ORIGIN="https://onnich.com"
 read -rsp "API key: " API_KEY; printf '\n'
 CURL_CONFIG="$(mktemp)"
 PREFLIGHT_HEADERS="$(mktemp)"
@@ -258,8 +258,7 @@ genuinely declined.
 | `"chat_template_kwargs": {"enable_thinking": false}` | 5,133 ch  | ✅ 3       |
 
 Only `"none"` actually eliminated reasoning on Scaleway; `"low"` had no measurable effect.
-OpenPencil cannot send this today — see
-[#454](https://github.com/open-pencil/open-pencil/issues/454).
+Onnich cannot send this today.
 
 ### Known issue: reasoning models and the connection test
 

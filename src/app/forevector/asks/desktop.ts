@@ -1,5 +1,5 @@
 /**
- * Forevector: the questions the desktop app holds for the person (`desktop/src/host/permission.rs`):
+ * The questions the desktop app holds for the person (`desktop/src/host/permission.rs`):
  * an ACP agent's tool call or mode switch, and an outside agent's file or work step through the
  * MCP server. The app tells the editor's window when they change (`permission:asked`); this reads
  * them with `permission_pending`, each with the token that answers it, and answers one with

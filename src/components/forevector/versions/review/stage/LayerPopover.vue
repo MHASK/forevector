@@ -2,8 +2,8 @@
 import { tv } from 'tailwind-variants'
 import { computed, ref } from 'vue'
 
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { Rect } from '@onnich/scene-graph/primitives'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { Piece, PieceStatus } from '@/app/forevector/versions/engine/types'
 import { changeLines } from '@/app/forevector/versions/review/changes'
@@ -15,7 +15,7 @@ import stageTheme from '@/theme/forevector/versions/review/stage'
 import ThreadComposer from '../threads/ThreadComposer.vue'
 
 /**
- * Forevector: a changed layer's popover (plans: `diff.md`, Simplified for design): its name and
+ * A changed layer's popover (plans: `diff.md`, Simplified for design): its name and
  * what happened to it, its plain lines ("Fill  Neutral/900 → Sand/500"), and Comment, which pins a
  * comment to it on the screen.
  */

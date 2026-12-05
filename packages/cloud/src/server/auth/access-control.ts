@@ -48,7 +48,7 @@ export const documentRoles = {
     document: ['read', 'comment', 'edit', 'moderate', 'share', 'delete', 'purge']
   }),
   editor: accessControl.newRole({ document: ['read', 'comment', 'edit', 'moderate', 'share'] }),
-  // Forevector: a grant to comment reads and comments; one to view only reads.
+  // A grant to comment reads and comments; one to view only reads.
   commenter: accessControl.newRole({ document: ['read', 'comment'] }),
   viewer: accessControl.newRole({ document: ['read'] })
 }

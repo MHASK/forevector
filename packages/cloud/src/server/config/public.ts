@@ -67,8 +67,10 @@ export function cloudDiscoveryFromConfig(config: CloudServerConfig): CloudDiscov
       embedding: config.embeddingEnabled,
       apps: config.oauthEnabled,
       agents: config.agentPairing,
-      // Forevector: whether team files are stored here or only on members' devices.
-      teamFileStorage: config.teamFileStorage
+      // Whether team files are stored here or only on members' devices.
+      teamFileStorage: config.teamFileStorage,
+      // The latest room protocol this server moves team files' rooms to.
+      roomProtocol: config.roomProtocolV2 ? 2 : 1
     },
     listing: config.listingMinimumEditorVersion
       ? { minimumEditorVersion: config.listingMinimumEditorVersion }

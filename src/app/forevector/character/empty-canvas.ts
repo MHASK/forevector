@@ -17,7 +17,7 @@ import {
 import { line, plot, scratchRaster } from './raster'
 
 /**
- * Forevector: the empty canvas's one gesture. On a dotted canvas the frame tool's crosshair glides
+ * The empty canvas's one gesture. On a dotted canvas the frame tool's crosshair glides
  * in, presses, drags a frame out (dashed, its size live in the accent), lets go; the frame stays
  * selected a moment with its name over it, settles, then fades, and the gesture starts again.
  */

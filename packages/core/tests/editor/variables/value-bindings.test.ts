@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { setInstanceOverride } from '@open-pencil/scene-graph/instances/overrides'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor } from '@onnich/core'
+import { SceneGraph } from '@onnich/scene-graph'
+import { setInstanceOverride } from '@onnich/scene-graph/instances/overrides'
+import { expectDefined } from '@onnich/test-support/assert'
 
 function boundText() {
   const graph = new SceneGraph()

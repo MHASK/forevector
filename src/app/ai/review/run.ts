@@ -1,7 +1,7 @@
 import dedent from 'dedent'
 import * as v from 'valibot'
 
-import { ALL_TOOLS } from '@open-pencil/core/tools'
+import { ALL_TOOLS } from '@onnich/core/tools'
 
 import {
   answersQuestions,
@@ -112,7 +112,7 @@ export function reviewTarget(
 
 function toolNamed(name: string) {
   const def = ALL_TOOLS.find((tool) => tool.name === name)
-  if (!def) throw new Error(`Tomadora has no ${name} tool`)
+  if (!def) throw new Error(`Onnich has no ${name} tool`)
   return def
 }
 

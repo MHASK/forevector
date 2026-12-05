@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor, type Editor } from '@open-pencil/core'
-import { getAxisAlignedWorldBounds } from '@open-pencil/scene-graph/coordinate'
+import { createEditor, type Editor } from '@onnich/core'
+import { getAxisAlignedWorldBounds } from '@onnich/scene-graph/coordinate'
 
 /** What copying a 20×20 rectangle puts on the clipboard, as in-app paste reads it. */
 async function copiedRectangle() {

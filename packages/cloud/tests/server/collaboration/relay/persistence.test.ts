@@ -12,7 +12,7 @@ import {
 import { createCollaborationRelay, type CollaborationRelay } from '#cloud/server'
 import * as Y from 'yjs'
 
-import { COLLAB_ACTIONS, RELAY_SERVER_PEER } from '@open-pencil/collab'
+import { COLLAB_ACTIONS, RELAY_SERVER_PEER } from '@onnich/collab'
 
 const documentId = crypto.randomUUID()
 const room = { documentId, roomEpoch: 0 }

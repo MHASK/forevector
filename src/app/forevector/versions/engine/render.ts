@@ -1,5 +1,5 @@
 /**
- * Forevector: a frame drawn before and after, and the regions that changed (diff.md § Pixels).
+ * A frame drawn before and after, and the regions that changed (diff.md § Pixels).
  *
  * Each side is drawn offscreen with CanvasKit the way export draws layers (`renderNodesToPixels`),
  * then both are laid over each other in the frame's own coordinates and compared cell by cell.
@@ -12,17 +12,17 @@
  * uses, cleared before each job; `canvasKitFrameRasterizer` uses the canvas's renderer and forgets
  * the drawn layers before and after, so neither the diff nor the canvas sees the other's.
  */
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import type { SkiaRenderer } from '@open-pencil/core/canvas'
+import type { CanvasKit } from '@onnich/canvaskit'
+import type { SkiaRenderer } from '@onnich/core/canvas'
 import {
   exportBounds,
   renderNodesToPixels,
   withHeadlessExport,
   type RasterPixels
-} from '@open-pencil/core/io/formats/raster'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
-import { sleep } from '@open-pencil/std/timing'
+} from '@onnich/core/io/formats/raster'
+import type { SceneGraph } from '@onnich/scene-graph'
+import type { Rect, Vector } from '@onnich/scene-graph/primitives'
+import { sleep } from '@onnich/std/timing'
 
 import { frameStateKey } from './hash'
 import { diffPixels, mergeRects, placePixels, rectsIntersect, unionRect } from './pixels'

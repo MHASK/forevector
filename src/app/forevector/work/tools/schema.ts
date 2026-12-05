@@ -1,11 +1,11 @@
 /**
- * Forevector: what each work tool takes, as the chat, the automation bridge and MCP check it
+ * What each work tool takes, as the chat, the automation bridge and MCP check it
  * (`catalog.ts`). Descriptions stay short: every client loads them with each request
  * (`packages/docs/development/ai-chat.md`).
  */
 import * as v from 'valibot'
 
-import { DOCUMENT_KINDS } from '@open-pencil/scene-graph'
+import { DOCUMENT_KINDS } from '@onnich/scene-graph'
 
 import { stageSchema, taskPrioritySchema, taskStatusSchema } from '../schema'
 
@@ -111,7 +111,7 @@ export const startAgentTaskSchema = v.strictObject({
   note: v.optional(v.pipe(v.string(), v.description('What the agent should start from')))
 })
 
-// Forevector versions: an agent outside the app works on a task in a mode, then hands it back.
+// Versions: an agent outside the app works on a task in a mode, then hands it back.
 const agentModeInputSchema = v.pipe(
   v.picklist(['live', 'suggest', 'copy']),
   v.description(

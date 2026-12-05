@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@onnich/scene-graph'
 import {
   behaviourOwner,
   emptyBehaviour,
@@ -9,7 +9,7 @@ import {
   missingBindings,
   readBehaviour,
   withBehaviour
-} from '@open-pencil/scene-graph/behaviours'
+} from '@onnich/scene-graph/behaviours'
 
 /** A Switch set with a State variant property and a Thumb slot. */
 function switchSet() {

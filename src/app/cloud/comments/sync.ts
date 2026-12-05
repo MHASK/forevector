@@ -1,6 +1,6 @@
 import { watch } from 'vue'
 
-import { CloudAPIError, type CloudCommentRequests } from '@open-pencil/cloud/client'
+import { CloudAPIError, type CloudCommentRequests } from '@onnich/cloud/client'
 import {
   CLOUD_API_MAX_BODY_BYTES,
   MAX_COMMENT_AGENT_LENGTH,
@@ -9,8 +9,8 @@ import {
   type CloudCommentThread,
   type CommentThreads,
   type ImportCommentThreadsInput
-} from '@open-pencil/cloud/contract'
-import { readComments, writeComments } from '@open-pencil/scene-graph/comments'
+} from '@onnich/cloud/contract'
+import { readComments, writeComments } from '@onnich/scene-graph/comments'
 
 import { setCommentsKeptElsewhere } from '@/app/comments/document'
 import { mentionedAccounts, type MentionPerson } from '@/app/comments/mentions/links'

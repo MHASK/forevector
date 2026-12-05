@@ -22,7 +22,7 @@ test.use({
           origin: new URL(baseURL).origin,
           localStorage: [
             {
-              name: 'open-pencil:preferences:v1',
+              name: 'onnich:preferences:v1',
               value: JSON.stringify({ version: 1, onboarding: { aiSetup: 'done' } })
             },
             cloudHomeStorage()
@@ -50,7 +50,7 @@ async function openCloudChat(
   await chat.open()
   await new CanvasHelper(page).waitForInit()
   await chat.chatTab.click()
-  // Forevector: signed in to a server whose plan includes AI, the chat starts on its default
+  // Signed in to a server whose plan includes AI, the chat starts on its default
   // model, paid for by that workspace, with nothing to set up.
   await expect(chat.profileTrigger).toContainText(CLOUD_AI_MODEL)
   await chat.input.waitFor()

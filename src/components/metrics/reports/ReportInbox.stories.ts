@@ -7,7 +7,7 @@ import type {
   ReportDetail,
   ReportInboxFilter,
   ReportStatus
-} from '@open-pencil/feedback/contract'
+} from '@onnich/feedback/contract'
 
 import ReportInbox from './ReportInbox.vue'
 
@@ -48,7 +48,7 @@ const REPORTS: InboxReport[] = [
     files: [
       {
         name: 'document.fig',
-        url: 'https://feedback.openpencil.dev/admin/reports/0b7f3c1e-5d2a-4f61-9c3b-8e2a1d4f6a01/files/document.fig',
+        url: 'https://feedback.example.com/admin/reports/0b7f3c1e-5d2a-4f61-9c3b-8e2a1d4f6a01/files/document.fig',
         expired: false
       }
     ],
@@ -83,7 +83,7 @@ const REPORTS: InboxReport[] = [
     eventURL: 'https://eu.posthog.com/project/1/events/c/2026-11-09T11:20:00.000Z',
     status: 'replied',
     triageNote: 'Reproduced; asked for the file.',
-    handledBy: 'dan@openpencil.dev',
+    handledBy: 'someone@example.com',
     handledAt: '2026-11-09T15:00:00.000Z'
   }
 ]
@@ -179,7 +179,7 @@ const DETAILS: Partial<Record<string, Omit<ReportDetail, keyof InboxReport>>> = 
           },
           {
             function: 'r',
-            file: 'https://app.openpencil.dev/assets/vendor-kiwi.js',
+            file: 'https://app.example.com/assets/vendor-kiwi.js',
             line: 1,
             column: 48812,
             inApp: false,
@@ -187,7 +187,7 @@ const DETAILS: Partial<Record<string, Omit<ReportDetail, keyof InboxReport>>> = 
           },
           {
             function: 'r',
-            file: 'https://app.openpencil.dev/assets/vendor-kiwi.js',
+            file: 'https://app.example.com/assets/vendor-kiwi.js',
             line: 1,
             column: 51003,
             inApp: false,

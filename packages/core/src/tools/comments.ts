@@ -1,8 +1,8 @@
 import { fromUint8Array } from 'js-base64'
 import * as v from 'valibot'
 
-import { DEFAULT_COMMENT_AUTHOR, OpenPencilAPI } from '#core/openpencil-api'
-import { defineTool, toolFailure } from '#core/tools/schema'
+import { DEFAULT_COMMENT_AUTHOR, OnnichAPI } from '#core/onnich-api'
+import { defineTool, noTargets, toolFailure } from '#core/tools/schema'
 
 const authorSchema = v.optional(
   v.pipe(
@@ -31,7 +31,7 @@ export const getComments = defineTool({
   }),
   execute: (figma, { includeResolved, page, author }) => {
     try {
-      const comments = new OpenPencilAPI(figma).getComments({
+      const comments = new OnnichAPI(figma).getComments({
         resolved: includeResolved ? undefined : false,
         page,
         author
@@ -64,9 +64,11 @@ export const addComment = defineTool({
     ),
     author: authorSchema
   }),
+  // A comment pinned on a layer leaves the layer as it is.
+  targets: noTargets,
   execute: (figma, { text, ...options }) => {
     try {
-      return new OpenPencilAPI(figma).addComment(text, options).toJSON()
+      return new OnnichAPI(figma).addComment(text, options).toJSON()
     } catch (error) {
       return toolFailure(error)
     }
@@ -84,9 +86,10 @@ export const replyToComment = defineTool({
     text: v.pipe(v.string(), v.minLength(1), v.description('The reply, in Markdown')),
     author: authorSchema
   }),
+  targets: noTargets,
   execute: (figma, { id, text, author }) => {
     try {
-      const comment = new OpenPencilAPI(figma).getComment(id)
+      const comment = new OnnichAPI(figma).getComment(id)
       if (!comment) return { error: `No comment ${id}` }
       return comment.reply(text, { author }).toJSON()
     } catch (error) {
@@ -107,9 +110,10 @@ export const resolveComment = defineTool({
       v.pipe(v.boolean(), v.description('false reopens the thread; true by default'))
     )
   }),
+  targets: noTargets,
   execute: (figma, { id, resolved = true }) => {
     try {
-      const comment = new OpenPencilAPI(figma).getComment(id)
+      const comment = new OnnichAPI(figma).getComment(id)
       if (!comment) return { error: `No comment ${id}` }
       return (resolved ? comment.resolve() : comment.reopen()).toJSON()
     } catch (error) {
@@ -118,7 +122,7 @@ export const resolveComment = defineTool({
   }
 })
 
-/** Forevector: the picture a comment or reply carries, as an image the agent sees. */
+/** The picture a comment or reply carries, as an image the agent sees. */
 export const getCommentImage = defineTool({
   name: 'get_comment_image',
   description:
@@ -132,7 +136,7 @@ export const getCommentImage = defineTool({
   }),
   execute: (figma, { id, image }) => {
     try {
-      const comment = new OpenPencilAPI(figma).getComment(id)
+      const comment = new OnnichAPI(figma).getComment(id)
       if (!comment) return { error: `No comment ${id}` }
       const found = comment.imageData(image)
       if (!found) {

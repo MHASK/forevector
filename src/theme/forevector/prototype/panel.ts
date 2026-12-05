@@ -1,7 +1,7 @@
-import { focusStyles, panelFieldBase } from '@open-pencil/theme'
+import { focusStyles, panelFieldBase } from '@onnich/theme'
 
 /**
- * Forevector: the Prototype tab, in Aura's panel controls and Figma UI3's structure. An
+ * The Prototype tab, in Aura's panel controls and Figma UI3's structure. An
  * interaction is a 24px field-like row, as a fill's: the trigger in the text colour, then where it
  * goes in the muted one; it opens its details beside the panel, a 240px popover of label-over-
  * field groups 8 apart (`theme/panel/field/group`). Text fields are Aura's 24px panel input.

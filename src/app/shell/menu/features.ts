@@ -1,7 +1,7 @@
 import { invoke } from '@tauri-apps/api/core'
 import { computed, watch } from 'vue'
 
-import { resolveEditorProfile } from '@open-pencil/core'
+import { resolveEditorProfile } from '@onnich/core'
 
 import { isCloudBinding } from '@/app/cloud/integration'
 import { DONATION_URL } from '@/app/donation'
@@ -22,7 +22,7 @@ const available: Record<AppMenuFeature, () => boolean> = {
   // Cloud and storage documents always save; auto-save is a choice only for a file on disk.
   'local-file': () => store.hasWritableSource() && !store.getStorageBinding(),
   // Version history lives on the Cloud server that keeps the document.
-  // Forevector: or a git folder, whose versions are commits (forevector/git/version.ts).
+  // Or a git folder, whose versions are commits (forevector/git/version.ts).
   'cloud-document': () =>
     isCloudBinding(store.getStorageBinding()) || isGitBinding(store.getStorageBinding()),
   donation: () => DONATION_URL !== null,
@@ -32,11 +32,11 @@ const available: Record<AppMenuFeature, () => boolean> = {
   minimap: () => showsDocument() && resolveEditorProfile(store.state).minimap,
   // A board has no rulers, as FigJam has none.
   rulers: () => showsDocument() && resolveEditorProfile(store.state).rulers,
-  // Forevector: upstream's guides are on openpencil.dev, so a build without its own has none.
+  // Guides only when the build names a site for them (`DOCS_URL`).
   docs: () => DOCS_URL !== undefined,
-  // Forevector: upstream's community is its own, so a build without one of its own has none.
+  // A community link only when the build names one (`COMMUNITY_URL`).
   community: () => COMMUNITY_URL !== undefined,
-  // Forevector: only the desktop app writes and commits a git folder (forevector/git).
+  // Only the desktop app writes and commits a git folder (forevector/git).
   'git-folder': () => isTauri() && showsDocument(),
   desktop: () => isTauri()
 }

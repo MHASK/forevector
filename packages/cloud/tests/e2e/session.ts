@@ -5,8 +5,8 @@ import type {
   CloudSessionResolver
 } from '#cloud/server'
 
-// Forevector: Tomadora's names.
-const TEST_SESSION_COOKIE = 'tomadora-cloud-e2e-session'
+// Onnich's names.
+const TEST_SESSION_COOKIE = 'onnich-cloud-e2e-session'
 
 export const cloudE2EActors = {
   owner: {

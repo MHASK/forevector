@@ -17,8 +17,8 @@ export function autoLayoutValuesDriver(page: () => Page) {
       await showView(page(), { zoom: VIEW.zoom, panX: VIEW.pan, panY: VIEW.pan })
       const row = await scenes.build('createAutoLayoutValueScene', variant)
       await page().evaluate((id) => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        const store = window.onnich?.getStore?.()
+        if (!store) throw new Error('Onnich store not initialized')
         store.runLayoutForNode(id)
         store.select([id])
       }, row)

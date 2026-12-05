@@ -6,14 +6,14 @@ import {
   transitionDeclarations,
   type ControlModel,
   type TransitionCSS
-} from '@open-pencil/dom-css/export'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+} from '@onnich/dom-css/export'
+import type { SceneGraph } from '@onnich/scene-graph'
 import {
   findLayerByPath,
   resolveTransition,
   type ResolvedTransition
-} from '@open-pencil/scene-graph/behaviours'
-import { easingSpring, springBounce } from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/behaviours'
+import { easingSpring, springBounce } from '@onnich/scene-graph/variables'
 
 /**
  * Whether islands play their controls' transitions: not while the system asks for reduced

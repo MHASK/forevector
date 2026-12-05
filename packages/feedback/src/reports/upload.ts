@@ -5,7 +5,8 @@ import * as v from 'valibot'
 /** Long enough for a slow connection to upload the largest file, short enough to be useless later. */
 export const UPLOAD_TOKEN_TTL_SECONDS = 60 * 60
 
-const ISSUER = 'feedback.openpencil.dev'
+// The service's own host (`FEEDBACK_ORIGIN`).
+const ISSUER = 'feedback.onnich.com'
 const AUDIENCE = 'report-upload'
 
 const claimsSchema = v.object({

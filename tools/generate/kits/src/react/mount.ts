@@ -2,7 +2,7 @@ import { Window } from 'happy-dom'
 import type { ReactElement } from 'react'
 import * as v from 'valibot'
 
-import { rasterImageSize } from '@open-pencil/html-engine'
+import { rasterImageSize } from '@onnich/html-engine'
 
 import { REVEALED, VARIANT_FROM, variantName, type KitVariantValue } from '../kit'
 import type { InstanceAttributes } from './instance'

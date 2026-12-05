@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { tv } from 'tailwind-variants'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useColorPickerPanelContext } from '@/components/color-picker-panel/context'
 import { scrubChannel, usePickerModelRows } from '@/components/color-picker-panel/model-rows'
@@ -21,7 +21,7 @@ function copy(css: string) {
 </script>
 
 <template>
-  <!-- Forevector: a row per colour model, three joined fields, the copy button, the letters. -->
+  <!-- A row per colour model, three joined fields, the copy button, the letters. -->
   <div v-for="row in rows" :key="row.key" :class="styles.row()" :data-model="row.key">
     <div :class="styles.rowFields()">
       <div dir="ltr" role="group" :aria-label="row.name" :class="styles.group()">

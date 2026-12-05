@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { cloudConnection } from '@/app/cloud/sessions/connection'
 import { workspaceBrowser } from '@/app/cloud/teams/browser'
@@ -34,7 +34,7 @@ import CloudRoleMembersDialog from './CloudRoleMembersDialog.vue'
 import CloudTeamNameDialog from './CloudTeamNameDialog.vue'
 
 /**
- * Forevector: the dialogs that manage a workspace's teams and projects, for whichever place in
+ * The dialogs that manage a workspace's teams and projects, for whichever place in
  * Home's sidebar opened them. Groups and the workspace's settings are pages of the workspace
  * window (`components/forevector/workspace/WorkspaceWindow.vue`).
  */

@@ -23,7 +23,7 @@ export function savedGlyphLayerDriver(page: () => Page) {
       await showView(page(), { zoom: 1, panX: 0, panY: 0 })
       const texts = await scenes.build('createSavedGlyphLayerScene')
       await page().evaluate(async (ids) => {
-        await window.openPencil?.getStore?.().loadFontsForNodes(ids)
+        await window.onnich?.getStore?.().loadFontsForNodes(ids)
       }, texts)
       await waitForSettledScene(page())
     },

@@ -12,8 +12,8 @@ import {
   type VariableScope,
   type VariableType,
   type VariableValue
-} from '@open-pencil/scene-graph'
-import { updateTokenExpression } from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph'
+import { updateTokenExpression } from '@onnich/scene-graph/variables'
 
 import { reconcileVariableLayouts } from '#core/layout/variables'
 
@@ -39,8 +39,8 @@ function figmaScope(scope: VariableScope): FigmaVariableScope[] {
 function documentScope(scope: FigmaVariableScope): VariableScope {
   if (scope === 'STROKE_COLOR') return 'STROKE'
   if (!(VARIABLE_SCOPES as readonly string[]).includes(scope)) {
-    // Forevector: errors scripts see name the rebranded app.
-    throw new Error(`in set_scopes: Tomadora does not support the ${scope as string} scope`)
+    // Errors scripts see name the rebranded app.
+    throw new Error(`in set_scopes: Onnich does not support the ${scope as string} scope`)
   }
   return scope
 }

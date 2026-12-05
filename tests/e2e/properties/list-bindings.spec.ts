@@ -6,7 +6,7 @@ test('a fill’s colour binding stays with it when a fill above it is removed', 
   await page.goto('/?test')
   await new CanvasHelper(page).waitForInit()
   const { id, red, blue } = await page.evaluate(() => {
-    const editor = window.openPencil?.getStore?.()
+    const editor = window.onnich?.getStore?.()
     if (!editor) throw new Error('Editor unavailable')
     const collection = editor.graph.createCollection('Theme')
     const solid = (r: number, g: number, b: number) => ({
@@ -25,9 +25,9 @@ test('a fill’s colour binding stays with it when a fill above it is removed', 
     return { id, red: red.id, blue: blue.id }
   })
   const bindings = () =>
-    page.evaluate((id) => window.openPencil?.getStore?.().graph.getNode(id)?.boundVariables, id)
+    page.evaluate((id) => window.onnich?.getStore?.().graph.getNode(id)?.boundVariables, id)
   const fillCount = () =>
-    page.evaluate((id) => window.openPencil?.getStore?.().graph.getNode(id)?.fills.length, id)
+    page.evaluate((id) => window.onnich?.getStore?.().graph.getNode(id)?.fills.length, id)
 
   const fill = page.getByRole('region', { name: 'Fill', exact: true })
   await fill.getByRole('button', { name: 'Remove fill' }).nth(1).click()

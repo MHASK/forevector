@@ -1,5 +1,5 @@
-import type { Surface } from '@open-pencil/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { Surface } from '@onnich/canvaskit'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import { paintPageBackground } from '#core/canvas/page/background'
 import {
@@ -22,8 +22,15 @@ import {
 import type { TileJob } from './scheduler'
 import { makeTileSurface, type TileSurfacePool } from './surface-pool'
 
-/** Chunks a part draws at the least, so a tile always moves on. */
+/** Chunks a part draws at the least, so a tile always moves on, while they are cheap. */
 const LEAST_CHUNKS_PER_PART = 32
+/**
+ * The least time a part may take, however little of the frame is left. Chunks whose pictures are
+ * not yet recorded can take a millisecond or more each: 32 of them took frames of 50 ms as a
+ * large page was still filling in its background tiles, such as the first press after it opened.
+ * Past its time, a part stops after any chunk, the first always drawn.
+ */
+const LEAST_PART_MS = 4
 /** Of a part's time, what drawing takes before its submission is first measured. */
 const FIRST_DRAW_SHARE = 0.45
 const LEAST_DRAW_SHARE = 0.2
@@ -57,7 +64,7 @@ function identityOf(job: TileJob, renderer: SkiaRenderer): string {
 }
 
 /**
- * Forevector: background tiles drawn over frames, a frame's budget at a time. The page copy a
+ * Background tiles drawn over frames, a frame's budget at a time. The page copy a
  * zoom out stands on draws every chunk of the page into one tile, sixteen thousand on a large
  * page, whose drawing and submission took one frame of 150 ms or more as the page opened. Here
  * each frame draws some of its chunks, in order, onto a surface kept for the tile, recording
@@ -189,6 +196,7 @@ export class TileParts {
     const leaveTextDetail = enterTileTextDetail(renderer, key.level)
     const drawStartedAt = this.now()
     const drawUntil = startedAt + Math.max(0, remainingMs) * tile.drawShare
+    const partEndsAt = startedAt + Math.max(LEAST_PART_MS, remainingMs)
     const first = tile.next
     canvas.save()
     try {
@@ -200,7 +208,12 @@ export class TileParts {
         false
       )
       for (const chunk of chunks.slice(first)) {
-        if (tile.next - first >= LEAST_CHUNKS_PER_PART && this.now() >= drawUntil) break
+        const drawnHere = tile.next - first
+        if (drawnHere >= LEAST_CHUNKS_PER_PART && this.now() >= drawUntil) break
+        if (drawnHere > 0 && this.now() >= partEndsAt) break
+        // A chunk drawn for the first time readies its layers over parts.
+        if (!this.pictureCache.prepare(renderer, graph, chunk, () => this.now() >= partEndsAt))
+          break
         tile.next++
         if (isBoundedAtomicBlurChunk(graph, chunk)) {
           const previous = renderer.boundEffectLayersToViewport

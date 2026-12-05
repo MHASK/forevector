@@ -1,14 +1,14 @@
 import { createSharedComposable, useNow } from '@vueuse/core'
 import { computed, shallowRef, watch, type ShallowRef } from 'vue'
 
-import { SECOND_MS } from '@open-pencil/std/timing'
+import { SECOND_MS } from '@onnich/std/timing'
 
 import { activeRoom } from '@/app/collab/rooms'
 import type { RoomSession } from '@/app/collab/session'
 import type { RemotePeer } from '@/app/collab/types'
 
 /**
- * Forevector: who came and went in the active tab's room, for the pictures of people meeting and
+ * Who came and went in the active tab's room, for the pictures of people meeting and
  * of a peer who went quiet. Times are seconds on one clock that starts at `ROOM_CLOCK_EPOCH`, a
  * `performance.now()` time, so the pictures (`AsciiArt`'s `epoch`) draw each arrival as it happens.
  */

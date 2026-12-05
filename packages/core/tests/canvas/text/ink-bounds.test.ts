@@ -1,11 +1,11 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 
-import type { CanvasKit, TypefaceFontProvider } from '@open-pencil/canvaskit'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
-import { percentLength, pixelLength, textVerticalOffset } from '@open-pencil/scene-graph/text'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { CanvasKit, TypefaceFontProvider } from '@onnich/canvaskit'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import type { VisualBounds } from '@onnich/scene-graph/geometry'
+import { percentLength, pixelLength, textVerticalOffset } from '@onnich/scene-graph/text'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { textInkBounds } from '#core/canvas/text/ink-bounds'
 import { buildParagraph } from '#core/canvas/text/layout/build'
@@ -68,7 +68,7 @@ function rect(bounds: VisualBounds | null | undefined): number[] {
 }
 
 /**
- * Figma desktop 126 draws Inter 3.19, OpenPencil the Inter 4 it bundles: outlines that sit
+ * Figma desktop 126 draws Inter 3.19, Onnich the Inter 4 it bundles: outlines that sit
  * within a fraction of a pixel vertically and differ by up to a pixel in width.
  */
 function expectFigmaRect(ours: number[], figma: number[]): void {

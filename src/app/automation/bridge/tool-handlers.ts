@@ -1,6 +1,11 @@
-import type { FigmaAPI } from '@open-pencil/core/figma-api'
-import { ALL_TOOLS, registerComponentCatalog, isToolExposed } from '@open-pencil/core/tools'
-import type { JSONObject } from '@open-pencil/std/json'
+import type { FigmaAPI } from '@onnich/core/figma-api'
+import {
+  ALL_TOOLS,
+  registerComponentCatalog,
+  isToolExposed,
+  toolChangesDocument
+} from '@onnich/core/tools'
+import type { JSONObject } from '@onnich/std/json'
 
 import { agentReplyRun } from '@/app/ai/reply/run'
 import { runEditorTool, type ReplyCall } from '@/app/ai/tools/runner'
@@ -47,12 +52,14 @@ export function createAutomationToolHandler(makeFigma: FigmaFactory) {
     const read = readAgentSession((args as { agent?: unknown }).agent)
     const session = read && withSubagent(read)
     const reply = session ? agentStarted(target.store, session, target.pageId) : 0
-    // Forevector: the session's agent pages, selects, and scrolls in a view of its own.
+    // The session's agent pages, selects, and scrolls in a view of its own.
     const view = session ? (agentViewOf(target.store, session) ?? undefined) : undefined
-    // Forevector: frames other agents hold stay theirs, its edits carry its name, and what it
+    // Frames other agents hold stay theirs, its edits carry its name, and what it
     // edits it holds (`forevector/teammates/agent-calls.ts`).
     const handle = session ? agentHandleOf(target.store, session) : null
-    const call = openAgentCall(target.store, handle, toolName, toolArgs)
+    const call = openAgentCall(target.store, handle, toolName, toolArgs, () =>
+      makeFigma(target.store, target.pageId, signal, view)
+    )
     let response: { result: unknown; edited: boolean }
     try {
       response = call.asComment
@@ -86,7 +93,7 @@ export function createAutomationToolHandler(makeFigma: FigmaFactory) {
   }
 
   /**
-   * Forevector: a comment by the agent of someone who may only comment, written into the
+   * A comment by the agent of someone who may only comment, written into the
    * document's comments as the Comment tool writes that person's, past the edit history a
    * read-only tab refuses (`forevector/teammates/agent-calls.ts`).
    */
@@ -127,14 +134,15 @@ export function createAutomationToolHandler(makeFigma: FigmaFactory) {
       reply: replyOf(target, session),
       signal,
       view,
-      // Forevector: its undo step carries its name, "Claude Code: render".
+      // Its undo step carries its name, "Claude Code: render".
       source
     })
     if (def.mutates) {
       store.requestRender()
       store.flashNodes(extractNodeIds(result))
     }
-    return { result, edited: def.mutates }
+    // Moving its own view, as zoom_to_fit does, is no edit.
+    return { result, edited: toolChangesDocument(def) }
   }
 }
 

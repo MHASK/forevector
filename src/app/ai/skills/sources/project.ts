@@ -27,7 +27,7 @@ function displayPath(path: string, home: string): string {
 }
 
 /**
- * Reads the `.agents/skills` and `.claude/skills` folders (Forevector: and `.codex/skills` and
+ * Reads the `.agents/skills` and `.claude/skills` folders (And `.codex/skills` and
  * `.cursor/skills`) from a document's folder up to its repository, as Claude Code and pi read a
  * project's skills; nearer folders come first.
  */

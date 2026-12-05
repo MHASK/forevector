@@ -1,12 +1,12 @@
 import { compact, isEqual } from 'es-toolkit'
 import { toRaw } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
-import { ROTATION_SNAP_DEGREES } from '@open-pencil/core/constants'
-import { createSceneGeometry } from '@open-pencil/core/geometry'
-import { computeAllLayouts } from '@open-pencil/core/layout'
-import { placeRotatedAbout, selectionPlacement } from '@open-pencil/scene-graph/coordinate'
-import { layerRotates } from '@open-pencil/scene-graph/generated'
+import type { Editor } from '@onnich/core'
+import { ROTATION_SNAP_DEGREES } from '@onnich/core/constants'
+import { createSceneGeometry } from '@onnich/core/geometry'
+import { computeAllLayouts } from '@onnich/core/layout'
+import { placeRotatedAbout, selectionPlacement } from '@onnich/scene-graph/coordinate'
+import { layerRotates } from '@onnich/scene-graph/generated'
 
 import {
   hitTestBoxRotation,

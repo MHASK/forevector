@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: the Review screen's left column, Changed screens, as Aura's sidebar (aura-shell
+ * The Review screen's left column, Changed screens, as Aura's sidebar (aura-shell
  * `ui/interface.css:860-960`, `.ui-sidebar-group*`, `.ui-sidebar-item*`; letters from
  * `changes-tab.css` `.ui-changes-status`):
  * - `column`: 260 wide, over a line at its end.

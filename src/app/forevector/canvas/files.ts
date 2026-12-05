@@ -77,8 +77,10 @@ export async function connectBridge(base: string): Promise<BridgeLink | null> {
   const info = v.safeParse(infoSchema, await response.json().catch(() => null))
   if (!info.success) return null
   const agents: BridgeLink['agents'] = {}
+  // The bridge lists only the agents it found.
+  const listed: Partial<Record<string, { version: string }>> = info.output.agents
   for (const id of AGENT_IDS) {
-    const found = info.output.agents[id]
+    const found = listed[id]
     if (found) agents[id] = found
   }
   return { token, agents, folder: info.output.folder }

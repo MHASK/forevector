@@ -1,7 +1,7 @@
-import type { LayoutSizing, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { computeAccurateBounds } from '@open-pencil/scene-graph/geometry'
-import { layoutSizing, layoutSizingInParent } from '@open-pencil/scene-graph/layout'
-import type { LayoutNode } from '@open-pencil/taffy'
+import type { LayoutSizing, SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { computeAccurateBounds } from '@onnich/scene-graph/geometry'
+import { layoutSizing, layoutSizingInParent } from '@onnich/scene-graph/layout'
+import type { LayoutNode } from '@onnich/taffy'
 
 type Axis = 'width' | 'height'
 

@@ -2,7 +2,7 @@
 import { CollapsibleContent, CollapsibleRoot, CollapsibleTrigger } from 'reka-ui'
 import { computed, ref } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   displayedToolOutput,
@@ -117,7 +117,7 @@ function json(value: unknown): string {
       </span>
       <icon-lucide-chevron-down v-if="expandable" :class="ui.chevron()" aria-hidden="true" />
     </CollapsibleTrigger>
-    <!-- Forevector: a work step that waits for the person asks here (plan section 6.5). -->
+    <!-- A work step that waits for the person asks here (plan section 6.5). -->
     <ChatToolApprovalCard :tool-call-id="part.toolCallId" />
     <CollapsibleContent :class="collapsibleContentMotion">
       <div :class="ui.body()">

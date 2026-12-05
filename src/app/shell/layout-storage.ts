@@ -1,14 +1,14 @@
 import { clamp } from 'es-toolkit'
 import * as v from 'valibot'
 
-import { IS_BROWSER } from '@open-pencil/core/constants'
+import { IS_BROWSER } from '@onnich/core/constants'
 
 import { remToPx, rootFontSize } from './root-font-size'
 
 const EDITOR_LAYOUT_KEY = 'forevector:editor-layout'
 /**
- * Forevector: the sidebars open at the measured compact panel's widths whatever the window's
- * width, growing only with the interface size (tokens/tomadora-controls.tokens.json): the right
+ * The sidebars open at the measured compact panel's widths whatever the window's
+ * width, growing only with the interface size (tokens/onnich-controls.tokens.json): the right
  * one 281px (280 of content and its 1px edge, 17.5625rem), the left one 251px beside the 57px nav
  * rail, so 308px (19.25rem).
  */
@@ -48,7 +48,7 @@ export function saveEditorLayout(layout: number[]): void {
 }
 
 /**
- * Forevector: Home's sidebar, which a person drags wider (`FileBrowserLayout.vue`), in rem so it
+ * Home's sidebar, which a person drags wider (`FileBrowserLayout.vue`), in rem so it
  * follows the interface size. It opens at the file browser's 240px of content and its 1px edge,
  * which is also its narrowest, as the editor's sidebars keep 240px of content
  * (`EditorWorkspace.vue`); it grows to 400px. The arrow keys move its edge 16px at a time.

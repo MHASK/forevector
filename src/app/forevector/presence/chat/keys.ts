@@ -1,6 +1,6 @@
 import type { HotkeyChord } from '@tanstack/hotkeys'
 
-import type { EditorShortcut } from '@open-pencil/vue/editor/keyboard'
+import type { EditorShortcut } from '@onnich/vue/editor/keyboard'
 
 import { getActiveEditorStore } from '@/app/editor/active-store'
 

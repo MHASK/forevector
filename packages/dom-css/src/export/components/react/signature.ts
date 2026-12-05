@@ -1,6 +1,6 @@
 import { upperFirst } from 'es-toolkit/string'
 
-import { es } from '@open-pencil/emit'
+import { es } from '@onnich/emit'
 
 import type { ComponentModel, GeneratedComponent, GeneratedKind } from '../model'
 import { kindParameters, type Parameter } from './fields'

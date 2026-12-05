@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { isConstraintEligible } from '@open-pencil/scene-graph/constraints'
-import { layoutSizingOptions } from '@open-pencil/scene-graph/layout'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import { isConstraintEligible } from '@onnich/scene-graph/constraints'
+import { layoutSizingOptions } from '@onnich/scene-graph/layout'
 
 import {
   layoutPlace,

@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: Aura's Advanced, its values ported from `settings-advanced.css`:
+ * Aura's Advanced, its values ported from `settings-advanced.css`:
  *
  * - `.ui-settings-advanced`: 8px under what is above it, a rule, 16px under the rule.
  * - `.ui-settings-advanced-trigger`: the full width, a 16px chevron then the label 8px after it,

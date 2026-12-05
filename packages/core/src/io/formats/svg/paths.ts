@@ -1,12 +1,8 @@
 import { compact } from 'es-toolkit/array'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { nodeCornerRadii } from '@open-pencil/scene-graph/corners'
-import {
-  GeometryCommand,
-  polygonVertices,
-  readGeometryBlob
-} from '@open-pencil/scene-graph/geometry'
+import type { SceneNode } from '@onnich/scene-graph'
+import { nodeCornerRadii } from '@onnich/scene-graph/corners'
+import { GeometryCommand, polygonVertices, readGeometryBlob } from '@onnich/scene-graph/geometry'
 import {
   arcOutline,
   outlineSVGPath,
@@ -15,10 +11,10 @@ import {
   traceSmoothRect,
   type ArcSweep,
   type SmoothCornerSink
-} from '@open-pencil/scene-graph/paths'
-import { polygonOutline } from '@open-pencil/scene-graph/polygon'
-import { shapeWithTextGeometry } from '@open-pencil/scene-graph/shape-with-text'
-import { vectorNetworkToSVGPaths } from '@open-pencil/scene-graph/vector-network'
+} from '@onnich/scene-graph/paths'
+import { polygonOutline } from '@onnich/scene-graph/polygon'
+import { shapeWithTextGeometry } from '@onnich/scene-graph/shape-with-text'
+import { vectorNetworkToSVGPaths } from '@onnich/scene-graph/vector-network'
 
 export function round(n: number, decimals = 2): number {
   const factor = 10 ** decimals

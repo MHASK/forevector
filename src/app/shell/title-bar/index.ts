@@ -79,7 +79,7 @@ if (PLATFORM === 'macos' || PLATFORM === 'windows' || PLATFORM === 'linux') {
  * The traffic lights and Windows' caption buttons keep their native size and place whatever the
  * interface scale and reading direction, so their geometry is in pixels and on physical sides.
  * The row is the one `desktop/src/lib.rs` centres the traffic lights in.
- * Forevector: the desktop interface scale zooms the page natively, so these lengths undo it
+ * The desktop interface scale zooms the page natively, so these lengths undo it
  * (`nativeSizePx`) and the room stays the window buttons' size on screen.
  */
 const TRAFFIC_LIGHTS_INSET_PX = 88

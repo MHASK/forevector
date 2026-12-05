@@ -1,5 +1,5 @@
 /**
- * Forevector: what the editor holds open of reviews, per document (user, 2026-12-04: "Reviews"):
+ * What the editor holds open of reviews, per document (user, 2026-12-04: "Reviews"):
  * the request popover and the frames it asks about, the review pin under the pointer, whose frames
  * are outlined while it is, and the review whose See changes is open. Keyed by the document's
  * state, which the shell's active-tab store and a tab's own store share, so the canvas menu, the
@@ -7,7 +7,7 @@
  */
 import { shallowRef, type ShallowRef } from 'vue'
 
-import type { MenuEntry } from '@open-pencil/vue/editor/menu-model'
+import type { MenuEntry } from '@onnich/vue/editor/menu-model'
 
 import type { EditorStore } from '@/app/editor/session'
 

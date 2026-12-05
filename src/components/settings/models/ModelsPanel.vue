@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onUnmounted, useTemplateRef } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   useModelConnectionStates,
@@ -110,7 +110,7 @@ const { connectionState, refresh: refreshAgents } = useModelConnectionStates(sta
 
           <!-- A campaign's note, such as an offer of Cloud's AI to someone without a key. -->
           <slot name="campaign" />
-          <!-- Forevector: each model an open row, as Aura's settings rows. -->
+          <!-- Each model an open row, as Aura's settings rows. -->
           <div class="flex flex-col" data-test-id="settings-model-list">
             <AppActionRow
               v-for="profile in profiles"
@@ -144,10 +144,10 @@ const { connectionState, refresh: refreshAgents } = useModelConnectionStates(sta
               </template>
             </AppActionRow>
           </div>
-          <!-- Forevector: no "Run guided setup"; this page is where AI is set up. -->
+          <!-- No "Run guided setup"; this page is where AI is set up. -->
         </SettingsSection>
 
-        <!-- Forevector: which model does what, and how chat shows its work, in Advanced as Aura's;
+        <!-- Which model does what, and how chat shows its work, in Advanced as Aura's;
              each model's status reads in words, without dots or capability chips. -->
         <SettingsAdvanced>
           <SettingsSection>

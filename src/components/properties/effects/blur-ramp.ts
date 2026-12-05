@@ -1,6 +1,6 @@
 import { onScopeDispose, watchEffect, type Ref } from 'vue'
 
-import type { BlurRampEdit } from '@open-pencil/core'
+import type { BlurRampEdit } from '@onnich/core'
 
 import { useEditorStore } from '@/app/editor/active-store'
 

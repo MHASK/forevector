@@ -15,11 +15,11 @@ indexing = "deny"
 [object_storage]
 endpoint = "https://objects.example.com"
 region = "us-east-1"
-bucket = "openpencil"
+bucket = "onnich"
 `
 
 const secrets = {
-  DATABASE_URL: 'postgresql://user:password@database/openpencil',
+  DATABASE_URL: 'postgresql://user:password@database/onnich',
   BETTER_AUTH_SECRET: 'auth-secret-at-least-32-characters-long',
   S3_ACCESS_KEY_ID: 'access-key',
   S3_SECRET_ACCESS_KEY: 'secret-key'
@@ -27,16 +27,16 @@ const secrets = {
 
 describe('Node Cloud configuration', () => {
   test('ignores flat environment variables that the TOML file owns', async () => {
-    // Forevector: Tomadora's names.
-    const directory = await mkdtemp(join(tmpdir(), 'tomadora-cloud-config-'))
+    // Onnich's names.
+    const directory = await mkdtemp(join(tmpdir(), 'onnich-cloud-config-'))
     const path = join(directory, 'cloud.toml')
     try {
       await writeFile(path, source)
       const config = await loadNodeCloudServerConfig({
         ...secrets,
-        TOMADORA_CLOUD_CONFIG: path,
-        TOMADORA_CLOUD_URL: 'https://ignored.example.com',
-        TOMADORA_CLOUD_INDEXING_POLICY: 'allow'
+        ONNICH_CLOUD_CONFIG: path,
+        ONNICH_CLOUD_URL: 'https://ignored.example.com',
+        ONNICH_CLOUD_INDEXING_POLICY: 'allow'
       })
       expect(config.publicURL).toBe('https://toml.example.com')
       expect(config.indexingPolicy).toBe('deny')
@@ -45,8 +45,8 @@ describe('Node Cloud configuration', () => {
     }
   })
 
-  test('finds the TOML file by its variable from before the rename too', async () => {
-    const directory = await mkdtemp(join(tmpdir(), 'tomadora-cloud-config-'))
+  test('finds the TOML file by its older variable name too', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'onnich-cloud-config-'))
     const path = join(directory, 'cloud.toml')
     try {
       await writeFile(path, source)
@@ -58,6 +58,6 @@ describe('Node Cloud configuration', () => {
   })
 
   test('requires a deployment TOML file', async () => {
-    await expect(loadNodeCloudServerConfig(secrets)).rejects.toThrow('TOMADORA_CLOUD_CONFIG')
+    await expect(loadNodeCloudServerConfig(secrets)).rejects.toThrow('ONNICH_CLOUD_CONFIG')
   })
 })

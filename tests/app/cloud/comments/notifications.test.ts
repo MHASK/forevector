@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { CloudComment, CloudCommentThread } from '@open-pencil/cloud/contract'
+import type { CloudComment, CloudCommentThread } from '@onnich/cloud/contract'
 
 import { commentNotice } from '@/app/cloud/comments/notifications'
 

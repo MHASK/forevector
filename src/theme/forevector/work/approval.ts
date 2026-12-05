@@ -1,5 +1,5 @@
 /**
- * Forevector: the question under an agent's call that waits for the person, in the chat's
+ * The question under an agent's call that waits for the person, in the chat's
  * transcript: a well with the question, what it touches, and Don't allow and Allow, as the
  * desktop's permission window asks (`src/theme/permission.ts`); once answered, one muted line.
  */

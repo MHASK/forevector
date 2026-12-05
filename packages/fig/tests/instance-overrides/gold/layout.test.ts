@@ -2,9 +2,9 @@ import { expect, test } from 'bun:test'
 
 import { interpretInstance } from '#fig/instance-overrides/interpret'
 
-import { parseFigBuffer } from '@open-pencil/fig'
-import { nodeChangeToProps } from '@open-pencil/fig/node-change'
-import { readFixtureArrayBuffer } from '@open-pencil/test-support/paths'
+import { parseFigBuffer } from '@onnich/fig'
+import { nodeChangeToProps } from '@onnich/fig/node-change'
+import { readFixtureArrayBuffer } from '@onnich/test-support/paths'
 
 test('omitted primary sizing is Hug only for auto-layout; explicit Fixed remains Fixed', () => {
   expect(nodeChangeToProps({ type: 'FRAME', stackMode: 'HORIZONTAL' }, []).primaryAxisSizing).toBe(

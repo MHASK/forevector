@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { readBehaviour } from '@open-pencil/scene-graph/behaviours'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { readBehaviour } from '@onnich/scene-graph/behaviours'
 
 import { componentModel, type ComponentModel } from '../components/model'
 import { valueArg } from '../components/react/signature'

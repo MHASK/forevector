@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ToastProvider, ToastViewport } from 'reka-ui'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { portalToast } from '@/app/cloud-portal/toast'
 import AppToast from '@/components/ui/feedback/AppToast.vue'

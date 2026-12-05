@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { CLOUD_PORTAL_PAGE_ROOTS } from '@open-pencil/cloud/contract'
+import { CLOUD_PORTAL_PAGE_ROOTS } from '@onnich/cloud/contract'
 
 import { servedByServer } from '@/service-worker/routes'
 
@@ -14,7 +14,7 @@ describe('editor service worker on a Cloud server', () => {
       expect(servedByServer(path)).toBe(true)
     }
     expect(servedByServer('/api/account/status')).toBe(true)
-    expect(servedByServer('/.well-known/openpencil')).toBe(true)
+    expect(servedByServer('/.well-known/tomadora')).toBe(true)
     expect(servedByServer('/oauth/callback')).toBe(true)
   })
 

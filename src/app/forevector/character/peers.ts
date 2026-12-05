@@ -13,7 +13,7 @@ import {
 import { curve, packet, pointAlong, subpath } from './paths'
 import { plot, polyline, scratchRaster } from './raster'
 
-/** Forevector: devices finding each other, as a picture about 3.2 times as wide as it is tall. */
+/** Devices finding each other, as a picture about 3.2 times as wide as it is tall. */
 export const PEERS_ASPECT = 3.2
 /** At most this many peers are drawn; the words under the drawing count the rest. */
 export const PEERS_DRAWN = 3

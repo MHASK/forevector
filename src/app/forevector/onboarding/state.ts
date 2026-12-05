@@ -4,7 +4,7 @@ import { computed, shallowRef } from 'vue'
 import { appPreferences, updateAISetupState } from '@/app/settings/preferences/store'
 
 /**
- * Forevector: the first-run screens, as Aura's: sign in, choose the team's workspace, choose and
+ * The first-run screens, as Aura's: sign in, choose the team's workspace, choose and
  * connect AI, then open or start a first file. Each screen is skipped where it has nothing to ask.
  */
 export type OnboardingStep = 'sign-in' | 'team' | 'ai' | 'ai-connect' | 'start'

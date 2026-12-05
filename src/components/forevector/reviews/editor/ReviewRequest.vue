@@ -2,9 +2,9 @@
 import { tv } from 'tailwind-variants'
 import { computed, ref, useId, useTemplateRef } from 'vue'
 
-import type { CommentReviewer } from '@open-pencil/scene-graph'
-import { reviewTitleOf } from '@open-pencil/scene-graph/comments'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { CommentReviewer } from '@onnich/scene-graph'
+import { reviewTitleOf } from '@onnich/scene-graph/comments'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { requestReview } from '@/app/forevector/reviews/actions'
@@ -111,7 +111,7 @@ defineExpose({ focus: () => reviewerInput.value?.focus() })
 
 <template>
   <form :class="ui.request()" @submit.prevent="submit">
-    <!-- Forevector: who should review the frames: a title, the people and agents asked, and a
+    <!-- Who should review the frames: a title, the people and agents asked, and a
          note, as the first comment of the review's thread. -->
     <label :class="ui.field()">
       <span :class="ui.fieldIcon()"><icon-lucide-frame aria-hidden="true" /></span>

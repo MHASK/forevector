@@ -2,7 +2,7 @@ import type { DocumentPermission, RoomKey } from '#cloud/contract'
 import { exportJWK, SignJWT } from 'jose'
 
 /*
- * Forevector: room passes. In a peer-to-peer room no server sees the edits, so each peer checks
+ * Room passes. In a peer-to-peer room no server sees the edits, so each peer checks
  * the others' writes itself, against a pass this server signed with the peer's role. The pass is
  * bound to a key the peer made and keeps, which it proves to each peer it meets, so a pass one
  * peer was shown is no use to it. The signing key comes from the server's own secret, so every

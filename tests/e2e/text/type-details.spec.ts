@@ -57,13 +57,13 @@ test.describe('typography details', () => {
     await expect(field).toHaveAttribute('aria-invalid', 'true')
     expect((await text.details()).styleRuns).toEqual([])
 
-    await field.fill('openpencil.dev')
+    await field.fill('example.com')
     await field.press('Enter')
-    const link = { type: 'URL', value: 'https://openpencil.dev' }
+    const link = { type: 'URL', value: 'https://example.com' }
     expect((await text.details()).styleRuns).toEqual([
       { start: 0, length: 16, style: { hyperlink: link } }
     ])
-    await expect(field).toHaveValue('https://openpencil.dev')
+    await expect(field).toHaveValue('https://example.com')
 
     await typography.getByRole('button', { name: 'Remove link' }).click()
     await expect(field).toHaveValue('')
@@ -80,13 +80,13 @@ test.describe('typography details', () => {
     await page.keyboard.press('ControlOrMeta+k')
     await expect(field).toBeFocused()
     await expect(page.getByRole('dialog', { name: 'Command palette' })).toHaveCount(0)
-    await field.fill('openpencil.dev')
+    await field.fill('example.com')
     await field.press('Enter')
     expect((await text.details()).styleRuns).toEqual([
       {
         start: 6,
         length: 5,
-        style: { hyperlink: { type: 'URL', value: 'https://openpencil.dev' } }
+        style: { hyperlink: { type: 'URL', value: 'https://example.com' } }
       }
     ])
   })

@@ -9,8 +9,8 @@ import {
   type VariableCollection,
   type VariableType,
   type VariableValue
-} from '@open-pencil/scene-graph'
-import { tokenExpressionForValue, type BindingScope } from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph'
+import { tokenExpressionForValue, type BindingScope } from '@onnich/scene-graph/variables'
 
 import type { EditorContext } from '#core/editor/types'
 import { reconcileVariableLayouts } from '#core/layout/variables'

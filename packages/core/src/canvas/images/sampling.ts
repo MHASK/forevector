@@ -1,7 +1,7 @@
-import type { Image, Shader } from '@open-pencil/canvaskit'
-import type { Fill, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import Matrix from '@open-pencil/scene-graph/matrix'
+import type { Image, Shader } from '@onnich/canvaskit'
+import type { Fill, SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { getWorldMatrix } from '@onnich/scene-graph/coordinate'
+import Matrix from '@onnich/scene-graph/matrix'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 

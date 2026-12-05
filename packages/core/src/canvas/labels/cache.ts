@@ -1,4 +1,4 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 
 import type { RenderOverlays } from '#core/canvas/renderer/skia'
 import { createSceneGeometry } from '#core/geometry'

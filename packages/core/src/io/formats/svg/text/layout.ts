@@ -1,5 +1,5 @@
-import type { ShapedTextGlyph } from '@open-pencil/fig/node-change'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { ShapedTextGlyph } from '@onnich/fig/node-change'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 
 import { getCanvasKit } from '#core/canvaskit'
 import { withBooleanOutlines } from '#core/io/formats/svg/boolean/combine'

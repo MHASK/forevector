@@ -1,8 +1,8 @@
 import { omit, pick, pickBy } from 'es-toolkit/object'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { copyFills, copyStrokes } from '@open-pencil/scene-graph/copy'
-import { findInstanceAncestor } from '@open-pencil/scene-graph/instances'
+import type { SceneNode } from '@onnich/scene-graph'
+import { copyFills, copyStrokes } from '@onnich/scene-graph/copy'
+import { findInstanceAncestor } from '@onnich/scene-graph/instances'
 import {
   bindingOverrideField,
   deleteInstanceOverride,
@@ -10,14 +10,14 @@ import {
   hasInstanceOverride,
   overriddenBindingField,
   setInstanceOverride
-} from '@open-pencil/scene-graph/instances/overrides'
-import type { InstanceOverrideField } from '@open-pencil/scene-graph/instances/overrides'
+} from '@onnich/scene-graph/instances/overrides'
+import type { InstanceOverrideField } from '@onnich/scene-graph/instances/overrides'
 import {
   variableBindingOwner,
   isNumericVariableBindingField,
   paintBindingTarget
-} from '@open-pencil/scene-graph/variables'
-import { errorMessage } from '@open-pencil/std/errors'
+} from '@onnich/scene-graph/variables'
+import { errorMessage } from '@onnich/std/errors'
 
 import type { EditorContext } from '#core/editor/types'
 import { reconcileVariableLayouts } from '#core/layout/variables'

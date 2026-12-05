@@ -7,9 +7,9 @@ import {
 } from 'reka-ui'
 import { computed } from 'vue'
 
-import { VARIABLE_TYPES, type VariableType } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { variablesAddTestId, vTestId } from '@open-pencil/vue/testing'
+import { VARIABLE_TYPES, type VariableType } from '@onnich/scene-graph'
+import { useMessages } from '@onnich/vue/i18n'
+import { variablesAddTestId, vTestId } from '@onnich/vue/testing'
 
 import AppButton from '@/components/ui/button/AppButton.vue'
 import IconButton from '@/components/ui/button/IconButton.vue'

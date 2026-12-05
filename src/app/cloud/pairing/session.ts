@@ -1,9 +1,9 @@
 import { computed, shallowRef, watch } from 'vue'
 
-import { createCloudRelayJoin, type CloudRelayOptions } from '@open-pencil/cloud/client'
-import { agentPairingId, agentPairingURL, cloudMCPResource } from '@open-pencil/cloud/contract'
-import { COLLAB_ACTIONS } from '@open-pencil/collab'
-import { HOUR_MS } from '@open-pencil/std/timing'
+import { createCloudRelayJoin, type CloudRelayOptions } from '@onnich/cloud/client'
+import { agentPairingId, agentPairingURL, cloudMCPResource } from '@onnich/cloud/contract'
+import { COLLAB_ACTIONS } from '@onnich/collab'
+import { HOUR_MS } from '@onnich/std/timing'
 
 import { serveRoomAgentTools } from '@/app/cloud/rooms/agent-tools'
 import {
@@ -22,7 +22,7 @@ import { newPairingToken, storedPairing, type StoredPairing } from './stored'
 /** How long the transport goes before it presents the token again; the pairing lasts past it. */
 const TICKET_LIFETIME_MS = 12 * HOUR_MS
 /** One window of the browser serves its pairing; another takes over once that one closes. */
-const SERVING_LOCK = 'open-pencil:agent-pairing'
+const SERVING_LOCK = 'onnich:agent-pairing'
 
 export type AgentPairingState =
   | { status: 'off' }

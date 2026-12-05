@@ -1,5 +1,5 @@
 /**
- * Forevector: where a component is used across the files this device has opened ("Used in").
+ * Where a component is used across the files this device has opened ("Used in").
  * Each document a tab shows is read once the browser is idle, and again after each save: for each
  * instance, every key its main component goes by (its id here, the library's own layer id for a
  * library copy, its published key). The counts per file are kept in IndexedDB on this device, so
@@ -8,7 +8,7 @@
 import type { DBSchema } from 'idb'
 import { shallowRef, watch } from 'vue'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 
 import type { EditorStore } from '@/app/editor/session'
 import { taskFileKey } from '@/app/forevector/work/tasks/view/target'

@@ -32,5 +32,6 @@ export default {
   ],
   // In GitHub Actions, also an error annotation for each rejected message.
   formatter: './tools/ci/policy/src/commit/annotations.ts',
-  helpUrl: 'https://github.com/open-pencil/open-pencil/blob/master/CONTRIBUTING.md#commit-messages'
+  // Our repository's guide.
+  helpUrl: 'https://github.com/MHASK/forevector/blob/HEAD/CONTRIBUTING.md#commit-messages'
 } satisfies UserConfig

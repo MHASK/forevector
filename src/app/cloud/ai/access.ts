@@ -7,8 +7,8 @@ import {
   createCloudServicesClient,
   type CloudAPIClient,
   type CloudServicesClient
-} from '@open-pencil/cloud/client'
-import { CLOUD_ACCOUNT_PLAN_PATH, type WorkspaceSummary } from '@open-pencil/cloud/contract'
+} from '@onnich/cloud/client'
+import { CLOUD_ACCOUNT_PLAN_PATH, type WorkspaceSummary } from '@onnich/cloud/contract'
 
 import { FOREVECTOR_BILLING } from '@/constants'
 
@@ -39,7 +39,7 @@ export const cloudAIIdentity = computed(() => {
 /** Where people manage the plan that pays for AI: the Home server's plan page, when it bills. */
 export const cloudBillingURL = computed(() => {
   const home = homeAI.value
-  // Forevector: billing is off unless this build turns it on.
+  // Billing is off unless this build turns it on.
   if (!FOREVECTOR_BILLING) return null
   return home?.discovery.billing ? joinURL(home.server.url, CLOUD_ACCOUNT_PLAN_PATH) : null
 })

@@ -13,7 +13,7 @@ import { type CollaborationRelay } from '#cloud/server'
 import * as awarenessProtocol from 'y-protocols/awareness'
 import * as Y from 'yjs'
 
-import { COLLAB_ACTIONS, encodeSyncReply, RELAY_SERVER_PEER } from '@open-pencil/collab'
+import { COLLAB_ACTIONS, encodeSyncReply, RELAY_SERVER_PEER } from '@onnich/collab'
 
 const documentId = crypto.randomUUID()
 

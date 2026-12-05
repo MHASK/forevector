@@ -1,8 +1,8 @@
-import type { PlayerScene, PlayerSlide } from '@open-pencil/core/present'
-import type { PrototypeDevice, SceneGraph } from '@open-pencil/scene-graph'
-import type { AnimatedLayer } from '@open-pencil/scene-graph/motion'
-import type { Color, Vector } from '@open-pencil/scene-graph/primitives'
-import { transitionFrames, type LayerFrame, type SlideFrame } from '@open-pencil/scene-graph/slides'
+import type { PlayerScene, PlayerSlide } from '@onnich/core/present'
+import type { PrototypeDevice, SceneGraph } from '@onnich/scene-graph'
+import type { AnimatedLayer } from '@onnich/scene-graph/motion'
+import type { Color, Vector } from '@onnich/scene-graph/primitives'
+import { transitionFrames, type LayerFrame, type SlideFrame } from '@onnich/scene-graph/slides'
 
 import { DEFAULT_PROTOTYPE_BACKGROUND, screenSize } from '../device'
 import {
@@ -17,7 +17,7 @@ import { smartFrames } from './smart'
 import { progress, type PlayerMove, type PlayerOverlay, type PlayerState } from './state'
 
 /**
- * Forevector: what the player draws at a moment: the frame on show in the device's screen,
+ * What the player draws at a moment: the frame on show in the device's screen,
  * scrolled, a frame coming in and the one going while they move, the overlays open over it, and
  * variants in their instances' places, as the presentation canvas draws slides.
  */

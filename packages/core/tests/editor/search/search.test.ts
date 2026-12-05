@@ -11,9 +11,9 @@ import {
   searchLayers,
   searchNeedle,
   textReplacementChanges
-} from '@open-pencil/core'
-import type { Fill } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/core'
+import type { Fill } from '@onnich/scene-graph'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 const RED: Color = { r: 1, g: 0, b: 0, a: 1 }
 const BLUE: Color = { r: 0, g: 0, b: 1, a: 1 }

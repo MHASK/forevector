@@ -1,10 +1,10 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 import { join } from 'node:path'
 
-import type { ShapedText, ShapedTextGlyph } from '@open-pencil/fig/node-change'
-import { SceneGraph, type SceneNode, type TextParagraphStyle } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import type { ShapedText, ShapedTextGlyph } from '@onnich/fig/node-change'
+import { SceneGraph, type SceneNode, type TextParagraphStyle } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
+import { FIXTURES } from '@onnich/test-support/paths'
 
 import { buildParagraph } from '#core/canvas/text/layout/build'
 import { getCanvasKit } from '#core/canvaskit'

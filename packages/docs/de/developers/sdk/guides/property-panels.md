@@ -5,7 +5,7 @@ description: Eigenschaften-Panels mit Composables und Komponenten ohne vorgegebe
 
 # Eigenschaften-Panels
 
-`@open-pencil/vue` stellt für Eigenschaften-Panels vor allem Composables bereit.
+`@onnich/vue` stellt für Eigenschaften-Panels vor allem Composables bereit.
 
 Benötigt ein Panel aus der Auswahl berechnete Werte und Aktionen zur Aktualisierung, ist ein Composable die passende Grundlage. Für wiederverwendbare Listen- oder Tabellenstrukturen eignet sich eine Komponente ohne vorgegebenes Erscheinungsbild wie `PropertyListRoot`.
 
@@ -35,14 +35,14 @@ Kann ein Feld an eine Variable oder ein externes Designtoken gebunden werden, so
 - Eine ausdrückliche Aktion zum Entfernen der Bindung gehört besser in die Auswahl als in einen leicht versehentlich auslösbaren Button neben dem Feld.
 - Bindungswechsel, Lösen während der Bearbeitung und Änderungen an mehreren Objekten in einer gemeinsamen Anbieter-Operation zusammenfassen.
 
-Die OpenPencil-App zeigt den Variablennamen im Ruhezustand violett an. Sobald die Bearbeitung beginnt, zeigt `NumberField` den berechneten numerischen Wert. Eine eigene Oberfläche kann denselben Zustand anders darstellen.
+Die Onnich-App zeigt den Variablennamen im Ruhezustand violett an. Sobald die Bearbeitung beginnt, zeigt `NumberField` den berechneten numerischen Wert. Eine eigene Oberfläche kann denselben Zustand anders darstellen.
 
 ## Beispiel: Position und Größe
 
 ```vue
 <script setup lang="ts">
-import { MIXED } from '@open-pencil/vue/controls/node-props'
-import { usePosition } from '@open-pencil/vue/controls/position'
+import { MIXED } from '@onnich/vue/controls/node-props'
+import { usePosition } from '@onnich/vue/controls/position'
 
 const { panelProp, updateProp, commitProp } = usePosition()
 const x = panelProp('x')
@@ -73,9 +73,9 @@ function set(key: 'x' | 'y' | 'width' | 'height', event: Event) {
 
 ```vue
 <script setup lang="ts">
-import { PropertyListRoot } from '@open-pencil/vue/primitives/PropertyList'
-import { useEditorPropertyList } from '@open-pencil/vue/controls/property-list'
-import { useFillControls } from '@open-pencil/vue/controls/fill'
+import { PropertyListRoot } from '@onnich/vue/primitives/PropertyList'
+import { useEditorPropertyList } from '@onnich/vue/controls/property-list'
+import { useFillControls } from '@onnich/vue/controls/fill'
 
 const fillControls = useFillControls()
 const fills = useEditorPropertyList('fills')

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, watch } from 'vue'
 
-import { isFetchingRoom, type PendingRoomStatus } from '@open-pencil/collab'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { isFetchingRoom, type PendingRoomStatus } from '@onnich/collab'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useLiveSharingSource } from '@/app/collab/transport/source'
 import LiveSharingNotice from '@/components/forevector/LiveSharingNotice.vue'
@@ -51,7 +51,7 @@ const messages = useMessages('collaboration')
 const ui = roomScreen()
 
 const fetching = computed(() => isFetchingRoom(status))
-// Forevector: a room that can't reach signaling may have nowhere set up to meet at all.
+// A room that can't reach signaling may have nowhere set up to meet at all.
 const liveSharing = useLiveSharingSource()
 watch(
   () => status,

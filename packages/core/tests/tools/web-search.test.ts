@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test } from 'bun:test'
 
 import { getTool, setupToolTest } from '#core-tests/helpers/tools'
 
-import { setWebSearchProvider, WebSearchRefusedError } from '@open-pencil/core/tools'
+import { setWebSearchProvider, WebSearchRefusedError } from '@onnich/core/tools'
 
 const RESULT = {
   url: 'https://example.com/grids',
@@ -46,11 +46,11 @@ describe('search_web tool', () => {
   test("passes a provider's refusal on, and hides any other failure's details", async () => {
     setWebSearchProvider({
       async search() {
-        throw new WebSearchRefusedError('The workspace is out of OpenPencil credits.')
+        throw new WebSearchRefusedError('The workspace is out of Onnich credits.')
       }
     })
     expect(await search({ query: 'grids' })).toEqual({
-      error: 'The workspace is out of OpenPencil credits.'
+      error: 'The workspace is out of Onnich credits.'
     })
     setWebSearchProvider({
       async search() {

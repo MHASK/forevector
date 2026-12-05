@@ -8,7 +8,7 @@ import type { ComponentUI } from '@/components/ui/types'
 import workAvatarTheme from '@/theme/forevector/work/avatar'
 
 /**
- * Forevector: a person, Aura's avatar (aura-shell `components/ui/avatar.tsx`, `.ui-avatar*`): their
+ * A person, Aura's avatar (aura-shell `components/ui/avatar.tsx`, `.ui-avatar*`): their
  * picture, or their monogram until it loads or where they have none. `stack` and `dense` are its
  * sizes in an assignee stack (`WorkAssigneeStack`).
  */

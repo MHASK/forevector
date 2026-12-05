@@ -6,35 +6,36 @@ import type {
   NodeChange,
   PluginData,
   PluginRelaunchData
-} from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
+} from '@onnich/kiwi/fig/codec'
+import { guidToString } from '@onnich/kiwi/fig/guid'
 import type {
   ColorProfile,
   ExportSetting,
   PluginDataEntry,
   PluginRelaunchDataEntry,
   SceneNode
-} from '@open-pencil/scene-graph'
-import { EXPORT_COLOR_PROFILE_NAMES } from '@open-pencil/scene-graph/color'
-import { compactExportSetting, type ExportFormatId } from '@open-pencil/scene-graph/export-format'
-import { clampExportScale } from '@open-pencil/scene-graph/export-scale'
-import { blurSigma } from '@open-pencil/scene-graph/geometry'
+} from '@onnich/scene-graph'
+import { EXPORT_COLOR_PROFILE_NAMES } from '@onnich/scene-graph/color'
+import { BLACK } from '@onnich/scene-graph/constants'
+import { compactExportSetting, type ExportFormatId } from '@onnich/scene-graph/export-format'
+import { clampExportScale } from '@onnich/scene-graph/export-scale'
+import { blurSigma } from '@onnich/scene-graph/geometry'
 import {
   combinedFilterBlurSigma,
   gradientInterpolationRecords,
   type GradientInterpolationRecord,
   type LayerFiltersRecord
-} from '@open-pencil/scene-graph/paints'
+} from '@onnich/scene-graph/paints'
 import {
   hasPluginData,
-  OPEN_PENCIL_PLUGIN_DATA,
-  OPEN_PENCIL_PLUGIN_ID,
+  ONNICH_PLUGIN_DATA,
+  ONNICH_PLUGIN_ID,
   readPluginData,
   withPluginData,
   type PluginDataField
-} from '@open-pencil/scene-graph/plugin-data'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { effectBindingTarget, paintBindingTarget } from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/plugin-data'
+import type { Rect } from '@onnich/scene-graph/primitives'
+import { effectBindingTarget, paintBindingTarget } from '@onnich/scene-graph/variables'
 
 import { readEffectiveFigmaRawField } from '../source-metadata'
 import {
@@ -55,7 +56,7 @@ const {
   libraryLayer,
   librarySource,
   textPathBox
-} = OPEN_PENCIL_PLUGIN_DATA
+} = ONNICH_PLUGIN_DATA
 
 const NATIVE_EXPORT_FORMATS: Record<string, ExportFormatId> = {
   PNG: 'png',
@@ -64,15 +65,14 @@ const NATIVE_EXPORT_FORMATS: Record<string, ExportFormatId> = {
   PDF: 'pdf'
 }
 
-/** An OpenPencil plugin-data value on a record read from a `.fig` file. */
+/** An Onnich plugin-data value on a record read from a `.fig` file. */
 export function readNodeChangePluginData<T>(
   nc: Pick<NodeChange, 'pluginData'>,
   field: PluginDataField<T>
 ): T | undefined {
   return field.decode(
-    nc.pluginData?.find(
-      (entry) => entry.pluginID === OPEN_PENCIL_PLUGIN_ID && entry.key === field.key
-    )?.value
+    nc.pluginData?.find((entry) => entry.pluginID === ONNICH_PLUGIN_ID && entry.key === field.key)
+      ?.value
   )
 }
 
@@ -90,7 +90,7 @@ export function applyExportSettingsPluginData(
 }
 
 /**
- * textPathBox is OpenPencil-only state (the node-local rect the TEXT_PATH
+ * textPathBox is Onnich-only state (the node-local rect the TEXT_PATH
  * layout path maps onto, after import-time box expansion and resize scaling).
  * The Kiwi schema has no home for it, and reconstructing it from an expanded,
  * resized node is ambiguous — persist it as plugin data so save/reopen keeps
@@ -114,7 +114,7 @@ export function applyTextPathBoxPluginData(
 }
 
 /**
- * Forevector: notes the author's stops and blend space of each fill or stroke gradient that blends
+ * Notes the author's stops and blend space of each fill or stroke gradient that blends
  * in OKLab or OKLCH, whose Kiwi paint is written with sampled stops; a node with none drops the
  * note.
  */
@@ -130,7 +130,7 @@ export function applyGradientInterpolationPluginData(
 }
 
 /**
- * Forevector: notes a layer's CSS-style filters, which Kiwi has no slot for, so the file reopens
+ * Notes a layer's CSS-style filters, which Kiwi has no slot for, so the file reopens
  * with them here. Figma shows none of them but their blur, which goes on the record as one layer
  * blur last among its effects, as wide as the blur filters together; a layer without filters
  * drops the note.
@@ -140,7 +140,8 @@ export function applyLayerFiltersPluginData(
   nc: Pick<NodeChange, 'effects'>
 ): void {
   dropWrittenFilterBlur(node, nc)
-  const filters: SceneNode['filters'] | undefined = node.filters
+  // A layer saved before filters existed has none.
+  const filters = node.filters as SceneNode['filters'] | undefined
   if (!filters || filters.length === 0) {
     node.pluginData = withPluginData(node.pluginData, layerFilters, undefined)
     return
@@ -151,7 +152,7 @@ export function applyLayerFiltersPluginData(
     note.blur = sigma / blurSigma(1)
     const blur: KiwiEffect = {
       type: 'FOREGROUND_BLUR',
-      color: { r: 0, g: 0, b: 0, a: 1 },
+      color: { ...BLACK },
       offset: { x: 0, y: 0 },
       radius: note.blur,
       spread: 0,

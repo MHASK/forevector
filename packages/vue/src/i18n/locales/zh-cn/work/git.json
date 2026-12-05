@@ -9,7 +9,7 @@
   "bareRepo": "{repo} 没有可保存的工作文件夹",
   "detachedHead": "{repo} 不在任何分支上。请检出一个分支后重试。",
   "repoBusy": "{repo} 正在合并或变基。请完成后重试。",
-  "newerFormat": "此文件由更新版本的 Tomadora 保存，因此以只读方式打开。",
+  "newerFormat": "此文件由更新版本的 Onnich 保存，因此以只读方式打开。",
   "openFolderTitle": "打开 .tomadora 文件夹",
   "notGitFile": "请选择名称以 .tomadora 结尾的文件夹",
   "notInRepository": "该文件夹不在 git 仓库中",

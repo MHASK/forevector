@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { parseColor } from '@open-pencil/scene-graph/color'
-import { isIconModified, readIcon, readIconTint, withIcon } from '@open-pencil/scene-graph/icons'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { SceneGraph } from '@onnich/scene-graph'
+import { parseColor } from '@onnich/scene-graph/color'
+import { isIconModified, readIcon, readIconTint, withIcon } from '@onnich/scene-graph/icons'
 import {
   collectResizeDescendants,
   computeConstrainedResizeChanges
-} from '@open-pencil/scene-graph/resize'
+} from '@onnich/scene-graph/resize'
 
 import { buildIconData } from '#core/icons/artwork'
 import { detachIcon, placeIcon, recolorIcon, swapIcon } from '#core/icons/render'

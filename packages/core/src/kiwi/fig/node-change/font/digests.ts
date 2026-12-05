@@ -1,4 +1,4 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 
 import { fontManager } from '#core/text/font/manager'
 import { textFontFace } from '#core/text/requirements/collect'
@@ -26,8 +26,13 @@ async function getFontDigest(family: string, style: string): Promise<Uint8Array 
 
 /** Every `family|style` the document's text uses, read synchronously. */
 function documentFontKeys(graph: SceneGraph): Set<string> {
+  return nodeFontKeys(graph.getAllNodes())
+}
+
+/** Every `family|style` the text among `nodes` uses. */
+function nodeFontKeys(nodes: Iterable<SceneNode>): Set<string> {
   const fontKeys = new Set<string>()
-  for (const node of graph.getAllNodes()) {
+  for (const node of nodes) {
     if (node.type !== 'TEXT') continue
     fontKeys.add(`${node.fontFamily}|${textFontFace(node).style}`)
     for (const run of node.styleRuns) {
@@ -71,4 +76,22 @@ export async function settleFontDigestMap(graph: SceneGraph): Promise<Map<string
     for (const key of missing) looked.add(key)
     await addFontDigests(digests, missing)
   }
+}
+
+/**
+ * `known`, the digests settled for a document, with those of the fonts `nodes` use
+ * added: digests for a copy of the document that differs from it only in those nodes, as the
+ * document as its archive holds it does (`export/patch/fields.ts`), without walking every layer
+ * of the copy again. A digest the copy does not need does no harm, as text looks its fonts up.
+ */
+export async function withFontDigestsOf(
+  known: ReadonlyMap<string, Uint8Array>,
+  nodes: Iterable<SceneNode>
+): Promise<Map<string, Uint8Array>> {
+  const digests = new Map(known)
+  await addFontDigests(
+    digests,
+    [...nodeFontKeys(nodes)].filter((key) => !digests.has(key))
+  )
+  return digests
 }

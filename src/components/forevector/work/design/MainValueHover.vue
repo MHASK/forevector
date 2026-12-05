@@ -2,7 +2,7 @@
 import { useEventListener } from '@vueuse/core'
 import { computed, onMounted, ref, shallowRef, useTemplateRef } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { mainValuesIn } from '@/app/forevector/versions/board/main-values'
@@ -15,7 +15,7 @@ import { useMainValues } from './useMainValues'
 const OFFSET = 14
 
 /**
- * Forevector: while a branch is open, main's value of what it changed, said beside the pointer as
+ * While a branch is open, main's value of what it changed, said beside the pointer as
  * it rests on a Design panel section the selected layer changed in ("main: Neutral/900"), in a
  * tooltip's look. One listener on the panel finds the section by the name it gives itself; the
  * sections themselves are untouched.

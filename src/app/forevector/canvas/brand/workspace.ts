@@ -35,19 +35,22 @@ export function openStory(component: string, state = ''): void {
 
 export type StoryBackground = '' | 'light' | 'dark'
 
+/** What `storyView` keeps: the toolbar's settings, held from story to story. */
+interface StoryView {
+  viewport: ViewportID
+  outline: boolean
+  grid: boolean
+  background: StoryBackground
+  modes: Record<string, string>
+}
+
 /**
  * The toolbar's settings for a story: its width, variable modes, background, grid and outlines.
  * They hold from story to story, as the toolbar's globals do.
  */
-export const storyView = useLocalStorage(
+export const storyView = useLocalStorage<StoryView>(
   'forevector:system-story-view',
-  {
-    viewport: 'board' as ViewportID,
-    outline: false,
-    grid: false,
-    background: '' as StoryBackground,
-    modes: {} as Record<string, string>
-  },
+  { viewport: 'board', outline: false, grid: false, background: '', modes: {} },
   { mergeDefaults: true }
 )
 // A background an earlier version stored (it had a "canvas" one) shows the preview's own.

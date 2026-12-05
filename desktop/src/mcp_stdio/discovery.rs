@@ -59,12 +59,11 @@ fn server_from(text: &str) -> Option<Server> {
 /// The names of the folder the app's server keeps its files in, on macOS and Windows and on other
 /// systems: `DIR_NAMES` in `packages/mcp/src/transport/paths.ts`. On macOS and Windows it is the
 /// app's own data folder, named for its bundle identifier (`identifier` in `tauri.conf.json`), as
-/// another app may own a folder named `Tomadora`.
+/// another app may own a folder named `Onnich`.
 const DIR_NAMES: (&str, &str) = ("com.touchstage.forevector", "tomadora");
 /// The names servers from before used (`LEGACY_DIR_NAMES` there), newest first, still read so a
 /// server an older build started is found.
-const LEGACY_DIR_NAMES: [(&str, &str); 2] =
-    [("Tomadora", "tomadora"), ("OpenPencil", "openpencil")];
+const LEGACY_DIR_NAMES: [(&str, &str); 1] = [("Tomadora", "tomadora")];
 
 /// The folder the desktop app's server keeps its files in under `names`: `getPlatformDir` in
 /// `packages/mcp/src/transport/paths.ts`.
@@ -92,7 +91,7 @@ fn platform_dir((name, unix_name): (&str, &str)) -> Option<PathBuf> {
 /// `runtimeDir` in `src/app/automation/bridge/vite-plugin.ts`. Only a development build of the
 /// app looks there, since only one runs beside such a server.
 fn dev_runtime_dir() -> Option<PathBuf> {
-    cfg!(debug_assertions).then(|| std::env::temp_dir().join("open-pencil-mcp"))
+    cfg!(debug_assertions).then(|| std::env::temp_dir().join("onnich-mcp"))
 }
 
 /// The name of a development server's folder for `port`: the first 16 hex digits of the SHA-256
@@ -206,14 +205,12 @@ mod tests {
             serde_json::from_str(include_str!("../../tauri.conf.json")).unwrap();
         assert_eq!(config["identifier"], DIR_NAMES.0);
         let current = platform_dir(DIR_NAMES).unwrap();
-        let [renamed, legacy] = LEGACY_DIR_NAMES.map(|names| platform_dir(names).unwrap());
+        let [renamed] = LEGACY_DIR_NAMES.map(|names| platform_dir(names).unwrap());
         if cfg!(target_os = "macos") {
             assert!(current.ends_with("Library/Application Support/com.touchstage.forevector"));
             assert!(renamed.ends_with("Library/Application Support/Tomadora"));
-            assert!(legacy.ends_with("Library/Application Support/OpenPencil"));
         }
         assert_eq!(current.parent(), renamed.parent());
-        assert_eq!(current.parent(), legacy.parent());
     }
 
     #[test]

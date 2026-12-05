@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, useTemplateRef, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { cloudShareAnchor, cloudShareOpen } from '@/app/cloud/sharing/dialog'
 import { cloudShareTarget } from '@/app/cloud/sharing/document'
@@ -9,7 +9,7 @@ import { useEditorStore } from '@/app/editor/active-store'
 import { shareButton } from '@/components/collab-panel/ui'
 
 /**
- * Opens the Cloud document's share popover, which `CloudShareHost` shows for the app. Forevector:
+ * Opens the Cloud document's share popover, which `CloudShareHost` shows for the app.
  * the popover hangs from this button, and a second press closes it.
  */
 const store = useEditorStore()

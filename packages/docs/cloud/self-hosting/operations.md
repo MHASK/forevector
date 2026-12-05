@@ -1,21 +1,21 @@
 ---
 title: Operating Cloud
-description: Run operator commands, track errors, back up, upgrade, and harden a self-hosted OpenPencil Cloud server.
+description: Run operator commands, track errors, back up, upgrade, and harden a self-hosted Onnich Cloud server.
 ---
 
 # Operations
 
 ## Operator commands
 
-Each runs from a repository checkout with the same `OPENPENCIL_CLOUD_CONFIG` and secrets as the server, except `admin`, which needs only `DATABASE_URL`:
+Each runs from a repository checkout with the same `ONNICH_CLOUD_CONFIG` and secrets as the server, except `admin`, which needs only `DATABASE_URL`:
 
 | Command                                           | Purpose                                         |
 | ------------------------------------------------- | ----------------------------------------------- |
-| `bun --filter @open-pencil/cloud migrate`         | Apply database migrations                       |
-| `bun --filter @open-pencil/cloud cleanup`         | Run one cleanup pass outside the server worker  |
-| `bun --filter @open-pencil/cloud quota:reconcile` | Recompute stored usage from committed revisions |
-| `bun --filter @open-pencil/cloud entitlements`    | Inspect or set an account's entitlements        |
-| `bun --filter @open-pencil/cloud admin`           | Approve and grant the first deployment admin    |
+| `bun --filter @onnich/cloud migrate`         | Apply database migrations                       |
+| `bun --filter @onnich/cloud cleanup`         | Run one cleanup pass outside the server worker  |
+| `bun --filter @onnich/cloud quota:reconcile` | Recompute stored usage from committed revisions |
+| `bun --filter @onnich/cloud entitlements`    | Inspect or set an account's entitlements        |
+| `bun --filter @onnich/cloud admin`           | Approve and grant the first deployment admin    |
 
 ## Error tracking
 
@@ -29,4 +29,4 @@ Cloud's migrations started over before the first stable release. A database crea
 
 ## Hardening
 
-Replace every development credential, including the ones in the example Compose files. The [security checklist](https://github.com/open-pencil/open-pencil/blob/master/packages/cloud/deploy/security.md) covers the remaining checks.
+Replace every development credential, including the ones in the example Compose files. The [security checklist](https://github.com/MHASK/forevector/blob/main/packages/cloud/deploy/security.md) covers the remaining checks.

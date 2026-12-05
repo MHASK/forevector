@@ -1,22 +1,22 @@
 ---
 pageClass: guide
 title: Connect a Cloud Server
-description: Connect OpenPencil to OpenPencil Cloud or your team's server, sign in, and manage the servers you're signed in to.
+description: Connect Onnich to Onnich Cloud or your team's server, sign in, and manage the servers you're signed in to.
 ---
 
 # Connect a Server
 
-OpenPencil keeps documents on a Cloud server once you connect to one: the hosted OpenPencil Cloud, or a server your team runs. You can connect to several and sign in to each.
+Onnich keeps documents on a Cloud server once you connect to one: the hosted Onnich Cloud, or a server your team runs. You can connect to several and sign in to each.
 
 ## Connect to a Server
 
 1. Open **Settings → Cloud** and click **Connect a server**.
-2. Choose **OpenPencil Cloud** for the hosted service, or **Your team's server** and type the address your team uses.
+2. Choose **Onnich Cloud** for the hosted service, or **Your team's server** and type the address your team uses.
 3. Click **Continue**, then sign in.
 
-<GuideImage name="cloud/connect/connect" alt="The Connect to OpenPencil Cloud dialog with Your team's server chosen and its address typed" />
+<GuideImage name="cloud/connect/connect" alt="The Connect to Onnich Cloud dialog with Your team's server chosen and its address typed" />
 
-OpenPencil checks that the address answers as an OpenPencil Cloud server before you sign in. It says so when nothing answers, when the address belongs to something else, or when the server runs a version this app doesn't support.
+Onnich checks that the address answers as a Onnich Cloud server before you sign in. It says so when nothing answers, when the address belongs to something else, or when the server runs a version this app doesn't support.
 
 ## Sign In
 
@@ -31,7 +31,7 @@ Servers that review new accounts say so before you sign up. Until an administrat
 
 1. Click **Create an account** in the sign-in dialog.
 2. Enter your name, your email, and a password of at least 8 characters, twice.
-3. Open the link the server emails you, and come back to OpenPencil. Signing in finishes by itself.
+3. Open the link the server emails you, and come back to Onnich. Signing in finishes by itself.
 
 ## Manage Your Servers
 

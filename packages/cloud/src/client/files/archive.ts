@@ -7,16 +7,16 @@ import {
   zipStream,
   type ZipEntry,
   type ZipStreamEntry
-} from '@open-pencil/fig'
+} from '@onnich/fig'
 
 /** Where a `.fig` archive keeps its images, each under the name its paints refer to. */
 const IMAGE_ENTRY_PREFIX = 'images/'
 
-/** Forevector: where a `.fig` archive keeps the video clips its video paints play. */
+/** Where a `.fig` archive keeps the video clips its video paints play. */
 const VIDEO_ENTRY_PREFIX = 'videos/'
 
 /**
- * Forevector: what a clip's stored name starts with, so a revision's stored images say which go
+ * What a clip's stored name starts with, so a revision's stored images say which go
  * back under `videos/`. An image whose own name starts with it stays inside the file, so the
  * stored names never mix the two up.
  */
@@ -55,7 +55,7 @@ function entryName(stored: string): string {
 /**
  * The archive without its images, and the images, as views of `bytes`. A file that is not a zip
  * archive, or holds no images, comes back whole; an image under a name Cloud does not store
- * apart stays inside. Forevector: video clips are stored apart as images are, once per
+ * apart stays inside. Video clips are stored apart as images are, once per
  * workspace, under names that put them back under `videos/`.
  */
 export async function splitCloudDocument(

@@ -1,5 +1,5 @@
-import type { Editor, EditorState } from '@open-pencil/core'
-import type { BuiltinIOFormatId, ExportRequest, IORegistry } from '@open-pencil/core/io'
+import type { Editor, EditorState } from '@onnich/core'
+import type { BuiltinIOFormatId, ExportRequest, IORegistry } from '@onnich/core/io'
 
 import {
   createExportTargetActions,
@@ -81,7 +81,7 @@ export function createDocumentExportActions(
 
   // Export a batch of targets. A single file downloads directly; multiple files
   // are bundled into one zip so the user gets a single download.
-  // Forevector: `extraFiles`, files made elsewhere (such as an image fill's original bytes) that go
+  // `extraFiles`, files made elsewhere (such as an image fill's original bytes) that go
   // in the same download; `zipName` names the zip. Tells whether the files were delivered.
   async function exportTargets(
     requests: ExportTargetRequest[],
@@ -121,7 +121,7 @@ export function createDocumentExportActions(
 
   return {
     renderExportImage,
-    // Forevector: one file rendered as exporting it would, for previews such as a slice's.
+    // One file rendered as exporting it would, for previews such as a slice's.
     renderExportFile,
     listSelectionExportFormats,
     exportTarget,

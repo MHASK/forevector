@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type ColorProfile } from '@open-pencil/scene-graph'
+import { SceneGraph, type ColorProfile } from '@onnich/scene-graph'
 
 import {
   defaultTokenImportOptions,
   importTokensIntoGraph,
-  OPENPENCIL_EXTENSION,
+  ONNICH_EXTENSION,
   planTokenImport,
   readDesignTokens,
   type DesignTokenSourceFile
@@ -140,7 +140,7 @@ describe('reading token files', () => {
     expect(bundle.collections[1].modes.map((mode) => mode.name)).toEqual(['Light', 'Dark'])
   })
 
-  test("files exported under upstream's extension key read as before", () => {
+  test('files exported under the older extension key read as before', () => {
     const { bundle, plan: result } = plan(
       files({
         'Dark.tokens.json': {
@@ -414,7 +414,7 @@ describe('applying an import', () => {
           accent: {
             $type: 'color',
             $value: '#ff0000',
-            $extensions: { [OPENPENCIL_EXTENSION]: { hiddenFromPublishing: false } }
+            $extensions: { [ONNICH_EXTENSION]: { hiddenFromPublishing: false } }
           }
         }
       })

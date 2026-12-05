@@ -2,8 +2,8 @@
  * Reads video clips placed on the canvas with the browser's own decoder: their size, length, and
  * first frame, which the layer shows as its poster wherever the clip does not play, as Figma does.
  */
-import type { VideoClipInfo, VideoReader } from '@open-pencil/core'
-import { DEADLINE_MS, withDeadline } from '@open-pencil/std/timing'
+import type { VideoClipInfo, VideoReader } from '@onnich/core'
+import { abortReason, DEADLINE_MS, withDeadline } from '@onnich/std/timing'
 
 import { fvMessages } from '@/app/forevector/messages'
 import { toast } from '@/app/shell/ui'
@@ -29,7 +29,7 @@ function videoEvent(video: HTMLVideoElement, event: string, signal: AbortSignal)
     }
     const aborted = () => {
       done()
-      reject(signal.reason)
+      reject(abortReason(signal))
     }
     video.addEventListener(event, ok, { once: true })
     video.addEventListener('error', failed, { once: true })

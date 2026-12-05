@@ -1,13 +1,14 @@
 import 'fake-indexeddb/auto'
 import { afterEach, describe, expect, jest, test } from 'bun:test'
 
-import type { CommentThread } from '@open-pencil/scene-graph'
-import { writeComments } from '@open-pencil/scene-graph/comments'
+import type { CommentThread } from '@onnich/scene-graph'
+import { writeComments } from '@onnich/scene-graph/comments'
 
+import { makeFigmaFromStore } from '@/app/automation/bridge/figma-factory'
 import { isAutomationUndoLabel } from '@/app/automation/execution/editor'
 import type { RemotePeer } from '@/app/collab/types'
 import { createEditorStore } from '@/app/editor/session/create'
-import { openAgentCall, targetIds } from '@/app/forevector/teammates/agent-calls'
+import { claimRefusal, openAgentCall } from '@/app/forevector/teammates/agent-calls'
 import {
   CLAIM_IDLE_MS,
   claimFrames,
@@ -54,7 +55,20 @@ function room() {
   const nb: RemotePeer = { clientId: 7, name: 'Nblessing', color: blue, agents: [codex] }
   setPeers(store, [nb])
   const claude = addAgent(store, 'mcp', 'claude-code')
-  return { store, pageId, hero, pricing, card, claude, nb }
+  const figma = () => makeFigmaFromStore(store)
+  return { store, pageId, hero, pricing, card, claude, nb, figma }
+}
+
+/** Nblessing's Codex holds Pricing, for her task, from a second ago. */
+function codexHoldsPricing(store: ReturnType<typeof createEditorStore>, pricingId: string) {
+  const now = Date.now()
+  presenceOf(store).peers.value = presenceOf(store).peers.value.map((peer) => ({
+    ...peer,
+    agents: peer.agents.map((agent) => ({
+      ...agent,
+      claims: [{ id: pricingId, since: now - 1000, at: now, task: 'pricing cards' }]
+    }))
+  }))
 }
 
 describe('whose agent', () => {
@@ -85,24 +99,78 @@ describe('whose agent', () => {
 
 describe('frames agents hold', () => {
   test('an edit in a frame another agent holds is refused, naming whose agent holds it', () => {
-    const now = Date.now()
-    const { store, pricing, card, claude } = room()
-    presenceOf(store).peers.value = presenceOf(store).peers.value.map((peer) => ({
-      ...peer,
-      agents: peer.agents.map((agent) => ({
-        ...agent,
-        claims: [{ id: pricing.id, since: now - 1000, at: now }]
-      }))
-    }))
+    const { store, pricing, card, claude, figma } = room()
+    codexHoldsPricing(store, pricing.id)
     expect(heldBy(store, pricing.id, claude.id)?.name).toBe('Codex · Nblessing')
     expect(() =>
-      openAgentCall(store, claude, 'set_fill', { id: card.id, color: '#ff0000' })
+      openAgentCall(store, claude, 'set_fill', { id: card.id, color: '#ff0000' }, figma)
     ).toThrow(/"Pricing" is held by Codex · Nblessing for "pricing cards".*@Codex · Nblessing/)
   })
 
+  test('no tool edits a held frame unseen: each says which layers it changes', () => {
+    const { store, pricing, card, claude, figma } = room()
+    const image = store.graph.createNode('RECTANGLE', card.id, { name: 'Image', x: 40.5 })
+    codexHoldsPricing(store, pricing.id)
+    const calls: [string, Record<string, unknown>][] = [
+      ['set_status', { node: pricing.id, status: null }],
+      ['create_spec', { markdown: '# Notes', parent: pricing.id }],
+      ['apply_patch', { patch: `@@ /Pricing/Card/Image #${image.id}\n+opacity={0.3}` }],
+      ['lint_fix', { suggestions: true }],
+      ['set_animations', { layers: [image.id], animation: null }],
+      ['search_stock_photos', { requests: JSON.stringify([{ id: image.id, query: 'cards' }]) }]
+    ]
+    for (const [tool, args] of calls) {
+      expect(() => openAgentCall(store, claude, tool, args, figma)).toThrow(
+        /"Pricing" is held by Codex · Nblessing/
+      )
+    }
+  })
+
+  test('moving its own view holds nothing and is never refused', () => {
+    const { store, pageId, hero, pricing, claude, figma } = room()
+    codexHoldsPricing(store, pricing.id)
+    const calls: [string, Record<string, unknown>][] = [
+      ['zoom_to_fit', { ids: [hero.id, pricing.id] }],
+      ['set_selection', { ids: [pricing.id] }],
+      ['set_viewport', { x: 0, y: 0, zoom: 1 }],
+      ['switch_page', { page: pageId }]
+    ]
+    for (const [tool, args] of calls) {
+      const call = openAgentCall(store, claude, tool, args, figma)
+      call.finish({ edited: false, nodeIds: [hero.id, pricing.id] })
+    }
+    const self = presenceOf(store).agents.value.find((agent) => agent.id === claude.id)
+    expect(self?.claims ?? []).toEqual([])
+    expect(self?.writing).toBeFalsy()
+    // Someone who may only view the file has an agent that may still look around it.
+    store.setReadOnly(true)
+    expect(roleRefusal(store, 'tool', { name: 'set_fill' })).toMatch(/only view/)
+    expect(roleRefusal(store, 'tool', { name: 'zoom_to_fit', args: { ids: [hero.id] } })).toBeNull()
+  })
+
+  test('a refusal names what the frame is held for, not what the agent last claimed', () => {
+    const { store, hero, pricing, claude } = room()
+    claimFrames(store, claude, [hero.id], 'Hero redesign')
+    claimFrames(store, claude, [pricing.id])
+    const forHero = heldBy(store, hero.id, 'codex1')
+    const forPricing = heldBy(store, pricing.id, 'codex1')
+    expect(forHero?.task).toBe('Hero redesign')
+    expect(forPricing?.task).toBeNull()
+    expect(forPricing && claimRefusal('Pricing', forPricing)).not.toContain('Hero redesign')
+    // Claiming Hero again by an edit keeps what it is held for.
+    claimFrames(store, claude, [hero.id])
+    expect(heldBy(store, hero.id, 'codex1')?.task).toBe('Hero redesign')
+  })
+
   test('an edit in a free frame goes through, says it writes, and holds the frame after', () => {
-    const { store, hero, claude } = room()
-    const call = openAgentCall(store, claude, 'render', { parent_id: hero.id, jsx: '<Frame />' })
+    const { store, hero, claude, figma } = room()
+    const call = openAgentCall(
+      store,
+      claude,
+      'render',
+      { parent_id: hero.id, jsx: '<Frame />' },
+      figma
+    )
     expect(call.source).toBe(claude.name)
     const self = () => presenceOf(store).agents.value.find((agent) => agent.id === claude.id)
     expect(self()?.writing).toBe(true)
@@ -160,23 +228,16 @@ describe('frames agents hold', () => {
   })
 
   test('a comment on a held frame goes through, signed by the agent', () => {
-    const now = Date.now()
-    const { store, pricing, claude } = room()
-    presenceOf(store).peers.value = presenceOf(store).peers.value.map((peer) => ({
-      ...peer,
-      agents: peer.agents.map((agent) => ({
-        ...agent,
-        claims: [{ id: pricing.id, since: now, at: now }]
-      }))
-    }))
-    const call = openAgentCall(store, claude, 'add_comment', { text: 'May I?', node: pricing.id })
+    const { store, pricing, claude, figma } = room()
+    codexHoldsPricing(store, pricing.id)
+    const call = openAgentCall(
+      store,
+      claude,
+      'add_comment',
+      { text: 'May I?', node: pricing.id },
+      figma
+    )
     expect(call.args.author).toBe(`${claude.name} · Mo`)
-  })
-
-  test('the layers a call changes are read from its arguments and batches', () => {
-    expect([
-      ...targetIds({ id: 'a', parent_id: 'b', operations: [{ id: 'c' }], page_id: 'p' })
-    ]).toEqual(['a', 'b', 'c'])
   })
 
   test('get_collaborators lists people, agents with their owners, and who holds what', () => {
@@ -187,7 +248,7 @@ describe('frames agents hold', () => {
       chat: { text: 'on it', sent: true },
       agents: peer.agents.map((agent) => ({
         ...agent,
-        claims: [{ id: pricing.id, since: now, at: now }]
+        claims: [{ id: pricing.id, since: now, at: now, task: 'pricing cards' }]
       }))
     }))
     const answer = collaboratorsAnswer(store, claude.id)
@@ -239,7 +300,7 @@ describe('mentions', () => {
     const names = ['Codex · Nblessing']
     expect(mentions('@Codex · Nblessing can you check?', names)).toBe(true)
     expect(mentions('hey @codex - nblessing', names)).toBe(true)
-    expect(mentions('[@Codex · Nblessing](tomadora://person/agent-1) ok', names)).toBe(true)
+    expect(mentions('[@Codex · Nblessing](onnich://person/agent-1) ok', names)).toBe(true)
     expect(mentions('@Codex · Nblessings', names)).toBe(false)
     expect(mentions('Codex · Nblessing', names)).toBe(false)
   })

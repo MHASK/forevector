@@ -1,5 +1,5 @@
 /**
- * The keys of the editing commands Tomadora adds to the editor's, each as Figma has it. Written
+ * The keys of the editing commands Onnich adds to the editor's, each as Figma has it. Written
  * once here, so a key and the label a menu shows for it never part.
  */
 import { detectPlatform, type HotkeyChord, type HotkeyPlatform } from '@tanstack/hotkeys'

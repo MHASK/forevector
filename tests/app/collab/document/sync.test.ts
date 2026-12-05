@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type CommentReply, type CommentThread } from '@open-pencil/scene-graph'
-import { readComments, writeComments } from '@open-pencil/scene-graph/comments'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { createMemoryRooms } from '@open-pencil/test-support/collab/memory-transport'
+import { SceneGraph, type CommentReply, type CommentThread } from '@onnich/scene-graph'
+import { readComments, writeComments } from '@onnich/scene-graph/comments'
+import { expectDefined } from '@onnich/test-support/assert'
+import { createMemoryRooms } from '@onnich/test-support/collab/memory-transport'
 
 import { openRoomSession, type RoomSession } from '@/app/collab/session'
 import { createEditorStore, type EditorStore } from '@/app/editor/session'

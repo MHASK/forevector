@@ -1,5 +1,5 @@
-import type { Editor, SpecBlockDirection } from '@open-pencil/core'
-import type { SceneNode, TextListType } from '@open-pencil/scene-graph'
+import type { Editor, SpecBlockDirection } from '@onnich/core'
+import type { SceneNode, TextListType } from '@onnich/scene-graph'
 
 import { extendSelectionForDeletion, handleNavigationKey } from './navigation'
 

@@ -1,5 +1,5 @@
 /**
- * Forevector: the files Home's list and Board show, and the rules both read them by: which entry
+ * The files Home's list and Board show, and the rules both read them by: which entry
  * of the work store holds a file's archive mark, the list's search, filters and sort (aura-shell
  * `components/ui/cloud-home.tsx:104-151`), and the Board's projects and columns
  * (`components/ui/workspace-dashboard.tsx:57-134`). A file has no stage of its own: its tasks do
@@ -7,7 +7,7 @@
  * nothing here shows or sets. Plain data in, plain data out; the sources and the store are read
  * in `use.ts`.
  */
-import type { DocumentKind } from '@open-pencil/scene-graph'
+import type { DocumentKind } from '@onnich/scene-graph'
 
 import { STAGES } from '@/app/forevector/work/model'
 import type { FileEntry, FileRef, Stage, WorkSnapshot } from '@/app/forevector/work/types'

@@ -1,5 +1,5 @@
 /**
- * Forevector: files as the work on them sees them. A file has no stage of its own any more: its
+ * Files as the work on them sees them. A file has no stage of its own any more: its
  * tasks do, each owning a branch. So a file list says how much open work a file has and the most
  * urgent stage among it; the Board's "By file" lens lays each file's task cards out in a lane of
  * their own (Aura's "one store, many lenses"); and a branch's hidden copy never shows as a file.

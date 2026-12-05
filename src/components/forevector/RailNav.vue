@@ -21,8 +21,8 @@ import IconChecks from '~icons/lucide/list-checks'
 import IconSettings from '~icons/lucide/settings'
 import IconBrand from '~icons/lucide/swatch-book'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { fvMessages as t } from '@/app/forevector/messages'
 import { sidebar } from '@/theme/forevector/left-pane'
@@ -35,7 +35,7 @@ const {
   pressed: (view: RailView) => boolean
   /** The shortcut that shows the agents, announced on their item. */
   agentKeys?: string
-  /** Forevector: how many questions from agents wait in the chat while it is closed: a quiet count. */
+  /** How many questions from agents wait in the chat while it is closed: a quiet count. */
   agentAsks?: number
 }>()
 const work = useMessages('work/agent')

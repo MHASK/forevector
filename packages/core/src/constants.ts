@@ -1,6 +1,6 @@
-import type { Fill, Stroke } from '@open-pencil/scene-graph'
-import { WHITE } from '@open-pencil/scene-graph/constants'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Fill, Stroke } from '@onnich/scene-graph'
+import { WHITE } from '@onnich/scene-graph/constants'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import type { SelectionTheme } from '#core/canvas/renderer/types'
 
@@ -61,7 +61,7 @@ export const DEFAULT_FONT_FAMILY = 'Inter'
 export const DEFAULT_FONT_SIZE = 14
 export const DEFAULT_STROKE_MITER_LIMIT = 4
 /** Figma's stroke weight for a node that has not been given one. */
-/** Forevector: frame titles 12px and the size label 11px, as the measured canvas draws them. */
+/** Frame titles 12px and the size label 11px, as the measured canvas draws them. */
 export const LABEL_FONT_SIZE = 12
 export const SIZE_FONT_SIZE = 11
 export const HUD_FONT_SIZE = 10
@@ -76,7 +76,7 @@ export const SIZE_PILL_HEIGHT = 18
 export const SIZE_PILL_RADIUS = 4
 export const SIZE_PILL_TEXT_OFFSET_Y = 13
 /**
- * Forevector: the name chip over a hovered component, instance or named layer, as the measured
+ * The name chip over a hovered component, instance or named layer, as the measured
  * canvas draws it: 16px tall at the layer's top-left, 2px above its outline, radius 3, padded 4,
  * its 11px name on a 12px baseline and cut with an ellipsis past 160px.
  */
@@ -129,7 +129,7 @@ export const SECTION_TITLE_FONT_SIZE = 11
  * canvas and in the page, so renaming a title shows the same glyphs and document fonts named
  * Inter cannot replace them.
  */
-export const SECTION_TITLE_FONT_FAMILY = 'OpenPencil Section Title'
+export const SECTION_TITLE_FONT_FAMILY = 'Onnich Section Title'
 export const SECTION_TITLE_FONT_URL = '/Inter-SemiBold.ttf'
 export const SECTION_TITLE_GAP = 6
 export const SECTION_HOVER_STROKE_WIDTH = 2
@@ -192,28 +192,27 @@ export const AUTOMATION_HTTP_PORT = 7600
  * Request header the app's own ACP and Pi harness chats send to the MCP server, so their sessions
  * show as those agents rather than as an outside MCP client.
  */
-// Forevector: renamed from `x-openpencil-agent`, which the server still reads for one release.
 export const MCP_AGENT_HEADER = 'x-tomadora-agent'
 
 /**
  * The name the app's chats give its MCP server in an agent's session, so agents see its tools as
- * `mcp__tomadora__…`. Forevector: renamed from `open-pencil`; the desktop app takes both names as
+ * `mcp__onnich__…`. The desktop app takes this and the names before it as
  * its own server's for one release (`desktop/src/host/acp.rs`).
  */
-export const OPEN_PENCIL_MCP_SERVER = 'tomadora'
+export const ONNICH_MCP_SERVER = 'onnich'
 
 /**
  * Request header naming the app chat whose agent opens an MCP session, so the app can tell that
  * this chat's agent reached its tools before it sends the prompt.
  */
-export const MCP_CHAT_HEADER = 'x-openpencil-chat'
+export const MCP_CHAT_HEADER = 'x-onnich-chat'
 
 /**
  * Request header an app chat sends, set to `1`, for an agent that loads MCP tools only up to a
  * total schema size: the server keeps their schemas small and provides the `call_mcp_tool` the
  * agent calls the rest through.
  */
-export const MCP_DEFERS_TOOLS_HEADER = 'x-openpencil-defers-tools'
+export const MCP_DEFERS_TOOLS_HEADER = 'x-onnich-defers-tools'
 
 export const GOOGLE_FONTS_API_KEY = 'AIzaSyD1tYDR_dUEiV-Tw1vksEhZbUytgKW5pc8'
 

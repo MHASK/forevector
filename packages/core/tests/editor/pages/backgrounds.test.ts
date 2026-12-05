@@ -2,12 +2,12 @@ import { describe, expect, test } from 'bun:test'
 
 import { setRawFields } from '#core-tests/helpers/fig/raw-fields'
 
-import { createDefaultEditorState, createDocumentGraph, createEditor } from '@open-pencil/core'
-import { BOARD_PAGE_BACKGROUND } from '@open-pencil/core/constants'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import { createDefaultEditorState, createDocumentGraph, createEditor } from '@onnich/core'
+import { BOARD_PAGE_BACKGROUND } from '@onnich/core/constants'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { SceneGraph } from '@onnich/scene-graph'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 // Exact float32 backgroundColor from the reported finance FIG canvas 0:4.
 const navy: Color = {

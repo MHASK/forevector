@@ -1,10 +1,10 @@
 import {
-  // eslint-disable-next-line @open-pencil/structure/no-mixed-case-acronym-identifiers -- Upstream export spelling.
+  // eslint-disable-next-line @onnich/structure/no-mixed-case-acronym-identifiers -- Upstream export spelling.
   fromJsonSchema as fromJSONSchema,
   type StandardSchemaWithJSON
 } from '@modelcontextprotocol/server'
 import {
-  // eslint-disable-next-line @open-pencil/structure/no-mixed-case-acronym-identifiers -- Upstream export spelling.
+  // eslint-disable-next-line @onnich/structure/no-mixed-case-acronym-identifiers -- Upstream export spelling.
   toStandardJsonSchema as toStandardJSONSchema
 } from '@valibot/to-json-schema'
 import type * as v from 'valibot'

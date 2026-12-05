@@ -34,13 +34,13 @@ import { createSSRApp, h, type Component } from 'vue'
 import { compileScript, parse } from 'vue/compiler-sfc'
 import { renderToString } from 'vue/server-renderer'
 
-import { emptyBehaviour } from '@open-pencil/scene-graph/behaviours'
-import { cssRules, fileText } from '@open-pencil/test-support/dom-css'
+import { emptyBehaviour } from '@onnich/scene-graph/behaviours'
+import { cssRules, fileText } from '@onnich/test-support/dom-css'
 
 /** The packages generated code imports, linked so it resolves them as an app would. */
 const APP_PACKAGES = ['vue', 'reka-ui', '@iconify/vue', 'storybook', 'shaders']
 
-const output = await mkdtemp(join(tmpdir(), 'open-pencil-vue-'))
+const output = await mkdtemp(join(tmpdir(), 'onnich-vue-'))
 await mkdir(join(output, 'node_modules'))
 await mkdir(join(output, 'node_modules', '@iconify'))
 for (const name of APP_PACKAGES)

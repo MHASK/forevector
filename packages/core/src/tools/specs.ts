@@ -1,8 +1,8 @@
 import * as v from 'valibot'
 
-import { MAX_SPEC_SOURCE_LENGTH } from '@open-pencil/scene-graph/specs'
+import { MAX_SPEC_SOURCE_LENGTH } from '@onnich/scene-graph/specs'
 
-import { OpenPencilAPI } from '#core/openpencil-api'
+import { OnnichAPI } from '#core/onnich-api'
 import { defineTool, layoutLength, layoutPosition, toolFailure } from '#core/tools/schema'
 
 const markdownSchema = v.pipe(
@@ -31,9 +31,10 @@ export const createSpec = defineTool({
     y: v.optional(layoutPosition('Y in the parent')),
     width: v.optional(layoutLength('Width; 720 if omitted'))
   }),
+  targets: (_figma, { parent }) => (parent ? [parent] : []),
   execute: async (figma, { markdown, ...options }) => {
     try {
-      const spec = await new OpenPencilAPI(figma).createSpec(markdown, options)
+      const spec = await new OnnichAPI(figma).createSpec(markdown, options)
       return { id: spec.id }
     } catch (error) {
       return toolFailure(error)
@@ -49,7 +50,7 @@ export const getSpec = defineTool({
   input: v.strictObject({ id: specIdSchema }),
   execute: async (figma, { id }) => {
     try {
-      return { markdown: await new OpenPencilAPI(figma).getSpecMarkdown(id) }
+      return { markdown: await new OnnichAPI(figma).getSpecMarkdown(id) }
     } catch (error) {
       return toolFailure(error)
     }
@@ -65,7 +66,7 @@ export const setSpec = defineTool({
   input: v.strictObject({ id: specIdSchema, markdown: markdownSchema }),
   execute: async (figma, { id, markdown }) => {
     try {
-      await new OpenPencilAPI(figma).setSpecMarkdown(id, markdown)
+      await new OnnichAPI(figma).setSpecMarkdown(id, markdown)
       return { ok: true }
     } catch (error) {
       return toolFailure(error)
@@ -86,7 +87,7 @@ export const editSpec = defineTool({
   }),
   execute: async (figma, { id, old_string, new_string }) => {
     try {
-      const markdown = await new OpenPencilAPI(figma).editSpecMarkdown(id, old_string, new_string)
+      const markdown = await new OnnichAPI(figma).editSpecMarkdown(id, old_string, new_string)
       return { markdown }
     } catch (error) {
       return toolFailure(error)

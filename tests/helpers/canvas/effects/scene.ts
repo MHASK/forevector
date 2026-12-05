@@ -1,4 +1,4 @@
-import type { Effect, SceneGraph } from '@open-pencil/scene-graph'
+import type { Effect, SceneGraph } from '@onnich/scene-graph'
 
 import { solid } from '../paints'
 

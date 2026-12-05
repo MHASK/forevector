@@ -1,5 +1,7 @@
-// Forevector: passes to the peer-to-peer rooms of a project's files.
+// Passes to the peer-to-peer rooms of a project's files.
 import { createRoomPassProcedures } from '#cloud/server/collaboration/procedures'
+// Which room protocol each team file's live room uses.
+import { createRoomProtocolProcedures } from '#cloud/server/collaboration/room-protocol'
 import {
   createCommentProcedures,
   createSharedCommentProcedures
@@ -25,24 +27,32 @@ import type { CloudAPIServices } from './router'
 /** The signed-in API's routes that the contract describes (`cloudAPIContract`). */
 export function createCloudAPIProcedures(services: CloudAPIServices) {
   return {
-    documents: createDocumentProcedures(services.documents),
+    documents: createDocumentProcedures(services.documents, services.roomProtocol),
     documentTools: createDocumentToolProcedures(services.documentTools),
-    versions: createDocumentVersionProcedures(services.versions),
+    versions: createDocumentVersionProcedures(services.versions, services.roomProtocol),
     libraries: createDocumentLibraryProcedures(services.documents.libraries),
     comments: createCommentProcedures(services.comments),
-    sharing: createSharingProcedures(services.sharing, services.collaboration),
+    sharing: createSharingProcedures(
+      services.sharing,
+      services.collaboration,
+      services.roomProtocol
+    ),
     workspaces: createWorkspaceProcedures({
       workspaces: services.workspaces,
       members: services.workspaceMembers,
       entitlements: services.entitlements
     }),
     session: createSessionProcedures(services),
-    // Forevector: the workspace's teams, projects, groups, sign-in, and audit log.
+    // The workspace's teams, projects, groups, sign-in, and audit log.
     ...(services.teams && { teams: createTeamProcedures(services.teams) }),
-    // Forevector: the server's copy of each project's work space.
+    // The server's copy of each project's work space.
     ...(services.work && { work: createWorkProcedures(services.work) }),
-    // Forevector: passes to the peer-to-peer rooms of a project's files.
-    roomPasses: createRoomPassProcedures(services.collaboration)
+    // Passes to the peer-to-peer rooms of a project's files.
+    roomPasses: createRoomPassProcedures(services.collaboration),
+    // Team files' live rooms over a stored revision.
+    ...(services.roomProtocol && {
+      roomProtocol: createRoomProtocolProcedures(services.roomProtocol)
+    })
   }
 }
 

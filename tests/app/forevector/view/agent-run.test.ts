@@ -5,8 +5,8 @@ import { simulateReadableStream } from 'ai'
 import { MockLanguageModelV4 } from 'ai/test'
 import { toRaw } from 'vue'
 
-import { ALL_TOOLS } from '@open-pencil/core/tools'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { ALL_TOOLS } from '@onnich/core/tools'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { runPageId } from '@/app/ai/reply/run'
 import { aiToolOverrides } from '@/app/ai/tools/preferences'
@@ -21,7 +21,7 @@ import { appPreferences } from '@/app/settings/preferences/store'
 import { MOCK_USAGE } from '#tests/helpers/chat/usage'
 
 /**
- * Forevector: nothing the chat's agent does moves the person's view. A run that switches page,
+ * Nothing the chat's agent does moves the person's view. A run that switches page,
  * selects, and scrolls does all of it in a view of its own, which shows as its presence.
  */
 

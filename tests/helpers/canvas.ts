@@ -1,6 +1,6 @@
 import type { Page, Locator } from '@playwright/test'
 
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import { CanvasPointer } from './canvas/pointer'
 
@@ -51,7 +51,7 @@ export class CanvasHelper extends CanvasPointer {
    */
   async useLightPage() {
     await this.page.evaluate(() => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.onnich?.getStore?.()
       if (!store) return
       const pages = store.graph.getPages()
       const [first] = pages
@@ -78,8 +78,8 @@ export class CanvasHelper extends CanvasPointer {
   async pasteSVG(markup: string, x: number, y: number) {
     return this.page.evaluate(
       async ({ markup, x, y }) => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        const store = window.onnich?.getStore?.()
+        if (!store) throw new Error('Onnich store not initialized')
         const pasted = await store.pasteSVG(markup, x, y)
         store.clearSelection()
         store.requestRender()
@@ -91,9 +91,9 @@ export class CanvasHelper extends CanvasPointer {
 
   async setView(view: { panX: number; panY: number; zoom: number }) {
     await this.page.evaluate((next) => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.onnich?.getStore?.()
       if (!store) {
-        throw new Error('OpenPencil store not initialized')
+        throw new Error('Onnich store not initialized')
       }
       Object.assign(store.state, next)
       store.requestRepaint()
@@ -103,9 +103,9 @@ export class CanvasHelper extends CanvasPointer {
 
   async screenPositionOf(point: Vector): Promise<Vector> {
     return this.page.evaluate((scenePoint) => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.onnich?.getStore?.()
       if (!store) {
-        throw new Error('OpenPencil store not initialized')
+        throw new Error('Onnich store not initialized')
       }
       const canvas = document.querySelector('[data-test-id="scene-canvas-element"]')
       if (!canvas) {
@@ -190,7 +190,7 @@ export class CanvasHelper extends CanvasPointer {
 
   /** As in a freshly opened document: nothing to undo yet. */
   async clearHistory() {
-    await this.page.evaluate(() => window.openPencil?.getStore?.().undo.clear())
+    await this.page.evaluate(() => window.onnich?.getStore?.().undo.clear())
   }
 
   async selectAll() {

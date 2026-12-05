@@ -2,11 +2,11 @@ import { describe, expect, test } from 'bun:test'
 
 import { unzipSync } from 'fflate'
 
-import { decodeTomadoraFolder, encodeTomadoraFolder } from '@open-pencil/core/io'
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
+import { decodeOnnichFolder, encodeOnnichFolder } from '@onnich/core/io'
+import { exportFigFile } from '@onnich/core/io/formats/fig'
+import { parseFigBuffer } from '@onnich/fig'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { createDefaultNode } from '@onnich/scene-graph/node-defaults'
 
 import { snapshotDocument } from '@/app/forevector/versions/engine/snapshot'
 import { buildWelcomeGraph } from '@/app/forevector/welcome/build'
@@ -24,12 +24,12 @@ const encoder = new TextEncoder()
 
 async function readBack(graph: SceneGraph): Promise<SceneGraph> {
   const files = new Map(
-    encodeTomadoraFolder(graph).map((file) => [
+    encodeOnnichFolder(graph).map((file) => [
       file.path,
       typeof file.data === 'string' ? encoder.encode(file.data) : file.data
     ])
   )
-  return (await decodeTomadoraFolder(async (path) => files.get(path) ?? null)).graph
+  return (await decodeOnnichFolder(async (path) => files.get(path) ?? null)).graph
 }
 
 /**
@@ -104,7 +104,7 @@ describe('.tomadora folder in the app', () => {
   test('the welcome file reads back as the same snapshot and the same .fig', async () => {
     const { graph } = await buildWelcomeGraph(welcomeCopy())
     const encodeStart = performance.now()
-    const files = encodeTomadoraFolder(graph)
+    const files = encodeOnnichFolder(graph)
     const encodeMs = performance.now() - encodeStart
     const decodeStart = performance.now()
     const read = await readBack(graph)

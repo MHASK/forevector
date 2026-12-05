@@ -1,5 +1,5 @@
 /**
- * Forevector: an agent run's own chat (`runs.ts`), on its file, with the design tools there and
+ * An agent run's own chat (`runs.ts`), on its file, with the design tools there and
  * the work tools, in the run's lane of that document (`lanes.ts`). It stays after the run ends,
  * so its conversation can still be read on this device.
  */

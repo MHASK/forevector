@@ -2,8 +2,8 @@ import type { Page } from '@playwright/test'
 
 export function getSelectedIds(page: Page) {
   return page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     return store.state.selectedIds.size
   })
 }
@@ -14,8 +14,8 @@ export function getSelectedIds(page: Page) {
  */
 export function getPageChildren(page: Page, { inFrame = false }: { inFrame?: boolean } = {}) {
   return page.evaluate((intoFrame) => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const [frame] = store.graph.getChildren(store.state.currentPageId)
     const parentId = intoFrame ? frame.id : store.state.currentPageId
     return store.graph.getChildren(parentId).map((n) => ({
@@ -36,8 +36,8 @@ export function getPageChildren(page: Page, { inFrame = false }: { inFrame?: boo
 /** The background color of the page in view, as the canvas shows it. */
 export function getPageColor(page: Page) {
   return page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     return store.state.pageColor
   })
 }
@@ -45,8 +45,8 @@ export function getPageColor(page: Page) {
 /** Every text layer on the current page, at any depth: its text and the family and weight it is set in. */
 export function getPageTexts(page: Page) {
   return page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     return store.graph
       .flattenTree(store.state.currentPageId)
       .filter(({ node }) => node.type === 'TEXT')
@@ -60,8 +60,8 @@ export function getPageTexts(page: Page) {
 
 export function getSelectedNode(page: Page) {
   return page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const id = [...store.state.selectedIds][0]
     if (!id) return null
     const n = store.graph.getNode(id)
@@ -101,8 +101,8 @@ export function getSelectedNode(page: Page) {
 
 export function getSelectedNodes(page: Page) {
   return page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     return [...store.state.selectedIds].map((id) => {
       const n = store.graph.getNode(id)
       if (!n) throw new Error(`Selected node ${id} not found`)
@@ -122,8 +122,8 @@ export function getSelectedNodes(page: Page) {
 
 export function getNodeById(page: Page, id: string) {
   return page.evaluate((nodeId: string) => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const n = store.graph.getNode(nodeId)
     if (!n) return null
     return {
@@ -168,8 +168,8 @@ export function getNodeById(page: Page, id: string) {
 
 export function getEditingTextId(page: Page) {
   return page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     return store.state.editingTextId
   })
 }

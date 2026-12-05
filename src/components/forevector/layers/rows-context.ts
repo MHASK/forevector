@@ -24,6 +24,6 @@ export function provideLayerRows(context: LayerRowsContext): void {
 
 export function injectLayerRows(): LayerRowsContext {
   const context = inject(LAYER_ROWS, null)
-  if (!context) throw new Error('[tomadora] A layer row is drawn outside its list')
+  if (!context) throw new Error('[onnich] A layer row is drawn outside its list')
   return context
 }

@@ -2,8 +2,8 @@
 import { useClipboard } from '@vueuse/core'
 import { computed, watch } from 'vue'
 
-import type { DocumentPermission } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { DocumentPermission } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { cloudConnection } from '@/app/cloud/sessions/connection'
 import { CLOUD_STORAGE_PROVIDER_ID } from '@/app/cloud/sessions/token'
@@ -15,7 +15,7 @@ import { toast } from '@/app/shell/ui'
 import CloudShareDialog from '../share/CloudShareDialog.vue'
 
 /**
- * Forevector: the share dialog of any document on a team server, named by its server and ID
+ * The share dialog of any document on a team server, named by its server and ID
  * rather than by an open editor tab, as the canvas shares the project it shows. The same dialog,
  * people, roles, and link as the editor's.
  */
@@ -45,7 +45,7 @@ const target = computed(() =>
 const cloudSharing = useCloudSharing(target)
 const { sharing, linkURL, inviting } = cloudSharing
 const clipboard = useClipboard({ legacy: true })
-// Forevector: a copy is confirmed in a toast, as Figma's "Link copied to clipboard" is.
+// A copy is confirmed in a toast, as Figma's "Link copied to clipboard" is.
 watch(clipboard.copied, (now) => {
   if (now) toast.info(t.value.shareLinkCopied)
 })

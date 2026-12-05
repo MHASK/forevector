@@ -22,7 +22,7 @@ import { animationsEnabled } from '@/app/shell/motion'
 import { asciiTheme } from '@/theme/forevector/character'
 
 /**
- * Forevector: a picture drawn in characters on one canvas, playing while on screen. The grid is as
+ * A picture drawn in characters on one canvas, playing while on screen. The grid is as
  * fine as its box allows: type `size` pixels tall, columns enough to fill the width (at most
  * `columns`), rows from the picture's shape (`aspect`, else the frame's own). Labels are set at
  * `labelSize`. Under reduced motion, or with animations off, it holds the frame at `still`

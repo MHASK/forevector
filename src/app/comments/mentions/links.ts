@@ -3,12 +3,12 @@ import { renderMarkdown } from 'comark/render'
 import { visit } from 'comark/utils'
 import { uniq } from 'es-toolkit'
 
-import type { CommentPerson } from '@open-pencil/cloud/contract'
-import { isMarkdownElement, markdownAttribute } from '@open-pencil/core/text'
+import type { CommentPerson } from '@onnich/cloud/contract'
+import { isMarkdownElement, markdownAttribute } from '@onnich/core/text'
 
 /**
  * Mentions in comment text, written as Markdown links to the person's account, as chat writes
- * its references (`@/app/ai/chat/references/link.ts`): `[@Ana](tomadora://person/<account>)`.
+ * its references (`@/app/ai/chat/references/link.ts`): `[@Ana](onnich://person/<account>)`.
  * The composer shows `@Ana` while it is written, keeps where each one picked stands as the text
  * changes, and turns exactly those into links on send; links are read and written with Comark.
  */
@@ -16,10 +16,10 @@ import { isMarkdownElement, markdownAttribute } from '@open-pencil/core/text'
 /** Someone a comment may name: a person the document's server lists for it. */
 export type MentionPerson = CommentPerson
 
-// Forevector: mentions are written with the product's scheme and still read with upstream's,
-// which comments written before the rename hold.
-const PERSON = 'tomadora://person/'
-const PERSON_PREFIXES = [PERSON, 'openpencil://person/'] as const
+// Mentions are written with the product's scheme and still read with the older one,
+// which comments written earlier hold.
+const PERSON = 'onnich://person/'
+const PERSON_PREFIXES = [PERSON, 'tomadora://person/'] as const
 /** What an account ID may hold, so it stands in a URL as it is. */
 const ACCOUNT_ID = /^[\w-]+$/
 

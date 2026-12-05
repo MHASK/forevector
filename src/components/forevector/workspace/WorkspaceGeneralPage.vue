@@ -1,11 +1,11 @@
 <!--
-  Forevector: the workspace's General page: its name, which administrators change, then leaving
+  The workspace's General page: its name, which administrators change, then leaving
   it and, for administrators, deleting it, each asked once more; deleting asks for the name.
 -->
 <script setup lang="ts">
 import { computed, ref, useId, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   deleteWorkspace,

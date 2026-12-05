@@ -1,9 +1,9 @@
-import type { Editor } from '@open-pencil/core'
-import { DEFAULT_TEXT_HEIGHT, DEFAULT_TEXT_WIDTH } from '@open-pencil/core/constants'
-import type { NodeType, SceneNode } from '@open-pencil/scene-graph'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import { generatedFrameText, SHAPE_WITH_TEXT_SIZE } from '@open-pencil/scene-graph/generated'
-import Matrix from '@open-pencil/scene-graph/matrix'
+import type { Editor } from '@onnich/core'
+import { DEFAULT_TEXT_HEIGHT, DEFAULT_TEXT_WIDTH } from '@onnich/core/constants'
+import type { NodeType, SceneNode } from '@onnich/scene-graph'
+import { getWorldMatrix } from '@onnich/scene-graph/coordinate'
+import { generatedFrameText, SHAPE_WITH_TEXT_SIZE } from '@onnich/scene-graph/generated'
+import Matrix from '@onnich/scene-graph/matrix'
 
 import { findDrawParent } from '#vue/shared/input/drop-target'
 import { gridRounding } from '#vue/shared/input/snap/resolve'
@@ -78,7 +78,7 @@ export function handleDrawMove(
   cx: number,
   cy: number,
   shiftKey: boolean,
-  // Forevector: ⌥ draws from the centre, as in Figma; lines keep their start.
+  // ⌥ draws from the centre, as in Figma; lines keep their start.
   altKey = false
 ) {
   const point = d.toLocal(cx, cy)

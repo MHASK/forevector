@@ -1,12 +1,12 @@
 /**
- * Forevector: the Changes tab's frame images, drawn when they are needed (plans: `diff.md`,
+ * The Changes tab's frame images, drawn when they are needed (plans: `diff.md`,
  * Performance): the frame being read first, then the next one in the tree while the reader looks,
  * each drawn once per state of its two sides (the engine's render cache). Nothing draws until the
  * page has a renderer to draw with.
  */
 import { inject, shallowRef, watch, type InjectionKey, type Ref } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@onnich/std/errors'
 
 import { createFrameRenderCache, renderFrameDiff } from '@/app/forevector/versions/engine/render'
 import type { FrameDiffRender } from '@/app/forevector/versions/engine/types'

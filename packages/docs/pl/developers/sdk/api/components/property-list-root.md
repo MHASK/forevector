@@ -13,8 +13,8 @@ import { data } from '#docs-api/components/property-list.data'
 
 ```vue
 <script setup lang="ts">
-import { PropertyListRoot } from '@open-pencil/vue/primitives/PropertyList'
-import { useEditorPropertyList } from '@open-pencil/vue/controls/property-list'
+import { PropertyListRoot } from '@onnich/vue/primitives/PropertyList'
+import { useEditorPropertyList } from '@onnich/vue/controls/property-list'
 const fills = useEditorPropertyList('fills')
 </script>
 

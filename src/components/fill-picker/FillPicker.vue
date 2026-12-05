@@ -3,23 +3,19 @@ import { PopoverClose, PopoverContent, PopoverPortal, PopoverTrigger } from 'rek
 import { tv } from 'tailwind-variants'
 import { computed, type VNode } from 'vue'
 
-import type { Fill } from '@open-pencil/scene-graph'
-import {
-  defaultMeshGradient,
-  type MeshGradient,
-  type MeshPaint
-} from '@open-pencil/scene-graph/mesh'
-import type { ShaderPaint, ShaderPreset } from '@open-pencil/scene-graph/shaders'
-import { applySolidFillColor, type OkHCLControls } from '@open-pencil/vue/controls/color-model'
-import { DEFAULT_SHADER_PRESET } from '@open-pencil/vue/controls/shader'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useRetainedPopup } from '@open-pencil/vue/lifecycle/retention'
+import type { Fill } from '@onnich/scene-graph'
+import { defaultMeshGradient, type MeshGradient, type MeshPaint } from '@onnich/scene-graph/mesh'
+import type { ShaderPaint, ShaderPreset } from '@onnich/scene-graph/shaders'
+import { applySolidFillColor, type OkHCLControls } from '@onnich/vue/controls/color-model'
+import { DEFAULT_SHADER_PRESET } from '@onnich/vue/controls/shader'
+import { useMessages } from '@onnich/vue/i18n'
+import { useRetainedPopup } from '@onnich/vue/lifecycle/retention'
 import {
   pickerOutsideHandlers,
   usePickerGesture,
   type PickerKeepOpen
-} from '@open-pencil/vue/primitives/ColorPicker'
-import { FillRoot, type FillActions, type FillCategory } from '@open-pencil/vue/primitives/Fill'
+} from '@onnich/vue/primitives/ColorPicker'
+import { FillRoot, type FillActions, type FillCategory } from '@onnich/vue/primitives/Fill'
 
 import ColorPickerPanel from '@/components/color-picker-panel/ColorPickerPanel.vue'
 import { useEyedropperKeepOpen } from '@/components/color-picker-panel/eyedropper'
@@ -66,7 +62,7 @@ const {
   layerSize?: { width: number; height: number } | null
 }>()
 /**
- * An image fill's swatch shows its image, covering the swatch as Fill would. Forevector: a video
+ * An image fill's swatch shows its image, covering the swatch as Fill would. A video
  * fill's shows its poster frame.
  */
 const image = useImageFill(() =>
@@ -176,7 +172,7 @@ const outside = pickerOutsideHandlers(() => keepPickerOpen)
 <template>
   <FillRoot :fill="fill" @update="update" v-slot="root">
     <AppPopoverRoot v-model:open="popupOpen" overlay-kind="picker" @update:open="onOpenChange">
-      <!-- Forevector: a fill row may open the picker from its own trigger, such as an image
+      <!-- A fill row may open the picker from its own trigger, such as an image
       fill's thumbnail; the swatch is the default. -->
       <PopoverTrigger as-child>
         <slot name="trigger">
@@ -191,7 +187,7 @@ const outside = pickerOutsideHandlers(() => keepPickerOpen)
 
       <PopoverPortal v-if="portalActive">
         <!-- Top-aligned, so switching paint types changes only its bottom, as in Figma; the
-             collision shift moves it only to stay in the window. Forevector: a solid paint is
+             collision shift moves it only to stay in the window. A solid paint is
              the measured 530 wide picker with the paint types as its strip tabs; the other types
              keep the strip over a 280 wide body, the panel width, padded 12. -->
         <PopoverContent

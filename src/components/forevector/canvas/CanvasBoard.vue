@@ -85,7 +85,7 @@ function onLoad() {
   const listeners: [EventTarget, string, EventListener, AddEventListenerOptions?][] = [
     [doc, 'pointermove', send('move')],
     [doc, 'pointerdown', send('down')],
-    // Forevector: releases end drags and Space-panning, which would otherwise stick when the
+    // Releases end drags and Space-panning, which would otherwise stick when the
     // pointer or the key comes up over an artboard.
     [doc, 'pointerup', send('up')],
     [doc, 'keyup', send('keyup')],

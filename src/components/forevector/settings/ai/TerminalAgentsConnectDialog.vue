@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { ConnectPlan } from '@/app/forevector/automation/agent-connect'
 import AppButton from '@/components/ui/button/AppButton.vue'
@@ -13,7 +13,7 @@ import AppSwitch from '@/components/ui/toggle/AppSwitch.vue'
 import theme from '@/theme/forevector/settings-agent-connect'
 
 /**
- * Forevector: the preview before one-click connect writes the MCP settings of another app: the
+ * The preview before one-click connect writes the MCP settings of another app: the
  * file it writes, the change line by line, and for Codex whether its tools may run without asking.
  * Nothing is written until the person presses Connect; the section writes it then.
  */

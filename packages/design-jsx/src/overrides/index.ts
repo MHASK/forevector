@@ -1,8 +1,8 @@
 import * as v from 'valibot'
 
-import type { ColorProfile, SceneNode, ArcData, NodeType } from '@open-pencil/scene-graph'
-import { colorToFill } from '@open-pencil/scene-graph/color'
-import { parseCSSGridTracks, parseCSSNumber } from '@open-pencil/scene-graph/css'
+import type { ColorProfile, SceneNode, ArcData, NodeType } from '@onnich/scene-graph'
+import { colorToFill } from '@onnich/scene-graph/color'
+import { parseCSSGridTracks, parseCSSNumber } from '@onnich/scene-graph/css'
 import {
   autoLayoutSizingFields,
   clampFontSize,
@@ -15,9 +15,9 @@ import {
   parseAutoLayoutDirection,
   parseCounterAxisAlign,
   parsePrimaryAxisAlign
-} from '@open-pencil/scene-graph/layout'
-import type { Size } from '@open-pencil/scene-graph/primitives'
-import type { JSONObject } from '@open-pencil/std/json'
+} from '@onnich/scene-graph/layout'
+import type { Size } from '@onnich/scene-graph/primitives'
+import type { JSONObject } from '@onnich/std/json'
 
 import { DESIGN_JSX_STYLE_KEYS, designJSXProp } from '../definitions'
 import {

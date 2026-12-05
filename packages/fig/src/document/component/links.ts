@@ -1,13 +1,13 @@
-import { stringToGuid } from '@open-pencil/kiwi/fig/guid'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { instanceMainComponent } from '@open-pencil/scene-graph/instances'
+import { stringToGuid } from '@onnich/kiwi/fig/guid'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { instanceMainComponent } from '@onnich/scene-graph/instances'
 
 /**
  * A component set's boolean, text, instance swap, and slot properties are its own, but a .fig
  * file gives every variant a copy of each under an id of its own, linked to the set's by
  * `parentPropDefId`; the variant's layers bind to its copy, and an instance of the variant
  * assigns it. Figma's scripts see only the set's property, whichever variant shows (desktop
- * 126), and OpenPencil keeps the set's alone, as it does for the sets it makes.
+ * 126), and Onnich keeps the set's alone, as it does for the sets it makes.
  */
 
 /** A variant's copies, each by its own id to the id of the set property it copies. */

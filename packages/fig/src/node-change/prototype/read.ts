@@ -1,7 +1,7 @@
 import * as v from 'valibot'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString, isUnsetGuid } from '@open-pencil/kiwi/fig/guid'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { guidToString, isUnsetGuid } from '@onnich/kiwi/fig/guid'
 import {
   PROTOTYPE_KEY_DEVICES,
   type OverflowDirection,
@@ -16,17 +16,17 @@ import {
   type PrototypeTriggerType,
   type SceneNode,
   type ScrollBehavior
-} from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { SLIDE_TRANSITION_STYLES } from '@open-pencil/scene-graph/slides'
-import { remapReactionDestinations } from '@open-pencil/scene-graph/transfer'
+} from '@onnich/scene-graph'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { SLIDE_TRANSITION_STYLES } from '@onnich/scene-graph/slides'
+import { remapReactionDestinations } from '@onnich/scene-graph/transfer'
 
 import { float32Decimal } from '../basics'
 import { easingFromAction } from '../slides/motion'
 import { guidSchema } from '../slides/schema'
 
 /**
- * Forevector: a record's prototype as the model keeps it. Figma writes enums by name, so a value
+ * A record's prototype as the model keeps it. Figma writes enums by name, so a value
  * this does not know reads as unsupported and the saved record keeps it (`write.ts`).
  */
 
@@ -108,7 +108,7 @@ export function interactionKey(record: InteractionRecord, index: number): string
   return record.id ? guidToString(record.id) : `#${index}`
 }
 
-/** The model's trigger for a name Figma writes, or undefined for one Tomadora does not run. */
+/** The model's trigger for a name Figma writes, or undefined for one Onnich does not run. */
 export function modelTrigger(name: string): PrototypeTriggerType | undefined {
   return TRIGGERS[name]
 }

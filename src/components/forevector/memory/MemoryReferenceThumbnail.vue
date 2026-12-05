@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Forevector: a pinned frame drawn small, from the editor's shared layer thumbnails, while it is
+ * A pinned frame drawn small, from the editor's shared layer thumbnails, while it is
  * on screen. A frame on a page not loaded yet, or one that draws nothing, shows the frame glyph.
  */
 import { useElementVisibility } from '@vueuse/core'

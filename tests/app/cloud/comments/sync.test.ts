@@ -3,20 +3,20 @@ import { afterEach, describe, expect, test } from 'bun:test'
 
 import * as v from 'valibot'
 
-import { CloudAPIError } from '@open-pencil/cloud/client'
+import { CloudAPIError } from '@onnich/cloud/client'
 import {
   CLOUD_API_MAX_BODY_BYTES,
   importCommentThreadsSchema,
   type ImportCommentThreadsInput
-} from '@open-pencil/cloud/contract'
+} from '@onnich/cloud/contract'
 import {
   createCommentReply,
   createCommentThread,
   deleteCommentThread,
   readComments,
   writeComments
-} from '@open-pencil/scene-graph/comments'
-import { createDeferred } from '@open-pencil/std/async'
+} from '@onnich/scene-graph/comments'
+import { createDeferred } from '@onnich/std/async'
 
 import { followCloudComments, type CloudCommentTarget } from '@/app/cloud/comments/sync'
 import { commentsKeptElsewhere } from '@/app/comments/document'
@@ -225,7 +225,7 @@ describe('Cloud comments in a tab', () => {
     await follower.idle()
     expect(server.calls).toContain('read')
 
-    const mine = addThread(store, pageId, '[@Ben](openpencil://person/acc-ben) look')
+    const mine = addThread(store, pageId, '[@Ben](onnich://person/acc-ben) look')
     await follower.idle()
     expect(server.threads.get(mine.id)?.comments[0]?.mentions).toEqual(['acc-ben'])
   })
@@ -256,7 +256,7 @@ describe('Cloud comments in a tab', () => {
     const mine = addThread(store, pageId, 'Tighten it')
     await follower.idle()
     // Ben names Ana while her reply is on its way, so the room's message comes after its answer.
-    server.othersReply(mine.id, '[@Ana](openpencil://person/ana) look', ['ana'])
+    server.othersReply(mine.id, '[@Ana](onnich://person/ana) look', ['ana'])
     const [current] = readComments(store.graph)
     if (!current) throw new Error('The thread is missing')
     const reply = createCommentReply({ name: 'Ana' }, 'And the body', NOW)
@@ -288,7 +288,7 @@ describe('Cloud comments in a tab', () => {
     }
     const stale = follower.changed(mine.id)
     await read.promise
-    server.othersReply(mine.id, '[@Ana](openpencil://person/ana) look', ['ana'])
+    server.othersReply(mine.id, '[@Ana](onnich://person/ana) look', ['ana'])
     const [current] = readComments(store.graph)
     if (!current) throw new Error('The thread is missing')
     const reply = createCommentReply({ name: 'Ana' }, 'And the body', NOW)
@@ -310,7 +310,7 @@ describe('Cloud comments in a tab', () => {
     const id = server.others(pageId, 'Ben’s words')
     const follower = follow()
     await follower.idle()
-    server.othersReply(id, '[@Ana](openpencil://person/ana) see above', ['ana'])
+    server.othersReply(id, '[@Ana](onnich://person/ana) see above', ['ana'])
     const [theirs] = readComments(store.graph)
     if (!theirs) throw new Error('The thread is missing')
     // Refused, so the tab reads every thread again.
@@ -333,7 +333,7 @@ describe('Cloud comments in a tab', () => {
     const follower = follow()
     await follower.idle()
     const id = server.others(pageId, 'Look')
-    server.othersReply(id, '[@Ana](openpencil://person/ana) you too', ['ana'])
+    server.othersReply(id, '[@Ana](onnich://person/ana) you too', ['ana'])
     server.requests.get = async (threadId) => {
       await released.promise
       return get(threadId)

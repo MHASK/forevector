@@ -1,8 +1,8 @@
 /**
- * Forevector: what a run changed, as its task tells every member (`run.changes`): a Live run's
+ * What a run changed, as its task tells every member (`run.changes`): a Live run's
  * pieces from its edit log, outermost first; a Suggest run's suggestions still waiting.
  */
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import type { RunChange } from '@/app/forevector/work/types'
 

@@ -1,4 +1,4 @@
-import { panelFieldBase } from '@open-pencil/theme'
+import { panelFieldBase } from '@onnich/theme'
 
 /**
  * A panel field that shows a value without editing it as a number: Auto in a gap field, a typed
@@ -7,7 +7,7 @@ import { panelFieldBase } from '@open-pencil/theme'
  */
 const panelFieldShellTheme = {
   slots: {
-    // Forevector: the measured field's 24px prefix cell in the control-icon grey, 12/16 values.
+    // The measured field's 24px prefix cell in the control-icon grey, 12/16 values.
     root: [panelFieldBase, 'flex items-center overflow-hidden text-xs'],
     leading:
       'flex w-6 shrink-0 items-center justify-center self-stretch text-control-icon select-none [&_svg]:size-3 [&>*]:pointer-events-none',

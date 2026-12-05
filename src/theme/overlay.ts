@@ -1,6 +1,6 @@
 /**
  * The surface of everything that floats above the editor: popovers, menus, lists, pickers,
- * and cards. Forevector: the measured popup, the panel grey with no border of its own; its edge is
+ * and cards. The measured popup, the panel grey with no border of its own; its edge is
  * a 1px ring inside the shadow (`--fv-shadow-menu`), radius 12.5. Menus and lists also take the
  * translucent grey and re-point the panel slots through `role="menu"` and `data-surface="menu"`
  * (forevector/chrome.css).
@@ -16,7 +16,7 @@ export const floatingMotion =
   'animate-in fade-in-0 zoom-in-97 duration-150 ease-out data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-100 data-[state=closed]:ease-in motion-reduce:animate-none'
 
 /**
- * A one-line tooltip. Forevector: the measured tooltip (panel-spec § 18a), the lighter translucent
+ * A one-line tooltip. The measured tooltip (panel-spec § 18a), the lighter translucent
  * grey blurred 12 behind, a 1px outline just inside its edge (`--color-tooltip-border`, none in
  * light), radius 7.5, its own text colour and drop shadow.
  */

@@ -4,7 +4,6 @@ import {
   CLOUD_DISCOVERY_PATH,
   CLOUD_PROTOCOL_VERSION,
   isEditorVersionAtLeast,
-  LEGACY_CLOUD_DISCOVERY_PATH,
   parseCloudDiscovery
 } from '#cloud/contract'
 
@@ -48,8 +47,6 @@ const discovery = {
 describe('Cloud discovery contract', () => {
   test('publishes the stable discovery path and protocol version', () => {
     expect(CLOUD_DISCOVERY_PATH).toBe('/.well-known/tomadora')
-    // Forevector: upstream's address, where desktop apps from before the rename ask.
-    expect(LEGACY_CLOUD_DISCOVERY_PATH).toBe('/.well-known/openpencil')
     expect(CLOUD_PROTOCOL_VERSION).toBe('1')
   })
 

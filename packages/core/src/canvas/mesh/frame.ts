@@ -1,5 +1,5 @@
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { CanvasKit } from '@onnich/canvaskit'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 import {
   isMeshFrameCurrent,
   meshOfPaint,
@@ -7,14 +7,10 @@ import {
   withMeshPaints,
   type MeshGradient,
   type MeshPaint
-} from '@open-pencil/scene-graph/mesh'
-import {
-  stillContentKey,
-  stillFrameEncoding,
-  stillFramePixels
-} from '@open-pencil/scene-graph/paints'
-import type { Size } from '@open-pencil/scene-graph/primitives'
-import { randomHex } from '@open-pencil/std/random'
+} from '@onnich/scene-graph/mesh'
+import { stillContentKey, stillFrameEncoding, stillFramePixels } from '@onnich/scene-graph/paints'
+import type { Size } from '@onnich/scene-graph/primitives'
+import { randomHex } from '@onnich/std/random'
 
 import { getCanvasKit } from '#core/canvaskit'
 

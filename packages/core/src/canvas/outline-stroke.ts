@@ -1,10 +1,10 @@
 import { omit, pick } from 'es-toolkit/object'
 
-import type { Path } from '@open-pencil/canvaskit'
-import type { Fill, SceneGraph, SceneNode, VectorNetwork } from '@open-pencil/scene-graph'
-import { getNodeLocalMatrix, localTransformFromWorld } from '@open-pencil/scene-graph/coordinate'
-import { copyFills } from '@open-pencil/scene-graph/copy'
-import Matrix from '@open-pencil/scene-graph/matrix'
+import type { Path } from '@onnich/canvaskit'
+import type { Fill, SceneGraph, SceneNode, VectorNetwork } from '@onnich/scene-graph'
+import { getNodeLocalMatrix, localTransformFromWorld } from '@onnich/scene-graph/coordinate'
+import { copyFills } from '@onnich/scene-graph/copy'
+import Matrix from '@onnich/scene-graph/matrix'
 
 import {
   baseShapePath,
@@ -45,7 +45,7 @@ const KEPT_FIELDS = [
   'opacity',
   'blendMode',
   'effects',
-  // Forevector: the layer's CSS-style filters.
+  // The layer's CSS-style filters.
   'filters',
   'visible',
   'locked',

@@ -126,7 +126,7 @@ Przycisk kopiowania nad arkuszem stylów kopiuje wszystkie kolekcje jako CSS alb
 
 ## Importowanie i eksportowanie tokenów projektowych
 
-Zmienne i style przenoszą się między OpenPencil, Figmą i kodem jako [tokeny projektowe](https://www.designtokens.org/).
+Zmienne i style przenoszą się między Onnich, Figmą i kodem jako [tokeny projektowe](https://www.designtokens.org/).
 
 - **Eksport:** w menu kopiowania arkusza stylów wybierz **Eksportuj jako tokeny projektowe**. Dostaniesz plik zip z osobnym plikiem dla każdego trybu, który Figma importuje jako tryb, oraz ze stylami tekstu i efektów.
 - **Import:** kliknij **Importuj tokeny projektowe** u góry okna i wybierz pliki tokenów albo plik zip. Działają pliki z Figmy i Tokens Studio.

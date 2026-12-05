@@ -102,7 +102,7 @@ export const panelMessageDefaults = {
 
   page: 'Page',
   selectionColors: 'Selection colors',
-  /** Forevector: lists every Selection colors row once the first few show. */
+  /** Lists every Selection colors row once the first few show. */
   seeAllSelectionColors: count({ one: 'See all {count} colors', many: 'See all {count} colors' }),
   frame: 'Frame',
   group: 'Group',
@@ -141,7 +141,7 @@ export const panelMessageDefaults = {
   iconSetMacAppOnly: 'Mac app',
   iconSetNeedsNewerMacOS: 'macOS 14+',
   sfSymbolsNeedMacApp:
-    'SF Symbols are drawn by macOS, so they are offered in the Tomadora app for Mac.',
+    'SF Symbols are drawn by macOS, so they are offered in the Onnich app for Mac.',
   sfSymbolsNeedNewerMacOS: 'SF Symbols need macOS 14 or later, which draws them as outlines.',
   redrawIcon: 'Redraw icon',
   redrawEditedIconDescription:
@@ -242,7 +242,7 @@ export const panelMessageDefaults = {
   addFill: 'Add fill',
   addStroke: 'Add stroke',
   addEffect: 'Add effect',
-  // Forevector: the Shadow, Inner shadow, and Filters sections, and CSS-style layer filters.
+  // The Shadow, Inner shadow, and Filters sections, and CSS-style layer filters.
   shadow: 'Shadow',
   filters: 'Filters',
   filterType: 'Filter',
@@ -257,7 +257,7 @@ export const panelMessageDefaults = {
   filterHueRotate: 'Hue rotate',
   filterInvert: 'Invert',
   filterSepia: 'Sepia',
-  // Forevector: shader effects, which the Filters section's + offers (scene-graph/shaders/effects).
+  // Shader effects, which the Filters section's + offers (scene-graph/shaders/effects).
   shaders: 'Shaders',
   shaderEffect: 'Shader',
   shaderEffectType: 'Shader effect',
@@ -401,7 +401,7 @@ export const panelMessageDefaults = {
   noVariablesFound: 'No variables found',
   addAutoLayout: 'Add auto layout',
   removeAutoLayout: 'Remove auto layout',
-  /** Forevector: Layout's Wrap button, Resize to fit, Absolute position row; Blending section. */
+  /** Layout's Wrap button, Resize to fit, Absolute position row; Blending section. */
   wrapInAutoLayout: 'Wrap in auto layout',
   resizeToFit: 'Resize to fit',
   blending: 'Blending',

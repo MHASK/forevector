@@ -5,7 +5,7 @@ import { projectRoomPassRequestSchema, projectRoomPassSchema } from '../collabor
 import { uuidParamSchema } from './params'
 import { at } from './route'
 
-/** Forevector: what a room pass route may answer besides its result. */
+/** What a room pass route may answer besides its result. */
 export const ROOM_PASS_ERRORS = {
   not_found: {},
   invalid_request: {}
@@ -14,7 +14,7 @@ export const ROOM_PASS_ERRORS = {
 const route = oc.errors(ROOM_PASS_ERRORS)
 
 /**
- * Forevector: passes to the peer-to-peer rooms of a project's files, which the members' tabs show
+ * Passes to the peer-to-peer rooms of a project's files, which the members' tabs show
  * each other there (`../collaboration.ts`). The server signs each one with the person's role over
  * the project's files as it is now, so taking a role away ends the passes it gave as they run
  * out. A signed-in session alone reaches it.

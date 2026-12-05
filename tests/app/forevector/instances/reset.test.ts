@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 
-import { OVERRIDE_PROPERTIES } from '@open-pencil/core'
-import { messageDefaults } from '@open-pencil/vue/i18n'
+import { OVERRIDE_PROPERTIES } from '@onnich/core'
+import { messageDefaults } from '@onnich/vue/i18n'
 
 import { RESET_LABELS, sectionOverrideProperty } from '@/app/forevector/instances/reset'
 

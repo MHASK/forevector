@@ -2,10 +2,10 @@ import { describe, expect, test } from 'bun:test'
 
 import { computed, ref } from 'vue'
 
-import { createEditor } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { createRect, firstPageId, makeSceneGraph } from '@open-pencil/test-support/scene'
-import { MIXED, type MixedValue } from '@open-pencil/vue/controls/node-props'
+import { createEditor } from '@onnich/core'
+import type { SceneNode } from '@onnich/scene-graph'
+import { createRect, firstPageId, makeSceneGraph } from '@onnich/test-support/scene'
+import { MIXED, type MixedValue } from '@onnich/vue/controls/node-props'
 
 import { createAppearanceActions, createAppearanceState } from '#vue/controls/appearance/helpers'
 function appearanceState(node: SceneNode, multi = false) {

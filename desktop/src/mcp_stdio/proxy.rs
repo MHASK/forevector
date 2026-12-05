@@ -22,12 +22,12 @@ const RECONNECT_POLL: Duration = Duration::from_millis(500);
 /// How long closing the session may take once the client leaves.
 const CLOSE_TIMEOUT: Duration = Duration::from_secs(2);
 /// The id of the `initialize` the launcher sends itself to open a session again.
-const REOPEN_ID: &str = "tomadora-reopen";
+const REOPEN_ID: &str = "onnich-reopen";
 /// JSON-RPC's code for an error the server side defines.
 const SERVER_ERROR: i64 = -32000;
 const PARSE_ERROR: i64 = -32700;
 const NOT_RUNNING: &str =
-    "Tomadora is not open, or its MCP server is off. Open Tomadora, then try again.";
+    "Onnich is not open, or its MCP server is off. Open Onnich, then try again.";
 
 /// A session the launcher holds with the server.
 #[derive(Clone, Debug)]
@@ -255,7 +255,7 @@ impl Bridge {
                 Posted::Lost(format!("HTTP {status}"))
             }
             _ => Posted::Failed(format!(
-                "Tomadora's MCP server answered HTTP {status}: {body}"
+                "Onnich's MCP server answered HTTP {status}: {body}"
             )),
         }
     }
@@ -325,9 +325,9 @@ impl Bridge {
                     if let Posted::Failed(reason) | Posted::Lost(reason) =
                         self.post(&session, &initialized).await
                     {
-                        eprintln!("Tomadora did not take the reopened session: {reason}");
+                        eprintln!("Onnich did not take the reopened session: {reason}");
                     }
-                    eprintln!("Reconnected to Tomadora on port {}.", session.server.port);
+                    eprintln!("Reconnected to Onnich on port {}.", session.server.port);
                     *slot = Some(session.clone());
                     return Ok(session);
                 }
@@ -355,7 +355,7 @@ impl Bridge {
             (Some(id), Kind::Request | Kind::Initialize) => {
                 self.write(&error_reply(id.clone(), SERVER_ERROR, reason));
             }
-            _ => eprintln!("Could not pass a message to Tomadora: {reason}"),
+            _ => eprintln!("Could not pass a message to Onnich: {reason}"),
         };
         // Once more after a lost session, on the session opened in its place.
         for attempt in 0..2 {

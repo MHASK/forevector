@@ -1,5 +1,5 @@
 /**
- * Forevector: which comment threads this device's person has read (lead decision 6; spec §4.2).
+ * Which comment threads this device's person has read (lead decision 6; spec §4.2).
  * Paper and Figma keep unread per account on their servers; a file here is local or shared peer
  * to peer, so what someone read is kept on their device, never in the file, where one person
  * reading would mark the thread read for everyone. Per file, each thread holds the moment it was
@@ -14,8 +14,8 @@ import { omit } from 'es-toolkit'
 import * as v from 'valibot'
 import { computed, watch, type Ref } from 'vue'
 
-import type { CommentReply, CommentThread } from '@open-pencil/scene-graph'
-import { liveReplies } from '@open-pencil/scene-graph/comments'
+import type { CommentReply, CommentThread } from '@onnich/scene-graph'
+import { liveReplies } from '@onnich/scene-graph/comments'
 
 import { roomForStore } from '@/app/collab/rooms'
 import { documentIdentity, isSavedIdentity } from '@/app/document/identity'

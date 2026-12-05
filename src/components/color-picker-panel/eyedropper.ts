@@ -1,6 +1,6 @@
-import { useEditor } from '@open-pencil/vue'
-import { pressAnswersEyedropper } from '@open-pencil/vue/canvas/eyedropper'
-import type { PickerKeepOpen } from '@open-pencil/vue/primitives/ColorPicker'
+import { useEditor } from '@onnich/vue'
+import { pressAnswersEyedropper } from '@onnich/vue/canvas/eyedropper'
+import type { PickerKeepOpen } from '@onnich/vue/primitives/ColorPicker'
 
 /**
  * A document color picker's `keepOpen`: the caller's own rule, plus the canvas press that answers

@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { ColorProfile } from '@open-pencil/scene-graph'
-import { okhclInProfile, type OkHCLColor } from '@open-pencil/scene-graph/color'
-import { HUE_CHANGE_MODES, mapHueChange } from '@open-pencil/vue/controls/color-model'
+import type { ColorProfile } from '@onnich/scene-graph'
+import { okhclInProfile, type OkHCLColor } from '@onnich/scene-graph/color'
+import { HUE_CHANGE_MODES, mapHueChange } from '@onnich/vue/controls/color-model'
 
 function shows(color: OkHCLColor, profile: ColorProfile = 'srgb') {
   return !okhclInProfile(color, profile).clipped

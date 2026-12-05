@@ -1,7 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { exportFigFile, readFigFile } from '@open-pencil/core/io/formats/fig'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import { exportFigFile, readFigFile } from '@onnich/core/io/formats/fig'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { maxOf } from '@onnich/std/arrays'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { buildWelcomeGraph } from '@/app/forevector/welcome/build'
 import { welcomeCopy } from '@/app/forevector/welcome/copy'
@@ -52,13 +54,13 @@ describe('welcome file', async () => {
   })
 
   test('leaves room above every variant for the name the canvas writes there', () => {
-    const [set] = all.filter((node) => node.type === 'COMPONENT_SET')
+    const set = expectDefined(all.find((node) => node.type === 'COMPONENT_SET'))
     const variants = graph.getChildren(set.id)
     const rows = Map.groupBy(variants, (node) => node.y)
     expect([...rows.values()].map((list) => list.length)).toEqual([2, 2])
     const [first, second] = [...rows.values()]
     expect(first[0].y).toBeGreaterThanOrEqual(60)
-    const firstBottom = Math.max(...first.map((node) => node.y + node.height))
+    const firstBottom = maxOf(first.map((node) => node.y + node.height))
     expect(second[0].y - firstBottom).toBeGreaterThanOrEqual(60)
   })
 

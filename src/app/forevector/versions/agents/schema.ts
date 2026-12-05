@@ -1,5 +1,5 @@
 /**
- * Forevector: what an agent run records for its reviewer, as its task's run carries it to every
+ * What an agent run records for its reviewer, as its task's run carries it to every
  * member (`agentRunSchema` in `work/schema.ts`). Text only: the screens' pictures are drawn from
  * the branch on the device that shows them, never stored here, since a space reaches the server's
  * text copy.

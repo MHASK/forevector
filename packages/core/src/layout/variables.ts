@@ -1,8 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import {
-  reconcileVariableBindingUpdates,
-  type BindingScope
-} from '@open-pencil/scene-graph/variables'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { reconcileVariableBindingUpdates, type BindingScope } from '@onnich/scene-graph/variables'
 
 import { computeLayout, computeSubtreeLayouts } from '#core/layout'
 import { textAutoResizeChanges } from '#core/layout/text-auto-resize'

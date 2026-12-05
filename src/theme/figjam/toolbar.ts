@@ -1,8 +1,8 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 const figJamToolbarTheme = {
   slots: {
-    // Forevector: spaced as Aura's floating selection bar (aura-shell
+    // Spaced as Aura's floating selection bar (aura-shell
     // `components/ui/tasks-selection-bar.css`): padded 6, controls 4 apart, and a divider 1px by 16
     // with 4 either side in the line colour. Its 32px controls keep the editor's size.
     bar: 'flex max-w-[calc(100vw-1rem)] items-center gap-1 overflow-x-auto p-1.5',

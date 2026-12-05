@@ -1,10 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import {
-  hasInstanceOverride,
-  setInstanceOverride
-} from '@open-pencil/scene-graph/instances/overrides'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import { hasInstanceOverride, setInstanceOverride } from '@onnich/scene-graph/instances/overrides'
 import {
   claimSlotContent,
   clearSlotContent,
@@ -12,7 +9,7 @@ import {
   resetSlotContent,
   slotPropertyId,
   slotScope
-} from '@open-pencil/scene-graph/slots'
+} from '@onnich/scene-graph/slots'
 
 import { observeWrites } from '../helpers/observe'
 

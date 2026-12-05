@@ -8,8 +8,8 @@ import IconLucidePanelLeft from '~icons/lucide/panel-left'
 import IconLucidePanelRight from '~icons/lucide/panel-right'
 import IconLucidePanelTop from '~icons/lucide/panel-top'
 
-import { resolveEditorProfile } from '@open-pencil/core'
-import type { PlacedStatusLabel } from '@open-pencil/core/canvas'
+import { resolveEditorProfile } from '@onnich/core'
+import type { PlacedStatusLabel } from '@onnich/core/canvas'
 import {
   AUTO_LAYOUT_PADDING_EDITOR_OFFSET_X,
   AUTO_LAYOUT_PADDING_EDITOR_OFFSET_Y,
@@ -17,19 +17,19 @@ import {
   COMPONENT_LABEL_ICON_SIZE,
   SECTION_TITLE_GAP,
   SECTION_TITLE_HEIGHT
-} from '@open-pencil/core/constants'
-import { screenToWorld, worldToScreen, type ViewportTransform } from '@open-pencil/core/geometry'
-import { PlayIslands, useCanvasInput } from '@open-pencil/vue/canvas'
-import { useCanvasDrop } from '@open-pencil/vue/canvas/drop'
-import { useEyedropperLoupe } from '@open-pencil/vue/canvas/eyedropper'
-import { useCanvasIssueMarkers } from '@open-pencil/vue/canvas/issues'
-import { useCanvasVirtualReference } from '@open-pencil/vue/canvas/overlays'
-import { useCanvasStatusLabels } from '@open-pencil/vue/canvas/statuses'
-import { useCanvas } from '@open-pencil/vue/canvas/surface'
-import { useTextEdit } from '@open-pencil/vue/canvas/text-edit'
-import { toolCursor } from '@open-pencil/vue/editor/tool-cursor'
-import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
-import { autoLayoutValueAnchor, type AutoLayoutValueField } from '@open-pencil/vue/shared/input'
+} from '@onnich/core/constants'
+import { screenToWorld, worldToScreen, type ViewportTransform } from '@onnich/core/geometry'
+import { PlayIslands, useCanvasInput } from '@onnich/vue/canvas'
+import { useCanvasDrop } from '@onnich/vue/canvas/drop'
+import { useEyedropperLoupe } from '@onnich/vue/canvas/eyedropper'
+import { useCanvasIssueMarkers } from '@onnich/vue/canvas/issues'
+import { useCanvasVirtualReference } from '@onnich/vue/canvas/overlays'
+import { useCanvasStatusLabels } from '@onnich/vue/canvas/statuses'
+import { useCanvas } from '@onnich/vue/canvas/surface'
+import { useTextEdit } from '@onnich/vue/canvas/text-edit'
+import { toolCursor } from '@onnich/vue/editor/tool-cursor'
+import { useViewportKind } from '@onnich/vue/editor/viewport-kind'
+import { autoLayoutValueAnchor, type AutoLayoutValueField } from '@onnich/vue/shared/input'
 
 import { useAIChat } from '@/app/ai/chat/use'
 import { useEditorStore } from '@/app/editor/active-store'
@@ -37,6 +37,8 @@ import { useCanvasCollaborationAwareness } from '@/app/editor/canvas/collaborati
 import { createCanvasContextSelection } from '@/app/editor/canvas/context-selection'
 import { canvasOverlayObstacles } from '@/app/editor/canvas/obstacles'
 import { requestTextLink } from '@/app/editor/text-link'
+import { useGpuScene } from '@/app/forevector/renderer/gpu-scene'
+import { effectiveRenderer } from '@/app/forevector/renderer/preference'
 import { useVideoPlayback } from '@/app/forevector/video/playback'
 import { editorMode } from '@/app/forevector/workspace'
 import { useFollowView } from '@/app/presence/follow-view'
@@ -48,11 +50,12 @@ import CommentsLayer from '@/components/comments/CommentsLayer.vue'
 import IssueMarkerTooltip from '@/components/design-check/IssueMarkerTooltip.vue'
 import SelectionToolbar from '@/components/figjam/SelectionToolbar.vue'
 import CursorChat from '@/components/forevector/presence/CursorChat.vue'
-// Forevector: the prototype's connections, drawn while the Prototype tab shows.
+// The prototype's connections, drawn while the Prototype tab shows.
 import PrototypeConnections from '@/components/forevector/prototype/PrototypeConnections.vue'
-// Forevector: reviews on the canvas: covered frames' outline, the request popover, See changes.
+// Reviews on the canvas: covered frames' outline, the request popover, See changes.
+import GpuSceneOverlay from '@/components/forevector/renderer/GpuSceneOverlay.vue'
 import ReviewsOverlay from '@/components/forevector/reviews/editor/ReviewsOverlay.vue'
-// Forevector: an agent's suggestions for this document (Suggest mode), with their preview.
+// An agent's suggestions for this document (Suggest mode), with their preview.
 import SuggestOverlay from '@/components/forevector/versions/agents/SuggestOverlay.vue'
 import CanvasVideoControls from '@/components/forevector/video/CanvasVideoControls.vue'
 import PreparationOverlay from '@/components/preparation/canvas/PreparationOverlay.vue'
@@ -78,6 +81,16 @@ const { paneId } = defineProps<{
 const store = useEditorStore()
 const sceneCanvasRef = ref<HTMLCanvasElement | null>(null)
 const canvasRef = ref<HTMLCanvasElement | null>(null)
+const gpuCanvasRef = ref<HTMLCanvasElement | null>(null)
+const soleCanvasPane = () => store.visiblePaneCount.value === 1
+const { replacement: gpuSceneReplacement, status: gpuSceneStatus } = useGpuScene(
+  store,
+  gpuCanvasRef,
+  soleCanvasPane
+)
+const showsGpuSceneOverlay = computed(
+  () => import.meta.env.DEV && soleCanvasPane() && effectiveRenderer.value === 'gpu'
+)
 
 const isActivePane = computed(() => !paneId || store.activePaneId.value === paneId)
 const area = useTemplateRef<HTMLElement>('area')
@@ -124,10 +137,13 @@ function canvasReady() {
   detachCanvas ??= store.preparationController.attachCanvas()
 }
 
-// Forevector: the scene canvas also plays video fills.
+// The scene canvas also plays video fills.
 const sceneCanvas = useCanvas(sceneCanvasRef, store, {
   layer: 'scene',
   onFrame: (view) => {
+    // A frame drawn where the last was leaves the overlays be; each frame drew them again.
+    const drawn = drawnView.value
+    if (drawn?.panX === view.panX && drawn.panY === view.panY && drawn.zoom === view.zoom) return
     drawnView.value = view
   },
   onReady: canvasReady,
@@ -142,7 +158,8 @@ const sceneCanvas = useCanvas(sceneCanvasRef, store, {
   onViewportMove,
   onPresentation: (colorSpace) => {
     store.state.canvasPresentation = colorSpace
-  }
+  },
+  sceneReplacement: gpuSceneReplacement
 })
 useVideoPlayback({
   editor: store,
@@ -201,7 +218,7 @@ const {
   activatePane,
   () => isActivePane.value,
   () => appPreferences.value.navigation.zoomSpeed,
-  // Forevector: Dev Mode's redlines, measured on hover without ⌥.
+  // Dev Mode's redlines, measured on hover without ⌥.
   () => editorMode.value === 'dev'
 )
 
@@ -365,6 +382,13 @@ const cursor = computed(() =>
           aria-hidden="true"
           class="pointer-events-none absolute inset-0 size-full outline-none"
         />
+        <!-- The GPU scene's canvas (Settings › General › Renderer), shown while it draws the scene. -->
+        <canvas
+          ref="gpuCanvasRef"
+          data-test-id="gpu-scene-canvas"
+          aria-hidden="true"
+          class="pointer-events-none invisible absolute inset-0 size-full outline-none"
+        />
         <canvas
           ref="canvasRef"
           :data-pane-id="paneId"
@@ -374,6 +398,7 @@ const cursor = computed(() =>
           class="absolute inset-0 block size-full touch-none outline-none"
         />
         <PlayIslands :view="paneView" :drawn="drawnView" :canvas="canvasRef" />
+        <GpuSceneOverlay v-if="showsGpuSceneOverlay" :status="gpuSceneStatus" />
         <AppDropOverlay :visible="isDraggingOver" />
         <IssueMarkerTooltip :marker="hoveredIssueMarker" :canvas="canvasRef" />
         <CanvasEyedropperLoupe :loupe="eyedropperLoupe" />
@@ -398,17 +423,17 @@ const cursor = computed(() =>
           :hidden="!!drag || !!canvasLabelEdit"
           @rename-section="renameSelectedSection"
         />
-        <!-- Forevector: an agent's suggestions, as a bar and an in-place preview. -->
+        <!-- An agent's suggestions, as a bar and an in-place preview. -->
         <SuggestOverlay v-if="isActivePane" :view="overlayView" />
-        <!-- Forevector: prototype connections and flow starts (Prototype tab). -->
+        <!-- Prototype connections and flow starts (Prototype tab). -->
         <PrototypeConnections v-if="isActivePane" :view="overlayView" />
-        <!-- Forevector: Figma's controls on a selected video. -->
+        <!-- Figma's controls on a selected video. -->
         <CanvasVideoControls
           v-if="isActivePane"
           :view="overlayView"
           :hidden="!!drag || !!canvasLabelEdit"
         />
-        <!-- Forevector: your cursor chat bubble, at your pointer (`/` in a room). -->
+        <!-- Your cursor chat bubble, at your pointer (`/` in a room). -->
         <CursorChat v-if="isActivePane" :view="overlayView" />
         <AppPopoverRoot :open="!!autoLayoutValueEdit">
           <PopoverPortal>
@@ -451,7 +476,7 @@ const cursor = computed(() =>
           :followed="followView.label.value"
           @stop="followView.stop"
         />
-        <!-- Forevector: reviews, under the comment pins (forevector/reviews). -->
+        <!-- Reviews, under the comment pins (forevector/reviews). -->
         <ReviewsOverlay v-if="isActivePane" :view="overlayView" :canvas="canvasRef" />
         <CommentsLayer v-if="isActivePane" :canvas-el="canvasRef" :drawn="drawnView" />
         <CanvasMinimap v-if="minimapShown" :view="paneView" :area="area" />

@@ -5,15 +5,15 @@ import { pathToFileURL } from 'node:url'
 import { defineCommand } from 'citty'
 import * as v from 'valibot'
 
-import { createHeadlessIconMatcher } from '@open-pencil/core/icons/match'
-import { BUILTIN_IO_FORMATS, IORegistry } from '@open-pencil/core/io'
+import { createHeadlessIconMatcher } from '@onnich/core/icons/match'
+import { BUILTIN_IO_FORMATS, IORegistry } from '@onnich/core/io'
 import {
   readHTMLDocument,
   type ReadHTMLMode,
   type ReadHTMLResult
-} from '@open-pencil/core/io/formats/html/import'
-import { fetchRemoteFile, type RemoteFileKind } from '@open-pencil/core/io/remote'
-import { errorMessage } from '@open-pencil/std/errors'
+} from '@onnich/core/io/formats/html/import'
+import { fetchRemoteFile, type RemoteFileKind } from '@onnich/core/io/remote'
+import { errorMessage } from '@onnich/std/errors'
 
 import { requireFile } from '#cli/app/client'
 import { fmtList, ok, printError } from '#cli/format'
@@ -82,8 +82,8 @@ function webAddress(input: string | undefined): URL | null {
 const KIND_NAMES: Record<Exclude<RemoteFileKind, 'html'>, string> = {
   svg: 'an SVG image',
   image: 'an image',
-  document: 'a design document; open it in Tomadora instead',
-  pdf: 'a PDF, which Tomadora cannot read yet',
+  document: 'a design document; open it in Onnich instead',
+  pdf: 'a PDF, which Onnich cannot read yet',
   unsupported: 'not an HTML page'
 }
 
@@ -164,7 +164,7 @@ async function writeOutput(args: ImportArgs, title: string, { styled, graph }: R
 
 export default defineCommand({
   meta: {
-    description: 'Import HTML/CSS/Tailwind, from a file or a web address, into a Tomadora document'
+    description: 'Import HTML/CSS/Tailwind, from a file or a web address, into a Onnich document'
   },
   args: {
     file: {

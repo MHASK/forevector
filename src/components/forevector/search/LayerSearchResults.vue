@@ -3,9 +3,9 @@ import { useElementSize, useEventListener } from '@vueuse/core'
 import { tv } from 'tailwind-variants'
 import { computed, shallowRef, useTemplateRef, type Component } from 'vue'
 
-import type { LayerMatch } from '@open-pencil/core'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import type { LayerMatch } from '@onnich/core'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { layerShownName, layerTextWords } from '@/app/forevector/layer-names'
@@ -18,7 +18,7 @@ import { LAYER_ROW_REM } from '@/theme/forevector/left-pane'
 import layerSearchTheme from '@/theme/forevector/search/layer-search'
 
 /**
- * Forevector: the layers panel's search results, grouped by page under each page's name, as
+ * The layers panel's search results, grouped by page under each page's name, as
  * Figma's Find lists them. A result shows the layer's glyph and name, and for a text layer whose
  * words matched, its words from the match on. Only the rows in view are drawn, so a search with
  * tens of thousands of results scrolls as one with ten. Clicking a result selects it and brings

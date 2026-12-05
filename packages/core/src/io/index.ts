@@ -17,21 +17,21 @@ export {
   tailwindJSXFormat
 } from './formats'
 export { vectorElement } from './formats/html/vectors'
-// Forevector: the `.tomadora` folder format (git storage).
+// The `.tomadora` folder format (git storage).
 export {
-  decodeTomadoraFolder,
-  encodeTomadoraFolder,
-  isTomadoraDocumentPath,
-  isTomadoraFolderName,
-  TOMADORA_EXTENSION,
-  TOMADORA_FORMAT_VERSION,
-  TomadoraFormatError,
-  tomadoraFormat,
-  type TomadoraFile,
-  type TomadoraFileReader,
-  type TomadoraFormatErrorCode,
-  type TomadoraReadResult
-} from './formats/tomadora'
+  decodeOnnichFolder,
+  encodeOnnichFolder,
+  isOnnichDocumentPath,
+  isOnnichFolderName,
+  ONNICH_EXTENSION,
+  ONNICH_FORMAT_VERSION,
+  OnnichFormatError,
+  onnichFormat,
+  type OnnichFile,
+  type OnnichFileReader,
+  type OnnichFormatErrorCode,
+  type OnnichReadResult
+} from './formats/onnich'
 export {
   renderNodesToPPTX,
   type PPTXExportOptions,

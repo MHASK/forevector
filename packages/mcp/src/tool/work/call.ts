@@ -1,5 +1,5 @@
 /**
- * Forevector: Home's work tools as the server runs them. Every call goes to the app as the `work`
+ * Home's work tools as the server runs them. Every call goes to the app as the `work`
  * command (`src/app/automation/bridge/work-handlers.ts`): first to learn whether the step asks the
  * person, then, once allowed, to run it. Their names and inputs are in `./specs`.
  */

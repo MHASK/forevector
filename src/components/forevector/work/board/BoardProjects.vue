@@ -8,8 +8,8 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { ALL_PROJECTS, type HomeProject } from '@/app/home/files/model'
 import AppButton from '@/components/ui/button/AppButton.vue'
@@ -18,7 +18,7 @@ import { menu } from '@/components/ui/menu/menu'
 import boardTheme from '@/theme/forevector/work/board'
 
 /**
- * Forevector: the Board's project tabs, Aura's (aura-shell `components/ui/workspace-dashboard.tsx:74-107`):
+ * The Board's project tabs, Aura's (aura-shell `components/ui/workspace-dashboard.tsx:74-107`):
  * every project, then the first five in the order their files come, each wearing the folder, and the rest under More.
  */
 const { projects, current, limit } = defineProps<{

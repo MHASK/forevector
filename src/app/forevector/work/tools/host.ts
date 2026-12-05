@@ -1,9 +1,9 @@
 /**
- * Forevector: what the work tools need from the app around them, so they run the same from the
+ * What the work tools need from the app around them, so they run the same from the
  * Home chat, an agent run, the automation bridge and MCP, and tests hand them a host of their own.
  * The app's host is `app-host.ts`.
  */
-import type { DocumentKind } from '@open-pencil/scene-graph'
+import type { DocumentKind } from '@onnich/scene-graph'
 
 import type { AgentRun, FileKey, SpaceId, TaskId, WorkStore } from '../types'
 import type { WorkRisk } from './risk'
@@ -59,7 +59,7 @@ export interface WorkHost {
   /** Hands a task to this device's agent, as Start in agent does. */
   startRun(task: TaskId, note: string | undefined): Promise<AgentRun>
   /**
-   * Forevector versions: an agent outside the app claims a task and works on it from `caller`'s
+   * Versions: an agent outside the app claims a task and works on it from `caller`'s
    * session, in `mode` (`versions/agents/app/outside.ts`); absent where none can.
    */
   claimTask?(
@@ -67,11 +67,11 @@ export interface WorkHost {
     caller: WorkCaller,
     options: { mode?: 'live' | 'suggest' | 'copy'; note?: string }
   ): Promise<unknown>
-  /** Forevector versions: the outside agent that claimed `task` is done with it. */
+  /** Versions: the outside agent that claimed `task` is done with it. */
   finishTask?(task: TaskId, caller: WorkCaller, summary: string): Promise<unknown>
 }
 
-/** Forevector versions: the agent session a work tool call came from, outside the app. */
+/** Versions: the agent session a work tool call came from, outside the app. */
 export interface WorkCaller {
   readonly session: string
   readonly label: string
@@ -91,6 +91,6 @@ export interface WorkToolContext {
   readonly host: WorkHost
   /** Resolves whether the person allowed a risky step; never resolves for them. */
   approve(request: WorkApproval): Promise<boolean>
-  /** Forevector versions: the outside agent's session the call came from, if one. */
+  /** Versions: the outside agent's session the call came from, if one. */
   readonly caller?: WorkCaller
 }

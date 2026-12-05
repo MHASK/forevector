@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { isGradientFill } from '@open-pencil/scene-graph/gradient'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { isGradientFill } from '@onnich/scene-graph/gradient'
 
 import type { GradientEdit } from '#core/editor/types'
 import {

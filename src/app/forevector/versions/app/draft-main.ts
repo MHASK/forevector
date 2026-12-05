@@ -1,5 +1,5 @@
 /**
- * Forevector: a draft's main, which is the draft's recovery copy (`documents.ts`). A draft writes
+ * A draft's main, which is the draft's recovery copy (`documents.ts`). A draft writes
  * that copy only once it changed, so one branched before it was ever edited had none: its branch
  * could not be compared with main ("Couldn't compare the branch"), merged, or main opened again.
  *

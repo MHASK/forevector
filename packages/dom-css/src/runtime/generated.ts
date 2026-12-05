@@ -6,7 +6,7 @@ import { CounterState } from './counters'
 const PSEUDO_ELEMENTS = ['before', 'after'] as const
 
 /** Marks an element whose generated content the sandbox shows as elements, its own switched off. */
-const GENERATED_ATTRIBUTE = 'data-openpencil-generated'
+const GENERATED_ATTRIBUTE = 'data-onnich-generated'
 
 /** Elements that show no generated content, as a browser draws none before or after them. */
 const REPLACED_TAGS = new Set([

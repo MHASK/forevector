@@ -1,5 +1,5 @@
-import { errorMessage } from '@open-pencil/std/errors'
-import { messageStores } from '@open-pencil/vue/i18n'
+import { errorMessage } from '@onnich/std/errors'
+import { messageStores } from '@onnich/vue/i18n'
 
 import { CredentialStoreError } from '@/app/settings/credentials/types'
 

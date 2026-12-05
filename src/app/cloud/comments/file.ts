@@ -1,5 +1,5 @@
-import type { CloudCommentThread } from '@open-pencil/cloud/contract'
-import { writeComments } from '@open-pencil/scene-graph/comments'
+import type { CloudCommentThread } from '@onnich/cloud/contract'
+import { writeComments } from '@onnich/scene-graph/comments'
 
 import { documentThread } from './threads'
 
@@ -13,7 +13,7 @@ export async function withCloudComments(
   threads: readonly CloudCommentThread[]
 ): Promise<Uint8Array> {
   if (threads.length === 0) return bytes
-  const { exportFigFile, parseFigFile } = await import('@open-pencil/core/io/formats/fig')
+  const { exportFigFile, parseFigFile } = await import('@onnich/core/io/formats/fig')
   const graph = await parseFigFile(Uint8Array.from(bytes).buffer)
   writeComments(graph, threads.map(documentThread))
   return exportFigFile(graph)

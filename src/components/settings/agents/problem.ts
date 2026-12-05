@@ -1,4 +1,4 @@
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { SetupProblem } from '@/app/ai/agents/setup/view'
 
@@ -9,7 +9,6 @@ export function useSetupProblemMessage() {
     if (problem === 'needs-npm') return ai.value.aiSetupAgentNeedsNpm
     if (problem === 'needs-admin') return ai.value.aiSetupAgentNeedsAdmin
     if (problem === 'install-failed') return ai.value.aiSetupAgentInstallFailed
-    if (problem === 'mcp-start-failed') return ai.value.aiSetupAgentMCPStartFailed
     if (problem === 'lookup-failed') return ai.value.aiSetupAgentLookupFailed
     return null
   }

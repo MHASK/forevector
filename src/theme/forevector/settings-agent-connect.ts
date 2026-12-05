@@ -1,5 +1,5 @@
 /**
- * Forevector: one-click connect's preview dialogs (Settings > AI, "Connect a terminal agent"), in
+ * One-click connect's preview dialogs (Settings > AI, "Connect a terminal agent"), in
  * the settings dialogs' Aura values: a muted 12px label over each value, the file's path and the
  * change in the mono face, the change in a bordered field box (Aura's input surface) with added
  * lines in the success colour and removed ones in the error colour, as Aura's diff colours them.

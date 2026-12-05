@@ -1,15 +1,10 @@
 import { clamp, minBy } from 'es-toolkit'
 
-import type {
-  ConnectorEndpoint,
-  ConnectorMagnet,
-  SceneGraph,
-  SceneNode
-} from '@open-pencil/scene-graph'
-import { boundEndpoint, freeEndpoint } from '@open-pencil/scene-graph/connectors'
-import { getAxisAlignedBoundsInParent, getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+import type { ConnectorEndpoint, ConnectorMagnet, SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { boundEndpoint, freeEndpoint } from '@onnich/scene-graph/connectors'
+import { getAxisAlignedBoundsInParent, getWorldMatrix } from '@onnich/scene-graph/coordinate'
+import Matrix from '@onnich/scene-graph/matrix'
+import type { Rect, Vector } from '@onnich/scene-graph/primitives'
 
 /**
  * Where Figma Design attaches a connector end dropped on a layer, measured on 200 and 400 px

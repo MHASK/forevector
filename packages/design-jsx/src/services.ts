@@ -1,6 +1,6 @@
-import type { SceneGraph, SceneNode, VectorNetwork } from '@open-pencil/scene-graph'
-import type { IconOptions } from '@open-pencil/scene-graph/icons'
-import type { Color, Rect, Size } from '@open-pencil/scene-graph/primitives'
+import type { SceneGraph, SceneNode, VectorNetwork } from '@onnich/scene-graph'
+import type { IconOptions } from '@onnich/scene-graph/icons'
+import type { Color, Rect, Size } from '@onnich/scene-graph/primitives'
 
 import type { TreeNode } from './tree'
 

@@ -1,19 +1,7 @@
 name: Deploy feedback service
 
+# Deploys only when run by hand, never on a push.
 on:
-  push:
-    branches: [master]
-    paths:
-      - packages/feedback/**
-      # The metrics dashboard page the Worker serves under /admin. Its bundle is built from the
-      # app's src/ (views, components, theme, styles, and the build target in
-      # src/app/shell/support) and this package, so any change there redeploys it.
-      - src/**
-      - pages/metrics.html
-      - package.json
-      - bun.lock
-      - vite.config.ts
-      - vite/**
   workflow_dispatch:
 
 concurrency:

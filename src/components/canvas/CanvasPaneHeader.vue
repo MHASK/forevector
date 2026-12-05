@@ -8,9 +8,9 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { resolveEditorProfile } from '@open-pencil/core'
-import { formatShortcut } from '@open-pencil/vue/editor/commands'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { resolveEditorProfile } from '@onnich/core'
+import { formatShortcut } from '@onnich/vue/editor/commands'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import type { SplitDirection } from '@/app/editor/panes/split-tree'

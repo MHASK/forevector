@@ -1,13 +1,13 @@
 import type { Component } from 'vue'
 
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import type { MessagesOf } from '@open-pencil/vue/i18n'
+import type { Color } from '@onnich/scene-graph/primitives'
+import type { MessagesOf } from '@onnich/vue/i18n'
 
 import { PEER_COLORS } from '@/constants'
 
 /**
- * Forevector: a file card's menu as the reference's (paper-capture/panel-spec.md § 20): Open, Open
- * in new tab, Copy link | Rename, Duplicate, Move to… | Archive, in its groups and order. Tomadora's
+ * A file card's menu as the reference's (paper-capture/panel-spec.md § 20): Open, Open
+ * in new tab, Copy link | Rename, Duplicate, Move to… | Archive, in its groups and order. Onnich's
  * own items go into those groups: starring into the first, a list's other items after Move to…,
  * and Delete or Remove from recent after Archive. An item a list cannot carry out for a file stays,
  * greyed, as the reference greys Move to… with one team; one that cannot be where the app runs,

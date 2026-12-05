@@ -3,11 +3,11 @@ import type {
   PrototypeTriggerType,
   SceneGraph,
   SceneNode
-} from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 /**
- * Forevector: which layers of a playing frame are under the pointer, and which of them answers a
+ * Which layers of a playing frame are under the pointer, and which of them answers a
  * trigger. A press goes to the deepest layer under it and on up through the layers around it, as
  * Figma's hotspots pass it on, until one has an interaction for it.
  */

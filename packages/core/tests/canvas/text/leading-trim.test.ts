@@ -1,9 +1,9 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 
-import type { CanvasKit, TypefaceFontProvider } from '@open-pencil/canvaskit'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { percentLength, pixelLength, textVerticalOffset } from '@open-pencil/scene-graph/text'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { CanvasKit, TypefaceFontProvider } from '@onnich/canvaskit'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import { percentLength, pixelLength, textVerticalOffset } from '@onnich/scene-graph/text'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import type { TextLayout } from '#core/canvas/text/layout'
 import { buildParagraph } from '#core/canvas/text/layout/build'

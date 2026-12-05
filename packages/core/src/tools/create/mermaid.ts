@@ -1,8 +1,8 @@
 import * as v from 'valibot'
 
-import { detectMermaidDiagram, parseFlowchart } from '@open-pencil/mermaid'
-import { getAxisAlignedBoundsInParent } from '@open-pencil/scene-graph/coordinate'
-import { errorMessage } from '@open-pencil/std/errors'
+import { detectMermaidDiagram, parseFlowchart } from '@onnich/mermaid'
+import { getAxisAlignedBoundsInParent } from '@onnich/scene-graph/coordinate'
+import { errorMessage } from '@onnich/std/errors'
 
 import { graphOf } from '#core/figma-api/graph'
 import { prepareSlotInsertion } from '#core/figma-api/slots'

@@ -15,7 +15,7 @@ import {
   outsideChangeAction,
   type OutsideChangeTab
 } from '@/app/forevector/git/outside'
-import { branchRefName, isTomadoraRef, refSlug } from '@/app/forevector/git/refs'
+import { branchRefName, isOnnichRef, refSlug } from '@/app/forevector/git/refs'
 import { gitFolderOfKey } from '@/app/forevector/git/versions'
 
 const MINUTE = 60_000
@@ -211,7 +211,7 @@ describe('commit message', () => {
         '',
         'Co-authored-by: Maya <maya@example.com>',
         'Co-authored-by: Claude Code · Mo',
-        'Tomadora-Version: Checkout v2',
+        'Onnich-Version: Checkout v2',
         ''
       ].join('\n')
     )
@@ -254,10 +254,10 @@ describe('branch refs', () => {
     expect(refSlug('…')).toBe('branch')
   })
 
-  test('only Tomadora’s own refs are written without a checkout', () => {
-    expect(isTomadoraRef(branchRefName({ id: 'b1', name: 'x' }))).toBe(true)
-    expect(isTomadoraRef(branchRefName({ id: 'b1', name: 'x', agent: 'codex' }))).toBe(true)
-    expect(isTomadoraRef('refs/heads/main')).toBe(false)
-    expect(isTomadoraRef('refs/heads/tomadora/../main')).toBe(false)
+  test('only Onnich’s own refs are written without a checkout', () => {
+    expect(isOnnichRef(branchRefName({ id: 'b1', name: 'x' }))).toBe(true)
+    expect(isOnnichRef(branchRefName({ id: 'b1', name: 'x', agent: 'codex' }))).toBe(true)
+    expect(isOnnichRef('refs/heads/main')).toBe(false)
+    expect(isOnnichRef('refs/heads/tomadora/../main')).toBe(false)
   })
 })

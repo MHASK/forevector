@@ -3,8 +3,8 @@ layout: page
 landing: true
 sidebar: false
 aside: false
-title: Pobierz OpenPencil
-description: Pobierz aplikację desktopową OpenPencil na macOS, Windows i Linux albo zainstaluj ją przez Homebrew.
+title: Pobierz Onnich
+description: Pobierz aplikację desktopową Onnich na macOS, Windows i Linux.
 ---
 
 <script setup>

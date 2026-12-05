@@ -1,5 +1,5 @@
 /**
- * Forevector: a chat with its own session, conversations and queue. The editor's chat is one,
+ * A chat with its own session, conversations and queue. The editor's chat is one,
  * on the document in front, its conversations keyed by that document (`use.ts`); Home's agent
  * pane has one keyed `home:<serverId>:<workspaceId>` or `home:device`, and each agent run one
  * keyed `task:<taskId>`, on the run's file. `ChatPanel.vue` shows the instance its parent
@@ -10,7 +10,7 @@ import { useEventListener } from '@vueuse/core'
 import type { UIMessage } from 'ai'
 import { hasInjectionContext, inject, markRaw, provide, shallowRef, type InjectionKey } from 'vue'
 
-import { IS_BROWSER } from '@open-pencil/core/constants'
+import { IS_BROWSER } from '@onnich/core/constants'
 
 import { resumingAgent } from '@/app/ai/agents/acp/session'
 import { createConversationHistory } from '@/app/ai/chat/history/controller'

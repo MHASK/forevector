@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "types": ["bun", "@webgpu/types"],
+    "paths": {
+      "#gpu-renderer/*": ["./src/*"],
+      "#core/*": ["../core/src/*"],
+      "#scene-graph/*": ["../scene-graph/src/*"],
+      "#std/*": ["../std/src/*"],
+      "@onnich/core": ["../core/src/index.ts"],
+      "@onnich/core/*": ["../core/src/*"],
+      "@onnich/scene-graph": ["../scene-graph/src/index.ts"],
+      "@onnich/scene-graph/*": ["../scene-graph/src/*"],
+      "@onnich/std/*": ["../std/src/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "tests/**/*.ts", "../core/src/global.d.ts"],
+  "exclude": ["node_modules"]
+}

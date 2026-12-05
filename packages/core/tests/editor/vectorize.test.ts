@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { svgToVectorPaths } from '@open-pencil/core/vector'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { createEditor } from '@onnich/core'
+import { svgToVectorPaths } from '@onnich/core/vector'
+import { expectDefined, getNodeOrThrow } from '@onnich/test-support/assert'
 function vectorizedInset() {
   return expectDefined(
     svgToVectorPaths(

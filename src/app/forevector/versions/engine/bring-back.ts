@@ -1,10 +1,10 @@
 /**
- * Forevector: "Bring this back" (diff.md, Time machine). One piece goes back to how a snapshot
+ * "Bring this back" (diff.md, Time machine). One piece goes back to how a snapshot
  * holds it, as its own undo step: a layer gone since is made again with the layers it held, a
  * layer still there gets its fields and place back, and a layer the snapshot never had is
  * removed. Variables and collections likewise. Nothing else in the document changes.
  */
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 
 import { encodeValue, encodedEqual, entryOf } from './codec'
 import { fieldOf } from './diff/side'

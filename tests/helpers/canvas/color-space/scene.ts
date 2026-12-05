@@ -1,4 +1,4 @@
-import type { BlendMode, SceneGraph } from '@open-pencil/scene-graph'
+import type { BlendMode, SceneGraph } from '@onnich/scene-graph'
 
 import { linearGradient, solid } from '../paints'
 

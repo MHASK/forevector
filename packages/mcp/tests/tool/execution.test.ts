@@ -1,12 +1,12 @@
 import { describe, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { computeAllLayouts } from '@open-pencil/core/layout'
-import { ALL_TOOLS } from '@open-pencil/core/tools'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined, expectFills } from '@open-pencil/test-support/assert'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { parseFigFile } from '@onnich/core/io/formats/fig'
+import { computeAllLayouts } from '@onnich/core/layout'
+import { ALL_TOOLS } from '@onnich/core/tools'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined, expectFills } from '@onnich/test-support/assert'
+import { repoPath } from '@onnich/test-support/paths'
 interface PageTreeResult {
   page: string
   children: PageTreeNode[]

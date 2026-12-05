@@ -1,5 +1,5 @@
 {
-  "name": "@open-pencil/vue",
+  "name": "@onnich/vue",
   "version": "0.18.0-beta.1",
   "license": "Apache-2.0",
   "type": "module",
@@ -471,18 +471,17 @@
     "url": "git+https://github.com/MHASK/forevector.git",
     "directory": "packages/vue"
   },
-  "funding": "https://ko-fi.com/dannote",
   "publishConfig": {
     "access": "public",
     "provenance": true
   },
   "peerDependencies": {
-    "@open-pencil/canvaskit": "workspace:*",
-    "@open-pencil/core": "workspace:*",
+    "@onnich/canvaskit": "workspace:*",
+    "@onnich/core": "workspace:*",
     "vue": "^3.5.41"
   },
   "peerDependenciesMeta": {
-    "@open-pencil/canvaskit": {
+    "@onnich/canvaskit": {
       "optional": true
     }
   },
@@ -491,9 +490,9 @@
     "@atlaskit/pragmatic-drag-and-drop-hitbox": "^1.2.0",
     "@nanostores/i18n": "^1.3.3",
     "@nanostores/vue": "^1.1.0",
-    "@open-pencil/dom-css": "workspace:*",
-    "@open-pencil/scene-graph": "workspace:*",
-    "@open-pencil/std": "workspace:*",
+    "@onnich/dom-css": "workspace:*",
+    "@onnich/scene-graph": "workspace:*",
+    "@onnich/std": "workspace:*",
     "@tanstack/hotkeys": "^0.24.0",
     "@vueuse/core": "^14.4.0",
     "es-toolkit": "^1.52.0",
@@ -504,7 +503,7 @@
     "valibot": "^1.5.0"
   },
   "devDependencies": {
-    "@open-pencil/test-support": "workspace:*",
+    "@onnich/test-support": "workspace:*",
     "happy-dom": "^20.14.6",
     "tsdown": "^0.22.14",
     "unplugin-raw": "^0.7.0",

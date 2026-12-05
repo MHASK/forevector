@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { renderNodesToSVG } from '@open-pencil/core/io/formats/svg'
-import { SceneGraph, type SceneNode, type Stroke, type StrokeCap } from '@open-pencil/scene-graph'
-import { createConnector, freeEndpoint } from '@open-pencil/scene-graph/connectors'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { renderNodesToSVG } from '@onnich/core/io/formats/svg'
+import { SceneGraph, type SceneNode, type Stroke, type StrokeCap } from '@onnich/scene-graph'
+import { createConnector, freeEndpoint } from '@onnich/scene-graph/connectors'
+import { expectDefined } from '@onnich/test-support/assert'
 
 const black = (weight: number, cap?: StrokeCap): Stroke => ({
   type: 'SOLID',

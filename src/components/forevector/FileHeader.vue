@@ -1,42 +1,27 @@
 <script setup lang="ts">
 /**
  * The file's header at the top of the left pane, as the canvas's (CanvasFileHeader): the name,
- * whose chevron opens the file's menu and which renames on double click, the button that hides
- * the panels, and under it where the file lives and whether it is saved, in plain text. The rail
- * has no main menu, so the name's menu carries the app's other menus as submenus, and the
- * document's own settings Figma keeps under File: its color profile and compression, and the
- * statuses its layers take. Forevector: a new version waiting is one line at its foot, which
- * takes it; the update never opens a window or a toast on its own.
+ * whose chevron opens the file's menu (app/forevector/menus/file-menu.ts) and which renames on
+ * double click, the button that hides the panels, and under it where the file lives and whether
+ * it is saved, in plain text.
  */
 import { templateRef } from '@vueuse/core'
 import { basename, dirname } from 'pathe'
-import {
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuItemIndicator,
-  DropdownMenuPortal,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-  DropdownMenuTrigger
-} from 'reka-ui'
+import { DropdownMenuContent, DropdownMenuPortal, DropdownMenuTrigger } from 'reka-ui'
 import { computed, shallowRef, watch } from 'vue'
-import IconChevronRight from '~icons/lucide/chevron-right'
 
-import type { ColorProfile } from '@open-pencil/scene-graph'
-import type { FigCompression } from '@open-pencil/scene-graph/fig-compression'
-import type { MenuEntry } from '@open-pencil/vue/editor/menu-model'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
+import type { ColorProfile } from '@onnich/scene-graph'
+import type { FigCompression } from '@onnich/scene-graph/fig-compression'
+import type { MenuEntry } from '@onnich/vue/editor/menu-model'
+import { useMessages } from '@onnich/vue/i18n'
+import { useSceneComputed } from '@onnich/vue/internal/scene-computed'
 
 import { useCloudDocumentStatus } from '@/app/cloud/integration'
 import { useEditorStore } from '@/app/editor/active-store'
 import { openStatusesDialog } from '@/app/editor/statuses/dialog'
 import { gitFolderOf, isGitBinding } from '@/app/forevector/git/binding'
 import { gitFolderOfKey } from '@/app/forevector/git/versions'
+import { fileMenuEntries } from '@/app/forevector/menus/file-menu'
 import { fvMessages as t } from '@/app/forevector/messages'
 import { teamFilePlace } from '@/app/forevector/team-files/place'
 import { takeUpdate, updateReady } from '@/app/forevector/updates'
@@ -72,12 +57,7 @@ watch(nameInput, (input) => {
 })
 
 const { topMenus } = useAppMenu()
-/** The File menu's items, then the other menus (Edit, View, Object, …) as submenus. */
-const fileMenu = computed(() => topMenus.value[0]?.items ?? [])
-const otherMenus = computed(() => topMenus.value.slice(1))
 const menuCls = useMenuUI({ content: 'min-w-56' })
-const subCls = useMenuUI({ content: 'min-w-48' })
-const checkCls = useMenuUI({ item: 'ps-1 gap-1' })
 
 /**
  * A chosen command runs once the menu has closed and given focus back, as a native menu's does;
@@ -93,17 +73,12 @@ function runChosen() {
   run?.()
 }
 
-// The document's settings, which the panel's Document section held before.
 const compressionOptions = computed<Array<{ value: FigCompression; label: string }>>(() => [
   { value: 'fast', label: panels.value.compressionFast },
   { value: 'smaller', label: panels.value.compressionSmaller },
   { value: 'smallest', label: panels.value.compressionSmallest }
 ])
 const compression = useSceneComputed(() => store.figCompression())
-function setCompression(value: unknown) {
-  const option = compressionOptions.value.find((each) => each.value === value)
-  if (option) store.setFigCompression(option.value)
-}
 
 const profileOptions = computed<Array<{ value: ColorProfile; label: string }>>(() => [
   { value: 'srgb', label: panels.value.colorProfileSRGB },
@@ -115,15 +90,55 @@ const pendingName = computed(() => {
   const pending = pendingProfile.value
   return pending && (profileOptions.value.find((option) => option.value === pending)?.label ?? null)
 })
-function pickProfile(value: unknown) {
-  const option = profileOptions.value.find((each) => each.value === value)
-  if (!option || option.value === store.state.documentColorSpace) return
-  chosen.value = () => (pendingProfile.value = option.value)
+function pickProfile(profile: ColorProfile) {
+  if (profile === store.state.documentColorSpace) return
+  chosen.value = () => (pendingProfile.value = profile)
 }
 function changeProfile(mode: 'assign' | 'convert') {
   if (pendingProfile.value) store.setDocumentColorSpace(pendingProfile.value, mode)
   pendingProfile.value = null
 }
+
+const fileSettings = computed<MenuEntry[]>(() => [
+  {
+    label: panels.value.colorProfile,
+    testId: 'fv-file-color-profile',
+    sub: profileOptions.value.map((option) => ({
+      label: option.label,
+      checked: store.state.documentColorSpace === option.value,
+      onCheckedChange: (checked: boolean) => {
+        if (checked) pickProfile(option.value)
+      }
+    }))
+  },
+  {
+    label: panels.value.compression,
+    testId: 'fv-file-compression',
+    sub: compressionOptions.value.map((option) => ({
+      label: option.label,
+      checked: compression.value === option.value,
+      onCheckedChange: (checked: boolean) => {
+        if (checked) store.setFigCompression(option.value)
+      }
+    }))
+  },
+  {
+    label: statusMessages.value.editStatuses,
+    testId: 'fv-file-statuses',
+    action: () => openStatusesDialog(store)
+  }
+])
+const fileMenu = computed(() =>
+  fileMenuEntries({
+    menus: topMenus.value,
+    fileSettings: fileSettings.value,
+    update: updateReady.value && {
+      label: updateReady.value.label,
+      testId: 'fv-file-update',
+      action: takeUpdate
+    }
+  })
+)
 
 // Where the file lives: its team space, the folder it was saved in, or the drafts. A branch's tab
 // keeps no file of its own: it names the folder of main's file, which it reaches by merge.
@@ -182,7 +197,7 @@ const saveLabel = computed(() => {
 
 <template>
   <!--
-    Forevector: the measured pane head (theme/forevector/left-pane.ts): the file name and the 24px
+    The measured pane head (theme/forevector/left-pane.ts): the file name and the 24px
     sidebar toggle in a 40px row, the file location and save state under them, a separator below.
   -->
   <header data-test-id="fv-file-header" class="shrink-0 border-b border-border pb-1.5">
@@ -214,112 +229,6 @@ const saveLabel = computed(() => {
           >
             <MenuScrollArea>
               <MainMenuEntries :entries="fileMenu" @choose="choose" />
-              <DropdownMenuSeparator :class="menuCls.separator" />
-              <DropdownMenuSub>
-                <DropdownMenuSubTrigger
-                  data-test-id="fv-file-color-profile"
-                  :class="menuCls.subTrigger"
-                >
-                  <span class="flex-1">{{ panels.colorProfile }}</span>
-                  <IconChevronRight data-direction="reading" class="size-3 text-surface" />
-                </DropdownMenuSubTrigger>
-                <DropdownMenuPortal>
-                  <DropdownMenuSubContent
-                    :side-offset="4"
-                    :align-offset="-8"
-                    :class="subCls.content"
-                  >
-                    <DropdownMenuRadioGroup
-                      :model-value="store.state.documentColorSpace"
-                      @update:model-value="pickProfile"
-                    >
-                      <DropdownMenuRadioItem
-                        v-for="option in profileOptions"
-                        :key="option.value"
-                        :value="option.value"
-                        :class="checkCls.item"
-                      >
-                        <span class="flex size-4 shrink-0 items-center justify-center">
-                          <DropdownMenuItemIndicator class="flex text-surface">
-                            <icon-lucide-check class="size-3.5" />
-                          </DropdownMenuItemIndicator>
-                        </span>
-                        <span class="ms-1 flex-1">{{ option.label }}</span>
-                      </DropdownMenuRadioItem>
-                    </DropdownMenuRadioGroup>
-                  </DropdownMenuSubContent>
-                </DropdownMenuPortal>
-              </DropdownMenuSub>
-              <DropdownMenuSub>
-                <DropdownMenuSubTrigger
-                  data-test-id="fv-file-compression"
-                  :class="menuCls.subTrigger"
-                >
-                  <span class="flex-1">{{ panels.compression }}</span>
-                  <IconChevronRight data-direction="reading" class="size-3 text-surface" />
-                </DropdownMenuSubTrigger>
-                <DropdownMenuPortal>
-                  <DropdownMenuSubContent
-                    :side-offset="4"
-                    :align-offset="-8"
-                    :class="subCls.content"
-                  >
-                    <DropdownMenuRadioGroup
-                      :model-value="compression"
-                      @update:model-value="setCompression"
-                    >
-                      <DropdownMenuRadioItem
-                        v-for="option in compressionOptions"
-                        :key="option.value"
-                        :value="option.value"
-                        :class="checkCls.item"
-                      >
-                        <span class="flex size-4 shrink-0 items-center justify-center">
-                          <DropdownMenuItemIndicator class="flex text-surface">
-                            <icon-lucide-check class="size-3.5" />
-                          </DropdownMenuItemIndicator>
-                        </span>
-                        <span class="ms-1 flex-1">{{ option.label }}</span>
-                      </DropdownMenuRadioItem>
-                    </DropdownMenuRadioGroup>
-                  </DropdownMenuSubContent>
-                </DropdownMenuPortal>
-              </DropdownMenuSub>
-              <DropdownMenuItem
-                data-test-id="fv-file-statuses"
-                :class="menuCls.item"
-                @select="chosen = () => openStatusesDialog(store)"
-              >
-                <span class="flex-1">{{ statusMessages.editStatuses }}</span>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator :class="menuCls.separator" />
-              <DropdownMenuSub v-for="group in otherMenus" :key="group.label">
-                <DropdownMenuSubTrigger :class="menuCls.subTrigger">
-                  <span class="flex-1">{{ group.label }}</span>
-                  <IconChevronRight data-direction="reading" class="size-3 text-surface" />
-                </DropdownMenuSubTrigger>
-                <DropdownMenuPortal>
-                  <DropdownMenuSubContent
-                    :side-offset="4"
-                    :align-offset="-8"
-                    :class="subCls.content"
-                  >
-                    <MenuScrollArea>
-                      <MainMenuEntries :entries="group.items" @choose="choose" />
-                    </MenuScrollArea>
-                  </DropdownMenuSubContent>
-                </DropdownMenuPortal>
-              </DropdownMenuSub>
-              <template v-if="updateReady">
-                <DropdownMenuSeparator :class="menuCls.separator" />
-                <DropdownMenuItem
-                  data-test-id="fv-file-update"
-                  :class="menuCls.item"
-                  @select="chosen = takeUpdate"
-                >
-                  <span class="flex-1">{{ updateReady.label }}</span>
-                </DropdownMenuItem>
-              </template>
             </MenuScrollArea>
           </DropdownMenuContent>
         </DropdownMenuPortal>
@@ -337,7 +246,7 @@ const saveLabel = computed(() => {
     </div>
     <div data-test-id="fv-file-location" :class="sidebar.headerDetail">
       <span class="truncate">{{ location }}</span>
-      <!-- Forevector: the file's branch menu (versions), main or the branch this tab shows. -->
+      <!-- The file's branch menu (versions), main or the branch this tab shows. -->
       <BranchMenu />
       <span class="shrink-0">{{ saveLabel }}</span>
     </div>
@@ -346,7 +255,7 @@ const saveLabel = computed(() => {
         <span class="truncate">{{ where }}</span>
       </Tip>
     </div>
-    <!-- Forevector: a file in a git folder: its repository and branch, quietly (app/forevector/git). -->
+    <!-- A file in a git folder: its repository and branch, quietly (app/forevector/git). -->
     <GitPlace />
     <BranchSaveStatus />
     <FileColorProfileDialog

@@ -1,5 +1,5 @@
 /**
- * Forevector: what peers send each other about a shared agent session, over the room's agent
+ * What peers send each other about a shared agent session, over the room's agent
  * preview channel (`src/app/collab/agent-preview.ts`), which hands these on rather than reading
  * them as previews. The host announces its shared agent (`offer`), anyone sends it a prompt
  * (`prompt`), the host sends every transcript entry as it changes (`entry`) and the transcript so

@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { materializeFigArchive } from '@open-pencil/fig'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { readFixtureArrayBuffer } from '@open-pencil/test-support/paths'
+import { materializeFigArchive } from '@onnich/fig'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { readFixtureArrayBuffer } from '@onnich/test-support/paths'
 
 /**
  * An override and a variable binding can both state a text node's content, and which one Figma

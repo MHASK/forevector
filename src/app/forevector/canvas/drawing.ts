@@ -6,7 +6,7 @@
  * element, an artboard or a note, along its own sides when it is turned, and with the Scale
  * tool everything in it scales.
  */
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import { fvMessages } from '@/app/forevector/messages'
 

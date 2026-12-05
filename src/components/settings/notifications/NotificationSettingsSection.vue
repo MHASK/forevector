@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { IS_TAURI } from '@open-pencil/core/constants'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { IS_TAURI } from '@onnich/core/constants'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { CLOUD_INCLUDED } from '@/app/cloud/integration'
 import { useNotificationMessages } from '@/app/i18n/notifications'
@@ -36,7 +36,7 @@ const defaults = DEFAULT_APP_PREFERENCES.notifications
 
 <template>
   <SettingsSection intro data-test-id="settings-notifications">
-    <!-- Forevector: the page's opening section, named as the page is, reads as its intro. -->
+    <!-- The page's opening section, named as the page is, reads as its intro. -->
     <template #title>{{ settings.notifications }}</template>
     <template #description>{{
       IS_TAURI ? `${ai.notificationsHint} ${ai.notificationsSystemHint}` : ai.notificationsHint
@@ -89,7 +89,7 @@ const defaults = DEFAULT_APP_PREFERENCES.notifications
       :heading="ai.notificationsUnsupported"
     />
   </SettingsSection>
-  <!-- Forevector: the rarer ones in Advanced, so the page reads as four plain choices;
+  <!-- The rarer ones in Advanced, so the page reads as four plain choices;
        at the page's foot after its section, as Aura's. -->
   <SettingsAdvanced>
     <SettingsGroup>

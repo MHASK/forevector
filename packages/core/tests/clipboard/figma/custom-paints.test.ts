@@ -1,19 +1,19 @@
 import { beforeAll, expect, test } from 'bun:test'
 
-import { buildFigmaClipboardHTML, importClipboardNodes } from '@open-pencil/core/clipboard'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { encodeFigmaClipboard, parseFigmaClipboard } from '@open-pencil/fig/clipboard'
-import { initCodec, type NodeChange, type Paint } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import { buildFigmaClipboardHTML, importClipboardNodes } from '@onnich/core/clipboard'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { parseFigBuffer } from '@onnich/fig'
+import { encodeFigmaClipboard, parseFigmaClipboard } from '@onnich/fig/clipboard'
+import { initCodec, type NodeChange, type Paint } from '@onnich/kiwi/fig/codec'
+import { guidToString } from '@onnich/kiwi/fig/guid'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
+import { guid } from '@onnich/test-support/fig/guid'
 import {
   SHADER_ASSET,
   shaderDefinitionRecords,
   writtenShaderDefinitions
-} from '@open-pencil/test-support/fig/shader-definition'
+} from '@onnich/test-support/fig/shader-definition'
 
 const ASSIGNMENTS = [
   { defID: { sessionID: 7, localID: 8 }, varValue: { value: { floatValue: 0.25 } } }

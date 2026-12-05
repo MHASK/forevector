@@ -1,10 +1,10 @@
 /**
- * Forevector: the Review screen's source in the app (`source.ts`), over the branch lifecycle
+ * The Review screen's source in the app (`source.ts`), over the branch lifecycle
  * (`versions/app`), this device's snapshots and the engine. The whole branch is compared as the
  * lifecycle compares it, three-way with main; "Since my last review" is two-way between the
  * snapshot of the round and the branch's document now.
  */
-import type { DocumentKind, SceneGraph } from '@open-pencil/scene-graph'
+import type { DocumentKind, SceneGraph } from '@onnich/scene-graph'
 
 import { getActiveEditorStoreOrNull } from '@/app/editor/active-store'
 import { branches } from '@/app/forevector/versions/app'

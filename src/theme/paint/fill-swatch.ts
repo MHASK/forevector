@@ -1,7 +1,7 @@
 import { CHECKERBOARD_BACKGROUND } from '@/theme/paint/checkerboard'
 
 /**
- * Forevector: the measured swatch, radius 3 over a checkerboard, its edge an inset 0.75px ring
+ * The measured swatch, radius 3 over a checkerboard, its edge an inset 0.75px ring
  * drawn over the colour (`--color-swatch-ring`) rather than a border, so it keeps its size.
  */
 export default {

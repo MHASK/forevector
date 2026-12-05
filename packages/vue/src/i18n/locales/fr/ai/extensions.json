@@ -36,7 +36,7 @@
   "stdioEnabled": "Utiliser ce serveur",
   "stdioContinue": "Continuer",
   "stdioApproveTitle": "Autoriser l’exécution de cette commande ?",
-  "stdioApproveDescription": "Tomadora lance ce programme quand un modèle a besoin de ses outils, avec votre accès à cet ordinateur. Ne l’autorisez que si vous lui faites confiance.",
+  "stdioApproveDescription": "Onnich lance ce programme quand un modèle a besoin de ses outils, avec votre accès à cet ordinateur. Ne l’autorisez que si vous lui faites confiance.",
   "stdioApproveVariables": "Avec {names} définies.",
   "stdioAllow": "Autoriser",
   "stdioBack": "Retour",

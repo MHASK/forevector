@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type CommentReviewer, type CommentThread } from '@open-pencil/scene-graph'
+import { SceneGraph, type CommentReviewer, type CommentThread } from '@onnich/scene-graph'
 import {
   agentReviewerId,
   createCommentReply,
@@ -9,10 +9,10 @@ import {
   personReviewerId,
   reopenReview,
   reviewState
-} from '@open-pencil/scene-graph/comments'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import type { MenuEntry } from '@open-pencil/vue/editor/menu-model'
+} from '@onnich/scene-graph/comments'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { expectDefined } from '@onnich/test-support/assert'
+import type { MenuEntry } from '@onnich/vue/editor/menu-model'
 
 import {
   agentAuthorParts,

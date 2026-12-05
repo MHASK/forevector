@@ -1,5 +1,5 @@
 <!--
-  Forevector: an invitation link to a workspace, opened in the browser or handed to the desktop
+  An invitation link to a workspace, opened in the browser or handed to the desktop
   app, in the first run's frame rather than a dialog: which workspace, who invited, the role, and
   the one step left: join, sign in to its server first, or switch to the invited account. A
   server the app has never used gets a warning before anyone signs in to it.
@@ -8,8 +8,8 @@
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 
-import type { WorkspaceRole } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { WorkspaceRole } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   acceptCloudInvitation,

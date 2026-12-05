@@ -9,5 +9,5 @@ pub mod snap_layouts;
 #[cfg(target_os = "macos")]
 pub mod window;
 pub mod windows;
-// Forevector: the editor window's interface scale (`zoom.rs`).
+// The editor window's interface scale (`zoom.rs`).
 pub mod zoom;

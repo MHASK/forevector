@@ -5,21 +5,21 @@ import { recordsOf } from '#core-tests/helpers/fig/patch'
 import { maxBy } from 'es-toolkit'
 import { deflateSync, inflateSync } from 'fflate'
 
-import { buildFigmaClipboardHTML, importClipboardNodes } from '@open-pencil/core/clipboard'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { parseFigmaClipboard } from '@open-pencil/fig/clipboard'
+import { buildFigmaClipboardHTML, importClipboardNodes } from '@onnich/core/clipboard'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { parseFigBuffer } from '@onnich/fig'
+import { parseFigmaClipboard } from '@onnich/fig/clipboard'
 import {
   getSchemaBytes,
   initCodec,
   type Effect,
   type VariableDataEntry
-} from '@open-pencil/kiwi/fig/codec'
-import { decodeBinarySchema, encodeBinarySchema } from '@open-pencil/kiwi/schema-runtime'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import type { KeyframeTrack } from '@open-pencil/scene-graph/motion'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@onnich/kiwi/fig/codec'
+import { decodeBinarySchema, encodeBinarySchema } from '@onnich/kiwi/schema-runtime'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import type { KeyframeTrack } from '@onnich/scene-graph/motion'
+import { easingPreset } from '@onnich/scene-graph/variables'
+import { expectDefined } from '@onnich/test-support/assert'
 
 beforeAll(initCodec)
 
@@ -119,7 +119,7 @@ test('a file saved before Figma Motion takes its tracks with a schema that can w
   for (const definition of schema.definitions)
     if (definition.name === 'NodeType')
       definition.fields = definition.fields.filter((field) => !field.name.startsWith('KEYFRAME'))
-  // It also has a field OpenPencil's lacks, which its records may hold.
+  // It also has a field Onnich's lacks, which its records may hold.
   const nodeChange = expectDefined(schema.definitions.find((d) => d.name === 'NodeChange'))
   const fileOnly = {
     ...expectDefined(nodeChange.fields.find((field) => field.type === 'string')),

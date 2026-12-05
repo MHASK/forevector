@@ -10,11 +10,11 @@ import type {
 } from '@figma/plugin-typings/plugin-api-standalone'
 import * as v from 'valibot'
 
-import type { BlendMode, Effect, Fill, NoiseEffectParams } from '@open-pencil/scene-graph'
-import { colorToHex } from '@open-pencil/scene-graph/color'
-import { BLACK, UNSET_GLASS, UNSET_NOISE, UNSET_TEXTURE } from '@open-pencil/scene-graph/constants'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import type { EffectBindingProperty } from '@open-pencil/scene-graph/variables'
+import type { BlendMode, Effect, Fill, NoiseEffectParams } from '@onnich/scene-graph'
+import { colorToHex } from '@onnich/scene-graph/color'
+import { BLACK, UNSET_GLASS, UNSET_NOISE, UNSET_TEXTURE } from '@onnich/scene-graph/constants'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import type { EffectBindingProperty } from '@onnich/scene-graph/variables'
 
 import { TRANSPARENT } from '#core/constants'
 import { invalid, parseFigma } from '#core/figma-api/validation'
@@ -45,7 +45,7 @@ const BLEND_MODE_KEYS = {
 
 export const BLEND_MODES = Object.keys(BLEND_MODE_KEYS) as BlendMode[]
 
-/** Effect kinds Figma's plugin API accepts that OpenPencil does not model yet. */
+/** Effect kinds Figma's plugin API accepts that Onnich does not model yet. */
 const UNSUPPORTED_EFFECT_TYPES = new Set(['SHADER'])
 
 // Figma rejects Infinity as well as NaN ("Number must be finite").
@@ -169,7 +169,7 @@ const effectsSchema = v.array(effectSchema)
 /** An effect as Figma's plugin API reads and writes it (`Effect` in `@figma/plugin-typings`). */
 export type FigmaEffect = v.InferOutput<typeof effectSchema>
 
-/** Why OpenPencil cannot keep `effect`, and the field that says so, or null when it can. */
+/** Why Onnich cannot keep `effect`, and the field that says so, or null when it can. */
 function unsupportedEffectReason(effect: unknown): { message: string; field: string } | null {
   const type: unknown = v.is(v.object({ type: v.unknown() }), effect) ? effect.type : undefined
   if (typeof type === 'string' && UNSUPPORTED_EFFECT_TYPES.has(type)) {
@@ -187,7 +187,7 @@ function unsupportedEffect(value: unknown): string | null {
   return null
 }
 
-/** The effects OpenPencil models, in the shapes Figma's plugin typings give them. */
+/** The effects Onnich models, in the shapes Figma's plugin typings give them. */
 type ModelledPluginEffect =
   | DropShadowEffect
   | InnerShadowEffect
@@ -226,7 +226,7 @@ function modelledPluginEffect(
 
 /**
  * `effect` with `bindings` as `setBoundVariableForEffect` returns it: fields in Figma's order, a
- * shadow's spread at 0. Effects OpenPencil does not model are refused, as `effects` refuses them.
+ * shadow's spread at 0. Effects Onnich does not model are refused, as `effects` refuses them.
  */
 export function boundEffectCopy(
   method: string,

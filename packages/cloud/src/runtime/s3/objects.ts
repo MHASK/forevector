@@ -12,17 +12,17 @@ import {
   S3Client,
   UploadPartCommand
 } from '@aws-sdk/client-s3'
-// eslint-disable-next-line @open-pencil/structure/no-mixed-case-acronym-identifiers -- Upstream export spelling.
+// eslint-disable-next-line @onnich/structure/no-mixed-case-acronym-identifiers -- Upstream export spelling.
 import { getSignedUrl as getSignedURL } from '@aws-sdk/s3-request-presigner'
 
 /**
- * Forevector: objects are written with `tomadora-sha256`; those written before the rename carry
- * upstream's `openpencil-sha256`, which is still read.
+ * Objects are written with `CHECKSUM_METADATA_KEY`; older ones carry
+ * `LEGACY_CHECKSUM_METADATA_KEY`, which is still read.
  */
 const CHECKSUM_METADATA_KEY = 'tomadora-sha256'
 const LEGACY_CHECKSUM_METADATA_KEY = 'openpencil-sha256'
 const READINESS_BODY = new TextEncoder().encode('tomadora-ready')
-// The body's SHA-256, in Base64. Forevector: upstream's value was not the digest of its body.
+// The body's SHA-256, in Base64.
 const READINESS_CHECKSUM = '1PVHEwbRPk9BQWKYN+yJ09wTi02LvJkaZw+lY969fbU='
 const MULTIPART_THRESHOLD = 32 * 1024 * 1024
 const MULTIPART_PART_SIZE = 16 * 1024 * 1024
@@ -34,7 +34,7 @@ function metadataChecksum(metadata: Record<string, string> | undefined): string 
 }
 
 /**
- * Forevector: the object's whole SHA-256 as S3 verified it, if S3 has one. A multipart object has
+ * The object's whole SHA-256 as S3 verified it, if S3 has one. A multipart object has
  * none: S3 keeps only a checksum of its parts' checksums (`<digest>-<parts>`, `COMPOSITE`), and
  * nothing when its parts went up without one, as the editor's presigned parts do. Its checksum is
  * then the one its metadata records, which the server set when it began the upload.
@@ -264,7 +264,7 @@ export function createS3ObjectStore(config: CloudServerConfig): ObjectStore {
     async head(key) {
       try {
         const object = await headObject(key)
-        // Forevector: a multipart upload (past `MULTIPART_THRESHOLD`) has no whole SHA-256 in S3,
+        // A multipart upload (past `MULTIPART_THRESHOLD`) has no whole SHA-256 in S3,
         // so native mode reads its metadata's, and says so, rather than finding none.
         const native = nativeSHA256 ? wholeObjectSHA256(object) : undefined
         const checksum = native ?? metadataChecksum(object.Metadata)

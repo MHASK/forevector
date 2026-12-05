@@ -35,7 +35,7 @@ export function useRetainedPopup(
   )
   if (getCurrentInstance()) {
     onDeactivated(close)
-    // Forevector: a popup draws while its panel is put away, to take its portal down.
+    // A popup draws while its panel is put away, to take its portal down.
     keepDrawingWhileAway()
   }
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   cloudCanvasDestinations,
@@ -17,7 +17,7 @@ import AppSelect from '@/components/ui/select/AppSelect.vue'
 import { cloudTeams } from '../teams/ui'
 
 /**
- * Forevector: saves a canvas project to a team server, in a project of a team or a workspace's
+ * Saves a canvas project to a team server, in a project of a team or a workspace's
  * drafts, chosen among the workspaces this app is signed in to.
  */
 const {

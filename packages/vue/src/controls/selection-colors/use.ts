@@ -6,7 +6,7 @@ import {
   selectionColors,
   selectionColorsShown,
   type SelectionColor
-} from '@open-pencil/core'
+} from '@onnich/core'
 
 import { useUndoBatch } from '#vue/controls/undo-batch/use'
 import { useEditor } from '#vue/editor/context'
@@ -22,7 +22,7 @@ export function useSelectionColors() {
   const batch = useUndoBatch(editor.undo, editor.beginInteractiveEdit)
   const ids = useSceneComputed(() => [...editor.state.selectedIds])
   // A move, resize, or rotation changes no colour, so the list is not walked again mid-drag.
-  // Forevector: a list equal to the last one is kept as it is, so its rows are not drawn again,
+  // A list equal to the last one is kept as it is, so its rows are not drawn again,
   // and an emptied selection, whose panel is put away, keeps it too: the next selection's rows
   // then change in place instead of being built anew.
   let last: SelectionColor[] = []

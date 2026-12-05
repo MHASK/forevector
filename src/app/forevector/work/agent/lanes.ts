@@ -1,5 +1,5 @@
 /**
- * Forevector: each agent run of a task replies in a lane of its own in its document
+ * Each agent run of a task replies in a lane of its own in its document
  * (`EDITOR_RUN_LANE`, `src/app/ai/reply/run.ts`), so several runs work in one file at once, each
  * with its own run, view and agent on the canvas. A task lane's edits go through the room's frame
  * claims as an outside agent's do (`forevector/teammates/agent-calls.ts`): an edit in a frame
@@ -7,7 +7,8 @@
  * and what a run edits it holds while it works there. A part of a split task (`split.ts`) holds
  * its frame from its first call, so the other agents see whose it is before it edits.
  */
-import { errorMessage } from '@open-pencil/std/errors'
+import type { FigmaAPI } from '@onnich/core/figma-api'
+import { errorMessage } from '@onnich/std/errors'
 
 import { EDITOR_RUN_LANE, runAgentHandle } from '@/app/ai/reply/run'
 import { touchedNodeIds } from '@/app/automation/agents'
@@ -73,13 +74,15 @@ function isFailure(result: unknown): boolean {
 /**
  * Runs a call of `lane`'s agent through the room's claims: a task lane's edit in a frame another
  * agent holds answers with why, as a failed tool does, and changes nothing. The editor's chat and
- * a lane whose agent has not shown yet run as they are.
+ * a lane whose agent has not shown yet run as they are. `figma` is the call's own, for a tool
+ * that finds the layers it changes in the document.
  */
 export async function runInLane<T>(
   store: EditorStore,
   lane: string,
   toolName: string,
   args: Record<string, unknown>,
+  figma: () => FigmaAPI,
   run: (args: Record<string, unknown>) => Promise<T>
 ): Promise<T | LaneRefusal> {
   if (lane === EDITOR_RUN_LANE || laneTask(lane) === null) return run(args)
@@ -88,7 +91,7 @@ export async function runInLane<T>(
   takeHeldFrames(store, lane, handle)
   let call: ReturnType<typeof openAgentCall>
   try {
-    call = openAgentCall(store, handle, toolName, args)
+    call = openAgentCall(store, handle, toolName, args, figma)
   } catch (error) {
     return { error: errorMessage(error) }
   }

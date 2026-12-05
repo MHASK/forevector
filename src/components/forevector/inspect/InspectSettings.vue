@@ -2,7 +2,7 @@
 import { PopoverContent, PopoverPortal, PopoverTrigger } from 'reka-ui'
 import { computed, ref, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { inspectUnits, setInspectUnit, setRemBase } from '@/app/forevector/inspect/units'
 import IconButton from '@/components/ui/button/IconButton.vue'

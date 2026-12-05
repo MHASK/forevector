@@ -1,12 +1,8 @@
 import { DOMImplementation, type Document as XMLDocument, type Element } from '@xmldom/xmldom'
 import { compact } from 'es-toolkit'
 
-import {
-  dimension,
-  parseCSSURLReferences,
-  parseFragmentReference
-} from '@open-pencil/scene-graph/css'
-import { parseSVGViewBoxValue } from '@open-pencil/scene-graph/parse-path'
+import { dimension, parseCSSURLReferences, parseFragmentReference } from '@onnich/scene-graph/css'
+import { parseSVGViewBoxValue } from '@onnich/scene-graph/parse-path'
 
 import { parseSVGFragment } from '#core/io/formats/svg/document'
 import { parseSVGGradients, type SVGGradients } from '#core/vector/vectorize/svg/gradients'

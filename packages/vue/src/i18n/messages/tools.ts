@@ -2,7 +2,7 @@ export const toolMessageDefaults = {
   move: 'Move',
   frame: 'Frame',
   section: 'Section',
-  // Forevector: Figma's Slice tool, an area of the canvas to export.
+  // Figma's Slice tool, an area of the canvas to export.
   slice: 'Slice',
   rectangle: 'Rectangle',
   ellipse: 'Ellipse',

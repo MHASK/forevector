@@ -1,11 +1,11 @@
 ---
 title: SDK-Architektur
-description: Paketstruktur, Grenzen der öffentlichen API und Gestaltungsprinzipien von @open-pencil/vue.
+description: Paketstruktur, Grenzen der öffentlichen API und Gestaltungsprinzipien von @onnich/vue.
 ---
 
 # SDK-Architektur
 
-`@open-pencil/vue` verbindet `@open-pencil/core` mit Vue.
+`@onnich/vue` verbindet `@onnich/core` mit Vue.
 
 Das Editor-Modell bleibt Bestandteil von core. Dieses Paket ergänzt:
 
@@ -113,7 +113,7 @@ Beispiele:
 
 ## Faustregel
 
-Kann Code ohne die Gestaltung der Anwendung in einem anderen OpenPencil-basierten Editor wiederverwendet werden, gehört er wahrscheinlich in `@open-pencil/vue`.
+Kann Code ohne die Gestaltung der Anwendung in einem anderen Onnich-basierten Editor wiederverwendet werden, gehört er wahrscheinlich in `@onnich/vue`.
 
 ## Siehe auch
 

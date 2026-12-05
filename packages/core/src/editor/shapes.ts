@@ -1,6 +1,6 @@
-import type { NodeType, SceneNode } from '@open-pencil/scene-graph'
-import { createShapeWithText } from '@open-pencil/scene-graph/generated'
-import { defaultNodeName } from '@open-pencil/scene-graph/node-defaults'
+import type { NodeType, SceneNode } from '@onnich/scene-graph'
+import { createShapeWithText } from '@onnich/scene-graph/generated'
+import { defaultNodeName } from '@onnich/scene-graph/node-defaults'
 
 import { prepareSlotEdits } from './components/slots'
 import { restoreSubtree, snapshotSubtree } from './history/subtree'
@@ -52,7 +52,7 @@ export function createShapeActions(ctx: EditorContext, updateNodeWithUndo: Updat
       height: h,
       name: name ?? drawnLayerName(type, pid)
     }
-    // Forevector: a slice marks an area, so auto layout leaves it where it is drawn.
+    // A slice marks an area, so auto layout leaves it where it is drawn.
     if (type === 'SLICE' && (ctx.graph.getNode(pid)?.layoutMode ?? 'NONE') !== 'NONE') {
       overrides.layoutPositioning = 'ABSOLUTE'
     }

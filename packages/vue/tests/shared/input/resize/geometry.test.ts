@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import type { Fill, GeometryPath, SceneNode, Stroke, VectorNetwork } from '@open-pencil/scene-graph'
-import { cloneVectorNetwork, copyGeometryPaths, copyStrokes } from '@open-pencil/scene-graph/copy'
-import { collectResizeDescendants } from '@open-pencil/scene-graph/resize'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { createEditor } from '@onnich/core'
+import type { Fill, GeometryPath, SceneNode, Stroke, VectorNetwork } from '@onnich/scene-graph'
+import { cloneVectorNetwork, copyGeometryPaths, copyStrokes } from '@onnich/scene-graph/copy'
+import { collectResizeDescendants } from '@onnich/scene-graph/resize'
+import { getNodeOrThrow } from '@onnich/test-support/assert'
 
 import { applyResize, commitResizePreview } from '#vue/shared/input/resize/apply'
 import type { DragResize } from '#vue/shared/input/types'

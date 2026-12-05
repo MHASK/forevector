@@ -1,5 +1,5 @@
 /**
- * Forevector: an agent's call of a review tool (`@open-pencil/core/tools` `reviews.ts`) acts as
+ * An agent's call of a review tool (`@onnich/core/tools` `reviews.ts`) acts as
  * that agent. Its session says which of our agents it is, and the room gives its name, the person
  * it works for and its logo, "Codex · Nblessing", which is who it is as a reviewer
  * (`reviews/people.ts`), so the review it asks for is its own and the decision it makes counts

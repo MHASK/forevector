@@ -1,5 +1,5 @@
 /**
- * Forevector: branch documents in the app (`BranchDocuments`). A branch is a hidden copy of its
+ * Branch documents in the app (`BranchDocuments`). A branch is a hidden copy of its
  * main, stored the way main is and opened in a tab like any file, so saving, undo, collab and
  * rendering keep working:
  *
@@ -24,8 +24,8 @@
 import { readFile as tauriRead } from '@tauri-apps/plugin-fs'
 import * as v from 'valibot'
 
-import { DOCUMENT_VERSION_NAME_MAX_LENGTH } from '@open-pencil/cloud/contract'
-import { exportFigFile, populateWholeFigDocument } from '@open-pencil/core/io/formats/fig'
+import { DOCUMENT_VERSION_NAME_MAX_LENGTH } from '@onnich/cloud/contract'
+import { exportFigFile, populateWholeFigDocument } from '@onnich/core/io/formats/fig'
 
 import {
   isCloudBinding,
@@ -160,7 +160,7 @@ async function handleOfMain(
   if (!kept) return null
   // A tab opened on it goes by that key from the start.
   rememberFileIdentity(kept, fileKey)
-  if (!(await handleAccess(kept))) throw new Error('Tomadora needs access to the file to read it')
+  if (!(await handleAccess(kept))) throw new Error('Onnich needs access to the file to read it')
   return kept
 }
 
@@ -194,7 +194,7 @@ function draftCopy(fileKey: string) {
 /** Main's bytes from where it lives, with no tab open on it. */
 async function storedMainBytes(fileKey: string): Promise<DocumentBytes> {
   const source = mainSourceOf(fileKey)
-  // Forevector: a main in a git folder is read from its folder (forevector/git/versions.ts).
+  // A main in a git folder is read from its folder (forevector/git/versions.ts).
   const inGit = await gitMainBytes(source?.binding ?? storedKeyParts(fileKey), source?.name)
   if (inGit) return inGit
   const path = source?.path ?? pathOfKey(fileKey)
@@ -385,7 +385,7 @@ export const appBranchDocuments: BranchDocuments = {
     const mainTab = tabShowingMain(branch.fileKey)
     const stored = mainTab ? placeOf(mainTab) : null
     // A server that stores no team files takes no branch either: it stays a device copy.
-    // Forevector: nor does a git folder, whose branches are device copies (forevector/git).
+    // Nor does a git folder, whose branches are device copies (forevector/git).
     const place = isCoordinationOnlyPlace(stored) || isGitBinding(stored) ? null : stored
     if (!place) {
       await deviceCopies().put(branch.id, main)
@@ -460,7 +460,7 @@ export const appBranchDocuments: BranchDocuments = {
         else await store.persistRecoveryNow()
       },
       async saveVersion(label) {
-        // Forevector: a merge into a main in a git folder is a commit (forevector/git/commits.ts).
+        // A merge into a main in a git folder is a commit (forevector/git/commits.ts).
         if (isGitBinding(store.getStorageBinding())) return commitGitMerge(store, label)
         if (!isCloudBinding(store.getStorageBinding())) return null
         const name = label.slice(0, DOCUMENT_VERSION_NAME_MAX_LENGTH)

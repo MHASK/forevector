@@ -7,12 +7,12 @@ import {
   type ColorSource,
   type ColorTarget,
   type DocumentColor
-} from '@open-pencil/core'
-import { colorToHexRaw } from '@open-pencil/scene-graph/color'
-import { BLACK } from '@open-pencil/scene-graph/constants'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+} from '@onnich/core'
+import { colorToHexRaw } from '@onnich/scene-graph/color'
+import { BLACK } from '@onnich/scene-graph/constants'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import {
@@ -34,7 +34,7 @@ import SegmentedControl from '@/components/ui/select/SegmentedControl.vue'
 import colorReplaceTheme from '@/theme/forevector/search/color-replace'
 
 /**
- * Forevector: Replace color. It lists the colours and colour variables the selection or the whole
+ * Replace color. It lists the colours and colour variables the selection or the whole
  * file uses, most used first; the one chosen is given another colour or a variable everywhere it
  * is used there, as one undo step. A paint keeps its opacity unless the new colour sets one.
  */

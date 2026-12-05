@@ -2,19 +2,14 @@ import { createI18n, params } from '@nanostores/i18n'
 import type { ComponentsJSON } from '@nanostores/i18n'
 import { useStore } from '@nanostores/vue'
 
-import {
-  directedTranslations,
-  locale,
-  type Locale,
-  type TranslatedLocale
-} from '@open-pencil/vue/i18n'
+import { directedTranslations, locale, type Locale, type TranslatedLocale } from '@onnich/vue/i18n'
 
 export const notificationMessageDefaults = {
   chatInitializationFailed: params('Could not initialize chat: {error}'),
   linkCopied: 'Link copied to clipboard.',
   clipboardMissingDesignData: 'Clipboard does not contain design data.',
   clipboardAccessBlocked: 'Clipboard access is blocked in this browser context.',
-  clipboardNothingToPaste: 'The clipboard holds nothing Tomadora can paste.',
+  clipboardNothingToPaste: 'The clipboard holds nothing Onnich can paste.',
   copiedAs: params('Copied as {format}.'),
   copiedProperties: 'Copied properties.',
   tokensLeftOut: params('Left out of the stylesheet: {names}.'),
@@ -24,7 +19,7 @@ export const notificationMessageDefaults = {
   ),
   designTokensImported: params('Imported {count} design tokens.'),
   unsupportedVariableExpressions: params(
-    'Tomadora can’t evaluate these variables yet, so layers keep the values saved in the file: {names}.'
+    'Onnich can’t evaluate these variables yet, so layers keep the values saved in the file: {names}.'
   ),
   nodeID: 'node ID',
   nodeIDs: 'node IDs',
@@ -36,7 +31,7 @@ export const notificationMessageDefaults = {
   importedDOMCSS: 'Imported DOM/CSS document.',
   importDOMCSSFailed: params('Could not import DOM/CSS: {error}'),
   openDOMCSSFailed: params('Could not open DOM/CSS file: {error}'),
-  // Forevector: each settings path names the Integrations section the person will see.
+  // Each settings path names the Integrations section the person will see.
   vectorizeCredentialRequired: params(
     'Add a {provider} API key in Settings › Integrations › Image vectorization.'
   ),
@@ -47,7 +42,7 @@ export const notificationMessageDefaults = {
     '{error}. Update it in Settings › Integrations › Image vectorization.'
   ),
   vectorizeFailed: params('{provider} could not vectorize this image: {error}'),
-  // Forevector: Remove background (forevector/images/background).
+  // Remove background (forevector/images/background).
   removeBackgroundWorking: 'Removing background…',
   removeBackgroundDone: 'Background removed.',
   removeBackgroundImageMissing: 'Image data is missing for this layer.',
@@ -63,7 +58,7 @@ export const notificationMessageDefaults = {
     'This device can’t remove backgrounds itself. Choose fal.ai or Recraft in Settings › Integrations › Remove background.',
   removeBackgroundChanged: 'The image changed while its background was being removed. Try again.',
   removeBackgroundThisDevice: 'This Mac',
-  // Forevector: Generate image (forevector/images/generate).
+  // Generate image (forevector/images/generate).
   imageGenerationModelKeyRequired: params('Add an API key for {provider} in Settings › Models.'),
   imageGenerationServiceKeyRequired: params(
     'Add a {provider} API key in Settings › Integrations › Image generation.'
@@ -89,8 +84,8 @@ export const notificationMessageDefaults = {
   deepLinkPickerDismissed: 'Link cancelled: no file was chosen.',
   deepLinkCancelled: params('Link cancelled: expected a file ending in “{file}”.'),
   deepLinkNodeNotFound: params('Node “{node}” was not found in “{file}”.'),
-  openQueuedFilesFailed: params('Could not open the files handed to Tomadora: {error}'),
-  // Forevector: Copy link on a file with no address to link to.
+  openQueuedFilesFailed: params('Could not open the files handed to Onnich: {error}'),
+  // Copy link on a file with no address to link to.
   layerLinkUnavailable: 'Save this file to a project to copy a link to its layers.'
 } as const
 

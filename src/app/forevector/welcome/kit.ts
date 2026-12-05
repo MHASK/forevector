@@ -1,14 +1,7 @@
-import {
-  Ellipse,
-  Frame,
-  Text,
-  Vector,
-  type BaseProps,
-  type TreeNode
-} from '@open-pencil/design-jsx'
+import { Ellipse, Frame, Text, Vector, type BaseProps, type TreeNode } from '@onnich/design-jsx'
 
 /**
- * Forevector: the welcome file's look and the pieces every column is made of. One calm type
+ * The welcome file's look and the pieces every column is made of. One calm type
  * scale in Inter, which every build bundles, and glyphs drawn as paths, so the file needs nothing
  * from the network. Colours are the file's own: it is a design, not the app's interface.
  */

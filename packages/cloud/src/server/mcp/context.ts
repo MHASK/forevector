@@ -21,8 +21,8 @@ export function documentLink(caller: MCPCaller, documentId: string): string {
 /** An API refusal in words the model can act on. */
 function refusal(error: MCPAPIError): string {
   if (error.status === 401) {
-    // Forevector: the server product's name, here and below.
-    return 'The connection to Tomadora Cloud ended. Connect the app again.'
+    // The server product's name, here and below.
+    return 'The connection to Onnich Cloud ended. Connect the app again.'
   }
   if (error.code === 'insufficient_scope') {
     return 'This connection may only read documents. To change them, connect the app again and choose Read and write.'
@@ -34,7 +34,7 @@ function refusal(error: MCPAPIError): string {
   if (error.status === 404) {
     return 'Not found: it does not exist, is in Trash, or is outside the workspace this connection reaches.'
   }
-  return `Tomadora Cloud answered ${error.status}${error.code ? ` (${error.code})` : ''}.`
+  return `Onnich Cloud answered ${error.status}${error.code ? ` (${error.code})` : ''}.`
 }
 
 /** Runs a tool's API calls, answering a refusal with what the model can do about it. */

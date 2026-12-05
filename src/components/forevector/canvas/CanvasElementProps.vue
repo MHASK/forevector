@@ -105,7 +105,7 @@ const advancedOpen = shallowRef(false)
     />
     <StrokeProps :read="read" />
     <EffectsProps :read="read" />
-    <!-- Forevector: a viewer's panel is locked; the panel shows Export after it, open to them. -->
+    <!-- A viewer's panel is locked; the panel shows Export after it, open to them. -->
     <ExportProps v-if="selectedBoard && !readOnly" :board="selectedBoard" :element="element" />
 
     <PropGroup v-model:open="advancedOpen" label="Advanced" collapsible>

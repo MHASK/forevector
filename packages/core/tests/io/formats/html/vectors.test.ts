@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
-import { parseColor } from '@open-pencil/scene-graph/color'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph, type Fill } from '@onnich/scene-graph'
+import { parseColor } from '@onnich/scene-graph/color'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { buildIconData } from '#core/icons/artwork'
 import { placeIcon } from '#core/icons/render'

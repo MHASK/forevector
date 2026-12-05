@@ -10,11 +10,11 @@ import {
   type StyleRun,
   type TextBindableField,
   type Variable
-} from '@open-pencil/scene-graph'
-import { copyFills } from '@open-pencil/scene-graph/copy'
-import { scaledTextStyleLengths } from '@open-pencil/scene-graph/scaling'
-import { SHARED_TEXT_STYLE_FIELDS } from '@open-pencil/scene-graph/shared-styles'
-import { boundNumberValue, textStyleBoundVariables } from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph'
+import { copyFills } from '@onnich/scene-graph/copy'
+import { scaledTextStyleLengths } from '@onnich/scene-graph/scaling'
+import { SHARED_TEXT_STYLE_FIELDS } from '@onnich/scene-graph/shared-styles'
+import { boundNumberValue, textStyleBoundVariables } from '@onnich/scene-graph/variables'
 
 import { parseFigma } from '#core/figma-api/validation'
 import { variableAlias, type FigmaVariableAlias } from '#core/figma-api/variables/values'

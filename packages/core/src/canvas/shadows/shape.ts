@@ -1,14 +1,14 @@
-import type { Canvas, Path } from '@open-pencil/canvaskit'
-import type { BlendMode, Effect, SceneNode, Stroke } from '@open-pencil/scene-graph'
-import { nodeHasRadius } from '@open-pencil/scene-graph/corners'
+import type { Canvas, Path } from '@onnich/canvaskit'
+import type { BlendMode, Effect, SceneNode, Stroke } from '@onnich/scene-graph'
+import { nodeHasRadius } from '@onnich/scene-graph/corners'
 import {
   blurSigma,
   drawnBlurRadius,
   borderWeights,
   strokeAlignShare,
   isWholeArc
-} from '@open-pencil/scene-graph/geometry'
-import { paintShows } from '@open-pencil/scene-graph/paints'
+} from '@onnich/scene-graph/geometry'
+import { paintShows } from '@onnich/scene-graph/paints'
 
 import { setPaintBlendMode } from '#core/canvas/blend/modes'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

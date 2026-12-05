@@ -1,12 +1,12 @@
 /**
- * Forevector: the teammate tools as the server registers them (`./specs`). Each goes to the app
+ * The teammate tools as the server registers them (`./specs`). Each goes to the app
  * as a command on the document the call names, or the one the session works on, with the
  * session's stamp, so the app answers for that session's agent.
  */
 import type { ServerContext } from '@modelcontextprotocol/server'
 import * as v from 'valibot'
 
-import { isRecord } from '@open-pencil/std/records'
+import { isRecord } from '@onnich/std/records'
 
 import { fail, ok, type MCPResult } from '#mcp/result'
 import {

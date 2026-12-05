@@ -1,5 +1,5 @@
 /**
- * Forevector: Escape in comment mode goes one step per press, as the measured reference does
+ * Escape in comment mode goes one step per press, as the measured reference does
  * (plans/figma-comments-spec.md §1.1):
  *
  * 1. An open menu, select or picker closes, and only it: those take the key themselves.
@@ -8,7 +8,7 @@
  * 4. The comments search lets go of focus and keeps what was typed.
  * 5. Plain comment mode leaves to the Move tool, the selection kept as it was.
  */
-import type { EditorShortcut } from '@open-pencil/vue/editor/keyboard'
+import type { EditorShortcut } from '@onnich/vue/editor/keyboard'
 
 import { useComments } from '@/app/comments/use'
 import type { EditorStore } from '@/app/editor/active-store'

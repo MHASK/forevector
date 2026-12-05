@@ -1,20 +1,14 @@
 import { isEqual, isPlainObject } from 'es-toolkit/predicate'
 import * as v from 'valibot'
 
-import type {
-  ColorProfile,
-  Effect,
-  SceneGraph,
-  SceneNode,
-  TextLength
-} from '@open-pencil/scene-graph'
-import { colorProfileSchema } from '@open-pencil/scene-graph/color'
-import { mapEffectColors } from '@open-pencil/scene-graph/copy'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { getSharedStyles } from '@open-pencil/scene-graph/shared-styles'
-import { percentLength, pixelLength, textLengthSchema } from '@open-pencil/scene-graph/text'
-import { effectBindingField, effectBindingTarget } from '@open-pencil/scene-graph/variables'
-import { appendAll } from '@open-pencil/std/arrays'
+import type { ColorProfile, Effect, SceneGraph, SceneNode, TextLength } from '@onnich/scene-graph'
+import { colorProfileSchema } from '@onnich/scene-graph/color'
+import { mapEffectColors } from '@onnich/scene-graph/copy'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { getSharedStyles } from '@onnich/scene-graph/shared-styles'
+import { percentLength, pixelLength, textLengthSchema } from '@onnich/scene-graph/text'
+import { effectBindingField, effectBindingTarget } from '@onnich/scene-graph/variables'
+import { appendAll } from '@onnich/std/arrays'
 
 import { tryParseFigmaEffects } from '#core/figma-api/effects'
 import {
@@ -56,7 +50,7 @@ const TEXT_BINDING_FIELDS: readonly TextBindingField[] = [
   'lineHeight'
 ]
 
-/** The collection and variable a bound style field points at, as OpenPencil records them. */
+/** The collection and variable a bound style field points at, as Onnich records them. */
 const bindingTargetSchema = v.object({
   targetVariableSetName: v.string(),
   targetVariableName: v.string()
@@ -125,19 +119,19 @@ const pixels = (value: unknown) =>
   typeof value === 'number' ? value : (decodeDimension(value)?.value ?? null)
 
 /**
- * OpenPencil's own fields for a style token, while its `$value` still says what they would write.
+ * Onnich's own fields for a style token, while its `$value` still says what they would write.
  * Other tools keep extensions they do not read, so a `$value` edited there no longer matches, and
  * the edit wins over the exact fields.
  */
 function ownText(token: ReadToken) {
-  // Forevector: our own key or upstream's (`ownExtension`).
+  // Our own key or the older one (`ownExtension`).
   const own = v.safeParse(ownTextSchema, ownExtension(token.extensions))
   if (!own.success) return null
   const { text, bindings = {} } = own.output
   return { ...own.output, current: isEqual(token.value, typographyValue(text, bindings)) }
 }
 
-/** A typography token as text style fields, preferring the exact fields OpenPencil wrote. */
+/** A typography token as text style fields, preferring the exact fields Onnich wrote. */
 function textFields(token: ReadToken, resolve: Resolve): Partial<SceneNode> | null {
   const own = ownText(token)
   if (own?.current) return { ...own.text }
@@ -182,7 +176,7 @@ function textStyle(
   return fields && { fields, bindings: textBindings(token, alias) }
 }
 
-/** Text style fields bound to variables: OpenPencil's recorded bindings, or the token's references. */
+/** Text style fields bound to variables: Onnich's recorded bindings, or the token's references. */
 function textBindings(token: ReadToken, alias: Alias): PlannedStyle['bindings'] {
   const own = ownText(token)
   let references: Record<string, unknown> = {}
@@ -199,7 +193,7 @@ function textBindings(token: ReadToken, alias: Alias): PlannedStyle['bindings'] 
 }
 
 /**
- * The variable OpenPencil recorded for a bound field, while the field still holds the reference
+ * The variable Onnich recorded for a bound field, while the field still holds the reference
  * it wrote; another tool's edit to the reference goes by its path.
  */
 function recordedTarget(
@@ -285,7 +279,7 @@ function shadowList(
 }
 
 /**
- * Shadows edited in another tool, in place of the visible shadows OpenPencil wrote. Effects
+ * Shadows edited in another tool, in place of the visible shadows Onnich wrote. Effects
  * `$value` cannot hold, such as blurs and hidden shadows, keep their places; extra shadows go last.
  * Also gives the position each new shadow lands at, and each kept effect's new position.
  */
@@ -367,7 +361,7 @@ function effectStyle(
 }
 
 /**
- * The bindings OpenPencil recorded for effects `$value` cannot hold, such as a bound blur, moved
+ * The bindings Onnich recorded for effects `$value` cannot hold, such as a bound blur, moved
  * to where `kept` puts each of those effects now.
  */
 function keptBindings(

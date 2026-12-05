@@ -1,11 +1,11 @@
 {
-  "Set the address of your Tomadora app to open this file.": "Lege die Adresse deiner Tomadora-App fest, um diese Datei zu öffnen.",
-  "Tomadora can’t use the address “{0}”. Use https, or http for an app on this computer.": "Tomadora kann die Adresse „{0}“ nicht verwenden. Nutze https oder http für eine App auf diesem Computer.",
+  "Set the address of your Onnich app to open this file.": "Lege die Adresse deiner Onnich-App fest, um diese Datei zu öffnen.",
+  "Onnich can’t use the address “{0}”. Use https, or http for an app on this computer.": "Onnich kann die Adresse „{0}“ nicht verwenden. Nutze https oder http für eine App auf diesem Computer.",
   "Open Settings": "Einstellungen öffnen",
-  "Opening Tomadora…": "Tomadora wird geöffnet …",
-  "Tomadora isn’t answering at {0}. Start it, or change the address in Settings.": "Tomadora antwortet nicht unter {0}. Starte die App oder ändere die Adresse in den Einstellungen.",
+  "Opening Onnich…": "Onnich wird geöffnet …",
+  "Onnich isn’t answering at {0}. Start it, or change the address in Settings.": "Onnich antwortet nicht unter {0}. Starte die App oder ändere die Adresse in den Einstellungen.",
   "This file’s editor is closed.": "Der Editor dieser Datei ist geschlossen.",
-  "Tomadora didn’t answer in time.": "Tomadora hat nicht rechtzeitig geantwortet.",
-  "Tomadora couldn’t open this file: {0}": "Tomadora konnte diese Datei nicht öffnen: {0}",
+  "Onnich didn’t answer in time.": "Onnich hat nicht rechtzeitig geantwortet.",
+  "Onnich couldn’t open this file: {0}": "Onnich konnte diese Datei nicht öffnen: {0}",
   "The file wasn’t saved.": "Die Datei wurde nicht gespeichert."
 }

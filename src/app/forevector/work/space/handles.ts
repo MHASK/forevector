@@ -1,5 +1,5 @@
 /**
- * Forevector: task numbers and space keys. Two copies offline may both give out the same number;
+ * Task numbers and space keys. Two copies offline may both give out the same number;
  * nothing is rewritten when they meet: at read, the task made first (then the lower id) keeps it,
  * and the others take the next numbers no task holds, in the same order on every copy.
  */

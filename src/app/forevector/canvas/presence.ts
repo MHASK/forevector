@@ -8,7 +8,7 @@ import { useIntervalFn } from '@vueuse/core'
 import * as v from 'valibot'
 import { shallowRef, watch } from 'vue'
 
-import type { Color, Vector } from '@open-pencil/scene-graph/primitives'
+import type { Color, Vector } from '@onnich/scene-graph/primitives'
 
 import { useCollabIdentity } from '@/app/collab/identity'
 

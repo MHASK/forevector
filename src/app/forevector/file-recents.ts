@@ -1,5 +1,5 @@
 /**
- * Forevector: files the browser opened from a handle (picked with Open or Import, or dropped) in
+ * Files the browser opened from a handle (picked with Open or Import, or dropped) in
  * Home's Recents, as Figma lists every file viewed. The desktop lists files by path instead
  * (`@/app/recent-files`); a browser has no path, but IndexedDB can keep the handle, and the
  * browser asks again for access when the file is opened from the list.
@@ -7,7 +7,7 @@
 import { useLocalStorage } from '@vueuse/core'
 import { computed, watch } from 'vue'
 
-import type { DocumentKind } from '@open-pencil/scene-graph'
+import type { DocumentKind } from '@onnich/scene-graph'
 
 import { rememberFileIdentity } from '@/app/document/identity'
 import { fileHandleDatabase, fileHandleKey, fileHandleOf } from '@/app/forevector/file-handle-ids'
@@ -33,7 +33,7 @@ export const recentFileHandles = useLocalStorage<RecentFileHandle[]>(
   []
 )
 
-// Forevector: the handles and their keys moved to `file-handle-ids.ts`, which the editor's
+// The handles and their keys moved to `file-handle-ids.ts`, which the editor's
 // document identity shares, so a task or branch made in the editor names the file as Home does.
 const handles = fileHandleDatabase
 
@@ -79,7 +79,7 @@ export async function openRecentFileHandle(entry: RecentFileHandle): Promise<voi
   if (!file) throw new Error('This file is no longer known here. Open it again.')
   // Its tab goes by the key Home lists it under from the start, as tasks name it.
   rememberFileIdentity(file, entry.id)
-  if (!(await handleAccess(file))) throw new Error('Tomadora needs access to this file to open it.')
+  if (!(await handleAccess(file))) throw new Error('Onnich needs access to this file to open it.')
   await openDesignFile(await file.getFile(), file)
 }
 

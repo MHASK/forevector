@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createDeferred, type Deferred } from '@open-pencil/std/async'
+import { createDeferred, type Deferred } from '@onnich/std/async'
 
 import { createCloudTokenCache } from '@/app/cloud/tokens'
 

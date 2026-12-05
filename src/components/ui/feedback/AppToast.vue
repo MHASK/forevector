@@ -29,7 +29,7 @@ const emit = defineEmits<{ close: []; action: [] }>()
 
 const { copy, copied } = useClipboard({ copiedDuring: 1500 })
 const state = computed(() => toastProgressState(progress))
-// Forevector: an icon shows for work in progress and problems, and moves what follows it in.
+// An icon shows for work in progress and problems, and moves what follows it in.
 const lead = computed(() => {
   if (state.value === 'none' && variant === 'default') return 'none'
   return actionLabel ? 'action' : 'controls'
@@ -94,7 +94,7 @@ const styles = computed(() => {
         <icon-lucide-copy v-else class="size-3.5" aria-hidden="true" />
       </IconButton>
     </div>
-    <!-- Forevector: Aura's round close button on the toast's corner. -->
+    <!-- Aura's round close button on the toast's corner. -->
     <ToastClose v-if="copyable" :class="styles.close" :aria-label="closeLabel">
       <icon-lucide-x aria-hidden="true" />
     </ToastClose>

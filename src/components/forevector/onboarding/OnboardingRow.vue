@@ -2,7 +2,7 @@
 import { onboarding } from './ui'
 
 /**
- * Forevector: one row of Aura's setup lists (`.ui-cloud-agent-connections > button`): an icon, the
+ * One row of Aura's setup lists (`.ui-cloud-agent-connections > button`): an icon, the
  * label, a muted note, then where it leads: on (`go`), out to the browser (`external`), done
  * (`done`), or nowhere (`none`). A row can't be pressed while `disabled`, and fades to half while
  * `blocked`, as one waiting on another row's sign-in does.

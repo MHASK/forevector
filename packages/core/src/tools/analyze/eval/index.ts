@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import { defineTool } from '#core/tools/schema'
+import { defineTool, noTargets } from '#core/tools/schema'
 
 import { compileScript } from './wrap'
 
@@ -8,8 +8,7 @@ export const evalCode = defineTool({
   name: 'eval',
   description:
     'Run JavaScript with the Figma Plugin API as `figma`, for what other tools do not cover. As in Figma, `await figma.loadFontAsync(fontName)` for every font a text uses, and any new one, before editing its text, size, font, or layout. ' +
-    // Forevector: the global is `tomadora`; `openpencil` names the same object for older scripts.
-    'The `tomadora` global (also `openpencil`) adds what Figma lacks: setBehaviour, getBehaviour, behaviourKinds, createSlot, getComments, getComment, addComment (comments have reply and resolve), statuses, getStatus, setStatus, bindVariable(node, field, variable), unbindVariable(node, field), get/setLayoutDirection, get/setTextDirection, get/setFillOkHCL, get/setStrokeOkHCL, exposeInstanceSwap(instances, candidates, name), and getFontStatus().',
+    'The `onnich` global adds what Figma lacks: setBehaviour, getBehaviour, behaviourKinds, createSlot, getComments, getComment, addComment (comments have reply and resolve), statuses, getStatus, setStatus, bindVariable(node, field, variable), unbindVariable(node, field), get/setLayoutDirection, get/setTextDirection, get/setFillOkHCL, get/setStrokeOkHCL, exposeInstanceSwap(instances, candidates, name), and getFontStatus().',
   execution: { kind: 'async', mutation: 'document' },
   capabilities: ['document:read', 'document:write', 'code:execute'],
   availability: 'eval',
@@ -17,6 +16,8 @@ export const evalCode = defineTool({
     code: v.pipe(v.string(), v.description('JavaScript code to execute'))
   }),
 
+  // Its code may reach any layer, so it names none, as the eval command never was held back.
+  targets: noTargets,
   execute: async (figma, { code }) => {
     const result: unknown = await compileScript(code)(figma)
     // `null` is a result, such as a lookup that found nothing; only nothing returned is not.

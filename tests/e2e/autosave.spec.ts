@@ -20,8 +20,8 @@ test('autosave triggers after scene changes with a file handle', async () => {
         })
     } as FileSystemFileHandle
 
-    window.openPencil ??= {}
-    window.openPencil.test = { writeCount: () => writes, mockHandle }
+    window.onnich ??= {}
+    window.onnich.test = { writeCount: () => writes, mockHandle }
 
     return writes
   })
@@ -49,8 +49,8 @@ test('autosave triggers after scene changes with a file handle', async () => {
 
   // Check that the scene version changed
   const versionAfterDraw = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     return store.state.sceneVersion
   })
   expect(versionAfterDraw).toBeGreaterThan(0)
@@ -117,7 +117,7 @@ test('a failed autosave stays shown, notifies once while away, and saves on retr
   })
   const writes = () => page.evaluate(() => Number(document.documentElement.dataset.writes ?? 0))
   const hasUnsavedChanges = () =>
-    page.evaluate(() => window.openPencil?.getStore?.().hasUnsavedChanges())
+    page.evaluate(() => window.onnich?.getStore?.().hasUnsavedChanges())
 
   await page.keyboard.press('ControlOrMeta+Shift+s')
   await expect.poll(writes).toBe(1)
@@ -125,7 +125,7 @@ test('a failed autosave stays shown, notifies once while away, and saves on retr
 
   // Files save automatically once the person turns it on in the File menu.
   await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.onnich?.getStore?.()
     if (store) store.state.autosaveEnabled = true
     document.documentElement.dataset.failWrites = 'yes'
   })

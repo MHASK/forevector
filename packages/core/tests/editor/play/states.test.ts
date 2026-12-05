@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor, playIslandRoots, resolvePlayState } from '@open-pencil/core'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { emptyBehaviour, findLayerByPath, layerPath } from '@open-pencil/scene-graph/behaviours'
-import { instanceMainComponent } from '@open-pencil/scene-graph/instances'
-import { createSlide, createSlideGrid, createSlideRow } from '@open-pencil/scene-graph/slides'
-import { reconcileVariableBindings } from '@open-pencil/scene-graph/variables'
+import { createEditor, playIslandRoots, resolvePlayState } from '@onnich/core'
+import { SceneGraph } from '@onnich/scene-graph'
+import { emptyBehaviour, findLayerByPath, layerPath } from '@onnich/scene-graph/behaviours'
+import { instanceMainComponent } from '@onnich/scene-graph/instances'
+import { createSlide, createSlideGrid, createSlideRow } from '@onnich/scene-graph/slides'
+import { reconcileVariableBindings } from '@onnich/scene-graph/variables'
 
 /** A Switch set (State × Interaction) and a card frame holding an Off instance with a label. */
 function switchCard() {

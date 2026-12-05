@@ -1,11 +1,10 @@
 import { invoke } from '@tauri-apps/api/core'
 import * as v from 'valibot'
 
-import type { ACPAgentDef } from '@open-pencil/core/constants'
-import { createDeferred } from '@open-pencil/std/async'
-import { MINUTE_MS } from '@open-pencil/std/timing'
+import type { ACPAgentDef } from '@onnich/core/constants'
+import { createDeferred } from '@onnich/std/async'
+import { MINUTE_MS } from '@onnich/std/timing'
 
-import { APP_VERSION } from '@/app/runtime/version'
 import {
   startHostProgram,
   type HostChild,
@@ -13,12 +12,11 @@ import {
   type HostPackage
 } from '@/app/tauri/host'
 
-import type { PackageManager } from './companions'
-
 const lookupSchema = v.object({
   executables: v.record(v.string(), v.nullable(v.string())),
-  /** Versions of OpenPencil's own companions, keyed by package name. */
-  versions: v.record(v.string(), v.nullable(v.string())),
+  /** Onnich's MCP server and Pi's harness as this build bundles them; null without them. */
+  mcpServer: v.nullable(v.string()),
+  harness: v.nullable(v.string()),
   /** Whether this user can write npm's global folder; null without npm. */
   npmGlobalWritable: v.nullish(v.boolean()),
   searchPath: v.string()
@@ -42,26 +40,18 @@ export async function installAgentAdapter(agent: ACPAgentDef): Promise<void> {
   return installPackage({ kind: 'adapter', agent: agent.id })
 }
 
-export async function installCanvasBridge(manager: PackageManager = 'npm'): Promise<void> {
-  await installPackage({ kind: 'mcp', version: APP_VERSION }, manager)
-}
-
-export async function installHarnessCompanion(manager: PackageManager = 'npm'): Promise<void> {
-  await installPackage({ kind: 'harness', version: APP_VERSION }, manager)
-}
-
 /**
- * Installs a package globally with npm or Bun. The desktop app holds the command line, from the
- * public registry, since a user's private project registry may not mirror these packages.
+ * Installs a package globally with npm. The desktop app holds the command line, from the public
+ * registry, since a user's private project registry may not mirror these packages.
  */
-async function installPackage(pkg: HostPackage, manager: PackageManager = 'npm'): Promise<void> {
+async function installPackage(pkg: HostPackage): Promise<void> {
   const closed = createDeferred<HostClose>()
   let child: HostChild | undefined
   let timer: ReturnType<typeof setTimeout> | undefined
   let finished = false
   try {
     child = await startHostProgram(
-      { kind: 'install', manager, package: pkg },
+      { kind: 'install', package: pkg },
       { onClose: (event) => closed.resolve(event) }
     )
     const timedOut = new Promise<never>((_, reject) => {

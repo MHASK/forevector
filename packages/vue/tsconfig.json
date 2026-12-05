@@ -16,10 +16,10 @@
     "paths": {
       "#vue/*": ["./src/*", "./src/*.vue"],
       "#core/*": ["../core/src/*"],
-      "@open-pencil/vue": ["./src/index.ts"],
-      "@open-pencil/vue/*": ["./src/*"],
-      "@open-pencil/core": ["../core/src/index.ts"],
-      "@open-pencil/core/*": ["../core/src/*"]
+      "@onnich/vue": ["./src/index.ts"],
+      "@onnich/vue/*": ["./src/*"],
+      "@onnich/core": ["../core/src/index.ts"],
+      "@onnich/core/*": ["../core/src/*"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.vue", "src/**/*.d.ts", "../core/src/global.d.ts"],

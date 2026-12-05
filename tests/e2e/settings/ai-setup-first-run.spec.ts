@@ -3,11 +3,11 @@ import { join } from 'node:path'
 
 import { expect, test, type Page } from '@playwright/test'
 
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import { FIXTURES } from '@onnich/test-support/paths'
 
 import { CanvasHelper } from '#tests/helpers/canvas'
 
-// Forevector: nothing the person did not ask for opens over a file. A fresh profile, loaded as a
+// Nothing the person did not ask for opens over a file. A fresh profile, loaded as a
 // person would load the app (without `?test` and with none of the stored preferences the other
 // browser tests start from), sees the first-run screens only on Home, and no AI setup dialog,
 // usage-stats card, campaign, or toast at all.

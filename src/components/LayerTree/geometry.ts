@@ -11,7 +11,7 @@ import {
 
 // Virtualized offsets, both display/rename rows and the drop indicator must use the same geometry.
 // It is in rem so the rows follow the interface size; scroll math and the virtualizer take pixels.
-// Forevector: the rows are Aura's file tree (theme/forevector/left-pane.ts): 28 tall, touching,
+// The rows are Aura's file tree (theme/forevector/left-pane.ts): 28 tall, touching,
 // 16 more in for each level, a 12px chevron, a 14px glyph and 6 between them.
 const ROW_HEIGHT_REM = LAYER_ROW_REM
 const INDENT_REM = LAYER_INDENT_REM
@@ -41,7 +41,7 @@ export function useLayerTreeGeometry() {
   return {
     rowHeight: computed(() => remToPx(ROW_HEIGHT_REM)),
     indent: computed(() => remToPx(INDENT_REM)),
-    // Forevector: the row's start, chevron, glyph and gaps, as left-pane.ts lays them.
+    // The row's start, chevron, glyph and gaps, as left-pane.ts lays them.
     nameStart: computed(() => remToPx(LAYER_NAME_START_REM)),
     /** After the trailing block's last part: its end padding and the row's gap before it. */
     rowEnd: computed(() => remToPx(LAYER_ROW_END_REM)),

@@ -1,8 +1,4 @@
-import {
-  buildFigKiwi,
-  loadFigDataCompressor,
-  type FigFileKind
-} from '@open-pencil/kiwi/fig/container'
+import { buildFigKiwi, loadFigDataCompressor, type FigFileKind } from '@onnich/kiwi/fig/container'
 
 import { IS_BROWSER } from '#core/constants'
 

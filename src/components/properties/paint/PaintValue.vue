@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { useColorModel } from '@open-pencil/vue/controls/color-model'
-import { inputValue } from '@open-pencil/vue/shared/dom-events'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { useColorModel } from '@onnich/vue/controls/color-model'
+import { inputValue } from '@onnich/vue/shared/dom-events'
 
 import { BindingPill } from '@/components/ui/binding'
 
@@ -32,7 +32,7 @@ const tooltip = computed(() => (variableName ? `${variableName} · #${model.hex.
     :unresolved="!!unavailableLabel"
     :tooltip="unavailableLabel ?? tooltip"
   />
-  <!-- Forevector: the measured hex, 12/16 in the interface face, uppercase, gray-1. -->
+  <!-- The measured hex, 12/16 in the interface face, uppercase, gray-1. -->
   <input
     v-else
     :aria-label="label"

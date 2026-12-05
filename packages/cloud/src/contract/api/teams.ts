@@ -34,7 +34,7 @@ import {
 import { documentParamsSchema, uuidParamSchema, workspaceParamsSchema } from './params'
 import { at } from './route'
 
-/** Forevector: what a team, project, group, or workspace access route may answer besides its result. */
+/** What a team, project, group, or workspace access route may answer besides its result. */
 export const TEAM_ERRORS = {
   not_found: {},
   forbidden: {},
@@ -78,7 +78,7 @@ const projectResultSchema = v.object({ project: projectSummarySchema })
 const groupResultSchema = v.object({ group: userGroupSchema })
 
 /**
- * Forevector: teams, projects, and groups in a workspace, who may do what in them, the files they
+ * Teams, projects, and groups in a workspace, who may do what in them, the files they
  * hold, and how people join the workspace: by email domain, by invite link, and what its audit log
  * says of every change. Every route takes a signed-in session alone.
  */

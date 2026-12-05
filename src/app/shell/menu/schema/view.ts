@@ -87,7 +87,7 @@ export const VIEW_MENU: AppMenuGroupSchema = {
       checkbox: true,
       shortcut: "Shift+'"
     },
-    // Forevector: Figma's View › Layout guides; its key differs by system (`forevector/editing/keys`).
+    // Figma's View › Layout guides; its key differs by system (`forevector/editing/keys`).
     {
       id: 'view-layout-guides',
       feature: 'document',
@@ -125,7 +125,7 @@ export const VIEW_MENU: AppMenuGroupSchema = {
         { id: 'theme-auto', label: 'Auto', checkbox: true, handler: 'shell' }
       ]
     },
-    // Forevector: Figma's View › Interface scale, the desktop window's own zoom
+    // Figma's View › Interface scale, the desktop window's own zoom
     // (`forevector/interface-scale`); its first item shows the scale.
     {
       id: 'interface-scale',
@@ -178,7 +178,7 @@ export const VIEW_MENU: AppMenuGroupSchema = {
           shortcut: "Mod+Shift+'",
           handler: 'shell'
         },
-        // Forevector: zooming keeps the selection in the middle (`forevector/editing/zoom`), and
+        // Zooming keeps the selection in the middle (`forevector/editing/zoom`), and
         // the nudge amounts under Settings › General › Advanced.
         {
           id: 'zoom-into-selection',

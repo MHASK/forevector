@@ -1,13 +1,13 @@
 /**
- * Forevector: Remove background on an image layer. The layer's image fill takes a new image, the
+ * Remove background on an image layer. The layer's image fill takes a new image, the
  * same picture with its background made transparent, and keeps its scale mode, crop, and
  * adjustments, in one undo step. Made on this Mac (Apple Vision) or by the person's own fal or
  * Recraft key, the same key vectorization uses.
  */
-import type { Fill, SceneNode } from '@open-pencil/scene-graph'
-import { meshOfPaint } from '@open-pencil/scene-graph/mesh'
-import { shaderOfPaint } from '@open-pencil/scene-graph/shaders'
-import { errorMessage } from '@open-pencil/std/errors'
+import type { Fill, SceneNode } from '@onnich/scene-graph'
+import { meshOfPaint } from '@onnich/scene-graph/mesh'
+import { shaderOfPaint } from '@onnich/scene-graph/shaders'
+import { errorMessage } from '@onnich/std/errors'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import { resolveVectorizeCredential } from '@/app/editor/vectorize/credentials'

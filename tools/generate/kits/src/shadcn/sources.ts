@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import * as v from 'valibot'
 import { parse as parseYAML } from 'yaml'
 
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools/workspace'
+import { resolveWorkspaceRoot } from '@onnich/package-artifacts-tools/workspace'
 
 import type { KitDoc, KitSources } from '../kit'
 import { SHADCN_BLOCKS, SHADCN_CLI, SHADCN_COMPONENTS, SHADCN_DOCS } from './components'

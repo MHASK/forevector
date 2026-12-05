@@ -8,7 +8,7 @@ export function chunkFileNames({ moduleIds }: { moduleIds: string[] }) {
   return shikiData ? 'assets/shiki/[name]-[hash].js' : 'assets/[name]-[hash].js'
 }
 
-export function openPencilPwaPlugin() {
+export function onnichPwaPlugin() {
   return VitePWA({
     // A new version waits until the person reloads (`src/app/shell/updater/web.ts`): the page
     // keeps its own version's files meanwhile, which a deploy may have removed from the server.
@@ -30,8 +30,8 @@ export function openPencilPwaPlugin() {
       globIgnores: ['assets/shiki/**']
     },
     manifest: {
-      name: 'Tomadora',
-      short_name: 'Tomadora',
+      name: 'Onnich',
+      short_name: 'Onnich',
       description: 'Self-hosted design editor for teams that create with AI',
       display: 'standalone',
       orientation: 'any',
@@ -48,6 +48,13 @@ export function openPencilPwaPlugin() {
           sizes: '512x512',
           type: 'image/png',
           purpose: 'maskable'
+        },
+        // The plain mark, which Android paints in the person's theme colors.
+        {
+          src: '/brand/pwa-monochrome-512.png',
+          sizes: '512x512',
+          type: 'image/png',
+          purpose: 'monochrome'
         }
       ]
     }

@@ -6,7 +6,7 @@
  */
 import { computed } from 'vue'
 
-import type { BuiltinIOFormatId } from '@open-pencil/core/io'
+import type { BuiltinIOFormatId } from '@onnich/core/io'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import { createCanvasMenuActions } from '@/app/editor/canvas/menu/actions'

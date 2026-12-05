@@ -1,8 +1,8 @@
 import { afterEach, expect, test } from 'bun:test'
 
-import { createEditor, type Editor } from '@open-pencil/core'
-import type { VectorSegment } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor, type Editor } from '@onnich/core'
+import type { VectorSegment } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 let editor: Editor
 

@@ -9,7 +9,7 @@ import type {
   SceneNode,
   Variable,
   VariableCollection
-} from '@open-pencil/scene-graph'
+} from '@onnich/scene-graph'
 
 /**
  * How a document opened from a `.fig` archive has diverged from it, for writing only what
@@ -33,6 +33,12 @@ interface ArchiveChanges {
   variables: Map<string, Variable>
   collections: CollectionsSnapshot
   settings: SettingsSnapshot
+  /**
+   * Counts the changes to layers made outside edits, such as a page loading or layout
+   * settling. Only these change the document as the archive holds it: an edit leaves a layer's
+   * state before it in `before`.
+   */
+  generation: number
 }
 
 /** The document's own settings, which its record holds rather than any layer. */
@@ -79,7 +85,8 @@ export function trackArchiveChanges(graph: SceneGraph): void {
       [...graph.variables].map(([id, variable]) => [id, structuredClone(variable)])
     ),
     collections: collectionsSnapshot(graph),
-    settings: settingsSnapshot(graph)
+    settings: settingsSnapshot(graph),
+    generation: 0
   }
   // What a copy takes from its component is saved with the component, not as the copy's edit.
   const touch = (id: string) => {
@@ -93,12 +100,21 @@ export function trackArchiveChanges(graph: SceneGraph): void {
   const edits = () => !graph.isApplyingImportedState && !graph.isApplyingDerivedLayout
   graph.observeNodeChanges({
     before: (node) => {
-      if (!edits() || entry.created.has(node.id) || entry.before.has(node.id)) return
+      // What changes outside edits changes the document as the archive holds it.
+      if (!edits()) {
+        entry.generation++
+        return
+      }
+      if (entry.created.has(node.id) || entry.before.has(node.id)) return
       entry.before.set(node.id, structuredClone(node))
     },
     created: (node) => {
-      if (edits()) entry.created.add(node.id)
-      else if (entry.touched.size > 0) entry.loadedAfterEdits.add(node.id)
+      if (edits()) {
+        entry.created.add(node.id)
+        return
+      }
+      entry.generation++
+      if (entry.touched.size > 0) entry.loadedAfterEdits.add(node.id)
     }
   })
   graph.onNodeEvents({
@@ -169,6 +185,8 @@ export interface ArchiveBaseline {
   variables: ReadonlyMap<string, Variable>
   collections: CollectionsSnapshot
   settings: SettingsSnapshot
+  /** Equal while nothing outside edits changed the document as the archive holds it. */
+  generation: number
 }
 
 export function archiveBaseline(graph: SceneGraph): ArchiveBaseline | undefined {
@@ -180,6 +198,7 @@ export function archiveBaseline(graph: SceneGraph): ArchiveBaseline | undefined 
     loadedAfterEdits: entry.loadedAfterEdits,
     variables: entry.variables,
     collections: entry.collections,
-    settings: entry.settings
+    settings: entry.settings,
+    generation: entry.generation
   }
 }

@@ -1,10 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import {
-  collectSceneMutation,
-  mutationLayoutScopeIds
-} from '@open-pencil/scene-graph/mutation-impact'
+import { SceneGraph } from '@onnich/scene-graph'
+import { collectSceneMutation, mutationLayoutScopeIds } from '@onnich/scene-graph/mutation-impact'
 
 function pageId(graph: SceneGraph): string {
   return graph.getPages()[0].id

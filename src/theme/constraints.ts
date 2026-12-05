@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: the measured constraints block. The two selects stack 8 apart in the wide column with
+ * The measured constraints block. The two selects stack 8 apart in the wide column with
  * a line glyph in their 24px prefix cell; the pad beside them is 80 x 56 on the control wash with
  * radius 6, a cross of 1px lines whose set sides turn the accent blue.
  */

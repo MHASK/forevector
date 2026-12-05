@@ -85,7 +85,7 @@ function childToDesignNode(
  */
 export function parseHTMLDocument(html: string): DesignDocument {
   const fragment = parseFragment(html)
-  // Forevector: a fragment parse drops <body>; keep its attributes for the engine's document.
+  // A fragment parse drops <body>; keep its attributes for the engine's document.
   const bodyAttributes = bodyAttributesOf(html)
   return {
     type: 'document',

@@ -1,13 +1,13 @@
 import { convertToHsb, convertToHsl, convertToRgb, getChannelRange, setChannelValue } from 'reka-ui'
 import type { Color as RekaColor, ColorChannel, ColorSpace as RekaColorSpace } from 'reka-ui'
 
-import { convertColor } from '@open-pencil/scene-graph/color'
+import { convertColor } from '@onnich/scene-graph/color'
 import {
   isSRGB,
   linearGradientCSS,
   rekaToSceneColor,
   type ColorSpaces
-} from '@open-pencil/vue/controls/color-model'
+} from '@onnich/vue/controls/color-model'
 
 /**
  * Backgrounds for the picker's area and slider tracks when colors are stored or shown in a
@@ -61,7 +61,7 @@ export function sliderTrackBackground(
 }
 
 /**
- * Forevector: a picker strip's background in any profile, running `direction`. Reka draws its own
+ * A picker strip's background in any profile, running `direction`. Reka draws its own
  * tracks across only, so the picker's upright hue and alpha strips always take this one.
  */
 export function stripBackground(

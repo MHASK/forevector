@@ -1,5 +1,5 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { Canvas } from '@onnich/canvaskit'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import { type RenderChunkIndex, RenderChunkPictureCache } from '#core/canvas/renderer/chunks'
 import { rendererNow } from '#core/canvas/renderer/clock'
@@ -84,7 +84,7 @@ export class TiledSceneController {
   private navigationGeneration = -1
   private navigationActive = false
   private cancelledJobs = 0
-  /** Forevector: the frame's trace and result (`./frame-report`). */
+  /** The frame's trace and result (`./frame-report`). */
   private readonly frameReport = new TileFrameReport()
   private lastLevel: number | null = null
   /**
@@ -112,7 +112,7 @@ export class TiledSceneController {
   private readonly scheduler: TileScheduler
   private readonly costs = new TileCostModel()
   private readonly content: TilePageContent
-  /** Forevector: the layers a drag lifts over the tiles (`./lift-control`). */
+  /** The layers a drag lifts over the tiles (`./lift-control`). */
   private readonly lift: TileLiftControl
   constructor(options: TiledSceneControllerOptions = {}) {
     this.now = options.now ?? rendererNow
@@ -128,13 +128,13 @@ export class TiledSceneController {
     })
   }
 
-  /** Forevector: what layers lifted over the tiles drew, which a test or a bench reads. */
+  /** What layers lifted over the tiles drew, which a test or a bench reads. */
   get liftStats() {
     return this.lift.stats
   }
 
   /**
-   * Forevector: holds the layers `ids` from the next frame, as a drag that moves, resizes, or
+   * Holds the layers `ids` from the next frame, as a drag that moves, resizes, or
    * rotates them is pressed, lifts them over the tiles as they first change, and lands them with
    * null as it ends (`./lifted`).
    */
@@ -142,7 +142,7 @@ export class TiledSceneController {
     this.lift.hold(ids)
   }
 
-  /** Forevector: `changedKeys`, when known, lets a container's own change keep its contents'. */
+  /** `changedKeys`, when known, lets a container's own change keep its contents'. */
   invalidateNode(nodeId: string, graph?: SceneGraph, changedKeys?: readonly string[]): void {
     this.lift.changed(nodeId)
     this.content.invalidateNode(nodeId, graph, changedKeys)
@@ -224,7 +224,7 @@ export class TiledSceneController {
       maxY: (-renderer.panY + renderer.viewportHeight) / renderer.zoom
     }
     const index = this.content.index
-    if (!index || !renderer.pageId) return emptyFrameResult()
+    if (!index || !renderer.pageId) return emptyFrameResult(this.content.indexing)
 
     // A zoom in motion changes the exact level every frame, and a tile rendered at it is obsolete
     // within a few frames, so while the level moves the frame renders the quantized step at or
@@ -307,7 +307,9 @@ export class TiledSceneController {
       visible,
       next,
       presentation,
-      backgroundQueued: this.scheduler.pending() > 0 || this.backgroundWaiting
+      // The end of a press repaints, which takes the background up again.
+      backgroundQueued:
+        !this.lift.pressed && (this.scheduler.pending() > 0 || this.backgroundWaiting)
     })
   }
 
@@ -351,7 +353,7 @@ export class TiledSceneController {
   }
 
   /**
-   * Forevector: another page shows. The work queued for the last one goes, but the pictures and
+   * Another page shows. The work queued for the last one goes, but the pictures and
    * tiles stay cached: the page left is kept to show again, and a page shown before shows what it
    * kept at once, drawing again only what changed since.
    */
@@ -365,6 +367,12 @@ export class TiledSceneController {
     this.backgroundSaturated = false
     this.decodedPreviewKeys.clear()
     this.startRecordingPass()
+  }
+
+  /** Drops the recorded pictures, which hold images; indexes and tiles stay. */
+  releasePictures(): void {
+    this.showAnotherPage()
+    this.pictureCache.clear()
   }
 
   destroy(): void {
@@ -392,7 +400,7 @@ export class TiledSceneController {
     navigationGeneration: number
   ): void {
     this.cancelledJobs += this.scheduler.setGeneration(navigationGeneration, contentGeneration)
-    // Forevector: the index only places chunks on tiles, so its text bounds need no shaping.
+    // The index only places chunks on tiles, so its text bounds need no shaping.
     withEstimatedTextInk(() =>
       this.content.sync(graph, renderer.pageId, contentGeneration, {
         pageSwitched: () => this.showAnotherPage(),
@@ -478,6 +486,12 @@ export class TiledSceneController {
     job: TileJob,
     remainingMs: number
   ) {
+    // Background tiles wait while a press holds layers, so the frames from the
+    // press to the drag's end are its own; the first press after a large page opened waited on
+    // them.
+    if (this.lift.pressed && job.priority === 'overscan') {
+      return { renderMs: 0, overBudget: false, deferred: true }
+    }
     const startedAt = this.now()
     if (
       job.kind !== 'downsample' &&
@@ -490,7 +504,7 @@ export class TiledSceneController {
         ? this.downsample(renderer, job)
         : this.parts.render(renderer, graph, index, job)
     if (!tile) return { renderMs: 0, overBudget: job.kind !== 'downsample' }
-    // Forevector: a tile drawn in parts costs all of them.
+    // A tile drawn in parts costs all of them.
     if (job.kind !== 'downsample') {
       this.costs.record(job.key, Math.max(this.now() - startedAt, tile.renderMs), tile.chunkCount)
     }
@@ -522,9 +536,12 @@ export class TiledSceneController {
     remainingMs: number
   ): boolean {
     this.startRecordingPassForNewFonts(renderer)
-    // Forevector: a background tile records and draws in parts (`parts.ts`), whole at last.
+    // A background tile records and draws in parts (`parts.ts`), whole at last.
     if (drawnInParts(job)) return this.parts.step(renderer, graph, index, job, remainingMs)
-    const nodesBefore = this.nodesRecordedThisPass.size
+    // Layers readied for a first recording are progress as well.
+    const progress = () =>
+      this.nodesRecordedThisPass.size + (isVisibleJob(job) ? this.pictureCache.readiedLayers : 0)
+    const before = progress()
     const complete = recordTilePictures(
       renderer,
       graph,
@@ -538,9 +555,7 @@ export class TiledSceneController {
         }
       }
     )
-    if (!complete && this.nodesRecordedThisPass.size > nodesBefore) {
-      this.visibleTileProgress++
-    }
+    if (!complete && progress() > before) this.visibleTileProgress++
     return complete
   }
 

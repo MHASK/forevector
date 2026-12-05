@@ -1,6 +1,6 @@
-import type { DocumentSummary } from '@open-pencil/cloud/contract'
+import type { DocumentSummary } from '@onnich/cloud/contract'
 /**
- * Forevector: what Home's list and Board read of the server Home shows: every file in the person's
+ * What Home's list and Board read of the server Home shows: every file in the person's
  * workspaces and every file shared with them, each with the project it is filed under, and the
  * workspaces' members for the list's faces and its teammate filter. Opening, moving to a project
  * and previews go through the same Cloud parts the workspace page uses (`CloudWorkspaceSection`,

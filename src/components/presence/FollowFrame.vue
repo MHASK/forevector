@@ -3,8 +3,8 @@ import { useEventListener } from '@vueuse/core'
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { isEditing } from '@open-pencil/vue/editor/keyboard'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { isEditing } from '@onnich/vue/editor/keyboard'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { FollowedLabel } from '@/app/presence/registry'
 import followFrameTheme from '@/theme/collaboration/follow-frame'

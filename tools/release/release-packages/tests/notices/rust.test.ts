@@ -10,7 +10,7 @@ import {
 } from '#release/notices/artifacts'
 import { aboutConfig, writeReleaseNotices } from '#release/notices/rust'
 
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools'
+import { resolveWorkspaceRoot } from '@onnich/package-artifacts-tools'
 
 test("a release source without an artifact's package writes no notices for it", async () => {
   // An older tag built again, from before the package existed: no crate, no deny.toml.
@@ -46,7 +46,7 @@ test("a release source from before the artifact's license policy writes no notic
   expect(await Bun.file(join(root, artifact.directory, artifact.notices)).exists()).toBe(false)
 })
 
-// Forevector: the desktop app compiles in libgit2, which its crate's metadata leaves out.
+// The desktop app compiles in libgit2, which its crate's metadata leaves out.
 test('the desktop notices carry libgit2’s own license, accepted for its crate alone', () => {
   const desktop = NOTICED_ARTIFACTS.find((artifact) => artifact.manifest === 'desktop/Cargo.toml')
   if (!desktop) throw new Error('no desktop artifact')

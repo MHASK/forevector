@@ -1,15 +1,15 @@
 import { useLocalStorage } from '@vueuse/core'
 import { ref } from 'vue'
 
-import { AUTOMATION_HTTP_PORT } from '@open-pencil/core/constants'
-import { type MCPToolScope, type ToolDescriptor } from '@open-pencil/mcp/tools'
-import { createToolDescriptors } from '@open-pencil/mcp/tools'
+import { AUTOMATION_HTTP_PORT } from '@onnich/core/constants'
+import { type MCPToolScope, type ToolDescriptor } from '@onnich/mcp/tools'
+import { createToolDescriptors } from '@onnich/mcp/tools'
 
-const DISABLED_TOOLS_STORAGE_KEY = 'open-pencil:mcp:disabled-tools'
-const ROOT_DIRECTORY_STORAGE_KEY = 'open-pencil:mcp:root-directory'
-const AUTHENTICATION_ENABLED_STORAGE_KEY = 'open-pencil:mcp:authentication-enabled'
-const SELECTION_ONLY_STORAGE_KEY = 'open-pencil:mcp:selection-only'
-const PORT_STORAGE_KEY = 'open-pencil:mcp:port'
+const DISABLED_TOOLS_STORAGE_KEY = 'onnich:mcp:disabled-tools'
+const ROOT_DIRECTORY_STORAGE_KEY = 'onnich:mcp:root-directory'
+const AUTHENTICATION_ENABLED_STORAGE_KEY = 'onnich:mcp:authentication-enabled'
+const SELECTION_ONLY_STORAGE_KEY = 'onnich:mcp:selection-only'
+const PORT_STORAGE_KEY = 'onnich:mcp:port'
 
 function configurable(tools: ToolDescriptor[]): ToolDescriptor[] {
   return tools.filter((tool) => tool.availability !== 'eval')
@@ -26,7 +26,7 @@ export const configurableMCPTools = ref<ToolDescriptor[]>(CORE_MCP_TOOLS)
 export const disabledMCPTools = useLocalStorage<string[]>(DISABLED_TOOLS_STORAGE_KEY, [])
 export const mcpRootDirectory = useLocalStorage(ROOT_DIRECTORY_STORAGE_KEY, '')
 export const mcpAuthenticationEnabled = useLocalStorage(AUTHENTICATION_ENABLED_STORAGE_KEY, true)
-/** The port the desktop app starts the server on; `OPENPENCIL_MCP_PORT` overrides it. */
+/** The port the desktop app starts the server on; `ONNICH_MCP_PORT` overrides it. */
 export const mcpPort = useLocalStorage(PORT_STORAGE_KEY, AUTOMATION_HTTP_PORT)
 
 /** Unprivileged ports, which any user can open; the desktop app refuses the rest. */

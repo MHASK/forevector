@@ -27,7 +27,7 @@ function tomlStrings(values: readonly string[]): string {
   return `[${values.map((value) => JSON.stringify(value)).join(', ')}]`
 }
 
-/** Forevector: a crate's `clarify` and its own accepted licenses, as cargo-about's config. */
+/** A crate's `clarify` and its own accepted licenses, as cargo-about's config. */
 function clarificationToml(clarification: CrateClarification): string[] {
   const crate = JSON.stringify(clarification.crate)
   return [
@@ -63,7 +63,7 @@ export function aboutConfig(accepted: readonly string[], artifact: NoticedArtifa
  * artifact's targets compile, without those only its build runs.
  */
 export async function rustNotices(root: string, artifact: NoticedArtifact): Promise<string> {
-  const directory = await mkdtemp(join(tmpdir(), 'open-pencil-notices-'))
+  const directory = await mkdtemp(join(tmpdir(), 'onnich-notices-'))
   try {
     const config = join(directory, 'about.toml')
     await writeFile(config, aboutConfig(await allowedLicenses(root, artifact), artifact))

@@ -9,7 +9,7 @@ declare module 'vue-router' {
     /** Cloud portal: needs a deployment administrator. */
     admin?: boolean
     demo?: boolean
-    /** Forevector: a prototype link, which plays its room's file as a prototype. */
+    /** A prototype link, which plays its room's file as a prototype. */
     prototype?: boolean
   }
 }

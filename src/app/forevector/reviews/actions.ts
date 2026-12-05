@@ -1,10 +1,10 @@
 /**
- * Forevector: asking for a review and deciding one, from the editor (user, 2026-12-04: "Reviews").
+ * Asking for a review and deciding one, from the editor (user, 2026-12-04: "Reviews").
  * Both write the document's comments as the comments list does (`readComments` / `writeComments`),
  * so a review travels with the file and its room; deciding is a reply recording the decision, and
  * the last approval also keeps what the frames are now (`baseline.ts`).
  */
-import type { CommentReviewer, CommentThread } from '@open-pencil/scene-graph'
+import type { CommentReviewer, CommentThread } from '@onnich/scene-graph'
 import {
   approvalIsCurrent,
   approveReview,
@@ -20,7 +20,7 @@ import {
   reviewState,
   writeComments,
   type CommentAuthor
-} from '@open-pencil/scene-graph/comments'
+} from '@onnich/scene-graph/comments'
 
 import { roomForStore } from '@/app/collab/rooms'
 import type { EditorStore } from '@/app/editor/session'

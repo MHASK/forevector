@@ -1,28 +1,19 @@
 import { cloneDeep, isEqual, isPlainObject, omit } from 'es-toolkit'
 import * as v from 'valibot'
 
-import type {
-  Fill,
-  GeometryPath,
-  NodeType,
-  SceneNode,
-  SourceMetadata
-} from '@open-pencil/scene-graph'
+import type { Fill, GeometryPath, NodeType, SceneNode, SourceMetadata } from '@onnich/scene-graph'
 import {
   deserializeInstanceOverrideState,
   serializeInstanceOverrideState
-} from '@open-pencil/scene-graph/instances/overrides'
-import {
-  createDefaultNode,
-  createDefaultSourceMetadata
-} from '@open-pencil/scene-graph/node-defaults'
-import { fillSchema } from '@open-pencil/scene-graph/paints'
+} from '@onnich/scene-graph/instances/overrides'
+import { createDefaultNode, createDefaultSourceMetadata } from '@onnich/scene-graph/node-defaults'
+import { fillSchema } from '@onnich/scene-graph/paints'
 import {
   matrixSchema,
   vectorSchema,
   type Matrix,
   type Vector
-} from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph/primitives'
 
 import { writeRecord, type YFields } from './records'
 import { ORDER_KEY_FIELD, PAGE_FIELD, PARENTS_FIELD } from './shared-tree/fields'
@@ -66,7 +57,7 @@ export function encodeNodeForYjs(node: SceneNode): Record<string, unknown> {
 export const DOCUMENT_NODE_FIELDS: readonly (keyof SceneNode)[] = ['pluginData']
 
 /**
- * Forevector: a new layer's fields by type, as a layer's map would hold them. Its ID is the
+ * A new layer's fields by type, as a layer's map would hold them. Its ID is the
  * layer's own and its type names the layer, so both are always written.
  */
 const typeDefaults = new Map<string, Record<string, unknown>>()
@@ -80,7 +71,7 @@ function encodedDefaults(type: NodeType): Record<string, unknown> {
 }
 
 /**
- * Forevector: the fields of an encoded layer its map has to hold. A field still at its type's
+ * The fields of an encoded layer its map has to hold. A field still at its type's
  * default is left out of a map that never held it, as a version snapshot leaves it out
  * (`versions/engine/snapshot.ts`), and reads back as that default. Writing all ~180 fields of every
  * layer made a 20,000-layer file's room a 150 MB update of 3.7 million Yjs items, over a
@@ -113,6 +104,34 @@ export function syncEncodedNodeToYMap(
   })
 }
 
+/** A layer map's own fields, copied, leaving out the tree's and derived caches. */
+function readLayerFields(ynode: YjsNodeLike): Record<string, unknown> {
+  const props: Record<string, unknown> = {}
+  for (const [key, value] of ynode.entries()) {
+    if (DERIVED_NODE_FIELDS.has(key as keyof SceneNode) || TREE_FIELDS.has(key)) continue
+    // eslint-disable-next-line unicorn/prefer-structured-clone -- copies a byte array view's own bytes, not its whole buffer.
+    props[key] = cloneDeep(value)
+  }
+  return props
+}
+
+/**
+ * Only the fields a layer map holds, as a peer's graph takes them, for a room that
+ * holds a layer's edits over its base (`overlay/sync.ts`): a field the map leaves out is the
+ * base's, so nothing else is filled in.
+ */
+export function decodeLayerChanges(ynode: YjsNodeLike): Partial<SceneNode> {
+  const props = readLayerFields(ynode)
+  if ('source' in props) props.source = normalizeSourceMetadata(props.source)
+  if ('instanceOverrides' in props) {
+    props.instanceOverrides = deserializeInstanceOverrideState(props.instanceOverrides)
+  }
+  if ('fillGeometry' in props) props.fillGeometry = normalizeGeometryPaths(props.fillGeometry)
+  if ('strokeGeometry' in props) props.strokeGeometry = normalizeGeometryPaths(props.strokeGeometry)
+  if ('vectorNetwork' in props) props.vectorNetwork = normalizeRegionFills(props.vectorNetwork)
+  return props
+}
+
 /**
  * A layer's fields as a peer's graph takes them. The room's byte arrays, such as a geometry path's
  * commands, are views into the whole update they arrived in, and `structuredClone` copies a view's
@@ -120,13 +139,8 @@ export function syncEncodedNodeToYMap(
  * copies a view's own bytes.
  */
 export function decodeNodeFromYjs(ynode: YjsNodeLike): Partial<SceneNode> {
-  const props: Record<string, unknown> = {}
-  for (const [key, value] of ynode.entries()) {
-    if (DERIVED_NODE_FIELDS.has(key as keyof SceneNode) || TREE_FIELDS.has(key)) continue
-    // eslint-disable-next-line unicorn/prefer-structured-clone -- copies a byte array view's own bytes, not its whole buffer.
-    props[key] = cloneDeep(value)
-  }
-  // Forevector: a field the map leaves out is at its type's default (`fieldsToWrite`), which a
+  const props = readLayerFields(ynode)
+  // A field the map leaves out is at its type's default (`fieldsToWrite`), which a
   // layer the peer already has takes too.
   if (typeof props.type === 'string') {
     for (const [key, value] of Object.entries(encodedDefaults(props.type as NodeType))) {

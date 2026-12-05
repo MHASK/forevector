@@ -5,7 +5,7 @@ import IconAppWindow from '~icons/lucide/app-window'
 import IconGlobe from '~icons/lucide/globe'
 import IconLogIn from '~icons/lucide/log-in'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { usePortalDeviceLabels } from '@/app/cloud-portal/devices'
 import {

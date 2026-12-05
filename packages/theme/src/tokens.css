@@ -1,12 +1,12 @@
 /*
  * Design tokens, custom variants, and utilities shared by every surface that renders app
  * components: the app itself and the docs site's landing page. Published as
- * `@open-pencil/theme/tokens.css` for pages built apart from the app, such as the official
+ * `@onnich/theme/tokens.css` for pages built apart from the app, such as the official
  * billing service's, to import into their own Tailwind stylesheet.
  */
 
 /*
- * The component styles beside this file (`@open-pencil/theme`), so a page that imports the
+ * The component styles beside this file (`@onnich/theme`), so a page that imports the
  * tokens also gets the classes those styles use, wherever the package is installed.
  */
 @source './';
@@ -92,8 +92,8 @@
   --color-muted: #a6a6a6;
   --color-input: #1e1e1e;
   /*
-   * Forevector: a field's hairline, the focus ring, and the main button's face and ink, which
-   * Tomadora's Aura look (src/theme/aura.css) draws apart from the accent; a sidebar's idle and
+   * A field's hairline, the focus ring, and the main button's face and ink, which
+   * Onnich's Aura look (src/theme/aura.css) draws apart from the accent; a sidebar's idle and
    * selected labels; and a key cap's face, ink and edge (Aura's `.ui-kbd`).
    */
   --color-input-border: rgb(255 255 255 / 0.2);

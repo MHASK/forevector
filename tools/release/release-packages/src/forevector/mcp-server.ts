@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * Forevector: Tomadora's MCP server as the desktop app ships it. `packages/mcp`'s HTTP server is
+ * Onnich's MCP server as the desktop app ships it. `packages/mcp`'s HTTP server is
  * compiled with Bun into one executable per architecture, which `tauri build` puts beside the app's
  * own executable (`bundle.externalBin`), so a release starts it with nothing installed
  * (`desktop/src/host/bundled.rs`). It is the code `bun run packages/mcp/src/index.ts` runs in
@@ -23,7 +23,7 @@ import { parseArgs } from 'node:util'
 
 import * as v from 'valibot'
 
-import { resolveWorkspaceRoot, runCommand } from '@open-pencil/package-artifacts-tools'
+import { resolveWorkspaceRoot, runCommand } from '@onnich/package-artifacts-tools'
 
 import {
   bundledPackages,
@@ -35,7 +35,7 @@ import {
 } from './mcp-notices.ts'
 
 /** The executable's name in the app: `MCP_SERVER` in `desktop/src/host/bundled.rs`. */
-export const MCP_SERVER_NAME = 'tomadora-mcp'
+export const MCP_SERVER_NAME = 'onnich-mcp'
 
 /**
  * The Bun runtime each macOS architecture's server is compiled with. Bun's default x64 build needs
@@ -45,7 +45,7 @@ export const MCP_SERVER_NAME = 'tomadora-mcp'
 const BUN_TARGETS = {
   'aarch64-apple-darwin': 'bun-darwin-arm64',
   'x86_64-apple-darwin': 'bun-darwin-x64-baseline',
-  // Forevector: the Linux app (`linux.ts`), on the baseline build for the same reason.
+  // The Linux app (`linux.ts`), on the baseline build for the same reason.
   'x86_64-unknown-linux-gnu': 'bun-linux-x64-baseline'
 } as const satisfies Record<string, Bun.Build.CompileTarget>
 
@@ -114,7 +114,7 @@ const WASM_URL = /new URL\((["'])(\.\/[\w.-]+\.wasm)\1,\s*import\.meta\.url\)/g
  */
 export function embedRuntimeReads(source: string): string | null {
   const imports: string[] = []
-  const nextName = () => `__tomadora_embedded_${imports.length}`
+  const nextName = () => `__onnich_embedded_${imports.length}`
   let text = source
   if (CREATE_REQUIRE.test(text)) {
     text = text.replaceAll(JSON_REQUIRE, (_call, _quote, specifier: string) => {
@@ -138,7 +138,7 @@ export function embedRuntimeReads(source: string): string | null {
  * the file's text, and the files `embedRuntimeReads` embeds.
  */
 const embedPlugin: Bun.BunPlugin = {
-  name: 'tomadora-mcp-embed',
+  name: 'onnich-mcp-embed',
   setup(build) {
     build.onResolve({ filter: /\?raw$/ }, (args) => ({
       path: Bun.resolveSync(args.path.slice(0, -'?raw'.length), args.resolveDir),
@@ -158,7 +158,7 @@ const embedPlugin: Bun.BunPlugin = {
 // Building ---------------------------------------------------------------------------------------
 
 /** What the compiled server reads as set, whatever its environment holds. */
-export const BUNDLED_DEFINE = { 'process.env.TOMADORA_MCP_BUNDLED': JSON.stringify('1') }
+export const BUNDLED_DEFINE = { 'process.env.ONNICH_MCP_BUNDLED': JSON.stringify('1') }
 
 /** Compiles the server and returns the files the bundle read, relative to the working folder. */
 async function compile(
@@ -201,7 +201,7 @@ const STARTUP_TIMEOUT_MS = 20_000
  * missing. Only on a Mac that runs the executable's architecture.
  */
 async function assertStarts(executable: string, version: string) {
-  const dir = await mkdtemp(join(tmpdir(), 'tomadora-mcp-'))
+  const dir = await mkdtemp(join(tmpdir(), 'onnich-mcp-'))
   const { stdout } = await runCommand({ command: executable, args: ['--version'], cwd: dir })
   if (stdout.trim() !== version) {
     await rm(dir, { recursive: true, force: true })
@@ -209,7 +209,7 @@ async function assertStarts(executable: string, version: string) {
   }
   const discovery = join(dir, 'mcp.json')
   const env = Object.fromEntries(
-    Object.entries(process.env).filter(([name]) => !name.startsWith('OPENPENCIL_MCP_'))
+    Object.entries(process.env).filter(([name]) => !name.startsWith('ONNICH_MCP_'))
   )
   const child = spawn(executable, [], {
     cwd: dir,
@@ -217,10 +217,10 @@ async function assertStarts(executable: string, version: string) {
     env: {
       ...env,
       PORT: '0',
-      OPENPENCIL_MCP_SOCKET: join(dir, 'mcp.sock'),
-      OPENPENCIL_MCP_DISCOVERY_PATH: discovery,
-      OPENPENCIL_MCP_AUTH_TOKEN: randomBytes(16).toString('hex'),
-      OPENPENCIL_MCP_ROOT: dir
+      ONNICH_MCP_SOCKET: join(dir, 'mcp.sock'),
+      ONNICH_MCP_DISCOVERY_PATH: discovery,
+      ONNICH_MCP_AUTH_TOKEN: randomBytes(16).toString('hex'),
+      ONNICH_MCP_ROOT: dir
     }
   })
   let stderr = ''
@@ -272,7 +272,7 @@ async function assertHealth(discovery: string, version: string) {
 
 /** The architecture of this Mac, as a build target names it. */
 function hostArchitecture(): Architecture | null {
-  // Forevector: a Linux build runs on the architecture it builds for, so it checks its server too.
+  // A Linux build runs on the architecture it builds for, so it checks its server too.
   if (process.platform === 'linux') {
     return process.arch === 'x64' ? 'x86_64-unknown-linux-gnu' : null
   }
@@ -355,8 +355,7 @@ if (import.meta.main) {
   await buildMCPServer({
     root,
     target,
-    outDir:
-      values.out ?? join(process.env.CARGO_TARGET_DIR ?? join(root, 'target'), 'tomadora-mcp'),
+    outDir: values.out ?? join(process.env.CARGO_TARGET_DIR ?? join(root, 'target'), 'onnich-mcp'),
     runtime
   })
 }

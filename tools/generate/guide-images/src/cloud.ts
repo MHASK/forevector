@@ -250,7 +250,7 @@ export async function openDocument(
   await page.goto(`${cloudOrigin()}/documents/${id}?test`)
   await page.waitForFunction(() => {
     try {
-      return Boolean(window.openPencil?.getStore?.())
+      return Boolean(window.onnich?.getStore?.())
     } catch {
       return false
     }
@@ -379,7 +379,7 @@ export async function prepareCloud(browser: Browser): Promise<CloudSession> {
       // The welcome dialog shows once per browser; closing it here keeps it out of every picture.
       const page = await context.newPage()
       await page.goto(origin)
-      const welcome = page.getByRole('dialog', { name: 'Welcome to OpenPencil' })
+      const welcome = page.getByRole('dialog', { name: 'Welcome to Onnich' })
       await welcome.waitFor({ timeout: 60_000 }).catch(() => undefined)
       if (await welcome.isVisible()) await welcome.getByRole('button', { name: 'Close' }).click()
       await settle(page)

@@ -4,7 +4,7 @@ import { onTabDocumentShown } from '@/app/tabs/open/show'
 
 /**
  * Reads, once a document is open, whether libraries it uses published something newer; nothing
- * changes in the document until the person reviews it. Forevector: no toast as the file opens;
+ * changes in the document until the person reviews it. No toast as the file opens;
  * the updates read here mark the Assets panel's libraries button with their count
  * (`useLibraryEntry`), which opens the review.
  */

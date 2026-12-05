@@ -1,5 +1,5 @@
 /**
- * Forevector: directions, best-of-N for design (the report's "directions"). An exploration task
+ * Directions, best-of-N for design (the report's "directions"). An exploration task
  * starts N agent runs, each a sub-task of it (`parent`) with the same brief and file, so each run
  * works on a branch of its own. They are sibling tasks on the Board, each opening its own Review; a
  * person merges one, and the rest are closed, archived and still browsable as a palette.

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { reactive, watch } from 'vue'
 
-import { useSlotAuthoring } from '@open-pencil/vue/controls/slots'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useSlotAuthoring } from '@onnich/vue/controls/slots'
+import { useMessages } from '@onnich/vue/i18n'
 
 import AssetThumbnail from '@/components/assets-panel/AssetThumbnail.vue'
 import AppButton from '@/components/ui/button/AppButton.vue'

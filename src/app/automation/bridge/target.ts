@@ -1,5 +1,5 @@
-import type { AutomationDocumentSummary } from '@open-pencil/core/rpc'
-import { isRecord, type UnknownRecord } from '@open-pencil/std/records'
+import type { AutomationDocumentSummary } from '@onnich/core/rpc'
+import { isRecord, type UnknownRecord } from '@onnich/std/records'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import { tabLineOf, type AgentBranch } from '@/app/forevector/versions/agents/tab-line'
@@ -17,7 +17,7 @@ export type AutomationTarget = {
   path?: string
   pageId: string
   pageName: string
-  /** Forevector: the line the tab is on, so an agent says where its saves went. */
+  /** The line the tab is on, so an agent says where its saves went. */
   branch?: AgentBranch
 }
 
@@ -36,7 +36,7 @@ export function targetToResult(target: AutomationTarget): AutomationTargetResult
     pageId: target.pageId,
     pageName: target.pageName
   }
-  // Forevector: main, or the branch saves go to.
+  // Main, or the branch saves go to.
   if (target.branch) result.branch = target.branch
   return result
 }
@@ -106,7 +106,7 @@ export function listAutomationDocuments(activeStore: EditorStore): AutomationDoc
       current_page_id: tab.store.state.currentPageId,
       current_page_name: currentPage?.name ?? '',
       pages,
-      // Forevector: main, or the branch the tab's saves go to.
+      // Main, or the branch the tab's saves go to.
       branch: tabLineOf(tab.store)
     }
   })
@@ -144,7 +144,7 @@ export function resolveAutomationTarget(
     ...(path ? { path } : {}),
     pageId,
     pageName: page.name,
-    // Forevector: main, or the branch the tab's saves go to.
+    // Main, or the branch the tab's saves go to.
     branch: tabLineOf(tab.store)
   }
 }

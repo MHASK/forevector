@@ -1,4 +1,4 @@
-import type { DocumentKind } from '@open-pencil/scene-graph'
+import type { DocumentKind } from '@onnich/scene-graph'
 
 import { savePlacing } from '@/app/forevector/versions/app/placed'
 import type { StorageLocation } from '@/app/integrations/storage'
@@ -14,7 +14,7 @@ export async function createStoredDocument(
   kind: DocumentKind = 'design'
 ): Promise<void> {
   const { store } = createDocumentTab(kind)
-  // Forevector: it branches from its first edit, as one opened from storage (versions/app/placed.ts).
+  // It branches from its first edit, as one opened from storage (versions/app/placed.ts).
   if (!(await savePlacing(store, () => store.saveFigFileToStorage(location)))) return
   const binding = store.getStorageBinding()
   if (binding) rememberRecentStorageDocument(binding, store.state.documentName, kind)

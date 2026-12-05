@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 
-import type { SceneNode, Stroke } from '@open-pencil/scene-graph'
+import type { SceneNode, Stroke } from '@onnich/scene-graph'
 
 import { expect, test } from '#tests/e2e/fixtures'
 import { CanvasHelper } from '#tests/helpers/canvas'
@@ -36,8 +36,8 @@ async function chooseFormat(page: Page, label: 'RGB' | 'HSL' | 'HSB' | 'OkHCL') 
 
 async function getSelectedStroke(page: Page) {
   return page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const id = [...store.state.selectedIds][0]
     const node = store.graph.getNode(id)
     return node?.strokes?.[0] ?? null
@@ -94,8 +94,8 @@ test('stroke picker hsb saturation and brightness sliders update stroke color on
   await openTour(page, tour)
 
   await page.evaluate(async () => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const nodes = Array.from(store.graph.nodes.values())
     // The Lint chapter's button keeps a hard-coded fill on purpose, for the rules to find.
     const card = nodes.find((node) => node.name === 'Frame 3' && node.type === 'FRAME')
@@ -154,8 +154,8 @@ test('bound stroke picker is non-destructive, keeps a detaching edit on Escape, 
   await canvas.waitForRender()
 
   const before = await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const collection = store.graph.createCollection('Colors')
     const variable = store.graph.createVariable('stroke-brand', 'COLOR', collection.id, {
       r: 0.9,

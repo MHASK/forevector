@@ -1,6 +1,6 @@
 import { computed, onScopeDispose, shallowRef, watch } from 'vue'
 
-import type { CloudAuthentication, CloudDiscovery } from '@open-pencil/cloud/contract'
+import type { CloudAuthentication, CloudDiscovery } from '@onnich/cloud/contract'
 
 import { cloudInvitation } from '@/app/cloud/invitations/flow'
 import { cloudServerHost, normalizeCloudServerURL } from '@/app/cloud/servers/address'
@@ -46,7 +46,7 @@ export function signInMethods(
 }
 
 /**
- * Forevector: the first step, as Aura's SignInScreen: one row for each way the server offers,
+ * The first step, as Aura's SignInScreen: one row for each way the server offers,
  * approved in the browser with a code on the desktop, or on the server's own pages in a browser.
  * The server is the one an invitation names, else one the person chose on this step, else the
  * one Home shows, else the team's server this build names. A company that runs its own server

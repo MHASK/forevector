@@ -1,6 +1,6 @@
 import { count, params } from '@nanostores/i18n'
 
-/** Forevector: copy for the agent on Home and the agent that runs a task, after Aura's. */
+/** Copy for the agent on Home and the agent that runs a task, after Aura's. */
 export const workAgentMessageDefaults = {
   agent: 'Agent',
   taskAgentDescription: 'Hand this task to an agent, which runs it on your device.',

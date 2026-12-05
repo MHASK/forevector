@@ -1,7 +1,7 @@
 import { APICallError, asSchema } from 'ai'
 import type { StepResult, ToolSet, UIMessage } from 'ai'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@onnich/std/errors'
 
 import { scrubDiagnosticText } from '@/app/diagnostics/scrub'
 

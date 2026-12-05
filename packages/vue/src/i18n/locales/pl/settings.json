@@ -74,7 +74,7 @@
   "animationsSystem": "Zgodnie z systemem",
   "animationsOff": "Wyłączone",
   "windowFrame": "Pasek tytułu",
-  "windowFrameDescription": "Kompaktowy umieszcza karty na pasku tytułu, z własnymi przyciskami okna Tomadora.",
+  "windowFrameDescription": "Kompaktowy umieszcza karty na pasku tytułu, z własnymi przyciskami okna Onnich.",
   "windowFrameCompact": "Kompaktowy",
   "windowFrameSystem": "Systemowy",
   "accentColor": "Kolor akcentu",
@@ -133,5 +133,11 @@
   "nudgeAmount": "Krok przesunięcia",
   "nudgeAmountDescription": "Jak daleko klawisze strzałek przesuwają zaznaczenie.",
   "smallNudge": "Mały krok",
-  "bigNudge": "Duży krok"
+  "bigNudge": "Duży krok",
+  "renderer": "Silnik renderowania",
+  "rendererDescription": "Jak płótno jest rysowane na tym urządzeniu. GPU jest szybsze przy dużych plikach.",
+  "rendererAuto": "Automatycznie",
+  "rendererGpu": "GPU (beta)",
+  "rendererClassic": "Klasyczny",
+  "rendererGpuUnavailable": "GPU wymaga WebGPU lub WebGL 2, których to urządzenie nie ma, więc płótno używa trybu Klasyczny."
 }

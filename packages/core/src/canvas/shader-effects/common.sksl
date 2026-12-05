@@ -1,4 +1,4 @@
-// Forevector: what every shader effect shares. `source` is what the layer draws, read where the
+// What every shader effect shares. `source` is what the layer draws, read where the
 // layer's effects run: after its position, before its rotation and flips. `toLocal` and `origin`
 // take a point there into the layer's own axes, so cells, bands and waves turn and flip with the
 // layer; `fromLocal` takes a point in those axes back.

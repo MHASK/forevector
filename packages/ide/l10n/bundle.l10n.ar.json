@@ -1,11 +1,11 @@
 {
-  "Set the address of your Tomadora app to open this file.": "اضبط عنوان تطبيق Tomadora لفتح هذا الملف.",
-  "Tomadora can’t use the address “{0}”. Use https, or http for an app on this computer.": "لا يمكن لـ Tomadora استخدام العنوان «{0}». استخدم https، أو http لتطبيق على هذا الكمبيوتر.",
+  "Set the address of your Onnich app to open this file.": "اضبط عنوان تطبيق Onnich لفتح هذا الملف.",
+  "Onnich can’t use the address “{0}”. Use https, or http for an app on this computer.": "لا يمكن لـ Onnich استخدام العنوان «{0}». استخدم https، أو http لتطبيق على هذا الكمبيوتر.",
   "Open Settings": "فتح الإعدادات",
-  "Opening Tomadora…": "جارٍ فتح Tomadora…",
-  "Tomadora isn’t answering at {0}. Start it, or change the address in Settings.": "لا يستجيب Tomadora على {0}. شغّله، أو غيّر العنوان في الإعدادات.",
+  "Opening Onnich…": "جارٍ فتح Onnich…",
+  "Onnich isn’t answering at {0}. Start it, or change the address in Settings.": "لا يستجيب Onnich على {0}. شغّله، أو غيّر العنوان في الإعدادات.",
   "This file’s editor is closed.": "محرر هذا الملف مغلق.",
-  "Tomadora didn’t answer in time.": "لم يستجب Tomadora في الوقت المحدد.",
-  "Tomadora couldn’t open this file: {0}": "تعذّر على Tomadora فتح هذا الملف: {0}",
+  "Onnich didn’t answer in time.": "لم يستجب Onnich في الوقت المحدد.",
+  "Onnich couldn’t open this file: {0}": "تعذّر على Onnich فتح هذا الملف: {0}",
   "The file wasn’t saved.": "لم يُحفظ الملف."
 }

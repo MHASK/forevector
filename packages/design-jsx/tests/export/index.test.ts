@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { sceneNodeAttributes, sceneNodeToJSX, selectionToJSX } from '#design-jsx/index'
 
-import { createSticky } from '@open-pencil/scene-graph/generated'
+import { createSticky } from '@onnich/scene-graph/generated'
 
 import { createPlainRenderer } from '../renderer'
 import { makeGraph, pageId } from './helpers'

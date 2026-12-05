@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { IS_TAURI, type AIProviderID } from '@open-pencil/core/constants'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { IS_TAURI, type AIProviderID } from '@onnich/core/constants'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { aiModelSettings, modelConnection } from '@/app/ai/models'
 import { modelProviderName } from '@/app/ai/models/provider-name'
@@ -13,7 +13,7 @@ import {
   ONBOARDING_SERVER_PROVIDER,
   ONBOARDING_SUBSCRIPTIONS
 } from '@/app/ai/models/settings/onboarding/plan'
-import { OPENPENCIL_AI_PROVIDER } from '@/app/ai/providers/openpencil/provider'
+import { ONNICH_AI_PROVIDER } from '@/app/ai/providers/onnich/provider'
 import { cloudAIAvailable } from '@/app/cloud/integration'
 import { canRunHostProcesses } from '@/app/tauri/capabilities'
 import AgentsUnavailableNotice from '@/components/settings/ai-setup/AgentsUnavailableNotice.vue'
@@ -85,8 +85,8 @@ const groups = computed(() => {
   if (cloudAIAvailable.value) {
     groups.push({
       key: 'cloud',
-      title: modelProviderName(OPENPENCIL_AI_PROVIDER),
-      choices: [{ id: OPENPENCIL_AI_PROVIDER }]
+      title: modelProviderName(ONNICH_AI_PROVIDER),
+      choices: [{ id: ONNICH_AI_PROVIDER }]
     })
   }
   return groups

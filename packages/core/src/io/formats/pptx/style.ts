@@ -1,10 +1,10 @@
 import { clamp } from 'es-toolkit'
 import type PptxGenJS from 'pptxgenjs'
 
-import type { Fill, SceneNode, Stroke } from '@open-pencil/scene-graph'
-import { colorToHex } from '@open-pencil/scene-graph/color'
-import { isDrawnPaint } from '@open-pencil/scene-graph/paints'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Fill, SceneNode, Stroke } from '@onnich/scene-graph'
+import { colorToHex } from '@onnich/scene-graph/color'
+import { isDrawnPaint } from '@onnich/scene-graph/paints'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 /** Scene paint/effect/text style → PPT property mapping (no slide geometry). */
 

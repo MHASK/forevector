@@ -23,7 +23,7 @@ export type LayerKind =
 /** What a shape tool drew, so the layers name it as Figma does: `rectangle`, `star`, … */
 export const SHAPE = 'data-fv-shape'
 
-const SHAPE_KINDS: Record<string, LayerKind> = {
+const SHAPE_KINDS: Partial<Record<string, LayerKind>> = {
   frame: 'Frame',
   rectangle: 'Rectangle',
   ellipse: 'Ellipse',
@@ -96,7 +96,7 @@ function quoted(text: string, max = 28): string {
 
 /** The second half of a layer's name: its text, its label, or its class, as the panel lists it. */
 export function layerDetail(element: Element, kind = layerKind(element)): string {
-  const text = (element.textContent ?? '').trim()
+  const text = element.textContent.trim()
   const label = element.getAttribute('aria-label')
   const firstClass = element.classList[0]
   if (kind === 'Text') {
@@ -111,7 +111,7 @@ export function layerDetail(element: Element, kind = layerKind(element)): string
 
 /** Whether an element, or one inside it, shows text, which earns it the Text section. */
 export function hasText(element: Element): boolean {
-  return element.localName !== 'svg' && (element.textContent ?? '').trim().length > 0
+  return element.localName !== 'svg' && element.textContent.trim().length > 0
 }
 
 /** `rgb()` and `rgba()` as uppercase hex, with alpha only when it is not opaque. */
@@ -211,7 +211,7 @@ export function textStyles(roots: Element[]): TextStyle[] {
   const sorted = [...groups.values()].sort((a, b) => b.size - a.size)
   let heading = 0
   return sorted.map((group) => {
-    const role = [...group.roles.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null
+    const role = [...group.roles.entries()].sort((a, b) => b[1] - a[1]).at(0)?.[0] ?? null
     const sample = [...group.samples.values()].sort((a, b) => b.count - a.count)[0].style
     let name: string
     if (role === 'heading' || (!role && group.size >= 16)) name = `Heading ${++heading}`
@@ -299,7 +299,9 @@ function styleRules(doc: Document): CSSStyleRule[] {
     }
   }
   for (const sheet of doc.styleSheets) {
-    if ((sheet.ownerNode as Element | null)?.hasAttribute?.('data-fv-editor')) continue
+    // An `xml-stylesheet` instruction owns a sheet too, and is no element.
+    const owner = sheet.ownerNode
+    if (owner && 'hasAttribute' in owner && owner.hasAttribute('data-fv-editor')) continue
     // A stylesheet from another origin keeps its rules to itself, and reading them throws.
     const rules = readRules(sheet)
     if (rules) collect(rules)
@@ -315,7 +317,8 @@ export interface RuleBlock {
 /** The rules that style an element itself: its own `style` first, then matching rules. */
 export function ownRules(element: Element): RuleBlock[] {
   const blocks: RuleBlock[] = []
-  const inline = (element as HTMLElement).style
+  // An element of no HTML or SVG kind has no inline style.
+  const inline = (element as Element & Partial<ElementCSSInlineStyle>).style
   if (inline?.length) {
     blocks.push({ selector: '', declarations: asWritten(declarations(inline), inline.cssText) })
   }

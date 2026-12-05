@@ -37,7 +37,7 @@ import {
   setBehaviour,
   swapInstance
 } from '#core/tools/create'
-// Forevector: pictures from the image service the person chose (`#core/tools/generate-image`).
+// Pictures from the image service the person chose (`#core/tools/generate-image`).
 import { generateImage } from '#core/tools/generate-image'
 import {
   setBlend,
@@ -49,7 +49,7 @@ import {
   setMinMax,
   setVideoFill
 } from '#core/tools/modify'
-// Forevector: a layer's prototype (Prototype tab) for agents.
+// A layer's prototype (Prototype tab) for agents.
 import { getPrototype, setPrototype } from '#core/tools/prototype'
 import {
   diffJSX,
@@ -66,7 +66,7 @@ import {
   selectNodes,
   switchPage
 } from '#core/tools/read'
-// Forevector: reviews, which agents ask for and decide (`#core/tools/reviews`).
+// Reviews, which agents ask for and decide (`#core/tools/reviews`).
 import { decideReviewTool, getReview, listReviews, requestReview } from '#core/tools/reviews'
 import type { ToolDef } from '#core/tools/schema'
 import { createSlides, getDeck, moveSlides, setAnimations, setSlides } from '#core/tools/slides'
@@ -83,7 +83,7 @@ import {
   nodeToComponent,
   ungroupNodes
 } from '#core/tools/structure'
-// Forevector: shared styles for agents (`#core/tools/styles`).
+// Shared styles for agents (`#core/tools/styles`).
 import { applyStyle, listStyles } from '#core/tools/styles'
 import {
   bindVariable,
@@ -128,12 +128,12 @@ export const EXTENDED_TOOLS: ToolDef[] = [
   switchPage,
   getBounds,
   getComments,
-  // Forevector: an image a comment carries, for agents to see.
+  // An image a comment carries, for agents to see.
   getCommentImage,
   addComment,
   replyToComment,
   resolveComment,
-  // Forevector: reviews.
+  // Reviews.
   requestReview,
   listReviews,
   getReview,
@@ -151,7 +151,7 @@ export const EXTENDED_TOOLS: ToolDef[] = [
   moveSlides,
   setSlides,
   setAnimations,
-  // Forevector: prototype.
+  // Prototype.
   getPrototype,
   setPrototype,
   getFontStatus,
@@ -164,7 +164,7 @@ export const EXTENDED_TOOLS: ToolDef[] = [
   combineAsVariants,
   createInstance,
   exposeInstanceSwap,
-  // Forevector: instance essentials.
+  // Instance essentials.
   swapInstance,
   resetInstanceOverrides,
   createSlot,
@@ -184,9 +184,9 @@ export const EXTENDED_TOOLS: ToolDef[] = [
   setFontRange,
   setBlend,
   setImageFill,
-  // Forevector: video fills.
+  // Video fills.
   setVideoFill,
-  // Forevector: generated pictures.
+  // Generated pictures.
   generateImage,
   // Structure (advanced)
   cloneNodes,
@@ -211,7 +211,7 @@ export const EXTENDED_TOOLS: ToolDef[] = [
   getCollection,
   createCollection,
   deleteCollection,
-  // Forevector: shared styles.
+  // Shared styles.
   listStyles,
   applyStyle,
   // Vector & export

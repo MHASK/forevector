@@ -2,10 +2,10 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { FigJamTextSize, FigJamTypeface } from '@open-pencil/scene-graph/figjam'
-import { STICKY_COLORS } from '@open-pencil/scene-graph/generated'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { FigJamTextSize, FigJamTypeface } from '@onnich/scene-graph/figjam'
+import { STICKY_COLORS } from '@onnich/scene-graph/generated'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { useMessages } from '@onnich/vue/i18n'
 
 import FigJamSwatches from '@/components/figjam/FigJamSwatches.vue'
 import { useStickySwatches } from '@/components/figjam/sticky/swatches'

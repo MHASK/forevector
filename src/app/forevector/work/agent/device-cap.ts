@@ -1,12 +1,12 @@
 /**
- * Forevector: how many agent runs this device works on at once (pen.dev offers 1, 3 or 6). Runs
+ * How many agent runs this device works on at once (pen.dev offers 1, 3 or 6). Runs
  * past it wait their turn in the queue (`run-state.ts`, `nextRuns`). A device setting, kept in
  * Settings › AI beside the agent's step limit, since it is about this machine's keys and CPU.
  */
 import { useLocalStorage } from '@vueuse/core'
 import { computed, ref } from 'vue'
 
-import { IS_BROWSER } from '@open-pencil/core/constants'
+import { IS_BROWSER } from '@onnich/core/constants'
 
 export const AGENT_RUNS_AT_ONCE_KEY = 'forevector:agent-runs-at-once'
 export const AGENT_RUNS_AT_ONCE_DEFAULT = 3

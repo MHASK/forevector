@@ -1,8 +1,8 @@
-import { variableUnit } from '@open-pencil/dom-css/export'
-import type { ColorProfile, Easing, TokenUnit, Variable } from '@open-pencil/scene-graph'
-import { colorToSRGBHex } from '@open-pencil/scene-graph/color'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { easingBezier, isEasing } from '@open-pencil/scene-graph/variables'
+import { variableUnit } from '@onnich/dom-css/export'
+import type { ColorProfile, Easing, TokenUnit, Variable } from '@onnich/scene-graph'
+import { colorToSRGBHex } from '@onnich/scene-graph/color'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { easingBezier, isEasing } from '@onnich/scene-graph/variables'
 
 import type { DesignTokenType } from './types'
 

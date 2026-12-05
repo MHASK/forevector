@@ -1,11 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import {
-  createMemoryRooms,
-  type MemorySend
-} from '@open-pencil/test-support/collab/memory-transport'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { SceneGraph } from '@onnich/scene-graph'
+import { createMemoryRooms, type MemorySend } from '@onnich/test-support/collab/memory-transport'
+import { asDouble } from '@onnich/test-support/doubles'
 
 import { openRoomSession, type RoomSession } from '@/app/collab/session'
 import type { Microphone } from '@/app/collab/voice/room'

@@ -16,7 +16,7 @@ export async function writeDocumentTo(
   const previousName = store.state.documentName
   store.state.documentName = name
   // Writing this device's copy or queueing its upload can throw rather than answer false.
-  // Forevector: the saved copy branches from its next edit (versions/app/placed.ts).
+  // The saved copy branches from its next edit (versions/app/placed.ts).
   const saved = await savePlacing(store, () => store.saveFigFileToStorage(location)).catch(
     () => false
   )

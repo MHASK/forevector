@@ -1,6 +1,6 @@
 import { type ComputedRef, type InjectionKey, type Ref, inject, provide } from 'vue'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@onnich/scene-graph'
 
 export interface CanvasContext {
   canvasRef: Ref<HTMLCanvasElement | null>
@@ -21,7 +21,7 @@ export function provideCanvas(ctx: CanvasContext) {
 
 export function useCanvasContext(): CanvasContext {
   const ctx = inject(CANVAS_KEY)
-  // Forevector: messages carry the rebranded prefix.
-  if (!ctx) throw new Error('[tomadora] useCanvasContext() called outside <CanvasRoot>')
+  // Messages carry the rebranded prefix.
+  if (!ctx) throw new Error('[onnich] useCanvasContext() called outside <CanvasRoot>')
   return ctx
 }

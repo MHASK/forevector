@@ -30,7 +30,7 @@ export function sectionClicksDriver(page: () => Page) {
     center(id: string) {
       return page().evaluate(
         ({ id, pan }) => {
-          const store = window.openPencil?.getStore?.()
+          const store = window.onnich?.getStore?.()
           const node = store?.graph.getNode(id)
           if (!store || !node) throw new Error('node not found')
           const abs = store.graph.getAbsolutePosition(id)
@@ -43,20 +43,20 @@ export function sectionClicksDriver(page: () => Page) {
     /** The entered container's name, or null on the page. */
     entered() {
       return page().evaluate(() => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.onnich?.getStore?.()
         const id = store?.state.enteredContainerId
         return id ? (store?.graph.getNode(id)?.name ?? null) : null
       })
     },
 
     clearSelection() {
-      return page().evaluate(() => window.openPencil?.getStore?.().clearSelection())
+      return page().evaluate(() => window.onnich?.getStore?.().clearSelection())
     },
 
     /** The selected layers' names. */
     selection() {
       return page().evaluate(() => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.onnich?.getStore?.()
         return [...(store?.state.selectedIds ?? [])].map((id) => store?.graph.getNode(id)?.name)
       })
     },

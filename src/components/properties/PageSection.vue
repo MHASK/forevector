@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { computed, onScopeDispose, ref } from 'vue'
 
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { useEditor } from '@open-pencil/vue'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { useEditor } from '@onnich/vue'
 import {
   cancelEyedropperSample,
   offersEyedropper,
   requestEyedropperSample
-} from '@open-pencil/vue/canvas/eyedropper'
-import { useVariableModes } from '@open-pencil/vue/controls/variable-modes'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@onnich/vue/canvas/eyedropper'
+import { useVariableModes } from '@onnich/vue/controls/variable-modes'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import ColorPicker from '@/components/ColorPicker/ColorPicker.vue'
@@ -61,7 +61,7 @@ function updatePageColor(color: Color) {
 
 <template>
   <PanelSection :label="panels.page">
-    <!-- Forevector: the page colour row with the eyedropper after it, as the measured panel has
+    <!-- The page colour row with the eyedropper after it, as the measured panel has
     it; sampling sets the colour and keeps the page's opacity. -->
     <div class="flex min-w-0 items-center gap-2">
       <PaintField

@@ -6,8 +6,8 @@ const editor = useEditorSetupWithClear('/?test&no-chrome&no-rulers')
 // cursor is blue, and a cursor within 4 pixels of a vertex's y snaps to it with a guide.
 test('the pen previews a continued path and lines the next point up with its vertices', async () => {
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const straight = { tangentStart: { x: 0, y: 0 }, tangentEnd: { x: 0, y: 0 } }
     const vector = store.graph.createNode('VECTOR', store.state.currentPageId, {
       name: 'Open path',
@@ -50,7 +50,7 @@ test('the pen previews a continued path and lines the next point up with its ver
   await editor.canvas.waitForRender()
 
   const state = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.onnich?.getStore?.()
     return {
       cursor: [store?.state.penCursorX, store?.state.penCursorY],
       guides: store?.state.snapGuides
@@ -66,7 +66,7 @@ test('the pen previews a continued path and lines the next point up with its ver
 // leaves the last point along the handle dragged out of it, and arrives along the mirror of a drag
 // at the first point, which points the way the path carries on.
 test('the pen closes a two-point path along the last handle and the closing drag', async () => {
-  await editor.page.evaluate(() => window.openPencil?.getStore?.()?.setTool('PEN'))
+  await editor.page.evaluate(() => window.onnich?.getStore?.()?.setTool('PEN'))
   const box = await editor.canvas.canvas.boundingBox()
   if (!box) throw new Error('Canvas bounds unavailable')
   const mouse = editor.page.mouse
@@ -83,7 +83,7 @@ test('the pen closes a two-point path along the last handle and the closing drag
   await editor.canvas.waitForRender()
 
   const path = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.onnich?.getStore?.()
     const [id] = store?.state.selectedIds ?? []
     const network = id ? store?.graph.getNode(id)?.vectorNetwork : undefined
     return {
@@ -111,7 +111,7 @@ test('the pen closes a two-point path along the last handle and the closing drag
 // A drag that comes back to its point leaves no handle, as one that never left; only a press that
 // never passed the drag threshold counts as a click.
 test('the pen drags a handle back to nothing', async () => {
-  await editor.page.evaluate(() => window.openPencil?.getStore?.()?.setTool('PEN'))
+  await editor.page.evaluate(() => window.onnich?.getStore?.()?.setTool('PEN'))
   const box = await editor.canvas.canvas.boundingBox()
   if (!box) throw new Error('Canvas bounds unavailable')
   const mouse = editor.page.mouse
@@ -124,7 +124,7 @@ test('the pen drags a handle back to nothing', async () => {
   await mouse.up()
 
   const handles = await editor.page.evaluate(() => {
-    const pen = window.openPencil?.getStore?.()?.state.penState
+    const pen = window.onnich?.getStore?.()?.state.penState
     const segment = pen?.segments[0]
     return {
       out: pen?.dragTangent ? Math.hypot(pen.dragTangent.x, pen.dragTangent.y) : null,
@@ -137,7 +137,7 @@ test('the pen drags a handle back to nothing', async () => {
 // A press that lands beside the first point snaps to it; a pixel of movement after it is still a
 // click, so the closing segment comes in straight.
 test('the pen closes with a click pressed beside the first point', async () => {
-  await editor.page.evaluate(() => window.openPencil?.getStore?.()?.setTool('PEN'))
+  await editor.page.evaluate(() => window.onnich?.getStore?.()?.setTool('PEN'))
   const box = await editor.canvas.canvas.boundingBox()
   if (!box) throw new Error('Canvas bounds unavailable')
   const mouse = editor.page.mouse
@@ -150,7 +150,7 @@ test('the pen closes with a click pressed beside the first point', async () => {
   await mouse.up()
 
   const closing = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.onnich?.getStore?.()
     const [id] = store?.state.selectedIds ?? []
     const segment = id ? store?.graph.getNode(id)?.vectorNetwork?.segments.at(-1) : undefined
     return (
@@ -163,7 +163,7 @@ test('the pen closes with a click pressed beside the first point', async () => {
 // Figma desktop 126: a press back on the last point, the start included, keeps the point and the
 // handle into it, and its drag sets the outgoing handle again.
 test('the pen drags the last point out again when it is pressed', async () => {
-  await editor.page.evaluate(() => window.openPencil?.getStore?.()?.setTool('PEN'))
+  await editor.page.evaluate(() => window.onnich?.getStore?.()?.setTool('PEN'))
   const box = await editor.canvas.canvas.boundingBox()
   if (!box) throw new Error('Canvas bounds unavailable')
   const mouse = editor.page.mouse
@@ -181,7 +181,7 @@ test('the pen drags the last point out again when it is pressed', async () => {
   await mouse.click(box.x + 300, box.y + 300)
 
   const pen = await editor.page.evaluate(() => {
-    const state = window.openPencil?.getStore?.()?.state.penState
+    const state = window.onnich?.getStore?.()?.state.penState
     return {
       points: state?.vertices.length,
       // Mirrored zero handles are -0; the path is the same.
@@ -201,13 +201,13 @@ test('the pen drags the last point out again when it is pressed', async () => {
 
 // Figma desktop 126: each pen point is an undo step, and undo after the path ends draws on again.
 test('undo takes back pen points one by one, also after the path ends', async () => {
-  await editor.page.evaluate(() => window.openPencil?.getStore?.()?.setTool('PEN'))
+  await editor.page.evaluate(() => window.onnich?.getStore?.()?.setTool('PEN'))
   const box = await editor.canvas.canvas.boundingBox()
   if (!box) throw new Error('Canvas bounds unavailable')
   const { mouse, keyboard } = editor.page
   const read = () =>
     editor.page.evaluate(() => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.onnich?.getStore?.()
       return {
         points: store?.state.penState?.vertices.length ?? 0,
         tool: store?.state.activeTool,

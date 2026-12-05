@@ -1,8 +1,8 @@
 import { decodeProtectedHeader, importJWK, jwtVerify, SignJWT } from 'jose'
 import * as v from 'valibot'
 
-import { roomKeySchema, roomPassClaimsSchema, type RoomKey } from '@open-pencil/cloud/contract'
-import type { PeerRole } from '@open-pencil/collab'
+import { roomKeySchema, roomPassClaimsSchema, type RoomKey } from '@onnich/cloud/contract'
+import type { PeerRole } from '@onnich/collab'
 
 import { ROOM_ID_CHARS, ROOM_ID_LENGTH } from '@/constants'
 
@@ -10,7 +10,7 @@ import { RoomPassEndedError, type RoomPassSource } from './access'
 import { CLOCK_TOLERANCE_S, P256, PASS_ALGORITHM, PASS_TYPE, type PeerKey } from './pass'
 
 /*
- * Forevector: "Share live" links that carry their own access, with no server to ask. The device
+ * "Share live" links that carry their own access, with no server to ask. The device
  * that shares a file makes a room key; the room's ID is a digest of its public half, so the key
  * and the room cannot be told apart, and anyone can check a pass against the room it names. An
  * edit link carries the room key itself, so whoever edits can share the file on. A comment or
@@ -115,45 +115,62 @@ export async function parseRoomCapability(
   try {
     const parts = text.split('.')
     const [tag] = parts
-    if (tag === 'e' && parts.length === 4) {
-      const [, x = '', y = '', d = ''] = parts
-      if (![x, y, d].every((part) => KEY_PART.test(part))) return null
-      const roomKey: RoomKey = { kty: 'EC', crv: 'P-256', x, y }
-      if ((await roomIdOfKey(roomKey)) !== roomId) return null
-      const privateKey = await importPrivate(roomKey, d)
-      if (!(await halvesMatch(privateKey, roomKey))) return null
-      return { kind: 'key', roomId, role: 'edit', roomKey, privateKey, text }
-    }
+    if (tag === 'e' && parts.length === 4) return await keyCapability(roomId, parts, text)
     if ((tag !== 'c' && tag !== 'v') || parts.length !== 5) return null
-    const role = tag === 'c' ? 'comment' : 'view'
-    const d = parts[4] ?? ''
-    const pass = parts.slice(1, 4).join('.')
-    const roomKey = v.parse(roomKeySchema, decodeProtectedHeader(pass).jwk)
-    if ((await roomIdOfKey(roomKey)) !== roomId || !KEY_PART.test(d)) return null
-    const issuer = await importJWK({ ...roomKey, alg: PASS_ALGORITHM }, PASS_ALGORITHM)
-    const { payload } = await jwtVerify(pass, issuer, {
-      algorithms: [PASS_ALGORITHM],
-      typ: PASS_TYPE,
-      clockTolerance: CLOCK_TOLERANCE_S,
-      currentDate: new Date(now)
-    })
-    const claims = v.parse(roomPassClaimsSchema, payload)
-    if (claims.room !== roomId || claims.role !== role) return null
-    const holderKey = claims.cnf.jwk
-    const privateKey = await importPrivate(holderKey, d)
-    if (!(await halvesMatch(privateKey, holderKey))) return null
-    return {
-      kind: 'pass',
-      roomId,
-      role,
-      roomKey,
-      pass,
-      holder: { privateKey, publicKey: holderKey },
-      expiresAt: claims.exp * 1000,
-      text
-    }
+    return await passCapability(roomId, tag === 'c' ? 'comment' : 'view', parts, text, now)
   } catch {
     return null
+  }
+}
+
+/** An edit link's room key, from its text's `parts`; null unless the key names the room. */
+async function keyCapability(
+  roomId: string,
+  parts: readonly string[],
+  text: string
+): Promise<RoomCapability | null> {
+  const [, x = '', y = '', d = ''] = parts
+  if (![x, y, d].every((part) => KEY_PART.test(part))) return null
+  const roomKey: RoomKey = { kty: 'EC', crv: 'P-256', x, y }
+  if ((await roomIdOfKey(roomKey)) !== roomId) return null
+  const privateKey = await importPrivate(roomKey, d)
+  if (!(await halvesMatch(privateKey, roomKey))) return null
+  return { kind: 'key', roomId, role: 'edit', roomKey, privateKey, text }
+}
+
+/** A comment or view link's pass, from its text's `parts`; null unless all of it holds at `now`. */
+async function passCapability(
+  roomId: string,
+  role: 'comment' | 'view',
+  parts: readonly string[],
+  text: string,
+  now: number
+): Promise<RoomCapability | null> {
+  const d = parts[4] ?? ''
+  const pass = parts.slice(1, 4).join('.')
+  const roomKey = v.parse(roomKeySchema, decodeProtectedHeader(pass).jwk)
+  if ((await roomIdOfKey(roomKey)) !== roomId || !KEY_PART.test(d)) return null
+  const issuer = await importJWK({ ...roomKey, alg: PASS_ALGORITHM }, PASS_ALGORITHM)
+  const { payload } = await jwtVerify(pass, issuer, {
+    algorithms: [PASS_ALGORITHM],
+    typ: PASS_TYPE,
+    clockTolerance: CLOCK_TOLERANCE_S,
+    currentDate: new Date(now)
+  })
+  const claims = v.parse(roomPassClaimsSchema, payload)
+  if (claims.room !== roomId || claims.role !== role) return null
+  const holderKey = claims.cnf.jwk
+  const privateKey = await importPrivate(holderKey, d)
+  if (!(await halvesMatch(privateKey, holderKey))) return null
+  return {
+    kind: 'pass',
+    roomId,
+    role,
+    roomKey,
+    pass,
+    holder: { privateKey, publicKey: holderKey },
+    expiresAt: claims.exp * 1000,
+    text
   }
 }
 

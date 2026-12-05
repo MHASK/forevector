@@ -1,5 +1,5 @@
 /**
- * Forevector: what Tomadora adds to the canvas and Layers panel menus from the reference's layer
+ * What Onnich adds to the canvas and Layers panel menus from the reference's layer
  * menu, placed in Figma's structure (`app/editor/canvas/menu/context.ts`):
  * - Paste over selection ⇧⌘V after Paste here, and Paste to replace shows its key;
  * - Rename ⌘R first in the group with Frame selection;
@@ -8,7 +8,7 @@
  * - over empty canvas, a short menu: the pastes, the next and previous frame, cursor chat in a
  *   room, Show/hide UI and Comments.
  */
-import type { MenuEntry } from '@open-pencil/vue/editor/menu-model'
+import type { MenuEntry } from '@onnich/vue/editor/menu-model'
 
 const SEPARATOR: MenuEntry = { separator: true }
 

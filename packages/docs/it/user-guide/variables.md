@@ -126,7 +126,7 @@ Il pulsante di copia sopra il foglio di stile copia tutte le raccolte come CSS, 
 
 ## Importare ed esportare design token
 
-Variabili e stili passano tra OpenPencil, Figma e il codice come [design token](https://www.designtokens.org/).
+Variabili e stili passano tra Onnich, Figma e il codice come [design token](https://www.designtokens.org/).
 
 - **Esportare:** nel menu di copia del foglio di stile, scegli **Esporta come design token**. Ottieni un file zip con un file per ogni modalità, che Figma importa come modalità, e gli stili di testo e di effetto.
 - **Importare:** fai clic su **Importa design token** in cima alla finestra e scegli file di token o uno zip. Funzionano i file di Figma e di Tokens Studio.

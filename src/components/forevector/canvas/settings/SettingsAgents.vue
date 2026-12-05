@@ -5,7 +5,7 @@
  */
 import { shallowRef } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@onnich/std/errors'
 
 import { AGENTS } from '@/app/forevector/canvas/brand/agents'
 import { agentFor, pickAgent } from '@/app/forevector/canvas/brand/runs'

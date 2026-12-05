@@ -2,7 +2,7 @@ import { afterEach, describe, expect, spyOn, test } from 'bun:test'
 
 import { fromUint8Array } from 'js-base64'
 
-import { fetchStub } from '@open-pencil/test-support/fetch'
+import { fetchStub } from '@onnich/test-support/fetch'
 
 import {
   getImageProvider,

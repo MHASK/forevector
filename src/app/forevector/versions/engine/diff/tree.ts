@@ -1,5 +1,5 @@
 /**
- * Forevector: a layer's place in the tree as a diff reads it: which children changed order
+ * A layer's place in the tree as a diff reads it: which children changed order
  * among themselves, whether a z-order move shows, and where a layer sits for replaying it.
  */
 import type { PiecePlace, SnapshotNode } from '../types'

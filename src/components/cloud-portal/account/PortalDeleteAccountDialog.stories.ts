@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 
-import type { CloudAccountDeletion } from '@open-pencil/cloud/contract'
+import type { CloudAccountDeletion } from '@onnich/cloud/contract'
 
 import type { PortalAccountArchive } from '@/app/cloud-portal/archive'
 

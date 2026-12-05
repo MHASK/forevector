@@ -4,14 +4,14 @@ import { isEmptyObject, omit } from 'es-toolkit'
 import { tv } from 'tailwind-variants'
 import { computed, nextTick, reactive, ref, useId, watch } from 'vue'
 
-import type { VariableTokenFields } from '@open-pencil/core'
+import type { VariableTokenFields } from '@onnich/core'
 import {
   cssNameCodeSyntax,
   explicitCSSName,
   loadTokenValidator,
   parseCSSName,
   variableUnit
-} from '@open-pencil/dom-css/export'
+} from '@onnich/dom-css/export'
 import {
   isLibraryVariable,
   TOKEN_UNITS,
@@ -21,15 +21,11 @@ import {
   type VariableCollection,
   type VariableScope,
   type VariableValue
-} from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import {
-  isEasing,
-  tokenNumberFromUnit,
-  tokenNumberInUnit
-} from '@open-pencil/scene-graph/variables'
-import { randomHex } from '@open-pencil/std/random'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@onnich/scene-graph'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { isEasing, tokenNumberFromUnit, tokenNumberInUnit } from '@onnich/scene-graph/variables'
+import { randomHex } from '@onnich/std/random'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   parseTokenValueText,
@@ -289,7 +285,7 @@ function alias(modeId: string) {
   return row.values.find((value) => value.modeId === modeId)?.alias
 }
 
-/** A function from the file OpenPencil cannot evaluate; that mode's value is read-only. */
+/** A function from the file Onnich cannot evaluate; that mode's value is read-only. */
 function unsupported(modeId: string) {
   return row.values.find((value) => value.modeId === modeId)?.unsupported
 }

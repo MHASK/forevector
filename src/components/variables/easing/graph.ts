@@ -1,12 +1,12 @@
-import type { CubicBezier, Easing, Spring } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { CubicBezier, Easing, Spring } from '@onnich/scene-graph'
+import type { Vector } from '@onnich/scene-graph/primitives'
 import {
   easingBezier,
   easingSpring,
   springPeak,
   springPosition,
   springSettleTime
-} from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/variables'
 
 /** A point in the graph's 100 × 100 box, y down. */
 export type GraphPoint = Vector

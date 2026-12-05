@@ -1,6 +1,6 @@
 import { computed } from 'vue'
 
-import type { SceneNode, SharedStyleKind } from '@open-pencil/scene-graph'
+import type { SceneNode, SharedStyleKind } from '@onnich/scene-graph'
 import {
   getSharedStyles,
   sharedStyleDetachPatch,
@@ -8,7 +8,7 @@ import {
   sharedStylePatch,
   sharedStyleRefKey,
   sharedStyleTypeForKind
-} from '@open-pencil/scene-graph/shared-styles'
+} from '@onnich/scene-graph/shared-styles'
 
 import { useLibraryAssetSource } from '#vue/controls/library-assets/context'
 import { useNodeProps } from '#vue/controls/node-props/use'

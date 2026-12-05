@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { createMemoryRooms } from '@open-pencil/test-support/collab/memory-transport'
+import { expectDefined } from '@onnich/test-support/assert'
+import { createMemoryRooms } from '@onnich/test-support/collab/memory-transport'
 
 import { projectSpaceId, RUNNER_GONE_MS } from '@/app/forevector/work/model'
 import {

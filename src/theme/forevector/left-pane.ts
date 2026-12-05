@@ -1,15 +1,15 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 import type { LayerTreeTheme } from '@/theme/layer-tree'
 
 /**
- * Forevector: the editor's left side in the measured compact panel's look (tokens in
- * forevector/controls.css, generated from tokens/tomadora-controls.tokens.json): the panel grey,
+ * The editor's left side in the measured compact panel's look (tokens in
+ * forevector/controls.css, generated from tokens/onnich-controls.tokens.json): the panel grey,
  * gray-1 text, gray-2 glyphs, separators, the ghost hover, and the elevated control for its fields.
  * Inside the editor's left pane the app's semantic slots (`text-sidebar-muted`, `bg-hover`, ...)
  * are re-pointed at those values (forevector/chrome.css); the pages and layers that /canvas's
  * always-dark pane shares take the `--fv-pane-*` variables in theme/aura.css, set to the same
- * measured values. Where Tomadora keeps a part the reference has no counterpart for (the rail and
+ * measured values. Where Onnich keeps a part the reference has no counterpart for (the rail and
  * its labels, the file's location row, the Layers header, a component's colour), it keeps its
  * place and takes these tokens.
  */

@@ -1,5 +1,5 @@
 /**
- * Forevector: the line a tab is on, as agents read it, so they tell the person plainly where saved
+ * The line a tab is on, as agents read it, so they tell the person plainly where saved
  * work went (user, 2026-12-04). Editing a file's main starts a branch of it, the file on disk
  * too: saves go to the branch, and the file changes only when a person merges it. Every tool
  * result's document target carries `branch`, `list_documents` lists it, and `get_branch` and

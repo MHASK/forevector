@@ -5,8 +5,8 @@ import { useRouter } from 'vue-router'
 import IconFrame from '~icons/lucide/frame'
 import IconRotateCcw from '~icons/lucide/rotate-ccw'
 
-import { errorMessage } from '@open-pencil/std/errors'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { errorMessage } from '@onnich/std/errors'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { forgetCanvas, openRecentCanvas } from '@/app/forevector/canvas/recents'
 import { useEditedTime } from '@/app/forevector/edited'
@@ -15,7 +15,7 @@ import {
   openRecentFileHandle,
   type RecentFileHandle
 } from '@/app/forevector/file-recents'
-import type { RecentsItem } from '@/app/forevector/home-recents'
+import type { RecentsItem } from '@/app/forevector/home/recents'
 import { useHomeStarred } from '@/app/forevector/starred'
 import { useNotificationMessages } from '@/app/i18n/notifications'
 import { forgetRecentDocument, type RecentDocument } from '@/app/recent-files'
@@ -43,7 +43,7 @@ type RecentsTab = 'recent' | 'shared-files' | 'shared-folders'
 const RECENTS_TABS: readonly RecentsTab[] = ['recent', 'shared-files', 'shared-folders']
 
 /**
- * Forevector: Recents as Figma's file browser shows it: under Recently viewed, every file opened,
+ * Recents as Figma's file browser shows it: under Recently viewed, every file opened,
  * every canvas project, and the unsaved copies left to recover, newest first; then the files and
  * the folders people shared, each under its tab, from the `shared` slot as Cloud lists them. The
  * kind of file to show and the grid or list sit on the tab row's end. With nothing viewed yet it

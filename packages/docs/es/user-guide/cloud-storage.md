@@ -6,7 +6,7 @@ description: Guarda documentos y bibliotecas de componentes en tu propio bucket 
 
 # Almacenamiento en la nube
 
-OpenPencil puede guardar documentos en un bucket tuyo de cualquier servicio compatible con S3: AWS S3, Backblaze B2, Cloudflare R2, MinIO y otros. No hay ningún servidor de OpenPencil de por medio; el editor se comunica directamente con tu bucket usando tus propias claves de acceso.
+Onnich puede guardar documentos en un bucket tuyo de cualquier servicio compatible con S3: AWS S3, Backblaze B2, Cloudflare R2, MinIO y otros. No hay ningún servidor de Onnich de por medio; el editor se comunica directamente con tu bucket usando tus propias claves de acceso.
 
 ## Conectar un bucket
 
@@ -27,7 +27,7 @@ Ejemplos de punto de conexión:
 - Cloudflare R2: `https://<account-id>.r2.cloudflarestorage.com`
 - MinIO: `http://localhost:9000`, o donde escuche tu servidor
 
-Selecciona **Probar conexión** para comprobar el punto de conexión, las claves y el bucket antes de guardar, y después **Guardar**. OpenPencil añade por sí mismo el bucket al punto de conexión, como `{endpoint}/{bucket}/{key}`, así que no incluyas el nombre del bucket en el punto de conexión.
+Selecciona **Probar conexión** para comprobar el punto de conexión, las claves y el bucket antes de guardar, y después **Guardar**. Onnich añade por sí mismo el bucket al punto de conexión, como `{endpoint}/{bucket}/{key}`, así que no incluyas el nombre del bucket en el punto de conexión.
 
 En la app de escritorio, las claves de acceso se guardan en el almacén de credenciales del sistema. En el navegador se cifran en el almacenamiento del navegador, o solo se conservan hasta que cierras la sesión cuando **Ajustes → General → Recordar claves API en este dispositivo** está desactivado.
 
@@ -35,21 +35,21 @@ En la app de escritorio, las claves de acceso se guardan en el almacén de crede
 
 El navegador solo puede acceder a un bucket que permita peticiones desde el origen de la página, así que la app web necesita una regla CORS en el bucket. La app de escritorio envía sus peticiones de forma nativa y no necesita ninguna.
 
-Añade una regla como esta, con los orígenes desde los que abres OpenPencil:
+Añade una regla como esta, con los orígenes desde los que abres Onnich:
 
 ```json
 [
   {
     "AllowedHeaders": ["*"],
     "AllowedMethods": ["GET", "PUT", "POST", "DELETE", "HEAD"],
-    "AllowedOrigins": ["https://cloud.openpencil.dev"],
+    "AllowedOrigins": ["https://onnich.com"],
     "ExposeHeaders": ["ETag", "Content-Range", "x-amz-request-id", "x-amz-id-2", "x-amz-version-id"],
     "MaxAgeSeconds": 3600
   }
 ]
 ```
 
-La app web se está trasladando de app.openpencil.dev a cloud.openpencil.dev: a una regla configurada para la dirección antigua hay que añadirle la nueva. Configúrala en la consola de AWS, en **Permissions → Cross-origin resource sharing** del bucket; en el panel de Cloudflare, en **Settings → CORS policy** del bucket R2, o con la CLI de tu proveedor. Cuando falta la regla, **Probar conexión** indica que el navegador no ha podido acceder al bucket desde el sitio actual.
+La app web se está trasladando de onnich.com a onnich.com: a una regla configurada para la dirección antigua hay que añadirle la nueva. Configúrala en la consola de AWS, en **Permissions → Cross-origin resource sharing** del bucket; en el panel de Cloudflare, en **Settings → CORS policy** del bucket R2, o con la CLI de tu proveedor. Cuando falta la regla, **Probar conexión** indica que el navegador no ha podido acceder al bucket desde el sitio actual.
 
 ## Guardar un documento en el almacenamiento
 
@@ -71,7 +71,7 @@ El bucket también puede contener bibliotecas de componentes. En **Recursos → 
 
 ## Qué hay en el bucket
 
-OpenPencil solo escribe bajo dos prefijos y no toca nada más del bucket:
+Onnich solo escribe bajo dos prefijos y no toca nada más del bucket:
 
 - `open_pencil_storage/canvases/` — cada documento como `<id>.fig`, con su nombre y su fecha de modificación en `<id>.meta.json`.
 - `open-pencil/libraries/` — el `manifest.json` de cada biblioteca y sus revisiones publicadas.

@@ -1,7 +1,7 @@
 import { computed } from 'vue'
 
-import { panelNumber } from '@open-pencil/core/geometry'
-import type { LayoutMode, NodeType, SceneNode } from '@open-pencil/scene-graph'
+import { panelNumber } from '@onnich/core/geometry'
+import type { LayoutMode, NodeType, SceneNode } from '@onnich/scene-graph'
 
 import { MIXED, useNodeProps, type MixedValue } from '#vue/controls/node-props/use'
 import { useUndoBatch } from '#vue/controls/undo-batch/use'
@@ -84,7 +84,7 @@ export function useSelectionLayout() {
   const clipsContent = computed(() => shared(containers.value.map((node) => node.clipsContent)))
 
   function setTextResize(mode: TextResizeMode) {
-    // Forevector: the texts are laid out once, not around each in turn.
+    // The texts are laid out once, not around each in turn.
     editor.undo.runBatch('Set text resizing', () =>
       editor.deferringLayout(() => {
         for (const node of texts.value)

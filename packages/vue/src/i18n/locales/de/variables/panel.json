@@ -137,7 +137,7 @@
   "formulaIf": "Bedingung, dann, sonst",
   "formulaText": "Zahl als Text",
   "formulaTruthy": "Wert als wahr oder falsch",
-  "unsupportedExpression": "Tomadora kann {name} noch nicht auswerten. Beim Speichern bleibt es unverändert.",
+  "unsupportedExpression": "Onnich kann {name} noch nicht auswerten. Beim Speichern bleibt es unverändert.",
   "numberedCollection": "{name} ({number})",
   "appliedMode": "{collection}: {mode}"
 }

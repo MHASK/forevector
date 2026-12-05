@@ -1,5 +1,5 @@
 /**
- * Forevector: agent runs' branches in the app. `appAgentBranchHost` binds the run flow
+ * Agent runs' branches in the app. `appAgentBranchHost` binds the run flow
  * (`../flow.ts`) to the app's branch lifecycle (`versions/app`), and `branchEditorBehind` opens a
  * branch's document behind the tab in front, so an agent's work never moves the person's tab,
  * page, viewport or selection (B's `openBranch` brings the branch to the front, which only a

@@ -1,8 +1,8 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 
-import type { CanvasKit, TypefaceFontProvider } from '@open-pencil/canvaskit'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { CanvasKit, TypefaceFontProvider } from '@onnich/canvaskit'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { buildParagraph } from '#core/canvas/text/layout/build'
 import type { TextRenderer } from '#core/canvas/text/renderer'
@@ -11,7 +11,7 @@ import { blankLineStarts, keepBlankLineHeights } from '#core/text/blank-lines'
 import { fontManager } from '#core/text/font/manager'
 
 /**
- * Forevector: CanvasKit rounded every line to whole pixels once a line held only spaces, so ASCII
+ * CanvasKit rounded every line to whole pixels once a line held only spaces, so ASCII
  * art from HTML, 8 px text on 9.6 px lines with blank rows, drew 10 px lines.
  */
 let ck: CanvasKit

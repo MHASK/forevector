@@ -9,11 +9,11 @@ import {
   IS_TAURI,
   type AIProviderID,
   providerKind
-} from '@open-pencil/core/constants'
-import { DEADLINE_MS } from '@open-pencil/std/timing'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@onnich/core/constants'
+import { DEADLINE_MS } from '@onnich/std/timing'
+import { useMessages } from '@onnich/vue/i18n'
 
-import { OPENPENCIL_AI_PROVIDER } from '@/app/ai/providers/openpencil/provider'
+import { ONNICH_AI_PROVIDER } from '@/app/ai/providers/onnich/provider'
 import { automationHTTPURL } from '@/app/automation/mcp/health'
 import { cloudAIAvailable } from '@/app/cloud/integration'
 import { canRunHostProcesses } from '@/app/tauri/capabilities'
@@ -103,9 +103,9 @@ const groups = computed(() => {
         // Signing in returns to a port on this computer, which only the desktop app can open.
         (IS_TAURI || !provider.signInOnly) &&
         // Cloud's AI service is offered while the Home server has one, and kept when chosen.
-        (provider.id !== OPENPENCIL_AI_PROVIDER ||
+        (provider.id !== ONNICH_AI_PROVIDER ||
           cloudAIAvailable.value ||
-          providerID.value === OPENPENCIL_AI_PROVIDER)
+          providerID.value === ONNICH_AI_PROVIDER)
     )
       .sort((left, right) => left.name.localeCompare(right.name))
       .map((provider) => ({

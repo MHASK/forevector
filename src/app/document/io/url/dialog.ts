@@ -1,7 +1,7 @@
 import { ref } from 'vue'
 
-import { errorMessage, isAbortError } from '@open-pencil/std/errors'
-import { messageStores } from '@open-pencil/vue/i18n'
+import { errorMessage, isAbortError } from '@onnich/std/errors'
+import { messageStores } from '@onnich/vue/i18n'
 
 import { webAddressProblem } from '@/app/forevector/import-url/address'
 import { notificationMessages } from '@/app/i18n/notifications'
@@ -19,7 +19,7 @@ export function showOpenURLDialog(): void {
 }
 
 /**
- * Reads the address the dialog was given, and once it holds something OpenPencil opens, opens it
+ * Reads the address the dialog was given, and once it holds something Onnich opens, opens it
  * in a tab of its own with the size and scripts setting the dialog last chose; that tab shows how
  * far the open has got, and closing it cancels the open. Resolves with why the address could not
  * be read or opened, for the dialog to show, or null once the open has started. When `signal`
@@ -28,7 +28,7 @@ export function showOpenURLDialog(): void {
 export async function submitOpenURL(text: string, signal: AbortSignal): Promise<string | null> {
   const url = parseWebAddress(text)
   if (!url) return null
-  // Forevector: only public addresses, and this computer only as typed here (`import-url/`).
+  // Only public addresses, and this computer only as typed here (`import-url/`).
   if (webAddressProblem(url, { typed: true })) return messageStores.files.get().openURLPrivate
   let remote: OpenableRemoteFile
   try {

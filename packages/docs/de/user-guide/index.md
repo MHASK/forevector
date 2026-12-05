@@ -1,12 +1,12 @@
 ---
 layout: doc
 title: Benutzerhandbuch
-description: So gestaltest du in OpenPencil — dich zurechtfinden, zeichnen, Designsysteme, KI sowie deine Arbeit prüfen und teilen.
+description: So gestaltest du in Onnich — dich zurechtfinden, zeichnen, Designsysteme, KI sowie deine Arbeit prüfen und teilen.
 ---
 
 # Benutzerhandbuch
 
-So gestaltest du in OpenPencil, geordnet nach dem, was du tun möchtest. Neu hier? Fang mit [Erste Schritte](/de/getting-started) an.
+So gestaltest du in Onnich, geordnet nach dem, was du tun möchtest. Neu hier? Fang mit [Erste Schritte](/de/getting-started) an.
 
 ::: tip Tastenkürzel
 Einige Seiten zeigen die Tastenkürzel für deine Tastatur, die du am Ende der Seitenleiste umstellen kannst. Die übrigen verwenden Mac-Tasten: <kbd>⌘</kbd> ist unter Windows und Linux <kbd>Ctrl</kbd>, <kbd>⌥</kbd> ist <kbd>Alt</kbd> und <kbd>⇧</kbd> ist <kbd>Shift</kbd>.
@@ -14,7 +14,7 @@ Einige Seiten zeigen die Tastenkürzel für deine Tastatur, die du am Ende der S
 
 ## Loslegen
 
-- [Erste Schritte](/de/getting-started) — OpenPencil öffnen, dich zurechtfinden und ein erstes Design erstellen
+- [Erste Schritte](/de/getting-started) — Onnich öffnen, dich zurechtfinden und ein erstes Design erstellen
 - [Eine responsive Karte bauen](./responsive-card) — ein erstes Projekt, Schritt für Schritt: eine Karte, die sich jeder Breite anpasst
 - [Umstieg von Figma](./coming-from-figma) — deine Figma-Dateien und -Ebenen mitbringen, und was anders funktioniert
 - [Umstieg von pen.dev](./coming-from-pen-dev) — `.pen`-Dateien öffnen und mit deinem KI-Agenten weiterarbeiten
@@ -50,16 +50,15 @@ Einige Seiten zeigen die Tastenkürzel für deine Tastatur, die du am Ende der S
 - [Designs prüfen](./checking-designs) — schwer lesbaren Text, zu kleine Bedienelemente und Farben finden, die eine Variable verwenden sollten
 - [Exportieren](./exporting) — Bilder, PDF, Folien und Kopieren in andere Apps
 - [Zusammenarbeit](./collaboration) — eine Datei gemeinsam mit anderen bearbeiten
-- [OpenPencil Cloud](/cloud/) — Dateien in OpenPencil Cloud oder auf dem Server deines Teams
+- [Onnich Cloud](/cloud/) — Dateien in Onnich Cloud oder auf dem Server deines Teams
 - [Cloud-Speicher](./cloud-storage) — Dateien und Bibliotheken in deinem eigenen S3-kompatiblen Bucket
 
-## Über OpenPencil
+## Über Onnich
 
-- [Funktionen](/de/overview/features) — was OpenPencil kann
-- [Vergleich](/de/overview/comparison/) — wie es sich mit anderen Design-Werkzeugen vergleicht
-- [Datenschutz](/de/overview/privacy) — was OpenPencil über das Netzwerk sendet und wie du es ausschaltest
+- [Funktionen](/de/overview/features) — was Onnich kann
+- [Datenschutz](/de/overview/privacy) — was Onnich über das Netzwerk sendet und wie du es ausschaltest
 
 ## Referenz
 
 - [Tastenkürzel](/reference/keyboard-shortcuts) — alle Tastenkürzel, für Mac sowie für Windows und Linux
-- [Figma-Funktionsmatrix](/de/reference/figma-compatibility) — welche Figma-Funktionen OpenPencil unterstützt
+- [Figma-Funktionsmatrix](/de/reference/figma-compatibility) — welche Figma-Funktionen Onnich unterstützt

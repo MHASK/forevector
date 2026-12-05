@@ -11,7 +11,7 @@ import { TeamNotFoundError, WorkspaceDomainTakenError } from './errors'
 import { dateString, requireAdministers, requireWorkspace } from './scope'
 
 /**
- * Forevector: the sign-in methods whose verified email addresses join a workspace by their domain.
+ * The sign-in methods whose verified email addresses join a workspace by their domain.
  * Google alone for now; an OIDC or SAML provider joins this list once the server signs in with
  * one, and passes `domainJoin` the same verified address.
  */

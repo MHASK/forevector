@@ -11,7 +11,7 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { FollowTarget } from '@/app/presence/types'
 import { useFollowCard } from '@/components/forevector/presence/follow-card'
@@ -44,7 +44,7 @@ const {
   connected?: boolean
   /** Whether the self menu offers leaving the room, which a stored document's room never does. */
   canLeave?: boolean
-  /** Forevector: `xs` is the measured top bar's face stack (22px faces), in the right panel's top row. */
+  /** `xs` is the measured top bar's face stack (22px faces), in the right panel's top row. */
   size?: 'xs' | 'sm'
   selfMenu?: boolean
 }>()
@@ -143,7 +143,7 @@ function toggleFollow(clientId: number) {
         </PopoverPortal>
       </AppPopoverRoot>
 
-      <!-- Forevector: following from a face or its card closes the card, so Escape then stops
+      <!-- Following from a face or its card closes the card, so Escape then stops
            following. -->
       <HoverCardRoot
         v-else
@@ -189,7 +189,7 @@ function toggleFollow(clientId: number) {
       </HoverCardRoot>
     </template>
 
-    <!-- Everyone, by click or keyboard: hover cards are mouse-only. Forevector: the measured top
+    <!-- Everyone, by click or keyboard: hover cards are mouse-only. The measured top
          bar's faces end without a list button; it shows there only as "+N" for faces left out. -->
     <template #overflow="{ hidden }">
       <AppPopoverRoot v-if="rows.length > 1 && (hidden > 0 || size !== 'xs')">

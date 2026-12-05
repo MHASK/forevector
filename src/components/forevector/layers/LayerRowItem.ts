@@ -9,13 +9,13 @@ import {
   type VNode
 } from 'vue'
 
-import { useLayerTree } from '@open-pencil/vue/primitives/LayerTree'
+import { useLayerTree } from '@onnich/vue/primitives/LayerTree'
 
 import { rowKeyAction } from './row-keys'
 import { injectLayerRows } from './rows-context'
 
 /**
- * Forevector: a layer row as the tree's item, in place of Reka's `TreeItem`. Reka's item and
+ * A layer row as the tree's item, in place of Reka's `TreeItem`. Reka's item and
  * the roving-focus item inside it came with a collection entry, two primitives and a dozen
  * watchers and computeds per row, which a selection that opens a layer's parents paid for every
  * row it then drew. This one sets the row's tree attributes on the row's own element, keeps the

@@ -9,14 +9,14 @@ import {
   specsOf
 } from '#core-tests/helpers/fig/component-sets'
 
-import { FigmaAPI, type FigmaComponentSetNode } from '@open-pencil/core/figma-api'
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { initCodec, type NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { parseVariantName } from '@open-pencil/scene-graph/variant-name'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { FigmaAPI, type FigmaComponentSetNode } from '@onnich/core/figma-api'
+import { exportFigFile } from '@onnich/core/io/formats/fig'
+import { parseFigBuffer } from '@onnich/fig'
+import { initCodec, type NodeChange } from '@onnich/kiwi/fig/codec'
+import { guidToString } from '@onnich/kiwi/fig/guid'
+import { SceneGraph } from '@onnich/scene-graph'
+import { parseVariantName } from '@onnich/scene-graph/variant-name'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { releaseFigArchive } from '#core/kiwi/fig/session/archive/access'
 
@@ -70,7 +70,7 @@ function savedVariants(bytes: Uint8Array) {
 
 // Without the flag Figma (desktop 126) reads the set as a plain frame of loose components, and
 // an instance of one variant has no properties; it lists the values in the saved order.
-test('a set made in OpenPencil is written as a set Figma reads', async () => {
+test('a set made in Onnich is written as a set Figma reads', async () => {
   await initCodec()
   const graph = new SceneGraph()
   const figma = new FigmaAPI(graph)

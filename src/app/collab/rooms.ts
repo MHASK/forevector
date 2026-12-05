@@ -1,6 +1,6 @@
 import { computed, shallowRef, watch } from 'vue'
 
-import type { JoinCollabRoom, PeerRole, RoomImageStore } from '@open-pencil/collab'
+import type { JoinCollabRoom, OverlayRoomOptions, PeerRole, RoomImageStore } from '@onnich/collab'
 
 import { generateRoomId } from '@/app/collab/awareness'
 import { isRoomId } from '@/app/collab/room/id'
@@ -8,6 +8,12 @@ import { openRoomSession, type RoomIdentity, type RoomSession } from '@/app/coll
 import type { EditorStore } from '@/app/editor/active-store'
 import type { RoomRoleAccess } from '@/app/forevector/roles/access'
 import { roomAccessFor, takeRoomKey } from '@/app/forevector/roles/rooms'
+import {
+  followRoomBase,
+  PEER_ROOM_OVERLAY,
+  shareRoomBase,
+  stopRoomBase
+} from '@/app/forevector/rooms/peer'
 import { activeTab, allTabs, closeTab, createTab, getTabForStore, switchTab } from '@/app/tabs'
 
 /**
@@ -44,12 +50,13 @@ function addSession(session: RoomSession) {
 }
 
 function removeSession(session: RoomSession) {
+  stopRoomBase(session) // A joined tab stops getting the room's file.
   session.dispose()
   sessions.value = sessions.value.filter((candidate) => candidate !== session)
 }
 
 /**
- * Puts a tab's document into a new room, or returns the room it is already in. Forevector: a new
+ * Puts a tab's document into a new room, or returns the room it is already in. A new
  * room is named by a key this device holds, so its links carry their own access.
  */
 export function shareDocument(
@@ -60,15 +67,17 @@ export function shareDocument(
   const existing = roomForStore(store)
   if (existing) return existing
   const id = roomId ?? takeRoomKey() ?? generateRoomId()
-  // Forevector: a project's, a link's, or a test server's passes hold the peers to their roles.
+  // A project's, a link's, or a test server's passes hold the peers to their roles.
   const session = openRoomSession({
     roomId: id,
     store,
     origin: 'shared',
-    access: access ?? roomAccessFor(id)
+    access: access ?? roomAccessFor(id),
+    // Protocol 2: the room holds edits over a file the peers send each other.
+    overlay: PEER_ROOM_OVERLAY
   })
   addSession(session)
-  session.shareDocument()
+  void shareRoomBase(store, session)
   return session
 }
 
@@ -82,7 +91,9 @@ export function openDocumentRoom(
   roomId: string,
   transport: JoinCollabRoom,
   identity?: RoomIdentity,
-  images?: RoomImageStore
+  images?: RoomImageStore,
+  // A room on protocol 2, over the stored file the tab opened.
+  overlay?: OverlayRoomOptions
 ): RoomSession {
   const existing = roomForStore(store)
   if (existing?.roomId === roomId) return existing
@@ -98,7 +109,8 @@ export function openDocumentRoom(
     identity,
     images,
     // The document's server keeps its comments, and every tab fetches them from there.
-    commentsOnServer: true
+    commentsOnServer: true,
+    overlay
   })
   addSession(session)
   return session
@@ -109,16 +121,16 @@ export interface JoinRoomOptions {
   tabName: string
   transport?: JoinCollabRoom
   /**
-   * Forevector: joins in a tab behind the one in front, which stays in front, as a merge into a
+   * Joins in a tab behind the one in front, which stays in front, as a merge into a
    * room's document does for a person not in it.
    */
   background?: boolean
   /**
-   * Forevector: the most the new tab does in the room, as a prototype link's viewer only views;
+   * The most the new tab does in the room, as a prototype link's viewer only views;
    * where peers check passes, the others hold it to that too.
    */
   role?: PeerRole
-  /** Forevector: the room's access, in place of the one it has on this device. */
+  /** The room's access, in place of the one it has on this device. */
   access?: RoomRoleAccess
 }
 
@@ -145,9 +157,12 @@ export function joinRoom(
     origin: 'joined',
     joinRoom: transport,
     access: access ?? (transport ? undefined : roomAccessFor(roomId, role)),
-    role
+    role,
+    // Protocol 2, over the file a peer sends this tab (`forevector/rooms/peer.ts`).
+    overlay: PEER_ROOM_OVERLAY
   })
   addSession(session)
+  followRoomBase(tab.store, session)
   return session
 }
 

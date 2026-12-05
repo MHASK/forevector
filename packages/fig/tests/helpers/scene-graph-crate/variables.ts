@@ -2,14 +2,14 @@ import type { materializeVariableResources } from '#fig/document/variables'
 import { isEqual, mapValues, sortBy } from 'es-toolkit'
 import * as v from 'valibot'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import { SceneGraph, type VariableValue } from '@open-pencil/scene-graph'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { guidToString } from '@onnich/kiwi/fig/guid'
+import { SceneGraph, type VariableValue } from '@onnich/scene-graph'
 import {
   resolveVariable,
   resolveVariableInModes,
   VariableResolutionError
-} from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/variables'
 
 import { difference, readWithCrate } from './crate'
 

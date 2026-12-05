@@ -1,5 +1,5 @@
 /**
- * Forevector: layers, components, styles and pages as pieces.
+ * Layers, components, styles and pages as pieces.
  *
  * Each changed field of a layer is sorted into one of:
  * - noise (collapsed state, a top-level layer's canvas position): dropped;

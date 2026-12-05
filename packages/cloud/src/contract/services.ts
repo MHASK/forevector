@@ -9,7 +9,7 @@ import * as v from 'valibot'
  */
 export const CLOUD_SERVICES_CONTRACT_VERSION = '1' as const
 /** The `aud` of every token Cloud signs for its services. */
-export const CLOUD_SERVICES_TOKEN_AUDIENCE = 'openpencil-services' as const
+export const CLOUD_SERVICES_TOKEN_AUDIENCE = 'onnich-services' as const
 /** Where Cloud publishes the public keys a service verifies its tokens with. */
 export const CLOUD_SERVICES_JWKS_PATH = '/.well-known/jwks.json' as const
 

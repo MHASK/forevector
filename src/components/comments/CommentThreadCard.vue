@@ -2,9 +2,9 @@
 import { tv } from 'tailwind-variants'
 import { computed, ref, useTemplateRef } from 'vue'
 
-import type { CommentThread } from '@open-pencil/scene-graph'
-import { liveReplies } from '@open-pencil/scene-graph/comments'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { CommentThread } from '@onnich/scene-graph'
+import { liveReplies } from '@onnich/scene-graph/comments'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { CommentImageDraft } from '@/app/forevector/comments/images'
 import CommentCardHeader from '@/components/forevector/comments/CommentCardHeader.vue'
@@ -14,7 +14,7 @@ import CommentComposer from './CommentComposer.vue'
 import CommentMessage from './CommentMessage.vue'
 
 /** An open thread: the comment, its replies, and a reply box, as in Figma's comment card. */
-// Forevector: the measured reference's card (plans/figma-comments-spec.md §1.6): a 32px header
+// The measured reference's card (plans/figma-comments-spec.md §1.6): a 32px header
 // with no title, Mark as resolved, the thread's actions and Close at its end; the messages; then
 // the reply composer. Fix with agent moved into the actions menu (CommentActionsMenu); each
 // message's own menu edits or deletes it (CommentMessage).

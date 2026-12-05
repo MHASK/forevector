@@ -1,8 +1,8 @@
 import { useEventListener } from '@vueuse/core'
 import { onScopeDispose, ref, watch, type Ref } from 'vue'
 
-import { resolveEditorProfile, type Editor } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import { resolveEditorProfile, type Editor } from '@onnich/core'
+import type { SceneNode } from '@onnich/scene-graph'
 
 import { createAutoLayoutValueEdit } from '#vue/canvas/auto-layout/value-edit'
 import { createGuideInput } from '#vue/canvas/guides/input'
@@ -39,7 +39,7 @@ import { useSpaceHeld } from '#vue/shared/input/space-key'
 import type { DragState } from '#vue/shared/input/types'
 
 /**
- * Wires pointer and mouse interaction to an OpenPencil canvas.
+ * Wires pointer and mouse interaction to an Onnich canvas.
  *
  * This composable coordinates selection, dragging, resizing, rotation,
  * panning, drawing tools, scoped hit testing, and text-edit interaction.
@@ -57,7 +57,7 @@ export function useCanvasInput(
   /** How far wheel and pinch zoom move per event; 1 is the default rate. */
   zoomSpeed: () => number = () => 1,
   /**
-   * Forevector: whether hovering measures without ⌥, as Dev Mode's redlines do: from the
+   * Whether hovering measures without ⌥, as Dev Mode's redlines do: from the
    * selection to the hovered layer, or to its parent's edges.
    */
   measureOnHover: () => boolean = () => false
@@ -110,7 +110,7 @@ export function useCanvasInput(
   }
 
   function measurementMode() {
-    // Forevector: Dev Mode measures on hover alone.
+    // Dev Mode measures on hover alone.
     const measuring = (altHeld || measureOnHover()) && canMeasure()
     return measuring ? (metaHeld || controlHeld ? 'deep' : 'shallow') : 'off'
   }
@@ -258,7 +258,7 @@ export function useCanvasInput(
   function onMouseDown(e: MouseEvent) {
     onActivate?.()
     if (!isEnabled()) return
-    // Forevector: the canvas shows the press before the panels draw for it.
+    // The canvas shows the press before the panels draw for it.
     drawPanelsAfterNextFrame()
     // A canvas that only pans, as a preview's does, leaves its controls to the islands above it.
     const panOnly = profile().pointer === 'pan'
@@ -274,7 +274,7 @@ export function useCanvasInput(
     if (openValueEdit) valueEdit.commit(openValueEdit.value)
     if (!editor.state.editingTextId) canvasRef.value?.focus()
     editor.setHoveredNode(null)
-    // Forevector: a right press opens the canvas menu, whose own selection rule keeps a selection
+    // A right press opens the canvas menu, whose own selection rule keeps a selection
     // pressed inside it (context-selection.ts); the tool's press would narrow it to one layer.
     if (e.button === 2) return
     const { sx, sy, cx, cy } = getCoords(e)
@@ -316,7 +316,7 @@ export function useCanvasInput(
       updateNodeEditHover(editor, cx, cy)
       editor.setShapeHandleHover(shapeHandleHoverAt(sx, sy, e.altKey))
       hoverCanvasTool({ event: e, ...coords }, toolContext)
-      // Forevector: hover measuring follows the selection and mode, set as the pointer moves.
+      // Hover measuring follows the selection and mode, set as the pointer moves.
       if (measureOnHover() || editor.state.measurementMode !== 'off') {
         const mode = measurementMode()
         if (mode !== editor.state.measurementMode) editor.setMeasurementMode(mode)
@@ -324,7 +324,7 @@ export function useCanvasInput(
     }
 
     if (!drag.value) return
-    // Forevector: a drag that moves, resizes, or rotates layers follows the pointer once a frame,
+    // A drag that moves, resizes, or rotates layers follows the pointer once a frame,
     // to where it is when the frame starts: the pointer reports more often than frames draw, and
     // each report moved every layer in the selection and all inside them.
     if (TRANSFORMING_DRAGS.has(drag.value.type)) {
@@ -336,7 +336,7 @@ export function useCanvasInput(
     moveCanvasDrag(drag.value, e, () => getCoords(e), dragMoveContext)
   }
 
-  /** Forevector: the latest pointer report of a transforming drag, until the frame applies it. */
+  /** The latest pointer report of a transforming drag, until the frame applies it. */
   let pendingDragMove: MouseEvent | null = null
 
   function applyPendingDragMove() {
@@ -346,7 +346,7 @@ export function useCanvasInput(
   }
 
   function onMouseUp() {
-    // Forevector: the gesture ends where the pointer last was.
+    // The gesture ends where the pointer last was.
     if (pendingDragMove) {
       cancelBeforeNextFrame(editor, applyPendingDragMove)
       applyPendingDragMove()

@@ -22,7 +22,7 @@ import {
 import { recordDocumentEvent } from '#cloud/server/teams/audit'
 import type { Kysely } from 'kysely'
 
-import { randomHex } from '@open-pencil/std/random'
+import { randomHex } from '@onnich/std/random'
 
 import { requireSharingAccess } from '../access'
 import {
@@ -89,8 +89,8 @@ export function createInvitationService(
     return {
       kind: 'document',
       documentName: invitation.documentName,
-      // Forevector: the product's name.
-      inviterName: inviter?.name ?? 'A Tomadora user',
+      // The product's name.
+      inviterName: inviter?.name ?? 'A Onnich user',
       permission: invitation.permission,
       expiresAt: dateString(invitation.expiresAt) ?? '',
       recipientHint: recipientHint(invitation.emailNormalized)
@@ -311,7 +311,7 @@ export function createInvitationService(
           .where('id', '=', invitationId)
           .where('acceptedAt', 'is', null)
           .execute()
-        // Forevector: the workspace's audit log.
+        // The workspace's audit log.
         await recordDocumentEvent(transaction, {
           documentId: invitation.documentId,
           actorId: actor.userId,

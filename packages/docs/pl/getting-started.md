@@ -1,25 +1,25 @@
 ---
 pageClass: guide
 title: Rozpoczęcie pracy
-description: Otwórz OpenPencil w przeglądarce lub na komputerze, poznaj edytor i zrób pierwszy projekt.
+description: Otwórz Onnich w przeglądarce lub na komputerze, poznaj edytor i zrób pierwszy projekt.
 ---
 
 # Rozpoczęcie pracy
 
-OpenPencil to edytor do projektowania ekranów, od jednego przycisku po całą aplikację. Otwiera i zapisuje pliki Figma, a działa w przeglądarce lub jako aplikacja desktopowa.
+Onnich to edytor do projektowania ekranów, od jednego przycisku po całą aplikację. Otwiera i zapisuje pliki Figma, a działa w przeglądarce lub jako aplikacja desktopowa.
 
-## Otwieranie OpenPencil
+## Otwieranie Onnich
 
-- **W przeglądarce:** wejdź na [cloud.openpencil.dev](https://cloud.openpencil.dev). Nie musisz niczego instalować.
-- **Na komputerze:** pobierz aplikację na macOS, Windows lub Linuksa ze [strony pobierania](/pl/download). Na Macu możesz ją też zainstalować przez Homebrew: `brew install --cask openpencil`.
+- **W przeglądarce:** wejdź na [onnich.com](https://onnich.com). Nie musisz niczego instalować.
+- **Na komputerze:** pobierz aplikację na macOS, Windows lub Linuksa ze [strony pobierania](/pl/download).
 
-::: tip Przeniesiono z app.openpencil.dev
-Aplikacja webowa przeniosła się na cloud.openpencil.dev. Pliki zapisane w przeglądarce pod adresem [app.openpencil.dev](https://app.openpencil.dev) zostaną tam, dopóki ten adres nie zacznie przekierowywać: otwórz go, aby zapisać je w Cloud lub pobrać.
+::: tip Przeniesiono z onnich.com
+Aplikacja webowa przeniosła się na onnich.com. Pliki zapisane w przeglądarce pod adresem [onnich.com](https://onnich.com) zostaną tam, dopóki ten adres nie zacznie przekierowywać: otwórz go, aby zapisać je w Cloud lub pobrać.
 :::
 
 ## Wymagania systemowe
 
-W przeglądarce OpenPencil wymaga Chrome lub Edge 111, Firefoksa 128 albo Safari 16.4 lub nowszych. Przeglądarki oparte na Chrome, takie jak Brave i Opera, działają od tych samych wersji.
+W przeglądarce Onnich wymaga Chrome lub Edge 111, Firefoksa 128 albo Safari 16.4 lub nowszych. Przeglądarki oparte na Chrome, takie jak Brave i Opera, działają od tych samych wersji.
 
 Aplikacja desktopowa wymaga:
 
@@ -27,7 +27,7 @@ Aplikacja desktopowa wymaga:
 - **Windows** 10 lub nowszego, ze środowiskiem Microsoft Edge WebView2, które Windows aktualizuje samodzielnie.
 - **Linuksa** z WebKitGTK 2.40 lub nowszym (`webkit2gtk-4.1`).
 
-Jeśli przeglądarka lub system są za stare, OpenPencil podpowie, co zaktualizować. Jeśli ten komunikat pojawi się w systemie spełniającym te wymagania, kliknij w nim **Zgłoś problem**.
+Jeśli przeglądarka lub system są za stare, Onnich podpowie, co zaktualizować. Jeśli ten komunikat pojawi się w systemie spełniającym te wymagania, kliknij w nim **Zgłoś problem**.
 
 ## Poznawanie edytora
 
@@ -67,4 +67,4 @@ Na małym ekranie panele przenoszą się do szuflady na dole. Jej przyciski otwi
 - [Warstwy i strony](./user-guide/layers-and-pages): porządkowanie zawartości pliku.
 - [Auto-layout](./user-guide/auto-layout): ramki, które dopasowują rozmiar do zawartości.
 
-Chcesz samodzielnie zbudować OpenPencil? Zobacz [Contributing](/development/contributing#build-from-source).
+Chcesz samodzielnie zbudować Onnich? Zobacz [Contributing](/development/contributing#build-from-source).

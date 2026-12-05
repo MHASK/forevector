@@ -1,7 +1,7 @@
 import { isEqual } from 'es-toolkit'
 import { computed, ref, watch } from 'vue'
 
-import { providerKind } from '@open-pencil/core/constants'
+import { providerKind } from '@onnich/core/constants'
 
 import {
   designCustomAPIType,
@@ -15,7 +15,7 @@ import {
   modelConnectionCredentialRef,
   modelCredentialRevision
 } from '@/app/ai/models'
-import { OPENPENCIL_AI_PROVIDER } from '@/app/ai/providers/openpencil/provider'
+import { ONNICH_AI_PROVIDER } from '@/app/ai/providers/onnich/provider'
 import { refreshWebSearchProvider } from '@/app/ai/search'
 import { enabledSkills } from '@/app/ai/skills/library'
 import { cloudAIAvailable } from '@/app/cloud/integration'
@@ -52,7 +52,7 @@ export const isConfigured = computed(() => {
   // Pi can use the CLI's own sign-in, so a key is optional.
   if (isHarnessProvider.value) return canRunHostProcesses()
   // Cloud's AI service needs no key: the Home server's sign-in and a workspace stand in for one.
-  if (providerID.value === OPENPENCIL_AI_PROVIDER) {
+  if (providerID.value === ONNICH_AI_PROVIDER) {
     return cloudAIAvailable.value && Boolean(designModelConnection.value?.cloudWorkspaceId)
   }
   if (apiKeyStatus.value !== 'configured') return false
@@ -148,7 +148,7 @@ export function registerAIChatEffects(markTransportDirty: () => void) {
     markTransportDirty()
   })
   // `search_web` follows the saved Exa key and the Design model's Cloud workspace, for the chat
-  // and for agents reaching OpenPencil's tools.
+  // and for agents reaching Onnich's tools.
   watch(
     () =>
       [

@@ -7,12 +7,12 @@ import {
   resolveRenderPlacement,
   stageJSXPreview,
   type RenderPlacementInput
-} from '@open-pencil/core/design-jsx'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { ALL_TOOLS } from '@open-pencil/core/tools'
-import { createStreamingJSXParser } from '@open-pencil/design-jsx'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+} from '@onnich/core/design-jsx'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { ALL_TOOLS } from '@onnich/core/tools'
+import { createStreamingJSXParser } from '@onnich/design-jsx'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import { expectDefined, getNodeOrThrow } from '@onnich/test-support/assert'
 function setupToolTest() {
   const graph = new SceneGraph()
   return { graph, figma: new FigmaAPI(graph) }

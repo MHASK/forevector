@@ -1,4 +1,4 @@
-import { svgDataURL } from '@open-pencil/scene-graph/images'
+import { svgDataURL } from '@onnich/scene-graph/images'
 
 import type { CloudDocumentRow } from './types'
 

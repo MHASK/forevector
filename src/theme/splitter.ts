@@ -1,5 +1,5 @@
 /**
- * Forevector: the edge between panels drawn as Aura's `PaneResizer` (aura-shell
+ * The edge between panels drawn as Aura's `PaneResizer` (aura-shell
  * `components/ui/resizable.tsx`:165-190): a 4px band straddling the panels' shared 1px line,
  * clear until the pointer is on it, then `--ui-border` (`hover:bg-line`), and the accent while it
  * has keyboard focus (`focus-visible:bg-accent`). The line itself stays the panels' border.

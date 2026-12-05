@@ -1,6 +1,6 @@
 import { sum } from 'es-toolkit'
 
-import type { LayerRow } from '@open-pencil/vue/primitives/LayerTree'
+import type { LayerRow } from '@onnich/vue/primitives/LayerTree'
 
 export interface LayerRowMetrics {
   /** The names' font and the variable mode badges' font, as canvas `font` strings. */
@@ -25,7 +25,7 @@ export interface LayerRowDecorations {
   /** Whether the row shows an issue mark; `expanded` is whether its children are listed. */
   showsIssue: (row: LayerRow, expanded: boolean) => boolean
   buttonsAlwaysShown: (row: LayerRow) => boolean
-  /** Forevector: the name the row shows, when it isn't the layer's own (a text layer's "Text"). */
+  /** The name the row shows, when it isn't the layer's own (a text layer's "Text"). */
   shownName?: (row: LayerRow) => string
 }
 

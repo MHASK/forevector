@@ -1,10 +1,10 @@
 import 'fake-indexeddb/auto'
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { ALL_TOOLS } from '@open-pencil/core/tools'
-import { readComments, reviewState, writeComments } from '@open-pencil/scene-graph/comments'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { ALL_TOOLS } from '@onnich/core/tools'
+import { readComments, reviewState, writeComments } from '@onnich/scene-graph/comments'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import type { RemotePeer } from '@/app/collab/types'
 import { createEditorStore } from '@/app/editor/session/create'
@@ -48,8 +48,9 @@ function run(
 ) {
   const def = ALL_TOOLS.find((tool) => tool.name === name)
   if (!def) throw new Error(`No ${name}`)
-  const call = openAgentCall(store, handle, name, args)
-  return { call, result: def.execute(new FigmaAPI(store.graph), call.args) as Answer }
+  const figma = new FigmaAPI(store.graph)
+  const call = openAgentCall(store, handle, name, args, () => figma)
+  return { call, result: def.execute(figma, call.args) as Answer }
 }
 
 describe('review tools for agents', () => {

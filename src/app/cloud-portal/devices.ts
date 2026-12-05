@@ -3,8 +3,8 @@ import {
   isKnownSocialProvider,
   type CloudSignInMethod,
   type CloudSocialProvider
-} from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 /** Words for where a session or sign-in came from, and for how it signed in. */
 export function usePortalDeviceLabels() {

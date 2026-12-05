@@ -7,7 +7,7 @@
 const COLUMNS =
   'grid-cols-[minmax(8rem,1.4fr)_repeat(var(--token-modes),minmax(6rem,1fr))] @2xl/tokens-list:grid-cols-[minmax(8rem,1.1fr)_minmax(8rem,1fr)_repeat(var(--token-modes),minmax(7rem,1fr))]'
 
-// Forevector: the token list as the measured theme tab's list: 28px rows of 12px gray-1 names
+// The token list as the measured theme tab's list: 28px rows of 12px gray-1 names
 // with a 14px swatch, values in gray-3 with tabular figures, group captions at 12px weight 500, the
 // ghost wash under the pointer and the selected row grey (no accent ring) for the chosen rows. Its
 // drop line between rows is the focus blue.

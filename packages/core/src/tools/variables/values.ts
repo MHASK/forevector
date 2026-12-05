@@ -1,13 +1,13 @@
 import * as v from 'valibot'
 
-import { VARIABLE_TYPES, type ColorProfile, type VariableType } from '@open-pencil/scene-graph'
-import { parseColor } from '@open-pencil/scene-graph/color'
-import { parseCSSEasing, parseCSSTime } from '@open-pencil/scene-graph/css'
+import { VARIABLE_TYPES, type ColorProfile, type VariableType } from '@onnich/scene-graph'
+import { parseColor } from '@onnich/scene-graph/color'
+import { parseCSSEasing, parseCSSTime } from '@onnich/scene-graph/css'
 
 import type { FigmaVariableValue } from '#core/figma-api'
 import { graphOf } from '#core/figma-api/graph'
 import { figmaEasing, isFigmaEasingType } from '#core/figma-api/variables/easing'
-import { defineTool } from '#core/tools/schema'
+import { defineTool, noTargets } from '#core/tools/schema'
 
 const VALUE_FORMATS =
   'hex for COLOR, a number for FLOAT, true or false for BOOLEAN, 250ms or 0.25s for TIMING, and for EASING a preset (EASE_IN, EASE_OUT, EASE_IN_AND_OUT, LINEAR, EASE_IN_BACK, EASE_OUT_BACK, EASE_IN_AND_OUT_BACK, GENTLE, QUICK, BOUNCY, SLOW, HOLD) or a CSS cubic-bezier()'
@@ -50,6 +50,7 @@ export const createVariable = defineTool({
     collection_id: v.pipe(v.string(), v.description('Collection ID')),
     value: v.optional(v.pipe(v.string(), v.description(`Initial value: ${VALUE_FORMATS}`)))
   }),
+  targets: noTargets,
   execute: (figma, args) => {
     // The value is checked first, so a value the variable cannot hold creates nothing.
     const parsed =

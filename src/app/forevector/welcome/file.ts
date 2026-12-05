@@ -1,8 +1,8 @@
 import { useLocalStorage } from '@vueuse/core'
 
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { errorMessage } from '@open-pencil/std/errors'
-import { messageStores } from '@open-pencil/vue/i18n'
+import { exportFigFile } from '@onnich/core/io/formats/fig'
+import { errorMessage } from '@onnich/std/errors'
+import { messageStores } from '@onnich/vue/i18n'
 
 import { rememberFileHandle } from '@/app/forevector/file-recents'
 import { toast } from '@/app/shell/ui'
@@ -12,7 +12,7 @@ import { buildWelcomeGraph } from './build'
 import { welcomeCopy } from './copy'
 
 /**
- * Forevector: the welcome file, a starter design made once on each device after the first run.
+ * The welcome file, a starter design made once on each device after the first run.
  * It is a draft the person owns: the web view keeps it in its private file system and opens it
  * from there, so it saves back in place and shows in Home's Drafts like any file opened from a
  * handle. The desktop app does the same, since it may write no folder of its own choosing (only

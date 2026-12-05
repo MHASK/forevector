@@ -1,9 +1,9 @@
-import { resolveEditorProfile, type Editor } from '@open-pencil/core'
-import type { HandlePosition } from '@open-pencil/core/geometry'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { getAxisAlignedWorldBounds, getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+import { resolveEditorProfile, type Editor } from '@onnich/core'
+import type { HandlePosition } from '@onnich/core/geometry'
+import type { SceneNode } from '@onnich/scene-graph'
+import { getAxisAlignedWorldBounds, getWorldMatrix } from '@onnich/scene-graph/coordinate'
+import Matrix, { type Mat3 } from '@onnich/scene-graph/matrix'
+import type { Rect, Vector } from '@onnich/scene-graph/primitives'
 
 import {
   aspectDriver,

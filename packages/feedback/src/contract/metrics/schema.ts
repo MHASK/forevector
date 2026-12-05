@@ -208,7 +208,7 @@ export const metricsSnapshotSchema = v.object({
     })
   }),
   /**
-   * OpenPencil Cloud's counts per finished day, and its totals at the end of the range's last
+   * Onnich Cloud's counts per finished day, and its totals at the end of the range's last
    * snapshot; `null` before the first snapshot recorded any.
    */
   cloud: v.nullable(

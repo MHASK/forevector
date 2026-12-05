@@ -1,7 +1,7 @@
 import {
-  // eslint-disable-next-line @open-pencil/structure/no-mixed-case-acronym-identifiers -- Upstream export spelling.
+  // eslint-disable-next-line @onnich/structure/no-mixed-case-acronym-identifiers -- Upstream export spelling.
   toJsonSchema as toJSONSchema,
-  // eslint-disable-next-line @open-pencil/structure/no-mixed-case-acronym-identifiers -- Upstream export spelling.
+  // eslint-disable-next-line @onnich/structure/no-mixed-case-acronym-identifiers -- Upstream export spelling.
   type toStandardJsonSchema as toStandardJSONSchema
 } from '@valibot/to-json-schema'
 /**
@@ -13,15 +13,16 @@ import {
 import { omit } from 'es-toolkit/object'
 import * as v from 'valibot'
 
-import type { DocumentKind, SceneNode } from '@open-pencil/scene-graph'
+import type { DocumentKind, SceneNode } from '@onnich/scene-graph'
 import {
   MAX_FONT_SIZE,
   MAX_LAYOUT_ANGLE,
   MAX_LAYOUT_FACTOR,
   MAX_LAYOUT_LENGTH,
   MAX_LAYOUT_SPACING
-} from '@open-pencil/scene-graph/layout'
-import { errorMessage } from '@open-pencil/std/errors'
+} from '@onnich/scene-graph/layout'
+import { errorMessage } from '@onnich/std/errors'
+import { isRecord } from '@onnich/std/records'
 
 import type { FigmaAPI, FigmaNodeProxy } from '#core/figma-api'
 import type { FigmaFontNameInput } from '#core/figma-api/fonts/names'
@@ -74,6 +75,11 @@ export interface ToolDef extends ToolMetadata {
    */
   loadFonts: (figma: FigmaAPI, args: Record<string, unknown>) => Promise<void>
   execute: (figma: FigmaAPI, args: Record<string, unknown>) => unknown
+  /**
+   * The layers a call changes; every tool that changes the document has it
+   * (`tests/tools/targets.test.ts`), declared or read from its layer arguments (`toolTargets`).
+   */
+  readonly targets?: ToolTargets
 }
 
 type ToolDefinitionMetadata = Omit<
@@ -100,12 +106,21 @@ export function defineTool<P extends v.ObjectEntries, R>(
       figma: FigmaAPI,
       args: v.InferOutput<v.StrictObjectSchema<P, undefined>>
     ) => FigmaFontNameInput[]
+    /**
+     * The layers a call changes, for a tool whose input names them otherwise than the layer
+     * arguments `toolTargets` reads, or that finds them itself, as a patch does.
+     */
+    targets?: (
+      figma: FigmaAPI,
+      args: v.InferOutput<v.StrictObjectSchema<P, undefined>>
+    ) => readonly string[]
     execute: (figma: FigmaAPI, args: v.InferOutput<v.StrictObjectSchema<P, undefined>>) => R
   }
 ): ToolDef {
   const { fonts } = def
   return {
     ...def,
+    targets: toolTargets(def),
     exposure: def.exposure ?? {},
     inputExposure: def.inputExposure ?? {},
     capabilities: def.capabilities ?? [
@@ -146,6 +161,75 @@ export function parseToolArgs<S extends v.GenericSchema>(
 
 export function toolChangesDocument(def: Pick<ToolDef, 'execution'>): boolean {
   return def.execution.mutation === 'properties' || def.execution.mutation === 'document'
+}
+
+/**
+ * The layers a call changes, by ID, for whoever keeps edits apart, such as the frames agents hold
+ * in a room. A call that only adds to the page, or changes the document's variables or comments,
+ * names none.
+ */
+export type ToolTargets = (figma: FigmaAPI, args: Record<string, unknown>) => readonly string[]
+
+/**
+ * The targets of a tool that changes no layer it is given: one that adds to the page, as a new
+ * page, instance, or connector does, or changes the document's variables, styles, or comments.
+ */
+export const noTargets: ToolTargets = () => []
+
+/** Arguments that name the layers a call changes, by one ID or a list each. */
+const TARGET_ARGS: readonly string[] = [
+  'id',
+  'ids',
+  'node_id',
+  'node_ids',
+  'parent_id',
+  'replace_id',
+  'target_id'
+]
+/** Arguments that list entries, each naming its layer by one of `TARGET_ARGS`, as a batch does. */
+const TARGET_LISTS: readonly string[] = ['operations', 'updates', 'nodes', 'items']
+
+function addTargets(record: Record<string, unknown>, ids: Set<string>): void {
+  for (const field of TARGET_ARGS) {
+    const value = record[field]
+    if (typeof value === 'string') ids.add(value)
+    else if (Array.isArray(value)) for (const id of value) if (typeof id === 'string') ids.add(id)
+  }
+}
+
+/**
+ * What a tool that changes the document targets: what it declares, given its arguments once they
+ * parse (wrong ones are for `execute` to report), else what the layer arguments its input takes
+ * name (`TARGET_ARGS`, `TARGET_LISTS`). A tool that declares none and takes none has none, which
+ * `tests/tools/targets.test.ts` refuses, so no new tool edits unseen by what keeps edits apart.
+ */
+function toolTargets<P extends v.ObjectEntries>(def: {
+  execution: ToolExecution
+  input: v.StrictObjectSchema<P, undefined>
+  targets?: (
+    figma: FigmaAPI,
+    args: v.InferOutput<v.StrictObjectSchema<P, undefined>>
+  ) => readonly string[]
+}): ToolTargets | undefined {
+  if (!toolChangesDocument(def)) return undefined
+  const declared = def.targets
+  if (declared) {
+    return (figma, args) => {
+      const parsed = v.safeParse(def.input, args)
+      return parsed.success ? declared(figma, parsed.output) : []
+    }
+  }
+  const keys = Object.keys(def.input.entries)
+  if (!keys.some((key) => TARGET_ARGS.includes(key) || TARGET_LISTS.includes(key))) return undefined
+  return (_figma, args) => {
+    const ids = new Set<string>()
+    addTargets(args, ids)
+    for (const field of TARGET_LISTS) {
+      const list = args[field]
+      if (Array.isArray(list)) for (const entry of list) if (isRecord(entry)) addTargets(entry, ids)
+    }
+    return [...ids]
+  }
 }
 
 export function isToolExposed(def: Pick<ToolDef, 'exposure'>, target: ToolInterface): boolean {

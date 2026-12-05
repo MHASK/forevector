@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type CommentImage, type CommentThread } from '@open-pencil/scene-graph'
+import { SceneGraph, type CommentImage, type CommentThread } from '@onnich/scene-graph'
 import {
   commentImageHashes,
   commentImageHashesOf,
@@ -13,8 +13,8 @@ import {
   readComments,
   replyToCommentThread,
   writeComments
-} from '@open-pencil/scene-graph/comments'
-import { layerImageHashes } from '@open-pencil/scene-graph/transfer'
+} from '@onnich/scene-graph/comments'
+import { layerImageHashes } from '@onnich/scene-graph/transfer'
 
 const NOW = '2026-12-04T10:00:00.000Z'
 const shot: CommentImage = { hash: 'a'.repeat(40), width: 800, height: 600, name: 'shot.png' }

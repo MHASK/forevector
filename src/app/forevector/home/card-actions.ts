@@ -1,5 +1,5 @@
 /**
- * Forevector: what a file card's Rename and Duplicate do to a stored file without opening it, as
+ * What a file card's Rename and Duplicate do to a stored file without opening it, as
  * the reference's dashboard does (paper-capture/panel-spec.md § 20). A file open in a tab is
  * renamed there, so the tab's next save keeps the new name rather than writing the old one back;
  * any other is written again under the new name through its provider, at the revision it was read
@@ -7,7 +7,7 @@
  * version on the server, sharing its stored file, cover and images; a file of another provider is
  * read and written again under a new id.
  */
-import { cloudDocumentURL } from '@open-pencil/cloud/contract'
+import { cloudDocumentURL } from '@onnich/cloud/contract'
 
 import {
   CLOUD_STORAGE_PROVIDER_ID,

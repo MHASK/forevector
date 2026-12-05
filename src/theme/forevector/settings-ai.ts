@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: Settings > AI as Aura's Settings > Agents (aura-shell `settings/AgentsTab.tsx`,
+ * Settings > AI as Aura's Settings > Agents (aura-shell `settings/AgentsTab.tsx`,
  * `ui/settings-agent-providers.tsx`), its values from `visual-refinements.css:571-648` and
  * `settings-agent-providers.css`:
  *

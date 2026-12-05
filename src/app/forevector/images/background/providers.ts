@@ -1,20 +1,15 @@
 /**
- * Forevector: Remove background through the person's own fal or Recraft key, shaped as the
+ * Remove background through the person's own fal or Recraft key, shaped as the
  * vectorization services are (`src/app/editor/vectorize/providers.ts`): one deadline over each
  * request and its body, bounded bodies, the desktop's native fetch, and results downloaded only
  * from the service's own HTTPS hosts. Both are asked for PNG, which Figma reads and WebP is not.
  */
 import * as v from 'valibot'
 
-import { IS_TAURI } from '@open-pencil/core/constants'
-import { readBoundedBody } from '@open-pencil/core/io/remote'
-import {
-  imageDataURL,
-  imageHeader,
-  imageMimeType,
-  parseDataURL
-} from '@open-pencil/scene-graph/images'
-import { MINUTE_MS, SECOND_MS } from '@open-pencil/std/timing'
+import { IS_TAURI } from '@onnich/core/constants'
+import { readBoundedBody } from '@onnich/core/io/remote'
+import { imageDataURL, imageHeader, imageMimeType, parseDataURL } from '@onnich/scene-graph/images'
+import { MINUTE_MS, SECOND_MS } from '@onnich/std/timing'
 
 import { tauriFetch } from '@/app/tauri/http'
 

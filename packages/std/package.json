@@ -1,14 +1,13 @@
 {
-  "name": "@open-pencil/std",
+  "name": "@onnich/std",
   "version": "0.18.0-beta.1",
-  "description": "OpenPencil's own standard library beside es-toolkit: deadlines and backoff, secure randomness, error and record guards, deferreds and a mutex, array helpers safe for large inputs, and JSON types. No dependencies, for browsers, Node, Bun, and Workers alike.",
+  "description": "Onnich's own standard library beside es-toolkit: deadlines and backoff, secure randomness, error and record guards, deferreds and a mutex, array helpers safe for large inputs, and JSON types. No dependencies, for browsers, Node, Bun, and Workers alike.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/MHASK/forevector.git",
     "directory": "packages/std"
   },
-  "funding": "https://ko-fi.com/dannote",
   "files": [
     "dist",
     "src",
@@ -79,7 +78,7 @@
     "typecheck": "bunx tsc --noEmit -p tsconfig.json"
   },
   "devDependencies": {
-    "@open-pencil/package-artifacts-tools": "workspace:*",
+    "@onnich/package-artifacts-tools": "workspace:*",
     "@types/bun": "^1.3.14",
     "tsdown": "^0.22.14",
     "typescript": "npm:@typescript/typescript6@^6.0.2"

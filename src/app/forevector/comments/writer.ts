@@ -1,11 +1,11 @@
 /**
- * Forevector: who writes a new comment or reply here, for the composer's face beside the field:
+ * Who writes a new comment or reply here, for the composer's face beside the field:
  * who the active tab is in its room, as a Cloud member under their account, or this device's own
  * identity outside one, the same person `useComments` signs comments with.
  */
 import { computed } from 'vue'
 
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import { useCollabIdentity } from '@/app/collab/identity'
 import { roomForStore } from '@/app/collab/rooms'

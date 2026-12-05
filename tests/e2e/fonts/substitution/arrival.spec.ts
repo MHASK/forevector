@@ -20,8 +20,8 @@ test('text measured in a substitute takes its own face’s size once that face a
   await canvas.clearCanvas()
 
   const ids = await page.evaluate(async (family) => {
-    const store = window.openPencil?.getStore?.()
-    if (!store?.renderer) throw new Error('OpenPencil renderer not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store?.renderer) throw new Error('Onnich renderer not initialized')
     const resolverURL = performance
       .getEntriesByType('resource')
       .map((entry) => entry.name)
@@ -55,7 +55,7 @@ test('text measured in a substitute takes its own face’s size once that face a
 
   const sizes = () =>
     page.evaluate(({ frame, text }): Sizes | null => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.onnich?.getStore?.()
       const textNode = store?.graph.getNode(text)
       const frameNode = store?.graph.getNode(frame)
       if (!textNode || !frameNode) return null

@@ -1,7 +1,7 @@
 import { uniq } from 'es-toolkit/array'
 
-import type { ComponentPropertyDefinition, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { parseVariantName } from '@open-pencil/scene-graph/variant-name'
+import type { ComponentPropertyDefinition, SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { parseVariantName } from '@onnich/scene-graph/variant-name'
 
 import {
   canUseFigPopulationWorker,

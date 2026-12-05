@@ -1,5 +1,5 @@
 /**
- * Forevector: git folders as a storage provider beside the bucket and Cloud workspaces, so a file
+ * Git folders as a storage provider beside the bucket and Cloud workspaces, so a file
  * in one is bound, listed in recent files and reopened like any stored document. The folder on
  * disk is the document: opening and saving go through the folder itself (`open.ts`, `save.ts`)
  * and never through this device's copy of stored files, so this adapter's byte calls are only

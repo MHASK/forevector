@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import HairlineDrawing from '../HairlineDrawing.vue'
 
-/** Forevector: an open comment pin on a frame corner, its caret in the accent. */
+/** An open comment pin on a frame corner, its caret in the accent. */
 </script>
 
 <template>

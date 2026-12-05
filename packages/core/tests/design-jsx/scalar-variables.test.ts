@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
 
-import { renderJSX, renderTree } from '@open-pencil/core/design-jsx'
-import { Frame, Text, Rectangle, designMode, designVar } from '@open-pencil/design-jsx'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
-import { addTestColorVariable, makeSceneGraph } from '@open-pencil/test-support/scene'
+import { renderJSX, renderTree } from '@onnich/core/design-jsx'
+import { Frame, Text, Rectangle, designMode, designVar } from '@onnich/design-jsx'
+import { getNodeOrThrow } from '@onnich/test-support/assert'
+import { addTestColorVariable, makeSceneGraph } from '@onnich/test-support/scene'
 function setup() {
   const graph = makeSceneGraph()
   graph.addCollection({

@@ -1,14 +1,14 @@
-import { IS_TAURI } from '@open-pencil/core/constants'
-import { setWebSearchProvider, type WebSearchProvider } from '@open-pencil/core/tools'
+import { IS_TAURI } from '@onnich/core/constants'
+import { setWebSearchProvider, type WebSearchProvider } from '@onnich/core/tools'
 
 import type { AIModelConnection } from '@/app/ai/models/types'
-import { cloudWebSearch } from '@/app/ai/providers/openpencil/search'
+import { cloudWebSearch } from '@/app/ai/providers/onnich/search'
 import { resolveExaKey } from '@/app/settings/credentials/media'
 
 import { exaWebSearch } from './exa'
 
 /**
- * Where `search_web` goes, for the built-in chat and for agents reaching OpenPencil's tools
+ * Where `search_web` goes, for the built-in chat and for agents reaching Onnich's tools
  * alike: the person's own Exa key when one is saved, in the desktop app; otherwise Cloud's
  * services when the Design model runs there; otherwise nowhere.
  */

@@ -18,8 +18,8 @@ import type { RelayConnection, RelaySocket } from '#cloud/server/collaboration/r
 import { send } from '#cloud/server/collaboration/relay/room'
 import * as v from 'valibot'
 
-import { COLLAB_ACTIONS, RELAY_SERVER_PEER } from '@open-pencil/collab'
-import { DEADLINE_MS, SECOND_MS } from '@open-pencil/std/timing'
+import { COLLAB_ACTIONS, RELAY_SERVER_PEER } from '@onnich/collab'
+import { DEADLINE_MS, SECOND_MS } from '@onnich/std/timing'
 
 /** What a runtime keeps with a paired tab's socket, to resume it after setting the hub aside. */
 const pairedStateSchema = v.object({

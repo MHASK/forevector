@@ -1,5 +1,5 @@
 /**
- * Forevector: what the auto-branch (`auto.ts`) reads and does in the app: the room a tab is in,
+ * What the auto-branch (`auto.ts`) reads and does in the app: the room a tab is in,
  * where a shared file edits main live and nothing branches, and for a file edited alone, saving a
  * stored main's branch beside it, reading main where it lives, and keeping a draft main in Drafts.
  */

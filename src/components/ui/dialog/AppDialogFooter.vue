@@ -6,7 +6,7 @@ import { appAlertDialogKey, useDialogUI, type DialogUI } from '@/components/ui/d
 
 const { ui } = defineProps<{ ui?: DialogUI }>()
 const cls = useDialogUI(ui)
-// Forevector: a footer's buttons that are not the main action are ghost buttons, as Cancel is in
+// A footer's buttons that are not the main action are ghost buttons, as Cancel is in
 // the dialog footers of Aura, and outlined in an alert dialog, as its AlertDialogCancel is.
 provide(appButtonVariantKey, inject(appAlertDialogKey, false) ? 'outline' : 'ghost')
 </script>

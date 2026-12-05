@@ -1,14 +1,14 @@
 import { deflateSync, inflateSync } from 'fflate'
 
-import { getCompiledSchema, getSchemaBytes } from '@open-pencil/kiwi/fig/codec'
+import { getCompiledSchema, getSchemaBytes } from '@onnich/kiwi/fig/codec'
 import {
   ByteBuffer,
   compileSchema,
   decodeBinarySchema,
   encodeBinarySchema
-} from '@open-pencil/kiwi/schema-runtime'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { hasMotion } from '@open-pencil/scene-graph/motion'
+} from '@onnich/kiwi/schema-runtime'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { hasMotion } from '@onnich/scene-graph/motion'
 
 type FigSchema = ReturnType<typeof decodeBinarySchema>
 
@@ -19,7 +19,7 @@ function writesKeyframes(schema: FigSchema): boolean {
 }
 
 /**
- * The file's schema with what OpenPencil's adds: its types the file lacks, and the message fields
+ * The file's schema with what Onnich's adds: its types the file lacks, and the message fields
  * and enum values whose names and numbers the file has not used. Every field the file's records
  * hold keeps its number, and a struct the file has keeps its own fields, as a struct's are written
  * in order.
@@ -47,8 +47,8 @@ function widenedSchema(file: FigSchema, ours: FigSchema): FigSchema {
 
 /**
  * The schema a write encodes with and embeds. A document from a .fig file keeps that file's own:
- * Figma's has more types and fields than OpenPencil's, and the records it keeps read as they were
- * saved. When its layers animate and the file predates Figma Motion, it takes OpenPencil's keyframe
+ * Figma's has more types and fields than Onnich's, and the records it keeps read as they were
+ * saved. When its layers animate and the file predates Figma Motion, it takes Onnich's keyframe
  * records beside its own.
  */
 export function exportSchema(graph: SceneGraph): {

@@ -1,5 +1,5 @@
 /**
- * Forevector: comment text not sent yet, and the in-app "Discard changes?" question asked before
+ * Comment text not sent yet, and the in-app "Discard changes?" question asked before
  * anything would drop it (plans/figma-comments-spec.md §1.1): Escape, a click on the canvas,
  * another pin, or another tool. Each composer in the canvas's comment card says while it holds
  * text; the question is asked once however many of those happen together, and never through a

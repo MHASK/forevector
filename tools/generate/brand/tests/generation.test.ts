@@ -26,48 +26,43 @@ describe('brand generation', () => {
     expect(icoSizes(file('favicon.ico')).sort((a, b) => a - b)).toEqual([16, 32, 48])
   })
 
-  // Forevector: the mark is the Tomadora dino rising from the bottom of a cream squircle
-  // (assets/brand/mark.svg); monochrome keeps only the squircle.
-  test('keeps monochrome to the badge and renders the micro master at 16px', async () => {
+  // The mark is a pill, a dot and a play triangle drawn in `currentColor`
+  // (assets/brand/mark.svg); every file made from it names a color, and nothing else is drawn.
+  test('keeps monochrome to the mark and renders the micro master at 16px', async () => {
     const mono = await sharp(file('brand/mark-mono.svg'))
       .resize(256, 256)
       .ensureAlpha()
       .raw()
       .toBuffer()
-    expect(mono[(150 * 256 + 128) * 4 + 3]).toBe(255)
-    expect(mono[(40 * 256 + 60) * 4 + 3]).toBe(255)
+    // The pill's middle is ink; the corners and the gap between the pill and the triangle are not.
+    expect(mono[(128 * 256 + 80) * 4 + 3]).toBe(255)
     expect(mono[(2 * 256 + 2) * 4 + 3]).toBe(0)
+    expect(mono[(253 * 256 + 253) * 4 + 3]).toBe(0)
     const micro = await sharp(file('brand/mark-micro.svg')).ensureAlpha().raw().toBuffer()
-    expect(micro[(9 * 16 + 8) * 4 + 3]).toBe(255)
+    expect(micro[(9 * 16 + 4) * 4 + 3]).toBe(255)
     expect(micro[0 * 4 + 3]).toBe(0)
     expect(micro.length).toBe(16 * 16 * 4)
   })
 
-  test('draws the dino over the badge in both themes and sizes', async () => {
-    // A point on the snout and one on the hat, in each master's own crop.
-    const art = {
-      mark: { snout: [183, 163], hat: [53, 63] },
-      'mark-micro': { snout: [190, 169], hat: [42, 54] }
-    } as const
+  test('draws the mark in ink for light interfaces and paper for dark ones', async () => {
     for (const name of ['mark', 'mark-micro'] as const) {
-      for (const suffix of ['', '-dark']) {
+      for (const [suffix, color] of [
+        ['', [0x14, 0x11, 0x10, 255]],
+        ['-dark', [0xea, 0xe8, 0xe6, 255]]
+      ] as const) {
         const pixels = await sharp(file(`brand/${name}${suffix}.svg`), { density: 1152 })
           .resize(256, 256)
           .ensureAlpha()
           .raw()
           .toBuffer()
-        const badge = suffix ? [245, 223, 195, 255] : [255, 241, 222, 255]
         const at = (x: number, y: number) => [
           ...pixels.subarray((y * 256 + x) * 4, (y * 256 + x) * 4 + 4)
         ]
-        expect(at(220, 30)).toEqual(badge)
-        const [sx, sy] = art[name].snout
-        const [hx, hy] = art[name].hat
-        expect(at(sx, sy)).toEqual([242, 90, 60, 255])
-        expect(at(hx, hy).slice(0, 3)).toEqual([242, expect.any(Number), 60])
-        // The squircle's corner stays clear, and the dino runs off its bottom edge.
+        // The middle of the pill, the dot and the triangle.
+        expect(at(80, 128)).toEqual([...color])
+        expect(at(153, 47)).toEqual([...color])
+        expect(at(180, 145)).toEqual([...color])
         expect(at(2, 2)[3]).toBe(0)
-        expect(at(128, 255)).not.toEqual(badge)
       }
     }
   })
@@ -78,7 +73,7 @@ describe('brand generation', () => {
     expect(file('brand/mark-micro-dark.svg').equals(file('brand/mark-micro.svg'))).toBe(false)
   })
 
-  test('keeps monochrome artwork flat rather than retaining the decorative grid', async () => {
+  test('keeps monochrome artwork flat', async () => {
     for (const suffix of ['', '-dark']) {
       const pixels = await sharp(file(`brand/mark-mono${suffix}.svg`))
         .ensureAlpha()
@@ -100,7 +95,9 @@ describe('brand generation', () => {
     }
   })
 
-  test('shares the cream badge across profile and any-purpose PWA assets', async () => {
+  test('shares the sand tile across profile and any-purpose PWA assets', async () => {
+    const sand = [0xcc, 0xa6, 0x94, 255]
+    const ink = [0x14, 0x11, 0x10, 255]
     for (const [name, size] of [
       ['brand/app-icon-1024.png', 1024],
       ['brand/favicon-96x96.png', 96],
@@ -112,25 +109,40 @@ describe('brand generation', () => {
         .raw()
         .toBuffer({ resolveWithObject: true })
       expect([info.width, info.height]).toEqual([size, size])
-      expect(data[3]).toBe(0)
-      // No desktop-style inset: the badge reaches the midpoint of each side edge and the top; the
-      // dino stands on the bottom one.
+      const at = (x: number, y: number) => {
+        const offset = (Math.round(y) * size + Math.round(x)) * 4
+        return [...data.subarray(offset, offset + 4)]
+      }
+      // The squircle leaves the corners clear and reaches the middle of every edge, with no
+      // desktop-style inset.
+      expect(at(0, 0)[3]).toBe(0)
       for (const [x, y] of [
         [size / 2, 0],
         [0, size / 2],
-        [size - 1, size / 2]
-      ]) {
-        const edge = (y * size + x) * 4
-        expect([...data.subarray(edge, edge + 4)]).toEqual([255, 241, 222, 255])
-      }
-      const bottom = ((size - 1) * size + size / 2) * 4
-      expect([...data.subarray(bottom, bottom + 4)]).not.toEqual([255, 241, 222, 255])
-      const offset = (Math.round((size * 80) / 1024) * size + size / 2) * 4
-      expect([...data.subarray(offset, offset + 4)]).toEqual([255, 241, 222, 255])
+        [size - 1, size / 2],
+        [size / 2, size - 1]
+      ])
+        expect(at(x, y)).toEqual(sand)
+      // The pill, in ink, left of the middle.
+      expect(at(size * 0.38, size * 0.5)).toEqual(ink)
     }
     const svg = await sharp(file('brand/app-icon.svg')).ensureAlpha().raw().toBuffer()
     const png = await sharp(file('brand/app-icon-1024.png')).ensureAlpha().raw().toBuffer()
     expect(svg.equals(png)).toBe(true)
+  })
+
+  test('gives themed icons the plain mark alone', async () => {
+    const { data, info } = await sharp(file('brand/pwa-monochrome-512.png'))
+      .ensureAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true })
+    expect([info.width, info.height]).toEqual([512, 512])
+    for (let offset = 0; offset < data.length; offset += 4) {
+      if (data[offset + 3] === 0) continue
+      expect([data[offset], data[offset + 1], data[offset + 2]]).toEqual([255, 255, 255])
+    }
+    expect(data[3]).toBe(0)
+    expect(data[(256 * 512 + 220) * 4 + 3]).toBe(255)
   })
 
   test('makes a BIMI logo in SVG Tiny Portable/Secure that a circular crop keeps whole', async () => {
@@ -140,14 +152,14 @@ describe('brand generation', () => {
     expect(svg.attr('baseProfile')).toBe('tiny-ps')
     // The profile forbids placing the root.
     expect(svg.node.hasAttribute('x') || svg.node.hasAttribute('y')).toBe(false)
-    expect(svg.findOne('title')?.node.textContent).toBe('Tomadora')
+    expect(svg.findOne('title')?.node.textContent).toBe('Onnich')
     // The profile has no patterns, clipping, references, scripts, or images, and no arcs in paths.
     expect(svg.find('pattern, clipPath, mask, filter, use, image, script, style, a')).toHaveLength(
       0
     )
     for (const path of svg.find('path')) expect(String(path.attr('d'))).not.toMatch(/[Aa]/)
 
-    // Mail apps crop the logo to a circle: everything outside it is the red-orange background.
+    // Mail apps crop the logo to a circle: everything outside it is the sand background.
     const size = 256
     const pixels = await sharp(file('brand/bimi.svg')).resize(size, size).raw().toBuffer()
     const channels = pixels.length / (size * size)
@@ -155,7 +167,7 @@ describe('brand generation', () => {
       for (let x = 0; x < size; x++) {
         if (Math.hypot(x + 0.5 - size / 2, y + 0.5 - size / 2) < (size / 2) * 0.9) continue
         const at = (y * size + x) * channels
-        expect([pixels[at], pixels[at + 1], pixels[at + 2]]).toEqual([0xf1, 0x5a, 0x3b])
+        expect([pixels[at], pixels[at + 1], pixels[at + 2]]).toEqual([0xcc, 0xa6, 0x94])
       }
     }
   })

@@ -1,5 +1,5 @@
 /**
- * Forevector: Settings › Integrations › Image generation: the service pictures are made with,
+ * Settings › Integrations › Image generation: the service pictures are made with,
  * Google's model, and the key. OpenAI and Google use the key their Models connection holds, which the page
  * points to; Recraft and fal.ai keep the one key vectorizing and Remove background use too.
  */

@@ -73,6 +73,12 @@
         "feature": "cloud-document"
       },
       {
+        "id": "autosave",
+        "label": "Autosave",
+        "checkbox": true,
+        "feature": "local-file"
+      },
+      {
         "type": "separator"
       },
       {
@@ -126,12 +132,6 @@
       },
       {
         "type": "separator"
-      },
-      {
-        "id": "autosave",
-        "label": "Autosave",
-        "checkbox": true,
-        "feature": "local-file"
       },
       {
         "id": "close",
@@ -947,7 +947,7 @@
     "items": [
       {
         "id": "help-docs",
-        "label": "Tomadora Documentation",
+        "label": "Onnich Documentation",
         "feature": "docs"
       },
       {
@@ -989,11 +989,11 @@
       },
       {
         "id": "help-github",
-        "label": "Tomadora on GitHub"
+        "label": "Onnich on GitHub"
       },
       {
-        "id": "support-openpencil",
-        "label": "Support Tomadora…",
+        "id": "support-onnich",
+        "label": "Support Onnich…",
         "feature": "donation"
       }
     ]

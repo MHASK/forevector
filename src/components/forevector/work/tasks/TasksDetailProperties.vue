@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useLocale, useMessages } from '@open-pencil/vue/i18n'
+import { useLocale, useMessages } from '@onnich/vue/i18n'
 
 import { STATUS_STAGE, TASK_STATUSES } from '@/app/forevector/work/model'
 import { fileLabelOf } from '@/app/forevector/work/tasks/view/open'
@@ -18,7 +18,7 @@ import TasksPriorityGlyph from './TasksPriorityGlyph.vue'
 import TasksPropertyMenu from './TasksPropertyMenu.vue'
 
 /**
- * Forevector: a task's properties beside its detail, Aura's `TaskDetailProperties` (aura-shell
+ * A task's properties beside its detail, Aura's `TaskDetailProperties` (aura-shell
  * `components/tasks/TaskDetailProperties.tsx`, `TaskPropertyCards.tsx:48-167`,
  * `components/ui/tasks-properties.tsx`): Status (State, Priority), Assignment (Humans, and the
  * Agent as a highlight badge with an X to take it off, or None), then where the task lives: its

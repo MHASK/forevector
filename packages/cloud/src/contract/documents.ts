@@ -59,15 +59,15 @@ export type RequestImageLinksInput = v.InferOutput<typeof requestImageLinksSchem
 
 /**
  * What someone may do with a document: look at it, also comment on it, or also edit it.
- * Forevector: `comment` between them, so viewing no longer includes commenting.
+ * `comment` between them, so viewing no longer includes commenting.
  */
 export const documentPermissionSchema = v.picklist(['view', 'comment', 'edit'])
 export type DocumentPermission = v.InferOutput<typeof documentPermissionSchema>
 
-/** Forevector: the permissions from least to most, each including the ones before it. */
+/** The permissions from least to most, each including the ones before it. */
 export const DOCUMENT_PERMISSIONS: readonly DocumentPermission[] = ['view', 'comment', 'edit']
 
-/** Forevector: whether `permission` includes `needed`, as editing includes commenting. */
+/** Whether `permission` includes `needed`, as editing includes commenting. */
 export function permissionAllows(permission: DocumentPermission, needed: DocumentPermission) {
   return DOCUMENT_PERMISSIONS.indexOf(permission) >= DOCUMENT_PERMISSIONS.indexOf(needed)
 }
@@ -84,14 +84,14 @@ export type DocumentAccess = v.InferOutput<typeof documentAccessSchema>
 
 /**
  * What a document is: a Figma design or a FigJam board, which the file it stores says too.
- * Forevector: or a `canvas`, a project of HTML artboards, whose revisions are canvas bundles
+ * Or a `canvas`, a project of HTML artboards, whose revisions are canvas bundles
  * (`canvas.json`, its artboards and text files in one JSON file, its binary assets as the
  * revision's images) rather than `.fig` files; a document never changes between the two.
  */
 export const documentKindSchema = v.picklist(['design', 'board', 'slides', 'canvas'])
 export type CloudDocumentKind = v.InferOutput<typeof documentKindSchema>
 
-/** Forevector: whether documents of a kind store `.fig` files, as every kind but a canvas does. */
+/** Whether documents of a kind store `.fig` files, as every kind but a canvas does. */
 export function storesFigFiles(kind: CloudDocumentKind): boolean {
   return kind !== 'canvas'
 }
@@ -178,18 +178,18 @@ export const documentSummarySchema = v.object({
    */
   library: v.optional(v.nullable(publishedLibraryNameSchema)),
   /**
-   * Forevector: the project the document is filed under, or null for one of the workspace's
+   * The project the document is filed under, or null for one of the workspace's
    * drafts; servers from before teams file nothing, so none reads as null.
    */
   projectId: v.optional(v.nullable(v.pipe(v.string(), v.uuid()))),
   /**
-   * Forevector: whether the library published from it reaches the whole workspace, rather than
+   * Whether the library published from it reaches the whole workspace, rather than
    * its team alone; servers from before teams share every library with the workspace, so none
    * reads as true.
    */
   libraryWorkspaceWide: v.optional(v.boolean()),
   /**
-   * Forevector: who made the file, by user id, for Home's owner column and teammate filter;
+   * Who made the file, by user id, for Home's owner column and teammate filter;
    * servers from before Home's list say none.
    */
   createdBy: v.optional(v.string())
@@ -235,7 +235,12 @@ export const documentDownloadSchema = v.object({
   /** The images the stored file leaves out, which a client puts back under their names. */
   images: v.pipe(v.array(documentImageDownloadSchema), v.maxLength(CLOUD_MAX_DOCUMENT_IMAGES)),
   /** The checksum of the cover the revision's save drew; null for none, or from older servers. */
-  cover: v.optional(v.nullable(checksumSchema), null)
+  cover: v.optional(v.nullable(checksumSchema), null),
+  /**
+   * The room protocol the file's live room uses (`room-protocol.ts`); left out, as
+   * older servers do, it is 1.
+   */
+  roomProtocol: v.optional(v.picklist([1, 2]))
 })
 export type DocumentDownload = v.InferOutput<typeof documentDownloadSchema>
 
@@ -263,7 +268,7 @@ export const createDocumentSchema = v.object({
   name: v.pipe(v.string(), v.trim(), v.minLength(1), v.maxLength(CLOUD_DOCUMENT_NAME_MAX_LENGTH)),
   /** A design unless said otherwise; older clients create only designs. */
   kind: v.optional(documentKindSchema, 'design'),
-  /** Forevector: the project to file it under; a draft of the workspace when left out. */
+  /** The project to file it under; a draft of the workspace when left out. */
   projectId: v.optional(v.nullable(v.pipe(v.string(), v.uuid())))
 })
 export type CreateDocumentInput = v.InferOutput<typeof createDocumentSchema>

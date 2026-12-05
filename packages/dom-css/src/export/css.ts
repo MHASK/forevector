@@ -6,12 +6,12 @@ import type {
   SceneNode,
   Stroke,
   TextLength
-} from '@open-pencil/scene-graph'
-import { colorToCSS, colorToHex, colorToProfileCSS } from '@open-pencil/scene-graph/color'
-import { blurSigma } from '@open-pencil/scene-graph/geometry'
-import { gradientPoint } from '@open-pencil/scene-graph/gradient'
-import { isDrawnPaint, layerFiltersToCSS } from '@open-pencil/scene-graph/paints'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph'
+import { colorToCSS, colorToHex, colorToProfileCSS } from '@onnich/scene-graph/color'
+import { blurSigma } from '@onnich/scene-graph/geometry'
+import { gradientPoint } from '@onnich/scene-graph/gradient'
+import { isDrawnPaint, layerFiltersToCSS } from '@onnich/scene-graph/paints'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import type { DesignStyleDeclaration } from '../types'
 
@@ -216,7 +216,7 @@ export function textEffectsToCSS(
 }
 
 /**
- * Forevector: a layer's CSS-style filters, each as its CSS function, after its layer blur in one
+ * A layer's CSS-style filters, each as its CSS function, after its layer blur in one
  * `filter`, in the order the canvas runs them.
  */
 export function addLayerFiltersCSS(
@@ -288,7 +288,7 @@ function gradientStopsCSS(
 
 /**
  * The space a gradient blends in. A P3 gradient blends in its own components, as the canvas does;
- * CSS would blend in Oklab. Forevector: one set to OKLab or OKLCH says so, as CSS can blend in
+ * CSS would blend in Oklab. One set to OKLab or OKLCH says so, as CSS can blend in
  * either; OKLCH takes the shorter way round the hue wheel, as the canvas does.
  */
 function interpolation(fill: Fill, profile: ColorProfile): string {

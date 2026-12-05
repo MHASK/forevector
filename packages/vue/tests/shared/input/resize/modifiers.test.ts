@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { createEditor, type Editor } from '@open-pencil/core'
-import type { HandlePosition } from '@open-pencil/core/geometry'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { getAxisAlignedWorldBounds, getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import Matrix from '@open-pencil/scene-graph/matrix'
+import { createEditor, type Editor } from '@onnich/core'
+import type { HandlePosition } from '@onnich/core/geometry'
+import type { SceneNode } from '@onnich/scene-graph'
+import { getAxisAlignedWorldBounds, getWorldMatrix } from '@onnich/scene-graph/coordinate'
+import Matrix from '@onnich/scene-graph/matrix'
 
 import { handleDrawMove, startShapeDraw } from '#vue/shared/input/draw'
 import { applyResize, commitResizePreview } from '#vue/shared/input/resize/apply'

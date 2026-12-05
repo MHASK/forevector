@@ -83,7 +83,7 @@ CodeRabbit may flag PR description or readability issues for maintainers to revi
 
 ## Licensing
 
-A contribution is licensed under the license of the files it changes, as [`REUSE.toml`](./REUSE.toml) maps them: MIT for most of the repository, and Apache-2.0 for Tomadora Cloud's server, relay, administration, and the pages it serves (section 5 of the Apache License). New files under those paths take the same license.
+A contribution is licensed under the license of the files it changes, as [`REUSE.toml`](./REUSE.toml) maps them: MIT for most of the repository, and Apache-2.0 for Onnich Cloud's server, relay, administration, and the pages it serves (section 5 of the Apache License). New files under those paths take the same license.
 
 ## Commits
 

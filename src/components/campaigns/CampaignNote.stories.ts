@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { expect, fn, userEvent, within } from 'storybook/test'
 
-import type { CampaignContent } from '@open-pencil/feedback/contract'
+import type { CampaignContent } from '@onnich/feedback/contract'
 
 import { provideCollabPanel } from '@/components/collab-panel/context'
 import ShareOrJoinRoom from '@/components/collab-panel/ShareOrJoinRoom.vue'
@@ -23,29 +23,29 @@ import type { CampaignViewArgs } from './types'
  */
 const placements = {
   cloud: {
-    title: 'OpenPencil Cloud',
+    title: 'Onnich Cloud',
     body: 'Sign in to keep your designs **in sync across devices**, share a link and edit together live, and use AI and web search with monthly credits.',
-    action: { label: 'Create a free account', url: 'https://openpencil.dev/pricing' }
+    action: { label: 'Create a free account', url: 'https://onnich.com/pricing' }
   },
   models: {
     title: 'No API key?',
-    body: 'Use OpenPencil’s AI with Cloud credits — no provider account needed. [How credits work](https://openpencil.dev/pricing)',
-    action: { label: 'Try Cloud', url: 'https://openpencil.dev/pricing' }
+    body: 'Use Onnich’s AI with Cloud credits — no provider account needed. [How credits work](https://onnich.com/pricing)',
+    action: { label: 'Try Cloud', url: 'https://onnich.com/pricing' }
   },
   integrations: {
     title: 'Web search included',
-    body: 'Web search is included with OpenPencil Cloud — no Exa key needed.',
-    action: { label: 'See plans', url: 'https://openpencil.dev/pricing' }
+    body: 'Web search is included with Onnich Cloud — no Exa key needed.',
+    action: { label: 'See plans', url: 'https://onnich.com/pricing' }
   },
   usage: {
     title: 'One bill for AI',
     body: 'With Cloud, AI is billed in credits instead of per-provider keys.',
-    action: { label: 'See plans', url: 'https://openpencil.dev/pricing' }
+    action: { label: 'See plans', url: 'https://onnich.com/pricing' }
   },
   share: {
     title: 'Share with a link',
-    body: 'Sharing a link needs OpenPencil Cloud. Your file stays yours; Cloud keeps it in sync.',
-    action: { label: 'Try Cloud', url: 'https://openpencil.dev/pricing' }
+    body: 'Sharing a link needs Onnich Cloud. Your file stays yours; Cloud keeps it in sync.',
+    action: { label: 'Try Cloud', url: 'https://onnich.com/pricing' }
   }
 } satisfies Record<string, CampaignContent>
 

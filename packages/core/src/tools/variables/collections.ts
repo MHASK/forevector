@@ -1,7 +1,7 @@
 import * as v from 'valibot'
 
 import { graphOf } from '#core/figma-api/graph'
-import { defineTool } from '#core/tools/schema'
+import { defineTool, noTargets } from '#core/tools/schema'
 
 export const listCollections = defineTool({
   name: 'list_collections',
@@ -37,6 +37,7 @@ export const createCollection = defineTool({
   input: v.strictObject({
     name: v.pipe(v.string(), v.description('Collection name'))
   }),
+  targets: noTargets,
   execute: (figma, { name }) => {
     return graphOf(figma).variableCollections.get(figma.variables.createVariableCollection(name).id)
   }

@@ -6,8 +6,8 @@ import {
   MAX_LIBRARY_REVISION_BYTES,
   storedLibraryRevisionSchema,
   validateLibraryRevision
-} from '@open-pencil/core/library'
-import type { ComponentLibraryRevision } from '@open-pencil/core/library'
+} from '@onnich/core/library'
+import type { ComponentLibraryRevision } from '@onnich/core/library'
 
 const textDecoder = new TextDecoder()
 const textEncoder = new TextEncoder()

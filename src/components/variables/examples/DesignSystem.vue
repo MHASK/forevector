@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { shallowReactive } from 'vue'
 
-import { createDefaultEditorState, createEditor } from '@open-pencil/core'
-import { SceneGraph, type Variable, type VariableValue } from '@open-pencil/scene-graph'
-import { parseColor } from '@open-pencil/scene-graph/color'
-import { provideEditor } from '@open-pencil/vue'
+import { createDefaultEditorState, createEditor } from '@onnich/core'
+import { SceneGraph, type Variable, type VariableValue } from '@onnich/scene-graph'
+import { parseColor } from '@onnich/scene-graph/color'
+import { provideEditor } from '@onnich/vue'
 
 import TokensPanel from '@/components/variables/TokensPanel.vue'
 

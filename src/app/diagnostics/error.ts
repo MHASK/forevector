@@ -1,6 +1,6 @@
 import { RequestError } from '@agentclientprotocol/sdk/unstable'
 
-import { isAbortError } from '@open-pencil/std/errors'
+import { isAbortError } from '@onnich/std/errors'
 
 import { REDACTED, scrubDiagnosticText } from './scrub'
 

@@ -1,6 +1,6 @@
 import { describe, test, expect } from 'bun:test'
 
-import { computeAccurateBounds } from '@open-pencil/scene-graph/geometry'
+import { computeAccurateBounds } from '@onnich/scene-graph/geometry'
 
 describe('computeAccurateBounds', () => {
   test('empty network', () => {

@@ -1,16 +1,16 @@
 import * as Y from 'yjs'
 
-import type { AccessRole } from '@open-pencil/cloud/contract'
+import type { AccessRole } from '@onnich/cloud/contract'
 /**
- * Forevector: keeping a project space and the team server's text copy of it in step. The space
+ * Keeping a project space and the team server's text copy of it in step. The space
  * pulls what it lacks on start, on reconnect and every minute while Home shows (the store calls
  * `pull`), and pushes what the server lacks two seconds after it changes. Live sync between
  * members stays peer to peer; the server is a store-and-forward copy, so someone alone still sees
  * the latest. With the server out of reach nothing is lost: the space keeps working from the
  * device copy and its peers, and pushes everything the server lacks once it answers again.
  */
-import { createMutex } from '@open-pencil/std/async'
-import { BACKOFF, backoffDelay, SECOND_MS } from '@open-pencil/std/timing'
+import { createMutex } from '@onnich/std/async'
+import { BACKOFF, backoffDelay, SECOND_MS } from '@onnich/std/timing'
 
 import { WorkServerRefusedError, type PulledSpace, type WorkLink } from './link'
 

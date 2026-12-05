@@ -1,7 +1,7 @@
 import { createSharedComposable, useNow } from '@vueuse/core'
 
-import { DAY_MS, HOUR_MS, MINUTE_MS } from '@open-pencil/std/timing'
-import { useLocale, useMessages } from '@open-pencil/vue/i18n'
+import { DAY_MS, HOUR_MS, MINUTE_MS } from '@onnich/std/timing'
+import { useLocale, useMessages } from '@onnich/vue/i18n'
 
 /** Days that count as a month, and as a year, when a change is that long ago. */
 const MONTH_DAYS = 30
@@ -43,7 +43,7 @@ export function formatElapsed(elapsed: number, locale: string): string {
 /** One clock for every card, so "Edited just now" turns into "Edited 1 minute ago" on its own. */
 const useEditedClock = createSharedComposable(() => useNow({ interval: MINUTE_MS }))
 
-/** Forevector: when a file was last changed, as Home's cards and list rows say it. */
+/** When a file was last changed, as Home's cards and list rows say it. */
 export function useEditedTime() {
   const { locale } = useLocale()
   const files = useMessages('files')

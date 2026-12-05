@@ -103,15 +103,15 @@ export type EmailLocalization = {
   dateTime: (iso: string) => string
   /** Bytes in binary units, as the portal shows them: 300 MB, 10 GB. */
   storage: (bytes: number) => string
-  /** Forevector: the team server sending it, which the email names and links to; null if unknown. */
+  /** The team server sending it, which the email names and links to; null if unknown. */
   server: { url: string; host: string } | null
 }
 
 /**
- * Forevector: the words the messages use, in every language, for the server an email comes
+ * The words the messages use, in every language, for the server an email comes
  * from. Each team runs its own, so an email names its server's address instead.
  */
-const SERVER_WORDS = 'Tomadora Cloud'
+const SERVER_WORDS = 'Onnich Cloud'
 
 /** Messages naming `host` wherever they name the server. */
 function namingServer(t: EmailMessages, host: string): EmailMessages {

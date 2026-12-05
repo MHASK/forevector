@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import type { VideoReader } from '@open-pencil/core'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { ALL_TOOLS, setVideoFillReader } from '@open-pencil/core/tools'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { computeImageHash } from '@open-pencil/scene-graph/images'
-import { expectDefined, expectFills } from '@open-pencil/test-support/assert'
+import type { VideoReader } from '@onnich/core'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { ALL_TOOLS, setVideoFillReader } from '@onnich/core/tools'
+import { SceneGraph } from '@onnich/scene-graph'
+import { computeImageHash } from '@onnich/scene-graph/images'
+import { expectDefined, expectFills } from '@onnich/test-support/assert'
 
 /** An MP4's first box header and a PNG signature: enough bytes to store and hash. */
 const CLIP = new Uint8Array([0, 0, 0, 0x18, 0x66, 0x74, 0x79, 0x70, 0x69, 0x73, 0x6f, 0x6d])

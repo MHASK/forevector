@@ -1,5 +1,5 @@
 /**
- * A page, or one element of it, as Tomadora's capture format (`../format.ts`): the tree as the
+ * A page, or one element of it, as Onnich's capture format (`../format.ts`): the tree as the
  * page shows it, open shadow roots flattened into it, each element with its computed style
  * inline, so it lays out the same without the page's stylesheets. Scripts, frames, hidden
  * elements and event handlers are left out; pictures keep their full addresses, and small ones
@@ -388,7 +388,7 @@ class Walker {
       this.defaults.forTag('span', null),
       parent
     )
-    const marker = attribute('data-tomadora-pseudo', which.slice(2))
+    const marker = attribute('data-onnich-pseudo', which.slice(2))
     if (parsed.image) {
       this.output.push(
         `<img${marker}${attribute('src', parsed.image)}${styleAttribute(declarations)}>`

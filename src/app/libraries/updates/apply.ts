@@ -1,12 +1,12 @@
-import { reapplyInstanceComponentProperties } from '@open-pencil/core'
+import { reapplyInstanceComponentProperties } from '@onnich/core'
 import {
   materializeLibraryAsset,
   planOutdatedLibraryInstances,
   updateLibraryDefinitions,
   type ComponentLibraryRevision,
   type LibraryDefinitionUpdate
-} from '@open-pencil/core/library'
-import { captureGraphCheckpoint } from '@open-pencil/scene-graph/checkpoint'
+} from '@onnich/core/library'
+import { captureGraphCheckpoint } from '@onnich/scene-graph/checkpoint'
 
 import type { EditorStore } from '@/app/editor/session'
 import type { LibraryRevisionReader } from '@/app/libraries/updates/groups'

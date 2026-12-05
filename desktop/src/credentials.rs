@@ -11,7 +11,7 @@ static CREDENTIAL_ACCESS: Mutex<Option<CredentialErrorCode>> = Mutex::new(None);
 use keyring::{Entry, Error as KeyringError};
 use serde::{Deserialize, Serialize};
 
-// Forevector: its own service, so it never reads or overwrites an installed OpenPencil's keys.
+// Its own service, so it never reads or overwrites an installed Onnich's keys.
 #[cfg(not(feature = "native-test"))]
 const CREDENTIAL_SERVICE: &str = "com.touchstage.forevector.credentials";
 const AVAILABILITY_ACCOUNT: &str = "v1:system:default:availability";
@@ -167,9 +167,13 @@ impl CredentialBackend for NativeCredentialBackend {
             .cloned())
     }
     fn write(&self, account: &str, value: &str) -> Result<(), BackendError> {
-        // Reserved fixture value in the memory-only native-test backend.
-        if value == "open-pencil-native-test-denied" {
-            return Err(BackendError::Locked);
+        // Reserved fixture values in the memory-only native-test backend: each fails the way the
+        // system store can, so native specs can reach every error the app shows.
+        match value {
+            "onnich-native-test-denied" => return Err(BackendError::Locked),
+            "onnich-native-test-unavailable" => return Err(BackendError::Unavailable),
+            "onnich-native-test-too-long" => return Err(BackendError::TooLong),
+            _ => {}
         }
         TEST_CREDENTIALS
             .lock()
@@ -530,6 +534,14 @@ mod tests {
             Some("disposable".to_owned())
         );
         backend.remove("test-memory").unwrap();
+        assert_eq!(backend.read("test-memory").unwrap(), None);
+        for (value, error) in [
+            ("onnich-native-test-denied", BackendError::Locked),
+            ("onnich-native-test-unavailable", BackendError::Unavailable),
+            ("onnich-native-test-too-long", BackendError::TooLong),
+        ] {
+            assert_eq!(backend.write("test-memory", value), Err(error), "{value}");
+        }
         assert_eq!(backend.read("test-memory").unwrap(), None);
     }
 

@@ -1,13 +1,13 @@
-import type { Effect, SceneNode } from '@open-pencil/scene-graph'
-import { CSS_BLEND_MODE } from '@open-pencil/scene-graph/css'
-import { widestBlurRadius } from '@open-pencil/scene-graph/geometry'
-import Matrix from '@open-pencil/scene-graph/matrix'
+import type { Effect, SceneNode } from '@onnich/scene-graph'
+import { CSS_BLEND_MODE } from '@onnich/scene-graph/css'
+import { widestBlurRadius } from '@onnich/scene-graph/geometry'
+import Matrix from '@onnich/scene-graph/matrix'
 import {
   colorMatrixToSVGValues,
   hasDrawnLayerFilter,
   layerFilterSteps
-} from '@open-pencil/scene-graph/paints'
-import { maxOf } from '@open-pencil/std/arrays'
+} from '@onnich/scene-graph/paints'
+import { maxOf } from '@onnich/std/arrays'
 
 import { subtreeRenderBounds } from '#core/geometry/render-bounds'
 import { shadowSpread } from '#core/geometry/shadows'
@@ -236,7 +236,7 @@ function effectFilter(node: SceneNode, effects: Effect[], ctx: SVGExportContext)
     shape = blurred
   }
 
-  // Forevector: CSS-style filters last, in order, as CSS runs them: a blur as a Gaussian of the
+  // CSS-style filters last, in order, as CSS runs them: a blur as a Gaussian of the
   // amount, every other filter as its spec colour matrix, in sRGB as the region sets.
   for (const step of layerFilterSteps(node.filters)) {
     const result = filter.result('layerFilter')

@@ -38,7 +38,7 @@ export function toPostHogReport(
       reportFileURL(options.origin, options.reportId, file.name)
     ),
     ...(release && { $release_id: release }),
-    $lib: 'openpencil',
+    $lib: 'onnich',
     $process_person_profile: false,
     $geoip_disable: true
   }

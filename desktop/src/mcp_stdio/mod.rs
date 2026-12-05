@@ -1,5 +1,5 @@
-//! Forevector: `Tomadora mcp`, the command MCP clients such as Claude Code and Codex start to
-//! design in Tomadora. It connects the client's standard streams to the MCP server of the app that
+//! `Onnich mcp`, the command MCP clients such as Claude Code and Codex start to
+//! design in Onnich. It connects the client's standard streams to the MCP server of the app that
 //! is running, found through the server's discovery file, so a client's settings name only this
 //! program: no token to copy, and nothing to change when the app restarts and makes new tokens.
 //! It never starts the app, and reaches the server only on this computer, with the client token,
@@ -12,17 +12,17 @@ use std::io::Write;
 
 use serde::Serialize;
 
-const HELP: &str = "Usage: Tomadora mcp [--port <port>]
+const HELP: &str = "Usage: Onnich mcp [--port <port>]
 
-Connects an MCP client, over its standard input and output, to the Tomadora app running on this
-computer. Add it to a client once; it keeps working after Tomadora restarts.
+Connects an MCP client, over its standard input and output, to the Onnich app running on this
+computer. Add it to a client once; it keeps working after Onnich restarts.
 
-  claude mcp add --scope user tomadora -- <this program> mcp
-  codex mcp add tomadora -- <this program> mcp
+  claude mcp add --scope user onnich -- <this program> mcp
+  codex mcp add onnich -- <this program> mcp
 
 Options:
-  --port <port>  The MCP port set in Tomadora's settings, when it is not 7600.
-                 Without it, the most recently started Tomadora is used.
+  --port <port>  The MCP port set in Onnich's settings, when it is not 7600.
+                 Without it, the most recently started Onnich is used.
   -h, --help     Show this help.
 ";
 
@@ -43,7 +43,7 @@ fn parse(args: &[String]) -> Result<Command, String> {
                 Some(value) => Some(value),
                 None => {
                     return Err(format!(
-                        "Unknown option {other:?}. See `Tomadora mcp --help`."
+                        "Unknown option {other:?}. See `Onnich mcp --help`."
                     ))
                 }
             },
@@ -58,7 +58,7 @@ fn parse(args: &[String]) -> Result<Command, String> {
     Ok(Command::Serve { port })
 }
 
-/// Runs the launcher when the app was started as `Tomadora mcp`, and returns its exit status;
+/// Runs the launcher when the app was started as `Onnich mcp`, and returns its exit status;
 /// None for any other start, which opens the app.
 pub fn run_from_args() -> Option<i32> {
     let mut args = std::env::args_os().skip(1);
@@ -99,7 +99,7 @@ fn launcher_at(path: String) -> McpLauncher {
 
 #[tauri::command]
 pub fn mcp_launcher() -> Result<McpLauncher, String> {
-    let path = std::env::current_exe().map_err(|e| format!("Could not find Tomadora: {e}"))?;
+    let path = std::env::current_exe().map_err(|e| format!("Could not find Onnich: {e}"))?;
     Ok(launcher_at(path.to_string_lossy().into_owned()))
 }
 
@@ -133,13 +133,13 @@ mod tests {
     fn notices_a_copy_macos_runs_from_until_the_app_is_moved() {
         assert!(
             launcher_at(
-                "/private/var/folders/x/AppTranslocation/1/d/Tomadora.app/Contents/MacOS/Tomadora"
+                "/private/var/folders/x/AppTranslocation/1/d/Onnich.app/Contents/MacOS/Onnich"
                     .to_owned()
             )
             .temporary
         );
         assert!(
-            !launcher_at("/Applications/Tomadora.app/Contents/MacOS/Tomadora".to_owned()).temporary
+            !launcher_at("/Applications/Onnich.app/Contents/MacOS/Onnich".to_owned()).temporary
         );
     }
 }

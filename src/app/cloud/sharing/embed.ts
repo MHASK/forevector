@@ -1,6 +1,6 @@
 import { escapeAttribute } from 'entities'
 
-import { cloudEmbedShareURL, parseCloudLinkPath } from '@open-pencil/cloud/contract'
+import { cloudEmbedShareURL, parseCloudLinkPath } from '@onnich/cloud/contract'
 
 /** How large an embed starts in the page around it, which its author can change. */
 const EMBED_WIDTH = 800

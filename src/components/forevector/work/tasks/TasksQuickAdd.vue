@@ -2,14 +2,14 @@
 import { tv } from 'tailwind-variants'
 import { ref, useTemplateRef, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import AppButton from '@/components/ui/button/AppButton.vue'
 import AppInput from '@/components/ui/input/AppInput.vue'
 import boardTheme from '@/theme/forevector/work/tasks/board'
 
 /**
- * Forevector: a column's quick add, Aura's `TaskQuickAdd` (aura-shell
+ * A column's quick add, Aura's `TaskQuickAdd` (aura-shell
  * `components/ui/tasks-board.tsx:265-319`): "New task" until pressed, then a small field; Enter
  * adds the title and keeps the field for the next, Escape or leaving it empty closes it.
  */

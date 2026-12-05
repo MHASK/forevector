@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import * as v from 'valibot'
 
-import { campaignSchema, type Campaign } from '@open-pencil/feedback/contract'
+import { campaignSchema, type Campaign } from '@onnich/feedback/contract'
 
 import {
   campaignActionURL,
@@ -133,7 +133,7 @@ describe('campaign schedule', () => {
         en: {
           title: 'Try Cloud',
           body: 'Sync.',
-          action: { label: 'Try', url: 'https://openpencil.dev/pricing?plan=pro' }
+          action: { label: 'Try', url: 'https://onnich.com/pricing?plan=pro' }
         }
       }
     })

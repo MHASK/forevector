@@ -7,7 +7,7 @@
 import { useElementSize } from '@vueuse/core'
 import { computed, useTemplateRef, watchEffect } from 'vue'
 
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import { drawEnds, rectBetween, type DrawDrag } from '@/app/forevector/canvas/drawing'
 import { pathData, type PathPoint } from '@/app/forevector/canvas/path'

@@ -1,8 +1,8 @@
 import { createOccurrenceInterpreter } from '#fig/instance-overrides/interpret'
 import type { InstanceOccurrence } from '#fig/instance-overrides/occurrence/types'
 
-import type { GUID } from '@open-pencil/kiwi/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
+import type { GUID } from '@onnich/kiwi/fig'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
 
 /**
  * Records for component loop cases, as pasted into Figma, and a reader that shows what a read

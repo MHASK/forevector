@@ -1,9 +1,4 @@
-import type {
-  PrototypeAction,
-  PrototypeReaction,
-  SceneGraph,
-  SceneNode
-} from '@open-pencil/scene-graph'
+import type { PrototypeAction, PrototypeReaction, SceneGraph, SceneNode } from '@onnich/scene-graph'
 
 import type { NodeAction } from '../model'
 import { changingInstance } from './hit'
@@ -22,7 +17,7 @@ import {
 } from './state'
 
 /**
- * Forevector: an interaction's actions run in a playing prototype, one after another, each on
+ * An interaction's actions run in a playing prototype, one after another, each on
  * the state the one before left. Opening a link is the only thing that leaves the player: it is
  * handed to `openLink`.
  */

@@ -33,7 +33,7 @@ struct MenuEntry {
     checkbox: bool,
     /// A feature the frontend turns on before the item shows (`set_native_menu_features`).
     feature: Option<String>,
-    /// Forevector: always greyed out, as an item that only shows a value, such as View ›
+    /// Always greyed out, as an item that only shows a value, such as View ›
     /// Interface scale's current scale.
     #[serde(default)]
     disabled: bool,
@@ -50,7 +50,7 @@ pub struct NativeMenuInputs {
     pub features: Vec<String>,
     pub disabled: HashSet<String>,
     pub checked: HashMap<String, bool>,
-    /// Forevector: labels set in place of the schema's, as View › Interface scale's current
+    /// Labels set in place of the schema's, as View › Interface scale's current
     /// scale (`set_native_menu_label`).
     pub labels: HashMap<String, String>,
 }
@@ -163,11 +163,11 @@ fn platform_entries<'a>(items: &'a [MenuEntry], features: &[String]) -> Vec<&'a 
 }
 
 fn item_enabled(entry: &MenuEntry, disabled: &HashSet<String>) -> bool {
-    // Forevector: an item that only shows a value is never enabled.
+    // An item that only shows a value is never enabled.
     !entry.disabled && entry.id.as_ref().is_none_or(|id| !disabled.contains(id))
 }
 
-/// Forevector: the label the app set for the item, else the schema's.
+/// The label the app set for the item, else the schema's.
 fn entry_label<'a>(entry: &'a MenuEntry, labels: &'a HashMap<String, String>) -> &'a str {
     entry
         .id
@@ -302,7 +302,7 @@ fn schema_groups() -> serde_json::Result<Vec<MenuGroup>> {
     serde_json::from_str(include_str!("../../generated/menu.json"))
 }
 
-/// Forevector: whether the schema has an item `id`, shown or hidden.
+/// Whether the schema has an item `id`, shown or hidden.
 fn is_schema_item(entries: &[MenuEntry], id: &str) -> bool {
     entries
         .iter()
@@ -446,7 +446,7 @@ pub fn set_native_menu_checked<R: tauri::Runtime>(
     }
 }
 
-/// Forevector: shows `label` on the schema item `id`, as View › Interface scale's current scale.
+/// Shows `label` on the schema item `id`, as View › Interface scale's current scale.
 /// A menu that hides the item now, or is not built yet, shows it once it builds the item.
 #[tauri::command]
 pub fn set_native_menu_label<R: tauri::Runtime>(
@@ -516,7 +516,8 @@ pub fn install_app_menu<R: tauri::Runtime>(
             if let Some(accelerator) = &items.check_updates.accelerator {
                 check_updates = check_updates.accelerator(accelerator);
             }
-            app_menu = app_menu.item(&check_updates.build(app)?);
+            // Check for Updates… sits apart from About, between separators.
+            app_menu = app_menu.separator().item(&check_updates.build(app)?);
         }
         app_menu
             .separator()
@@ -755,7 +756,7 @@ mod tests {
         }
     }
 
-    // Forevector: View › Interface scale's first item shows the scale the app set, greyed out.
+    // View › Interface scale's first item shows the scale the app set, greyed out.
     #[test]
     fn shows_the_interface_scale_greyed_out() {
         let view = groups()

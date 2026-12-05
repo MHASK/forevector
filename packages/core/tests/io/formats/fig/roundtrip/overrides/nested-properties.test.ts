@@ -1,14 +1,14 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { parseFigBuffer } from '@onnich/fig'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 import {
   componentPropertyDefinitions,
   createComponentPropertyId
-} from '@open-pencil/scene-graph/components'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@onnich/scene-graph/components'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { createEditor } from '#core/editor'
 import { releaseFigPopulationWorker } from '#core/kiwi/fig/population/client'

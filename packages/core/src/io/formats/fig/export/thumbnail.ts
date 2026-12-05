@@ -1,13 +1,18 @@
 import { toUint8Array } from 'js-base64'
 
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import type { Rect, Size } from '@open-pencil/scene-graph/primitives'
+import type { CanvasKit } from '@onnich/canvaskit'
+import type { SceneGraph } from '@onnich/scene-graph'
+import type { Rect, Size } from '@onnich/scene-graph/primitives'
 
 import type { SkiaRenderer } from '#core/canvas'
 import { IS_BROWSER, IS_TAURI } from '#core/constants'
 import type { ThumbnailSubject } from '#core/io/formats/fig/thumbnail-page'
-import { renderThumbnail, thumbnailFrame } from '#core/io/formats/raster'
+import {
+  renderThumbnail,
+  renderThumbnailInParts,
+  thumbnailFrame,
+  type RasterSlices
+} from '#core/io/formats/raster'
 
 const THUMBNAIL_1X1 = toUint8Array(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg=='
@@ -21,6 +26,11 @@ export interface FigThumbnailOptions {
   ck?: CanvasKit
   renderer?: SkiaRenderer
   renderHeadlessThumbnail?: boolean
+  /**
+   * Slices of the main thread to draw the preview over, as the editor gives a save,
+   * so drawing a large page never holds up the person's input; drawn at once without them.
+   */
+  slices?: RasterSlices
 }
 
 /** The preview a `.fig` file carries, and the page region it shows. */
@@ -44,7 +54,20 @@ async function renderFigThumbnailPNG(
   { pageId, nodeIds }: ThumbnailSubject,
   options: FigThumbnailOptions
 ): Promise<Uint8Array | null> {
-  const { ck, renderer } = options
+  const { ck, renderer, slices } = options
+  if (ck && renderer && slices) {
+    return renderThumbnailInParts(
+      ck,
+      renderer,
+      graph,
+      pageId,
+      THUMBNAIL_WIDTH,
+      THUMBNAIL_HEIGHT,
+      slices,
+      'contain',
+      nodeIds
+    )
+  }
   if (ck && renderer) {
     return renderThumbnail(
       ck,

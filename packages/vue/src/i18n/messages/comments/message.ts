@@ -1,7 +1,7 @@
 import { params } from '@nanostores/i18n'
 
 /**
- * Forevector: copy for one message of a comment thread (user, 2026-12-04: comment-mode parity):
+ * Copy for one message of a comment thread (user, 2026-12-04: comment-mode parity):
  * its hover buttons and menu, editing it in place, its reactions, and the emoji picker's search,
  * sections and skin tones.
  */

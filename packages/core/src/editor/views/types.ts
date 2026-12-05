@@ -32,7 +32,7 @@ export interface EditorRestrictions {
    */
   readOnly: boolean
   /**
-   * Forevector: a read-only document that may still be commented on, as for someone a file is
+   * A read-only document that may still be commented on, as for someone a file is
    * shared with to comment: it keeps the Comment tool beside Move and Hand.
    */
   comments?: boolean

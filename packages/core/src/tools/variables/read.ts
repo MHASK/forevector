@@ -5,7 +5,7 @@ import {
   VARIABLE_TYPES,
   type Variable,
   type VariableType
-} from '@open-pencil/scene-graph'
+} from '@onnich/scene-graph'
 
 import type { FigmaAPI } from '#core/figma-api'
 import { graphOf } from '#core/figma-api/graph'

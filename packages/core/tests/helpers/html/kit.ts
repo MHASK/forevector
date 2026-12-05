@@ -1,5 +1,5 @@
-import { readHTMLDocument } from '@open-pencil/core/io/formats/html/import'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import { readHTMLDocument } from '@onnich/core/io/formats/html/import'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 
 /** A small design system's theme and components, as a page marks them for import. */
 export const THEME = `

@@ -2,12 +2,12 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 
 import * as v from 'valibot'
 
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { materializeDocument, parseFigBuffer } from '@open-pencil/fig'
-import { initCodec, type NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { setInstanceOverride } from '@open-pencil/scene-graph/instances/overrides'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import { exportFigFile } from '@onnich/core/io/formats/fig'
+import { materializeDocument, parseFigBuffer } from '@onnich/fig'
+import { initCodec, type NodeChange } from '@onnich/kiwi/fig/codec'
+import { SceneGraph } from '@onnich/scene-graph'
+import { setInstanceOverride } from '@onnich/scene-graph/instances/overrides'
+import { guid } from '@onnich/test-support/fig/guid'
 
 // Figma stores fill on the child and keeps that axis fixed in the frame's own sizing; a hugging
 // value there wins over the fill, so a filled row or button opened in Figma shrank to its content.

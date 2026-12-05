@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 
-import { useSelectionColors } from '@open-pencil/vue/controls/selection-colors'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useSelectionColors } from '@onnich/vue/controls/selection-colors'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import ReplaceColorsButton from '@/components/forevector/search/ReplaceColorsButton.vue'
@@ -12,7 +12,7 @@ import PanelSection from '@/components/ui/panel/PanelSection.vue'
 import SelectionColorRow from './SelectionColorRow.vue'
 
 /**
- * Forevector: how many colours show before "See all N colors", as Figma lists a few. A large
+ * How many colours show before "See all N colors", as Figma lists a few. A large
  * selection holds a hundred colours, whose rows took a thousand elements on each selection.
  */
 const SHOWN_COLORS = 8
@@ -22,7 +22,7 @@ const selection = useSelectionColors()
 const panels = useMessages('panels')
 const store = useEditorStore()
 
-// Forevector: every colour shows once asked for, until the selection changes.
+// Every colour shows once asked for, until the selection changes.
 const showsAll = ref(false)
 watch(
   () => store.state.selectedIds,
@@ -47,10 +47,10 @@ function onPickerOpenChange(open: boolean) {
     :label="panels.selectionColors"
     data-test-id="selection-colors"
   >
-    <!-- Forevector: Replace color, to give a colour a variable or replace it across the file. -->
+    <!-- Replace color, to give a colour a variable or replace it across the file. -->
     <template #actions><ReplaceColorsButton /></template>
     <div class="flex flex-col gap-2">
-      <!-- Forevector: rows of their own, kept in place, so a new selection redraws only what changed. -->
+      <!-- Rows of their own, kept in place, so a new selection redraws only what changed. -->
       <SelectionColorRow
         v-for="(entry, index) in rows"
         :key="index"

@@ -4,7 +4,7 @@ import { uniq } from 'es-toolkit'
 import * as v from 'valibot'
 
 /**
- * Forevector: who publishes the desktop app and what a release build carries
+ * Who publishes the desktop app and what a release build carries
  * (`desktop/forevector-release.json`). A fork changes this file to release from its own repository.
  */
 export const releaseConfigSchema = v.object({

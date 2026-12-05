@@ -1,13 +1,13 @@
 import { useNow } from '@vueuse/core'
 import { computed, toValue, type MaybeRefOrGetter } from 'vue'
 
-import { useLocale } from '@open-pencil/vue/i18n'
+import { useLocale } from '@onnich/vue/i18n'
 
 const HOUR = 3_600_000
 const DAY = 24 * HOUR
 
 /**
- * Forevector: how long an invitation has left, in whole days, or in hours on its last day, as
+ * How long an invitation has left, in whole days, or in hours on its last day, as
  * "6 days" or "5 hours" in the person's language; empty without an expiry.
  */
 export function invitationTimeLeft(expiresAt: string, now: number, locale: string): string {

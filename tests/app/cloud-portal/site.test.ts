@@ -1,7 +1,7 @@
 import { describe, expect, spyOn, test } from 'bun:test'
 
-import type { CloudAccountStatus } from '@open-pencil/cloud/contract'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import type { CloudAccountStatus } from '@onnich/cloud/contract'
+import { asDouble } from '@onnich/test-support/doubles'
 
 import {
   enterCloudSite,

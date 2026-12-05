@@ -1,13 +1,13 @@
 import { tool } from 'ai'
 import { isPlainObject } from 'es-toolkit'
 
-import { graphFromPageSnapshot } from '@open-pencil/core'
+import { graphFromPageSnapshot } from '@onnich/core'
 import {
   registerComponentCatalog,
   isAtomicTool,
   toolsToAI,
   type AIAdapterOptions
-} from '@open-pencil/core/tools'
+} from '@onnich/core/tools'
 
 import {
   currentRun,
@@ -52,7 +52,7 @@ export function createAITools(
   store: EditorStore,
   diagnosticContext?: AIDiagnosticContext,
   encodeModelImage?: AIAdapterOptions['encodeModelImage'],
-  // Forevector: the chat's lane in the document, its own run beside other chats' (`reply/run.ts`).
+  // The chat's lane in the document, its own run beside other chats' (`reply/run.ts`).
   lane = EDITOR_RUN_LANE
 ) {
   const libraryService = useLibraryService()
@@ -63,7 +63,7 @@ export function createAITools(
     aiToolDefinitions,
     {
       getFigma: () => {
-        // Forevector: the agent pages, selects, and scrolls in the run's own view, never the person's.
+        // The agent pages, selects, and scrolls in the run's own view, never the person's.
         const figma = makeFigmaFromStore(
           store,
           runPageId(store, lane),
@@ -79,9 +79,15 @@ export function createAITools(
       executeTool: async (def, figma, args, { toolCallId }) => {
         // The call belongs to the reply that made it, even if a later one starts meanwhile.
         const run = currentRun(store, lane)
-        // Forevector: a task run's edit keeps out of frames other agents hold (`agent/lanes.ts`).
-        const result = await runInLane(store, lane, def.name, args, (allowed) =>
-          runEditorTool({ store, figma, def, args: allowed, reply: { run, toolCallId } })
+        // A task run's edit keeps out of frames other agents hold (`agent/lanes.ts`).
+        const result = await runInLane(
+          store,
+          lane,
+          def.name,
+          args,
+          () => figma,
+          (allowed) =>
+            runEditorTool({ store, figma, def, args: allowed, reply: { run, toolCallId } })
         )
         return withUndoNote(result, takeRunUndoNote(store, currentRun(store, lane)))
       },

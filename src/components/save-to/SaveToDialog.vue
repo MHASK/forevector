@@ -4,7 +4,7 @@ import { RadioGroupItem, RadioGroupRoot } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { formatStorageBytes } from '@/app/storage/format-bytes'
 import AppButton from '@/components/ui/button/AppButton.vue'
@@ -96,7 +96,7 @@ const errors = computed(() => ({
                   v-else-if="entry.kind === 'workspace'"
                   :class="ui.choiceIcon()"
                 />
-                <!-- Forevector: a folder in a git repository (forevector/git/destinations.ts). -->
+                <!-- A folder in a git repository (forevector/git/destinations.ts). -->
                 <icon-lucide-folder-git-2
                   v-else-if="entry.kind === 'git'"
                   :class="ui.choiceIcon()"
@@ -145,7 +145,7 @@ const errors = computed(() => ({
         :heading="t.savePublicHeading"
         :description="t.savePublicDescription"
       />
-      <!-- Forevector: a git folder is chosen next, on this computer. -->
+      <!-- A git folder is chosen next, on this computer. -->
       <p v-else-if="chosen?.kind === 'git'" :class="ui.note()">
         {{ git.saveToNote }}
       </p>

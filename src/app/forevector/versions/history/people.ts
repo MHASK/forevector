@@ -1,11 +1,11 @@
 /**
- * Forevector: who a moment or an impact names, by the members of the file's project as its
+ * Who a moment or an impact names, by the members of the file's project as its
  * server lists them; "You" for this device's person, and nobody's id shown raw when a name is
  * known.
  */
 import { computed, shallowRef, toValue, watch, type MaybeRefOrGetter } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { listHomeCloudMembers } from '@/app/cloud/integration'
 import type { EditorStore } from '@/app/editor/session'

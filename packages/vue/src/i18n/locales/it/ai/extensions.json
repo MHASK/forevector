@@ -36,7 +36,7 @@
   "stdioEnabled": "Usa questo server",
   "stdioContinue": "Continua",
   "stdioApproveTitle": "Consentire l’esecuzione di questo comando?",
-  "stdioApproveDescription": "Tomadora avvia questo programma quando un modello ha bisogno dei suoi strumenti, con il tuo accesso a questo computer. Consentilo solo se ti fidi.",
+  "stdioApproveDescription": "Onnich avvia questo programma quando un modello ha bisogno dei suoi strumenti, con il tuo accesso a questo computer. Consentilo solo se ti fidi.",
   "stdioApproveVariables": "Con {names} impostate.",
   "stdioAllow": "Consenti",
   "stdioBack": "Indietro",

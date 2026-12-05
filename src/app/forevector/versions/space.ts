@@ -1,5 +1,5 @@
 /**
- * Forevector: branch records in a work space's Yjs document, beside its tasks. Like the rest of the
+ * Branch records in a work space's Yjs document, beside its tasks. Like the rest of the
  * space they reach the project's members peer to peer and the server's text copy; they hold text
  * only, never a snapshot's bytes (`snapshots.ts`).
  *
@@ -21,7 +21,7 @@
 import * as v from 'valibot'
 import * as Y from 'yjs'
 
-import { WORK_SPACE_ROOTS } from '@open-pencil/cloud/contract'
+import { WORK_SPACE_ROOTS } from '@onnich/cloud/contract'
 
 import { stampSchema } from '@/app/forevector/work/schema'
 import type { Stamp } from '@/app/forevector/work/types'

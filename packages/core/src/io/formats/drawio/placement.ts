@@ -1,7 +1,7 @@
-import type { DrawIOGeometry } from '@open-pencil/drawio'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { DrawIOGeometry } from '@onnich/drawio'
+import type { SceneNode } from '@onnich/scene-graph'
+import Matrix, { type Mat3 } from '@onnich/scene-graph/matrix'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 /** A cell with no box or points, for the fields a cell leaves unset. */
 export const EMPTY_GEOMETRY: DrawIOGeometry = {

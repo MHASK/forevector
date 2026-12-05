@@ -44,7 +44,7 @@ describe('document access resolution', () => {
         .set({ createdBy: 'viewer' })
         .where('id', '=', context.documentId)
         .execute()
-      // Forevector: a workspace viewer never edits, even what they made; viewing a workspace file
+      // A workspace viewer never edits, even what they made; viewing a workspace file
       // includes commenting on it, as in Figma.
       expect(
         await resolveDocumentAccess(context.runtime.database, 'viewer', context.documentId)
@@ -98,7 +98,7 @@ describe('document access resolution', () => {
         canManageSharing: true,
         sources: ['owner', 'workspace']
       })
-      // Forevector: viewing a workspace file includes commenting on it, as in Figma.
+      // Viewing a workspace file includes commenting on it, as in Figma.
       expect(
         await resolveDocumentAccess(context.runtime.database, 'viewer', context.documentId)
       ).toEqual({
@@ -106,7 +106,7 @@ describe('document access resolution', () => {
         canManageSharing: false,
         sources: ['workspace']
       })
-      // Forevector: a workspace viewer never edits, whatever a grant to them says.
+      // A workspace viewer never edits, whatever a grant to them says.
       expect(
         await resolveDocumentAccess(context.runtime.database, 'promoted', context.documentId)
       ).toEqual({

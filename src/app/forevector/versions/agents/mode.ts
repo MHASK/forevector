@@ -1,5 +1,5 @@
 /**
- * Forevector: the three ways an agent run works (versions-build.md, Agent modes), chosen per run
+ * The three ways an agent run works (versions-build.md, Agent modes), chosen per run
  * in Start in agent, with each project's default remembered on this device:
  *
  * - `live` (the default): the agent edits the document the person is in, the task's branch, in
@@ -14,7 +14,7 @@ import { useLocalStorage } from '@vueuse/core'
 import * as v from 'valibot'
 import { ref, type Ref } from 'vue'
 
-import { IS_BROWSER } from '@open-pencil/core/constants'
+import { IS_BROWSER } from '@onnich/core/constants'
 
 import type { AgentRun, SpaceId } from '@/app/forevector/work/types'
 
@@ -55,7 +55,7 @@ const stored: Ref<Record<string, AgentMode>> = IS_BROWSER
 
 /** The mode a project's runs start in unless the person picks another. */
 export function projectAgentMode(space: SpaceId): AgentMode {
-  // Forevector: a project with no mode of its own takes this device's, from Settings > AI.
+  // A project with no mode of its own takes this device's, from Settings > AI.
   return stored.value[space] ?? deviceAgentMode()
 }
 
@@ -63,7 +63,7 @@ export function setProjectAgentMode(space: SpaceId, mode: AgentMode): void {
   stored.value = { ...stored.value, [space]: mode }
 }
 
-/** Forevector: the entry under which Settings > AI keeps the device's mode, beside the projects'. */
+/** The entry under which Settings > AI keeps the device's mode, beside the projects'. */
 const DEVICE_KEY = '*'
 
 /** How runs work on this device in a project that has no mode of its own (Settings > AI). */

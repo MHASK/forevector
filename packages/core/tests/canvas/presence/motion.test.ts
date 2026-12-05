@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+import type { Rect, Vector } from '@onnich/scene-graph/primitives'
 
 import { clearOfPointer, screenDown, tiltMatrix, turnPoint } from '#core/canvas/presence/clearance'
 import {

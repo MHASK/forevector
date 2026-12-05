@@ -2,9 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import { bound, KIT, kit, named, THEME, values, VARIABLES } from '#core-tests/helpers/html/kit'
 
-import { readHTMLDocument } from '@open-pencil/core/io/formats/html/import'
-import { variableUnit } from '@open-pencil/dom-css/export'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import { readHTMLDocument } from '@onnich/core/io/formats/html/import'
+import { variableUnit } from '@onnich/dom-css/export'
+import type { SceneNode } from '@onnich/scene-graph'
 
 describe('variables from custom properties', () => {
   test('hold each mode, keep aliases, and resolve calc()', async () => {

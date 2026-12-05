@@ -3,15 +3,15 @@ import type { Chat } from '@ai-sdk/vue'
 import type { UIMessage } from 'ai'
 import { computed, provide, shallowRef, useTemplateRef, watch } from 'vue'
 
-import { providerKind } from '@open-pencil/core/constants'
-import { errorMessage } from '@open-pencil/std/errors'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { providerKind } from '@onnich/core/constants'
+import { errorMessage } from '@onnich/std/errors'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { isAttachableImageFile, revokeImagePreviewURL } from '@/app/ai/attachment/image/prepare'
 import { useChatContext } from '@/app/ai/chat/compaction/limits'
 import { compactionOf } from '@/app/ai/chat/compaction/marker'
 import { useChatCompaction } from '@/app/ai/chat/compaction/use'
-// Forevector: the panel shows the chat instance its parent provides, else the editor's.
+// The panel shows the chat instance its parent provides, else the editor's.
 import { injectChatInstance } from '@/app/ai/chat/instance'
 import { leadingCommand, type LeadingCommand } from '@/app/ai/chat/references/command'
 import { useChatRunLocation } from '@/app/ai/chat/run-location'
@@ -30,7 +30,7 @@ import {
 import { useChatReview } from '@/app/ai/review/use'
 import { didHitStepLimit } from '@/app/ai/tools'
 import { cloudBillingURL } from '@/app/cloud/integration'
-// Forevector: the document identity moved to app/document, shared with Home's work.
+// The document identity moved to app/document, shared with Home's work.
 import { documentIdentity } from '@/app/document/identity'
 import { useRoomAgentChats } from '@/app/forevector/teammates/room-agent/chat'
 import { directionsBrief, startChatDirections } from '@/app/forevector/work/agent/chat-directions'
@@ -76,7 +76,7 @@ const {
   clearQueuedMessages
 } = instance.queue
 const ai = useMessages('ai')
-// Forevector: the editor's chat shows agents' questions while a file is in front; another
+// The editor's chat shows agents' questions while a file is in front; another
 // instance's panel, as Home's agent pane, while none is (`asks/placement.ts`).
 const askPlace = instance.followsActiveTab ? 'editor' : 'home'
 const dates = useDateFormat()
@@ -84,7 +84,7 @@ const followedRunLocation = useChatRunLocation()
 // Another instance's reply runs on its own document, not the one in front.
 const runLocation = computed(() => (instance.followsActiveTab ? followedRunLocation.value : null))
 
-// Forevector: a panel shown on an instance's reply in progress, as an agent run's, picks it up.
+// A panel shown on an instance's reply in progress, as an agent run's, picks it up.
 const chat = shallowRef<Chat<UIMessage> | null>(
   instance.followsActiveTab ? null : instance.liveChat.value
 )
@@ -115,8 +115,6 @@ const submission = useChatSubmission({
     runSetup: ai.value.aiSetupRun,
     agentSetup: {
       'companion-missing': ai.value.chatPiCompanionMissing,
-      'companion-outdated': ai.value.chatPiCompanionOutdated,
-      'mcp-outdated': ai.value.chatMCPOutdated,
       'pi-sign-in': ai.value.chatPiSignIn,
       'pi-model': ai.value.chatPiModel
     }
@@ -495,7 +493,7 @@ function failureAction(failedId: string | undefined): { label: string; run: () =
     : { label: ai.value.retryRequest, run: () => retryFailed(failedId) }
 }
 watch(
-  // Forevector: only the editor's chat follows the tab in front; another keeps its own place.
+  // Only the editor's chat follows the tab in front; another keeps its own place.
   () =>
     instance.followsActiveTab
       ? ([activeTab.value?.id, activeTab.value?.store.state.preparation] as const)
@@ -546,7 +544,7 @@ function handleStop() {
       :transcript="subagentThread.transcript.value"
       @back="subagentThread.close"
     />
-    <!-- Forevector: the room's shared agent sessions are listed and opened with the conversations
+    <!-- The room's shared agent sessions are listed and opened with the conversations
          (`forevector/teammates/room-agent/chat.ts`); one open shows in the chat's place. -->
     <ChatHistory
       v-else
@@ -579,11 +577,11 @@ function handleStop() {
     <p v-if="history.storageError.value" role="alert" class="px-3 py-2 text-xs text-error">
       {{ ai.chatStorageFailed }}
     </p>
-    <!-- Forevector: the connect rows in place of a settings link (ChatConnectAI), over a composer
+    <!-- The connect rows in place of a settings link (ChatConnectAI), over a composer
          that keeps a draft and offers "Set up an agent" but sends nothing until one connects. -->
     <RoomAgentChat v-if="roomChats.session.value" :session="roomChats.session.value" />
     <ChatConnectAI v-else-if="!isConfigured" />
-    <!-- Forevector: agents' questions over the composer, never a window over the file (asks/). -->
+    <!-- Agents' questions over the composer, never a window over the file (asks/). -->
     <AgentAsks
       v-if="!roomChats.session.value && !isConfigured && !messages.length"
       :place="askPlace"

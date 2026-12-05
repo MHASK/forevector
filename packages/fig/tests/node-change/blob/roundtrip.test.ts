@@ -13,8 +13,8 @@ import {
   encodeVectorNetworkBlob,
   decodeVectorNetworkBlob,
   textPathStartSegment
-} from '@open-pencil/fig/node-change'
-import type { VectorNetwork } from '@open-pencil/scene-graph'
+} from '@onnich/fig/node-change'
+import type { VectorNetwork } from '@onnich/scene-graph'
 describe('vectorNetworkBlob round-trip', () => {
   test('empty network', () => {
     const network: VectorNetwork = { vertices: [], segments: [], regions: [] }

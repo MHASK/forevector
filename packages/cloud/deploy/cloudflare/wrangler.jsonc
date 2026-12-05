@@ -1,10 +1,10 @@
-// Tomadora Cloud on Cloudflare Workers. To deploy, copy this folder next to it (for example to
+// Onnich Cloud on Cloudflare Workers. To deploy, copy this folder next to it (for example to
 // deploy/mine), add your deployment TOML as tomadora-cloud.toml, replace the values marked below,
 // and run `wrangler deploy --assets "$(git rev-parse --show-toplevel)/dist-cloud"` there, after
 // `bun run build:packages`: the Worker runs Cloud's build, whose emails are compiled Vue components.
 // The self-hosting guide walks through it.
 {
-  // Forevector: Tomadora's names here and in the TOML's.
+  // Onnich's names here and in the TOML's.
   "name": "tomadora-cloud",
   "main": "worker.ts",
   "compatibility_date": "2026-10-01",

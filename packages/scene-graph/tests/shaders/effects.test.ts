@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type Effect } from '@open-pencil/scene-graph'
-import { scaleNodeChanges } from '@open-pencil/scene-graph/scaling'
+import { SceneGraph, type Effect } from '@onnich/scene-graph'
+import { scaleNodeChanges } from '@onnich/scene-graph/scaling'
 import {
   createShaderEffect,
   restoreShaderEffects,
@@ -9,9 +9,9 @@ import {
   shaderEffectNumber,
   shaderEffectsReach,
   shaderEffectsSampleRadius
-} from '@open-pencil/scene-graph/shaders'
+} from '@onnich/scene-graph/shaders'
 
-// Forevector: shader effects as the scene graph keeps them, notes them for formats without them,
+// Shader effects as the scene graph keeps them, notes them for formats without them,
 // and scales them.
 
 const blur: Effect = {

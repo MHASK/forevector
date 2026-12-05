@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: the Tasks tab's list, Aura's `TasksListView` (aura-shell
+ * The Tasks tab's list, Aura's `TasksListView` (aura-shell
  * `components/tasks/TasksListView.tsx`, `components/ui/tasks-list.tsx`) value for value:
  * - `list`: `.ui-tasks-list` (tasks-list.css:2-7).
  * - `groupHeader`: `.ui-tasks-group-header` (tasks-list.css:8-19), sticky, 36 tall, padded 10 and

@@ -1,5 +1,5 @@
-import { slideRows } from '@open-pencil/scene-graph/slides'
-import { randomHex } from '@open-pencil/std/random'
+import { slideRows } from '@onnich/scene-graph/slides'
+import { randomHex } from '@onnich/std/random'
 
 import { createMotionPreviewActions } from '#core/editor/motion/preview'
 import { nextFrame } from '#core/editor/next-frame'
@@ -219,7 +219,7 @@ export function createPresentActions(ctx: EditorContext) {
   ctx.onEditorEvent('page:changed', stopBuildPreview)
 
   return {
-    // Forevector: Motion mode's playhead on the canvas, beside the Animate tab's build preview.
+    // Motion mode's playhead on the canvas, beside the Animate tab's build preview.
     ...createMotionPreviewActions(ctx),
     present,
     presentFrames,

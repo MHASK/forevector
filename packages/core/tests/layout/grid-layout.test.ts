@@ -2,11 +2,11 @@ import { describe, expect, test } from 'bun:test'
 
 import { autoFrame, fixed, fr, gridFrame, pageId, rect } from '#core-tests/helpers/layout'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { computeLayout, computeAllLayouts } from '@open-pencil/core/layout'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { maxOf } from '@open-pencil/std/arrays'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { computeLayout, computeAllLayouts } from '@onnich/core/layout'
+import { SceneGraph } from '@onnich/scene-graph'
+import { maxOf } from '@onnich/std/arrays'
+import { getNodeOrThrow } from '@onnich/test-support/assert'
 
 describe('Grid Layout', () => {
   describe('basic grid', () => {

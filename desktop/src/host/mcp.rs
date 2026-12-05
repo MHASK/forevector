@@ -1,4 +1,4 @@
-//! OpenPencil's MCP server as the app runs it. The app makes its tokens: the server's own, which
+//! Onnich's MCP server as the app runs it. The app makes its tokens: the server's own, which
 //! opens everything and stays with the app and the discovery file that other programs read; the
 //! client token for agents and MCP clients; and an app token that only registers the editor. The
 //! editor gets the last two. The server asks the app over its standard streams before a tool
@@ -90,7 +90,7 @@ pub struct ConsentRequest {
     pub path: String,
     #[serde(default)]
     pub client: Option<String>,
-    /// Forevector: `work` for a work tool's step (`stdioPathConsent`), whose `path` is only a
+    /// `work` for a work tool's step (`stdioPathConsent`), whose `path` is only a
     /// summary of `action` and `detail`.
     #[serde(default)]
     pub kind: Option<String>,
@@ -101,7 +101,7 @@ pub struct ConsentRequest {
 }
 
 impl ConsentRequest {
-    /// Forevector: the step a work tool asks about, as a sentence and what it touches, when the
+    /// The step a work tool asks about, as a sentence and what it touches, when the
     /// question is one.
     pub fn work_step(&self) -> Option<(String, Vec<String>)> {
         if self.kind.as_deref() != Some("work") {
@@ -178,8 +178,8 @@ mod tests {
                 detail: Vec::new(),
             })
         );
-        assert_eq!(consent_request("OpenPencil MCP server"), None);
-        // Forevector: a work step is asked as itself.
+        assert_eq!(consent_request("Onnich MCP server"), None);
+        // A work step is asked as itself.
         let work = consent_request(
             r#"{"type":"consent","id":4,"tool":"archive_files","access":"write","path":"Archive files: A","client":"codex","kind":"work","risk":"archive","action":"Archive files","detail":["A"]}"#,
         )

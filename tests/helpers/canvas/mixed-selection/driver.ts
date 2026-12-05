@@ -25,10 +25,7 @@ export function mixedSelectionDriver(page: () => Page) {
     },
 
     select(...layers: MixedLayer[]) {
-      return page().evaluate(
-        (select) => window.openPencil?.getStore?.().select(select),
-        idsOf(layers)
-      )
+      return page().evaluate((select) => window.onnich?.getStore?.().select(select), idsOf(layers))
     },
 
     /** One field of each layer, in the order asked. */
@@ -36,7 +33,7 @@ export function mixedSelectionDriver(page: () => Page) {
       return page().evaluate(
         ({ key, select }) =>
           select.map((id) => {
-            const node = window.openPencil?.getStore?.().graph.getNode(id)
+            const node = window.onnich?.getStore?.().graph.getNode(id)
             return node ? structuredClone(node[key as keyof typeof node] ?? null) : null
           }) as unknown[],
         { key, select: idsOf(layers) }
@@ -44,7 +41,7 @@ export function mixedSelectionDriver(page: () => Page) {
     },
 
     undo() {
-      return page().evaluate(() => window.openPencil?.getStore?.().undoAction())
+      return page().evaluate(() => window.onnich?.getStore?.().undoAction())
     }
   }
 }

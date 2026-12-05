@@ -1,6 +1,10 @@
 import { documentsContract, type CloudAPIErrorCode } from '#cloud/contract'
 import { documentTokenRoutes } from '#cloud/server/api/tokens'
 import {
+  roomProtocolErrorCode,
+  type RoomProtocolService
+} from '#cloud/server/collaboration/room-protocol'
+import {
   DocumentConflictError,
   DocumentForbiddenError,
   DocumentInTrashError,
@@ -27,9 +31,10 @@ function documentErrorCode(error: unknown): CloudAPIErrorCode | null {
   if (error instanceof DocumentPurgeFailedError) return 'purge_failed'
   if (error instanceof UploadInvalidError) return 'invalid_upload'
   if (error instanceof DocumentKindMismatchError) return 'wrong_document_kind'
-  // Forevector: a content write to a server that doesn't store team files.
+  // A content write to a server that doesn't store team files.
   if (error instanceof TeamFileStorageOffError) return 'team_storage_off'
-  return null
+  // A file whose room uses a newer room protocol than the editor.
+  return roomProtocolErrorCode(error)
 }
 
 /** Answers a document domain error with its code, and lets every other error through. */
@@ -44,7 +49,11 @@ export async function documentErrors<T>(options: { next: () => Promise<T> }): Pr
 }
 
 /** The documents routes, as the contract describes them, for the signed-in actor. */
-export function createDocumentProcedures(service: DocumentService) {
+export function createDocumentProcedures(
+  service: DocumentService,
+  // Keeps editors on older room protocols out of files whose rooms they would break.
+  rooms?: RoomProtocolService
+) {
   const documents = implement(documentsContract)
     .$context<SignedInProcedureContext>()
     .use(grantReach(documentTokenRoutes))
@@ -85,15 +94,37 @@ export function createDocumentProcedures(service: DocumentService) {
     summary: documents.summary.handler(async ({ context, input }) => ({
       document: await service.summary(context.actor.userId, input.params.documentId)
     })),
-    download: documents.download.handler(async ({ context, input }) => ({
-      document: await service.download(context.actor.userId, input.params.documentId)
-    })),
-    createUpload: documents.createUpload.handler(async ({ context, input }) =>
-      service.createUpload(context.actor.userId, input.params.documentId, input.body)
-    ),
-    commitUpload: documents.commitUpload.handler(async ({ context, input }) => ({
-      document: await service.commitUpload(context.actor.userId, input.params.uploadId, input.body)
-    })),
+    download: documents.download.handler(async ({ context, input }) => {
+      const document = await service.download(context.actor.userId, input.params.documentId)
+      const admission = await rooms?.admit(
+        input.params.documentId,
+        context.actor.userId,
+        context.roomProtocol ?? 1
+      )
+      return { document: { ...document, roomProtocol: admission?.roomProtocol === 2 ? 2 : 1 } }
+    }),
+    createUpload: documents.createUpload.handler(async ({ context, input }) => {
+      await rooms?.refuseWrite(
+        context.actor.userId,
+        input.params.documentId,
+        context.roomProtocol ?? 1
+      )
+      return service.createUpload(context.actor.userId, input.params.documentId, input.body)
+    }),
+    commitUpload: documents.commitUpload.handler(async ({ context, input }) => {
+      await rooms?.refuseUpload(
+        context.actor.userId,
+        input.params.uploadId,
+        context.roomProtocol ?? 1
+      )
+      return {
+        document: await service.commitUpload(
+          context.actor.userId,
+          input.params.uploadId,
+          input.body
+        )
+      }
+    }),
     requestImageUploads: documents.requestImageUploads.handler(async ({ context, input }) =>
       service.requestImageUploads(context.actor.userId, input.params.documentId, input.body)
     ),

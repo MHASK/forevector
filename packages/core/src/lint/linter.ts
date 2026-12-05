@@ -1,9 +1,9 @@
 import { uniq } from 'es-toolkit'
 
-import type { SceneGraph, SceneNode, SharedStyleType, VariableType } from '@open-pencil/scene-graph'
-import { colorToHex } from '@open-pencil/scene-graph/color'
-import { GENERATED_FRAME_TYPES, generatedFrameOwner } from '@open-pencil/scene-graph/generated'
-import { sharedStyleLayers, sharedStyleTypeForKind } from '@open-pencil/scene-graph/shared-styles'
+import type { SceneGraph, SceneNode, SharedStyleType, VariableType } from '@onnich/scene-graph'
+import { colorToHex } from '@onnich/scene-graph/color'
+import { GENERATED_FRAME_TYPES, generatedFrameOwner } from '@onnich/scene-graph/generated'
+import { sharedStyleLayers, sharedStyleTypeForKind } from '@onnich/scene-graph/shared-styles'
 
 import { presets } from './presets'
 import { allRules } from './rules'

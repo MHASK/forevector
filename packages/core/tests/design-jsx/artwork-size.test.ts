@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { designJSXRenderer } from '@open-pencil/core/design-jsx'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { fetchStub } from '@open-pencil/test-support/fetch'
+import { designJSXRenderer } from '@onnich/core/design-jsx'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
+import { fetchStub } from '@onnich/test-support/fetch'
 
 import { createIconifyAPIClient } from '#core/icons/api'
 import { buildIconData } from '#core/icons/artwork'

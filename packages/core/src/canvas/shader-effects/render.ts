@@ -1,14 +1,14 @@
-import type { Canvas, ImageFilter } from '@open-pencil/canvaskit'
-import type { SceneNode, ShaderEffectParams } from '@open-pencil/scene-graph'
-import type { Mat3 } from '@open-pencil/scene-graph/matrix'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Canvas, ImageFilter } from '@onnich/canvaskit'
+import type { SceneNode, ShaderEffectParams } from '@onnich/scene-graph'
+import type { Mat3 } from '@onnich/scene-graph/matrix'
+import type { Color } from '@onnich/scene-graph/primitives'
 import {
   drawnShaderEffects,
   hasDrawnShaderEffect,
   shaderEffectColor,
   shaderEffectNumber,
   shaderEffectSampleRadius
-} from '@open-pencil/scene-graph/shaders'
+} from '@onnich/scene-graph/shaders'
 
 import { resetEffectLayerPaint } from '#core/canvas/renderer/paints'
 import { compiledProgram } from '#core/canvas/renderer/shaders'
@@ -28,7 +28,7 @@ import vignetteSource from './vignette.sksl?raw'
 import waveSource from './wave.sksl?raw'
 
 /**
- * Forevector: a layer's shader effects (`scene-graph/shaders/effects`), drawn as one Skia image
+ * A layer's shader effects (`scene-graph/shaders/effects`), drawn as one Skia image
  * filter over everything the layer draws, as its CSS-style filters are: each effect runs on the
  * last one's result, in the layer's order. They open where the layer's other layers do, after its
  * position and before its rotation and flips, so each program takes the layer's own axes as

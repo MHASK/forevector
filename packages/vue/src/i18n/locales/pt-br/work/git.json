@@ -9,7 +9,7 @@
   "bareRepo": "{repo} não tem uma pasta de trabalho para salvar",
   "detachedHead": "{repo} não está em nenhum branch. Mude para um branch e tente de novo.",
   "repoBusy": "{repo} está no meio de um merge ou rebase. Termine-o e tente de novo.",
-  "newerFormat": "Este arquivo foi salvo por uma versão mais nova do Tomadora, então abre somente para leitura.",
+  "newerFormat": "Este arquivo foi salvo por uma versão mais nova do Onnich, então abre somente para leitura.",
   "openFolderTitle": "Abrir uma pasta .tomadora",
   "notGitFile": "Escolha uma pasta cujo nome termine em .tomadora",
   "notInRepository": "Essa pasta não está em um repositório git",

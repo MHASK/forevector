@@ -1,7 +1,7 @@
 //! A layer's bound values written into its record, for consumers that read records rather than
 //! scene graph layers, as Figler's effective records did.
 
-use open_pencil_fig::model::{self, NodeChange, Number, NumberUnits};
+use onnich_fig::model::{self, NodeChange, Number, NumberUnits};
 
 use super::fields::{EffectProperty, Field, Target};
 use super::passes::BoundValue;

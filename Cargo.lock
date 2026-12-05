@@ -418,7 +418,6 @@ dependencies = [
 [[package]]
 name = "blitz-dom"
 version = "0.3.0-beta.4"
-source = "git+https://github.com/open-pencil/blitz?rev=84da6715832992a43cf2b44d4477b4ebf2cf3f78#84da6715832992a43cf2b44d4477b4ebf2cf3f78"
 dependencies = [
  "app_units",
  "atomic_refcell",
@@ -464,7 +463,6 @@ dependencies = [
 [[package]]
 name = "blitz-html"
 version = "0.3.0-beta.4"
-source = "git+https://github.com/open-pencil/blitz?rev=84da6715832992a43cf2b44d4477b4ebf2cf3f78#84da6715832992a43cf2b44d4477b4ebf2cf3f78"
 dependencies = [
  "blitz-dom",
  "blitz-traits",
@@ -475,7 +473,6 @@ dependencies = [
 [[package]]
 name = "blitz-traits"
 version = "0.3.0-beta.4"
-source = "git+https://github.com/open-pencil/blitz?rev=84da6715832992a43cf2b44d4477b4ebf2cf3f78#84da6715832992a43cf2b44d4477b4ebf2cf3f78"
 dependencies = [
  "atomic_refcell",
  "bitflags 2.13.2",
@@ -1138,7 +1135,6 @@ dependencies = [
 [[package]]
 name = "debug_timer"
 version = "0.1.3"
-source = "git+https://github.com/open-pencil/blitz?rev=84da6715832992a43cf2b44d4477b4ebf2cf3f78#84da6715832992a43cf2b44d4477b4ebf2cf3f78"
 
 [[package]]
 name = "defmt"
@@ -3788,80 +3784,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
-name = "open"
-version = "5.4.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f9cfef937e9c486488c7e3d949ae31c0f1d06bdacd75b99c086cb35356e30408"
-dependencies = [
- "dunce",
- "is-wsl",
- "libc",
-]
-
-[[package]]
-name = "open-pencil"
+name = "onnich"
 version = "0.3.0"
 dependencies = [
- "open-pencil-fig",
- "open-pencil-scene-graph",
+ "onnich-fig",
+ "onnich-scene-graph",
 ]
 
 [[package]]
-name = "open-pencil-fig"
-version = "0.3.0"
-dependencies = [
- "bitflags 2.13.2",
- "miniz_oxide 0.9.1",
- "rawzip",
- "rustc-hash",
- "serde",
- "serde_bytes",
- "serde_json",
- "typed-index-collections",
- "zrip-core",
- "zrip-decode",
- "zrip-encode",
-]
-
-[[package]]
-name = "open-pencil-fig-model-gen"
-version = "0.0.0"
-dependencies = [
- "prettyplease",
- "proc-macro2",
- "quote",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "open-pencil-html-engine"
-version = "0.0.0"
-dependencies = [
- "blitz-dom",
- "blitz-html",
- "blitz-traits",
- "cssparser 0.38.0",
- "parley",
- "serde_json",
- "stylo",
- "stylo_dom",
- "stylo_static_prefs",
- "stylo_traits",
- "url",
-]
-
-[[package]]
-name = "open-pencil-scene-graph"
-version = "0.2.0"
-dependencies = [
- "open-pencil-fig",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "open_pencil"
-version = "0.18.0-beta.5"
+name = "onnich-desktop"
+version = "0.18.0-beta.6"
 dependencies = [
  "arboard",
  "base64 0.22.1",
@@ -3910,6 +3842,70 @@ dependencies = [
  "which",
  "windows 0.62.2",
  "zstd",
+]
+
+[[package]]
+name = "onnich-fig"
+version = "0.3.0"
+dependencies = [
+ "bitflags 2.13.2",
+ "miniz_oxide 0.9.1",
+ "rawzip",
+ "rustc-hash",
+ "serde",
+ "serde_bytes",
+ "serde_json",
+ "typed-index-collections",
+ "zrip-core",
+ "zrip-decode",
+ "zrip-encode",
+]
+
+[[package]]
+name = "onnich-fig-model-gen"
+version = "0.0.0"
+dependencies = [
+ "prettyplease",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
+name = "onnich-html-engine"
+version = "0.0.0"
+dependencies = [
+ "blitz-dom",
+ "blitz-html",
+ "blitz-traits",
+ "cssparser 0.38.0",
+ "parley",
+ "serde_json",
+ "stylo",
+ "stylo_dom",
+ "stylo_static_prefs",
+ "stylo_traits",
+ "url",
+]
+
+[[package]]
+name = "onnich-scene-graph"
+version = "0.2.0"
+dependencies = [
+ "onnich-fig",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "open"
+version = "5.4.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f9cfef937e9c486488c7e3d949ae31c0f1d06bdacd75b99c086cb35356e30408"
+dependencies = [
+ "dunce",
+ "is-wsl",
+ "libc",
 ]
 
 [[package]]
@@ -5737,7 +5733,6 @@ dependencies = [
 [[package]]
 name = "stylo_taffy"
 version = "0.3.0-beta.4"
-source = "git+https://github.com/open-pencil/blitz?rev=84da6715832992a43cf2b44d4477b4ebf2cf3f78#84da6715832992a43cf2b44d4477b4ebf2cf3f78"
 dependencies = [
  "bitflags 2.13.2",
  "stylo",
@@ -5916,7 +5911,6 @@ dependencies = [
 [[package]]
 name = "taffy"
 version = "0.15.0"
-source = "git+https://github.com/open-pencil/taffy?rev=e20c1cf14fe0df3172f295784e623702084be030#e20c1cf14fe0df3172f295784e623702084be030"
 dependencies = [
  "serde",
  "slotmap",

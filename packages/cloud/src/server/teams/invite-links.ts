@@ -16,8 +16,8 @@ import type { WorkspaceInvitationResolver } from '#cloud/server/sharing/invitati
 import { WorkspaceInvitationInvalidError } from '#cloud/server/workspaces/members'
 import type { Kysely, Transaction } from 'kysely'
 
-import { randomHex } from '@open-pencil/std/random'
-import { DAY_MS } from '@open-pencil/std/timing'
+import { randomHex } from '@onnich/std/random'
+import { DAY_MS } from '@onnich/std/timing'
 
 import { strongestRole } from './access'
 import { recordWorkspaceEvent } from './audit'
@@ -80,7 +80,7 @@ export type InviteLinkServiceOptions = {
 }
 
 /**
- * Forevector: links anyone may join a workspace, or one of its teams, with, at a role, until they
+ * Links anyone may join a workspace, or one of its teams, with, at a role, until they
  * expire or an administrator revokes them. They open at `/invitations/:id#secret`, as email
  * invitations do, so the same page and the same accept route serve both.
  */

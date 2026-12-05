@@ -2,7 +2,7 @@ import { easeOut, gridOf, INK, label, picture, progress, set, type Frame, type G
 import { packet } from './paths'
 import { line, plot, ring, scratchRaster } from './raster'
 
-/** Forevector: the link to a peer who went quiet, about 3.6 times as wide as it is tall. */
+/** The link to a peer who went quiet, about 3.6 times as wide as it is tall. */
 export const RECONNECTING_ASPECT = 3.6
 /** A ring's trip out from you, and a packet's along the line: slower than a breath. */
 const RING = 3.8

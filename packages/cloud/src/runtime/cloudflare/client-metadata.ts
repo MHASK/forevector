@@ -2,7 +2,7 @@ import dns from 'node:dns/promises'
 import { isIP } from 'node:net'
 
 import {
-  // eslint-disable-next-line @open-pencil/structure/no-mixed-case-acronym-identifiers -- Upstream export spelling.
+  // eslint-disable-next-line @onnich/structure/no-mixed-case-acronym-identifiers -- Upstream export spelling.
   validateClientIdUrl as validateClientIDURL
 } from '@better-auth/cimd'
 import type { ClientMetadataResourceFetch } from '@better-auth/oauth-provider'

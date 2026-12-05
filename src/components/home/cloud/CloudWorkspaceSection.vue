@@ -5,12 +5,12 @@ import { useRouter } from 'vue-router'
 import IconFolderInput from '~icons/lucide/folder-input'
 import IconLibrary from '~icons/lucide/library'
 
-import { type DocumentSummary, type ProjectSummary } from '@open-pencil/cloud/contract'
-import { errorMessage } from '@open-pencil/std/errors'
-import { useDocumentWorkspace } from '@open-pencil/vue/document/workspace'
-import { useMessages, useLocale } from '@open-pencil/vue/i18n'
+import { type DocumentSummary, type ProjectSummary } from '@onnich/cloud/contract'
+import { errorMessage } from '@onnich/std/errors'
+import { useDocumentWorkspace } from '@onnich/vue/document/workspace'
+import { useMessages, useLocale } from '@onnich/vue/i18n'
 
-// Forevector: canvas projects, listed beside the workspace's files.
+// Canvas projects, listed beside the workspace's files.
 import { listCloudCanvases, trashCloudCanvas } from '@/app/cloud/canvas/documents'
 import { cloudCanvasPath } from '@/app/cloud/canvas/link'
 import { cloudSyncState } from '@/app/cloud/documents/status'
@@ -19,7 +19,7 @@ import { listHomeCloudMembers, type HomeCloudMember } from '@/app/cloud/home-fil
 import { findCloudServer } from '@/app/cloud/servers/store'
 import { cloudAPIClient, cloudConnection } from '@/app/cloud/sessions/connection'
 import { CLOUD_STORAGE_PROVIDER_ID } from '@/app/cloud/sessions/token'
-// Forevector: what Home shows of the workspace, and filing its files under projects.
+// What Home shows of the workspace, and filing its files under projects.
 import {
   homeScope,
   inHomeScope,
@@ -38,7 +38,7 @@ import {
   setLibraryReach
 } from '@/app/cloud/teams/structure'
 import { openWorkspaceMembers } from '@/app/cloud/workspaces/manage'
-// Forevector: a project's activity, on its page.
+// A project's activity, on its page.
 import type { ActivityTarget } from '@/app/forevector/activity/entries'
 import { openActivityTarget } from '@/app/forevector/activity/files'
 import {
@@ -99,7 +99,7 @@ const activityCopy = useMessages('work/activity')
 const ui = fileBrowser()
 const dates = useDateFormat()
 const online = useOnline()
-const view = useLocalStorage<'grid' | 'list'>('open-pencil:home-files-view', 'grid')
+const view = useLocalStorage<'grid' | 'list'>('onnich:home-files-view', 'grid')
 const location = computed<StorageLocation>(() => ({
   providerId: CLOUD_STORAGE_PROVIDER_ID,
   profileId: serverId,
@@ -147,7 +147,7 @@ const usage = computedAsync<{ usedBytes: number; totalBytes: number | null } | n
   }
 }, null)
 
-// Forevector: the workspace's canvas projects, read with its files; they open in the canvas.
+// The workspace's canvas projects, read with its files; they open in the canvas.
 const router = useRouter()
 /** Bumped when a canvas goes to Trash here, so the list reads again. */
 const canvasesRevision = ref(0)
@@ -160,7 +160,7 @@ watch(location, () => {
   fallback.value = []
   void files.refresh()
 })
-// Forevector: a file moved, or a team or project changed, lists the workspace again.
+// A file moved, or a team or project changed, lists the workspace again.
 watch(teamsRevision, () => void files.refresh())
 const browser = computed(() => workspaceBrowser(serverId, workspace.id))
 const scope = computed(() => homeScope(workspace.id, browser.value))
@@ -170,12 +170,12 @@ const scoped = computed(() => {
   if (team) return { heading: team.name, subtitle: workspace.name }
   if (scope.value.kind === 'drafts')
     return { heading: teams.value.drafts, subtitle: workspace.name }
-  // Forevector: every file of the workspace is All projects, as Figma's sidebar names it.
-  return { heading: fileMessages.value.allFolders, subtitle: workspace.name }
+  // Every file of the workspace is All projects, as Home's sidebar names it.
+  return { heading: teams.value.allProjects, subtitle: workspace.name }
 })
 const place = computed(() => ({ serverId, workspaceId: workspace.id }))
 
-// Forevector: the page as Figma's file browser shows it. The header names it; under it, a team's
+// The page as Figma's file browser shows it. The header names it; under it, a team's
 // projects, files, and members are tabs, and so are a workspace's files and all its projects.
 /** The page's name for the file browser's header: the project, the team, or Drafts. */
 const heading = defineModel<string>('heading')
@@ -211,7 +211,7 @@ const tab = computed(
   () => tabs.value.find((entry) => entry.id === chosenTab.value)?.id ?? tabs.value[0]?.id ?? 'files'
 )
 const note = computed(() => (tabs.value.length ? null : (scoped.value.subtitle ?? null)))
-// Forevector: a project's activity, shown in place of its files while the person asks for it.
+// A project's activity, shown in place of its files while the person asks for it.
 const activityShown = ref(false)
 watch(scopeKey, () => {
   activityShown.value = false
@@ -228,7 +228,7 @@ const usageLabel = computed(() => {
 /** A project's card: how many files it holds, over the newest one's preview. */
 function projectCard(entry: ProjectSummary): CloudProjectCard {
   const inside = files.documents.value.filter((document) => document.projectId === entry.id)
-  // Forevector: its canvas projects count too.
+  // Its canvas projects count too.
   const canvasCount = canvases.value.filter((canvas) => canvas.projectId === entry.id).length
   const newest = inside.reduce<StorageDocument | null>(
     (latest, document) => (!latest || document.updatedAt > latest.updatedAt ? document : latest),
@@ -302,7 +302,7 @@ function copyLink(row: CloudDocumentRow) {
   const url = cloudFileLink(serverId, row.id, row.kind === 'canvas')
   if (url) void navigator.clipboard.writeText(url)
 }
-// Forevector: the card menu's Rename, Duplicate, Archive and Open in new tab (card-actions.ts).
+// The card menu's Rename, Duplicate, Archive and Open in new tab (card-actions.ts).
 const work = useWorkStore()
 const notifications = useNotificationMessages()
 async function attempt(change: () => Promise<void>) {
@@ -377,7 +377,7 @@ watch(
   { immediate: true }
 )
 
-// Forevector: this device's copies don't know their project, so offline they all show.
+// This device's copies don't know their project, so offline they all show.
 const listed = computed(() =>
   files.error.value
     ? fallback.value
@@ -428,7 +428,7 @@ function archiveOf(id: string, projectId: string | null | undefined) {
   return { archived, archivable }
 }
 /**
- * Files and canvases in one list, the newest first. Forevector: archived files leave it, as Home's
+ * Files and canvases in one list, the newest first. Archived files leave it, as Home's
  * list hides them until "Hiding archived" is switched off, where they unarchive.
  */
 const rows = computed<CloudDocumentRow[]>(() =>
@@ -470,7 +470,7 @@ watch(deleting, (document) => {
     ? t.value.homeTrashLibraryDescription({ name: document.library.name })
     : t.value.homeTrashMoveDescription
 })
-// Forevector: a canvas has no copy on this device to sync, so the server trashes it at once. The
+// A canvas has no copy on this device to sync, so the server trashes it at once. The
 // dialog keeps its name while it animates closed.
 const trashingCanvas = shallowRef<DocumentSummary | null>(null)
 const trashCanvasOpen = ref(false)
@@ -506,7 +506,7 @@ function open(row: CloudDocumentRow) {
   void openStorageDocumentInNewTab(document, location.value).catch(() => undefined)
 }
 
-/** Forevector: opens the file an activity row names, where it happened when its tab can say. */
+/** Opens the file an activity row names, where it happened when its tab can say. */
 async function openActivity(fileId: string, target: ActivityTarget | null) {
   const row = rows.value.find((candidate) => candidate.id === fileId)
   const document = listed.value.find((candidate) => candidate.id === fileId)
@@ -524,7 +524,7 @@ async function openActivity(fileId: string, target: ActivityTarget | null) {
 function refresh() {
   void refreshHomeCloud({ fresh: true })
   void files.refresh()
-  // Forevector: and its teams and projects.
+  // And its teams and projects.
   void loadWorkspaceBrowser(serverId, workspace.id)
 }
 </script>
@@ -539,7 +539,7 @@ function refresh() {
   >
     <template #actions>
       <span v-if="usageLabel" :class="ui.toolNote()">{{ usageLabel }}</span>
-      <!-- Forevector: the project's activity, in place of its files. -->
+      <!-- The project's activity, in place of its files. -->
       <IconButton
         v-if="project"
         :label="activityCopy.activity"

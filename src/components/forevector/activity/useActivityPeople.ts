@@ -1,5 +1,5 @@
 /**
- * Forevector: who an activity row names, and the face it starts with, as Home's rows show a file's
+ * Who an activity row names, and the face it starts with, as Home's rows show a file's
  * owner (`HomeListRow.vue`): a person's picture, or their letters on their member ground, this
  * person's own face too. An agent has the logo of the AI system it is instead (`agent`, null for
  * the agent mark). Names are the activity's own
@@ -7,7 +7,7 @@
  */
 import { computed, toValue, type MaybeRefOrGetter } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useCollabIdentity } from '@/app/collab/identity'
 import type { ActivityWho } from '@/app/forevector/activity/entries'

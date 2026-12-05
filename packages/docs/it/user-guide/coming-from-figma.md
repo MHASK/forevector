@@ -1,23 +1,23 @@
 ---
 pageClass: guide
 title: Arrivare da Figma
-description: Porta i tuoi file e livelli Figma in OpenPencil, e scopri cosa funziona allo stesso modo e cosa funziona diversamente.
+description: Porta i tuoi file e livelli Figma in Onnich, e scopri cosa funziona allo stesso modo e cosa funziona diversamente.
 ---
 
 # Arrivare da Figma
 
-OpenPencil legge e scrive i file `.fig` di Figma e usa i nomi e le scorciatoie di Figma, quindi la maggior parte di ciò che sai funziona anche qui. I tuoi file restano tuoi: si riaprono in Figma ogni volta che ne hai bisogno.
+Onnich legge e scrive i file `.fig` di Figma e usa i nomi e le scorciatoie di Figma, quindi la maggior parte di ciò che sai funziona anche qui. I tuoi file restano tuoi: si riaprono in Figma ogni volta che ne hai bisogno.
 
 ## Portare i tuoi file
 
 1. In Figma, apri il file e scegli **File → Save local copy…**.
-2. In OpenPencil, apri il file `.fig`, oppure trascinalo sulla finestra. Vedi [Aprire e salvare](./files).
+2. In Onnich, apri il file `.fig`, oppure trascinalo sulla finestra. Vedi [Aprire e salvare](./files).
 
-Salvando in OpenPencil si ottiene un file `.fig` che si apre anche in Figma.
+Salvando in Onnich si ottiene un file `.fig` che si apre anche in Figma.
 
 ## Copiare livelli tra i due
 
-Seleziona dei livelli in Figma, premi <Keys mac="⌘ C" other="Ctrl C" /> e incollali in OpenPencil con <Keys mac="⌘ V" other="Ctrl V" />. Funziona anche al contrario. Riempimenti, contorni, effetti, testo, auto-layout, raggi degli angoli e tracciati vettoriali vengono conservati.
+Seleziona dei livelli in Figma, premi <Keys mac="⌘ C" other="Ctrl C" /> e incollali in Onnich con <Keys mac="⌘ V" other="Ctrl V" />. Funziona anche al contrario. Riempimenti, contorni, effetti, testo, auto-layout, raggi degli angoli e tracciati vettoriali vengono conservati.
 
 Le immagini nei livelli incollati vengono scaricate da Figma, quindi il file Figma da cui provengono deve essere uno che puoi aprire. <Keys mac="⌥ ⌘ C" other="Ctrl Alt C" /> e <Keys mac="⌥ ⌘ V" other="Ctrl Alt V" /> copiano e incollano solo l’aspetto di un livello, anche da e verso Figma.
 
@@ -31,14 +31,14 @@ Le immagini nei livelli incollati vengono scaricate da Figma, quindi il file Fig
 
 ## Cosa funziona diversamente
 
-- **Librerie.** Le librerie del team di Figma non si collegano a OpenPencil. Per condividere componenti tra file qui, [pubblica una libreria OpenPencil](./component-libraries).
+- **Librerie.** Le librerie del team di Figma non si collegano a Onnich. Per condividere componenti tra file qui, [pubblica una libreria Onnich](./component-libraries).
 - **Stili.** Puoi applicare e scollegare gli stili, ma non ancora crearli o modificarli. Usa le [variabili](./variables) per nuovi colori e dimensioni.
 - **Le modalità delle variabili** si impostano su una cornice o una pagina in **Aspetto**, dove ogni raccolta ha sempre una riga.
 - **Font.** L’app desktop usa i font del tuo computer. Nel browser possono usarli anche Chrome ed Edge, dopo che lo hai consentito. Vedi [Scegliere un font](./text-editing#scegliere-un-font).
 - **La prototipazione** non c’è ancora. I componenti possono [funzionare come controlli](./components#far-funzionare-un-componente-come-un-controllo) in anteprima, come un interruttore che scatta.
-- **La cronologia delle versioni** è disponibile per i file su [OpenPencil Cloud](/cloud/).
+- **La cronologia delle versioni** è disponibile per i file su [Onnich Cloud](/cloud/).
 
-La [Matrice funzionalità Figma](/it/reference/figma-compatibility) elenca ogni funzionalità di Figma e fino a che punto OpenPencil la supporta.
+La [Matrice funzionalità Figma](/it/reference/figma-compatibility) elenca ogni funzionalità di Figma e fino a che punto Onnich la supporta.
 
 ## Al posto di plugin e Dev Mode
 

@@ -5,10 +5,10 @@ import {
   fontManager,
   missingGraphFontScripts,
   type FontFallbackScript
-} from '@open-pencil/core/text'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { repoPath } from '@open-pencil/test-support/paths'
+} from '@onnich/core/text'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
+import { repoPath } from '@onnich/test-support/paths'
 
 import { ensureGraphFonts } from '@/app/editor/fonts'
 describe('app font loading', () => {

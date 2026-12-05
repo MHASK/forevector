@@ -3,7 +3,7 @@ import { Primitive } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { inject, normalizeClass, useSlots, useTemplateRef, type HTMLAttributes } from 'vue'
 
-import { inputAdornment } from '@open-pencil/theme'
+import { inputAdornment } from '@onnich/theme'
 
 import type { ControlSize } from '@/theme/control'
 
@@ -46,7 +46,7 @@ const {
   size,
   state = 'idle'
 } = defineProps<AppInputProps>()
-/** Forevector: a field that names no size takes the size its dialog provides, else 28px. */
+/** A field that names no size takes the size its dialog provides, else 28px. */
 const fallbackSize = inject(appInputSizeKey, 'sm')
 
 /** Numbers, addresses, and passwords read left to right in a mirrored interface too. */

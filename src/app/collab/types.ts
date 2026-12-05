@@ -1,5 +1,5 @@
-import type { RoomStatus } from '@open-pencil/collab'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { RoomStatus } from '@onnich/collab'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import type { CursorChatWire } from '@/app/forevector/presence/chat/state'
 import type { AgentPresence, PersonPoint } from '@/app/presence/types'
@@ -18,9 +18,9 @@ export interface RemotePeer {
   hasFile?: boolean
   /** Present while the peer is in the room's voice call. */
   voice?: VoiceMembership
-  /** Forevector: the cursor chat they are typing or just sent (`forevector/presence/chat`). */
+  /** The cursor chat they are typing or just sent (`forevector/presence/chat`). */
   chat?: CursorChatWire
-  /** Forevector: when they came into the room, as they say, so a colour clash knows who moves. */
+  /** When they came into the room, as they say, so a colour clash knows who moves. */
   since?: number
 }
 

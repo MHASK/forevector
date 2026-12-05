@@ -3,7 +3,7 @@ import { PopoverContent, PopoverPortal, PopoverTrigger } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { computed, ref } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { CloudSyncState } from '@/components/home/cloud/types'
 import AppButton from '@/components/ui/button/AppButton.vue'
@@ -35,7 +35,7 @@ const {
   host: string
   savedAgo?: string | null
   viewOnly?: boolean
-  /** Forevector: view only, with comments, for someone the file is shared with to comment on. */
+  /** View only, with comments, for someone the file is shared with to comment on. */
   commentOnly?: boolean
   /** View only because the document's owner holds their whole storage allowance. */
   atStorageLimit?: boolean

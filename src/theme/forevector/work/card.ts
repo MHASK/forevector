@@ -1,7 +1,7 @@
 import { floatingMotion, floatingSurface } from '@/theme/overlay'
 
 /**
- * Forevector: a card of work, Aura's `WorkspacePreviewCard` (aura-shell
+ * A card of work, Aura's `WorkspacePreviewCard` (aura-shell
  * `components/ui/workspace-preview-card.tsx:90-131`) drawn value for value from its rules in
  * `components/ui/workflow-patterns.css:87-104, 171-236` and `interface.css:1000-1012`: a 12px muted
  * line with what it belongs to, its change counts in 11px mono (Aura's `Churn`) and the stage's glyph

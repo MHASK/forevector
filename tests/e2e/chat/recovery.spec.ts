@@ -5,7 +5,7 @@ test('recovering an unsaved document restores its selected conversation automati
   page
 }) => {
   await page.evaluate(async () => {
-    const editor = window.openPencil?.getStore?.()
+    const editor = window.onnich?.getStore?.()
     if (!editor) throw new Error('Missing editor')
     editor.createShape('RECTANGLE', 100, 100, 200, 100)
     await editor.persistRecoveryNow()
@@ -19,7 +19,7 @@ test('recovering an unsaved document restores its selected conversation automati
     .getByRole('button', { name: 'Conversation belonging to recovered document', exact: true })
     .click()
   await page.reload()
-  // Forevector: unsaved work waits in Home's file list, where a click opens it, not in a dialog.
+  // Unsaved work waits in Home's file list, where a click opens it, not in a dialog.
   await page.getByTestId('fv-rail-home').click()
   await page
     .getByTestId(/^home-list-row-unsaved:/)

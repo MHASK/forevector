@@ -2,7 +2,7 @@ import { describe, expect, jest, test } from 'bun:test'
 
 import { reactive, ref } from 'vue'
 
-import { createEditor } from '@open-pencil/core'
+import { createEditor } from '@onnich/core'
 
 import { createDocumentChanges } from '@/app/document/io/changes'
 import { createDocumentRecovery } from '@/app/document/recovery/controller'
@@ -399,6 +399,50 @@ describe('document recovery controller', () => {
       building()
       await settle()
       expect(written).toEqual([1, 2])
+    } finally {
+      recovery.disposeRecovery()
+      jest.useRealTimers()
+    }
+  })
+
+  test('writes a copy by itself once input stops, and one asked for at once', async () => {
+    jest.useFakeTimers()
+    const version = ref(0)
+    const store = createMemoryRecoveryStore()
+    let release: () => void = () => undefined
+    let waits = 0
+    const recovery = createDocumentRecovery({
+      state: reactive({ documentName: 'Draft' }),
+      version: () => version.value,
+      store,
+      recoveryId: 'recovery-1',
+      autosaves: () => false,
+      timing: { quietMs: 3000, maxWaitMs: 10_000, costSpacing: 10 },
+      now: () => 0,
+      buildFigFile: async () => new Uint8Array([version.value]),
+      whenInputStops: () => {
+        waits++
+        return new Promise<void>((resolve) => {
+          release = resolve
+        })
+      }
+    })
+    try {
+      version.value = 1
+      await settle()
+      jest.advanceTimersByTime(3000)
+      await settle()
+      // Due, it waits for input to stop.
+      expect(waits).toBe(1)
+      expect(await store.list()).toEqual([])
+      release()
+      await settle()
+      expect((await store.list()).length).toBe(1)
+      // A copy asked for, as a tab closes, is written without waiting.
+      version.value = 2
+      await recovery.persistNow()
+      expect(waits).toBe(1)
+      expect((await store.read('recovery-1'))?.figBytes[0]).toBe(2)
     } finally {
       recovery.disposeRecovery()
       jest.useRealTimers()

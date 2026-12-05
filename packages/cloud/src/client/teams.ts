@@ -29,7 +29,7 @@ import type {
 import type { CloudContractClient } from './contract'
 
 /**
- * Forevector: a workspace's teams, projects, and groups, who may do what in them, where files are
+ * A workspace's teams, projects, and groups, who may do what in them, where files are
  * filed, how people join by domain or invite link, and the audit log.
  */
 export function createTeamRequests(contract: CloudContractClient['teams']) {

@@ -1,4 +1,4 @@
-import type { BehaviourKind, InteractionState } from '@open-pencil/scene-graph/behaviours'
+import type { BehaviourKind, InteractionState } from '@onnich/scene-graph/behaviours'
 
 import type { MotionControl } from '#vue/controls/motion'
 import type { VariantDefinitionControl } from '#vue/controls/variants'

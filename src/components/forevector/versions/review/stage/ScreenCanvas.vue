@@ -11,9 +11,9 @@ import {
   type StyleValue
 } from 'vue'
 
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import type { Rect } from '@onnich/scene-graph/primitives'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import type { FrameDiffRender, FrameImage, Piece } from '@/app/forevector/versions/engine/types'
 import type { ReviewView } from '@/app/forevector/versions/review/changes'
@@ -41,7 +41,7 @@ import FramePixels from './FramePixels.vue'
 import LayerPopover from './LayerPopover.vue'
 
 /**
- * Forevector: a screen before and after (plans: `diff.md`, Simplified for design). Side by side
+ * A screen before and after (plans: `diff.md`, Simplified for design). Side by side
  * sets the two images beside each other, panned and zoomed together; Slider lays the after image
  * over the before and shows it past a divider dragged sideways. Changed layers are outlined in
  * screen pixels whatever the zoom: added green, changed yellow, a deleted one a red dashed ghost

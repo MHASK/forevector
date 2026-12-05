@@ -1,7 +1,7 @@
 {
-  "displayName": "Tomadora",
-  "description": "Ouvrez et modifiez les fichiers de design Tomadora (.fig, .jam, .deck) dans votre éditeur, avec l’app Tomadora que vous exécutez.",
-  "customEditor.displayName": "Tomadora",
-  "configuration.title": "Tomadora",
-  "configuration.appUrl": "Adresse de l’app web Tomadora qui ouvre vos fichiers de design, par exemple `http://localhost:1440` pour une app sur cet ordinateur. Utilisez https pour une app sur un autre ordinateur. Les fichiers ne s’ouvrent qu’une fois ce réglage défini."
+  "displayName": "Onnich",
+  "description": "Ouvrez et modifiez les fichiers de design Onnich (.fig, .jam, .deck) dans votre éditeur, avec l’app Onnich que vous exécutez.",
+  "customEditor.displayName": "Onnich",
+  "configuration.title": "Onnich",
+  "configuration.appUrl": "Adresse de l’app web Onnich qui ouvre vos fichiers de design, par exemple `http://localhost:1440` pour une app sur cet ordinateur. Utilisez https pour une app sur un autre ordinateur. Les fichiers ne s’ouvrent qu’une fois ce réglage défini."
 }

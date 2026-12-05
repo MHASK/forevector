@@ -6,7 +6,7 @@ import {
   stillPaintOf,
   withStillPaints
 } from '../paints/stills'
-import { OPEN_PENCIL_PLUGIN_DATA } from '../plugin-data/fields'
+import { ONNICH_PLUGIN_DATA } from '../plugin-data/fields'
 import type { Fill, SceneNode } from '../types'
 import type { ShaderPaint, ShaderPreset } from './schema'
 
@@ -15,7 +15,7 @@ type ShaderNode = Pick<SceneNode, 'fills' | 'strokes' | 'pluginData'>
 
 /** Every shader a node's fills and strokes draw, whether or not a paint still shows it. */
 export function readShaderPaints(node: Pick<SceneNode, 'pluginData'>): ShaderPaint[] {
-  return readStillPaints(node, OPEN_PENCIL_PLUGIN_DATA.shader)
+  return readStillPaints(node, ONNICH_PLUGIN_DATA.shader)
 }
 
 /**
@@ -27,7 +27,7 @@ export function shaderOfPaint(
   node: Pick<SceneNode, 'pluginData'>,
   paint: Fill
 ): ShaderPaint | null {
-  return stillPaintOf(node, paint, OPEN_PENCIL_PLUGIN_DATA.shader)
+  return stillPaintOf(node, paint, ONNICH_PLUGIN_DATA.shader)
 }
 
 /** Whether any paint of `node` draws a shader. */
@@ -44,7 +44,7 @@ export function withShaderPaints(
   paints: readonly Fill[],
   shaders: readonly ShaderPaint[] = []
 ): SceneNode['pluginData'] {
-  return withStillPaints(node, paints, OPEN_PENCIL_PLUGIN_DATA.shader, shaders)
+  return withStillPaints(node, paints, ONNICH_PLUGIN_DATA.shader, shaders)
 }
 
 /** A new paint that draws `preset`, and the shader entry it shows (`createStillPaint`). */

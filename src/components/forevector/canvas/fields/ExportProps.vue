@@ -7,7 +7,7 @@ import { computed, onBeforeUnmount, shallowRef } from 'vue'
  * format, removed with −; one button exports a file for every setting, named after the layer;
  * Preview shows what the first setting draws.
  */
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@onnich/std/errors'
 
 import {
   addExportSetting,

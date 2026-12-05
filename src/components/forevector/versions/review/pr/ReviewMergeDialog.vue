@@ -2,9 +2,9 @@
 import { tv } from 'tailwind-variants'
 import { computed, ref, shallowRef, watch } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { errorMessage } from '@onnich/std/errors'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import type { MergePlan, MergeSelection } from '@/app/forevector/versions/engine/types'
 import type { MergeOutcome } from '@/app/forevector/versions/lifecycle'
@@ -21,7 +21,7 @@ import AppCheckbox from '@/components/ui/toggle/AppCheckbox.vue'
 import dialogsTheme from '@/theme/forevector/versions/review/dialogs'
 
 /**
- * Forevector: merging a branch into main (plans: `diff.md`, Simplified for design), in Aura's
+ * Merging a branch into main (plans: `diff.md`, Simplified for design), in Aura's
  * `PrMergeDialog`: "Merge 6 screens into main" over a checkbox list of the changed screens, all
  * ticked; whatever a picked screen needs comes along, said in one muted line; why it can't merge
  * yet, honestly. Conflicts go as they were resolved in the Notes.

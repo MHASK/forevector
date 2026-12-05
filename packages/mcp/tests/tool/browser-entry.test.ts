@@ -2,10 +2,10 @@ import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 
-import { repoPath } from '@open-pencil/test-support/paths'
+import { repoPath } from '@onnich/test-support/paths'
 
 /**
- * Forevector: the app loads `@open-pencil/mcp/tools` in the browser (tool descriptors, the client
+ * The app loads `@onnich/mcp/tools` in the browser (tool descriptors, the client
  * token), so nothing that entry imports, within this package, may reach a Node built-in: a
  * `node:readline` import in a shared chunk stopped the editor from booting.
  */

@@ -3,13 +3,13 @@ import { guidSchema } from '#fig/node-change/slides/schema'
 import { easingFromKiwi } from '#fig/node-change/variable/easing'
 import * as v from 'valibot'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { guidToString } from '@onnich/kiwi/fig/guid'
 import {
   MOTION_PRESET_KINDS,
   type MotionPreset,
   type MotionPresetSetting
-} from '@open-pencil/scene-graph/motion'
+} from '@onnich/scene-graph/motion'
 
 const appliedPresetsSchema = v.looseObject({
   presets: v.array(
@@ -97,7 +97,7 @@ const KIND_PREFIX = 'motion.preset_name.'
 /**
  * A preset as the scene graph keeps it: the kind its definition names, the definition's
  * defaults with the instance's settings over them, and its start on the timeline. Null for
- * records of a preset OpenPencil does not know.
+ * records of a preset Onnich does not know.
  */
 export function motionPresetFromRecords({
   instance,

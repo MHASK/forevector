@@ -3,9 +3,9 @@ import { Socket } from 'node:net'
 
 import * as v from 'valibot'
 
-import { writeFileAtomic } from '@open-pencil/core/node/fs'
-import { errorMessage } from '@open-pencil/std/errors'
-import { DEADLINE_MS, SECOND_MS } from '@open-pencil/std/timing'
+import { writeFileAtomic } from '@onnich/core/node/fs'
+import { errorMessage } from '@onnich/std/errors'
+import { DEADLINE_MS, SECOND_MS } from '@onnich/std/timing'
 
 import { MCP_TOOL_SCOPES, type MCPToolScope } from '#mcp/tool/scope'
 import {
@@ -96,7 +96,7 @@ export async function writeDiscoveryFile(
  *
  * On success, returns the parsed DiscoveryInfo.
  *
- * Forevector: a server from before the folder's renames keeps its file under an old name, read
+ * An older server keeps its file under one of the folder's old names, read
  * when the current file names no running server (`getLegacyDiscoveryPaths`).
  */
 export async function readDiscoveryFile(
@@ -224,7 +224,7 @@ export async function removeStaleSocket(
   if (!exists) return
 
   // Verify the path is actually a socket before unlinking it.
-  // A misconfigured OPENPENCIL_MCP_SOCKET could point at a regular file;
+  // A misconfigured ONNICH_MCP_SOCKET could point at a regular file;
   // we must never delete non-socket paths.
   const stat = await lstat(socketPath).catch((e) => {
     if (isEnoent(e)) return null

@@ -1,5 +1,5 @@
 /**
- * Forevector: the commands outside agents learn about each other and their room with, sent by
+ * The commands outside agents learn about each other and their room with, sent by
  * the MCP server's teammate tools (`packages/mcp/src/tool/teammates/`): who is here, the frames
  * an agent holds and lets go of, and the comments addressed to it. Each answers for the agent of
  * the session the call came from, which it shows on the canvas as any call does.

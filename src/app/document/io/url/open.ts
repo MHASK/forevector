@@ -1,14 +1,14 @@
-import { BUILTIN_IO_FORMATS, IORegistry } from '@open-pencil/core/io'
+import { BUILTIN_IO_FORMATS, IORegistry } from '@onnich/core/io'
 import {
   fetchRemoteFile,
   RefusedPageError,
   remoteFileTitle,
   type RemoteFile
-} from '@open-pencil/core/io/remote'
-import type { DesignViewport } from '@open-pencil/dom-css'
-import { imageMimeType } from '@open-pencil/scene-graph/images'
-import { errorMessage } from '@open-pencil/std/errors'
-import { messageStores } from '@open-pencil/vue/i18n'
+} from '@onnich/core/io/remote'
+import type { DesignViewport } from '@onnich/dom-css'
+import { imageMimeType } from '@onnich/scene-graph/images'
+import { errorMessage } from '@onnich/std/errors'
+import { messageStores } from '@onnich/vue/i18n'
 
 import { pastePoint } from '@/app/editor/clipboard/paste/content'
 import { closeTab, createDocumentTab, openFileInNewTab } from '@/app/tabs'
@@ -60,7 +60,7 @@ function fetchFailure(error: unknown): string {
   return errorMessage(error)
 }
 
-/** What a web address holds that OpenPencil opens: a page, a design document, or a picture. */
+/** What a web address holds that Onnich opens: a page, a design document, or a picture. */
 export type OpenableRemoteFile = RemoteFile & {
   kind: 'html' | 'document' | 'svg' | 'image'
   /**
@@ -92,7 +92,7 @@ export interface WebPageOpenOptions {
 
 /**
  * Reads what a web address holds. Throws, with words for the person, when it cannot be read or
- * holds nothing OpenPencil opens, so the address can be corrected before anything opens.
+ * holds nothing Onnich opens, so the address can be corrected before anything opens.
  */
 export async function fetchWebAddress(url: URL, signal?: AbortSignal): Promise<OpenableRemoteFile> {
   const files = messageStores.files.get()

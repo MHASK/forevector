@@ -1,5 +1,5 @@
 /**
- * The toolbar popup: copy the whole page, or pick one element of it, then paste into a Tomadora
+ * The toolbar popup: copy the whole page, or pick one element of it, then paste into a Onnich
  * file. A page whose clipboard could not be written from inside it is copied from here, as the
  * popup has the click.
  */

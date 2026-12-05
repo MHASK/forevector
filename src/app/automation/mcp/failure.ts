@@ -1,21 +1,4 @@
-import { errorMessage } from '@open-pencil/std/errors'
-
-import { APP_VERSION } from '@/app/runtime/version'
-
-/**
- * The package and the entry point the desktop app starts.
- *
- * Kept here rather than in the spawner so Settings and setup can name them
- * without importing the spawning code.
- */
-export const MCP_PACKAGE_NAME = '@open-pencil/mcp'
-export const MCP_EXECUTABLE = 'openpencil-mcp-http'
-
-/** Exact package spec a user should install to match this app. */
-export const MCP_INSTALL_TARGET = `${MCP_PACKAGE_NAME}@${APP_VERSION}`
-
-/** Installs OpenPencil's MCP server at the version that matches the app. */
-export const MCP_INSTALL_COMMAND = `npm i -g ${MCP_INSTALL_TARGET}`
+import { errorMessage } from '@onnich/std/errors'
 
 /**
  * Why the local MCP server is unavailable.
@@ -33,7 +16,7 @@ export type MCPFailureCode =
   | 'rejected'
   | 'malformed'
   | 'unreachable'
-  // Forevector: the server runs, but no editor registered with it, so agents reach no document.
+  // The server runs, but no editor registered with it, so agents reach no document.
   | 'editor-not-connected'
   | 'unknown'
 
@@ -50,8 +33,9 @@ export interface MCPFailure {
 export const MCP_FAILURE_DETAIL_LIMIT = 400
 
 /**
- * Reasons a restart fixes. A missing or outdated server is fixed by installing it, which restarts
- * it; a refused command needs the app reinstalled with its permissions.
+ * Reasons a restart fixes. The desktop app ships its server (`desktop/src/host/bundled.rs`), so a
+ * missing one is fixed by the app's own release; a refused command needs the app reinstalled
+ * with its permissions.
  */
 const RESTART_FIXES: ReadonlySet<MCPFailureCode> = new Set([
   'exited',

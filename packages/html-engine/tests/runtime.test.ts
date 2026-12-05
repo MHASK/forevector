@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 import { join } from 'node:path'
 
-import { htmlToDesignDocument, type DesignDocument, type DesignElement } from '@open-pencil/dom-css'
-import { createHTMLEngineRuntime, loadHTMLEngine } from '@open-pencil/html-engine'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import { htmlToDesignDocument, type DesignDocument, type DesignElement } from '@onnich/dom-css'
+import { createHTMLEngineRuntime, loadHTMLEngine } from '@onnich/html-engine'
+import { maxOf, minOf } from '@onnich/std/arrays'
+import { FIXTURES } from '@onnich/test-support/paths'
 
 import { engineWithInter } from './helpers/engine'
 

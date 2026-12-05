@@ -1,5 +1,5 @@
-import { FigmaAPI, MAX_IMAGE_FETCH_BYTES } from '@open-pencil/core/figma-api'
-import { createCanvasKitRasterCodec } from '@open-pencil/core/io/formats/raster'
+import { FigmaAPI, MAX_IMAGE_FETCH_BYTES } from '@onnich/core/figma-api'
+import { createCanvasKitRasterCodec } from '@onnich/core/io/formats/raster'
 
 import { renderAutomationImage } from '@/app/automation/bridge/export-handlers'
 import type { EditorStore } from '@/app/editor/active-store'
@@ -15,7 +15,7 @@ const imageFetch = IS_TAURI
   : undefined
 
 /**
- * The Figma API an agent's call runs against, on `pageId`. Forevector: an agent never moves the
+ * The Figma API an agent's call runs against, on `pageId`. An agent never moves the
  * person's view: `figma.viewport` is the agent's own (`view`), and a page switch or a selection
  * the call makes is the agent's too, once `settleAgentView` hands it over (`agent-view.ts`).
  * Without `view` the call keeps them to itself.

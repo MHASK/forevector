@@ -47,7 +47,7 @@ export function toPostHogBatch(
       properties: {
         ...omit(event, ['name', 'timestamp']),
         ...build,
-        $lib: 'openpencil',
+        $lib: 'onnich',
         $process_person_profile: false,
         $geoip_disable: true
       }

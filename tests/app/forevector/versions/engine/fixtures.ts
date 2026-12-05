@@ -2,11 +2,11 @@
  * Engine tests' fixtures: a document in an editor (so merges record undo steps), a branch made
  * from a snapshot of it, and small builders for styles, variables and components.
  */
-import { createEditor } from '@open-pencil/core'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { createDefaultSourceMetadata } from '@open-pencil/scene-graph/node-defaults'
-import { internalCanvas } from '@open-pencil/scene-graph/shared-styles'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor } from '@onnich/core'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { createDefaultSourceMetadata } from '@onnich/scene-graph/node-defaults'
+import { internalCanvas } from '@onnich/scene-graph/shared-styles'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { diffThreeWay } from '@/app/forevector/versions/engine/diff'
 import { graphFromSnapshot, snapshotDocument } from '@/app/forevector/versions/engine/snapshot'

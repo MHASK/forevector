@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
 
-import { htmlToDesignDocument, htmlToSceneGraph } from '@open-pencil/dom-css'
-import { sceneGraphToDesignDocument, serializeHTML } from '@open-pencil/dom-css/export'
-import { designDocumentToSceneGraph } from '@open-pencil/dom-css/scene-graph'
-import { cardCSS, cardHTML, fixtureCSS, fixtureHTML } from '@open-pencil/test-support/dom-css'
+import { htmlToDesignDocument, htmlToSceneGraph } from '@onnich/dom-css'
+import { sceneGraphToDesignDocument, serializeHTML } from '@onnich/dom-css/export'
+import { designDocumentToSceneGraph } from '@onnich/dom-css/scene-graph'
+import { cardCSS, cardHTML, fixtureCSS, fixtureHTML } from '@onnich/test-support/dom-css'
 
 import { engineRuntime } from '../helpers/engine'
 
@@ -102,7 +102,7 @@ describe('HTML and CSS through the HTML engine', () => {
     const document = sceneGraphToDesignDocument(graph)
     const html = serializeHTML(document)
 
-    expect(html).toContain('OpenPencil')
+    expect(html).toContain('Onnich')
     expect(html).toContain('box-shadow')
   })
 

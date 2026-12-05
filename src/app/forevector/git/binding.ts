@@ -1,5 +1,5 @@
 /**
- * Forevector: a file kept in a git folder is one more storage place (user, 2026-12-04: "git not
+ * A file kept in a git folder is one more storage place (user, 2026-12-04: "git not
  * main storage, but one of the storage"). It is bound as any stored document is, by a
  * `StorageDocumentBinding` of the `git-folder` provider: the document is the absolute path of
  * its `<Name>.tomadora` folder, and the container the repository's root. Desktop only.

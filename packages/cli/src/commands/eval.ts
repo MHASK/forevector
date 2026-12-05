@@ -1,8 +1,8 @@
 import { defineCommand } from 'citty'
 
-import { flushPendingLayout } from '@open-pencil/core/figma-api'
-import { compileScript } from '@open-pencil/core/tools'
-import { errorMessage } from '@open-pencil/std/errors'
+import { flushPendingLayout } from '@onnich/core/figma-api'
+import { compileScript } from '@onnich/core/tools'
+import { errorMessage } from '@onnich/std/errors'
 
 import { isAppMode, requireFile, rpc } from '#cli/app/client'
 import { appPageTargetRPCArgs, pageOptions } from '#cli/app/target'

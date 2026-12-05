@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { FIGMA_RAW_NODE_FIELD_KEYS } from '@open-pencil/fig/node-change'
+import { FIGMA_RAW_NODE_FIELD_KEYS } from '@onnich/fig/node-change'
 
 const RAW_FIELD_COVERAGE = {
   rendered: [
@@ -61,7 +61,7 @@ const RAW_FIELD_COVERAGE = {
     'strokeJoin',
     'strokeWeight',
     'textAutoResize',
-    // Forevector: the Prototype tab.
+    // The Prototype tab.
     'overlayBackgroundAppearance',
     'overlayBackgroundInteraction',
     'overlayPositionType',

@@ -11,7 +11,7 @@ import { sceneNodeIcon } from '@/components/icons'
 /** A completion with the glyph its row shows: a layer's kind, a page, a skill, a command. */
 export interface ComposerCompletion extends Completion {
   icon: Component
-  /** Forevector: an `@` mention or a `/` command, which Aura's list draws each its own way. */
+  /** An `@` mention or a `/` command, which Aura's list draws each its own way. */
   kind: 'mention' | 'command'
 }
 

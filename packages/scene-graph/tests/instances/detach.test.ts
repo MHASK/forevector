@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { hasInstanceOverride, recordInstanceOverride } from '@open-pencil/scene-graph/instances'
+import { SceneGraph } from '@onnich/scene-graph'
+import { hasInstanceOverride, recordInstanceOverride } from '@onnich/scene-graph/instances'
 
 /** A card whose tag's label the card's component overrides, and an instance of the card. */
 function cardInstance() {

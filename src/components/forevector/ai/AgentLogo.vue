@@ -6,7 +6,7 @@ import { isAILogo } from '@/app/forevector/ai/agent-logo'
 
 import { AI_LOGO_ICONS } from './logo-icons'
 
-/** Forevector: the logo of the AI system an agent is, or the app's agent mark for one not known. */
+/** The logo of the AI system an agent is, or the app's agent mark for one not known. */
 const { logo } = defineProps<{ logo?: string | null }>()
 
 const known = computed(() => (isAILogo(logo) ? logo : null))

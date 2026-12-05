@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { parseIconName, type IconProvider } from '@open-pencil/core/icons'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { isIconModified, readIcon, type IconOptions } from '@open-pencil/scene-graph/icons'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { createEditor } from '@onnich/core'
+import { parseIconName, type IconProvider } from '@onnich/core/icons'
+import { SceneGraph } from '@onnich/scene-graph'
+import { isIconModified, readIcon, type IconOptions } from '@onnich/scene-graph/icons'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { getNodeOrThrow } from '@onnich/test-support/assert'
 
 import { buildIconData } from '#core/icons/artwork'
 const RED: Color = { r: 1, g: 0, b: 0, a: 1 }

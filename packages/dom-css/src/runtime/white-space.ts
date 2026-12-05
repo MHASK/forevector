@@ -1,5 +1,5 @@
 /**
- * Forevector: which text nodes lay out lines of their own. White space alone lays out none where
+ * Which text nodes lay out lines of their own. White space alone lays out none where
  * CSS collapses it, but a `pre` (and `pre-wrap`, `break-spaces`) keeps its spaces, so a row of
  * them is a line: skipping the blank rows at the top of ASCII art in a `pre` put its text that
  * many rows lower than the browser draws it. `pre-line` keeps only the line breaks.

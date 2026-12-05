@@ -2,8 +2,8 @@ import type { SceneGraphToDesignOptions } from '#dom-css/export/projection'
 import type { DesignStyleDeclaration } from '#dom-css/types'
 import { isEmptyObject, isEqual } from 'es-toolkit/predicate'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { findLayerByPath } from '@open-pencil/scene-graph/behaviours'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { findLayerByPath } from '@onnich/scene-graph/behaviours'
 
 import { behaviourTransitionCSS, transitionDeclarations } from '../transition'
 import { variantConditions } from './conditions'

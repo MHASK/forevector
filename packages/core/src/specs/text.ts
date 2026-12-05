@@ -1,19 +1,15 @@
 import type { ElementNode, Node } from 'comark/core'
 import { compact } from 'es-toolkit'
 
-import type {
-  CharacterStyleOverride,
-  SceneNode,
-  TextParagraphStyle
-} from '@open-pencil/scene-graph'
-import { SPEC_CODE_FONT_FAMILY } from '@open-pencil/scene-graph/generated'
+import type { CharacterStyleOverride, SceneNode, TextParagraphStyle } from '@onnich/scene-graph'
+import { SPEC_CODE_FONT_FAMILY } from '@onnich/scene-graph/generated'
 import {
   paragraphCount,
   paragraphStyleAt,
   PLAIN_PARAGRAPH,
   withListType
-} from '@open-pencil/scene-graph/text'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@onnich/scene-graph/text'
+import { appendAll } from '@onnich/std/arrays'
 
 import {
   BLOCK_TAGS,

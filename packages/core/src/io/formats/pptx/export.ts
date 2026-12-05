@@ -1,13 +1,13 @@
 import type PptxGenJS from 'pptxgenjs'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import { imageDataURL } from '@open-pencil/scene-graph/images'
-import TransformMatrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import { clipsChildren } from '@open-pencil/scene-graph/node-defaults'
-import { isDrawnPaint } from '@open-pencil/scene-graph/paints'
-import { slideSettings } from '@open-pencil/scene-graph/slides'
-import { lineHeightPixels, styleRunPieces, textLengthPixels } from '@open-pencil/scene-graph/text'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { getWorldMatrix } from '@onnich/scene-graph/coordinate'
+import { imageDataURL } from '@onnich/scene-graph/images'
+import TransformMatrix, { type Mat3 } from '@onnich/scene-graph/matrix'
+import { clipsChildren } from '@onnich/scene-graph/node-defaults'
+import { isDrawnPaint } from '@onnich/scene-graph/paints'
+import { slideSettings } from '@onnich/scene-graph/slides'
+import { lineHeightPixels, styleRunPieces, textLengthPixels } from '@onnich/scene-graph/text'
 
 import {
   hasUnsupportedTransform,

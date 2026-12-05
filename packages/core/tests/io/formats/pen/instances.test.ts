@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { layoutAuthoredNodes } from '@open-pencil/core/layout'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { parsePenFile, type PenDocument, type PenNode } from '@open-pencil/pen'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { layoutAuthoredNodes } from '@onnich/core/layout'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { parsePenFile, type PenDocument, type PenNode } from '@onnich/pen'
 
 const button: PenNode = {
   id: 'button',

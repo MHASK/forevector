@@ -16,11 +16,11 @@ import {
   solid
 } from '#core-tests/helpers/patterns'
 
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { renderNodesToImage } from '@open-pencil/core/io/formats/raster'
-import { SceneGraph, type Effect, type SceneNode } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SkiaRenderer } from '@onnich/core/canvas'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import { renderNodesToImage } from '@onnich/core/io/formats/raster'
+import { SceneGraph, type Effect, type SceneNode } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { patternTilesOf } from '#core/canvas/patterns/tiles'
 import { createGraphEventSubscription } from '#core/editor/graph-events'

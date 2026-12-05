@@ -29,7 +29,7 @@ import { arrowCursor, canvasDots, handles } from './props'
 import { built, type HeroScene } from './scene'
 
 /**
- * Forevector: option C, a design canvas plotted in characters that fills step by step. Sign in:
+ * Option C, a design canvas plotted in characters that fills step by step. Sign in:
  * you drag out the first frame. Team: teammates' pointers come in; one types into your frame while
  * the other draws a second. AI: the agent's scan resolves a card in the second frame, a lit ball
  * and its lines. Start: a third, phone-sized frame, and a prototype link from the first frame's

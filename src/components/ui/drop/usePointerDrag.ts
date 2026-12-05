@@ -1,5 +1,5 @@
 /**
- * Forevector: drag to move, driven by pointer events instead of HTML5 drag and drop: a Vue port
+ * Drag to move, driven by pointer events instead of HTML5 drag and drop: a Vue port
  * of Aura's `use-pointer-drag.ts` (aura-shell `components/ui/use-pointer-drag.ts`), the same
  * rules in Vue's terms.
  *

@@ -1,7 +1,7 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import { readableForeground } from '@open-pencil/scene-graph/color'
-import { WHITE } from '@open-pencil/scene-graph/constants'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Canvas } from '@onnich/canvaskit'
+import { readableForeground } from '@onnich/scene-graph/color'
+import { WHITE } from '@onnich/scene-graph/constants'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import type { PresenceCursor, SkiaRenderer } from '#core/canvas/renderer/skia'
 
@@ -11,7 +11,7 @@ import type { PresenceStyle } from './style'
 import { drawPresenceText, presenceText, type PresenceText } from './text'
 
 /*
- * Forevector: the text in a cursor's label and a name tab: white or ink on the person's colour,
+ * The text in a cursor's label and a name tab: white or ink on the person's colour,
  * the app's agent mark before an agent's name, and what it works on after it.
  */
 

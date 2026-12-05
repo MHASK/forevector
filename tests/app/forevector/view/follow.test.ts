@@ -6,7 +6,7 @@ import { createAgentView } from '@/app/presence/agent-view'
 import { addAgent, follow, presenceOf } from '@/app/presence/registry'
 
 /**
- * Forevector: only following moves the person's view to where an agent works, and stopping, by
+ * Only following moves the person's view to where an agent works, and stopping, by
  * a click on its face again, or by moving the view themselves, leaves the view where it is.
  */
 

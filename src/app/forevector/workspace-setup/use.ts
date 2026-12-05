@@ -1,6 +1,6 @@
 import { computed, shallowRef } from 'vue'
 
-import { CloudAPIError } from '@open-pencil/cloud/client'
+import { CloudAPIError } from '@onnich/cloud/client'
 
 import { findCloudServer, showCloudServerOnHome } from '@/app/cloud/servers/store'
 import { cloudConnection, refreshCloudConnection } from '@/app/cloud/sessions/connection'
@@ -33,7 +33,7 @@ function failureOf(error: unknown): WorkspaceSetupFailure {
 }
 
 /**
- * Forevector: setting up a workspace or a team, a step at a time in the first run's frame. Naming
+ * Setting up a workspace or a team, a step at a time in the first run's frame. Naming
  * makes it, so the steps after work in it: inviting sends each invitation (`./invite-rows`), and
  * the first project is made in a team, for a workspace one named after it. The last step lands on
  * Home in what was made; `land` shows it there.

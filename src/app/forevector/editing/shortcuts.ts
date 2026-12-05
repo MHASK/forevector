@@ -1,8 +1,8 @@
 import { computed } from 'vue'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { collapseAllLayers } from '@open-pencil/vue/editor/events'
-import type { EditorShortcut } from '@open-pencil/vue/editor/keyboard'
+import type { SceneNode } from '@onnich/scene-graph'
+import { collapseAllLayers } from '@onnich/vue/editor/events'
+import type { EditorShortcut } from '@onnich/vue/editor/keyboard'
 
 import { getActiveEditorStore, type EditorStore } from '@/app/editor/active-store'
 import { createCanvasMenuActions } from '@/app/editor/canvas/menu/actions'
@@ -54,7 +54,7 @@ function copyCode(store: EditorStore, format: CopyCodeFormat) {
 }
 
 /**
- * The editing keys Tomadora adds, as Figma has them: Resize to fit, Paste over selection, Paste
+ * The editing keys Onnich adds, as Figma has them: Resize to fit, Paste over selection, Paste
  * to replace, Collapse layers, Layout guides, and Copy link; and the zoom keys again, which zoom
  * into the selection while View › Preferences says so (`./zoom`). Then the reference's: Deselect,
  * the Copy as keys the canvas menu shows (PNG, Tailwind, React), the left panel's File and

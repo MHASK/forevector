@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test'
 
-import { buildFigmaClipboardHTML } from '@open-pencil/core/clipboard'
-import { FigmaAPI, type FigmaRectangleNode } from '@open-pencil/core/figma-api'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { buildFigmaClipboardHTML } from '@onnich/core/clipboard'
+import { FigmaAPI, type FigmaRectangleNode } from '@onnich/core/figma-api'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { createEditor } from '#core/editor'
 

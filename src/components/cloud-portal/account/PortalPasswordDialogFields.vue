@@ -2,7 +2,7 @@
 import * as v from 'valibot'
 import { computed, ref } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import AppFormField from '@/components/ui/input/AppFormField.vue'
 import AppPasswordInput from '@/components/ui/input/AppPasswordInput.vue'

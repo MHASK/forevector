@@ -144,7 +144,7 @@ fn finds_the_repository_and_its_branch() {
     assert_eq!(repo::open(&elsewhere.path().join(NAME)).unwrap(), None);
     assert!(matches!(
         repo::locate(&f.root.join("designs/Plain")),
-        Err(GitError::NotTomadoraFolder)
+        Err(GitError::NotOnnichFolder)
     ));
     assert!(matches!(
         repo::locate(&f.root.join(".git/x.tomadora")),
@@ -175,7 +175,7 @@ fn commits_the_folder_alone_and_leaves_what_the_person_staged() {
     let staged_before = git(&f.root, &["diff", "--cached", "--name-status"]);
 
     f.write(design_v1());
-    let made = f.commit("Save version: First look\n\nTomadora-Version: First look\n");
+    let made = f.commit("Save version: First look\n\nOnnich-Version: First look\n");
     assert!(!made.skipped);
     assert_eq!(made.summary, "Save version: First look");
 
@@ -185,7 +185,7 @@ fn commits_the_folder_alone_and_leaves_what_the_person_staged() {
     assert_eq!(head.id().to_string(), made.oid.clone().unwrap());
     assert_eq!(
         head.message().unwrap(),
-        "Save version: First look\n\nTomadora-Version: First look\n",
+        "Save version: First look\n\nOnnich-Version: First look\n",
         "the message is kept verbatim"
     );
     assert_eq!(head.author().name(), Some("Ana Designer"));

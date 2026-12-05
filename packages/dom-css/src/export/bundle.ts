@@ -1,9 +1,9 @@
 import type { CSSFontFaceRule } from '@acemir/cssom'
 import { parseFragment, serialize, type DefaultTreeAdapterTypes } from 'parse5'
 
-import { normalizeFontFamily } from '@open-pencil/scene-graph/font-style'
-import { parseDataURL } from '@open-pencil/scene-graph/images'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
+import { normalizeFontFamily } from '@onnich/scene-graph/font-style'
+import { parseDataURL } from '@onnich/scene-graph/images'
+import { maxOf, minOf } from '@onnich/std/arrays'
 
 import { tokenStylesheet, type TokenStylesheetFormat } from '../tokens/stylesheet'
 import type { DesignDocument, DesignElement, DesignNode, DesignStyleDeclaration } from '../types'
@@ -380,7 +380,7 @@ async function exportStandaloneHTML(
       fontFaceAssets(document, options)
     ])
     body = extracted.html
-    // Forevector: exported files and markers carry the rebranded name.
+    // Exported files and markers carry the rebranded name.
     const cssPath = `${options.assetBasePath}/tomadora.css`
     const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${stylesheetLink(cssPath)}</head><body><main data-tomadora-html="standalone" class="op-stage">${body}</main></body></html>`
     return {

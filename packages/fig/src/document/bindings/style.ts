@@ -1,10 +1,7 @@
 import { isEmptyObject } from 'es-toolkit/predicate'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import {
-  createStyleBindingLookup,
-  resolvedTextStyleBindings
-} from '@open-pencil/scene-graph/variables'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { createStyleBindingLookup, resolvedTextStyleBindings } from '@onnich/scene-graph/variables'
 
 type SizedText = Pick<SceneNode, 'fontSize' | 'styleRuns'>
 

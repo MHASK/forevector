@@ -1,5 +1,5 @@
 /**
- * Forevector: Suggest runs on this device. Each run's hidden copy is followed as its agent edits
+ * Suggest runs on this device. Each run's hidden copy is followed as its agent edits
  * it, so the document's suggestions stay live while it works; once the run ends they stay until a
  * person decided on each or dismisses the rest, or the document closes.
  */

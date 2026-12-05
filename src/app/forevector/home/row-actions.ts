@@ -1,5 +1,5 @@
 /**
- * Forevector: what Home list's Open in new tab, Copy link, Rename and Duplicate do, by where a
+ * What Home list's Open in new tab, Copy link, Rename and Duplicate do, by where a
  * row's file came from, as a file card's menu does (`card-actions.ts`):
  * - a file on this device: moved or copied beside itself (`device-files.ts`);
  * - a file in a git folder: its folder moved or copied there, as a commit;

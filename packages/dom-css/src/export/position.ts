@@ -1,4 +1,4 @@
-import type { ConstraintType, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { ConstraintType, SceneGraph, SceneNode } from '@onnich/scene-graph'
 
 import type { DesignStyleDeclaration } from '../types'
 import { borderWidths, strokeIsShadows } from './css'
@@ -97,7 +97,7 @@ export function addPositioning(
 
 /**
  * Place a layer by its constraints, so it follows the parent when the page resizes it as the
- * canvas does (`resize.ts` in `@open-pencil/scene-graph`): Left and Top keep the start edge,
+ * canvas does (`resize.ts` in `@onnich/scene-graph`): Left and Top keep the start edge,
  * Right and Bottom the end edge, Center the offset from the centre, Left and Right both edges,
  * and Scale its share of the parent. A stretched size is written out rather than left to both
  * edges, which an image would not fill.

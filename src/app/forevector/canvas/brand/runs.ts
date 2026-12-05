@@ -8,7 +8,7 @@
 import { useLocalStorage } from '@vueuse/core'
 import { computed, ref, shallowRef } from 'vue'
 
-import { errorMessage, isAbortError } from '@open-pencil/std/errors'
+import { errorMessage, isAbortError } from '@onnich/std/errors'
 
 import { runBridgeAgent } from '../files'
 import { project } from '../state'

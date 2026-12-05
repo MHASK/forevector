@@ -2,7 +2,7 @@ import { describe, expect, mock, test } from 'bun:test'
 
 import { asDouble } from '#core-tests/canvas/helpers'
 
-import type { Image as CKImage } from '@open-pencil/canvaskit'
+import type { Image as CKImage } from '@onnich/canvaskit'
 
 import { TileImageCache, type RenderedTile } from '#core/canvas/renderer/tiles'
 

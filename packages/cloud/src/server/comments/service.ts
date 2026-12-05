@@ -256,7 +256,7 @@ export function createCommentService(
       return {
         documentId: resolution.documentId,
         userId,
-        // Forevector: a view-only link reads the comments and writes none.
+        // A view-only link reads the comments and writes none.
         canComment: userId !== null && resolution.permission !== 'view',
         canModerate: userId !== null && resolution.permission === 'edit'
       }

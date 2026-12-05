@@ -8,9 +8,9 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed, nextTick, useTemplateRef } from 'vue'
 
-import { useInlineRename } from '@open-pencil/vue/editor/inline-rename'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { useInlineRename } from '@onnich/vue/editor/inline-rename'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { monogram } from '@/app/forevector/work/monogram'
 import type { HomeListColumn } from '@/app/home/files/model'
@@ -28,7 +28,7 @@ import listTheme from '@/theme/forevector/work/list'
 import { useStageNames } from '../board/stages'
 
 /**
- * Forevector: one file on Home's list, Aura's row (aura-shell `components/ui/cloud-home.tsx:377-437`)
+ * One file on Home's list, Aura's row (aura-shell `components/ui/cloud-home.tsx:377-437`)
  * inside its hover preview: its glyph's empty slot, as the user's 24.png of Aura's Home has it, its
  * name, then the columns chosen under Display (its open work, the count of its open tasks with the
  * most urgent one's stage glyph, where Aura's line changes stand; its project with or without the
@@ -131,7 +131,7 @@ function openMenuFromKeys(event: KeyboardEvent) {
   <AppContextMenuRoot>
     <WorkFileHover :row="row" :files="files">
       <AppContextMenuTrigger as-child>
-        <!-- Forevector: while its name is edited the row is no button, so keys and clicks reach
+        <!-- While its name is edited the row is no button, so keys and clicks reach
         the field and do not open the file. -->
         <component
           :is="renaming ? 'div' : 'button'"
@@ -197,7 +197,7 @@ function openMenuFromKeys(event: KeyboardEvent) {
         </component>
       </AppContextMenuTrigger>
     </WorkFileHover>
-    <!-- Forevector: the menu of a file card (card-menu.ts), in the reference's groups and
+    <!-- The menu of a file card (card-menu.ts), in the reference's groups and
     order: Open, Open in new tab, Copy link | Rename, Duplicate, Move to… | Archive, then Remove
     from recent and Delete. Each is greyed where the file's place cannot do it (row-actions.ts);
     Open in new tab is left out in the browser, which has no tabs. -->

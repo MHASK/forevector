@@ -1,4 +1,4 @@
-import type { MessagesOf } from '@open-pencil/vue/i18n'
+import type { MessagesOf } from '@onnich/vue/i18n'
 
 import type { EditorPreparation, EditorPreparationProgress } from '@/app/editor/preparation/types'
 

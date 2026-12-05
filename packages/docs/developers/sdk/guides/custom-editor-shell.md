@@ -5,15 +5,15 @@ description: Build your own editor shell with provideEditor, CanvasRoot, menus, 
 
 # Custom Editor Shell
 
-A typical OpenPencil Vue app has three layers:
+A typical Onnich Vue app has three layers:
 
-1. `@open-pencil/core` creates the editor
-2. `@open-pencil/vue` adapts it into Vue composables and headless primitives
+1. `@onnich/core` creates the editor
+2. `@onnich/vue` adapts it into Vue composables and headless primitives
 3. your app renders the shell, styling, and product UX
 
 ## Why this matters
 
-The built-in OpenPencil app is only one possible shell.
+The built-in Onnich app is only one possible shell.
 
 You can build a very different one for a focused workflow: an embedded editor inside another product, an internal asset tool, a template editor, an annotation UI, or an AI-assisted editing surface with custom controls.
 
@@ -34,12 +34,12 @@ A practical shell often looks like this:
 ```vue
 <script setup lang="ts">
 import { reactive } from 'vue'
-import { createDefaultEditorState, createEditor } from '@open-pencil/core'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { provideEditor } from '@open-pencil/vue'
-import { CanvasRoot, CanvasSurface } from '@open-pencil/vue/canvas'
-import { ToolbarRoot } from '@open-pencil/vue/primitives/Toolbar'
-import { PageListRoot } from '@open-pencil/vue/primitives/PageList'
+import { createDefaultEditorState, createEditor } from '@onnich/core'
+import { SceneGraph } from '@onnich/scene-graph'
+import { provideEditor } from '@onnich/vue'
+import { CanvasRoot, CanvasSurface } from '@onnich/vue/canvas'
+import { ToolbarRoot } from '@onnich/vue/primitives/Toolbar'
+import { PageListRoot } from '@onnich/vue/primitives/PageList'
 
 const graph = new SceneGraph()
 const page = graph.getPages()[0]
@@ -97,10 +97,10 @@ provideEditor(editor)
 
 ## Keyboard
 
-`useEditorKeyboard()` binds the editor's keys as OpenPencil does: each command's shortcut, the tool keys the profile offers, a held Space for the hand, arrow nudges, Delete, Enter and Escape for selections and paths, opacity digits, and zoom. Keys wait while a text field, an open dialog or menu, or text being edited has them, and undo and redo stop the browser's own. Call it in a component under `provideEditor`, and add the shell's own keys beside the editor's. Keys are [TanStack Hotkeys](https://tanstack.com/hotkeys) chords such as `Mod+S` or `Control+Shift+Tab`, typed so a misspelled key fails to compile, and the same ones `formatShortcut` prints for menus and tooltips, so a key and its label come from one string:
+`useEditorKeyboard()` binds the editor's keys as Onnich does: each command's shortcut, the tool keys the profile offers, a held Space for the hand, arrow nudges, Delete, Enter and Escape for selections and paths, opacity digits, and zoom. Keys wait while a text field, an open dialog or menu, or text being edited has them, and undo and redo stop the browser's own. Call it in a component under `provideEditor`, and add the shell's own keys beside the editor's. Keys are [TanStack Hotkeys](https://tanstack.com/hotkeys) chords such as `Mod+S` or `Control+Shift+Tab`, typed so a misspelled key fails to compile, and the same ones `formatShortcut` prints for menus and tooltips, so a key and its label come from one string:
 
 ```ts
-import { useEditorKeyboard } from '@open-pencil/vue/editor/keyboard'
+import { useEditorKeyboard } from '@onnich/vue/editor/keyboard'
 
 useEditorKeyboard({
   shortcuts: [

@@ -2,9 +2,9 @@ import { bindingVariant, instanceVariant, variantSet } from '#fig/document/compo
 import { effectiveFigmaRawNodeFields } from '#fig/source-metadata'
 import { uniqBy } from 'es-toolkit/array'
 
-import type { GUID } from '@open-pencil/kiwi/fig'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import type { ComponentPropertyDefinition, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { GUID } from '@onnich/kiwi/fig'
+import { guidToString } from '@onnich/kiwi/fig/guid'
+import type { ComponentPropertyDefinition, SceneGraph, SceneNode } from '@onnich/scene-graph'
 
 import { getOrCreatePropertyGuid, type SceneNodeToKiwiContext } from './context'
 
@@ -12,7 +12,7 @@ import { getOrCreatePropertyGuid, type SceneNodeToKiwiContext } from './context'
  * Figma reads a set's boolean, text, instance swap, and slot properties through each variant's
  * own copy of them, linked by `parentPropDefId`: the variant's layers bind to the copy, and an
  * instance of the variant assigns it. A set without the copies opens with instances that lack
- * those properties (desktop 126). OpenPencil keeps the set's properties alone, and writes the
+ * those properties (desktop 126). Onnich keeps the set's properties alone, and writes the
  * copies from them, under the GUIDs the file gave them or new ones.
  */
 
@@ -31,7 +31,7 @@ const setPropertiesByExport = new WeakMap<
 
 /**
  * The properties a set is written with: its own, then any its variants define themselves, as
- * an older OpenPencil saved them. Figma keeps every variant's properties on its set (desktop 126),
+ * an older Onnich saved them. Figma keeps every variant's properties on its set (desktop 126),
  * so the set writes them all and each variant writes a copy of each but the variant properties.
  */
 export function writtenSetProperties(

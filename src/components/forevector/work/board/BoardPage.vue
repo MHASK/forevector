@@ -3,7 +3,7 @@ import { useLocalStorage } from '@vueuse/core'
 import { tv } from 'tailwind-variants'
 import { computed, ref, shallowRef } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { STAGE_STATUS, stageColumns, type TaskCard } from '@/app/forevector/versions/board/card'
 import { DEVICE_SPACE, STAGES } from '@/app/forevector/work/model'
@@ -33,7 +33,7 @@ import { useBoardCards } from './useBoardCards'
 type BoardView = 'all' | 'file'
 
 /**
- * Forevector: the Board, every task in its stage, a task being the work that owns a branch (plans:
+ * The Board, every task in its stage, a task being the work that owns a branch (plans:
  * `versions-build.md`), as Aura's Dashboard page: its 40px header with the view switch at its end
  * (`WorkspacesPage`, `WorkspacesPageHeader`, aura-shell `components/ui/workspaces-page.tsx:12-60`,
  * `dashboard/WorkspacesDashboard.tsx:178-193`), then Aura's `WorkspaceDashboard`
@@ -52,7 +52,7 @@ const ui = tv(boardTheme)()
 const work = useWorkStore()
 const board = useBoardCards(files)
 const detail = board.detail
-const view = useLocalStorage<BoardView>('open-pencil:board-view', 'all')
+const view = useLocalStorage<BoardView>('onnich:board-view', 'all')
 
 /** A project is on the Board while any of its tasks is (:59-61). */
 const projects = computed(() => projectsOf(board.cards.value))

@@ -1,5 +1,5 @@
 {
-  "name": "@open-pencil/fig",
+  "name": "@onnich/fig",
   "version": "0.18.0-beta.1",
   "license": "Apache-2.0",
   "repository": {
@@ -7,7 +7,6 @@
     "url": "git+https://github.com/MHASK/forevector.git",
     "directory": "packages/fig"
   },
-  "funding": "https://ko-fi.com/dannote",
   "files": [
     "dist",
     "src",
@@ -64,21 +63,21 @@
   },
   "dependencies": {
     "@noble/hashes": "^2.4.0",
-    "@open-pencil/std": "workspace:*",
+    "@onnich/std": "workspace:*",
     "es-toolkit": "^1.52.0",
     "fflate": "^0.8.3",
     "js-base64": "^3.9.3",
     "valibot": "^1.5.0"
   },
   "devDependencies": {
-    "@open-pencil/package-artifacts-tools": "workspace:*",
-    "@open-pencil/test-support": "workspace:*",
+    "@onnich/package-artifacts-tools": "workspace:*",
+    "@onnich/test-support": "workspace:*",
     "@types/bun": "^1.3.14",
     "tsdown": "^0.22.14",
     "typescript": "npm:@typescript/typescript6@^6.0.2"
   },
   "peerDependencies": {
-    "@open-pencil/kiwi": "workspace:*",
-    "@open-pencil/scene-graph": "workspace:*"
+    "@onnich/kiwi": "workspace:*",
+    "@onnich/scene-graph": "workspace:*"
   }
 }

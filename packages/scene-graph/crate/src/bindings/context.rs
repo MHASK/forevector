@@ -6,11 +6,11 @@ use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 
-use open_pencil_fig::Document;
-use open_pencil_fig::expand::OccurrenceId;
-use open_pencil_fig::index::RecordId;
-use open_pencil_fig::model::NodeChange;
-use open_pencil_fig::properties::Properties;
+use onnich_fig::Document;
+use onnich_fig::expand::OccurrenceId;
+use onnich_fig::index::RecordId;
+use onnich_fig::model::NodeChange;
+use onnich_fig::properties::Properties;
 
 use super::fields::PaintList;
 use super::layers::{Layer, Overridden};
@@ -238,11 +238,7 @@ impl<'a> Context<'a> {
 /// The variables a record's consumption maps name, its text ranges' and its overrides' too
 /// (`variablesBoundBy`).
 fn variables_bound_by(variables: &Variables, record: &NodeChange, found: &mut Vec<Id>) {
-    fn visit(
-        variables: &Variables,
-        data: &open_pencil_fig::model::VariableData,
-        found: &mut Vec<Id>,
-    ) {
+    fn visit(variables: &Variables, data: &onnich_fig::model::VariableData, found: &mut Vec<Id>) {
         let Some(value) = data.value.as_deref() else {
             return;
         };

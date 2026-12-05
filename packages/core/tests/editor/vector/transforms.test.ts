@@ -1,12 +1,12 @@
 import { describe, test, expect } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { computeHandleVisibleVertices, regenerateFillGeometry } from '@open-pencil/core/vector'
-import { SceneGraph, type VectorNetwork } from '@open-pencil/scene-graph'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import { minOf } from '@open-pencil/std/arrays'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { createEditor } from '@onnich/core'
+import { computeHandleVisibleVertices, regenerateFillGeometry } from '@onnich/core/vector'
+import { SceneGraph, type VectorNetwork } from '@onnich/scene-graph'
+import { getWorldMatrix } from '@onnich/scene-graph/coordinate'
+import Matrix from '@onnich/scene-graph/matrix'
+import { minOf } from '@onnich/std/arrays'
+import { expectDefined, getNodeOrThrow } from '@onnich/test-support/assert'
 const NETWORK: VectorNetwork = {
   vertices: [
     { x: 0, y: 0 },

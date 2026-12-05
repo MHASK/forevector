@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, shallowRef, useId } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { cloudServerHost, normalizeCloudServerURL } from '@/app/cloud/servers/address'
 import type { OnboardingServerCheck, OnboardingSignIn } from '@/app/forevector/onboarding/sign-in'
@@ -12,7 +12,7 @@ import OnboardingHeader from './OnboardingHeader.vue'
 import { onboarding } from './ui'
 
 /**
- * Forevector: a company's own server, asked on a page of the sign-in step as Aura asks for a key
+ * A company's own server, asked on a page of the sign-in step as Aura asks for a key
  * (`ConnectAgentScreen.tsx`, its `.ui-onboarding-form`): the address, then Continue and Back. An
  * address that answers becomes the server the step signs in to.
  */

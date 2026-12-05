@@ -1,6 +1,6 @@
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { copyImages } from '@open-pencil/scene-graph/images'
-import { sharedStyleLayers } from '@open-pencil/scene-graph/shared-styles'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import { copyImages } from '@onnich/scene-graph/images'
+import { sharedStyleLayers } from '@onnich/scene-graph/shared-styles'
 import {
   copyVariableTables,
   instanceSwapPropertyIds,
@@ -9,7 +9,7 @@ import {
   remapCopiedReferences,
   resolvedReferences,
   variableDependencies
-} from '@open-pencil/scene-graph/transfer'
+} from '@onnich/scene-graph/transfer'
 
 import { diffLibraryManifests } from './diff'
 import { copyLibraryTree, libraryDefinitionSource, libraryDependencyRoots } from './materialize'

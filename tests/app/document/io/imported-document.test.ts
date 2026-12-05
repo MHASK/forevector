@@ -1,7 +1,7 @@
 import { expect, spyOn, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { createEditor } from '@onnich/core'
+import { SceneGraph } from '@onnich/scene-graph'
 
 import { applyImportedDocument } from '@/app/document/io/imported-document'
 import { createEditorPreparationController } from '@/app/editor/preparation/controller'

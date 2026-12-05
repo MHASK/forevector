@@ -4,8 +4,8 @@ import { promiseTimeout } from '@vueuse/core'
 import { compact } from 'es-toolkit/array'
 import * as v from 'valibot'
 
-import { createDeferred } from '@open-pencil/std/async'
-import { errorMessage, toError } from '@open-pencil/std/errors'
+import { createDeferred } from '@onnich/std/async'
+import { errorMessage, toError } from '@onnich/std/errors'
 
 import { canRunHostProcesses } from '@/app/tauri/capabilities'
 import { isTauri } from '@/app/tauri/env'
@@ -13,13 +13,7 @@ import { startHostProgram, type HostChild, type HostClose } from '@/app/tauri/ho
 
 import { DEV_MCP_RESTART_PATH, type DevMCPConfiguration } from './dev-control'
 import { discoveryFileExists, readDiscoveryToken, resolveDiscoveryPath } from './discovery'
-import {
-  classifySpawnFailure,
-  mcpFailure,
-  MCP_INSTALL_TARGET,
-  MCPStartupError,
-  type MCPFailure
-} from './failure'
+import { classifySpawnFailure, mcpFailure, MCPStartupError, type MCPFailure } from './failure'
 import {
   assertCompatibleMCPVersion,
   type AutomationHealth,
@@ -49,8 +43,8 @@ export function getMCPServerURL(): string {
 }
 
 const DEV_AUTOMATION_AUTH_TOKEN =
-  import.meta.env.DEV && typeof __OPENPENCIL_LOCAL_AUTOMATION_TOKEN__ === 'string'
-    ? __OPENPENCIL_LOCAL_AUTOMATION_TOKEN__
+  import.meta.env.DEV && typeof __ONNICH_LOCAL_AUTOMATION_TOKEN__ === 'string'
+    ? __ONNICH_LOCAL_AUTOMATION_TOKEN__
     : null
 const noop = () => undefined
 const MAX_STARTUP_STDERR_LENGTH = 8_192
@@ -64,7 +58,7 @@ interface MCPLookup {
 // or reconnect before closing itself and removing its discovery file. This
 // prevents a server that outlives a crashed/reloaded app from squatting the
 // port forever while still allowing brief renderer reloads (issue #488). The
-// desktop app passes it as `OPENPENCIL_MCP_APP_TIMEOUT_MS` (`desktop/src/host/program.rs`).
+// desktop app passes it as `ONNICH_MCP_APP_TIMEOUT_MS` (`desktop/src/host/program.rs`).
 const MCP_APP_ATTACH_TIMEOUT_MS = 30_000
 // A server started from a cold npm shim can take longer than a few seconds to answer (14.8 s on
 // a Windows VM, issue #1167). The app waits this long for it, leaving the rest of the attach
@@ -122,9 +116,10 @@ export function getAutomationStartupFailure(): MCPFailure | null {
   return runtimeAutomationStartupFailure
 }
 
+/** The desktop app runs only the server it ships, so a build without it has none to start. */
 function missingMCPError(searched: string[] = []): Error {
   return new MCPStartupError(
-    `MCP automation is not installed. Install ${MCP_INSTALL_TARGET} globally with your package manager, then restart Tomadora.`,
+    'This build of Onnich does not include its MCP server. Install the latest Onnich release, then restart Onnich.',
     searched.length > 0
       ? mcpFailure('not-installed', searched.join(', '))
       : mcpFailure('not-installed')
@@ -195,7 +190,7 @@ export async function getAutomationAuthToken(): Promise<string | null> {
 }
 
 async function readExistingServerHandle(): Promise<AutomationServerHandle | null> {
-  // Forevector: the file under the folder's current name, or one an older server keeps.
+  // The file under the folder's current name, or one an older server keeps.
   const expectedDiscoveryPath = await resolveDiscoveryPath()
   if (!(await discoveryFileExists(expectedDiscoveryPath))) return null
 
@@ -233,7 +228,7 @@ async function configureDevMCP(): Promise<AutomationServerHandle> {
   if (!health)
     throw new MCPStartupError(
       'Development MCP server did not become healthy',
-      // Forevector: a server that answered says why (`healthWaitFailure`).
+      // A server that answered says why (`healthWaitFailure`).
       healthWaitFailure(`${automationHTTPURL()}/health`)
     )
   runtimeAutomationAuthToken = authToken
@@ -351,7 +346,7 @@ async function launchMCPServer(timing: MCPStartupTiming): Promise<AutomationServ
       )
     )
   }
-  // The port the app started it on, which `OPENPENCIL_MCP_PORT` may have chosen over Settings.
+  // The port the app started it on, which `ONNICH_MCP_PORT` may have chosen over Settings.
   // A server that ended already, even before its port arrived, leaves the Settings port.
   launchedPort = tokens.port
   if (!hasEnded()) runningAutomationPort.value = tokens.port
@@ -421,7 +416,7 @@ async function launchMCPServer(timing: MCPStartupTiming): Promise<AutomationServ
   return rememberStartupError(
     new MCPStartupError(
       `MCP server did not become healthy within the startup timeout${startupStderr.trim() ? `: ${startupStderr.trim()}` : '.'}`,
-      // Forevector: a server that answered says why (`healthWaitFailure`).
+      // A server that answered says why (`healthWaitFailure`).
       healthWaitFailure(startupStderr)
     )
   )
@@ -438,7 +433,7 @@ export async function spawnMCPIfNeeded(
 }
 
 /**
- * Returns the user's home directory. Used as the default OPENPENCIL_MCP_ROOT
+ * Returns the user's home directory. Used as the default ONNICH_MCP_ROOT
  * so file-scoped tools operate on paths inside ~, which is writable and
  * matches user expectations. Throws if the Tauri path plugin is unavailable
  * — this function is only invoked under !import.meta.env.DEV && isTauri(),

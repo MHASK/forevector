@@ -1,8 +1,8 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { CONNECTOR_LABEL_PADDING, labelledConnector } from '@open-pencil/scene-graph/connectors'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import type { SnapGuide } from '@open-pencil/scene-graph/snap'
+import type { Canvas } from '@onnich/canvaskit'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { CONNECTOR_LABEL_PADDING, labelledConnector } from '@onnich/scene-graph/connectors'
+import type { Rect } from '@onnich/scene-graph/primitives'
+import type { SnapGuide } from '@onnich/scene-graph/snap'
 
 import { paintFills } from '#core/canvas/fills/paint'
 import { drawNodeHighlightRect } from '#core/canvas/overlays/highlight'
@@ -32,7 +32,7 @@ export function drawSnapGuides(r: SkiaRenderer, canvas: Canvas, guides?: SnapGui
   if (!guides || guides.length === 0) return
 
   for (const guide of guides) {
-    // Forevector: equal spacing draws Figma's spacing markers rather than a line.
+    // Equal spacing draws Figma's spacing markers rather than a line.
     if (guide.spacing) {
       drawSpacingGuide(r, canvas, guide.axis, guide.spacing)
       continue

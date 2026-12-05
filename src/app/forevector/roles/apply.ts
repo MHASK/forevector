@@ -1,9 +1,9 @@
-import type { PeerRole } from '@open-pencil/collab'
+import type { PeerRole } from '@onnich/collab'
 
 import type { EditorStore } from '@/app/editor/active-store'
 
 /*
- * Forevector: what a tab may do in its document, as its role in the room says. Someone who may
+ * What a tab may do in its document, as its role in the room says. Someone who may
  * comment sees the document read-only with the Comment tool kept; someone who may only view
  * keeps Move and Hand. The room's peers refuse other writes anyway; this keeps the tab from
  * offering them.

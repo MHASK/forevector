@@ -116,7 +116,7 @@ describe('comment service', () => {
     expect(moved).toMatchObject({ nodeId: null, x: 1, y: 208 })
   })
 
-  // Forevector: a link to comment on; a view-only link lets nobody comment.
+  // A link to comment on; a view-only link lets nobody comment.
   test('lets guests on a link read, and people signed in comment', async () => {
     const { comments, sharing, as, documentId } = await seedComments()
     await comments.createThread(await as('owner'), pin)

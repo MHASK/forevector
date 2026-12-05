@@ -1,13 +1,13 @@
 import * as v from 'valibot'
 
-import { IS_BROWSER } from '@open-pencil/core/constants'
+import { IS_BROWSER } from '@onnich/core/constants'
 import {
   DESIGN_JSX_ELEMENTS,
   DESIGN_JSX_HELPERS,
   transformDesignJSXProgram,
   type DesignJSXProgram
-} from '@open-pencil/design-jsx'
-import { errorMessage } from '@open-pencil/std/errors'
+} from '@onnich/design-jsx'
+import { errorMessage } from '@onnich/std/errors'
 
 import { sandboxDocument } from '@/app/code/sandbox/document'
 import frameScript from '@/app/code/sandbox/frame.ts?script-file'
@@ -34,7 +34,7 @@ function sourceByteLength(source: string): number {
 export async function evaluateDesignJSX(
   source: string,
   limits: DesignJSXSandboxLimits = {},
-  // Forevector: one statement run before the code on its first line, as a script layer's `params`.
+  // One statement run before the code on its first line, as a script layer's `params`.
   prelude = ''
 ): Promise<DesignJSXSandboxResult> {
   if (!IS_BROWSER) {
@@ -51,7 +51,7 @@ export async function evaluateDesignJSX(
   } catch (error) {
     return { ok: false, error: errorMessage(error) }
   }
-  // Forevector: kept to one line, so every element keeps the line it was written on.
+  // Kept to one line, so every element keeps the line it was written on.
   if (prelude) {
     if (/[\n\r\u2028\u2029]/.test(prelude)) return { ok: false, error: 'Invalid prelude.' }
     program = { ...program, code: `${prelude}${program.code}` }

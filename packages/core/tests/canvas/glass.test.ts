@@ -1,19 +1,19 @@
 import { afterAll, describe, expect, test } from 'bun:test'
 
-import type { Image, Shader } from '@open-pencil/canvaskit'
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { renderNodesToImage } from '@open-pencil/core/io/formats/raster'
+import type { Image, Shader } from '@onnich/canvaskit'
+import { SkiaRenderer } from '@onnich/core/canvas'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import { renderNodesToImage } from '@onnich/core/io/formats/raster'
 import {
   SceneGraph,
   type Effect,
   type GlassEffectParams,
   type SceneNode
-} from '@open-pencil/scene-graph'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import { maxOf } from '@open-pencil/std/arrays'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { asDouble } from '@open-pencil/test-support/doubles'
+} from '@onnich/scene-graph'
+import Matrix from '@onnich/scene-graph/matrix'
+import { maxOf } from '@onnich/std/arrays'
+import { expectDefined } from '@onnich/test-support/assert'
+import { asDouble } from '@onnich/test-support/doubles'
 
 import {
   createGlassMapCache,

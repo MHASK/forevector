@@ -13,10 +13,10 @@ export const fontsMessageDefaults = {
   collapseIssues: 'Hide font issues',
   noSubstitute: 'no substitute available',
   unsupportedFormatShort: 'unsupported format',
-  unsupportedFormat: 'Installed, but in a format Tomadora can’t draw yet',
+  unsupportedFormat: 'Installed, but in a format Onnich can’t draw yet',
   affectedLayer: '1 affected layer',
   affectedLayerCount: params('{count} affected layers'),
-  // Forevector: the Replace fonts dialog, which replaces each missing font across the file.
+  // The Replace fonts dialog, which replaces each missing font across the file.
   replaceFonts: 'Replace fonts',
   missingFonts: 'Missing fonts',
   missingFontsDescription:

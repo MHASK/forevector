@@ -3,7 +3,7 @@ import { describe, expect, test } from 'bun:test'
 import { laysOutLines } from '#dom-css/runtime/white-space'
 import { Window } from 'happy-dom'
 
-/** Forevector: blank rows at the top of a `pre` are lines, so its text starts where it is drawn. */
+/** Blank rows at the top of a `pre` are lines, so its text starts where it is drawn. */
 describe('text nodes that lay out lines', () => {
   const window = new Window()
   const { document } = window

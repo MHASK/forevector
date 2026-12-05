@@ -5,8 +5,8 @@ import { compact } from 'es-toolkit'
 import * as awarenessProtocol from 'y-protocols/awareness'
 import * as Y from 'yjs'
 
-import type { DocumentPermission } from '@open-pencil/cloud/contract'
-import { connectCollabRoom } from '@open-pencil/collab'
+import type { DocumentPermission } from '@onnich/cloud/contract'
+import { connectCollabRoom } from '@onnich/collab'
 
 import {
   cleanups,

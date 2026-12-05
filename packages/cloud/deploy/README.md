@@ -1,7 +1,7 @@
-<!-- Forevector: Tomadora's names. -->
-# Deploying Tomadora Cloud
+<!-- Onnich's names. -->
+# Deploying Onnich Cloud
 
-Tomadora Cloud runs as one Node 22+ process in front of PostgreSQL and an S3-compatible object
+Onnich Cloud runs as one Node 22+ process in front of PostgreSQL and an S3-compatible object
 store, with optional SMTP for email, or on Cloudflare Workers by copying [`cloudflare/`](./cloudflare). A team
 server with Garage storage and TURN runs from [`forevector/`](./forevector). See
 [security.md](./security.md) for hardening checks.
@@ -12,8 +12,8 @@ From the repository root, with Docker running:
 
 ```sh
 bun run cloud:dev
-# Tomadora Cloud:  https://<branch>.cloud.open-pencil.localhost
-# Captured email:  https://<branch>.mail.open-pencil.localhost
+# Onnich Cloud:  https://<branch>.cloud.onnich.localhost
+# Captured email:  https://<branch>.mail.onnich.localhost
 ```
 
 The command starts PostgreSQL, SeaweedFS, and Mailpit from [`compose.yml`](./compose.yml) as a
@@ -34,17 +34,17 @@ commands, email, storage, backups, and upgrades are covered in the self-hosting 
 [`packages/docs/cloud/self-hosting/`](../../docs/cloud/self-hosting/). The example files it refers to
 are here: [`tomadora-cloud.example.toml`](./tomadora-cloud.example.toml),
 [`tomadora-services.example.toml`](./tomadora-services.example.toml), and [`.env.example`](./.env.example).
-[`Dockerfile`](./Dockerfile) builds the server image, `tomadora-cloud`, from the
+[`Dockerfile`](./Dockerfile) builds the server image, `onnich-cloud`, from the
 repository root once the HTML engine's WebAssembly module is built there (`bun run --filter
-@open-pencil/html-engine build:wasm`, which needs Rust), and [`compose.self-hosted.yml`](./compose.self-hosted.yml) builds and runs it on one machine
+@onnich/html-engine build:wasm`, which needs Rust), and [`compose.self-hosted.yml`](./compose.self-hosted.yml) builds and runs it on one machine
 with [`self-hosted/tomadora-cloud.toml`](./self-hosted/tomadora-cloud.toml).
 
 ## End-to-end tests
 
 ```sh
-bun --filter @open-pencil/cloud test:e2e         # PostgreSQL and SeaweedFS
-bun --filter @open-pencil/cloud test:e2e:garage  # Garage S3 compatibility
-bun --filter @open-pencil/cloud test:e2e:cloudflare  # the Worker under wrangler dev
+bun --filter @onnich/cloud test:e2e         # PostgreSQL and SeaweedFS
+bun --filter @onnich/cloud test:e2e:garage  # Garage S3 compatibility
+bun --filter @onnich/cloud test:e2e:cloudflare  # the Worker under wrangler dev
 ```
 
 The Cloudflare run needs `dist-cloud/` (`bun run build:cloud`), which the Worker serves, and the

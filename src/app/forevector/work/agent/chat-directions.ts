@@ -5,7 +5,7 @@
  * branch of its own and opens in its own review, where the person keeps one. The chat sends
  * nothing to the model for it.
  */
-import { messageStores } from '@open-pencil/vue/i18n'
+import { messageStores } from '@onnich/vue/i18n'
 
 import { leadingCommand } from '@/app/ai/chat/references/command'
 import type { ChatSubmission } from '@/app/ai/chat/submission/types'

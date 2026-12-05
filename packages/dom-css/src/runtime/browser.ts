@@ -1,4 +1,4 @@
-import { DEADLINE_MS } from '@open-pencil/std/timing'
+import { DEADLINE_MS } from '@onnich/std/timing'
 
 import { serializeHTML } from '../export/html'
 import { joinAdjacentText } from '../import/text/adjacent'

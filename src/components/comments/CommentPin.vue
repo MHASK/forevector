@@ -2,9 +2,9 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { CommentReview } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { vTestId } from '@open-pencil/vue/testing'
+import type { CommentReview } from '@onnich/scene-graph'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { vTestId } from '@onnich/vue/testing'
 
 import { agentLogoNamed } from '@/app/forevector/ai/agent-logo'
 import CommentFace from '@/components/forevector/comments/CommentFace.vue'
@@ -17,7 +17,7 @@ import { useCommentAuthor } from './author'
  * A comment on the canvas: its author's face in a white circle centred on the spot, the same size
  * at every zoom. What it says shows beside it under the pointer (`CommentsLayer`).
  */
-// Forevector: the measured reference's pin (plans/figma-comments-spec.md §1.4, §2.1) in place of
+// The measured reference's pin (plans/figma-comments-spec.md §1.4, §2.1) in place of
 // Figma's bubble: 30px, grown to 34px on the blue ring while unread, at 60% once resolved; a new
 // comment's spot is a 6px dot. An agent shows its logo; a review keeps its eye mark.
 const {

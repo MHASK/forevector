@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { ALL_TOOLS } from '@open-pencil/core/tools'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { ALL_TOOLS } from '@onnich/core/tools'
+import { SceneGraph } from '@onnich/scene-graph'
 
 function getNodeTool() {
   const tool = ALL_TOOLS.find((item) => item.name === 'get_node')
@@ -40,7 +40,7 @@ test('get_node includes component properties and layer references', async () => 
   })
 })
 
-// Forevector: an agent tells a styled layer from one with the same values typed in.
+// An agent tells a styled layer from one with the same values typed in.
 test('get_node reports the styles a layer uses, by ID', async () => {
   const graph = new SceneGraph()
   const figma = new FigmaAPI(graph)

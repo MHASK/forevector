@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: the Review screen's centre, the screen before and after (plans: `diff.md`,
+ * The Review screen's centre, the screen before and after (plans: `diff.md`,
  * Simplified for design), in Aura's diff surface (aura-shell `trace/changes/changes.css`,
  * `ui/changes-tab.css`, `ui/diff-review.css`; colours from `washTokens.ts`):
  * - `column`, `bar`, `name`, `tools`: the column, its 40px bar (`.ui-changes-bar`: padded 4 8 4 12,

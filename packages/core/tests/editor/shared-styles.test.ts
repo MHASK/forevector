@@ -1,15 +1,15 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { effectiveFigmaRawNodeFields } from '@open-pencil/fig'
-import type { Effect, Fill, SceneNode } from '@open-pencil/scene-graph'
+import { createEditor } from '@onnich/core'
+import { effectiveFigmaRawNodeFields } from '@onnich/fig'
+import type { Effect, Fill, SceneNode } from '@onnich/scene-graph'
 import {
   getSharedStyles,
   sharedStyleDetachPatch,
   sharedStylePatch
-} from '@open-pencil/scene-graph/shared-styles'
-import { pixelLength } from '@open-pencil/scene-graph/text'
-import { firstPageId, makeSceneGraph } from '@open-pencil/test-support/scene'
+} from '@onnich/scene-graph/shared-styles'
+import { pixelLength } from '@onnich/scene-graph/text'
+import { firstPageId, makeSceneGraph } from '@onnich/test-support/scene'
 const red: Fill = {
   type: 'SOLID',
   color: { r: 1, g: 0, b: 0, a: 1 },

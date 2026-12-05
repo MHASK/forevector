@@ -1,12 +1,12 @@
 import { computed, onBeforeUnmount, onMounted, type ComputedRef } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { isSyncedWorkStore, type WorkSyncState } from '@/app/forevector/work/store'
 import { useWorkStore } from '@/app/forevector/work/use'
 
 /**
- * Forevector: the one quiet status line at a panel's foot joins its parts with middle dots:
+ * The one quiet status line at a panel's foot joins its parts with middle dots:
  * "offline · Live · 3 here". Each part comes from real state; a part with nothing to say is left out.
  */
 export const STATUS_LINE_SEPARATOR = ' · '

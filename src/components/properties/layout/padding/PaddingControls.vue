@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { panelNumber } from '@open-pencil/core/geometry'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useLayoutControlsContext } from '@open-pencil/vue/primitives/LayoutControls'
+import { panelNumber } from '@onnich/core/geometry'
+import { useMessages } from '@onnich/vue/i18n'
+import { useLayoutControlsContext } from '@onnich/vue/primitives/LayoutControls'
 
 import NumberPresetMenu from '@/components/forevector/design/NumberPresetMenu.vue'
 import type { PaddingProp } from '@/components/properties/layout/types'
@@ -38,7 +38,7 @@ const paddingSides: Array<{
 </script>
 
 <template>
-  <!-- Forevector: the measured padding row, horizontal and vertical fields named by their glyphs,
+  <!-- The measured padding row, horizontal and vertical fields named by their glyphs,
   each with the chevron of common paddings, the individual padding button in the icon column. -->
   <PanelGrid :columns="2" dir="ltr">
     <template v-if="!ctx.showIndividualPadding && ctx.hasSymmetricPadding">

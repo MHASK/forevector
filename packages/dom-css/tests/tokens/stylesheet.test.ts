@@ -2,9 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import dedent from 'dedent'
 
-import { compileTailwindCSS } from '@open-pencil/dom-css'
-import { tokenStylesheet } from '@open-pencil/dom-css/export'
-import { SceneGraph, type Variable, type VariableValue } from '@open-pencil/scene-graph'
+import { compileTailwindCSS } from '@onnich/dom-css'
+import { tokenStylesheet } from '@onnich/dom-css/export'
+import { SceneGraph, type Variable, type VariableValue } from '@onnich/scene-graph'
 
 const BLUE_500 = { r: 0.23, g: 0.51, b: 0.96, a: 1 }
 const BLUE_300 = { r: 0.58, g: 0.77, b: 0.99, a: 1 }

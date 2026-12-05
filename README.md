@@ -1,8 +1,8 @@
-# Tomadora
+# Onnich
 
 [![Apache 2.0 license](https://img.shields.io/badge/license-Apache_2.0-blue)](LICENSE)
 
-Tomadora is an open-source design tool for teams that host their own work. It runs on the web and
+Onnich is an open-source design tool for teams that host their own work. It runs on the web and
 as a desktop app, edits in real time with everyone on the file, and keeps every file on a server you
 run.
 
@@ -26,7 +26,7 @@ web editor from source.
 
 ## Run from source
 
-Tomadora needs [Bun](https://bun.sh) 1.4.4 or newer.
+Onnich needs [Bun](https://bun.sh) 1.4.4 or newer.
 
 ```sh
 git clone https://github.com/MHASK/forevector.git
@@ -78,4 +78,4 @@ test and send a change.
 ## License
 
 Apache 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE); third-party notices are in
-[LICENSES](LICENSES). The Tomadora name and logo are trademarks: see [TRADEMARKS.md](TRADEMARKS.md).
+[LICENSES](LICENSES). The Onnich name and logo are trademarks: see [TRADEMARKS.md](TRADEMARKS.md).

@@ -1,8 +1,8 @@
-import type { Editor } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { guideLineInWorld } from '@open-pencil/scene-graph/guides'
-import { layoutGuideLines } from '@open-pencil/scene-graph/layout'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Editor } from '@onnich/core'
+import type { SceneNode } from '@onnich/scene-graph'
+import { guideLineInWorld } from '@onnich/scene-graph/guides'
+import { layoutGuideLines } from '@onnich/scene-graph/layout'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import type { ExplicitSnapTarget } from '#vue/shared/input/snap/resolve'
 

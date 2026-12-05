@@ -1,5 +1,5 @@
 /**
- * Forevector: one open Review screen's state (plans: `diff.md`, Simplified for design). The branch
+ * One open Review screen's state (plans: `diff.md`, Simplified for design). The branch
  * and its task as the work store has them; the whole branch compared with main, which the merge,
  * the conflicts and the notes read; "Since my last review", compared from the round the viewer
  * last reviewed, which the screen opens on once there is one; and the reader's choices (the
@@ -8,7 +8,7 @@
  */
 import { computed, inject, ref, shallowRef, watch, type InjectionKey, type Ref } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@onnich/std/errors'
 
 import type { MergeResolutions } from '@/app/forevector/versions/engine/types'
 import { branchesOf } from '@/app/forevector/versions/model'

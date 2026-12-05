@@ -1,9 +1,9 @@
 import * as v from 'valibot'
 
-import type { SceneNode, Stroke } from '@open-pencil/scene-graph'
-import { newStrokeGeometry } from '@open-pencil/scene-graph/node-defaults'
-import { independentCornerChanges } from '@open-pencil/scene-graph/variables'
-import { regionFillsDiffer } from '@open-pencil/scene-graph/vector-network'
+import type { SceneNode, Stroke } from '@onnich/scene-graph'
+import { newStrokeGeometry } from '@onnich/scene-graph/node-defaults'
+import { independentCornerChanges } from '@onnich/scene-graph/variables'
+import { regionFillsDiffer } from '@onnich/scene-graph/vector-network'
 
 import {
   fieldAccessor,
@@ -62,7 +62,7 @@ export function figmaStrokes(node: SceneNode): FigmaPaint[] {
  */
 export function figmaEffects(node: SceneNode): FigmaEffect[] {
   const bound = effectBindings(node)
-  // Forevector: shader effects have no counterpart among Figma's, so the list leaves them out.
+  // Shader effects have no counterpart among Figma's, so the list leaves them out.
   return node.effects.flatMap((effect, index) =>
     effect.type === 'SHADER' ? [] : [toFigmaEffect(effect, bound.get(index))]
   )
@@ -166,7 +166,7 @@ export function installVisualNodeProxyAccessors(
       },
       set(this: ProxyThis, value: readonly FigmaEffect[]) {
         const node = raw(this, internals)
-        // Forevector: the layer's shader effects, which the list leaves out, stay after the rest.
+        // The layer's shader effects, which the list leaves out, stay after the rest.
         const shaders = node.effects.filter((effect) => effect.type === 'SHADER')
         const effects = [...parseFigmaEffects(value), ...structuredClone(shaders)]
         const replaced = {

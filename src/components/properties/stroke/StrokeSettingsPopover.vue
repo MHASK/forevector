@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { PopoverTrigger, PopoverPortal, PopoverContent, PopoverClose } from 'reka-ui'
 
-import type { Stroke } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useRetainedPopup } from '@open-pencil/vue/lifecycle/retention'
+import type { Stroke } from '@onnich/scene-graph'
+import { useMessages } from '@onnich/vue/i18n'
+import { useRetainedPopup } from '@onnich/vue/lifecycle/retention'
 
 import AppButton from '@/components/ui/button/AppButton.vue'
 import { useInlineSide } from '@/components/ui/direction/inline-side'

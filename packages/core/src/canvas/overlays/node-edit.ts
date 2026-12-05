@@ -1,15 +1,10 @@
-import type { Canvas, CanvasKit, Paint } from '@open-pencil/canvaskit'
-import type {
-  VectorVertex,
-  VectorSegment,
-  VectorRegion,
-  SceneGraph
-} from '@open-pencil/scene-graph'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import { cubicPoint } from '@open-pencil/scene-graph/geometry'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import type { Color, Vector } from '@open-pencil/scene-graph/primitives'
-import { transformVectorNetwork } from '@open-pencil/scene-graph/vector-network'
+import type { Canvas, CanvasKit, Paint } from '@onnich/canvaskit'
+import type { VectorVertex, VectorSegment, VectorRegion, SceneGraph } from '@onnich/scene-graph'
+import { getWorldMatrix } from '@onnich/scene-graph/coordinate'
+import { cubicPoint } from '@onnich/scene-graph/geometry'
+import Matrix from '@onnich/scene-graph/matrix'
+import type { Color, Vector } from '@onnich/scene-graph/primitives'
+import { transformVectorNetwork } from '@onnich/scene-graph/vector-network'
 
 import { drawRegionHatch } from '#core/canvas/overlays/region-hatch'
 import type { SkiaRenderer, RenderOverlays } from '#core/canvas/renderer/skia'

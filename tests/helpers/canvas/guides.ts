@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 
-import { RULER_SIZE } from '@open-pencil/core/constants'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { RULER_SIZE } from '@onnich/core/constants'
+import { expectDefined } from '@onnich/test-support/assert'
 
 export class CanvasGuideDriver {
   constructor(private readonly page: Page) {}

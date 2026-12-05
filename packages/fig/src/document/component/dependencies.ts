@@ -6,9 +6,9 @@ import {
   type ComponentPropAssignment
 } from '#fig/instance-overrides/types'
 
-import type { GUID } from '@open-pencil/kiwi/fig'
-import type { NodeChange, Paint } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
+import type { GUID } from '@onnich/kiwi/fig'
+import type { NodeChange, Paint } from '@onnich/kiwi/fig/codec'
+import { guidToString } from '@onnich/kiwi/fig/guid'
 
 interface DependencyDefinition {
   type?: string

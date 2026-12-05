@@ -3,9 +3,9 @@ import {
   type DesignIssueHighlight,
   type DesignIssueMarker,
   type DesignIssueSeverity
-} from '@open-pencil/core/canvas'
-import type { LintMessage } from '@open-pencil/core/lint'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+} from '@onnich/core/canvas'
+import type { LintMessage } from '@onnich/core/lint'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 export type { DesignIssueSeverity }
 

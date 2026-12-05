@@ -11,8 +11,8 @@ export function deckDriver(page: () => Page) {
      */
     async open(sections: readonly number[]): Promise<string[]> {
       return page().evaluate((sections) => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        const store = window.onnich?.getStore?.()
+        if (!store) throw new Error('Onnich store not initialized')
         store.setDocumentKind('slides')
         const ids: string[] = []
         for (const [index, count] of sections.entries()) {
@@ -32,7 +32,7 @@ export function deckDriver(page: () => Page) {
     /** Takes the deck away and makes the document a design again, for the tests after. */
     async close() {
       await page().evaluate(() => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.onnich?.getStore?.()
         if (!store) return
         store.focusSlide(null)
         for (const node of store.graph.getChildren(store.state.currentPageId)) {
@@ -47,8 +47,8 @@ export function deckDriver(page: () => Page) {
     /** Puts a slide on the stage, fitted, or with null shows the whole deck fitted. */
     async show(id: string | null) {
       await page().evaluate((id) => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        const store = window.onnich?.getStore?.()
+        if (!store) throw new Error('Onnich store not initialized')
         store.focusSlide(id)
         store.zoomToFit()
         store.requestRender()
@@ -63,8 +63,8 @@ export function deckDriver(page: () => Page) {
     /** Selects these slides or layers, or nothing. */
     async select(ids: readonly string[]) {
       await page().evaluate((ids) => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        const store = window.onnich?.getStore?.()
+        if (!store) throw new Error('Onnich store not initialized')
         store.select([...ids])
         store.requestRender()
       }, ids)
@@ -73,8 +73,8 @@ export function deckDriver(page: () => Page) {
     /** Adds a red box to a slide reaching past its right edge, selected, and returns its ID. */
     async addBoxPastRightEdge(slideId: string): Promise<string> {
       return page().evaluate((slideId) => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        const store = window.onnich?.getStore?.()
+        if (!store) throw new Error('Onnich store not initialized')
         const fill = { r: 0.9, g: 0.3, b: 0.2, a: 1 }
         const id = store.graph.createNode('RECTANGLE', slideId, {
           x: 1500,
@@ -90,13 +90,13 @@ export function deckDriver(page: () => Page) {
 
     /** The slide on the stage, or null in Grid view. */
     async staged(): Promise<string | null> {
-      return page().evaluate(() => window.openPencil?.getStore?.().state.focusedSlideId ?? null)
+      return page().evaluate(() => window.onnich?.getStore?.().state.focusedSlideId ?? null)
     },
 
     /** The deck's slide IDs by section, in order. */
     async order(): Promise<string[][]> {
       return page().evaluate(() => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.onnich?.getStore?.()
         if (!store) return []
         const grid = store.graph
           .getChildren(store.state.currentPageId)
@@ -109,7 +109,7 @@ export function deckDriver(page: () => Page) {
     /** A slide's speaker notes. */
     async notes(slideId: string): Promise<string> {
       return page().evaluate(
-        (id) => window.openPencil?.getStore?.().graph.getNode(id)?.slide?.notes ?? '',
+        (id) => window.onnich?.getStore?.().graph.getNode(id)?.slide?.notes ?? '',
         slideId
       )
     },
@@ -117,7 +117,7 @@ export function deckDriver(page: () => Page) {
     /** A slide's width and height. */
     async size(slideId: string): Promise<{ width: number; height: number } | null> {
       return page().evaluate((id) => {
-        const node = window.openPencil?.getStore?.().graph.getNode(id)
+        const node = window.onnich?.getStore?.().graph.getNode(id)
         return node ? { width: node.width, height: node.height } : null
       }, slideId)
     },
@@ -126,7 +126,7 @@ export function deckDriver(page: () => Page) {
     async names(): Promise<string[][]> {
       const order = await this.order()
       return page().evaluate((order) => {
-        const graph = window.openPencil?.getStore?.().graph
+        const graph = window.onnich?.getStore?.().graph
         return order.map((row) => row.map((id) => graph?.getNode(id)?.name ?? ''))
       }, order)
     },
@@ -135,8 +135,8 @@ export function deckDriver(page: () => Page) {
     async addAnimatedBox(slideId: string, name = 'Box'): Promise<string> {
       return page().evaluate(
         ({ slideId, name }) => {
-          const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          const store = window.onnich?.getStore?.()
+          if (!store) throw new Error('Onnich store not initialized')
           const box = store.graph.createNode('ELLIPSE', slideId, {
             name,
             x: 200,
@@ -161,8 +161,8 @@ export function deckDriver(page: () => Page) {
      */
     async addTimelineBox(slideId: string): Promise<string> {
       return page().evaluate((slideId) => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        const store = window.onnich?.getStore?.()
+        if (!store) throw new Error('Onnich store not initialized')
         const easing = { easing: 'LINEAR' as const }
         const track = (first: unknown, last: unknown) => ({
           operation: 'SET' as const,
@@ -220,8 +220,8 @@ export function deckDriver(page: () => Page) {
      */
     async addPresetLayers(slideId: string): Promise<void> {
       await page().evaluate((slideId) => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        const store = window.onnich?.getStore?.()
+        if (!store) throw new Error('Onnich store not initialized')
         const ink = { r: 0.1, g: 0.12, b: 0.2, a: 1 }
         store.graph.createNode('VECTOR', slideId, {
           name: 'Travelling line',
@@ -276,14 +276,14 @@ export function deckDriver(page: () => Page) {
 
     /** Whether a slide's build is playing on the canvas, as the Animate tab's Play starts it. */
     async buildPreviewPlaying(): Promise<boolean> {
-      return page().evaluate(() => Boolean(window.openPencil?.getStore?.().state.buildPreview))
+      return page().evaluate(() => Boolean(window.onnich?.getStore?.().state.buildPreview))
     },
 
     /** A slide's build in play order: each animated layer's name, style, and trigger. */
     async animations(slideId: string): Promise<{ name: string; style: string; trigger: string }[]> {
       return page().evaluate((slideId) => {
-        const graph = window.openPencil?.getStore?.().graph
-        if (!graph) throw new Error('OpenPencil store not initialized')
+        const graph = window.onnich?.getStore?.().graph
+        if (!graph) throw new Error('Onnich store not initialized')
         const found: { name: string; style: string; trigger: string; order: number }[] = []
         const visit = (id: string) => {
           for (const child of graph.getChildren(id)) {
@@ -308,8 +308,8 @@ export function deckDriver(page: () => Page) {
     async placeOnSlide(layerId: string, slideId: string, x: number, y: number) {
       await page().evaluate(
         ({ layerId, slideId, x, y }) => {
-          const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          const store = window.onnich?.getStore?.()
+          if (!store) throw new Error('Onnich store not initialized')
           store.graph.reparentNode(layerId, slideId)
           store.graph.updateNode(layerId, { x, y })
         },
@@ -320,7 +320,7 @@ export function deckDriver(page: () => Page) {
     /** Sets a slide's speaker notes. */
     async setNotes(slideId: string, notes: string) {
       await page().evaluate(
-        ({ slideId, notes }) => window.openPencil?.getStore?.().setSlideNotes(slideId, notes),
+        ({ slideId, notes }) => window.onnich?.getStore?.().setSlideNotes(slideId, notes),
         { slideId, notes }
       )
     },
@@ -328,25 +328,25 @@ export function deckDriver(page: () => Page) {
     /** The style of a slide's transition, or undefined without one. */
     async transitionStyle(slideId: string): Promise<string | undefined> {
       return page().evaluate(
-        (id) => window.openPencil?.getStore?.().graph.getNode(id)?.slide?.transition?.style,
+        (id) => window.onnich?.getStore?.().graph.getNode(id)?.slide?.transition?.style,
         slideId
       )
     },
 
     /** Presents the deck from a slide, or from its start. */
     async present(slideId?: string) {
-      await page().evaluate((id) => window.openPencil?.getStore?.().present(id), slideId)
+      await page().evaluate((id) => window.onnich?.getStore?.().present(id), slideId)
     },
 
     /** Ends the presentation, if one is on. */
     async stopPresenting() {
-      await page().evaluate(() => window.openPencil?.getStore?.().stopPresenting())
+      await page().evaluate(() => window.onnich?.getStore?.().stopPresenting())
     },
 
     /** Where the presentation is: the slide on show, the steps of its build played, and all slides. */
     async presentation(): Promise<{ index: number; played: number; slideIds: string[] } | null> {
       return page().evaluate(() => {
-        const status = window.openPencil?.getStore?.().state.presentation
+        const status = window.onnich?.getStore?.().state.presentation
         return status
           ? { index: status.index, played: status.played, slideIds: [...status.slideIds] }
           : null
@@ -356,8 +356,8 @@ export function deckDriver(page: () => Page) {
     /** Animates a new box out of `parentId` on a click, and returns its ID. */
     async addExitingBox(parentId: string): Promise<string> {
       return page().evaluate((parentId) => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        const store = window.onnich?.getStore?.()
+        if (!store) throw new Error('Onnich store not initialized')
         const box = store.graph.createNode('RECTANGLE', parentId, {
           name: 'Leaving',
           x: 120,

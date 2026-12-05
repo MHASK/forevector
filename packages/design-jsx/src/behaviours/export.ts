@@ -1,6 +1,6 @@
 import { findKey } from 'es-toolkit'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 import {
   behaviourOwner,
   behaviourToSpec,
@@ -8,9 +8,9 @@ import {
   textBinding,
   type BehaviourKind,
   type BehaviourSpec
-} from '@open-pencil/scene-graph/behaviours'
-import { instanceMainComponent } from '@open-pencil/scene-graph/instances'
-import { slotPropertyId } from '@open-pencil/scene-graph/slots'
+} from '@onnich/scene-graph/behaviours'
+import { instanceMainComponent } from '@onnich/scene-graph/instances'
+import { slotPropertyId } from '@onnich/scene-graph/slots'
 
 import { REKA_ELEMENTS, rekaRole } from '.'
 import { itemProps } from '../export/components/instances'

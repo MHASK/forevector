@@ -1,5 +1,5 @@
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { CanvasKit } from '@onnich/canvaskit'
+import type { SceneNode } from '@onnich/scene-graph'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { installTextBaselineMeasurer, installTextMeasurer, type TextMeasurer } from '#core/layout'

@@ -1,5 +1,5 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { matchLibraryResources } from '@open-pencil/scene-graph/transfer'
+import type { SceneNode } from '@onnich/scene-graph'
+import { matchLibraryResources } from '@onnich/scene-graph/transfer'
 
 import type { EditorContext } from '#core/editor/types'
 

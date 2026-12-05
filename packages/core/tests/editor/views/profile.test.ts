@@ -7,8 +7,8 @@ import {
   createEditor,
   resolveEditorProfile,
   TOOL_SHORTCUTS
-} from '@open-pencil/core'
-import { SceneGraph } from '@open-pencil/scene-graph'
+} from '@onnich/core'
+import { SceneGraph } from '@onnich/scene-graph'
 
 describe('canvas view profiles', () => {
   test('an editing canvas takes every tool and shortcut and draws its chrome', () => {
@@ -121,7 +121,7 @@ describe('host restrictions', () => {
     expect(editor.state.activeTool).toBe('HAND')
   })
 
-  // Forevector: someone a file is shared with to comment on.
+  // Someone a file is shared with to comment on.
   test('a read-only document that may be commented on keeps the Comment tool, and only that', () => {
     const editor = createEditor()
     editor.setHostRestrictions({ comments: true })

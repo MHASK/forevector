@@ -3,9 +3,9 @@ import { HoverCardContent, HoverCardPortal, HoverCardRoot, HoverCardTrigger } fr
 import { tv } from 'tailwind-variants'
 import { computed, ref, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
-// Forevector: canvas projects too.
+// Canvas projects too.
 import { DOCUMENT_KIND_ICONS, type ListedDocumentKind } from '@/components/document/kinds'
 import { useInlineSide } from '@/components/ui/direction/inline-side'
 import AppBadge from '@/components/ui/feedback/AppBadge.vue'

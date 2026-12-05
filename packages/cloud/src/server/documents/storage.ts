@@ -3,7 +3,7 @@ import type { DocumentService } from '#cloud/server/documents/service'
 import type { DocumentVersionService } from '#cloud/server/documents/versions/service'
 
 /*
- * Forevector: a server that doesn't store team files (`[documents] team_file_storage = "off"`,
+ * A server that doesn't store team files (`[documents] team_file_storage = "off"`,
  * the default). It only coordinates: sign-in, projects, membership, and signalling. Team files live
  * on members' devices and sync peer to peer.
  *

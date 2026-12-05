@@ -5,8 +5,8 @@
  */
 export async function loadHTMLImporter() {
   const [layers, browser] = await Promise.all([
-    import('@open-pencil/core/io/formats/html/layers'),
-    import('@open-pencil/dom-css/browser')
+    import('@onnich/core/io/formats/html/layers'),
+    import('@onnich/dom-css/browser')
   ])
   return {
     HTML_IMPORT_VIEWPORT: layers.HTML_IMPORT_VIEWPORT,

@@ -1,5 +1,5 @@
 /**
- * Forevector: agents on branches (plan: `scratchpad/plans/versions-build.md`, scope A). Each run
+ * Agents on branches (plan: `scratchpad/plans/versions-build.md`, scope A). Each run
  * has a mode, picked in the task's Start menu, the project's default Live (`mode.ts`):
  *
  * - Live: the agent edits the document the person has open (the task's branch), in real time and

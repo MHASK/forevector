@@ -1,5 +1,5 @@
 /**
- * Forevector: MCP servers a person adds that run on this computer over their standard streams,
+ * MCP servers a person adds that run on this computer over their standard streams,
  * on the desktop only. The editor keeps each server's name, switch and command line; the desktop
  * app keeps what the person approved, the variables' values included, and runs a server only as
  * approved (`desktop/src/host/user_mcp.rs`).

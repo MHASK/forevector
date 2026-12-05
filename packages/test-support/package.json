@@ -1,5 +1,5 @@
 {
-  "name": "@open-pencil/test-support",
+  "name": "@onnich/test-support",
   "version": "0.17.0-beta.1",
   "private": true,
   "description": "Test helpers shared by more than one owner's tests: assertions, paths, test doubles, the heavy-test switch, .fig and font fixtures, and .sketch archive builders. Owner-specific helpers stay in that owner's tests/helpers.",
@@ -42,13 +42,13 @@
   },
   "peerDependencies": {
     "@acemir/cssom": "^0.9.31",
-    "@open-pencil/collab": "workspace:*",
-    "@open-pencil/core": "workspace:*",
-    "@open-pencil/dom-css": "workspace:*",
-    "@open-pencil/fig": "workspace:*",
-    "@open-pencil/kiwi": "workspace:*",
-    "@open-pencil/scene-graph": "workspace:*",
-    "@open-pencil/sketch": "workspace:*",
+    "@onnich/collab": "workspace:*",
+    "@onnich/core": "workspace:*",
+    "@onnich/dom-css": "workspace:*",
+    "@onnich/fig": "workspace:*",
+    "@onnich/kiwi": "workspace:*",
+    "@onnich/scene-graph": "workspace:*",
+    "@onnich/sketch": "workspace:*",
     "fflate": "^0.8.3",
     "valibot": "^1.5.0",
     "vue": "^3.5.43"
@@ -57,25 +57,25 @@
     "@acemir/cssom": {
       "optional": true
     },
-    "@open-pencil/collab": {
+    "@onnich/collab": {
       "optional": true
     },
-    "@open-pencil/core": {
+    "@onnich/core": {
       "optional": true
     },
-    "@open-pencil/dom-css": {
+    "@onnich/dom-css": {
       "optional": true
     },
-    "@open-pencil/fig": {
+    "@onnich/fig": {
       "optional": true
     },
-    "@open-pencil/kiwi": {
+    "@onnich/kiwi": {
       "optional": true
     },
-    "@open-pencil/scene-graph": {
+    "@onnich/scene-graph": {
       "optional": true
     },
-    "@open-pencil/sketch": {
+    "@onnich/sketch": {
       "optional": true
     },
     "fflate": {

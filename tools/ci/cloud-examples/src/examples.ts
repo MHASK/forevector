@@ -1,11 +1,11 @@
-import type { DocumentCredit } from '@open-pencil/cloud/contract'
-import { buildDemoDocument } from '@open-pencil/demo-tools'
-import { buildDemoBoard } from '@open-pencil/demo-tools/board'
-import { BOARD_NAME } from '@open-pencil/demo-tools/board/names'
-import { buildDemoDeck } from '@open-pencil/demo-tools/deck'
-import { DECK_NAME } from '@open-pencil/demo-tools/deck/names'
-import { buildKit } from '@open-pencil/kit-tools'
-import { SHADCN_KIT } from '@open-pencil/kit-tools/shadcn'
+import type { DocumentCredit } from '@onnich/cloud/contract'
+import { buildDemoDocument } from '@onnich/demo-tools'
+import { buildDemoBoard } from '@onnich/demo-tools/board'
+import { BOARD_NAME } from '@onnich/demo-tools/board/names'
+import { buildDemoDeck } from '@onnich/demo-tools/deck'
+import { DECK_NAME } from '@onnich/demo-tools/deck/names'
+import { buildKit } from '@onnich/kit-tools'
+import { SHADCN_KIT } from '@onnich/kit-tools/shadcn'
 
 /**
  * An example the gallery shows: its document's name there, what it is in a sentence or two (what
@@ -36,7 +36,7 @@ export const EXAMPLES: ExampleSource[] = [
   {
     name: 'Welcome tour',
     description:
-      'A tour of OpenPencil in eight chapters: components with slots, variants and controls, variable modes, live shaders, code export, and design lint.',
+      'A tour of Onnich in eight chapters: components with slots, variants and controls, variable modes, live shaders, code export, and design lint.',
     build: buildDemoDocument
   },
   {

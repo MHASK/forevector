@@ -1,4 +1,4 @@
-import { LayerThumbnails, type LayerThumbnailHost } from '@open-pencil/core'
+import { LayerThumbnails, type LayerThumbnailHost } from '@onnich/core'
 
 import type { AppEditorState } from '@/app/editor/session/types'
 
@@ -17,7 +17,7 @@ const SLICE_WEIGHT = 0.25
 const SLICE_BUDGET_MS = 1
 
 /**
- * Forevector: the editor's layer thumbnails, drawn while the page is idle and only once a document
+ * The editor's layer thumbnails, drawn while the page is idle and only once a document
  * is shown. Drawn as soon as they were asked for, a large file's thumbnails filled its opening
  * with long frames and held it up by seconds.
  */

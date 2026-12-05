@@ -1,11 +1,11 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import type { SceneNode } from '@onnich/scene-graph'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
+import { repoPath } from '@onnich/test-support/paths'
 
 import { SkiaRenderer } from '#core/canvas'
 import { fontManager } from '#core/text'

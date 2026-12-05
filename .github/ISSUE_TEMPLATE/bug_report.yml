@@ -23,7 +23,7 @@ body:
     attributes:
       label: Platform
       options:
-        - Web (tomadora.com)
+        - Web (onnich.com)
         - Web (self-hosted or other address)
         - macOS (Tauri)
         - Windows (Tauri)
@@ -40,7 +40,7 @@ body:
       label: Steps to reproduce
       description: Optional, but very helpful when you know the exact steps.
       placeholder: |
-        1. Open Tomadora on …
+        1. Open Onnich on …
         2. Import …
         3. Select …
         4. See …

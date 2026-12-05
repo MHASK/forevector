@@ -8,10 +8,10 @@ import { join } from 'node:path'
 import { delay } from 'es-toolkit'
 import type { Plugin } from 'vite'
 
-import { serializeDisabledTools } from '@open-pencil/mcp/tools'
-import { platformHasUnixSockets } from '@open-pencil/mcp/transport'
-import { errorMessage } from '@open-pencil/std/errors'
-import { DEADLINE_MS } from '@open-pencil/std/timing'
+import { serializeDisabledTools } from '@onnich/mcp/tools'
+import { platformHasUnixSockets } from '@onnich/mcp/transport'
+import { errorMessage } from '@onnich/std/errors'
+import { DEADLINE_MS } from '@onnich/std/timing'
 
 import {
   DEV_MCP_RESTART_PATH,
@@ -36,20 +36,20 @@ export function createAutomationEnvironment(
   const { authToken, baseEnv, configuration, corsOrigin, discoveryPath, httpPort, socketPath } =
     options
   const childEnv = { ...baseEnv }
-  delete childEnv.OPENPENCIL_MCP_SOCKET
-  delete childEnv.OPENPENCIL_MCP_AUTH_TOKEN
+  delete childEnv.ONNICH_MCP_SOCKET
+  delete childEnv.ONNICH_MCP_AUTH_TOKEN
   const environment: NodeJS.ProcessEnv = {
     ...childEnv,
     PORT: String(httpPort),
-    OPENPENCIL_MCP_TCP: '1',
-    OPENPENCIL_MCP_AUTH_TOKEN: configuration.authenticationEnabled ? (authToken ?? '') : '',
-    OPENPENCIL_MCP_CORS_ORIGIN: corsOrigin,
-    OPENPENCIL_MCP_ROOT: configuration.rootDirectory.trim() || process.cwd(),
-    OPENPENCIL_MCP_DISABLED_TOOLS: serializeDisabledTools(configuration.disabledTools),
-    OPENPENCIL_MCP_SCOPE: configuration.scope
+    ONNICH_MCP_TCP: '1',
+    ONNICH_MCP_AUTH_TOKEN: configuration.authenticationEnabled ? (authToken ?? '') : '',
+    ONNICH_MCP_CORS_ORIGIN: corsOrigin,
+    ONNICH_MCP_ROOT: configuration.rootDirectory.trim() || process.cwd(),
+    ONNICH_MCP_DISABLED_TOOLS: serializeDisabledTools(configuration.disabledTools),
+    ONNICH_MCP_SCOPE: configuration.scope
   }
-  if (socketPath) environment.OPENPENCIL_MCP_SOCKET = socketPath
-  if (discoveryPath) environment.OPENPENCIL_MCP_DISCOVERY_PATH = discoveryPath
+  if (socketPath) environment.ONNICH_MCP_SOCKET = socketPath
+  if (discoveryPath) environment.ONNICH_MCP_DISCOVERY_PATH = discoveryPath
   return environment
 }
 
@@ -57,7 +57,7 @@ const MAX_CONFIGURATION_BYTES = 70_000
 const CHILD_EXIT_TIMEOUT_MS = 2_000
 const CHILD_HEALTH_ATTEMPTS = 200
 const CHILD_HEALTH_DELAY_MS = 50
-// Forevector: how often, and how far apart, the MCP child start is retried while an old dev
+// How often, and how far apart, the MCP child start is retried while an old dev
 // server (an in-place restart) still holds the port.
 const CHILD_START_ATTEMPTS = 10
 const CHILD_START_RETRY_MS = 1_000
@@ -199,7 +199,7 @@ export function automationPlugin(
   }
 
   async function startChild(): Promise<void> {
-    const runtimeDir = join(tmpdir(), 'open-pencil-mcp', safeRuntimeId(options.runtimeId))
+    const runtimeDir = join(tmpdir(), 'onnich-mcp', safeRuntimeId(options.runtimeId))
     await mkdir(runtimeDir, { recursive: true, mode: 0o700 })
     const socketPath = platformHasUnixSockets() ? join(runtimeDir, 'mcp.sock') : null
     const discoveryPath = join(runtimeDir, 'mcp.json')
@@ -208,7 +208,7 @@ export function automationPlugin(
     const spawnArgs = options.portlessServiceName
       ? ['run', '--name', options.portlessServiceName, ...command]
       : command.slice(1)
-    const readyMarker = `open-pencil-ready:${randomUUID()}`
+    const readyMarker = `onnich-ready:${randomUUID()}`
     const spawned = spawn(spawnCommand, spawnArgs, {
       stdio: ['ignore', 'inherit', 'pipe'],
       env: {
@@ -221,7 +221,7 @@ export function automationPlugin(
           httpPort: options.httpPort,
           socketPath
         }),
-        OPENPENCIL_MCP_READY_MARKER: readyMarker
+        ONNICH_MCP_READY_MARKER: readyMarker
       }
     })
     const ready = waitForChildReady(spawned, readyMarker)
@@ -236,7 +236,7 @@ export function automationPlugin(
       const text = data.toString()
       if (text.includes('EADDRINUSE')) {
         console.error(
-          `\x1b[31m[MCP] MCP bind failed (${options.browserURL}${socketPath ? ` or socket ${socketPath}` : ''}). Is another Tomadora instance running?\x1b[0m`
+          `\x1b[31m[MCP] MCP bind failed (${options.browserURL}${socketPath ? ` or socket ${socketPath}` : ''}). Is another Onnich instance running?\x1b[0m`
         )
         spawned.kill()
         if (child === spawned) child = null
@@ -285,7 +285,7 @@ export function automationPlugin(
   }
 
   return {
-    name: 'open-pencil-automation',
+    name: 'onnich-automation',
     async configureServer(server) {
       server.middlewares.use(DEV_MCP_RESTART_PATH, (request, response, next) => {
         if (request.method !== 'POST') {
@@ -315,7 +315,7 @@ export function automationPlugin(
           }
         })()
       })
-      // Forevector: a failed MCP start must never fail the dev server. On an in-place restart
+      // A failed MCP start must never fail the dev server. On an in-place restart
       // Vite builds the new server before it closes the old one, so the old child still holds the
       // port. Throwing here left a half-built server whose watcher kept compiling Vue files
       // without a dev server, which then served modules with two default exports. Start in the

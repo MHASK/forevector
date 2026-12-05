@@ -1,5 +1,5 @@
 /**
- * Forevector: a brand-new page's one line, "Press F and drag to draw a frame", in plain text
+ * A brand-new page's one line, "Press F and drag to draw a frame", in plain text
  * centred on the canvas a little above the middle, under its tools. It sits on the page's own
  * colour, which a file keeps whatever the app's theme: on a page lit against the theme (a light
  * page in the dark theme, or a dark one in the light) its ink is the panel's colour, which is the

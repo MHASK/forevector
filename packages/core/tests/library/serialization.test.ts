@@ -7,12 +7,9 @@ import {
   deserializeLibraryRevision,
   encodeStoredLibraryRevision,
   storedLibraryRevisionSchema
-} from '@open-pencil/core/library'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import {
-  getInstanceOverride,
-  setInstanceOverride
-} from '@open-pencil/scene-graph/instances/overrides'
+} from '@onnich/core/library'
+import { SceneGraph } from '@onnich/scene-graph'
+import { getInstanceOverride, setInstanceOverride } from '@onnich/scene-graph/instances/overrides'
 
 describe('stored library revisions', () => {
   test('keep values shaped like the tags they are stored with', async () => {

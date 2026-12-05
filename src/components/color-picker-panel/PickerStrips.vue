@@ -3,13 +3,13 @@ import { ColorSliderRoot, ColorSliderThumb, ColorSliderTrack } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { linearGradientCSS, useColorSpaces } from '@open-pencil/vue/controls/color-model'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { linearGradientCSS, useColorSpaces } from '@onnich/vue/controls/color-model'
+import { useMessages } from '@onnich/vue/i18n'
 import {
   ChannelSliderRoot,
   ChannelSliderThumb,
   ChannelSliderTrack
-} from '@open-pencil/vue/primitives/ChannelSlider'
+} from '@onnich/vue/primitives/ChannelSlider'
 
 import { stripBackground } from '@/components/color-picker-panel/backgrounds'
 import { useColorPickerPanelContext } from '@/components/color-picker-panel/context'
@@ -38,7 +38,7 @@ const percentText = (value: number) => `${Math.round(value * 100)}%`
 </script>
 
 <template>
-  <!-- Forevector: the upright alpha and hue strips beside the area, 15 wide; alpha runs clear at
+  <!-- The upright alpha and hue strips beside the area, 15 wide; alpha runs clear at
   the foot to opaque at the head, hue from 0 at the head. -->
   <template v-if="okhcl">
     <ChannelSliderRoot

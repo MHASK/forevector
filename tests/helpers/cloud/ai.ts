@@ -76,7 +76,7 @@ async function startRelay(appOrigin: string) {
           ]
         }
       },
-      { DATABASE_URL: 'postgresql://unused', OPENPENCIL_SERVICES_UPSTREAM_KEY: 'upstream-key' }
+      { DATABASE_URL: 'postgresql://unused', ONNICH_SERVICES_UPSTREAM_KEY: 'upstream-key' }
     ),
     database,
     keys: createLocalJWKSet({ keys: [{ ...(await exportJWK(publicKey)), kid: 'cloud' }] }),
@@ -116,7 +116,7 @@ async function forward(route: Route, fetch: (request: Request) => Promise<Respon
 export function cloudHomeStorage(): { name: string; value: string } {
   const serverId = createHash('sha256').update(CLOUD).digest('hex').slice(0, 32)
   return {
-    name: 'open-pencil:cloud-servers',
+    name: 'onnich:cloud-servers',
     value: JSON.stringify({
       servers: [
         {
@@ -150,7 +150,7 @@ export async function routeCloudAI(page: Page, appOrigin: string, options: Cloud
       : {})
   }
   const cloud: Record<string, () => unknown | Promise<unknown>> = {
-    // Forevector: the client asks the new discovery path first.
+    // The client asks the new discovery path first.
     'GET /.well-known/tomadora': () => discovery,
     'GET /api/account/status': () => ({
       user: { userId: ACCOUNT.id, email: ACCOUNT.email, name: ACCOUNT.name },
@@ -169,7 +169,7 @@ export async function routeCloudAI(page: Page, appOrigin: string, options: Cloud
       ]
     }),
     [`GET /api/workspaces/${WORKSPACE_ID}/documents`]: () => ({ documents: [] }),
-    // Forevector: what Home, sharing and the account ask a signed-in server for besides AI.
+    // What Home, sharing and the account ask a signed-in server for besides AI.
     'PUT /api/account/locale': () => ({}),
     'GET /api/shared-documents': () => ({ documents: [] }),
     [`GET /api/workspaces/${WORKSPACE_ID}/members`]: () => ({ members: [], invitations: [] }),

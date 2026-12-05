@@ -1,10 +1,10 @@
-import type { Canvas, Image, Paint, Shader } from '@open-pencil/canvaskit'
-import type { SceneNode, SceneGraph, Fill, Stroke } from '@open-pencil/scene-graph'
-import { invertGradientTransform } from '@open-pencil/scene-graph/gradient'
-import { drawnImageHash, imageFillMatrix } from '@open-pencil/scene-graph/images'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import { densifyGradientStops } from '@open-pencil/scene-graph/paints'
-import { fillGeometryMatchesRegions, hasRegionFills } from '@open-pencil/scene-graph/vector-network'
+import type { Canvas, Image, Paint, Shader } from '@onnich/canvaskit'
+import type { SceneNode, SceneGraph, Fill, Stroke } from '@onnich/scene-graph'
+import { invertGradientTransform } from '@onnich/scene-graph/gradient'
+import { drawnImageHash, imageFillMatrix } from '@onnich/scene-graph/images'
+import Matrix from '@onnich/scene-graph/matrix'
+import { densifyGradientStops } from '@onnich/scene-graph/paints'
+import { fillGeometryMatchesRegions, hasRegionFills } from '@onnich/scene-graph/vector-network'
 
 import { setPaintBlendMode } from '#core/canvas/blend/modes'
 import { hasImageAdjustments, makeAdjustedImageShader } from '#core/canvas/images/adjustments'
@@ -198,7 +198,7 @@ export function applyGradientFill(
 ): boolean {
   const t = fill.gradientTransform
   if (!fill.gradientStops || !t) return false
-  // Forevector: a gradient blending in OKLab or OKLCH draws with stops sampled in that space,
+  // A gradient blending in OKLab or OKLCH draws with stops sampled in that space,
   // since Skia blends only in the plain one; the sampled list is kept per stop list.
   const stops = densifyGradientStops(
     fill.gradientStops,

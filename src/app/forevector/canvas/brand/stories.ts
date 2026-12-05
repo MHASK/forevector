@@ -55,14 +55,17 @@ export function markedElements(
 ): { component: string; state: string; selector: string }[] {
   const found: { component: string; state: string; selector: string }[] = []
   for (const match of source.matchAll(MARKED_TAG)) {
-    const component = (match[1] ?? match[2] ?? '').trim()
+    const component = (match.at(1) ?? match.at(2) ?? '').trim()
     if (!component) continue
     const stateMatch = STATE_ATTRIBUTE.exec(match[0])
-    const written = stateMatch ? (stateMatch[1] ?? stateMatch[2] ?? '').trim() : null
+    const written = stateMatch ? (stateMatch.at(1) ?? stateMatch.at(2) ?? '').trim() : null
     found.push({
       component,
       state: written || DEFAULT_STATE,
-      selector: storySelector(component, stateMatch ? (stateMatch[1] ?? stateMatch[2] ?? '') : null)
+      selector: storySelector(
+        component,
+        stateMatch ? (stateMatch.at(1) ?? stateMatch.at(2) ?? '') : null
+      )
     })
   }
   return found

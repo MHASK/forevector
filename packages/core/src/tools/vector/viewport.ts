@@ -1,7 +1,7 @@
 import { compact } from 'es-toolkit'
 import * as v from 'valibot'
 
-import { computeBounds } from '@open-pencil/scene-graph/geometry'
+import { computeBounds } from '@onnich/scene-graph/geometry'
 
 import { graphOf } from '#core/figma-api/graph'
 import { findPageId } from '#core/io/subgraph'
@@ -23,7 +23,7 @@ export const viewportGet = defineTool({
 export const viewportSet = defineTool({
   name: 'set_viewport',
 
-  // Forevector: in the app an agent's view is its own; people see it only by following the agent.
+  // In the app an agent's view is its own; people see it only by following the agent.
   description:
     'Set viewport position and zoom. In the app the view is your own, which people see when they follow you; theirs stays put.',
   execution: { kind: 'sync', mutation: 'view' },

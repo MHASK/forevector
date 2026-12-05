@@ -18,8 +18,8 @@ describe('transactional email outbox', () => {
     try {
       const email = createTransactionalEmailService(runtime.database, {
         encryptionSecret: secret,
-        // Forevector: Tomadora's names.
-        from: 'Tomadora <cloud@example.com>'
+        // Onnich's names.
+        from: 'Onnich <cloud@example.com>'
       })
       const input = {
         idempotencyKey: 'document-invitation/invitation-id',
@@ -47,7 +47,7 @@ describe('transactional email outbox', () => {
     try {
       const email = createTransactionalEmailService(runtime.database, {
         encryptionSecret: secret,
-        from: 'Tomadora <cloud@example.com>',
+        from: 'Onnich <cloud@example.com>',
         replyTo: 'hello@example.com',
         transport: {
           id: 'memory',
@@ -116,7 +116,7 @@ describe('transactional email outbox', () => {
         .execute()
       const email = createTransactionalEmailService(runtime.database, {
         encryptionSecret: secret,
-        from: 'Tomadora <cloud@example.com>',
+        from: 'Onnich <cloud@example.com>',
         transport: {
           id: 'memory',
           async send(message) {
@@ -166,7 +166,7 @@ describe('transactional email outbox', () => {
     try {
       const email = createTransactionalEmailService(runtime.database, {
         encryptionSecret: secret,
-        from: 'Tomadora <cloud@example.com>',
+        from: 'Onnich <cloud@example.com>',
         transport: {
           id: 'memory',
           async send(message) {
@@ -215,7 +215,7 @@ describe('transactional email outbox', () => {
     try {
       const email = createTransactionalEmailService(runtime.database, {
         encryptionSecret: secret,
-        from: 'Tomadora <cloud@example.com>',
+        from: 'Onnich <cloud@example.com>',
         transport: {
           id: 'memory',
           async send() {

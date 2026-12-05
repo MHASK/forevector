@@ -9,16 +9,16 @@ import {
   type StyleRun,
   type TextBoundVariables,
   type TextLength
-} from '@open-pencil/scene-graph'
+} from '@onnich/scene-graph'
 import {
   FACE_KEYS,
   isTextStyleField,
   rangeFontStyle,
   SHARED_TEXT_STYLE_FIELDS,
   styleDetachmentChanges
-} from '@open-pencil/scene-graph/shared-styles'
-import { appendStyleRun, characterOverrides } from '@open-pencil/scene-graph/text'
-import { paintBindingTarget } from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/shared-styles'
+import { appendStyleRun, characterOverrides } from '@onnich/scene-graph/text'
+import { paintBindingTarget } from '@onnich/scene-graph/variables'
 
 /** A character's style: the text's own, with its run's overrides over it. */
 export type CharacterStyle = Required<

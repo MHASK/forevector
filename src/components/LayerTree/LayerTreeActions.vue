@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useMessages } from '@open-pencil/vue/i18n'
-import type { LayerNode } from '@open-pencil/vue/primitives/LayerTree'
+import { useMessages } from '@onnich/vue/i18n'
+import type { LayerNode } from '@onnich/vue/primitives/LayerTree'
 
 import Tip from '../ui/overlay/Tip.vue'
 
@@ -23,7 +23,7 @@ const t = useMessages('menu')
     :data-persistent="node.locked || !node.visible || undefined"
     :class="ui.actions"
   >
-    <!-- Forevector: a row's tooltips are set up once pointed at, so a long list builds fast. -->
+    <!-- A row's tooltips are set up once pointed at, so a long list builds fast. -->
     <Tip lazy :label="node.locked ? t.unlock : t.lock">
       <button
         type="button"

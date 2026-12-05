@@ -1,11 +1,11 @@
 import { computed } from 'vue'
 
-import type { OverlayPosition, PrototypeTriggerType } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { OverlayPosition, PrototypeTriggerType } from '@onnich/scene-graph'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { ActionKind, AnimationKind } from '@/app/forevector/prototype/model'
 
-/** Forevector: the Prototype tab's names for triggers, actions, animations and placements. */
+/** The Prototype tab's names for triggers, actions, animations and placements. */
 export function usePrototypeLabels() {
   const t = useMessages('panels/prototype')
   const slides = useMessages('slides')

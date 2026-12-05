@@ -1,6 +1,6 @@
-import { editedMesh, editedMeshLayout, meshPaintChanges, type Editor } from '@open-pencil/core'
-import { createSceneGeometry, hitTestMeshHandles } from '@open-pencil/core/geometry'
-import { withMeshHandle, withMeshPointAt } from '@open-pencil/scene-graph/mesh'
+import { editedMesh, editedMeshLayout, meshPaintChanges, type Editor } from '@onnich/core'
+import { createSceneGeometry, hitTestMeshHandles } from '@onnich/core/geometry'
+import { withMeshHandle, withMeshPointAt } from '@onnich/scene-graph/mesh'
 
 import type { DragMesh, DragState } from '#vue/shared/input/types'
 

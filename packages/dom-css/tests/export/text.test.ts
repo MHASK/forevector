@@ -8,12 +8,7 @@ import {
   sceneNodesToTailwindJSXWithLayers
 } from '#dom-css/export/tailwind-jsx'
 
-import {
-  SceneGraph,
-  type Fill,
-  type SceneNode,
-  type TextParagraphStyle
-} from '@open-pencil/scene-graph'
+import { SceneGraph, type Fill, type SceneNode, type TextParagraphStyle } from '@onnich/scene-graph'
 
 const RED: Fill = {
   type: 'SOLID',
@@ -165,7 +160,7 @@ describe('text export', () => {
         {
           start: 9,
           length: 4,
-          style: { hyperlink: { type: 'URL', value: 'https://openpencil.dev/docs' } }
+          style: { hyperlink: { type: 'URL', value: 'https://example.com/docs' } }
         },
         {
           start: 14,
@@ -175,12 +170,12 @@ describe('text export', () => {
       ]
     })
     expect(html).toContain(
-      'Read the <a href="https://openpencil.dev/docs" style="color: inherit; text-decoration-line: none">docs</a> now'
+      'Read the <a href="https://example.com/docs" style="color: inherit; text-decoration-line: none">docs</a> now'
     )
     expect(html).not.toContain(SCRIPT_SCHEME)
     const jsx = sceneNodesToTailwindJSX(graph, [node.id])
     expect(jsx).toContain(
-      '<a href="https://openpencil.dev/docs" className="text-inherit no-underline">docs</a>'
+      '<a href="https://example.com/docs" className="text-inherit no-underline">docs</a>'
     )
   })
 })

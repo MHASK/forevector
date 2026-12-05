@@ -1,8 +1,8 @@
 import { beforeAll } from 'bun:test'
 
-import { sceneNodeToKiwi } from '@open-pencil/fig/node-change'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import { sceneNodeToKiwi } from '@onnich/fig/node-change'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 beforeAll(async () => {
   await initCodec()

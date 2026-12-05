@@ -1,7 +1,7 @@
 import { computed } from 'vue'
 
-import type { SharedStyleKind } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { SharedStyleKind } from '@onnich/scene-graph'
+import { useMessages } from '@onnich/vue/i18n'
 
 /** The titles a kind of style goes by: its picker's, its editor's and its create form's. */
 export function useStyleKindMessages() {

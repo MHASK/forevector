@@ -6,7 +6,7 @@
 import { useRafFn } from '@vueuse/core'
 import { computed, onScopeDispose, ref, shallowRef, watch } from 'vue'
 
-import { DEFAULT_MOTION_TIMELINE, motionTimeline } from '@open-pencil/scene-graph/motion'
+import { DEFAULT_MOTION_TIMELINE, motionTimeline } from '@onnich/scene-graph/motion'
 
 import type { EditorStore } from '@/app/editor/session/create'
 

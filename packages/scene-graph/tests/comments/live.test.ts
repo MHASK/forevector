@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 
-import type { PluginDataEntry } from '@open-pencil/scene-graph'
-import { withLiveComments } from '@open-pencil/scene-graph/comments'
+import type { PluginDataEntry } from '@onnich/scene-graph'
+import { withLiveComments } from '@onnich/scene-graph/comments'
 
 const memory = (key: string, value: string): PluginDataEntry => ({
   pluginId: 'tomadora',
@@ -9,7 +9,7 @@ const memory = (key: string, value: string): PluginDataEntry => ({
   value
 })
 
-// Forevector: the design memory, like comments, is not taken back by undo.
+// The design memory, like comments, is not taken back by undo.
 test('undo restores the document node with the design memory as it is now', () => {
   const other: PluginDataEntry = { pluginId: 'tomadora', key: 'layout', value: 'old' }
   const before = [other, memory('rule.a', 'old rule'), memory('rule.gone', 'deleted since')]

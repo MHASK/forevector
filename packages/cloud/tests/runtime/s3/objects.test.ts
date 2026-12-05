@@ -1,4 +1,4 @@
-/** Forevector: the checksum metadata objects carry, under Tomadora's name and upstream's. */
+/** The checksum metadata objects carry, under Onnich's name and the older one. */
 import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test'
 
 import { createS3ObjectStore } from '#cloud/runtime/s3/objects'
@@ -12,11 +12,11 @@ const CHECKSUM = 'n4bQgYhMfWWaL+qgxVrQFaO/TxsrC4Is0V1sFbDwCgg='
 const config = parseCloudServerConfig({
   deployment: 'self-hosted',
   publicURL: 'https://cloud.example.com',
-  databaseURL: 'postgresql://user:password@database/tomadora',
+  databaseURL: 'postgresql://user:password@database/onnich',
   authSecret: 'auth-secret-at-least-32-characters-long',
   s3Endpoint: 'https://objects.example.com',
   s3Region: 'us-east-1',
-  s3Bucket: 'tomadora',
+  s3Bucket: 'onnich',
   s3AccessKeyId: 'access-key',
   s3SecretAccessKey: 'secret-key',
   s3ChecksumVerification: 'metadata'
@@ -38,7 +38,7 @@ function stubS3(answer: (command: SentCommand) => unknown) {
 afterEach(() => mock.restore())
 
 describe('S3 object checksums', () => {
-  test('are read from upstream’s metadata name when an object has no Tomadora one', async () => {
+  test('are read from the older metadata name when an object has no Onnich one', async () => {
     for (const metadata of [{ 'tomadora-sha256': CHECKSUM }, { 'openpencil-sha256': CHECKSUM }]) {
       stubS3(() => ({
         ContentLength: 3,
@@ -54,7 +54,7 @@ describe('S3 object checksums', () => {
     }
   })
 
-  // Forevector: an upload past 32 MiB goes up in parts, which leave S3 no whole-object SHA-256.
+  // An upload past 32 MiB goes up in parts, which leave S3 no whole-object SHA-256.
   test('of a multipart object in native mode are read from metadata, as metadata verified', async () => {
     const native = parseCloudServerConfig({ ...config, s3ChecksumVerification: 'native' })
     const created = stubS3(() => ({ UploadId: 'upload' }))
@@ -99,7 +99,7 @@ describe('S3 object checksums', () => {
     })
   })
 
-  test('are written under Tomadora’s metadata name', async () => {
+  test('are written under Onnich’s metadata name', async () => {
     const sent = stubS3(() => ({}))
     const store = createS3ObjectStore(config)
     await store.write({
@@ -121,7 +121,7 @@ describe('S3 object checksums', () => {
     })
   })
 
-  test('readiness writes a probe under Tomadora’s prefix and reads it back', async () => {
+  test('readiness writes a probe under Onnich’s prefix and reads it back', async () => {
     let probe: Record<string, unknown> = {}
     const sent = stubS3((command) => {
       if (command instanceof PutObjectCommand) probe = command.input

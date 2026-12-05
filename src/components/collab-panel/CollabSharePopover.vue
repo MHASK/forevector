@@ -2,7 +2,7 @@
 import { PopoverClose, PopoverContent, PopoverPortal, PopoverTrigger } from 'reka-ui'
 import { computed } from 'vue'
 
-import { showsRoomDocument } from '@open-pencil/collab'
+import { showsRoomDocument } from '@onnich/collab'
 
 import CampaignNoteHost from '@/components/campaigns/CampaignNoteHost.vue'
 import ConnectedRoom from '@/components/collab-panel/ConnectedRoom.vue'
@@ -36,7 +36,7 @@ const connection = computed(() => {
       </button>
     </PopoverTrigger>
 
-    <!-- Forevector: the measured Share popover, 300 wide and padded 12 on the floating surface,
+    <!-- The measured Share popover, 300 wide and padded 12 on the floating surface,
          6 below Share, its end 7 past Share's, with a Close button for screen readers only. -->
     <PopoverPortal>
       <PopoverContent

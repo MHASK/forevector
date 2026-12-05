@@ -1,14 +1,14 @@
 <!--
-  Forevector: the invite step. An email and a role per row, Editor to start with; a pasted list
+  The invite step. An email and a role per row, Editor to start with; a pasted list
   fills a row for each address. Sending lists who was invited above the rows, each with its link
   in case the email doesn't arrive. Inviting can wait: Skip goes on without it.
 -->
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { WorkspaceRole } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import type { WorkspaceRole } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import {
   INVITE_ROWS_AT_START,

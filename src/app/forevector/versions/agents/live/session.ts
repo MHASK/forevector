@@ -1,5 +1,5 @@
 /**
- * Forevector: the Live runs going on this device, each on the document its agent edits. The
+ * The Live runs going on this device, each on the document its agent edits. The
  * editor's tool runner tells every agent call's change here (`noteAgentEdit`, from
  * `src/app/ai/tools/runner.ts`); a document with a Live run takes it into the run's log and
  * labels the call's undo step with the run ("Claude · Make onboarding dark"), so Edit → Undo
@@ -8,8 +8,8 @@
  */
 import { shallowRef } from 'vue'
 
-import type { DocumentChange } from '@open-pencil/core'
-import type { UndoEntry } from '@open-pencil/scene-graph/undo'
+import type { DocumentChange } from '@onnich/core'
+import type { UndoEntry } from '@onnich/scene-graph/undo'
 
 import type { MergeEditor } from '@/app/forevector/versions/engine/types'
 import type { TaskId } from '@/app/forevector/work/types'

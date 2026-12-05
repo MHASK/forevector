@@ -1,12 +1,12 @@
 import { invert } from 'es-toolkit'
 
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@onnich/core'
 import {
   AUTO_LAYOUT_HOVER_GAP_REGION_TOLERANCE,
   AUTO_LAYOUT_HOVER_PADDING_REGION_TOLERANCE,
   AUTO_LAYOUT_HOVER_TICK_HIT_TOLERANCE
-} from '@open-pencil/core/constants'
-import { createSceneGeometry } from '@open-pencil/core/geometry'
+} from '@onnich/core/constants'
+import { createSceneGeometry } from '@onnich/core/geometry'
 import {
   flowGaps,
   gapTick,
@@ -14,11 +14,11 @@ import {
   paddingTick,
   type FlowGap,
   type PaddingSide
-} from '@open-pencil/core/layout'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { layoutIsArranged } from '@open-pencil/scene-graph/generated'
-import { flowChildren } from '@open-pencil/scene-graph/layout'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/core/layout'
+import type { SceneNode } from '@onnich/scene-graph'
+import { layoutIsArranged } from '@onnich/scene-graph/generated'
+import { flowChildren } from '@onnich/scene-graph/layout'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 type AutoLayoutHover = NonNullable<Editor['state']['autoLayoutHover']>
 

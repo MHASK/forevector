@@ -1,5 +1,5 @@
 /**
- * Forevector: the right panel's header, always there under the faces and Share (user, 2026-12-04:
+ * The right panel's header, always there under the faces and Share (user, 2026-12-04:
  * "Reviews"; RD's `plans/review-header-states.md`, artboards 9 to 13). It says where the file
  * stands, as Aura's details-panel header does (`git-workflow.tsx`, `reviewState.ts`,
  * `reviewWorkflow.ts`), and the tabs under it follow the same state. This is the decision alone:

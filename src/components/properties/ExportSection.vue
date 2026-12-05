@@ -2,15 +2,15 @@
 import { tryOnScopeDispose, useObjectUrl } from '@vueuse/core'
 import { computed, onActivated, onDeactivated, ref, shallowRef, watch } from 'vue'
 
-import { useExport } from '@open-pencil/vue/document/export'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useRetainedActivity } from '@open-pencil/vue/lifecycle/retention'
+import { useExport } from '@onnich/vue/document/export'
+import { useMessages } from '@onnich/vue/i18n'
+import { useRetainedActivity } from '@onnich/vue/lifecycle/retention'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { exportSettingOptions } from '@/app/forevector/export/settings'
-// Forevector: a copy button in the header, Copy as from the canvas menu one click away.
+// A copy button in the header, Copy as from the canvas menu one click away.
 import ExportCopyMenu from '@/components/forevector/export/ExportCopyMenu.vue'
-// Forevector: an export row's settings (suffix, SVG's options), as Figma UI3's row menu.
+// An export row's settings (suffix, SVG's options), as Figma UI3's row menu.
 import ExportSettingOptions from '@/components/forevector/export/ExportSettingOptions.vue'
 import ExportScaleInput from '@/components/properties/ExportScaleInput.vue'
 import AppButton from '@/components/ui/button/AppButton.vue'
@@ -76,7 +76,7 @@ async function doExport() {
           ? ({ scope: 'page', pageId: id } as const)
           : ({ scope: 'node', nodeId: id } as const)
       for (const setting of activeSettings.value) {
-        // Forevector: a setting's size, suffix and SVG options, not only its scale.
+        // A setting's size, suffix and SVG options, not only its scale.
         const options = exportSettingOptions(setting, target.scope === 'node' ? node : undefined)
         requests.push({ target, formatId: setting.format, options })
       }
@@ -111,7 +111,7 @@ async function updatePreview() {
     if (node) maxW = Math.max(maxW, node.width)
   }
   const scale = maxW > 0 ? Math.min(PREVIEW_WIDTH / maxW, 2) : 1
-  // Forevector: a slice draws nothing itself; its preview is its export, the area it marks.
+  // A slice draws nothing itself; its preview is its export, the area it marks.
   const slice = ids.length === 1 ? editorStore.getNode(ids[0]) : undefined
   const data =
     slice?.type === 'SLICE'
@@ -142,7 +142,7 @@ watch(previewKey, updatePreview, { flush: 'post' })
 <template>
   <PanelSection :label="panels.export" :empty="activeSettings.length === 0">
     <template #actions>
-      <!-- Forevector: Copy as, before the plus that adds export rows. -->
+      <!-- Copy as, before the plus that adds export rows. -->
       <ExportCopyMenu />
       <IconButton :label="panels.addExport" @click="addSetting">
         <icon-lucide-plus class="size-3.5" />

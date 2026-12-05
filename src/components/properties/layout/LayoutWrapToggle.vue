@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useLayoutControlsContext } from '@open-pencil/vue/primitives/LayoutControls'
+import { useMessages } from '@onnich/vue/i18n'
+import { useLayoutControlsContext } from '@onnich/vue/primitives/LayoutControls'
 
 import IconButton from '@/components/ui/button/IconButton.vue'
 

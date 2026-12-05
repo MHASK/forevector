@@ -1,11 +1,11 @@
 /**
- * Forevector: taking a Live run's edits back, per piece or the whole run, as one undo step. Each
+ * Taking a Live run's edits back, per piece or the whole run, as one undo step. Each
  * piece goes back to how the run first found it, through E's `bringBack` (a layer the run removed
  * comes back with what it held, one it made goes, one it changed gets its fields and place back).
  * Fields a person changed after the run are found first (`LiveLog.conflicts`); the person decides
  * whether they are overwritten, and those they keep are left as they are now.
  */
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import { bringBack } from '@/app/forevector/versions/engine/bring-back'
 import type { MergeEditor } from '@/app/forevector/versions/engine/types'

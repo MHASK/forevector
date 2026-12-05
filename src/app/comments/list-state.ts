@@ -1,6 +1,6 @@
 import { computed, ref, type WritableComputedRef } from 'vue'
 
-import { messageStores } from '@open-pencil/vue/i18n'
+import { messageStores } from '@onnich/vue/i18n'
 
 import {
   appPreferences,

@@ -13,7 +13,7 @@ import {
 } from '#cloud/server/collaboration'
 
 /*
- * Forevector: the signalling endpoint speaks the MQTT 3.1.1 packets Trystero's MQTT strategy sends
+ * The signalling endpoint speaks the MQTT 3.1.1 packets Trystero's MQTT strategy sends
  * through MQTT.js. These build them as the standard lays them out and read the broker's answers.
  */
 

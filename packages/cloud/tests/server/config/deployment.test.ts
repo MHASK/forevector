@@ -59,17 +59,17 @@ secure = true
 [object_storage]
 endpoint = "https://objects.example.com"
 region = "us-east-1"
-bucket = "openpencil"
+bucket = "onnich"
 `
 
 const environment = {
-  DATABASE_URL: 'postgresql://user:password@database/openpencil',
+  DATABASE_URL: 'postgresql://user:password@database/onnich',
   BETTER_AUTH_SECRET: 'auth-secret-at-least-32-characters-long',
   TURNSTILE_SECRET_KEY: 'turnstile-secret',
   GOOGLE_CLIENT_ID: 'google-public-client-id',
   GOOGLE_CLIENT_SECRET: 'google-secret',
-  TOMADORA_CLOUD_SMTP_USER: 'smtp-user',
-  TOMADORA_CLOUD_SMTP_PASSWORD: 'smtp-password',
+  ONNICH_CLOUD_SMTP_USER: 'smtp-user',
+  ONNICH_CLOUD_SMTP_PASSWORD: 'smtp-password',
   S3_ACCESS_KEY_ID: 'access-key',
   S3_SECRET_ACCESS_KEY: 'secret-key'
 }
@@ -372,7 +372,7 @@ provider = "posthog"
     expect(plain.usageReportToken).toBeUndefined()
     const config = parseCloudDeploymentTOML(`${minimalSource}\n[usage_report]\n`, {
       ...environment,
-      TOMADORA_CLOUD_USAGE_TOKEN: 'usage-token-with-at-least-32-characters'
+      ONNICH_CLOUD_USAGE_TOKEN: 'usage-token-with-at-least-32-characters'
     })
     expect(config.usageReportToken).toBe('usage-token-with-at-least-32-characters')
     expect(() =>
@@ -383,8 +383,8 @@ provider = "posthog"
     expect(() =>
       parseCloudDeploymentTOML(`${minimalSource}\n[internal_api]\n\n[usage_report]\n`, {
         ...environment,
-        TOMADORA_CLOUD_SERVICE_TOKEN: same,
-        TOMADORA_CLOUD_USAGE_TOKEN: same
+        ONNICH_CLOUD_SERVICE_TOKEN: same,
+        ONNICH_CLOUD_USAGE_TOKEN: same
       })
     ).toThrow('must differ')
   })
@@ -406,8 +406,8 @@ endpoint = "https://billing.example.com"
 `
     const withSecrets = {
       ...environment,
-      TOMADORA_CLOUD_SERVICES_SIGNING_KEY: 'signing-key-pem',
-      TOMADORA_CLOUD_SERVICE_TOKEN: 'service-token-with-at-least-32-characters'
+      ONNICH_CLOUD_SERVICES_SIGNING_KEY: 'signing-key-pem',
+      ONNICH_CLOUD_SERVICE_TOKEN: 'service-token-with-at-least-32-characters'
     }
     const config = parseCloudDeploymentTOML(source, withSecrets)
     expect(config).toMatchObject({
@@ -430,7 +430,7 @@ endpoint = "https://billing.example.com"
     })
 
     expect(() => parseCloudDeploymentTOML(source, environment)).toThrow(
-      'TOMADORA_CLOUD_SERVICES_SIGNING_KEY'
+      'ONNICH_CLOUD_SERVICES_SIGNING_KEY'
     )
     expect(() =>
       parseCloudDeploymentTOML(`${source}\n[entitlements]\nsource = "static"\n`, withSecrets)
@@ -443,8 +443,8 @@ endpoint = "https://billing.example.com"
   test("advertises the free plan billing's pricing compares with, from the default entitlements", () => {
     const withSecrets = {
       ...environment,
-      TOMADORA_CLOUD_SERVICES_SIGNING_KEY: 'signing-key-pem',
-      TOMADORA_CLOUD_SERVICE_TOKEN: 'service-token-with-at-least-32-characters'
+      ONNICH_CLOUD_SERVICES_SIGNING_KEY: 'signing-key-pem',
+      ONNICH_CLOUD_SERVICE_TOKEN: 'service-token-with-at-least-32-characters'
     }
     const source = (services: string) => `${minimalSource}
 [services]
@@ -494,7 +494,7 @@ services = ${services}
     expect(parseCloudDeploymentTOML(minimalSource, environment).relayURL).toBeUndefined()
   })
 
-  // Forevector: the signalling and STUN/TURN servers a team server hands its editors.
+  // The signalling and STUN/TURN servers a team server hands its editors.
   test('reads peer-to-peer settings and requires the TURN secret only for TURN servers', () => {
     const peerToPeer = (table: string, env: Record<string, string> = environment) =>
       parseCloudDeploymentTOML(`${minimalSource}\n[collaboration.peer_to_peer]\n${table}\n`, env)
@@ -548,12 +548,12 @@ services = ${services}
     ).toBe('custom-auth-secret-at-least-32-characters')
   })
 
-  test('reads secrets by Tomadora’s names first, then by upstream’s from before the rename', () => {
-    const { TOMADORA_CLOUD_SMTP_USER, TOMADORA_CLOUD_SMTP_PASSWORD, ...rest } = environment
+  test('reads secrets by Onnich’s names first, then by their older names', () => {
+    const { ONNICH_CLOUD_SMTP_USER, ONNICH_CLOUD_SMTP_PASSWORD, ...rest } = environment
     const legacy = {
       ...rest,
-      OPENPENCIL_CLOUD_SMTP_USER: TOMADORA_CLOUD_SMTP_USER,
-      OPENPENCIL_CLOUD_SMTP_PASSWORD: TOMADORA_CLOUD_SMTP_PASSWORD
+      OPENPENCIL_CLOUD_SMTP_USER: ONNICH_CLOUD_SMTP_USER,
+      OPENPENCIL_CLOUD_SMTP_PASSWORD: ONNICH_CLOUD_SMTP_PASSWORD
     }
     expect(parseCloudDeploymentTOML(minimalSource, legacy)).toMatchObject({
       smtpUser: 'smtp-user',
@@ -562,16 +562,16 @@ services = ${services}
     expect(
       parseCloudDeploymentTOML(minimalSource, {
         ...legacy,
-        TOMADORA_CLOUD_SMTP_USER: 'tomadora-user',
+        ONNICH_CLOUD_SMTP_USER: 'onnich-user',
         // Empty, as Compose passes a variable left unset: the old name's value is taken.
-        TOMADORA_CLOUD_SMTP_PASSWORD: ''
+        ONNICH_CLOUD_SMTP_PASSWORD: ''
       })
-    ).toMatchObject({ smtpUser: 'tomadora-user', smtpPassword: 'smtp-password' })
+    ).toMatchObject({ smtpUser: 'onnich-user', smtpPassword: 'smtp-password' })
     const services = `${minimalSource}\n[services]\nendpoint = "https://services.example.com"\n`
     expect(
       parseCloudDeploymentTOML(services, {
         ...environment,
-        OPENPENCIL_CLOUD_SERVICES_SIGNING_KEY: 'signing-key-pem'
+        TOMADORA_CLOUD_SERVICES_SIGNING_KEY: 'signing-key-pem'
       }).servicesSigningKey
     ).toBe('signing-key-pem')
   })

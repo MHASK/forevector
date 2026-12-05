@@ -99,7 +99,7 @@ export const sharingContract = {
     .output(v.object({ accepted: acceptedInvitationSchema })),
   collaborationTicket: route
     .meta(at('POST', '/documents/{documentId}/collaboration-ticket'))
-    // Forevector: the peer's key, for a room pass bound to it.
+    // The peer's key, for a room pass bound to it.
     .input(
       v.object({
         params: documentParamsSchema,

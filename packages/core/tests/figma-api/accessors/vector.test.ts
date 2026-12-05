@@ -2,9 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import { createAPI, solidFill } from '#core-tests/helpers/figma-api'
 
-import { type FigmaNodeProxy } from '@open-pencil/core/figma-api'
-import { encodePathCommandsBlob } from '@open-pencil/fig/node-change'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import { type FigmaNodeProxy } from '@onnich/core/figma-api'
+import { encodePathCommandsBlob } from '@onnich/fig/node-change'
+import type { SceneNode } from '@onnich/scene-graph'
 
 import { graphOf } from '#core/figma-api/graph'
 

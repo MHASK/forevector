@@ -155,7 +155,7 @@ export function designJSXHelpers(warnings: string[]) {
     glass: checked(warnings, 'glass', glass, GLASS_OPTIONS, 0),
     noise: checked(warnings, 'noise', noise, NOISE_OPTIONS, 0),
     texture: checked(warnings, 'texture', texture, TEXTURE_OPTIONS, 0),
-    // Forevector: its options are its kind's own settings, which the kind checks.
+    // Its options are its kind's own settings, which the kind checks.
     shaderEffect,
     defineVars,
     defineMode,
@@ -168,7 +168,7 @@ export function designJSXHelpers(warnings: string[]) {
 
 export type DesignJSXHelperName = keyof ReturnType<typeof designJSXHelpers>
 
-// Forevector: descriptions agents read name the rebranded app.
+// Descriptions agents read name the rebranded app.
 export const DESIGN_JSX_HELPERS: DesignJSXHelperDefinition[] = Object.keys(
   designJSXHelpers([])
-).map((name) => ({ name, description: `Tomadora ${name} helper.` }))
+).map((name) => ({ name, description: `Onnich ${name} helper.` }))

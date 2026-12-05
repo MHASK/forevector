@@ -3,7 +3,7 @@ import { unrefElement } from '@vueuse/core'
 import { PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger, useDirection } from 'reka-ui'
 import { computed, shallowRef, useTemplateRef } from 'vue'
 
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import { useColorCSS } from '#vue/controls/color-model/space'
 import { useRetainedPopup } from '#vue/lifecycle/retention/popup'
@@ -129,7 +129,7 @@ function onOpenAutoFocus(event: Event) {
     </PopoverTrigger>
 
     <PopoverPortal v-if="portalActive">
-      <!-- Forevector: a picker that marks a field with data-picker-autofocus opens with it focused,
+      <!-- A picker that marks a field with data-picker-autofocus opens with it focused,
       its text selected, as the measured picker opens on its value. -->
       <PopoverContent
         :class="ui?.content"

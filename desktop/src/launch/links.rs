@@ -1,11 +1,11 @@
-//! Parsing `tomadora://` links, and the older `forevector://` and upstream `openpencil://` ones
+//! Parsing links in the app's current scheme and the older ones (`SCHEMES`)
 //! that pages and messages still carry, into what the app should open, join, or hand to sign-in.
 
 use url::Url;
 
-/// Forevector: the schemes the app answers to, its own first. The `forevector` and `openpencil`
-/// schemes stay so links made before the renames keep working.
-pub const SCHEMES: [&str; 3] = ["tomadora", "forevector", "openpencil"];
+/// The schemes the app answers to, its own first. The older ones stay so links made with the
+/// app's earlier names keep working.
+pub const SCHEMES: [&str; 3] = ["onnich", "tomadora", "forevector"];
 
 /// Whether a link is one of the app's.
 pub fn is_app_scheme(scheme: &str) -> bool {
@@ -18,18 +18,18 @@ pub struct DeepLinkOpen {
     pub node: Option<String>,
 }
 
-/// A collaboration room to open, from `tomadora://join?room=<id>`.
+/// A collaboration room to open, from `onnich://join?room=<id>`.
 #[derive(Debug, PartialEq, Eq)]
 pub struct DeepLinkJoin {
     pub room: String,
 }
 
 /// A Cloud invitation or a document shared by link, from
-/// `tomadora://cloud?url=<link>#<secret>`: the web link on its server, `/<invitations|share>/<id>`,
+/// `onnich://cloud?url=<link>#<secret>`: the web link on its server, `/<invitations|share>/<id>`,
 /// with its secret in the deep link's fragment. A community gallery document comes as
-/// `tomadora://cloud?url=<server>/community/<id>/open`, with no secret and, for one of its named
+/// `onnich://cloud?url=<server>/community/<id>/open`, with no secret and, for one of its named
 /// versions, `?version=<id>` on the web link. A team's server itself comes as
-/// `tomadora://cloud?url=<server>`, its bare address, with an empty `id`, which adds it. The
+/// `onnich://cloud?url=<server>`, its bare address, with an empty `id`, which adds it. The
 /// server is the web link's origin.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
 pub struct CloudLink {
@@ -46,7 +46,7 @@ pub enum CloudLinkKind {
     Invitations,
     Share,
     Community,
-    /// Forevector: a server to add, from its bare address.
+    /// A server to add, from its bare address.
     Server,
 }
 
@@ -82,7 +82,7 @@ fn is_room_id(room: &str) -> bool {
 }
 
 pub fn parse_deep_link(url: &Url) -> Result<DeepLink, DeepLinkError> {
-    // tomadora://<action>?…  → host is the action.
+    // onnich://<action>?…  → host is the action.
     match url.host_str().unwrap_or("") {
         "open" => parse_open_url(url).map(DeepLink::Open),
         "join" => parse_join_url(url).map(DeepLink::Join),
@@ -130,7 +130,7 @@ fn parse_cloud_url(url: &Url) -> Option<CloudLink> {
         "invitations" => CloudLinkKind::Invitations,
         "share" => CloudLinkKind::Share,
         "community" => CloudLinkKind::Community,
-        // Forevector: the bare address of a team's server adds that server.
+        // The bare address of a team's server adds that server.
         "" => return server_link(url, &link, segments.next()),
         _ => return None,
     };
@@ -205,7 +205,7 @@ fn is_secret(value: &str) -> bool {
     (32..=128).contains(&value.len()) && value.bytes().all(|byte| byte.is_ascii_hexdigit())
 }
 
-/// An OAuth redirect relayed by the web app's callback page: `tomadora://oauth/<provider>?…`.
+/// An OAuth redirect relayed by the web app's callback page: `onnich://oauth/<provider>?…`.
 /// The query goes to the webview untouched; the attempt that started sign-in checks its state.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
 pub struct OAuthCallback {
@@ -277,7 +277,7 @@ mod tests {
     #[test]
     fn passes_an_oauth_redirect_through_with_its_provider() {
         assert_eq!(
-            oauth("openpencil://oauth/openrouter?code=abc&state=xyz"),
+            oauth("onnich://oauth/openrouter?code=abc&state=xyz"),
             Some(OAuthCallback {
                 provider: "openrouter".to_owned(),
                 query: "?code=abc&state=xyz".to_owned(),
@@ -287,9 +287,9 @@ mod tests {
 
     #[test]
     fn refuses_an_oauth_link_without_a_plain_provider() {
-        assert_eq!(oauth("openpencil://oauth?code=abc"), None);
-        assert_eq!(oauth("openpencil://oauth/open/router?code=abc"), None);
-        assert_eq!(oauth("openpencil://open?file=a.pen"), None);
+        assert_eq!(oauth("onnich://oauth?code=abc"), None);
+        assert_eq!(oauth("onnich://oauth/open/router?code=abc"), None);
+        assert_eq!(oauth("onnich://open?file=a.pen"), None);
     }
 
     const CLOUD_ID: &str = "0b6f4f9e-3c1a-4d7e-9a52-6f1c2d3e4f50";
@@ -303,7 +303,7 @@ mod tests {
     fn cloud_links_carry_kind_id_server_and_secret() {
         assert_eq!(
             cloud(&format!(
-                "openpencil://cloud?url=https%3A%2F%2Fcloud.example.com%2Finvitations%2F{CLOUD_ID}#{CLOUD_SECRET}"
+                "onnich://cloud?url=https%3A%2F%2Fcloud.example.com%2Finvitations%2F{CLOUD_ID}#{CLOUD_SECRET}"
             )),
             Ok(DeepLink::Cloud(CloudLink {
                 kind: CloudLinkKind::Invitations,
@@ -315,7 +315,7 @@ mod tests {
         );
         assert!(matches!(
             cloud(&format!(
-                "openpencil://cloud?url=http%3A%2F%2F192.168.1.20%3A3000%2Fshare%2F{CLOUD_ID}#{CLOUD_SECRET}"
+                "onnich://cloud?url=http%3A%2F%2F192.168.1.20%3A3000%2Fshare%2F{CLOUD_ID}#{CLOUD_SECRET}"
             )),
             Ok(DeepLink::Cloud(CloudLink { kind: CloudLinkKind::Share, ref server, .. }))
                 if server == "http://192.168.1.20:3000"
@@ -323,7 +323,7 @@ mod tests {
         // The editor builds links with ufo, which leaves `:` and `/` in a query value as they are.
         assert!(matches!(
             cloud(&format!(
-                "openpencil://cloud?url=https://cloud.example.com/share/{CLOUD_ID}#{CLOUD_SECRET}"
+                "onnich://cloud?url=https://cloud.example.com/share/{CLOUD_ID}#{CLOUD_SECRET}"
             )),
             Ok(DeepLink::Cloud(CloudLink { ref server, .. })) if server == "https://cloud.example.com"
         ));
@@ -333,18 +333,17 @@ mod tests {
     fn answers_to_its_own_scheme_and_the_old_ones_alone() {
         assert!(is_app_scheme("tomadora"));
         assert!(is_app_scheme("forevector"));
-        assert!(is_app_scheme("openpencil"));
         assert!(!is_app_scheme("file"));
         assert!(!is_app_scheme("https"));
-        assert!(!is_app_scheme("Tomadora"));
+        assert!(!is_app_scheme("Onnich"));
         assert!(!is_app_scheme("Forevector"));
     }
 
     #[test]
-    fn tomadora_links_parse_as_the_old_ones_do() {
+    fn onnich_links_parse_as_the_old_ones_do() {
         assert_eq!(
             cloud(&format!(
-                "tomadora://cloud?url=https%3A%2F%2Fcloud.example.com%2Fshare%2F{CLOUD_ID}#{CLOUD_SECRET}"
+                "onnich://cloud?url=https%3A%2F%2Fcloud.example.com%2Fshare%2F{CLOUD_ID}#{CLOUD_SECRET}"
             )),
             Ok(DeepLink::Cloud(CloudLink {
                 kind: CloudLinkKind::Share,
@@ -355,15 +354,15 @@ mod tests {
             }))
         );
         assert_eq!(
-            parse_deep_link(&Url::parse(&format!("tomadora://join?room={ROOM}")).unwrap()),
+            parse_deep_link(&Url::parse(&format!("onnich://join?room={ROOM}")).unwrap()),
             Ok(DeepLink::Join(DeepLinkJoin { room: ROOM.into() }))
         );
         assert!(matches!(
-            parse_deep_link(&Url::parse("tomadora://open?file=a.pen").unwrap()),
+            parse_deep_link(&Url::parse("onnich://open?file=a.pen").unwrap()),
             Ok(DeepLink::Open(_))
         ));
         assert_eq!(
-            oauth("tomadora://oauth/openrouter?code=abc&state=xyz"),
+            oauth("onnich://oauth/openrouter?code=abc&state=xyz"),
             Some(OAuthCallback {
                 provider: "openrouter".to_owned(),
                 query: "?code=abc&state=xyz".to_owned(),
@@ -409,8 +408,8 @@ mod tests {
     fn a_server_link_adds_the_server_at_its_origin() {
         for (link, origin) in [
             (
-                "tomadora://cloud?url=https%3A%2F%2Ftomadora.example.com",
-                "https://tomadora.example.com",
+                "onnich://cloud?url=https%3A%2F%2Fonnich.example.com",
+                "https://onnich.example.com",
             ),
             (
                 "forevector://cloud?url=https%3A%2F%2Fforevector.example.com",
@@ -425,7 +424,7 @@ mod tests {
                 "http://192.168.1.20:8787",
             ),
             (
-                "openpencil://cloud?url=https%3A%2F%2Fcloud.example.com%2F",
+                "onnich://cloud?url=https%3A%2F%2Fcloud.example.com%2F",
                 "https://cloud.example.com",
             ),
         ] {
@@ -457,7 +456,7 @@ mod tests {
         const VERSION: &str = "5d4c3b2a-1f0e-4d9c-8b7a-6f5e4d3c2b1a";
         assert_eq!(
             cloud(&format!(
-                "openpencil://cloud?url=https://cloud.example.com/community/{CLOUD_ID}/open"
+                "onnich://cloud?url=https://cloud.example.com/community/{CLOUD_ID}/open"
             )),
             Ok(DeepLink::Cloud(CloudLink {
                 kind: CloudLinkKind::Community,
@@ -469,7 +468,7 @@ mod tests {
         );
         assert!(matches!(
             cloud(&format!(
-                "openpencil://cloud?url=https%3A%2F%2Fcloud.example.com%2Fcommunity%2F{CLOUD_ID}%2Fopen%3Fversion%3D{VERSION}"
+                "onnich://cloud?url=https%3A%2F%2Fcloud.example.com%2Fcommunity%2F{CLOUD_ID}%2Fopen%3Fversion%3D{VERSION}"
             )),
             Ok(DeepLink::Cloud(CloudLink { kind: CloudLinkKind::Community, ref version, .. }))
                 if version.as_deref() == Some(VERSION)
@@ -480,14 +479,12 @@ mod tests {
     fn community_links_refuse_anything_else() {
         let site = "https%3A%2F%2Fcloud.example.com";
         for url in [
-            format!("openpencil://cloud?url={site}%2Fcommunity%2F{CLOUD_ID}"),
-            format!("openpencil://cloud?url={site}%2Fcommunity%2Fnot-a-uuid%2Fopen"),
-            format!("openpencil://cloud?url={site}%2Fcommunity%2F{CLOUD_ID}%2Fopen%2Fextra"),
-            format!(
-                "openpencil://cloud?url={site}%2Fcommunity%2F{CLOUD_ID}%2Fopen%3Fversion%3Dlatest"
-            ),
-            format!("openpencil://cloud?url={site}%2Fcommunity%2F{CLOUD_ID}%2Fopen%3Fx%3D1"),
-            format!("openpencil://cloud?url={site}%2Fcommunity%2F{CLOUD_ID}%2Fopen#{CLOUD_SECRET}"),
+            format!("onnich://cloud?url={site}%2Fcommunity%2F{CLOUD_ID}"),
+            format!("onnich://cloud?url={site}%2Fcommunity%2Fnot-a-uuid%2Fopen"),
+            format!("onnich://cloud?url={site}%2Fcommunity%2F{CLOUD_ID}%2Fopen%2Fextra"),
+            format!("onnich://cloud?url={site}%2Fcommunity%2F{CLOUD_ID}%2Fopen%3Fversion%3Dlatest"),
+            format!("onnich://cloud?url={site}%2Fcommunity%2F{CLOUD_ID}%2Fopen%3Fx%3D1"),
+            format!("onnich://cloud?url={site}%2Fcommunity%2F{CLOUD_ID}%2Fopen#{CLOUD_SECRET}"),
         ] {
             assert_eq!(cloud(&url), Err(DeepLinkError::BadCloudLink), "{url}");
         }
@@ -497,19 +494,19 @@ mod tests {
     fn cloud_links_refuse_anything_else() {
         let site = "https%3A%2F%2Fcloud.example.com";
         for url in [
-            format!("openpencil://cloud?url={site}%2Fdocuments%2F{CLOUD_ID}#{CLOUD_SECRET}"),
-            format!("openpencil://cloud?url={site}%2Fshare%2Fnot-a-uuid#{CLOUD_SECRET}"),
-            format!("openpencil://cloud?url={site}%2Fshare%2F{CLOUD_ID}%2Fextra#{CLOUD_SECRET}"),
-            format!("openpencil://cloud?url={site}%2Fshare%2F{CLOUD_ID}"),
-            format!("openpencil://cloud?url={site}%2Fshare%2F{CLOUD_ID}#short"),
-            format!("openpencil://cloud?url={site}%2Fshare%2F{CLOUD_ID}#{}", "g".repeat(64)),
-            format!("openpencil://cloud?url={site}%2Fshare%2F{CLOUD_ID}%3Fx%3D1#{CLOUD_SECRET}"),
-            format!("openpencil://cloud?url={site}%2Fshare%2F{CLOUD_ID}%23{CLOUD_SECRET}"),
-            format!("openpencil://cloud/share/{CLOUD_ID}?url={site}%2Fshare%2F{CLOUD_ID}#{CLOUD_SECRET}"),
-            format!("openpencil://cloud#{CLOUD_SECRET}"),
-            format!("openpencil://cloud?url=file%3A%2F%2F%2Fshare%2F{CLOUD_ID}#{CLOUD_SECRET}"),
+            format!("onnich://cloud?url={site}%2Fdocuments%2F{CLOUD_ID}#{CLOUD_SECRET}"),
+            format!("onnich://cloud?url={site}%2Fshare%2Fnot-a-uuid#{CLOUD_SECRET}"),
+            format!("onnich://cloud?url={site}%2Fshare%2F{CLOUD_ID}%2Fextra#{CLOUD_SECRET}"),
+            format!("onnich://cloud?url={site}%2Fshare%2F{CLOUD_ID}"),
+            format!("onnich://cloud?url={site}%2Fshare%2F{CLOUD_ID}#short"),
+            format!("onnich://cloud?url={site}%2Fshare%2F{CLOUD_ID}#{}", "g".repeat(64)),
+            format!("onnich://cloud?url={site}%2Fshare%2F{CLOUD_ID}%3Fx%3D1#{CLOUD_SECRET}"),
+            format!("onnich://cloud?url={site}%2Fshare%2F{CLOUD_ID}%23{CLOUD_SECRET}"),
+            format!("onnich://cloud/share/{CLOUD_ID}?url={site}%2Fshare%2F{CLOUD_ID}#{CLOUD_SECRET}"),
+            format!("onnich://cloud#{CLOUD_SECRET}"),
+            format!("onnich://cloud?url=file%3A%2F%2F%2Fshare%2F{CLOUD_ID}#{CLOUD_SECRET}"),
             format!(
-                "openpencil://cloud?url=https%3A%2F%2Fa%3Ab%40cloud.example.com%2Fshare%2F{CLOUD_ID}#{CLOUD_SECRET}"
+                "onnich://cloud?url=https%3A%2F%2Fa%3Ab%40cloud.example.com%2Fshare%2F{CLOUD_ID}#{CLOUD_SECRET}"
             ),
         ] {
             assert_eq!(cloud(&url), Err(DeepLinkError::BadCloudLink), "{url}");
@@ -523,7 +520,7 @@ mod tests {
     #[test]
     fn open_with_file_and_node() {
         assert_eq!(
-            parse("openpencil://open?file=web%2Fdesign%2Fhikyo.pen&node=Button%2FPrimary"),
+            parse("onnich://open?file=web%2Fdesign%2Fhikyo.pen&node=Button%2FPrimary"),
             Ok(DeepLinkOpen {
                 file: "web/design/hikyo.pen".into(),
                 node: Some("Button/Primary".into())
@@ -533,7 +530,7 @@ mod tests {
 
     #[test]
     fn node_is_optional() {
-        assert_eq!(parse("openpencil://open?file=a.pen").unwrap().node, None);
+        assert_eq!(parse("onnich://open?file=a.pen").unwrap().node, None);
     }
 
     const ROOM: &str = "abcdefghijklmnopqrstuvwxyz012345";
@@ -541,7 +538,7 @@ mod tests {
     #[test]
     fn join_with_room() {
         assert_eq!(
-            parse_deep_link(&Url::parse(&format!("openpencil://join?room={ROOM}")).unwrap()),
+            parse_deep_link(&Url::parse(&format!("onnich://join?room={ROOM}")).unwrap()),
             Ok(DeepLink::Join(DeepLinkJoin { room: ROOM.into() }))
         );
     }
@@ -549,12 +546,12 @@ mod tests {
     #[test]
     fn join_refuses_a_room_that_is_not_a_room_id() {
         for url in [
-            "openpencil://join".to_string(),
-            "openpencil://join?room=".to_string(),
-            "openpencil://join?room=short".to_string(),
-            format!("openpencil://join?room={}", ROOM.to_uppercase()),
-            format!("openpencil://join?room={ROOM}x"),
-            format!("openpencil://join?room={}%2F", &ROOM[..31]),
+            "onnich://join".to_string(),
+            "onnich://join?room=".to_string(),
+            "onnich://join?room=short".to_string(),
+            format!("onnich://join?room={}", ROOM.to_uppercase()),
+            format!("onnich://join?room={ROOM}x"),
+            format!("onnich://join?room={}%2F", &ROOM[..31]),
         ] {
             assert_eq!(
                 parse_deep_link(&Url::parse(&url).unwrap()),
@@ -567,11 +564,11 @@ mod tests {
     #[test]
     fn deep_link_routes_open_and_refuses_other_actions() {
         assert!(matches!(
-            parse_deep_link(&Url::parse("openpencil://open?file=a.pen").unwrap()),
+            parse_deep_link(&Url::parse("onnich://open?file=a.pen").unwrap()),
             Ok(DeepLink::Open(_))
         ));
         assert_eq!(
-            parse_deep_link(&Url::parse("openpencil://export?file=a.pen").unwrap()),
+            parse_deep_link(&Url::parse("onnich://export?file=a.pen").unwrap()),
             Err(DeepLinkError::UnknownAction("export".into()))
         );
     }
@@ -579,14 +576,14 @@ mod tests {
     #[test]
     fn unknown_action() {
         assert_eq!(
-            parse("openpencil://export?file=a.pen"),
+            parse("onnich://export?file=a.pen"),
             Err(DeepLinkError::UnknownAction("export".into()))
         );
     }
 
     #[test]
     fn missing_file() {
-        assert_eq!(parse("openpencil://open"), Err(DeepLinkError::MissingFile));
+        assert_eq!(parse("onnich://open"), Err(DeepLinkError::MissingFile));
     }
 
     #[test]
@@ -594,7 +591,7 @@ mod tests {
         // The matcher refuses `.` too, so accepting it here would queue a link that can
         // never resolve against an open tab or a picked file.
         assert_eq!(
-            parse("openpencil://open?file=web%2F.%2Fdesign.pen"),
+            parse("onnich://open?file=web%2F.%2Fdesign.pen"),
             Err(DeepLinkError::ParentSegment)
         );
     }
@@ -602,11 +599,11 @@ mod tests {
     #[test]
     fn absolute_refused() {
         assert_eq!(
-            parse("openpencil://open?file=%2FUsers%2Fx%2Fa.pen"),
+            parse("onnich://open?file=%2FUsers%2Fx%2Fa.pen"),
             Err(DeepLinkError::AbsolutePath)
         );
         assert_eq!(
-            parse("openpencil://open?file=C%3A%5Cx%5Ca.pen"),
+            parse("onnich://open?file=C%3A%5Cx%5Ca.pen"),
             Err(DeepLinkError::AbsolutePath)
         );
     }
@@ -614,12 +611,12 @@ mod tests {
     #[test]
     fn parent_segment_refused() {
         assert_eq!(
-            parse("openpencil://open?file=..%2Fa.pen"),
+            parse("onnich://open?file=..%2Fa.pen"),
             Err(DeepLinkError::ParentSegment)
         );
         // The dots themselves percent-encoded: decoding happens before the check.
         assert_eq!(
-            parse("openpencil://open?file=%2E%2E%2Fa.pen"),
+            parse("onnich://open?file=%2E%2E%2Fa.pen"),
             Err(DeepLinkError::ParentSegment)
         );
     }
@@ -627,9 +624,9 @@ mod tests {
     #[test]
     fn extension_checked() {
         assert_eq!(
-            parse("openpencil://open?file=a.txt"),
+            parse("onnich://open?file=a.txt"),
             Err(DeepLinkError::BadExtension)
         );
-        assert!(parse("openpencil://open?file=a.fig").is_ok());
+        assert!(parse("onnich://open?file=a.fig").is_ok());
     }
 }

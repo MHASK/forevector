@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * Forevector: asks a running development server for Vue files and fails on any it serves with more
+ * Asks a running development server for Vue files and fails on any it serves with more
  * than one default export, which stops the app from booting with "Identifier '.default' has
  * already been declared".
  *

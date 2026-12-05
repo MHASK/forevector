@@ -1,22 +1,22 @@
 import { expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@onnich/scene-graph'
 import {
   boundEndpoint,
   connectorRoute,
   createConnector,
   freeEndpoint,
   layoutConnector
-} from '@open-pencil/scene-graph/connectors'
+} from '@onnich/scene-graph/connectors'
 import {
   getAxisAlignedBoundsInParent,
   getAxisAlignedWorldBounds
-} from '@open-pencil/scene-graph/coordinate'
-import { fitEnclosingGroups, undoGroupFit } from '@open-pencil/scene-graph/group-bounds'
-import { isEmptyBoolean } from '@open-pencil/scene-graph/layout'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { polygonBlob } from '@open-pencil/test-support/geometry'
+} from '@onnich/scene-graph/coordinate'
+import { fitEnclosingGroups, undoGroupFit } from '@onnich/scene-graph/group-bounds'
+import { isEmptyBoolean } from '@onnich/scene-graph/layout'
+import type { Rect } from '@onnich/scene-graph/primitives'
+import { expectDefined } from '@onnich/test-support/assert'
+import { polygonBlob } from '@onnich/test-support/geometry'
 
 // Live Figma 126: a group holding a rectangle, then a mask ellipse, then a larger rectangle
 // measures 0,0 150×150, and moving the masked rectangle leaves it unchanged.

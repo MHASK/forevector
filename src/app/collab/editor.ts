@@ -1,5 +1,5 @@
-import type { RoomEditor } from '@open-pencil/collab'
-import { populateWholeFigDocument } from '@open-pencil/core/io/formats/fig'
+import type { RoomEditor } from '@onnich/collab'
+import { isFigPagePending, populateWholeFigDocument } from '@onnich/core/io/formats/fig'
 
 import { replacementForGonePage } from '@/app/collab/own-view'
 import type { EditorStore } from '@/app/editor/active-store'
@@ -7,7 +7,7 @@ import { roomEditGate } from '@/app/forevector/versions/app/hold'
 
 /** A tab's editor as its room sees it. */
 export function collabEditor(store: EditorStore): RoomEditor {
-  // Forevector: the first local edit to a file's main goes to a branch; the room hears none of it
+  // The first local edit to a file's main goes to a branch; the room hears none of it
   // and keeps main as it was (`versions/app/hold.ts`).
   const gate = roomEditGate(store)
   const subscribe: RoomEditor['onEditorEvent'] = store.onEditorEvent
@@ -16,7 +16,9 @@ export function collabEditor(store: EditorStore): RoomEditor {
       return gate.graph(store.graph)
     },
     isReadOnly: () => store.state.hostRestrictions.readOnly,
-    // Forevector: a read-only tab whose role lets it comment still sends its comments.
+    // The room's layers on a page the tab has not loaded wait for the page to load.
+    isPageLoaded: (pageId) => !isFigPagePending(gate.graph(store.graph), pageId),
+    // A read-only tab whose role lets it comment still sends its comments.
     canComment: () => store.state.hostRestrictions.comments === true,
     onEditorEvent: (event, handler) => gate.follow(subscribe(event, handler)),
     requestRender: () => store.requestRender(),
@@ -26,7 +28,7 @@ export function collabEditor(store: EditorStore): RoomEditor {
     get currentPageId() {
       return store.state.currentPageId
     },
-    // Forevector: when a peer deleted the page on screen, the view goes to the page beside it, not
+    // When a peer deleted the page on screen, the view goes to the page beside it, not
     // the room's first page, and says so (`own-view.ts`).
     switchPage: (pageId) => store.switchPage(replacementForGonePage(store) ?? pageId),
     get documentName() {
@@ -36,7 +38,7 @@ export function collabEditor(store: EditorStore): RoomEditor {
       store.state.documentName = name
     },
     onDocumentRenamed: (handler) => store.onDocumentRenamed(handler).off,
-    // Forevector: a stored document loads whole before its room's layers reach it.
+    // A stored document loads whole before its room's layers reach it.
     loadWholeDocument: () => {
       gate.adopt(() => populateWholeFigDocument(store.graph))
     }

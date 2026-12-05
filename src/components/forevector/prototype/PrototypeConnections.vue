@@ -3,12 +3,8 @@ import { useEventListener } from '@vueuse/core'
 import { tv } from 'tailwind-variants'
 import { computed, h, shallowRef, useTemplateRef, type FunctionalComponent } from 'vue'
 
-import {
-  screenToWorld,
-  worldRectToScreen,
-  type ViewportTransform
-} from '@open-pencil/core/geometry'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+import { screenToWorld, worldRectToScreen, type ViewportTransform } from '@onnich/core/geometry'
+import type { Rect, Vector } from '@onnich/scene-graph/primitives'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import {
@@ -33,7 +29,7 @@ import { prototypeConnectionsTheme } from '@/theme/forevector/prototype/connecti
 import { usePrototypeLabels } from './labels'
 
 /**
- * Forevector: the prototype on the canvas while the Prototype tab shows, as Figma draws it: a
+ * The prototype on the canvas while the Prototype tab shows, as Figma draws it: a
  * curve with an arrowhead from each layer to where its interactions go, each flow's name beside
  * its first frame, and on the selected layer the handle that connects it. Dragging the handle to
  * a frame adds On click, Navigate to that frame; dragging a connection's end to another frame

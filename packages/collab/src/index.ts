@@ -50,6 +50,8 @@ export {
   openCollabRoom,
   type CollabRoom,
   type CollabRoomOptions,
+  type OverlayRoom,
+  type OverlayRoomOptions,
   type RoomEditor,
   type RoomSavedCopy
 } from './room/session'
@@ -69,3 +71,19 @@ export {
   type CollabRoomTransport,
   type JoinCollabRoom
 } from './room/transport'
+// Protocol 2 rooms, which hold only the edits made over a stored file.
+export { overlayMaps, readBase, readProtocol, type RoomBase } from './overlay/fields'
+export { overlayLayerOf } from './overlay/layers'
+export {
+  basePositions,
+  createOverlaySync,
+  type OverlayJoin,
+  type OverlaySync
+} from './overlay/sync'
+export { roomBaseHash } from './overlay/base-exchange'
+export {
+  framePace,
+  IMMEDIATE_PACE,
+  REMOTE_APPLY_BUDGET_MS,
+  type RemoteApplyPace
+} from './room/pace'

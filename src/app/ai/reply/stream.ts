@@ -1,12 +1,12 @@
 import type { UIMessageChunk } from 'ai'
 
-import { appendAll } from '@open-pencil/std/arrays'
+import { appendAll } from '@onnich/std/arrays'
 
 /** A tool call as the chat shows it. */
 export interface ReplyToolCall {
   id: string
   name: string
-  /** The agent's own title, for its own tools; OpenPencil's are named by `name`. */
+  /** The agent's own title, for its own tools; Onnich's are named by `name`. */
   title?: string
 }
 

@@ -1,8 +1,8 @@
 import * as v from 'valibot'
 
-import type { Fill } from '@open-pencil/scene-graph'
-import { colorToHex8, parseColor } from '@open-pencil/scene-graph/color'
-import { DEFAULT_GRADIENT_TRANSFORM } from '@open-pencil/scene-graph/gradient'
+import type { Fill } from '@onnich/scene-graph'
+import { colorToHex8, parseColor } from '@onnich/scene-graph/color'
+import { DEFAULT_GRADIENT_TRANSFORM } from '@onnich/scene-graph/gradient'
 
 /** A color stop of a shader's gradient, as the `shaders` library takes it: sRGB hex and 0 to 1. */
 export interface ShaderStop {

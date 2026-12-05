@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import { lint, lintFiles, ruleDiagnostics } from '#oxlint-plugin-tests/helpers/lint'
 
-describe('@open-pencil/structure/no-sibling-domain-prefixed-files', () => {
-  const rule = '@open-pencil/structure/no-sibling-domain-prefixed-files'
+describe('@onnich/structure/no-sibling-domain-prefixed-files', () => {
+  const rule = '@onnich/structure/no-sibling-domain-prefixed-files'
 
   test('reports a prefix that names a sibling folder, not a suffix that does', async () => {
     const found = ruleDiagnostics(
@@ -26,8 +26,8 @@ describe('@open-pencil/structure/no-sibling-domain-prefixed-files', () => {
   })
 })
 
-describe('@open-pencil/structure/no-useless-pass-through-wrappers', () => {
-  const rule = '@open-pencil/structure/no-useless-pass-through-wrappers'
+describe('@onnich/structure/no-useless-pass-through-wrappers', () => {
+  const rule = '@onnich/structure/no-useless-pass-through-wrappers'
   const count = async (source: string) =>
     ruleDiagnostics(await lint(source, { [rule]: 'error' }), rule).length
 

@@ -2,12 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import type * as Y from 'yjs'
 
-import { readPage } from '@open-pencil/collab'
-import {
-  captureGraphCheckpoint,
-  captureTouchedCheckpoint
-} from '@open-pencil/scene-graph/checkpoint'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { readPage } from '@onnich/collab'
+import { captureGraphCheckpoint, captureTouchedCheckpoint } from '@onnich/scene-graph/checkpoint'
+import { expectDefined, getNodeOrThrow } from '@onnich/test-support/assert'
 
 import {
   expectSameLayerTree,

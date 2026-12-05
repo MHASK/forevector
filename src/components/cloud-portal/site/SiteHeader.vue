@@ -2,8 +2,8 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 
-import { CLOUD_COMMUNITY_PATH } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { CLOUD_COMMUNITY_PATH } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { usePortal } from '@/app/cloud-portal/context'
 import { useSiteIdentity } from '@/app/cloud-portal/identity'
@@ -16,7 +16,7 @@ import SiteLink from './SiteLink.vue'
 import { siteHeader } from './ui'
 
 /**
- * The bar over the site's pages. The official server is OpenPencil's own site, as openpencil.dev:
+ * The bar over the site's pages. The official server is the product's own site:
  * the gallery, docs, download, and GitHub. A self-hosted server is its operator's: the gallery
  * and their help, as GitLab and Mastodon instances keep the vendor's links off theirs. Both end in
  * signing in and the editor, or the account.

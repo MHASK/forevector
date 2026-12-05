@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { SelectedSkill } from '@/app/ai/skills/settings/use'
 import type { SkillsTeam } from '@/app/forevector/skills/settings'
@@ -43,9 +43,9 @@ const common = useMessages('common')
 const messages = useSkillMessages()
 
 const skill = computed(() => entry.skill)
-const uploaded = computed(() => skill.value.source === 'openpencil')
+const uploaded = computed(() => skill.value.source === 'uploaded')
 const shared = computed(() => skill.value.source === 'team')
-const located = computed(() => !['openpencil', 'team', 'tomadora'].includes(skill.value.source))
+const located = computed(() => !['uploaded', 'team', 'tomadora'].includes(skill.value.source))
 const shareable = computed(() => !!team && skill.value.source !== 'tomadora')
 const teamDescription = computed(() => {
   if (!team?.canShare) return extensions.value.shareViewer

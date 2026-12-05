@@ -7,8 +7,8 @@ import {
   type CloudAuthFailure,
   type CloudAuthResult,
   type CloudSocialProvider
-} from '@open-pencil/cloud/client'
-import type { CloudDiscovery } from '@open-pencil/cloud/contract'
+} from '@onnich/cloud/client'
+import type { CloudDiscovery } from '@onnich/cloud/contract'
 
 import { cloudLocale } from '@/app/cloud/sessions/locale'
 

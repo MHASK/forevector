@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { materializeDocument } from '@open-pencil/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type Fill, type Stroke } from '@open-pencil/scene-graph'
-import { setInstanceOverride } from '@open-pencil/scene-graph/instances/overrides'
+import { materializeDocument } from '@onnich/fig'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { SceneGraph, type Fill, type Stroke } from '@onnich/scene-graph'
+import { setInstanceOverride } from '@onnich/scene-graph/instances/overrides'
 
 function pageId(graph: SceneGraph): string {
   return graph.getPages()[0].id

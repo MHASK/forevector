@@ -1,4 +1,4 @@
-// Forevector: the collaboration relay on a worker thread of its own. The relay holds each room's
+// The collaboration relay on a worker thread of its own. The relay holds each room's
 // document as encoded Yjs updates and merges, diffs, converts, hashes, and compresses whole rooms
 // synchronously; on the main thread a large room held the event loop for seconds, so session
 // lookups, the API, and the email and cleanup workers timed out opening PostgreSQL connections.

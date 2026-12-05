@@ -2,8 +2,8 @@
  * Review tests' fixtures: change sets built piece by piece, and a branch made through the memory
  * work store's own writes on a clock (a task, its branch, edits, rounds, a teammate's verdicts).
  */
-import { MINUTE_MS } from '@open-pencil/std/timing'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { MINUTE_MS } from '@onnich/std/timing'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import type {
   ChangeSet,

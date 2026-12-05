@@ -71,7 +71,7 @@
   "paletteSearchPlaceholder": "Wpisz polecenie lub wyszukaj…",
   "paletteAriaLabel": "Paleta poleceń",
   "paletteSearchAriaLabel": "Szukaj poleceń",
-  "paletteDescription": "Wyszukuj i uruchamiaj polecenia Tomadora.",
+  "paletteDescription": "Wyszukuj i uruchamiaj polecenia Onnich.",
   "paletteNoCommands": "Nie znaleziono poleceń.",
   "paletteBack": "Wstecz"
 }

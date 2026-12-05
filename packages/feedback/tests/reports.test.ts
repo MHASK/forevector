@@ -152,7 +152,7 @@ describe('error reports', () => {
           attribute_durationMs: 120
         }
       ],
-      $lib: 'openpencil',
+      $lib: 'onnich',
       $process_person_profile: false,
       $geoip_disable: true
     })
@@ -231,7 +231,7 @@ describe('problem reports', () => {
     expect(event.properties.report_note).toBe(PROBLEM_REPORT.note)
     expect(event.properties.report_email).toBe('reporter@example.com')
     expect(event.properties.report_files).toEqual([
-      `https://feedback.openpencil.dev/admin/reports/${receipt?.reportId}/files/document.fig`
+      `https://feedback.onnich.com/admin/reports/${receipt?.reportId}/files/document.fig`
     ])
     expect(event.properties).not.toHaveProperty('$exception_list')
   })

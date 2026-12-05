@@ -1,6 +1,6 @@
-import type { SceneNode, Stroke } from '@open-pencil/scene-graph'
-import { strokeAlignShare } from '@open-pencil/scene-graph/geometry'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
+import type { SceneNode, Stroke } from '@onnich/scene-graph'
+import { strokeAlignShare } from '@onnich/scene-graph/geometry'
+import Matrix, { type Mat3 } from '@onnich/scene-graph/matrix'
 
 import type { ExportSource, ExportTarget } from './state'
 

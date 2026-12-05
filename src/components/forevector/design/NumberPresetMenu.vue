@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useRetainedPopup } from '@open-pencil/vue/lifecycle/retention'
+import { useRetainedPopup } from '@onnich/vue/lifecycle/retention'
 
 import AppSelectContent from '@/components/ui/select/AppSelectContent.vue'
 import AppSelectItem from '@/components/ui/select/AppSelectItem.vue'
@@ -25,7 +25,7 @@ function choose(raw: unknown) {
 </script>
 
 <template>
-  <!-- Forevector: the measured field chevron, a 20px cell at a number field's end that lists common
+  <!-- The measured field chevron, a 20px cell at a number field's end that lists common
   values, such as a radius's. It goes in the field's menu slot; choosing one sets and commits it. -->
   <AppSelectRoot v-model:open="popupOpen" model-value="" @update:model-value="choose">
     <SelectFieldTrigger :label="label" data-slot="preset-trigger" />

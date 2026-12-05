@@ -1,7 +1,7 @@
 import type { OnboardingStep } from './state'
 
 /**
- * Forevector: the first run's steps as Aura's SetupFlow lists them down the left (`setup-flow.tsx`):
+ * The first run's steps as Aura's SetupFlow lists them down the left (`setup-flow.tsx`):
  * sign in, choose the team, connect AI, start. A page of a step, such as AI's own connect screen,
  * stands under its step.
  */

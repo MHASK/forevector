@@ -62,13 +62,13 @@ for (const reason of ['update', 'restart'] as const) {
 
 async function editDocument(page: Page) {
   await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.onnich?.getStore?.()
     if (!store) throw new Error('Editor unavailable')
     store.createShape('RECTANGLE', 100, 100, 100, 100)
   })
-  // Forevector: no tab bar shows a dot, and the chat covers the file header that says so.
+  // No tab bar shows a dot, and the chat covers the file header that says so.
   await expect
-    .poll(() => page.evaluate(() => window.openPencil?.getStore?.().hasUnsavedChanges()))
+    .poll(() => page.evaluate(() => window.onnich?.getStore?.().hasUnsavedChanges()))
     .toBe(true)
 }
 

@@ -1,4 +1,4 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /** The system's emoji faces, so reactions draw as the device does and no picture set ships. */
 const emojiFont = "[font-family:'Apple_Color_Emoji','Segoe_UI_Emoji','Noto_Color_Emoji',sans-serif]"
@@ -10,7 +10,7 @@ const textButton = [
 ]
 
 /**
- * Forevector: one message of a comment thread, as Paper draws it (plans/figma-comments-spec.md
+ * One message of a comment thread, as Paper draws it (plans/figma-comments-spec.md
  * § 2.1), in the measured panel tokens (forevector/controls.css):
  *
  * - **Message** (`message`…`text`): radius 6, padded 8, the 24px face 12 from a column whose parts

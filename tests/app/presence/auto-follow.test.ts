@@ -18,7 +18,7 @@ afterEach(() => {
 })
 
 function setup() {
-  // Forevector: Follow agents is the person's to turn on; these tests are about it being on.
+  // Follow agents is the person's to turn on; these tests are about it being on.
   appPreferences.value.chat.followAgents = true
   const store = createEditorStore()
   stores.push(store)
@@ -108,7 +108,7 @@ test('an agent the person picked to follow keeps its followers while it rests', 
   expect(following(store)).toEqual({ kind: 'agent', agentId: agent.id })
 })
 
-// Forevector: an outside client's edits do not move the person's view.
+// An outside client's edits do not move the person's view.
 test('an agent working over MCP is not followed until the person picks it', () => {
   const { store, pageId } = setup()
   const agent = addAgent(store, 'mcp')

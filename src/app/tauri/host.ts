@@ -1,16 +1,13 @@
 import { Channel, invoke } from '@tauri-apps/api/core'
 import * as v from 'valibot'
 
-import type { ACPAgentID } from '@open-pencil/core/constants'
+import type { ACPAgentID } from '@onnich/core/constants'
 
 /**
- * A package the desktop app installs globally: an agent's ACP adapter, or one of OpenPencil's
- * companions pinned to a release version.
+ * A package the desktop app installs globally: an agent's ACP adapter. Onnich's own companions
+ * ship with the app (`desktop/src/host/bundled.rs`).
  */
-export type HostPackage =
-  | { kind: 'adapter'; agent: ACPAgentID }
-  | { kind: 'mcp'; version: string }
-  | { kind: 'harness'; version: string }
+export type HostPackage = { kind: 'adapter'; agent: ACPAgentID }
 
 /**
  * A program the desktop app starts for the editor. The app holds the table of what each one runs,
@@ -20,10 +17,10 @@ export type HostPackage =
 export type HostProgram =
   | { kind: 'agent'; agent: ACPAgentID; refusesTools?: boolean }
   | { kind: 'signIn'; agent: ACPAgentID }
-  | { kind: 'install'; manager: 'npm' | 'bun'; package: HostPackage }
+  | { kind: 'install'; package: HostPackage }
   | {
       kind: 'mcpServer'
-      /** Where it listens, from Settings › MCP; the app's `OPENPENCIL_MCP_PORT` overrides it. */
+      /** Where it listens, from Settings › MCP; the app's `ONNICH_MCP_PORT` overrides it. */
       port: number
       /** MCP clients may connect without a token; the desktop app makes the tokens itself. */
       tokenlessClients: boolean
@@ -32,9 +29,11 @@ export type HostProgram =
       scope: 'document' | 'selection'
     }
   | { kind: 'harness'; apiKey?: string; agentDir?: string }
-  /** Forevector: Claude Code's `claude mcp add` for the app's own launcher (Settings › AI). */
+  /** Claude Code's `claude mcp add` for the app's own launcher (Settings › AI). */
   | { kind: 'addToClaudeCode'; port: number | null }
-  /** Forevector: a person's MCP server, by id, run as they approved it (Settings › MCP). */
+  /** Claude Code's `claude mcp remove` for an older name of the app's own entry, before the add. */
+  | { kind: 'removeFromClaudeCode'; name: string }
+  /** A person's MCP server, by id, run as they approved it (Settings › MCP). */
   | { kind: 'mcpStdio'; server: string }
 
 const hostEventSchema = v.variant('type', [

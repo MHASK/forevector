@@ -1,16 +1,19 @@
-/** The brand every OpenPencil email shares: its colors and type. */
+/** The brand every Onnich email shares: its colors and type. */
 
 /**
- * The app-icon tile, served as PNG because mail clients do not draw SVG. Forevector: from the team
- * server sending the email, which serves the app's brand files, never from openpencil.dev.
+ * The app-icon tile, served as PNG because mail clients do not draw SVG. From the team
+ * server sending the email, which serves the app's brand files.
  */
 export const LOGO_PATH = '/brand/app-icon-1024.png'
 
 const FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'
 const INK = '#171717'
 const MUTED = '#6B6B6B'
-/** Deep teal from the mark; white text on it passes WCAG AA. */
-const TEAL = '#0A6C65'
+/**
+ * The mark's ink, as it stands on the app icon's sand tile (`tools/generate/brand`);
+ * white text on it passes WCAG AAA.
+ */
+const MARK_INK = '#141110'
 
 /** Inline styles, since mail clients drop most stylesheets. */
 export const styles = {
@@ -34,7 +37,7 @@ export const styles = {
   text: { color: '#404040', fontSize: '15px', lineHeight: '1.6', margin: '0 0 16px' },
   action: { paddingTop: '8px' },
   button: {
-    backgroundColor: TEAL,
+    backgroundColor: MARK_INK,
     borderRadius: '10px',
     color: '#FFFFFF',
     fontSize: '15px',
@@ -43,7 +46,7 @@ export const styles = {
     textDecoration: 'none'
   },
   note: { color: MUTED, fontSize: '13px', lineHeight: '1.6', margin: '28px 0 0' },
-  link: { color: TEAL, textDecoration: 'underline' },
+  link: { color: MARK_INK, textDecoration: 'underline' },
   footer: {
     color: MUTED,
     fontSize: '12px',

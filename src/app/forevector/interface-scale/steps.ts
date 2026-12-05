@@ -1,5 +1,5 @@
 /**
- * Forevector: the desktop window's interface scale steps, Figma's View › Interface scale: Make
+ * The desktop window's interface scale steps, Figma's View › Interface scale: Make
  * larger goes to the next step up, Make smaller to the next step down, and both stop at the ends.
  */
 export const INTERFACE_SCALE_STEPS = [

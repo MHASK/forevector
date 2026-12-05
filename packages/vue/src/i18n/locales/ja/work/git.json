@@ -9,7 +9,7 @@
   "bareRepo": "{repo} には保存先の作業フォルダがありません",
   "detachedHead": "{repo} はブランチ上にありません。ブランチをチェックアウトしてから、もう一度お試しください。",
   "repoBusy": "{repo} はマージまたはリベースの途中です。完了してから、もう一度お試しください。",
-  "newerFormat": "このファイルは新しいバージョンの Tomadora で保存されたため、読み取り専用で開きます。",
+  "newerFormat": "このファイルは新しいバージョンの Onnich で保存されたため、読み取り専用で開きます。",
   "openFolderTitle": ".tomadora フォルダを開く",
   "notGitFile": "名前が .tomadora で終わるフォルダを選んでください",
   "notInRepository": "そのフォルダは git リポジトリ内にありません",

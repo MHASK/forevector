@@ -2,7 +2,7 @@ import { motionStyles } from '@/theme/motion/styles'
 
 /**
  * A toast. A warning or an error shows in its icon, and an action is an ordinary button.
- * Forevector: Aura's toast (`.aura-toast[data-styled]`, toast.css:156): 356 wide, padded 16, 8
+ * Aura's toast (`.aura-toast[data-styled]`, toast.css:156): 356 wide, padded 16, 8
  * between its parts, a 1px line in its own border colour, radius 8, its own ground and text,
  * 0 4px 12px #0000001a of shadow, 13px text; the 16px icon sits 2 down, the message is weight 500
  * at 1.5 and takes the line beside it, so actions wrap below. Its close button is the 20px circle

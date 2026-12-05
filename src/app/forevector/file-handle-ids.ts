@@ -1,5 +1,5 @@
 /**
- * Forevector: the one key a file the browser opened from a handle goes by, `file:<uuid>`,
+ * The one key a file the browser opened from a handle goes by, `file:<uuid>`,
  * everywhere: Home's Recents (`file-recents.ts`), the editor's document identity
  * (`@/app/document/identity`), tasks, branches and the chat. The handle is kept in IndexedDB under
  * it, so the same file, picked or dropped again, finds its key again (`isSameEntry`). A desktop

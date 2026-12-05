@@ -4,7 +4,7 @@ import { CLOUD_COMMUNITY_PATH, cloudCommunityPath, type CommunityDocument } from
 /**
  * A community file's page as the server draws it for crawlers that run no script: its preview,
  * how to open it, its license and the works it is made from, and its named versions. The app replaces it when it mounts.
- * Forevector: it opens in Tomadora.
+ * It opens in Onnich.
  */
 const { document, description } = defineProps<{
   document: CommunityDocument
@@ -17,7 +17,7 @@ const { document, description } = defineProps<{
     <h1>{{ document.name }}</h1>
     <p>{{ description }}</p>
     <img :src="document.thumbnailPath" :alt="document.name" />
-    <p><a :href="cloudCommunityPath(document.id)">Open in Tomadora</a></p>
+    <p><a :href="cloudCommunityPath(document.id)">Open in Onnich</a></p>
     <p v-if="document.license">License: {{ document.license }}</p>
     <section v-if="document.credits.length > 0">
       <h2>Made from</h2>

@@ -1,11 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import {
-  defaultVariant,
-  variantDefaultValue,
-  variantOptions
-} from '@open-pencil/scene-graph/components'
+import { SceneGraph } from '@onnich/scene-graph'
+import { defaultVariant, variantDefaultValue, variantOptions } from '@onnich/scene-graph/components'
 
 /** A set of sizes laid out with Large first in its children but Small in the top-left corner. */
 function sizes(defaultValue: string) {

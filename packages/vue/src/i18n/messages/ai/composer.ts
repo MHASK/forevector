@@ -1,4 +1,4 @@
-/** Forevector: the agent chat's message box, laid out and behaving as Aura's composer. */
+/** The agent chat's message box, laid out and behaving as Aura's composer. */
 export const aiComposerMessageDefaults = {
   /** The button that opens the menu of things to add to a message. */
   addContext: 'Add context',

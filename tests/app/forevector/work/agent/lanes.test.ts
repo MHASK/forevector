@@ -1,8 +1,10 @@
 import 'fake-indexeddb/auto'
 import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
 
-import type { DocumentChange } from '@open-pencil/core'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { compact } from 'es-toolkit/array'
+
+import type { DocumentChange } from '@onnich/core'
+import { SceneGraph } from '@onnich/scene-graph'
 
 import {
   agentReplyRun,
@@ -14,6 +16,7 @@ import {
   startAgentRun,
   startRun
 } from '@/app/ai/reply/run'
+import { makeFigmaFromStore } from '@/app/automation/bridge/figma-factory'
 import { createEditorStore, type EditorStore } from '@/app/editor/session/create'
 import * as commits from '@/app/forevector/git/commits'
 import {
@@ -82,7 +85,7 @@ describe('several runs in one document', () => {
     // Each lane shows as an agent of its own, saying which task it works on.
     const agents = presenceOf(store).agents.value.filter((agent) => agent.kind === 'chat')
     expect(agents).toHaveLength(3)
-    expect(agents.map((agent) => agent.task).filter(Boolean)).toEqual(['Hero', 'Pricing'])
+    expect(compact(agents.map((agent) => agent.task))).toEqual(['Hero', 'Pricing'])
     expect(runAgentHandle(store, HERO)?.id).not.toBe(runAgentHandle(store, PRICING)?.id)
     // Ending one lane's run leaves the others going.
     endRun(store, hero)
@@ -189,8 +192,13 @@ describe('a task run keeps to its frames', () => {
     startRun(store, 10, 'claude', HERO, 'Hero')
     startRun(store, 10, 'claude', PRICING, 'Pricing')
     const edit = (lane: string, id: string) =>
-      runInLane(store, lane, 'set_fill', { id, color: '#ff0000' }, () =>
-        Promise.resolve({ id, ok: true })
+      runInLane(
+        store,
+        lane,
+        'set_fill',
+        { id, color: '#ff0000' },
+        () => makeFigmaFromStore(store),
+        () => Promise.resolve({ id, ok: true })
       )
     expect(await edit(HERO, hero.id)).toEqual({ id: hero.id, ok: true })
     const heroAgent = presenceOf(store).agents.value.find(

@@ -1,5 +1,5 @@
 /**
- * Forevector: agent runs on this device (plan section 6). A task handed to an agent runs on its
+ * Agent runs on this device (plan section 6). A task handed to an agent runs on its
  * runner's device, up to the device's cap of runs at once (`device-cap.ts`, Wave 1): its file
  * opens behind the tab in front, a chat of its own (`task:<id>`) gets the task as its first
  * message, with the design tools on that file and the work tools, and the run's state, current
@@ -17,10 +17,10 @@ import { useIntervalFn } from '@vueuse/core'
 import type { UIMessage } from 'ai'
 import { watch, shallowRef, type WatchStopHandle } from 'vue'
 
-import { IS_BROWSER } from '@open-pencil/core/constants'
-import type { UndoEntry } from '@open-pencil/scene-graph/undo'
-import { errorMessage } from '@open-pencil/std/errors'
-import { messageStores } from '@open-pencil/vue/i18n'
+import { IS_BROWSER } from '@onnich/core/constants'
+import type { UndoEntry } from '@onnich/scene-graph/undo'
+import { errorMessage } from '@onnich/std/errors'
+import { messageStores } from '@onnich/vue/i18n'
 
 import type { AIChatInstance } from '@/app/ai/chat/instance'
 import type { QueuedMessageKind } from '@/app/ai/chat/queue'
@@ -169,7 +169,7 @@ export async function stopAgentRun(taskId: TaskId): Promise<void> {
     await running.chat?.stop()
     return
   }
-  // Forevector versions: an agent outside the app that claimed the task lets go of it.
+  // Versions: an agent outside the app that claimed the task lets go of it.
   releaseOutside(taskId)
   await useWorkStore().updateRun(taskId, { state: 'stopped', step: null, endedAt: Date.now() })
 }
@@ -282,7 +282,7 @@ async function askForRun(
       agent,
       approval
     })
-    // Forevector versions: who allowed or refused the step stays on the run.
+    // Versions: who allowed or refused the step stays on the run.
     await recordApproval(
       useWorkStore(),
       taskId,
@@ -332,7 +332,7 @@ async function execute(task: Task): Promise<void> {
     if (run.state !== 'waiting-file') await writeRun(task.id, { state: 'waiting-file' })
     return
   }
-  // Forevector versions: what the run edits depends on its mode; nothing here moves the person's
+  // Versions: what the run edits depends on its mode; nothing here moves the person's
   // tab, page or view.
   const mode = run.mode ?? requestedModes.get(task.id) ?? runMode(run)
   requestedModes.delete(task.id)
@@ -395,7 +395,7 @@ async function execute(task: Task): Promise<void> {
       part: frames.length > 0
     })
     if (!running.ending) await chat.sendMessage({ text: kickoff })
-    // Forevector: what the person wrote while it worked goes next, until none waits.
+    // What the person wrote while it worked goes next, until none waits.
     await sendWaiting({
       instance,
       chat,
@@ -511,7 +511,7 @@ function pump(): void {
   const store = useWorkStore()
   const keys = new Set(appWorkHost.files().map((file) => file.key))
   const snapshot = store.snapshot.value
-  // Forevector versions: a run past its reviewer's cap waits in the queue, its task says why.
+  // Versions: a run past its reviewer's cap waits in the queue, its task says why.
   const tasks = [...snapshot.tasks.values()].filter(
     (task) =>
       !executing.has(task.id) &&
@@ -564,7 +564,7 @@ function ensureLaunched(): void {
   unsubscribe?.()
   unsubscribe = store.subscribe((change) => {
     schedulePump()
-    // Forevector versions: a direction merged by this person closes the others.
+    // Versions: a direction merged by this person closes the others.
     if (change.branches?.length) void settleMerged(store, change.branches)
   })
   void settleAtLaunch(store)

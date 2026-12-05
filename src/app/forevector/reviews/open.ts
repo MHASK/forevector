@@ -1,5 +1,5 @@
 /**
- * Forevector: Home › Reviews opens a review where it is: its file in a tab (the tab already
+ * Home › Reviews opens a review where it is: its file in a tab (the tab already
  * holding it, when one does), then its thread, on its page, centred on its pin with its card open,
  * once the file's comments have arrived.
  */

@@ -3,8 +3,8 @@ import {
   type SceneGraph,
   type SceneNode,
   type VariableCollection
-} from '@open-pencil/scene-graph'
-import { collectionAssetKey, styleAssetKey } from '@open-pencil/scene-graph/asset-keys'
+} from '@onnich/scene-graph'
+import { collectionAssetKey, styleAssetKey } from '@onnich/scene-graph/asset-keys'
 
 import { assertLibraryAssetKey, isValidLibraryAssetKey } from './identity'
 import type { LibraryAssetDescriptor, LibraryAssetType, LibraryComponentAssetType } from './types'

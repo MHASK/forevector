@@ -1,5 +1,5 @@
 /**
- * Forevector: comments on the Review screen (plans: `diff.md`, Simplified for design), pinned to
+ * Comments on the Review screen (plans: `diff.md`, Simplified for design), pinned to
  * points on screens as canvas comments are, after Aura's `CommentNav`:
  * - a comment pins to a point of a screen, or to a changed layer's box from its popover;
  * - comments read in the change set's order: screen by screen, layer by layer, top to bottom;

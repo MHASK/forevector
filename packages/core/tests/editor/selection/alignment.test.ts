@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
-import { createRect, firstPageId } from '@open-pencil/test-support/scene'
+import { createEditor } from '@onnich/core'
+import { SceneGraph } from '@onnich/scene-graph'
+import { maxOf, minOf } from '@onnich/std/arrays'
+import { getNodeOrThrow } from '@onnich/test-support/assert'
+import { createRect, firstPageId } from '@onnich/test-support/scene'
 
 describe('single-node alignment to parent', () => {
   function setup() {

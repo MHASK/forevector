@@ -4,8 +4,8 @@ import {
   meshPointSides,
   type MeshGradient,
   type MeshSide
-} from '@open-pencil/scene-graph/mesh'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph/mesh'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import { HANDLE_HIT_RADIUS } from '#core/constants'
 

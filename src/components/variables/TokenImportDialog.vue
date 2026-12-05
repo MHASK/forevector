@@ -11,9 +11,9 @@ import {
   type ImportSkipReason,
   type ModeTarget,
   type TokenImportOptions
-} from '@open-pencil/core/io/formats/design-tokens'
-import { isLibraryCollection } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@onnich/core/io/formats/design-tokens'
+import { isLibraryCollection } from '@onnich/scene-graph'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { notificationMessages } from '@/app/i18n/notifications'

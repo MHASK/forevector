@@ -1,5 +1,5 @@
 /**
- * Forevector: fields that mirror each other, read as the one property a designer set (diff.md
+ * Fields that mirror each other, read as the one property a designer set (diff.md
  * rule 2: count causes, not effects).
  *
  * - Corners: `cornerRadius` draws all four corners until `independentCorners` is on; setting it
@@ -13,7 +13,7 @@
  * (mixed radii, one corner edited alone), one line per member whose drawn value changed. The
  * other fields of the group ride along as `mirrored`: merged with the line, never listed.
  */
-import { STROKE_LINE_FIELDS, STROKE_LINE_KEYS } from '@open-pencil/scene-graph/strokes'
+import { STROKE_LINE_FIELDS, STROKE_LINE_KEYS } from '@onnich/scene-graph/strokes'
 
 import { encodedEqual, isEncodedObject } from '../codec'
 import type { EncodedValue, PieceReplay, PropertyChange, SnapshotNode } from '../types'

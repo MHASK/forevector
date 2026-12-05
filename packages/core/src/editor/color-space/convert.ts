@@ -8,8 +8,8 @@ import type {
   Variable,
   VariableFormulaNode,
   VariableValue
-} from '@open-pencil/scene-graph'
-import { convertColor } from '@open-pencil/scene-graph/color'
+} from '@onnich/scene-graph'
+import { convertColor } from '@onnich/scene-graph/color'
 import {
   cloneVectorNetwork,
   mapEffectColors,
@@ -17,8 +17,8 @@ import {
   copyStroke,
   copyLayoutGrids,
   copyStyleRuns
-} from '@open-pencil/scene-graph/copy'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph/copy'
+import type { Color } from '@onnich/scene-graph/primitives'
 import {
   foldFormula,
   hasBoundPaints,
@@ -26,7 +26,7 @@ import {
   paintBindingTarget,
   recordWrittenBoundPaints,
   variableValueReferences
-} from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/variables'
 
 import { getPageBackgrounds, pageSourceWithBackgrounds } from '#core/figma-api/page-backgrounds'
 import { reconcileVariableLayouts } from '#core/layout/variables'

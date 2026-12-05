@@ -1,23 +1,17 @@
 import { fromUint8Array } from 'js-base64'
 
-import type { Canvas, Paint, Path } from '@open-pencil/canvaskit'
-import type {
-  ColorProfile,
-  Fill,
-  DerivedTextGlyph,
-  SceneNode,
-  Stroke
-} from '@open-pencil/scene-graph'
-import { normalizeColor, toExtendedSRGB } from '@open-pencil/scene-graph/color'
-import { isGradientFill } from '@open-pencil/scene-graph/gradient'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Canvas, Paint, Path } from '@onnich/canvaskit'
+import type { ColorProfile, Fill, DerivedTextGlyph, SceneNode, Stroke } from '@onnich/scene-graph'
+import { normalizeColor, toExtendedSRGB } from '@onnich/scene-graph/color'
+import { isGradientFill } from '@onnich/scene-graph/gradient'
+import type { Color } from '@onnich/scene-graph/primitives'
 import {
   hasTextList,
   styleRunAt,
   textListItems,
   textParagraphRanges,
   type TextParagraphRange
-} from '@open-pencil/scene-graph/text'
+} from '@onnich/scene-graph/text'
 
 import type { ResourceCache } from '#core/cache/resource'
 import { createPathCache } from '#core/canvas/paths/cache'

@@ -30,7 +30,7 @@ import { findWorkspace, type WorkspaceDatabase } from '#cloud/server/workspaces/
 import { compact, uniq } from 'es-toolkit'
 import type { Kysely, Transaction } from 'kysely'
 
-import { randomHex } from '@open-pencil/std/random'
+import { randomHex } from '@onnich/std/random'
 
 /** The workspace does not exist, or the person is not a member of it. */
 export class WorkspaceNotFoundError extends Error {
@@ -546,8 +546,8 @@ export function createWorkspaceMemberService(
         kind: 'workspace',
         workspaceName: invitation.workspaceName,
         role: invitation.role,
-        // Forevector: the product's name.
-        inviterName: inviter?.name ?? 'A Tomadora user',
+        // The product's name.
+        inviterName: inviter?.name ?? 'A Onnich user',
         expiresAt: dateString(invitation.expiresAt) ?? '',
         recipientHint: recipientHint(invitation.emailNormalized)
       }
@@ -585,10 +585,10 @@ export function createWorkspaceMemberService(
       return join(actor, invitationId, invitation)
     },
 
-    /** Forevector: the invitations waiting for the person (`./pending`). */
+    /** The invitations waiting for the person (`./pending`). */
     pending: (actor: CloudActor) => pendingInvitations(database, actor),
 
-    /** Forevector: joins a waiting invitation's workspace, as its link would, without the link. */
+    /** Joins a waiting invitation's workspace, as its link would, without the link. */
     async acceptPending(actor: CloudActor, invitationId: string) {
       const invitation = await pendingInvitation(database, actor, invitationId)
       if (!invitation) throw new WorkspaceNotFoundError()

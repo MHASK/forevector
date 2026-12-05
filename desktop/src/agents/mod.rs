@@ -1,6 +1,6 @@
-//! Coding agents, their companions, and the MCP server they reach OpenPencil through.
+//! Coding agents, their companions, and the MCP server they reach Onnich through.
 
-// Forevector: one-click connect writes Tomadora into Claude Desktop and Codex settings.
+// One-click connect writes Onnich into Claude Desktop and Codex settings.
 pub mod connect;
 pub mod lookup;
 pub mod mcp;

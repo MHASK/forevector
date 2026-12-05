@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
+import { createEditor } from '@onnich/core'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { initCodec } from '@onnich/kiwi/fig/codec'
 import {
   readStatusWorkflow,
   STATUS_WORKFLOW_PRESETS,
   writeStatusWorkflow
-} from '@open-pencil/scene-graph/statuses'
+} from '@onnich/scene-graph/statuses'
 
 describe('.fig round trip of statuses', () => {
   test('keeps the workflow and every status, Figma-shown or not', async () => {

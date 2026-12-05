@@ -2,8 +2,8 @@ import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
 
 import { nextTick } from 'vue'
 
-import { asDouble } from '@open-pencil/test-support/doubles'
-import { fetchStub } from '@open-pencil/test-support/fetch' /** A Cloud tab's store, recording what leaving its room did to it. */
+import { asDouble } from '@onnich/test-support/doubles'
+import { fetchStub } from '@onnich/test-support/fetch' /** A Cloud tab's store, recording what leaving its room did to it. */
 
 import {
   cloudRoomsRefused,
@@ -74,7 +74,7 @@ describe('a refused tab over time', () => {
     spyOn(globalThis, 'fetch').mockImplementation(
       fetchStub(async (input) => {
         const url = new URL(input instanceof Request ? input.url : String(input))
-        // Forevector: Tomadora's names.
+        // Onnich's names.
         if (url.pathname === '/.well-known/tomadora') {
           return Response.json(cloudDiscoveryFixture(ORIGIN))
         }

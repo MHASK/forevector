@@ -1,5 +1,5 @@
-import { downloadCloudDocument, downloadCloudImage } from '@open-pencil/cloud/client'
-import type { CloudAdminDocument } from '@open-pencil/cloud/contract'
+import { downloadCloudDocument, downloadCloudImage } from '@onnich/cloud/client'
+import type { CloudAdminDocument } from '@onnich/cloud/contract'
 
 import { documentFileName } from '@/app/cloud-portal/archive'
 import { usePortal } from '@/app/cloud-portal/context'
@@ -56,7 +56,7 @@ export function useContentActions(reload: () => Promise<void> | undefined, chang
       if (action === 'download') {
         const download = await portal.api.downloadDocument(target.document.id)
         const objectFetch = globalThis.fetch.bind(globalThis)
-        // Forevector: a canvas project downloads as its stored bundle, not a `.fig` file.
+        // A canvas project downloads as its stored bundle, not a `.fig` file.
         const bytes =
           target.document.kind === 'canvas'
             ? await downloadCloudImage(download, objectFetch)

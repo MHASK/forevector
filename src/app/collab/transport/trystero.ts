@@ -5,7 +5,7 @@ import {
   type Room
 } from '@trystero-p2p/mqtt'
 
-import type { CollabAction, CollabMediaTransport, CollabRoomTransport } from '@open-pencil/collab'
+import type { CollabAction, CollabMediaTransport, CollabRoomTransport } from '@onnich/collab'
 
 import { COLLAB_APP_ID } from '@/constants'
 
@@ -52,8 +52,8 @@ function relayOpen(): boolean {
 }
 
 /**
- * Forevector: joins with the brokers and ICE servers `resolvePeerTransport` chose, rather than
- * the public ones upstream hard-coded. `iceServers` is always given, even empty, since Trystero
+ * Joins with the brokers and ICE servers `resolvePeerTransport` chose, rather than
+ * public ones by default. `iceServers` is always given, even empty, since Trystero
  * otherwise adds public STUN servers of its own. With a `password`, only peers that know it meet
  * (a project space's room key, `src/app/forevector/work/sync/`).
  */
@@ -71,7 +71,7 @@ export function joinTrysteroCollabRoom(
   const room = joinTrysteroRoom(options, roomId)
 
   return {
-    // Forevector: peers' proofs of their room passes name whom they are for.
+    // Peers' proofs of their room passes name whom they are for.
     selfId,
     makeAction(namespace): CollabAction {
       const action = room.makeAction<Uint8Array>(namespace)

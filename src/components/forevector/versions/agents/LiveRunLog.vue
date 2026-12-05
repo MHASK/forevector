@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { computed, shallowRef } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { liveConflicts } from '@/app/forevector/versions/agents/live/revert'
 import {
@@ -16,7 +16,7 @@ import AppButton from '@/components/ui/button/AppButton.vue'
 import { runLogTheme } from '@/theme/forevector/versions/agents'
 
 /**
- * Forevector: what a Live run changed on this device, in its task's Agent run section: "Claude
+ * What a Live run changed on this device, in its task's Agent run section: "Claude
  * changed 14 layers · Undo", one undo step for the whole run (`plans/diff.md`, "Simplified for
  * design"; a single layer comes back through History's Restore this layer). Where the person
  * changed the same property after the agent, they are asked first, in place: keep their own

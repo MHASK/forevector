@@ -4,8 +4,8 @@ import { noProviderIdChecks } from '#lint/rules/data/provider-kind.ts'
 import { noHandRolledStdHelpers } from '#lint/rules/data/std-helpers.ts'
 import {
   noDirectGraphEmitterSubscriptions,
-  noDirectOpenPencilBrowserStore,
-  noDirectOpenPencilWindowInternals,
+  noDirectOnnichBrowserStore,
+  noDirectOnnichWindowInternals,
   noDirectSelectionToolStateMutation,
   noDocumentChangeCapture,
   noEditorProfileInputs,
@@ -75,7 +75,7 @@ import type { PluginRule } from '#lint/support/types.ts'
 
 /**
  * The rules only this repository needs, by domain. `lint/<domain>.js` loads each domain as the
- * `@open-pencil/<domain>` plugin, with `@open-pencil/oxlint-plugin`'s rules of the same domain.
+ * `@onnich/<domain>` plugin, with `@onnich/oxlint-plugin`'s rules of the same domain.
  */
 export const domains = {
   data: {
@@ -148,10 +148,10 @@ export const domains = {
     'no-unknown-classes': noUnknownTailwindClassesRule
   },
   editor: {
-    'no-direct-browser-store': noDirectOpenPencilBrowserStore,
+    'no-direct-browser-store': noDirectOnnichBrowserStore,
     'no-direct-graph-emitter-subscriptions': noDirectGraphEmitterSubscriptions,
     'no-direct-selection-tool-state-mutation': noDirectSelectionToolStateMutation,
-    'no-direct-window-internals': noDirectOpenPencilWindowInternals,
+    'no-direct-window-internals': noDirectOnnichWindowInternals,
     'no-document-change-capture': noDocumentChangeCapture,
     'no-inline-prompt-constants': noInlinePromptConstants,
     'no-profile-inputs': noEditorProfileInputs,

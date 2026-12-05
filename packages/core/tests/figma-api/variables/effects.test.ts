@@ -2,10 +2,10 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 
 import { createAPI } from '#core-tests/helpers/figma-api'
 
-import { FigmaAPI, type FigmaEffect } from '@open-pencil/core/figma-api'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { reconcileVariableBindings } from '@open-pencil/scene-graph/variables'
-import { registerTestFont } from '@open-pencil/test-support/fonts/bundled'
+import { FigmaAPI, type FigmaEffect } from '@onnich/core/figma-api'
+import { SceneGraph } from '@onnich/scene-graph'
+import { reconcileVariableBindings } from '@onnich/scene-graph/variables'
+import { registerTestFont } from '@onnich/test-support/fonts/bundled'
 beforeAll(() => registerTestFont())
 
 // Expected values and messages were recorded by running the same calls in Figma desktop.

@@ -9,7 +9,7 @@
  * The pointer's coordinates are the artboard's own: the frame reports them before the canvas's
  * zoom applies, and the browser keeps sending a drag that began in a frame to that frame.
  */
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import { guides, snapRect, SNAP_DISTANCE, type Guide } from './guides'
 import { layerChildren } from './inspect'
@@ -167,7 +167,7 @@ function reorder(element: HTMLElement, x: number, y: number): void {
     )
   const sibling =
     hits.map((hit) => childOf(parent, hit)).find((child) => child && child !== element) ??
-    hits[0] ??
+    hits.at(0) ??
     null
   // A layer that holds the element can't go beside it: that would move it into itself.
   if (!sibling || sibling.contains(element)) return

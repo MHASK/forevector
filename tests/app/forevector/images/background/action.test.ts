@@ -2,8 +2,8 @@ import { afterEach, describe, expect, spyOn, test } from 'bun:test'
 
 import { toUint8Array } from 'js-base64'
 
-import type { Fill } from '@open-pencil/scene-graph'
-import { fetchStub } from '@open-pencil/test-support/fetch'
+import type { Fill } from '@onnich/scene-graph'
+import { fetchStub } from '@onnich/test-support/fetch'
 
 import { createEditorStore } from '@/app/editor/session/create'
 import { vectorizeCredentialRef } from '@/app/editor/vectorize/credentials'

@@ -1,9 +1,9 @@
 import { useNow } from '@vueuse/core'
 import { computed, shallowRef } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
-import { MINUTE_MS } from '@open-pencil/std/timing'
-import { useLocale, useMessages } from '@open-pencil/vue/i18n'
+import { errorMessage } from '@onnich/std/errors'
+import { MINUTE_MS } from '@onnich/std/timing'
+import { useLocale, useMessages } from '@onnich/vue/i18n'
 
 import { openCardWork, runNextAction } from '@/app/forevector/versions/board/actions'
 import {
@@ -43,7 +43,7 @@ export interface BoardCard {
 }
 
 /**
- * Forevector: the Board's cards, Aura's `WorkspaceOverview` rows as its Dashboard reads them
+ * The Board's cards, Aura's `WorkspaceOverview` rows as its Dashboard reads them
  * (aura-shell `components/dashboard/WorkspacesDashboard.tsx`): every task not archived as a card
  * (`taskCards`), with its file, project, summary line and time put in words, and what a card
  * does: show its task's details, open, take its next step, move by hand, archive, and the + that

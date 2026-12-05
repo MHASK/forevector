@@ -10,7 +10,7 @@ import type {
   TextCase,
   TextDecoration,
   TextDecorationStyle
-} from '@open-pencil/scene-graph'
+} from '@onnich/scene-graph'
 
 import {
   assertProxyEditable,

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-import { IS_TAURI } from '@open-pencil/core/constants'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { IS_TAURI } from '@onnich/core/constants'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { vectorizeProviderID, VECTORIZE_PROVIDER_DEFINITIONS } from '@/app/editor/vectorize'
 import {
@@ -44,12 +44,12 @@ const removeBackgroundBy = useRemoveBackgroundRow()
 <template>
   <PanelDrillIn :open="editing !== null" data-test-id="settings-media-panel">
     <template #detail>
-      <!-- Forevector: Remove background has its own editor (forevector/images/background). -->
+      <!-- Remove background has its own editor (forevector/images/background). -->
       <RemoveBackgroundSettings
         v-if="editedService === 'remove-background'"
         @done="editing = null"
       />
-      <!-- Forevector: Image generation has its own editor (forevector/images/generate). -->
+      <!-- Image generation has its own editor (forevector/images/generate). -->
       <ImageGenerationSettings
         v-else-if="editedService === 'image-generation'"
         @done="editing = null"
@@ -67,7 +67,7 @@ const removeBackgroundBy = useRemoveBackgroundRow()
         <slot name="campaign" />
         <SettingsSection>
           <template #title>{{ media.stockPhotos }}</template>
-          <!-- Forevector: open rows, as Aura's settings rows. -->
+          <!-- Open rows, as Aura's settings rows. -->
           <AppActionRow
             v-for="service in stockServices"
             :key="service.id"
@@ -114,7 +114,7 @@ const removeBackgroundBy = useRemoveBackgroundRow()
             /></template>
           </AppActionRow>
         </SettingsSection>
-        <!-- Forevector: Remove background, on this Mac or with the fal or Recraft key. -->
+        <!-- Remove background, on this Mac or with the fal or Recraft key. -->
         <SettingsSection>
           <template #title>{{ media.removeBackground }}</template>
           <template #description>{{ media.removeBackgroundDescription }}</template>
@@ -130,7 +130,7 @@ const removeBackgroundBy = useRemoveBackgroundRow()
             /></template>
           </AppActionRow>
         </SettingsSection>
-        <!-- Forevector: Image generation, with the person's own OpenAI, Google, Recraft, or fal.ai
+        <!-- Image generation, with the person's own OpenAI, Google, Recraft, or fal.ai
         key (forevector/images/generate). -->
         <SettingsSection>
           <template #title>{{ media.imageGeneration }}</template>

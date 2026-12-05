@@ -1,6 +1,6 @@
-import type { Editor } from '@open-pencil/core'
-import type { HandlePosition } from '@open-pencil/core/geometry'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+import type { Editor } from '@onnich/core'
+import type { HandlePosition } from '@onnich/core/geometry'
+import type { Rect, Vector } from '@onnich/scene-graph/primitives'
 
 import {
   aspectDriver,
@@ -16,7 +16,7 @@ import {
 import { optionalEditorState } from '#vue/shared/input/snap/resolve'
 
 /**
- * Forevector: resizing from the centre, as Figma's ⌥ does. The edges a handle moves follow the
+ * Resizing from the centre, as Figma's ⌥ does. The edges a handle moves follow the
  * pointer and the opposite ones move the same distance the other way, so the box keeps its
  * centre; Shift keeps its proportions as well, around that centre.
  */

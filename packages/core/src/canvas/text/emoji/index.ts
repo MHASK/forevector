@@ -1,6 +1,6 @@
-import type { Canvas, Image, Paint } from '@open-pencil/canvaskit'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
+import type { Canvas, Image, Paint } from '@onnich/canvaskit'
+import type { SceneNode } from '@onnich/scene-graph'
+import type { VisualBounds } from '@onnich/scene-graph/geometry'
 
 import { ResourceCache } from '#core/cache/resource'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
@@ -89,7 +89,7 @@ function withEmojiPaint(r: SkiaRenderer, draw: (paint: Paint) => void): void {
 }
 
 /**
- * Forevector: draws one emoji `size` px tall on `baseline` from `x`, in its own colours, as text
+ * Draws one emoji `size` px tall on `baseline` from `x`, in its own colours, as text
  * draws its emoji; for canvas overlays that shape their own text (cursor labels and chat).
  */
 export function drawEmojiAt(

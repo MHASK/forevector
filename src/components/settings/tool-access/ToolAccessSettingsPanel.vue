@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { mcpRuntime } from '@/app/automation/mcp/runtime'
 import { useMCPSettings } from '@/app/automation/mcp/settings/use'
@@ -88,7 +88,7 @@ function setExpanded(key: string, open: boolean) {
       @set-item="(_group, name, enabled) => setToolEnabled(name, enabled)"
     />
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <!-- Forevector: a help line, as Aura's (12px on 18px). -->
+      <!-- A help line, as Aura's (12px on 18px). -->
       <p class="max-w-prose text-xs leading-4.5 text-muted">
         {{
           target === 'ai'

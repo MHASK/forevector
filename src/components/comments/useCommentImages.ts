@@ -1,8 +1,8 @@
 import { useFileDialog } from '@vueuse/core'
 import { onBeforeUnmount, shallowRef } from 'vue'
 
-import { MAX_COMMENT_IMAGES } from '@open-pencil/scene-graph/comments'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { MAX_COMMENT_IMAGES } from '@onnich/scene-graph/comments'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { isAttachableImageFile } from '@/app/ai/attachment/image/prepare'
 import {
@@ -15,7 +15,7 @@ import {
 import { toast } from '@/app/shell/ui'
 
 /**
- * Forevector: the pictures a comment's composer holds until it sends: picked with its image
+ * The pictures a comment's composer holds until it sends: picked with its image
  * button, pasted, or dropped, each shrunk to fit (`forevector/comments/images.ts`), at most
  * `MAX_COMMENT_IMAGES`. What it sends is taken; the rest are released with the composer.
  */

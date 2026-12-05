@@ -6,17 +6,19 @@ import {
   downloadCloudDocument,
   sharedCloudRoomImages,
   type CloudFetch
-} from '@open-pencil/cloud/client'
+} from '@onnich/cloud/client'
 import {
   cloudCommunityURL,
   cloudShareURL,
   parseCloudEmbedPath,
   type ResolveDocumentShareInput
-} from '@open-pencil/cloud/contract'
-import { openCollabRoom, type CollabRoom } from '@open-pencil/collab'
-import type { Editor } from '@open-pencil/core'
-import { readFigFile } from '@open-pencil/core/io/formats/fig'
-import { nextShownFrame } from '@open-pencil/vue/shared/frame'
+} from '@onnich/cloud/contract'
+import { openCollabRoom, type CollabRoom } from '@onnich/collab'
+import type { Editor } from '@onnich/core'
+import { readFigFile } from '@onnich/core/io/formats/fig'
+import { nextShownFrame } from '@onnich/vue/shared/frame'
+
+import { roomProtocolFor } from '@/app/forevector/rooms/protocol'
 
 import { embedRoomEditor } from './editor'
 
@@ -142,7 +144,12 @@ export async function openEmbed(
   { origin, signal, onRestart }: { origin: string; signal: AbortSignal; onRestart: () => void }
 ): Promise<OpenedEmbed> {
   const discovery = await discoverCloud(origin, { fetch: guestFetch, signal })
-  const client = createCloudAPIClient(discovery.apiURL, { fetch: guestFetch, signal })
+  // With the room protocol this editor opens files' rooms with.
+  const client = createCloudAPIClient(discovery.apiURL, {
+    fetch: guestFetch,
+    signal,
+    roomProtocol: roomProtocolFor(discovery)
+  })
   if (source.kind === 'community') {
     const { document } = await unlessUnavailable(
       client.getCommunityDocument(source.documentId, source.versionId)

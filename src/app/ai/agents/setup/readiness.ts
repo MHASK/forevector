@@ -2,13 +2,8 @@ import { agentDiscovery } from './discovery'
 
 export { AgentNotInstalledError } from './not-installed'
 
-/** What an agent chat needs before it can start, each fixed by guided setup. */
-export type AgentSetupProblem =
-  | 'companion-missing'
-  | 'companion-outdated'
-  | 'mcp-outdated'
-  | 'pi-sign-in'
-  | 'pi-model'
+/** What an agent chat needs before it can start; the chat names the fix. */
+export type AgentSetupProblem = 'companion-missing' | 'pi-sign-in' | 'pi-model'
 
 /** A chat that cannot start until setup is finished; the chat names the fix. */
 export class AgentSetupError extends Error {
@@ -20,30 +15,20 @@ export class AgentSetupError extends Error {
 
 type AgentDiscovery = Pick<
   typeof agentDiscovery,
-  | 'supported'
-  | 'refresh'
-  | 'error'
-  | 'harnessAvailable'
-  | 'harnessOutdated'
-  | 'canvasBridgeOutdated'
+  'supported' | 'refresh' | 'error' | 'harnessAvailable'
 >
 
 /**
- * Checks the companions an agent chat starts, so a missing or mismatched one fails with a fix
- * instead of an opaque process error. A failed lookup does not block the chat.
+ * Checks the companion an agent chat starts, so a Pi chat in a build without Pi's harness fails
+ * with a reason instead of an opaque process error. A failed lookup does not block the chat. ACP
+ * agents need nothing more: the MCP server the app ships always matches it.
  */
 export async function assertAgentReady(
   agent: 'acp' | 'pi',
   discovery: AgentDiscovery = agentDiscovery
 ): Promise<void> {
-  if (!discovery.supported) return
+  if (!discovery.supported || agent !== 'pi') return
   await discovery.refresh(true)
   if (discovery.error.value === 'lookup') return
-  if (agent === 'pi' && !discovery.harnessAvailable.value) {
-    throw new AgentSetupError('companion-missing')
-  }
-  if (agent === 'pi' && discovery.harnessOutdated.value) {
-    throw new AgentSetupError('companion-outdated')
-  }
-  if (discovery.canvasBridgeOutdated.value) throw new AgentSetupError('mcp-outdated')
+  if (!discovery.harnessAvailable.value) throw new AgentSetupError('companion-missing')
 }

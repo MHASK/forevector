@@ -1,7 +1,7 @@
 import { computed, type Ref } from 'vue'
 
 import { confirmAppExit } from '@/app/document/close/exit'
-import { checkForAppUpdate } from '@/app/shell/updater/check'
+import { requestUpdateCheck } from '@/app/forevector/update-flow/request'
 import type { UpdaterMessages } from '@/app/shell/updater/messages'
 import { canSelfUpdate } from '@/app/tauri/capabilities'
 import { IS_TAURI } from '@/constants'
@@ -29,8 +29,9 @@ export function editorUpdateRoute(): EditorUpdateRoute {
 }
 
 /** Starts the update `editorUpdateRoute` names; a reload asks about unsaved documents first. */
-export async function updateEditor(messages: Ref<UpdaterMessages>): Promise<void> {
+export async function updateEditor(_messages: Ref<UpdaterMessages>): Promise<void> {
   const route = editorUpdateRoute()
-  if (route === 'updater') await checkForAppUpdate({ messages })
+  // Check for Updates…, answered by the update toasts (forevector/update-flow).
+  if (route === 'updater') requestUpdateCheck()
   else if (route === 'reload' && (await confirmAppExit())) window.location.reload()
 }

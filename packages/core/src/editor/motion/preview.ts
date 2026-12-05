@@ -1,10 +1,10 @@
-import { animatedLayersAt, type AnimatedLayer } from '@open-pencil/scene-graph/motion'
+import { animatedLayersAt, type AnimatedLayer } from '@onnich/scene-graph/motion'
 
 import type { EditorContext } from '#core/editor/types'
 import { withMotionLayout } from '#core/layout/motion'
 
 /**
- * Forevector: a frame's timeline shown on the canvas at a moment, as Figma's Motion mode shows
+ * A frame's timeline shown on the canvas at a moment, as Figma's Motion mode shows
  * the playhead: each animating layer under the frame as it is drawn then.
  */
 export interface MotionPreview {
@@ -15,7 +15,7 @@ export interface MotionPreview {
 }
 
 /**
- * Forevector: shows a frame's timeline on the canvas at a moment, for Motion mode's playhead to
+ * Shows a frame's timeline on the canvas at a moment, for Motion mode's playhead to
  * scrub and play, and puts the canvas back as the document is.
  */
 export function createMotionPreviewActions(ctx: EditorContext) {

@@ -1,5 +1,5 @@
 /**
- * Forevector: a task's status and priority glyphs, Aura's `tasks-status.css` (aura-shell
+ * A task's status and priority glyphs, Aura's `tasks-status.css` (aura-shell
  * `components/ui/tasks-status.css`) value for value:
  * - `badge`, `badgeLabel`: `.ui-tasks-status` (2-10, 18-22), the glyph 6 from a 12px muted name
  *   cut at 140.

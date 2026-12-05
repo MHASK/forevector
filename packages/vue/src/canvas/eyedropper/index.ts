@@ -1,6 +1,6 @@
-import { applySampledColor, resolveEditorProfile, scenePixelColor } from '@open-pencil/core'
-import type { Editor, EyedropperTarget } from '@open-pencil/core'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import { applySampledColor, resolveEditorProfile, scenePixelColor } from '@onnich/core'
+import type { Editor, EyedropperTarget } from '@onnich/core'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import { sampleEyedropperPixels } from './sample'
 

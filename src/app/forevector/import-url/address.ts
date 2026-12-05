@@ -1,5 +1,5 @@
 /**
- * Forevector: which web addresses a page may be imported from. Only `http:` and `https:`, and only
+ * Which web addresses a page may be imported from. Only `http:` and `https:`, and only
  * public ones: an address on this computer (localhost) only when the person typed it, and never one
  * on the local network, which a page or an agent could otherwise reach through the app. An address
  * is judged by what it says. On the desktop the app's host holds the files a public page loads to

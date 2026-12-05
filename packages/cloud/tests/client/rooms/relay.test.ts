@@ -12,8 +12,8 @@ import {
   type RelayServerFrame
 } from '#cloud/contract'
 
-import { maxOf, minOf } from '@open-pencil/std/arrays'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { maxOf, minOf } from '@onnich/std/arrays'
+import { asDouble } from '@onnich/test-support/doubles'
 
 /** A socket the test opens, feeds, and closes by hand. */
 class FakeSocket extends EventTarget {

@@ -2,8 +2,8 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { CommentThread } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { CommentThread } from '@onnich/scene-graph'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { reviewerLabel } from '@/app/forevector/reviews/people'
 import type { ReviewEventEntry } from '@/app/forevector/reviews/view'
@@ -36,7 +36,7 @@ const words = computed(() => {
 
 <template>
   <div :class="ui.event()" data-test-id="review-event" :data-kind="entry.event.kind">
-    <!-- Forevector: a step of the review in the thread: who approved or asked for changes, or
+    <!-- A step of the review in the thread: who approved or asked for changes, or
          that a change reopened it, and when. -->
     <span :class="ui.eventIcon()" aria-hidden="true">
       <icon-lucide-check v-if="entry.event.kind === 'approved'" />

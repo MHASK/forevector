@@ -1,5 +1,5 @@
 /**
- * Forevector: what a live room's link lets people do, as Share says it: one link a role, each
+ * What a live room's link lets people do, as Share says it: one link a role, each
  * carrying a pass of that role, which the room's other people check before they take anything.
  */
 export const workRoomAccessMessageDefaults = {

@@ -4,7 +4,7 @@ import {
   CLOUD_AGENT_PAIRING_PAGE,
   CLOUD_OAUTH_AUTHORIZE_PAGE,
   isCloudPortalPage
-} from '@open-pencil/cloud/contract'
+} from '@onnich/cloud/contract'
 
 import type { PortalContext } from '@/app/cloud-portal/context'
 import {
@@ -148,7 +148,7 @@ export function createCloudPortalRouter(context: PortalContext) {
         component: () => import('@/views/cloud/ConsoleView.vue'),
         meta: { account: true },
         // Only a server that sells plans has one to show; editors link here only then.
-        // Forevector: and only while this build turns billing on.
+        // And only while this build turns billing on.
         beforeEnter: () =>
           FOREVECTOR_BILLING && context.discovery.billing ? true : { name: 'profile' }
       },

@@ -13,15 +13,14 @@ import * as v from 'valibot'
 import { computed, nextTick, shallowRef, triggerRef, watch, type ShallowRef } from 'vue'
 import * as Y from 'yjs'
 
-import type { CollabRoomTransport, JoinCollabRoom } from '@open-pencil/collab'
-import type { CommentThread } from '@open-pencil/scene-graph'
+import type { CollabRoomTransport, JoinCollabRoom } from '@onnich/collab'
 
 import { generateRoomId } from '@/app/collab/awareness'
 import type { RoomIdentity } from '@/app/collab/session'
 import { joinCollabRoom } from '@/app/collab/transport'
 
 import { cloudCanvas, cloudCanvasLiveRoom } from './cloud'
-import type { BoardFile, CanvasManifest, CanvasProject } from './project'
+import type { BoardFile, CanvasManifest, CanvasProject, NoteSpec } from './project'
 import { boardSchema, noteSchema } from './schema'
 import {
   bump,
@@ -144,7 +143,7 @@ function readKeyed<T extends object>(
   for (const [key, json] of map) {
     const value = parseWith(schema, json)
     if (!value) continue
-    const existing = target[key]
+    const existing = target[key] as T | undefined
     if (!existing) {
       target[key] = value
       continue
@@ -174,8 +173,8 @@ function readManifest(doc: Y.Doc, manifest: CanvasManifest): void {
   readKeyed(manifest.notes, doc.getMap('notes'), noteSchema)
   const comments = Array.from(doc.getMap<string>('comments').values()).flatMap((json) => {
     const thread = parseWith(threadSchema, json)
-    // Checked above for what the canvas reads; the rest is OpenPencil's thread as sent.
-    return thread ? [thread as CommentThread] : []
+    // Checked above for what the canvas reads; the rest is Onnich's thread as sent.
+    return thread ? [thread] : []
   })
   manifest.comments = comments.toSorted((a, b) => a.createdAt.localeCompare(b.createdAt))
 }
@@ -202,7 +201,8 @@ function read(doc: Y.Doc, current: CanvasProject): void {
   }
   current.manifestDirty = true
   if (!shown) return
-  if (selectedNote.value && !current.manifest.notes[selectedNote.value]) clearSelection()
+  const notes: Partial<Record<string, NoteSpec>> = current.manifest.notes
+  if (selectedNote.value && !notes[selectedNote.value]) clearSelection()
   // What reads the project itself (its title, its pages) hears the change too.
   triggerRef(project)
   bump()

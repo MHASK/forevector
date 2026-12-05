@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import SettingsGroup from '@/components/settings/layout/SettingsGroup.vue'
 import AppSkeleton from '@/components/ui/feedback/AppSkeleton.vue'

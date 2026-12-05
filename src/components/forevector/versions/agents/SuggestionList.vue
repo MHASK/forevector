@@ -2,8 +2,8 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import type { EditorStore } from '@/app/editor/session'
 import { dismissSuggestions } from '@/app/forevector/versions/agents/suggest/app'
@@ -18,7 +18,7 @@ import AppButton from '@/components/ui/button/AppButton.vue'
 import { runLogTheme } from '@/theme/forevector/versions/agents'
 
 /**
- * Forevector: a Suggest run's suggestions, by frame: each frame and each piece in it can be
+ * A Suggest run's suggestions, by frame: each frame and each piece in it can be
  * accepted into the document (one undo step) or rejected; Accept all and Reject all take the rest.
  * Once none is left, the run's hidden copy goes.
  */

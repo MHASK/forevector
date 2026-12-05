@@ -30,7 +30,7 @@ const config = parseCloudServerConfig({
   smtpSecure: true,
   s3Endpoint: 'https://objects.example.com',
   s3Region: 'us-east-1',
-  s3Bucket: 'openpencil',
+  s3Bucket: 'onnich',
   s3AccessKeyId: 'access-key',
   s3SecretAccessKey: 'secret-key'
 })
@@ -138,7 +138,7 @@ describe('two-step confirmation', () => {
     try {
       const account = await accountWithAuthenticator(fixture)
       const held = await sessionWithoutSecondStep(fixture, account.userId)
-      // Forevector: Tomadora's names.
+      // Onnich's names.
       const clientId = 'tomadora-desktop:test-connection'
       const issued = await fixture.app.fetch(
         accountAuthenticationRequest('/api/auth/device/code', {

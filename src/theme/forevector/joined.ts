@@ -1,5 +1,5 @@
 /**
- * Forevector: the measured joined group, such as lock ratio | flip H | flip V or a shadow's
+ * The measured joined group, such as lock ratio | flip H | flip V or a shadow's
  * X | Y | blur. One elevated control holds the cells: the group carries the shadow, only its outer
  * corners are rounded, and between cells runs a 1.5px seam of three equal bands (dark, darker,
  * light; `--fv-seam-1..3`) that reads as a carved groove. An on cell takes the pressed wash.

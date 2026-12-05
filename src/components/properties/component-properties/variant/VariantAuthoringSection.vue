@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from 'vue'
 
-import { useVariantAuthoring } from '@open-pencil/vue/controls/variants'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useVariantAuthoring } from '@onnich/vue/controls/variants'
+import { useMessages } from '@onnich/vue/i18n'
 
 import AppInput from '@/components/ui/input/AppInput.vue'
 import PanelFieldGroup from '@/components/ui/panel/PanelFieldGroup.vue'

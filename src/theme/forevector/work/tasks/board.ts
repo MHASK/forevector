@@ -1,5 +1,5 @@
 /**
- * Forevector: the Tasks tab's board, Aura's `TasksBoardView` on the dashboard's lanes (aura-shell
+ * The Tasks tab's board, Aura's `TasksBoardView` on the dashboard's lanes (aura-shell
  * `components/tasks/TasksBoardView.tsx`, `components/ui/tasks-board.tsx`) value for value:
  * - `board`, `scroll`, `lanes`: `.ui-dashboard` + `.ui-tasks-board`, `.ui-dashboard-scroll`,
  *   `.ui-dashboard-board` (workflow-patterns.css:279-285, 316-330; tasks-board.css:2-5): lanes 300

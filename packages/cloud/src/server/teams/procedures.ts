@@ -40,7 +40,7 @@ async function teamErrors<T>(options: { next: () => Promise<T> }): Promise<T> {
 }
 
 /**
- * Forevector: teams, projects, groups, file placement, sign-in by domain, invite links, and the
+ * Teams, projects, groups, file placement, sign-in by domain, invite links, and the
  * audit log, as the contract describes them, for the signed-in person. No access token reaches
  * them: they are not among the routes `#cloud/server/api/tokens` lets one through.
  */
@@ -196,7 +196,7 @@ export function createTeamProcedures(services: TeamServices) {
     audit: routes.audit.handler(async ({ context, input }) => {
       const { workspaceId } = input.params
       requireAdministers(await requireWorkspace(database, context.actor.userId, workspaceId))
-      return readWorkspaceAudit(database, workspaceId, input.query)
+      return readWorkspaceAudit(database, workspaceId, input.query, context.roomProtocol ?? 1)
     })
   })
 }

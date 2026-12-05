@@ -6,7 +6,7 @@ description: Conserva documenti e librerie di componenti nel tuo bucket compatib
 
 # Archiviazione cloud
 
-OpenPencil può conservare i documenti in un bucket di tua proprietà su qualsiasi servizio compatibile con S3: AWS S3, Backblaze B2, Cloudflare R2, MinIO e altri. Non c’è nessun server di OpenPencil in mezzo; l’editor comunica direttamente con il tuo bucket usando le tue chiavi di accesso.
+Onnich può conservare i documenti in un bucket di tua proprietà su qualsiasi servizio compatibile con S3: AWS S3, Backblaze B2, Cloudflare R2, MinIO e altri. Non c’è nessun server di Onnich in mezzo; l’editor comunica direttamente con il tuo bucket usando le tue chiavi di accesso.
 
 ## Collegare un bucket
 
@@ -27,7 +27,7 @@ Esempi di endpoint:
 - Cloudflare R2: `https://<account-id>.r2.cloudflarestorage.com`
 - MinIO: `http://localhost:9000`, o l’indirizzo su cui è in ascolto il tuo server
 
-Seleziona **Verifica connessione** per controllare endpoint, chiavi e bucket prima di salvare, poi **Salva**. OpenPencil aggiunge da sé il bucket all’endpoint, come `{endpoint}/{bucket}/{key}`, quindi non inserire il nome del bucket nell’endpoint.
+Seleziona **Verifica connessione** per controllare endpoint, chiavi e bucket prima di salvare, poi **Salva**. Onnich aggiunge da sé il bucket all’endpoint, come `{endpoint}/{bucket}/{key}`, quindi non inserire il nome del bucket nell’endpoint.
 
 Nell’app desktop, le chiavi di accesso vengono conservate nel portachiavi delle credenziali del sistema. Nel browser vengono cifrate nell’archivio del browser, oppure conservate solo finché non chiudi la sessione quando **Impostazioni → Generali → Ricorda le chiavi API su questo dispositivo** è disattivato.
 
@@ -35,21 +35,21 @@ Nell’app desktop, le chiavi di accesso vengono conservate nel portachiavi dell
 
 Il browser può raggiungere solo un bucket che consente le richieste dall’origine della pagina, quindi l’app web ha bisogno di una regola CORS sul bucket. L’app desktop invia le richieste in modo nativo e non ne ha bisogno.
 
-Aggiungi una regola come questa, con le origini da cui apri OpenPencil:
+Aggiungi una regola come questa, con le origini da cui apri Onnich:
 
 ```json
 [
   {
     "AllowedHeaders": ["*"],
     "AllowedMethods": ["GET", "PUT", "POST", "DELETE", "HEAD"],
-    "AllowedOrigins": ["https://cloud.openpencil.dev"],
+    "AllowedOrigins": ["https://onnich.com"],
     "ExposeHeaders": ["ETag", "Content-Range", "x-amz-request-id", "x-amz-id-2", "x-amz-version-id"],
     "MaxAgeSeconds": 3600
   }
 ]
 ```
 
-L’app web si sta trasferendo da app.openpencil.dev a cloud.openpencil.dev: a una regola configurata per il vecchio indirizzo va aggiunto quello nuovo. Impostala nella console AWS in **Permissions → Cross-origin resource sharing** del bucket, nella dashboard di Cloudflare in **Settings → CORS policy** del bucket R2, oppure con la CLI del tuo provider. Quando la regola manca, **Verifica connessione** indica che il browser non è riuscito a raggiungere il bucket dal sito corrente.
+L’app web si sta trasferendo da onnich.com a onnich.com: a una regola configurata per il vecchio indirizzo va aggiunto quello nuovo. Impostala nella console AWS in **Permissions → Cross-origin resource sharing** del bucket, nella dashboard di Cloudflare in **Settings → CORS policy** del bucket R2, oppure con la CLI del tuo provider. Quando la regola manca, **Verifica connessione** indica che il browser non è riuscito a raggiungere il bucket dal sito corrente.
 
 ## Salvare un documento nell’archiviazione
 
@@ -71,7 +71,7 @@ Il bucket può contenere anche librerie di componenti. In **Risorse → Gestire 
 
 ## Cosa c’è nel bucket
 
-OpenPencil scrive solo sotto due prefissi e lascia stare tutto il resto del bucket:
+Onnich scrive solo sotto due prefissi e lascia stare tutto il resto del bucket:
 
 - `open_pencil_storage/canvases/` — ogni documento come `<id>.fig`, con il nome e l’ora di modifica in `<id>.meta.json`.
 - `open-pencil/libraries/` — il `manifest.json` di ogni libreria e le sue revisioni pubblicate.

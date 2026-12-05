@@ -1,7 +1,7 @@
 import type { Element } from '@xmldom/xmldom'
 
-import { parseSVGViewBoxValue } from '@open-pencil/scene-graph/parse-path'
-import type { Rect, Size } from '@open-pencil/scene-graph/primitives'
+import { parseSVGViewBoxValue } from '@onnich/scene-graph/parse-path'
+import type { Rect, Size } from '@onnich/scene-graph/primitives'
 
 import { parseSVGDocument } from './document'
 

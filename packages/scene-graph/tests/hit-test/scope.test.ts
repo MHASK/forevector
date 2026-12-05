@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
-import { SOLID_FILL } from '@open-pencil/test-support/scene'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined, getNodeOrThrow } from '@onnich/test-support/assert'
+import { SOLID_FILL } from '@onnich/test-support/scene'
 function pageId(graph: SceneGraph) {
   return graph.getPages()[0].id
 }

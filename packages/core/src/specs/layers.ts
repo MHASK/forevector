@@ -3,14 +3,10 @@ import { resolveAttributes } from 'comark/utils'
 import { diffArrays } from 'diff'
 import { compact, isEqual, pick } from 'es-toolkit'
 
-import { Instance, instanceElementProps } from '@open-pencil/design-jsx'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import {
-  specCodeFrameFields,
-  specRuleFields,
-  specTextFields
-} from '@open-pencil/scene-graph/generated'
-import { instanceMainComponent } from '@open-pencil/scene-graph/instances'
+import { Instance, instanceElementProps } from '@onnich/design-jsx'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { specCodeFrameFields, specRuleFields, specTextFields } from '@onnich/scene-graph/generated'
+import { instanceMainComponent } from '@onnich/scene-graph/instances'
 import {
   joinSpecBlocks,
   MAX_SPEC_SOURCE_LENGTH,
@@ -18,8 +14,8 @@ import {
   specBlockLayers,
   withSpecBlock,
   type SpecBlock
-} from '@open-pencil/scene-graph/specs'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@onnich/scene-graph/specs'
+import { appendAll } from '@onnich/std/arrays'
 
 import { renderTree } from '#core/design-jsx/renderer'
 import { codeText } from '#core/text/markdown/read'

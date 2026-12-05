@@ -1,5 +1,5 @@
 /**
- * Forevector: the desktop app's git, as the webview calls it (`desktop/src/git/`). Rust owns every
+ * The desktop app's git, as the webview calls it (`desktop/src/git/`). Rust owns every
  * repository write; the webview never reaches `.git` (the file scope denies it). Every command
  * names the file's `<Name>.tomadora` folder and finds its repository from there.
  */
@@ -8,7 +8,7 @@ import { listen } from '@tauri-apps/api/event'
 import { fromUint8Array, toUint8Array } from 'js-base64'
 import * as v from 'valibot'
 
-import type { TomadoraFile } from '@open-pencil/core/io'
+import type { OnnichFile } from '@onnich/core/io'
 
 import {
   gitCommitResultSchema,
@@ -37,7 +37,7 @@ interface GitFileIn {
 }
 
 /** A folder's files, in the form the git commands carry. */
-export function gitFilesIn(files: readonly TomadoraFile[]): GitFileIn[] {
+export function gitFilesIn(files: readonly OnnichFile[]): GitFileIn[] {
   return files.map((file) =>
     typeof file.data === 'string'
       ? { path: file.path, text: file.data }
@@ -69,10 +69,7 @@ export function gitIdentity(dir: string): Promise<GitSignature | null> {
 }
 
 /** Makes the folder hold exactly `files`, rewriting only what changed. */
-export function gitWriteFolder(
-  dir: string,
-  files: readonly TomadoraFile[]
-): Promise<GitWriteResult> {
+export function gitWriteFolder(dir: string, files: readonly OnnichFile[]): Promise<GitWriteResult> {
   return call('git_write_folder', { dir, files: gitFilesIn(files) }, gitWriteResultSchema)
 }
 
@@ -115,7 +112,7 @@ export function gitCommit(
 export function gitCommitOnRef(
   dir: string,
   refName: string,
-  files: readonly TomadoraFile[],
+  files: readonly OnnichFile[],
   message: string,
   author: GitSignature | null = null
 ): Promise<GitCommitResult> {

@@ -1,6 +1,6 @@
 import dedent from 'dedent'
 
-import { ACP_AGENTS, type ACPAgentID } from '@open-pencil/core/constants'
+import { ACP_AGENTS, type ACPAgentID } from '@onnich/core/constants'
 
 import { detectUserAgent } from '@/app/tauri/command'
 import { CODING_AGENTS_GUIDE_URL } from '@/constants'
@@ -24,9 +24,9 @@ export function codingAgentGuideURL(agentID: ACPAgentID): string | undefined {
 
 /**
  * Markdown to paste into a coding agent the person already uses, asking it to install what
- * Tomadora needs to start it. Written for the agent, so it stays in English.
+ * Onnich needs to start it. Written for the agent, so it stays in English.
  *
- * Forevector: the desktop app ships its MCP server (`desktop/src/host/bundled.rs`), so only the
+ * The desktop app ships its MCP server (`desktop/src/host/bundled.rs`), so only the
  * agent needs installing.
  */
 export function codingAgentSetupPrompt(
@@ -41,7 +41,7 @@ export function codingAgentSetupPrompt(
     ? `install it: \`${command}\``
     : `install ${agent.name} from ${agent.setupURL}`
   const prompt = dedent`
-    Help me connect ${agent.name} to Tomadora, an open-source design editor. Tomadora starts ${agent.name} through the Agent Client Protocol and gives it canvas tools through the MCP server that comes with Tomadora's desktop app, so only ${agent.name} needs to be installed on this computer.
+    Help me connect ${agent.name} to Onnich, an open-source design editor. Onnich starts ${agent.name} through the Agent Client Protocol and gives it canvas tools through the MCP server that comes with Onnich's desktop app, so only ${agent.name} needs to be installed on this computer.
 
     Please do this for me:
 
@@ -50,7 +50,7 @@ export function codingAgentSetupPrompt(
     3. Confirm the command is found, for example with \`which ${agent.command}\` (\`where\` on Windows). If a global npm folder is missing from my PATH, tell me how to add it.
     4. ${SIGN_IN[agentID]}
 
-    Then tell me what you installed and anything I still need to do myself. I will press "Check again" in Tomadora's AI setup afterwards. To work with ${agent.name} in my own terminal instead, Tomadora's Settings → AI → "Connect a terminal agent" connects it to the app.
+    Then tell me what you installed and anything I still need to do myself. I will press "Check again" in Onnich's AI setup afterwards. To work with ${agent.name} in my own terminal instead, Onnich's Settings → AI → "Connect a terminal agent" connects it to the app.
   `
   const guide = codingAgentGuideURL(agentID)
   return guide === undefined ? prompt : `${prompt}\n\nSetup guide: ${guide}`

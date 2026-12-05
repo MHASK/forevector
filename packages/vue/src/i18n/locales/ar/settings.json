@@ -9,7 +9,7 @@
   "animationsSystem": "اتباع النظام",
   "animationsOff": "إيقاف",
   "windowFrame": "شريط العنوان",
-  "windowFrameDescription": "يضع الوضع المضغوط علامات التبويب في شريط العنوان، مع أزرار النافذة الخاصة بـ Tomadora.",
+  "windowFrameDescription": "يضع الوضع المضغوط علامات التبويب في شريط العنوان، مع أزرار النافذة الخاصة بـ Onnich.",
   "windowFrameCompact": "مضغوط",
   "windowFrameSystem": "النظام",
   "accentColor": "لون التمييز",
@@ -133,5 +133,11 @@
   "nudgeAmount": "مقدار التحريك",
   "nudgeAmountDescription": "المسافة التي تحرّك بها مفاتيح الأسهم التحديد.",
   "smallNudge": "تحريك صغير",
-  "bigNudge": "تحريك كبير"
+  "bigNudge": "تحريك كبير",
+  "renderer": "المُصيّر",
+  "rendererDescription": "طريقة رسم اللوحة على هذا الجهاز. ‏GPU أسرع في الملفات الكبيرة.",
+  "rendererAuto": "تلقائي",
+  "rendererGpu": "GPU (تجريبي)",
+  "rendererClassic": "كلاسيكي",
+  "rendererGpuUnavailable": "يحتاج ‏GPU إلى ‏WebGPU أو ‏WebGL 2، وهما غير متوفرين على هذا الجهاز، لذلك تُرسم اللوحة بالوضع الكلاسيكي."
 }

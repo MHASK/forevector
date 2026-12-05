@@ -4,13 +4,13 @@ import { encodeArchive } from '#core-tests/helpers/fig/archive'
 import { childrenOf, floatOf, parametersOf, recordKey } from '#core-tests/helpers/fig/motion'
 import { recordsOf } from '#core-tests/helpers/fig/patch'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { appliedMotionPresetIds } from '@open-pencil/fig/node-change'
-import { initCodec, type NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { appliedMotionPresetIds } from '@onnich/fig/node-change'
+import { initCodec, type NodeChange } from '@onnich/kiwi/fig/codec'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { easingPreset } from '@onnich/scene-graph/variables'
+import { expectDefined } from '@onnich/test-support/assert'
+import { guid } from '@onnich/test-support/fig/guid'
 
 beforeAll(initCodec)
 

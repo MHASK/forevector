@@ -1,7 +1,7 @@
 import { count, params } from '@nanostores/i18n'
 
 /**
- * Forevector: copy for the right panel's header and its review tabs (user, 2026-12-04: "Reviews";
+ * Copy for the right panel's header and its review tabs (user, 2026-12-04: "Reviews";
  * RD's `plans/review-header-states.md`): each state's short title, the `#12 ↗` pill, the review
  * actions in the sidebar's footer, the Changes, Reviews and Checks tabs, and the Checks tab's
  * facts and rows.

@@ -1,9 +1,9 @@
 /**
- * Forevector: "Fix with agent" as a comment's menus and card offer it (`fix.ts`): only on an open
+ * "Fix with agent" as a comment's menus and card offer it (`fix.ts`): only on an open
  * thread, in a tab that can edit and comment, with a model set up; hidden otherwise.
  */
-import type { CommentThread } from '@open-pencil/scene-graph'
-import { errorMessage } from '@open-pencil/std/errors'
+import type { CommentThread } from '@onnich/scene-graph'
+import { errorMessage } from '@onnich/std/errors'
 
 import { isConfigured } from '@/app/ai/chat/storage'
 import { useComments } from '@/app/comments/use'

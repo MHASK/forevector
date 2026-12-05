@@ -4,8 +4,8 @@ import {
   exportHTMLBundle,
   sceneNodesToDesignDocument,
   type DesignDocument
-} from '@open-pencil/dom-css/export'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+} from '@onnich/dom-css/export'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import { withBooleanOutlines } from '#core/io/formats/svg/boolean/combine'
 import type { SVGBooleanOutlines } from '#core/io/formats/svg/boolean/outline'

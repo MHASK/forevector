@@ -14,12 +14,12 @@ import openai from '~icons/ai/openai?raw'
 import openrouter from '~icons/ai/openrouter?raw'
 import zai from '~icons/ai/zai?raw'
 
-import { registerAgentLogo } from '@open-pencil/core/canvas'
+import { registerAgentLogo } from '@onnich/core/canvas'
 
 import type { AILogo } from './agent-logo'
 
 /**
- * Forevector: the canvas's copy of the AI logos, the same SVG files the interface draws
+ * The canvas's copy of the AI logos, the same SVG files the interface draws
  * (`~icons/ai/*`, LobeHub, MIT), as their source, so agents' cursor labels and editing tabs
  * draw them as paths at any zoom and pixel density (`core/canvas/presence/agent-logos.ts`).
  */

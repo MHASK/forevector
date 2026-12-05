@@ -4,7 +4,7 @@ import {
   decodeAutomationMessage,
   encodeAutomationMessage,
   type AutomationMessage
-} from '@open-pencil/collab/automation'
+} from '@onnich/collab/automation'
 
 const encoder = new TextEncoder()
 

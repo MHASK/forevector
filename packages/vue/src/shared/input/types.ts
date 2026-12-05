@@ -1,5 +1,5 @@
-import type { AttachModifiers, MovePlace, Tool } from '@open-pencil/core'
-import type { HandlePosition } from '@open-pencil/core/geometry'
+import type { AttachModifiers, MovePlace, Tool } from '@onnich/core'
+import type { HandlePosition } from '@onnich/core/geometry'
 import type {
   DerivedTextGlyph,
   GeometryPath,
@@ -8,11 +8,11 @@ import type {
   Stroke,
   TextPathData,
   VectorNetwork
-} from '@open-pencil/scene-graph'
-import type { SelectionPlacement } from '@open-pencil/scene-graph/coordinate'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
-import type { ResizeSnapshot } from '@open-pencil/scene-graph/resize'
-import type { ScaleSnapshot } from '@open-pencil/scene-graph/scaling'
+} from '@onnich/scene-graph'
+import type { SelectionPlacement } from '@onnich/scene-graph/coordinate'
+import type { Rect, Vector } from '@onnich/scene-graph/primitives'
+import type { ResizeSnapshot } from '@onnich/scene-graph/resize'
+import type { ScaleSnapshot } from '@onnich/scene-graph/scaling'
 
 import type { FlowDrag } from '#vue/shared/input/flow-reorder'
 import type { LayerSizing } from '#vue/shared/input/resize/sizing'
@@ -229,7 +229,7 @@ export interface DragMarquee {
   containerId?: string
   /** Whether a press without a drag selects the section it started in: only from no selection. */
   selectsSection: boolean
-  /** Forevector: the selection Shift kept at the press, which the marquee adds to, as in Figma. */
+  /** The selection Shift kept at the press, which the marquee adds to, as in Figma. */
   keptIds?: string[]
 }
 

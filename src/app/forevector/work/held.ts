@@ -1,5 +1,5 @@
 /**
- * Forevector: the spaces the work store holds, and how each syncs. The device space is always
+ * The spaces the work store holds, and how each syncs. The device space is always
  * there; a project space comes and goes with the person's projects on the server Home shows
  * (`WorkLink.session`), opens from the device copy at once, then pulls from the server and joins
  * its editors' room once the server names it.
@@ -8,7 +8,7 @@ import { useIntervalFn } from '@vueuse/core'
 import { effectScope, shallowRef, watch, type ShallowRef } from 'vue'
 import type * as Y from 'yjs'
 
-import { MINUTE_MS } from '@open-pencil/std/timing'
+import { MINUTE_MS } from '@onnich/std/timing'
 
 import {
   changedReviews,
@@ -59,9 +59,9 @@ export interface Held {
   readonly docs: HeldSpaceDocs
   files: Map<FileKey, FileRecord>
   tasks: Map<TaskId, TaskRecord>
-  /** Forevector versions: the space's branch records (`@/app/forevector/versions/space`). */
+  /** Versions: the space's branch records (`@/app/forevector/versions/space`). */
   branches: Map<BranchId, BranchRecord>
-  /** Forevector reviews: the space's review summaries (`@/app/forevector/reviews/space`). */
+  /** Reviews: the space's review summaries (`@/app/forevector/reviews/space`). */
   reviews: Map<string, ReviewSummary>
   numbers: Map<TaskId, number>
   readonly project: HeldProject | null
@@ -158,7 +158,7 @@ export function holdSpaces(options: HeldSpacesOptions) {
       roomId: null,
       closed: false
     }
-    // Forevector versions: the branches root is named before the space's copy loads, so the load's
+    // Versions: the branches root is named before the space's copy loads, so the load's
     // changes to it are seen as its own (a root first named later is another object).
     branchesRoot(space.docs.roots.doc)
     reviewsRoot(space.docs.roots.doc)

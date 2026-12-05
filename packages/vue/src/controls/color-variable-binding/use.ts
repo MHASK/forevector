@@ -1,11 +1,11 @@
-import { randomHex } from '@open-pencil/std/random'
+import { randomHex } from '@onnich/std/random'
 
 import { useVariableBinding } from '#vue/controls/variable-binding/use'
 
 const FALLBACK_COLOR_VARIABLE_NAME = 'New color'
 
-import type { VariableCollection } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { VariableCollection } from '@onnich/scene-graph'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 type ColorBindingKind = 'fills' | 'strokes'
 

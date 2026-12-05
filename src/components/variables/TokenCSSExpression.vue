@@ -3,13 +3,9 @@ import { computedAsync } from '@vueuse/core'
 import { tv } from 'tailwind-variants'
 import { computed, ref, useTemplateRef, watch } from 'vue'
 
-import {
-  cssExpressionProblem,
-  loadTokenValidator,
-  tokenNumberToCSS
-} from '@open-pencil/dom-css/export'
-import type { TokenUnit } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { cssExpressionProblem, loadTokenValidator, tokenNumberToCSS } from '@onnich/dom-css/export'
+import type { TokenUnit } from '@onnich/scene-graph'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { cssExpressionPreview } from '@/app/editor/tokens/css-expression'
 import type { CSSReferenceCandidate } from '@/app/editor/tokens/model'

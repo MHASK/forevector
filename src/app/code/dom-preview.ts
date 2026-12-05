@@ -1,6 +1,6 @@
-import type { ComponentStyling } from '@open-pencil/dom-css/export'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { errorMessage } from '@open-pencil/std/errors'
+import type { ComponentStyling } from '@onnich/dom-css/export'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { errorMessage } from '@onnich/std/errors'
 
 import { loadHTMLImporter } from '@/app/document/io/importer'
 import type { EditorStore } from '@/app/editor/active-store'

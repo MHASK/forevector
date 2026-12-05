@@ -1,6 +1,6 @@
-import type { GeometryPath, VectorNetwork } from '@open-pencil/scene-graph'
-import type { PathSink } from '@open-pencil/scene-graph/paths'
-import { addOpenSegmentsToPath, addRegionToPath } from '@open-pencil/scene-graph/paths'
+import type { GeometryPath, VectorNetwork } from '@onnich/scene-graph'
+import type { PathSink } from '@onnich/scene-graph/paths'
+import { addOpenSegmentsToPath, addRegionToPath } from '@onnich/scene-graph/paths'
 
 const CMD_CLOSE = 0
 const CMD_MOVE_TO = 1

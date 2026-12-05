@@ -1,4 +1,4 @@
-//! Forevector: the proxy every connection of the render webview goes through (`page.rs`), so a
+//! The proxy every connection of the render webview goes through (`page.rs`), so a
 //! page rendered with its scripts reaches public addresses only, whatever it asks for: the page
 //! itself, its redirects, the files and data its scripts fetch, its sockets. A name is resolved
 //! here and the connection made to the address it resolved to, so a name that answers with a

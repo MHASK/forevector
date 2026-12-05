@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 
-import type { Variable, VariableCollection } from '@open-pencil/scene-graph'
-import { prepareVariableTransfer } from '@open-pencil/scene-graph/transfer'
+import type { Variable, VariableCollection } from '@onnich/scene-graph'
+import { prepareVariableTransfer } from '@onnich/scene-graph/transfer'
 
 const collections: VariableCollection[] = [
   {

@@ -9,7 +9,7 @@ import type { ChatTransport, UIMessage, UIMessageChunk } from 'ai'
 import { compact, isEmptyObject } from 'es-toolkit'
 import * as v from 'valibot'
 
-import type { ACPAgentDef } from '@open-pencil/core/constants'
+import type { ACPAgentDef } from '@onnich/core/constants'
 
 import { setAgentCommands } from '@/app/ai/agents/acp/commands'
 import {
@@ -54,12 +54,12 @@ import { subagentAgent } from '@/app/automation/agents'
 import { getMCPClientToken } from '@/app/automation/mcp/client-token'
 import { describeDiagnosticError, recordACPTransportFailure } from '@/app/diagnostics'
 import type { EditorStore } from '@/app/editor/active-store'
-// Forevector: the file's design memory goes with an agent's first instructions.
+// The file's design memory goes with an agent's first instructions.
 import { designMemoryPrompt } from '@/app/forevector/memory/agents'
 
 /** What starting an agent reaches outside the transport, which tests replace. */
 export interface ACPStartup extends AgentLaunch {
-  /** The token the agent reaches OpenPencil's MCP server with. */
+  /** The token the agent reaches Onnich's MCP server with. */
   toolsToken: typeof getMCPClientToken
   linkTools: typeof linkOwnTools
 }
@@ -220,7 +220,7 @@ export class ACPChatTransport implements ChatTransport<UIMessage> {
     onAgentChoices?: (choices: AgentChoices) => void
     startup?: ACPStartup
     startTimeoutMs?: number
-    lane?: string // Forevector: the chat's lane in its document, whose run a reply is (reply/run.ts)
+    lane?: string // The chat's lane in its document, whose run a reply is (reply/run.ts)
   }) {
     this.agentDef = options.agentDef
     this.cwd = options.cwd ?? '.'
@@ -270,7 +270,7 @@ export class ACPChatTransport implements ChatTransport<UIMessage> {
     }
 
     const carriesContext = !this.sentContext
-    // Forevector: with the instructions, the file's design memory (`memory/agents.ts`); the agent
+    // With the instructions, the file's design memory (`memory/agents.ts`); the agent
     // reads it again with get_design_memory over MCP.
     const memory = carriesContext && this.store ? designMemoryPrompt(this.store) : ''
     const promptText = carriesContext
@@ -538,7 +538,7 @@ export class ACPChatTransport implements ChatTransport<UIMessage> {
       })
     )
 
-    // The agent must reach OpenPencil's tools before it gets a prompt. An outside MCP connection
+    // The agent must reach Onnich's tools before it gets a prompt. An outside MCP connection
     // whose credential cannot be read fails here.
     const linking = this.startup.linkTools(toolsToken, {
       defersTools: this.agentDef.defersMCPTools === true

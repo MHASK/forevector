@@ -1,11 +1,11 @@
 /**
- * Forevector: a public web page rendered by the desktop app with its scripts, for a page pasted
+ * A public web page rendered by the desktop app with its scripts, for a page pasted
  * as its address or one an agent asked to import. The desktop app opens it in a hidden webview of
  * its own, with nothing kept between pages, and holds it and everything it loads to public
  * addresses (`desktop/src/network/page.rs`, `render_proxy.rs`). The renderer and the scripts it
  * runs in the page load only when a page is rendered, as opening one does (`document/io/dom.ts`).
  */
-import type { DesignViewport } from '@open-pencil/dom-css'
+import type { DesignViewport } from '@onnich/dom-css'
 
 import type { RenderedWebPage } from '@/app/document/io/url/render/page'
 import { IS_TAURI } from '@/constants'

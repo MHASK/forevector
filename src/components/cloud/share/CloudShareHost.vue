@@ -2,8 +2,8 @@
 import { useClipboard } from '@vueuse/core'
 import { computed, watch } from 'vue'
 
-import type { DocumentPermission } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { DocumentPermission } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { cloudConnection } from '@/app/cloud/sessions/connection'
 import { cloudShareOpen } from '@/app/cloud/sharing/dialog'
@@ -49,7 +49,7 @@ const shownTarget = useHeldContent(target)
 const shown = useHeldContent(sharing, dialogOpen)
 const { sendsLink, copied, send } = useSendLink()
 const embedClipboard = useClipboard({ legacy: true })
-// Forevector: a copy is confirmed in Share's own notice, as the measured Share's is.
+// A copy is confirmed in Share's own notice, as the measured Share's is.
 const notice = useLinkCopiedNotice()
 watch(copied, (now) => {
   if (now) notice.show(t.value.shareLinkCopied)

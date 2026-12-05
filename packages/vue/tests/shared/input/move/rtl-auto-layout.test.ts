@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { computeLayout } from '@open-pencil/core/layout'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { createEditor } from '@onnich/core'
+import { computeLayout } from '@onnich/core/layout'
+import { SceneGraph } from '@onnich/scene-graph'
 
 import { computeAutoLayoutIndicatorForFrame } from '#vue/shared/input/auto-layout/insertion'
 import { handleMoveUp } from '#vue/shared/input/move/drag'

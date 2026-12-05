@@ -4,8 +4,8 @@ import type { CalendarDate } from '@internationalized/date'
 import { groupBy, sumBy } from 'es-toolkit'
 import * as v from 'valibot'
 
-import { appendAll } from '@open-pencil/std/arrays'
-import { DEADLINE_MS } from '@open-pencil/std/timing'
+import { appendAll } from '@onnich/std/arrays'
+import { DEADLINE_MS } from '@onnich/std/timing'
 
 import { releaseFileKind } from './assets'
 
@@ -89,7 +89,7 @@ export function githubClient(
       headers: {
         Accept: 'application/vnd.github+json',
         Authorization: `Bearer ${token}`,
-        'User-Agent': 'openpencil-feedback',
+        'User-Agent': 'onnich-feedback',
         'X-GitHub-Api-Version': '2026-03-10'
       },
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)

@@ -4,7 +4,7 @@
  */
 import { shallowRef, type ShallowRef } from 'vue'
 
-import type { ExportSetting, SceneGraph } from '@open-pencil/scene-graph'
+import type { ExportSetting, SceneGraph } from '@onnich/scene-graph'
 
 import type { ExportTargetRequest } from '@/app/document/export/create'
 import type { EditorStore } from '@/app/editor/active-store'

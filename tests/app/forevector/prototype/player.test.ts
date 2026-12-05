@@ -1,11 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import {
-  SceneGraph,
-  type PrototypeReaction,
-  type PrototypeTransition
-} from '@open-pencil/scene-graph'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
+import { SceneGraph, type PrototypeReaction, type PrototypeTransition } from '@onnich/scene-graph'
+import { easingPreset } from '@onnich/scene-graph/variables'
 
 import { newReaction, nodeAction } from '@/app/forevector/prototype/model'
 import { answering, hitPath } from '@/app/forevector/prototype/player/hit'

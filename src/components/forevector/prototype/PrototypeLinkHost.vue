@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Forevector: the player a prototype link opens on its own address (`/proto/<room>`), over the
+ * The player a prototype link opens on its own address (`/proto/<room>`), over the
  * whole window and with nothing of the editor around it. It keeps the frame on show in the
  * address, so a reload or a copied address plays from there.
  */

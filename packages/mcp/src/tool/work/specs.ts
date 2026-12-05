@@ -1,18 +1,18 @@
 /**
- * Forevector: Home's work tools (files and the brand guide) as MCP lists them. The app defines
+ * Home's work tools (files and the brand guide) as MCP lists them. The app defines
  * and runs them (`src/app/forevector/work/tools/catalog.ts`); this package cannot import app
  * code, so the names, descriptions and inputs are copied here, and a test in the app keeps them
  * equal. Nothing here reaches Node: the app reads the list through
- * `@open-pencil/mcp/tools` in the browser. The server runs them in `./call`.
+ * `@onnich/mcp/tools` in the browser. The server runs them in `./call`.
  */
 import * as v from 'valibot'
 
-import { DOCUMENT_KINDS } from '@open-pencil/scene-graph'
+import { DOCUMENT_KINDS } from '@onnich/scene-graph'
 
 import type { ToolDescriptor } from '#mcp/tool/metadata'
 
 const stageSchema = v.picklist(['backlog', 'in-progress', 'in-review', 'done', 'canceled'])
-// Forevector versions: a task whose branch closed is Canceled, as the app's statuses have it.
+// Versions: a task whose branch closed is Canceled, as the app's statuses have it.
 const taskStatusSchema = v.picklist(['backlog', 'in_progress', 'in_review', 'done', 'canceled'])
 const taskPrioritySchema = v.picklist([0, 1, 2, 3, 4])
 
@@ -124,7 +124,7 @@ export const WORK_TOOL_SPECS: readonly WorkToolSpec[] = [
 ]
 
 /**
- * Forevector reviews: the task tools, which MCP no longer lists now that Reviews replace tasks,
+ * Reviews: the task tools, which MCP no longer lists now that Reviews replace tasks,
  * the Board and file stages (the app keeps them for an agent run's own chat, `TASK_TOOLS` in
  * `catalog.ts`). Kept for a later cleanup; nothing registers them.
  */
@@ -194,7 +194,7 @@ export const TASK_TOOL_SPECS: readonly WorkToolSpec[] = [
       note: v.optional(v.pipe(v.string(), v.description('What the agent should start from')))
     })
   },
-  // Forevector versions: an agent outside the app works on a task in a mode, then hands it back.
+  // Versions: an agent outside the app works on a task in a mode, then hands it back.
   {
     name: 'claim_task',
     description:

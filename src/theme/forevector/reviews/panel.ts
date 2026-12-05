@@ -1,4 +1,4 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /** The pill's halves: Aura's outline xs buttons, 24 tall on the input border, overlapping by 1. */
 const pillPart = [
@@ -7,7 +7,7 @@ const pillPart = [
 ]
 
 /**
- * Forevector: the right panel's header and review tabs, as RD drew them on Aura's details panel
+ * The right panel's header and review tabs, as RD drew them on Aura's details panel
  * (design-review/panel2.py; Aura `workflow-patterns.css:76-123`, `details-panel.css:8-59`,
  * `pr-document.css`, `details-checks.css`, `interface.css:1000-1012`):
  *

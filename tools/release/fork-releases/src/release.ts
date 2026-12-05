@@ -3,7 +3,7 @@ import { join } from 'node:path'
 
 import * as v from 'valibot'
 
-/** The file in a package that pins a release of one of OpenPencil's forks. */
+/** The file in a package that pins a release of a prebuilt third-party build. */
 export const RELEASE_FILE = 'release.json'
 
 /** Where a package keeps the files of the release it pins. */
@@ -12,9 +12,9 @@ export const DIST = 'dist'
 const sha256Schema = v.pipe(v.string(), v.regex(/^[0-9a-f]{64}$/))
 
 const releaseSchema = v.object({
-  /** The fork, as `owner/name` on GitHub. */
+  /** The repository that publishes the release, as `owner/name` on GitHub. */
   repository: v.pipe(v.string(), v.regex(/^[\w.-]+\/[\w.-]+$/)),
-  /** The release's tag, `<name>-<commit>`, made by the fork's workflow for each commit it builds. */
+  /** The release's tag, `<name>-<commit>`, made by its workflow for each commit it builds. */
   tag: v.pipe(v.string(), v.regex(/^[\w.-]+-[0-9a-f]{40}$/)),
   /** Each file of the release with its SHA-256; a release has at least one. */
   files: v.pipe(

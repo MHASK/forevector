@@ -18,7 +18,7 @@ import {
   type BehaviourKind,
   type BehaviourNumberSettings,
   type InteractionState
-} from '@open-pencil/scene-graph/behaviours'
+} from '@onnich/scene-graph/behaviours'
 
 import type { VariantDefinitionControl } from '#vue/controls/variants'
 import { useEditor } from '#vue/editor/context'

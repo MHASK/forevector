@@ -5,7 +5,7 @@ import { effectiveFigmaRawNodeFields, effectiveFigmaSourcePayload } from '#fig/s
 import { bytesToHex } from '@noble/hashes/utils.js'
 import { compact } from 'es-toolkit/array'
 
-import type { Effect as KiwiEffect, NodeChange } from '@open-pencil/kiwi/fig/codec'
+import type { Effect as KiwiEffect, NodeChange } from '@onnich/kiwi/fig/codec'
 import type {
   ComponentPropertyDefinition,
   ComponentPropertyReferenceField,
@@ -13,24 +13,21 @@ import type {
   SceneGraph,
   SceneNode,
   VariantPropSpec
-} from '@open-pencil/scene-graph'
-import { variantOptions } from '@open-pencil/scene-graph/components'
-import {
-  DEFAULT_STROKE_MITER_LIMIT,
-  DEFAULT_STROKE_WEIGHT
-} from '@open-pencil/scene-graph/constants'
-import { isGeneratedFrame } from '@open-pencil/scene-graph/generated'
-import { unusedKeptComponents } from '@open-pencil/scene-graph/instances'
+} from '@onnich/scene-graph'
+import { variantOptions } from '@onnich/scene-graph/components'
+import { DEFAULT_STROKE_MITER_LIMIT, DEFAULT_STROKE_WEIGHT } from '@onnich/scene-graph/constants'
+import { isGeneratedFrame } from '@onnich/scene-graph/generated'
+import { unusedKeptComponents } from '@onnich/scene-graph/instances'
 import {
   layoutGridAlignment,
   layoutGridColor,
   layoutGridCount,
   layoutGridPattern
-} from '@open-pencil/scene-graph/layout'
-import { siblingOrderKeys } from '@open-pencil/scene-graph/order-keys'
-import { OPEN_PENCIL_PLUGIN_DATA, withPluginData } from '@open-pencil/scene-graph/plugin-data'
-import type { GUID, Matrix, Vector } from '@open-pencil/scene-graph/primitives'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@onnich/scene-graph/layout'
+import { siblingOrderKeys } from '@onnich/scene-graph/order-keys'
+import { ONNICH_PLUGIN_DATA, withPluginData } from '@onnich/scene-graph/plugin-data'
+import type { GUID, Matrix, Vector } from '@onnich/scene-graph/primitives'
+import { appendAll } from '@onnich/std/arrays'
 
 import { exportCanvasGuides } from '../canvas-guides'
 import { instanceExportAddress, snapshotInstanceGeometry } from '../instance/geometry'
@@ -46,7 +43,7 @@ import {
   mergePluginData,
   serializePluginRelaunchData
 } from '../plugin-data'
-// Forevector: a layer's prototype.
+// A layer's prototype.
 import { serializePrototype } from '../prototype/write'
 import { applyShaderEffectsPluginData } from '../shader-effects'
 import { serializeSlide } from '../slides'
@@ -394,7 +391,7 @@ function applyRawFigmaNodeFields(
       })
       continue
     }
-    // Imported effects keep what OpenPencil does not model, and take the node's bindings.
+    // Imported effects keep what Onnich does not model, and take the node's bindings.
     if (key === 'effects' && node.source.id && materialized.effects) {
       nc.effects = bindKiwiEffects(context, node, materialized.effects, true)
       continue
@@ -1133,11 +1130,11 @@ export function sceneNodeToKiwiWithContext(
   applyDeletedFrom(context, node, nc, localIdCounter)
   applyInstancePayload(context, node, nc, localIdCounter)
   if (node.type === 'COMPONENT_SET') {
-    node.pluginData = withPluginData(node.pluginData, OPEN_PENCIL_PLUGIN_DATA.nodeType, node.type)
+    node.pluginData = withPluginData(node.pluginData, ONNICH_PLUGIN_DATA.nodeType, node.type)
     applyStateGroup(context, node, nc)
   }
   if (node.type === 'SPEC')
-    node.pluginData = withPluginData(node.pluginData, OPEN_PENCIL_PLUGIN_DATA.nodeType, node.type)
+    node.pluginData = withPluginData(node.pluginData, ONNICH_PLUGIN_DATA.nodeType, node.type)
   if (nc.type === 'CANVAS') nc.pageType = 'DESIGN'
   if (node.type === 'BOOLEAN_OPERATION')
     nc.booleanOperation = toKiwiBooleanOperation(node.booleanOperation)
@@ -1161,11 +1158,11 @@ export function sceneNodeToKiwiWithContext(
   serializeSlide(context, node, nc, localIdCounter)
   serializePrototype(context, node, nc, localIdCounter)
   applyTextPathBoxPluginData(node, savedInFigmaBox(node))
-  // Forevector: the author's stops of OKLab and OKLCH gradients, written with sampled ones.
+  // The author's stops of OKLab and OKLCH gradients, written with sampled ones.
   applyGradientInterpolationPluginData(node, context.graph.documentColorSpace)
-  // Forevector: CSS-style filters, and their blur as a layer blur Figma shows.
+  // CSS-style filters, and their blur as a layer blur Figma shows.
   applyLayerFiltersPluginData(node, nc)
-  // Forevector: shader effects, which the record's effects leave out (`../shader-effects`).
+  // Shader effects, which the record's effects leave out (`../shader-effects`).
   applyShaderEffectsPluginData(node)
   const pluginData = mergePluginData(node.pluginData)
   if (pluginData.length > 0) nc.pluginData = pluginData

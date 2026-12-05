@@ -4,7 +4,7 @@ import { tv } from 'tailwind-variants'
 import { BarList } from 'vccs'
 import { computed } from 'vue'
 
-import type { DonationSource, MetricsSnapshot } from '@open-pencil/feedback/contract'
+import type { DonationSource, MetricsSnapshot } from '@onnich/feedback/contract'
 
 import {
   formatBytes,
@@ -156,9 +156,9 @@ const INSTALL_SERIES: DailySeries<keyof DailyActiveDay & string>[] = [
 ]
 // The web app keeps the web installs' color at either address; the site takes the next one.
 const VISIT_SERIES: DailySeries<keyof DailyVisits & string>[] = [
-  { key: 'site', name: 'openpencil.dev', color: 'var(--color-chart-3)' },
-  { key: 'cloud', name: 'cloud.openpencil.dev', color: 'var(--color-chart-1)' },
-  { key: 'app', name: 'app.openpencil.dev', color: 'var(--color-chart-2)' }
+  { key: 'site', name: 'Website', color: 'var(--color-chart-3)' },
+  { key: 'cloud', name: 'Cloud', color: 'var(--color-chart-1)' },
+  { key: 'app', name: 'Web app', color: 'var(--color-chart-2)' }
 ]
 const CLOUD_ACCOUNT_SERIES: DailySeries<'activeAccounts' | 'signUps'>[] = [
   { key: 'activeAccounts', name: 'Active accounts', color: 'var(--color-chart-1)' },
@@ -425,7 +425,7 @@ const sharingNote = computed(() => {
               stacked
             />
           </MetricsCard>
-          <MetricsCard heading="Website" note="Visits to openpencil.dev by page and country">
+          <MetricsCard heading="Website" note="Visits to the website by page and country">
             <div :class="ui.breakdown()">
               <div>
                 <h4 :class="ui.sectionLabel()">Top pages</h4>
@@ -571,7 +571,7 @@ const sharingNote = computed(() => {
             </MetricsCard>
             <MetricsCard
               heading="Cloud"
-              note="Counts from Tomadora Cloud per finished day. Active accounts signed in or saved a revision; editing in a shared room alone is not counted."
+              note="Counts from Onnich Cloud per finished day. Active accounts signed in or saved a revision; editing in a shared room alone is not counted."
             >
               <template v-if="cloud?.totals" #aside>
                 {{ formatCount(cloud.totals.documents) }} documents ·
@@ -611,7 +611,7 @@ const sharingNote = computed(() => {
           <h2 id="metrics-packages" :class="ui.sectionHeading()">Packages</h2>
           <MetricsCard
             heading="npm downloads"
-            note="Downloads of every @open-pencil package per finished day, as npm counts them: CI runs and mirrors included, so they show interest in the SDK rather than people."
+            note="Downloads of every @onnich package per finished day, as npm counts them: CI runs and mirrors included, so they show interest in the SDK rather than people."
           >
             <template v-if="npmTotal !== undefined" #aside>
               {{ formatCount(npmTotal) }} {{ phrase }}

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { LayoutAlignSelf, SceneNode } from '@open-pencil/scene-graph'
-import { usePosition } from '@open-pencil/vue/controls/position'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { LayoutAlignSelf, SceneNode } from '@onnich/scene-graph'
+import { usePosition } from '@onnich/vue/controls/position'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { AlignSelfAxis } from '@/app/forevector/design/layout-rows'
 import IconButton from '@/components/ui/button/IconButton.vue'
@@ -58,9 +58,9 @@ function setSelfAlign(value: SelfAlign) {
 </script>
 
 <template>
-  <!-- Forevector: the reference's Absolute position row for a layer in an auto layout, a 24px
+  <!-- The reference's Absolute position row for a layer in an auto layout, a 24px
   checkbox line like Clip content: checked, the layer is absolute; unchecked, it is in flow. While
-  in flow, the row's end holds Tomadora's own align-in-parent buttons, 24px icon buttons like the
+  in flow, the row's end holds Onnich's own align-in-parent buttons, 24px icon buttons like the
   head's, along the auto layout's cross axis (a second press hands the alignment back to it). -->
   <div class="flex h-6 min-w-0 items-center justify-between gap-2" data-property="positioning">
     <label class="flex h-6 min-w-0 cursor-pointer items-center gap-2 text-xs text-gray-1">

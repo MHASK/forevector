@@ -219,7 +219,7 @@ jobs:
 
       # Cloud's dev tooling runs its source, which lists the tools its build generates from Core's.
       - name: Generate Cloud's MCP tool list
-        run: bun --filter @open-pencil/core build && bun run generate:mcp-catalog
+        run: bun --filter @onnich/core build && bun run generate:mcp-catalog
 
       - name: Test repository tooling
         run: bun run test:tools
@@ -258,7 +258,8 @@ jobs:
     timeout-minutes: 30
     runs-on: ubuntu-24.04
     container:
-      image: ghcr.io/open-pencil/native-contracts-ci@sha256:64e6b1b50a988c1cefe2b69ac9d58076fd743b18391fa2dbd1d153eba2be9521
+      # Onnich's copy of the image; pin the digest image-native-contracts.yml publishes.
+      image: ghcr.io/mhask/native-contracts-ci@sha256:64e6b1b50a988c1cefe2b69ac9d58076fd743b18391fa2dbd1d153eba2be9521
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
@@ -352,11 +353,11 @@ jobs:
         working-directory: packages/scene-graph
         run: bun run check:rust
 
-      - name: Check the open-pencil crate's formatting and lints
-        run: cargo fmt -p open-pencil --check && cargo clippy -p open-pencil --all-targets -- -D warnings
+      - name: Check the onnich crate's formatting and lints
+        run: cargo fmt -p onnich --check && cargo clippy -p onnich --all-targets -- -D warnings
 
       - name: Check the crates published to crates.io package and build from their contents
-        run: cargo package -p open-pencil-fig -p open-pencil-scene-graph -p open-pencil
+        run: cargo package -p onnich-fig -p onnich-scene-graph -p onnich
 
       - name: Check the HTML engine's dependencies
         working-directory: packages/html-engine
@@ -412,7 +413,7 @@ jobs:
 
       # Cloud's integration tests run its source, which lists the tools its build generates from Core's.
       - name: Build shared Core test dependency and Cloud's MCP tool list
-        run: bun --filter @open-pencil/core build && bun run generate:mcp-catalog
+        run: bun --filter @onnich/core build && bun run generate:mcp-catalog
 
       - name: Run ${{ matrix.group }} unit tests
         run: bun tools/dev/unit-tests/src/run.ts "${{ matrix.group }}"
@@ -432,7 +433,7 @@ jobs:
 
       # The Worker reads a reported document's thumbnail with it; Bun runs its source, tsc reads its types.
       - name: Build the .fig reader the Worker uses
-        run: bun --filter @open-pencil/fig build
+        run: bun --filter @onnich/fig build
 
       - name: Typecheck and test the feedback Worker against a local D1
         run: bun run test:feedback
@@ -483,17 +484,13 @@ jobs:
         with:
           packages: 'true'
 
-      # The Worker serves the editor and the portal as static assets, and every official
-      # deployment bundles them.
+      # The Worker serves the editor and the portal as static assets.
       - name: Build the Cloud site
         if: env.WORKER == 'true'
         run: bun run build:cloud
-      - name: Bundle the official Workers
-        if: env.WORKER == 'true'
-        run: bun tools/ci/cloud-deploy/src/bundle.ts
 
       - name: Run Cloud end-to-end tests against ${{ matrix.store }}
-        run: bun --filter @open-pencil/cloud "$CLOUD_E2E_SCRIPT"
+        run: bun --filter @onnich/cloud "$CLOUD_E2E_SCRIPT"
 
   result:
     name: CI result

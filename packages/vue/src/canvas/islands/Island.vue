@@ -1,14 +1,10 @@
 <script setup lang="ts">
 import { computed, shallowRef, useTemplateRef, watch } from 'vue'
 
-import { resolvePlayState } from '@open-pencil/core'
-import { vectorElement } from '@open-pencil/core/io'
-import { autoLineHeight } from '@open-pencil/core/layout'
-import {
-  behaviourControls,
-  controlRoles,
-  sceneNodeToDesignDocument
-} from '@open-pencil/dom-css/export'
+import { resolvePlayState } from '@onnich/core'
+import { vectorElement } from '@onnich/core/io'
+import { autoLineHeight } from '@onnich/core/layout'
+import { behaviourControls, controlRoles, sceneNodeToDesignDocument } from '@onnich/dom-css/export'
 
 import { useEditor } from '#vue/editor/context'
 

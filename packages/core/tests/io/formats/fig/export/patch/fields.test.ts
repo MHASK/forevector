@@ -3,15 +3,15 @@ import { beforeAll, expect, setDefaultTimeout, test } from 'bun:test'
 import { sortBy, uniq } from 'es-toolkit/array'
 import { isEqual } from 'es-toolkit/predicate'
 
-import { createEditor } from '@open-pencil/core'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { symbolOverridesOf } from '@open-pencil/fig/instance-overrides'
-import { initCodec, type NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { readFixtureArrayBuffer } from '@open-pencil/test-support/paths'
+import { createEditor } from '@onnich/core'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { parseFigBuffer } from '@onnich/fig'
+import { symbolOverridesOf } from '@onnich/fig/instance-overrides'
+import { initCodec, type NodeChange } from '@onnich/kiwi/fig/codec'
+import { guidToString } from '@onnich/kiwi/fig/guid'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
+import { readFixtureArrayBuffer } from '@onnich/test-support/paths'
 
 setDefaultTimeout(120_000)
 
@@ -45,7 +45,7 @@ async function openGoldPreview(): Promise<{ bytes: ArrayBuffer; graph: SceneGrap
   return { bytes, graph: await parseFigFile(bytes.slice(0), { populate: 'first-page' }) }
 }
 
-test('an edit rewrites only the fields it changed, keeping those OpenPencil does not model', async () => {
+test('an edit rewrites only the fields it changed, keeping those Onnich does not model', async () => {
   const { bytes, graph } = await openGoldPreview()
   const list = expectDefined([...graph.nodes.values()].find((node) => node.name === 'Checked List'))
   const [instance] = graph.getChildren(list.id)

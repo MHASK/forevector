@@ -5,14 +5,14 @@ import { join, relative, sep } from 'node:path'
 import { compact } from 'es-toolkit/array'
 import * as v from 'valibot'
 
-import { emailMessageDefaults } from '@open-pencil/cloud/email'
-import type { JSONObject } from '@open-pencil/std/json'
+import { emailMessageDefaults } from '@onnich/cloud/email'
+import type { JSONObject } from '@onnich/std/json'
 import {
   LOCALE_DIR_NAMES,
   TRANSLATED_LOCALES,
   type TranslatedLocale,
   messageDefaults
-} from '@open-pencil/vue/i18n'
+} from '@onnich/vue/i18n'
 
 import { hasMixedLatinAndCjk, hasShortcutText, placeholders } from './quality'
 

@@ -19,13 +19,13 @@ import * as v from 'valibot'
 let service: TestService
 let signingKey: CryptoKey
 
-const POSTHOG_QUERY = 'https://eu.posthog.com/api/projects/267806/query/'
+const POSTHOG_QUERY = 'https://eu.posthog.com/api/projects/1234/query/'
 const POSTHOG_CAPTURE = 'https://eu.i.posthog.com/batch/'
 const NOW = new Date('2026-10-20T12:00:00.000Z')
 const PROBLEM = '11111111-1111-4111-8111-111111111111'
 const ERROR = '22222222-2222-4222-8222-222222222222'
 const EVENT = '33333333-3333-4333-8333-333333333333'
-const FILE_URL = `https://feedback.openpencil.dev/admin/reports/${PROBLEM}/files/document.fig`
+const FILE_URL = `https://feedback.onnich.com/admin/reports/${PROBLEM}/files/document.fig`
 const RECEIVED = Date.parse('2026-10-19T08:30:00.000Z')
 // A 2×2 PNG, the smallest image the thumbnail reader takes for a preview.
 const PNG = toUint8Array(
@@ -276,7 +276,7 @@ describe('report triage', () => {
     )
     expect(body.batch[0]).toMatchObject({
       event: 'report_triaged',
-      distinct_id: 'openpencil-team',
+      distinct_id: 'onnich-team',
       properties: {
         report_id: PROBLEM,
         status: 'closed',
@@ -362,7 +362,7 @@ describe('report detail', () => {
             type: 'resolved',
             frames: [
               {
-                filename: 'https://app.openpencil.dev/assets/index.js',
+                filename: 'https://onnich.com/assets/index.js',
                 function: 'n',
                 lineno: 1,
                 colno: 9,
@@ -402,7 +402,7 @@ describe('report detail', () => {
           },
           {
             function: 'n',
-            file: 'https://app.openpencil.dev/assets/index.js',
+            file: 'https://onnich.com/assets/index.js',
             line: 1,
             column: 9,
             inApp: false,
@@ -412,7 +412,7 @@ describe('report detail', () => {
       }
     ])
     expect(report?.issueURL).toBe(
-      'https://eu.posthog.com/project/267806/error_tracking/0199aaaa-bbbb-7ccc-8ddd-eeeeffff0000'
+      'https://eu.posthog.com/project/1234/error_tracking/0199aaaa-bbbb-7ccc-8ddd-eeeeffff0000'
     )
     // The report ID reaches the query as a bound value.
     expect(sentQueries()[0]?.values).toEqual({ report_id: ERROR })

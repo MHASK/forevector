@@ -1,7 +1,7 @@
-import type { LayoutSizing, NodeType, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { CONSTRAINT_PARENT_TYPES } from '@open-pencil/scene-graph/constraints'
-import { isGeneratedFrame } from '@open-pencil/scene-graph/generated'
-import { FITTED_CONTAINER_TYPES } from '@open-pencil/scene-graph/node-defaults'
+import type { LayoutSizing, NodeType, SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { CONSTRAINT_PARENT_TYPES } from '@onnich/scene-graph/constraints'
+import { isGeneratedFrame } from '@onnich/scene-graph/generated'
+import { FITTED_CONTAINER_TYPES } from '@onnich/scene-graph/node-defaults'
 
 /**
  * Which rows the Layout section shows for a layer, from the layer and the frame it sits in. The

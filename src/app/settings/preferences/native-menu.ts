@@ -1,7 +1,7 @@
 import { invoke } from '@tauri-apps/api/core'
 import { watch, type Ref } from 'vue'
 
-import type { SnappingPreferences } from '@open-pencil/core'
+import type { SnappingPreferences } from '@onnich/core'
 
 import { isTauri } from '@/app/tauri/env'
 
@@ -10,7 +10,7 @@ export const COMMENTS_MENU_ID = 'view-comments'
 export const MINIMAP_MENU_ID = 'view-minimap'
 export const RULERS_MENU_ID = 'view-rulers'
 export const PIXEL_GRID_MENU_ID = 'view-pixel-grid'
-// Forevector: View → Layout guides.
+// View → Layout guides.
 export const LAYOUT_GUIDES_MENU_ID = 'view-layout-guides'
 
 const SNAPPING_MENU_IDS = {
@@ -49,7 +49,7 @@ export async function syncNativeCanvasViewMenu(view: {
   await Promise.all([
     invoke('set_native_menu_checked', { id: RULERS_MENU_ID, checked: view.rulers }),
     invoke('set_native_menu_checked', { id: PIXEL_GRID_MENU_ID, checked: view.pixelGrid }),
-    // Forevector: Layout guides, which ⌃G and the zoom menu also toggle.
+    // Layout guides, which ⌃G and the zoom menu also toggle.
     invoke('set_native_menu_checked', { id: LAYOUT_GUIDES_MENU_ID, checked: view.layoutGuides })
   ])
 }

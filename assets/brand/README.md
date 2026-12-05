@@ -1,28 +1,36 @@
-# Tomadora brand sources
+# Onnich brand sources
 
-The mark is the Tomadora dino, the red-orange T. rex drummer in a marching hat, rising from the
-bottom edge of a cream squircle. The badge is the whole icon: it is never put on another tile.
+The mark is three shapes: a fully rounded bar (the pill), a dot beside its top, and a play triangle
+under the dot, all turned 13.5° counter-clockwise together. It draws in `currentColor`, so it takes
+the color of the text around it; the app icon is the mark in ink on a sand squircle.
 
-- `mark.svg` (256px intrinsic) and `mark-micro.svg` (16px intrinsic) share a `0 0 1024 1024`
-  viewBox. The squircle is a superellipse (n = 5, close to the macOS icon shape) drawn with line
-  segments only, as `data-part="body"` in `#FFF1DE`. The art is a PNG embedded as
-  `data-detail="art"`, clipped to the squircle.
-- `mark.svg` shows the head, hat and neck (a 768px crop of the 1024px source art) and is used from
-  32px up. `mark-micro.svg` crops tighter to the head and hat (256px embedded) for 16–24px.
-- Both crops leave out the drumsticks and paint the drum strap in the outline color, so the neck
-  reads cleanly where it leaves the badge.
-- Dark artwork only changes the badge to `#F5DFC3`; monochrome artwork keeps the squircle alone.
+- `mark.svg` is the master on a 48 grid: the pill 16 × 42, the dot r 6 at (+17.5, −12) from the
+  pill's centre, the triangle's corners at (+11.5, −5), (+32.5, +5) and (+11.5, +19), each rounded
+  r 3, padded about 3 on every side. It is used from 20px up.
+- `mark-micro.svg` is the 16px hinted master for 16–18px: the pill 5 wide, the gaps 1.5px, the dot
+  r 2.25 and the triangle's corners r 0.5, so the three shapes stay apart.
+- Both are plain shapes (a rotated rounded rectangle, a circle and a path of lines and cubic
+  fillets) with no colors of their own. The interface draws them inline through the `fv` icon
+  collection (`<icon-fv-brand-mark />`, `vite/icons.ts`); `src/components/brand/BrandMark.vue`
+  picks one.
 
-Edit these SVGs, not generated files. Platform backgrounds, margins and dark colors live in
+Edit these SVGs, not generated files. Colors, margins and sizes live in
 `tools/generate/brand/src/config.ts`:
 
-- App icon, PWA and favicon: the badge fills the image, transparent outside the squircle.
-- Desktop (macOS, Windows, Linux): the badge on the macOS grid, 824px on 1024 with a soft shadow.
-- Apple Touch and maskable PWA: opaque cream squares the platform crops. The badge stands on the
-  bottom edge, so the neck runs off the image; in the maskable icon the hat, eyes and snout stay in
-  the central 80% safe circle.
+- Sand `#CCA694` and ink `#141110` are the interface's accent and the color on it
+  (`--color-accent` and `--color-on-accent` in `src/theme/aura.css`). Generated marks are ink for
+  light interfaces, `#EAE8E6` (the dark text color) for dark ones, and flat `#1E1E1E` / white for
+  monochrome.
+- App icon, PWA and favicon: the sand squircle (a superellipse, n = 5) fills the image, transparent
+  outside it. The mark's 48 box is 59% of the tile and sits 1.5 of 48 right of centre, since the
+  pill carries its weight on the left; the favicon uses the micro master at 74%.
+- Desktop (macOS, Windows, Linux): the tile on the macOS grid, 824px on 1024 with a soft shadow.
+  Frames of 32px and under (the 32px PNG, ICO 16/24/32, ICNS 16 and 32 and 16@2x) are drawn from
+  the micro master.
+- Apple Touch and maskable PWA: opaque sand squares the platform crops; in the maskable icon the
+  mark shrinks to 80% to stay in the safe circle. The monochrome PWA icon is the white mark alone.
 - BIMI (`brand/bimi.svg`, the logo mail apps show beside the domain's messages): SVG Tiny
-  Portable/Secure allows no images, so it is the cream squircle on the dino's red-orange.
+  Portable/Secure, the mark's own shapes on a sand square.
 
 ## Generation
 

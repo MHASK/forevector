@@ -1,5 +1,5 @@
 /**
- * Forevector: where comment cards sit beside a pin on the canvas, as the measured reference
+ * Where comment cards sit beside a pin on the canvas, as the measured reference
  * places them (plans/figma-comments-spec.md §1.4-1.6, §2.1). All in screen pixels, from the
  * canvas's top-left.
  *
@@ -10,7 +10,7 @@
  * - A pin's hover preview starts 8 right of the pin, its top at the pin's top; it flips left near
  *   the right edge and moves up to stay in view.
  */
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 /** A pin's face is this many pixels across, centred on its spot, at every zoom. */
 export const COMMENT_PIN_SIZE = 30

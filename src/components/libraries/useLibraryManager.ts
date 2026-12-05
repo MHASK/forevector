@@ -1,8 +1,8 @@
 import { computed, onScopeDispose, ref, watch, type Ref } from 'vue'
 
-import { maxOf } from '@open-pencil/std/arrays'
-import { errorMessage } from '@open-pencil/std/errors'
-import { messageStores } from '@open-pencil/vue/i18n'
+import { maxOf } from '@onnich/std/arrays'
+import { errorMessage } from '@onnich/std/errors'
+import { messageStores } from '@onnich/vue/i18n'
 
 import { followWorkspaceLibraries, workspaceLibraryCatalog } from '@/app/cloud/integration'
 import type { EditorStore } from '@/app/editor/session'

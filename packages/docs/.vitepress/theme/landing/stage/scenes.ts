@@ -1,6 +1,6 @@
-import { BOARD_NAME, BOARD_SECTION } from '@open-pencil/demo-tools/board/names'
-import { CHAPTERS, sectionName, type TourChapter } from '@open-pencil/demo-tools/chapters'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import { BOARD_NAME, BOARD_SECTION } from '@onnich/demo-tools/board/names'
+import { CHAPTERS, sectionName, type TourChapter } from '@onnich/demo-tools/chapters'
+import type { SceneNode } from '@onnich/scene-graph'
 
 import { fetchOfficialExample, fetchOfficialTour } from '@/app/cloud/community/tour'
 import { followAppTheme } from '@/app/demo/theme'
@@ -8,7 +8,7 @@ import type { EditorStore } from '@/app/editor/active-store'
 import { resolvedAppTheme } from '@/app/shell/theme'
 
 /**
- * One download of the tour, from OpenPencil Cloud's gallery as the app opens it, for every stage
+ * One download of the tour, from Onnich Cloud's gallery as the app opens it, for every stage
  * that shows a chapter of it.
  */
 let tourBytes: Promise<Uint8Array> | null = null

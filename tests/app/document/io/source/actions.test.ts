@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, test, vi } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createDeferred } from '@open-pencil/std/async'
-import { asDouble } from '@open-pencil/test-support/doubles'
-import { libraryResourcesPastedTwice } from '@open-pencil/test-support/library'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph } from '@onnich/scene-graph'
+import { createDeferred } from '@onnich/std/async'
+import { asDouble } from '@onnich/test-support/doubles'
+import { libraryResourcesPastedTwice } from '@onnich/test-support/library'
 
 import * as saveTargets from '@/app/document/io/save/targets'
 import { createEditorStore, type EditorStore } from '@/app/editor/session'

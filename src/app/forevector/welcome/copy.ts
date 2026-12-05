@@ -1,10 +1,10 @@
-import { messageStores, type MessagesOf } from '@open-pencil/vue/i18n'
+import { messageStores, type MessagesOf } from '@onnich/vue/i18n'
 
 import { fvMessages } from '@/app/forevector/messages'
 import { FOREVECTOR_PRODUCT_NAME } from '@/constants'
 
 /**
- * Forevector: the welcome file's words in the current locale, with the names it points at taken
+ * The welcome file's words in the current locale, with the names it points at taken
  * from the screens that show them, so a step names a tab or a menu exactly as the app does.
  */
 export interface WelcomeCopy {

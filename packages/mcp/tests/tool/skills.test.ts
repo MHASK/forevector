@@ -56,7 +56,7 @@ async function connect(answers: Record<string, unknown>) {
   const sendRPC: RPCSender = (body) => {
     sent.push(body)
     const answer = answers[String(body.command)]
-    return Promise.resolve(answer ?? { ok: false, error: 'No document is open in Tomadora.' })
+    return Promise.resolve(answer ?? { ok: false, error: 'No document is open in Onnich.' })
   }
   const server = new McpServer({ name: 'tomadora', version: '0' })
   registerSkillPrompts(server, { sendRPC, root, agent: () => ({ session: 's1' }), home })
@@ -106,11 +106,11 @@ describe('skills from disk', () => {
 describe('skill resource URIs', () => {
   test('round-trip names and nested paths', () => {
     const uri = skillURI('grid', 'reference/a b.md')
-    expect(uri).toBe('tomadora://skills/grid/reference/a%20b.md')
+    expect(uri).toBe('onnich://skills/grid/reference/a%20b.md')
     expect(parseSkillURI(uri)).toEqual({ name: 'grid', path: 'reference/a b.md' })
     expect(parseSkillURI(skillURI('grid'))).toEqual({ name: 'grid', path: 'SKILL.md' })
-    expect(parseSkillURI('tomadora://skills/grid')).toBeNull()
-    expect(parseSkillURI('tomadora://brand')).toBeNull()
+    expect(parseSkillURI('onnich://skills/grid')).toBeNull()
+    expect(parseSkillURI('onnich://brand')).toBeNull()
   })
 })
 
@@ -184,7 +184,7 @@ describe('skills as MCP prompts and resources', () => {
     const text = content?.type === 'text' ? content.text : ''
     expect(text).toContain('Request: hero copy')
     expect(text).toContain('Say it plainly.')
-    expect(text).toContain('tomadora://skills/brand-voice/words.md')
+    expect(text).toContain('onnich://skills/brand-voice/words.md')
   })
 
   test('resources: each skill, its files, the design memory and the brand', async () => {
@@ -193,18 +193,18 @@ describe('skills as MCP prompts and resources', () => {
     expect(resources.map((resource) => resource.uri)).toEqual([
       DESIGN_MEMORY_URI,
       BRAND_URI,
-      'tomadora://skills/landing-page/SKILL.md',
-      'tomadora://skills/brand-voice/SKILL.md',
-      'tomadora://skills/brand-voice/words.md',
-      'tomadora://skills/quiet/SKILL.md'
+      'onnich://skills/landing-page/SKILL.md',
+      'onnich://skills/brand-voice/SKILL.md',
+      'onnich://skills/brand-voice/words.md',
+      'onnich://skills/quiet/SKILL.md'
     ])
     const read = async (uri: string) => {
       const result = await client.readResource({ uri })
       const first = result.contents.at(0)
       return first && 'text' in first ? first.text : ''
     }
-    expect(await read('tomadora://skills/brand-voice/words.md')).toBe('Avoid jargon.')
-    expect(await read('tomadora://skills/brand-voice/SKILL.md')).toContain(
+    expect(await read('onnich://skills/brand-voice/words.md')).toBe('Avoid jargon.')
+    expect(await read('onnich://skills/brand-voice/SKILL.md')).toContain(
       'description: "The team voice."'
     )
     expect(JSON.parse(await read(DESIGN_MEMORY_URI))).toEqual(appSkills.get_design_memory.result)

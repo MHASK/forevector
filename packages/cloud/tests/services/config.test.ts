@@ -6,8 +6,8 @@ import { ServicesConfigError, parseServicesTOML } from '#cloud/services'
 
 const environment = {
   DATABASE_URL: 'postgresql://relay:secret@database/relay',
-  // Forevector: Tomadora's names.
-  TOMADORA_SERVICES_UPSTREAM_KEY: 'upstream-key'
+  // Onnich's names.
+  ONNICH_SERVICES_UPSTREAM_KEY: 'upstream-key'
 }
 
 const source = `schema_version = 1
@@ -115,7 +115,7 @@ vision = false
     expect(parseServicesTOML(example, environment).catalog.models).not.toBeEmpty()
   })
 
-  test('reads the upstream key by its name from before the rename too', () => {
+  test('reads the upstream key by its older name too', () => {
     expect(
       parseServicesTOML(source, {
         DATABASE_URL: environment.DATABASE_URL,
@@ -126,7 +126,7 @@ vision = false
 
   test('requires the upstream key and a default model from the catalog', () => {
     expect(() => parseServicesTOML(source, { DATABASE_URL: environment.DATABASE_URL })).toThrow(
-      'TOMADORA_SERVICES_UPSTREAM_KEY'
+      'ONNICH_SERVICES_UPSTREAM_KEY'
     )
     expect(() =>
       parseServicesTOML(

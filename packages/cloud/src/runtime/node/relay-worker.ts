@@ -1,4 +1,4 @@
-// Forevector: the relay worker's entry (`relay-thread.ts`). It builds the collaboration relay with
+// The relay worker's entry (`relay-thread.ts`). It builds the collaboration relay with
 // a database and object store of its own, so a room's saves never wait on the main thread, and
 // runs it on the sockets the main thread passes over.
 import { parentPort, workerData } from 'node:worker_threads'

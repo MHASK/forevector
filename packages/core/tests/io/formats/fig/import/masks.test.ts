@@ -3,10 +3,10 @@ import { readFileSync } from 'node:fs'
 
 import * as v from 'valibot'
 
-import { nodeChangeToProps, sceneNodeToKiwi } from '@open-pencil/fig/node-change'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type MaskType } from '@open-pencil/scene-graph'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { nodeChangeToProps, sceneNodeToKiwi } from '@onnich/fig/node-change'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { SceneGraph, type MaskType } from '@onnich/scene-graph'
+import { repoPath } from '@onnich/test-support/paths'
 
 describe('Figma mask import', () => {
   test('imports schema mask fields', () => {

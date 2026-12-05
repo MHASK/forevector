@@ -15,9 +15,9 @@
  * lightens the other, fading in over 0.65 · D.
  */
 
-import type { Effect, GlassEffectParams, SceneNode } from '@open-pencil/scene-graph'
-import { UNSET_GLASS } from '@open-pencil/scene-graph/constants'
-import { blurSigma, kernelReach } from '@open-pencil/scene-graph/geometry'
+import type { Effect, GlassEffectParams, SceneNode } from '@onnich/scene-graph'
+import { UNSET_GLASS } from '@onnich/scene-graph/constants'
+import { blurSigma, kernelReach } from '@onnich/scene-graph/geometry'
 
 import { defineShader, type Float2, type Float4 } from '#core/canvas/sksl'
 

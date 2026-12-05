@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { openSettingsDialog } from '@/app/settings/dialog'
 import EmptyState from '@/components/forevector/character/EmptyState.vue'
@@ -9,7 +9,7 @@ const ai = useMessages('ai')
 </script>
 
 <template>
-  <!-- Forevector: the hairline empty state, the dino holding the unplugged cable. -->
+  <!-- The empty state, saying what to connect and where. -->
   <EmptyState
     data-test-id="provider-setup"
     class="flex-1 justify-center"

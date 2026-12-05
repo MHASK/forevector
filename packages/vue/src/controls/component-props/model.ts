@@ -1,11 +1,11 @@
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@onnich/core'
 import type {
   ComponentPropertyDefinition,
   ComponentPropertyType,
   SceneGraph,
   SceneNode
-} from '@open-pencil/scene-graph'
-import { canCreateInstance } from '@open-pencil/scene-graph/instances'
+} from '@onnich/scene-graph'
+import { canCreateInstance } from '@onnich/scene-graph/instances'
 
 import { MIXED, type MixedValue } from '#vue/controls/node-props/helpers'
 

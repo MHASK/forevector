@@ -1,5 +1,7 @@
 import * as v from 'valibot'
 
+import { isRecord } from '@onnich/std/records'
+
 import { defineTool } from './schema'
 import { applyPhotos } from './stock-photo/apply'
 import { getActiveProvider } from './stock-photo/providers'
@@ -26,6 +28,13 @@ export const stockPhoto = defineTool({
       )
     )
   }),
+  targets: (_figma, { requests }) => {
+    const parsed = parsePhotoRequests(requests)
+    if ('error' in parsed) return []
+    return parsed.flatMap((request) =>
+      isRecord(request) && typeof request.id === 'string' ? [request.id] : []
+    )
+  },
   execute: async (figma, { requests }) => {
     const provider = getActiveProvider()
     if (!provider) {

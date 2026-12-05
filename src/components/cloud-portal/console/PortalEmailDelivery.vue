@@ -2,8 +2,8 @@
 import { createColumnHelper } from '@tanstack/vue-table'
 import { computed, h } from 'vue'
 
-import type { CloudAdminEmailFilter } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { CloudAdminEmailFilter } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   usePortalList,

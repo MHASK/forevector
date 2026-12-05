@@ -22,7 +22,7 @@ export function kitInstancesPlugin(options: {
 }): Plugin {
   const byPath = new Map(Object.entries(options.modules).map(([name, path]) => [path, name]))
   return {
-    name: 'open-pencil:kit-instances',
+    name: 'onnich:kit-instances',
     enforce: 'pre',
     async resolveId(id, importer, resolveOptions) {
       if (!importer || importer.startsWith(PREFIX)) return undefined

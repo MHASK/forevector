@@ -19,7 +19,7 @@ pub fn webview_version() -> Option<String> {
 /// `false`, or `no`, or `DO_NOT_TRACK` set to anything but `0` or `false`.
 #[tauri::command]
 pub fn sharing_disabled_by_env() -> bool {
-    // Forevector: the app's own variable, under its name or upstream's (`app_var`).
+    // The app's own variable, under its name or its older one (`app_var`).
     let telemetry_off = app_var("TELEMETRY")
         .and_then(|(_, value)| value.into_string().ok())
         .is_some_and(|value| {
@@ -39,12 +39,10 @@ pub fn sharing_disabled_by_env() -> bool {
     telemetry_off || do_not_track
 }
 
-/// Forevector: the prefixes of the app's own variables, the current one first. Upstream's
-/// `OPENPENCIL_` still counts, so packages and scripts that set it keep working.
-const APP_VAR_PREFIXES: [&str; 2] = ["TOMADORA_", "OPENPENCIL_"];
+/// The prefix of the app's own variables.
+const APP_VAR_PREFIX: &str = "TOMADORA_";
 
-/// Forevector: the app's own variable `TOMADORA_<suffix>`, or upstream's `OPENPENCIL_<suffix>`
-/// when that is unset, with the name it was read under.
+/// The app's own variable, when it is set, with its full name.
 pub fn app_var(suffix: &str) -> Option<(String, OsString)> {
     app_var_from(suffix, |name| std::env::var_os(name))
 }
@@ -53,10 +51,8 @@ fn app_var_from(
     suffix: &str,
     lookup: impl Fn(&str) -> Option<OsString>,
 ) -> Option<(String, OsString)> {
-    APP_VAR_PREFIXES.iter().find_map(|prefix| {
-        let name = format!("{prefix}{suffix}");
-        lookup(&name).map(|value| (name, value))
-    })
+    let name = format!("{APP_VAR_PREFIX}{suffix}");
+    lookup(&name).map(|value| (name, value))
 }
 
 /// The AppImage's mount directory, while the app runs from one. The AppImage runtime sets
@@ -214,33 +210,20 @@ mod tests {
     }
 
     #[test]
-    fn reads_the_apps_own_variable_before_upstreams() {
+    fn reads_the_apps_own_variable() {
         assert_eq!(
-            app_var_among(
-                &[("OPENPENCIL_TELEMETRY", "1"), ("TOMADORA_TELEMETRY", "0")],
-                "TELEMETRY"
-            ),
+            app_var_among(&[("TOMADORA_TELEMETRY", "0")], "TELEMETRY"),
             Some(("TOMADORA_TELEMETRY".to_owned(), OsString::from("0")))
         );
-        // Set but empty is still set: a package chose the default under the new name.
+        // Set but empty is still set: a package chose the default.
         assert_eq!(
-            app_var_among(
-                &[
-                    ("TOMADORA_SELF_UPDATE", ""),
-                    ("OPENPENCIL_SELF_UPDATE", "0")
-                ],
-                "SELF_UPDATE"
-            ),
+            app_var_among(&[("TOMADORA_SELF_UPDATE", "")], "SELF_UPDATE"),
             Some(("TOMADORA_SELF_UPDATE".to_owned(), OsString::new()))
         );
     }
 
     #[test]
-    fn falls_back_to_upstreams_variable_while_its_own_is_unset() {
-        assert_eq!(
-            app_var_among(&[("OPENPENCIL_HOST_PROCESSES", "0")], "HOST_PROCESSES"),
-            Some(("OPENPENCIL_HOST_PROCESSES".to_owned(), OsString::from("0")))
-        );
+    fn reads_no_variable_without_the_apps_prefix() {
         assert_eq!(
             app_var_among(&[("HOST_PROCESSES", "0")], "HOST_PROCESSES"),
             None

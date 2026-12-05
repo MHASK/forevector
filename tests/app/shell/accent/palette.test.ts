@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { contrastRatio, parseColor, rgbaToOkHCL } from '@open-pencil/scene-graph/color'
-import { minOf } from '@open-pencil/std/arrays'
+import { contrastRatio, parseColor, rgbaToOkHCL } from '@onnich/scene-graph/color'
+import { minOf } from '@onnich/std/arrays'
 
 import {
   ACCENT_LIGHTNESS_RANGE,

@@ -1,11 +1,11 @@
 /**
- * Forevector: the work tools as the built-in chat's tools, for Home's chat and agent runs. A risky
+ * The work tools as the built-in chat's tools, for Home's chat and agent runs. A risky
  * step asks the person under the call that takes it (`agent/approvals.ts`).
  */
 import { valibotSchema } from '@ai-sdk/valibot'
 import { tool, type ToolResultPart, type ToolSet } from 'ai'
 
-import { isRecord } from '@open-pencil/std/records'
+import { isRecord } from '@onnich/std/records'
 
 import type { WorkStore } from '../types'
 import { runWorkTool, TASK_TOOLS, WORK_TOOLS } from './catalog'
@@ -22,7 +22,7 @@ export interface WorkAIToolOptions {
   host: WorkHost
   approve(request: WorkApproval, call: WorkCall): Promise<boolean>
   /**
-   * Forevector reviews: an agent run's chat also gets the task tools its task and split runs use
+   * Reviews: an agent run's chat also gets the task tools its task and split runs use
    * (`TASK_TOOLS`); Home's chat does not, as tasks left what people see.
    */
   tasks?: boolean
@@ -47,7 +47,7 @@ function modelOutput(output: unknown): ToolResultPart['output'] {
   return { type: 'json', value: output as never }
 }
 
-/** Forevector versions: for agents outside the app only; an app agent's run has its task already. */
+/** Versions: for agents outside the app only; an app agent's run has its task already. */
 const OUTSIDE_ONLY: ReadonlySet<string> = new Set(['claim_task', 'finish_task'])
 
 export function createWorkAITools(options: WorkAIToolOptions): ToolSet {

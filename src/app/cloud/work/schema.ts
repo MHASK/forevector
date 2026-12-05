@@ -1,8 +1,8 @@
 import * as v from 'valibot'
 
-import { accessRoleSchema } from '@open-pencil/cloud/contract'
+import { accessRoleSchema } from '@onnich/cloud/contract'
 
-/** Forevector: a project the person belongs to, as the work store's link remembers it. */
+/** A project the person belongs to, as the work store's link remembers it. */
 export const workProjectSchema = v.object({
   projectId: v.string(),
   workspaceId: v.string(),

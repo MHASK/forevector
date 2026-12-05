@@ -4,8 +4,8 @@
  */
 import { compact } from 'es-toolkit'
 
-import type { Fill, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import type { Fill, SceneGraph, SceneNode } from '@onnich/scene-graph'
+import type { Rect } from '@onnich/scene-graph/primitives'
 
 /** How far a layer may land from where the kit drew it, in pixels. */
 const TOLERANCE = 1

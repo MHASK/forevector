@@ -2,8 +2,8 @@ import { expect, test } from 'bun:test'
 
 import { materializeDocument } from '#fig/document/materialize'
 
-import type { NodeChange, VariableDataEntry } from '@open-pencil/kiwi/fig/codec'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import type { NodeChange, VariableDataEntry } from '@onnich/kiwi/fig/codec'
+import { guid } from '@onnich/test-support/fig/guid'
 
 const LIGHT = guid(10)
 const DARK = guid(11)
@@ -127,7 +127,7 @@ test('a spring saved without its mass has the mass Figma gives every spring', ()
   })
 })
 
-test('an easing of a kind OpenPencil does not know is reported, not invented', () => {
+test('an easing of a kind Onnich does not know is reported, not invented', () => {
   const reported: NodeChange[] = []
   const unknown = variable(
     8,

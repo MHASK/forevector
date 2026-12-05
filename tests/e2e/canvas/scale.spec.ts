@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { CanvasHelper } from '#tests/helpers/canvas'
 import { layerDriver } from '#tests/helpers/canvas/layers'
@@ -28,8 +28,8 @@ test.afterAll(async () => {
 test('K scales text and its stroke from a corner handle', async () => {
   await canvas.clearCanvas()
   await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const id = store.graph.createNode('TEXT', store.state.currentPageId, {
       x: 100,
       y: 100,
@@ -70,8 +70,8 @@ test('K scales text and its stroke from a corner handle', async () => {
 test('scales a card and the text and stroke inside it', async () => {
   await canvas.clearCanvas()
   const ids = await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const frame = store.graph.createNode('FRAME', store.state.currentPageId, {
       x: 100,
       y: 100,

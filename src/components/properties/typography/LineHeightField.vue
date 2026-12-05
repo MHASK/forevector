@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { SceneNode, TextLength } from '@open-pencil/scene-graph'
-import { pixelLength } from '@open-pencil/scene-graph/text'
-import { useEditor } from '@open-pencil/vue'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { SceneNode, TextLength } from '@onnich/scene-graph'
+import { pixelLength } from '@onnich/scene-graph/text'
+import { useEditor } from '@onnich/vue'
+import { useMessages } from '@onnich/vue/i18n'
 
 import VariableNumberField from '@/components/properties/VariableNumberField.vue'
 
@@ -91,7 +91,7 @@ function setMode(mode: string) {
     @cancel="emit('cancel')"
   >
     <template #icon><icon-lucide-line-height class="size-3" /></template>
-    <!-- Forevector: an automatic line height reads as a placeholder, its pixels in the field's
+    <!-- An automatic line height reads as a placeholder, its pixels in the field's
     Mixed grey ("120" for a 100px text), and Auto for assistive tech. -->
     <template v-if="automatic" #display
       ><span class="sr-only">{{ panels.auto }}</span

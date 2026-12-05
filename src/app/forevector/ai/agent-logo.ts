@@ -1,10 +1,10 @@
-import { ACP_AGENTS, type ACPAgentDef } from '@open-pencil/core/constants'
+import { ACP_AGENTS, type ACPAgentDef } from '@onnich/core/constants'
 
 import { OWNER_SEPARATOR } from '@/app/forevector/teammates/label'
 import type { AgentPresence } from '@/app/presence/types'
 
 /**
- * Forevector: which AI system's logo stands for a provider or an agent, from the monochrome
+ * Which AI system's logo stands for a provider or an agent, from the monochrome
  * LobeHub logos the app bundles as `~icons/ai/*` (`vite/icons.ts`). Settings' provider rows
  * (`ProviderLogo.vue`) and an agent's presence (its cursor and editing tab on the canvas, its face
  * in Layers, its row among the collaborators) both ask here, so the two never disagree. An agent

@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor, figJamColoredLayers } from '@open-pencil/core'
-import { colorToHex } from '@open-pencil/scene-graph/color'
-import { createSticky } from '@open-pencil/scene-graph/generated'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor, figJamColoredLayers } from '@onnich/core'
+import { colorToHex } from '@onnich/scene-graph/color'
+import { createSticky } from '@onnich/scene-graph/generated'
+import { expectDefined } from '@onnich/test-support/assert'
 
 function setup() {
   const editor = createEditor({ loadFont: () => Promise.resolve(null) })

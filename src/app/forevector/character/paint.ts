@@ -3,7 +3,7 @@ import { formatRgb, parse } from 'culori'
 import { INK_COUNT, INK_TONES, rowsFor, type Grid, type InkColor, type Size } from './ascii'
 
 /**
- * Forevector: a picture's grid painted on a canvas, a row of text per ink, never an element per
+ * A picture's grid painted on a canvas, a row of text per ink, never an element per
  * character. Geist Mono sets every character 0.6 of its size wide; rows are 1.2 tall, the
  * proportions `glyphs.ts` measured the characters in.
  */

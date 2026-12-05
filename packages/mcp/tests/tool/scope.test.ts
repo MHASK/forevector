@@ -5,7 +5,9 @@ import {
   narrowestScope,
   parseToolScope,
   type ToolDescriptor
-} from '@open-pencil/mcp/tools'
+} from '@onnich/mcp/tools'
+
+import { scopeRPC } from '#mcp/tool/scope'
 
 function tool(name: string): ToolDescriptor {
   return {
@@ -23,7 +25,7 @@ describe('MCP tool scope', () => {
     expect(parseToolScope(undefined)).toBe('document')
     expect(parseToolScope('selection')).toBe('selection')
     expect(parseToolScope(' ')).toBe('document')
-    expect(() => parseToolScope('page')).toThrow(/OPENPENCIL_MCP_SCOPE/)
+    expect(() => parseToolScope('page')).toThrow(/ONNICH_MCP_SCOPE/)
   })
 
   test('keeps only the selection tools in selection scope', () => {
@@ -39,5 +41,17 @@ describe('MCP tool scope', () => {
     expect(narrowestScope('selection', 'document')).toBe('selection')
     expect(narrowestScope('document', 'selection')).toBe('selection')
     expect(narrowestScope('document', 'document')).toBe('document')
+  })
+
+  test('a session’s beats and goodbye reach the app in selection scope; other commands do not', async () => {
+    const sent: unknown[] = []
+    const send = scopeRPC((msg) => {
+      sent.push(msg.command)
+      return Promise.resolve({ ok: true })
+    }, 'selection')
+    await send({ command: 'agent_session_alive', args: { agent: { session: 's1' } } })
+    await send({ command: 'agent_session_closed', args: { session: 's1' } })
+    expect(await send({ command: 'get_settings', args: {} })).toMatchObject({ ok: false })
+    expect(sent).toEqual(['agent_session_alive', 'agent_session_closed'])
   })
 })

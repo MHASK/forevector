@@ -19,16 +19,16 @@ import {
   type FigmaComponentNode,
   type FigmaComponentSetNode,
   type FigmaInstanceNode
-} from '@open-pencil/core/figma-api'
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { symbolOverridesOf } from '@open-pencil/fig/instance-overrides'
-import type { GUID } from '@open-pencil/kiwi/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createComponentPropertyId } from '@open-pencil/scene-graph/components'
-import { createSlotProperty } from '@open-pencil/scene-graph/slots'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@onnich/core/figma-api'
+import { exportFigFile } from '@onnich/core/io/formats/fig'
+import { parseFigBuffer } from '@onnich/fig'
+import { symbolOverridesOf } from '@onnich/fig/instance-overrides'
+import type { GUID } from '@onnich/kiwi/fig'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph } from '@onnich/scene-graph'
+import { createComponentPropertyId } from '@onnich/scene-graph/components'
+import { createSlotProperty } from '@onnich/scene-graph/slots'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { releaseFigArchive } from '#core/kiwi/fig/session/archive/access'
 
@@ -41,7 +41,7 @@ setDefaultTimeout(60_000)
  * the property. Its scripts see the set's property alone, whichever variant shows.
  */
 describe("a set's properties as each variant's linked copy", () => {
-  test('a set made in OpenPencil writes a copy per variant, which its layers and instances name', async () => {
+  test('a set made in Onnich writes a copy per variant, which its layers and instances name', async () => {
     const graph = await dotSet()
 
     const records = parseFigBuffer(
@@ -186,7 +186,7 @@ describe("a set's properties as each variant's linked copy", () => {
 
   // A duplicate of a variant carries its original's saved copies; the original keeps their
   // GUIDs, which its untouched layers name, and the duplicate gets copies of its own.
-  // An older OpenPencil saved a variant's properties on the variant itself, and a graph can still
+  // An older Onnich saved a variant's properties on the variant itself, and a graph can still
   // hold one. Figma keeps every variant's properties on its set (desktop 126), so a save writes
   // them there and gives each variant a copy, which the variant's bound layers name.
   test('a property a variant defines itself is saved as its set’s', async () => {
@@ -326,7 +326,7 @@ describe("a set's properties as each variant's linked copy", () => {
     }
   })
 
-  // A file OpenPencil wrote keeps copies under GUIDs from its own counter, which a later full
+  // A file Onnich wrote keeps copies under GUIDs from its own counter, which a later full
   // save must not mint again for a new property's copy.
   test('a full save mints new copies past the copies the file saved', async () => {
     const graph = await open(await exportFigFile(await dotSet()))

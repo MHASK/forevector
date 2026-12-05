@@ -1,9 +1,9 @@
 /**
- * Forevector: a team file's version as `.fig` bytes, for the file history's read-only view of it
+ * A team file's version as `.fig` bytes, for the file history's read-only view of it
  * (`src/app/forevector/versions/history/`), which opens every file's versions in one panel.
  */
-import { downloadCloudDocument } from '@open-pencil/cloud/client'
-import type { DocumentVersion } from '@open-pencil/cloud/contract'
+import { downloadCloudDocument } from '@onnich/cloud/client'
+import type { DocumentVersion } from '@onnich/cloud/contract'
 
 import type { EditorStore } from '@/app/editor/session'
 import { storageFetch } from '@/app/integrations/storage/s3/fetch'

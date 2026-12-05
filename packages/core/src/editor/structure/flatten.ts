@@ -1,5 +1,5 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { minOf } from '@open-pencil/std/arrays'
+import type { SceneNode } from '@onnich/scene-graph'
+import { minOf } from '@onnich/std/arrays'
 
 import { canMakeBooleanSourceNode } from '#core/canvas/boolean'
 import { flattenNodesToVectorProps } from '#core/canvas/flatten'

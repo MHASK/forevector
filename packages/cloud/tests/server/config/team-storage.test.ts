@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { cloudDiscoveryFromConfig, parseCloudDeploymentTOML } from '#cloud/server'
 
-// Forevector: a deployment coordinates only, storing no team files, unless it turns storage on.
+// A deployment coordinates only, storing no team files, unless it turns storage on.
 
 const source = `
 schema_version = 2
@@ -19,11 +19,11 @@ transport = "none"
 [object_storage]
 endpoint = "https://objects.example.com"
 region = "us-east-1"
-bucket = "tomadora"
+bucket = "onnich"
 `
 
 const environment = {
-  DATABASE_URL: 'postgresql://user:password@database/tomadora',
+  DATABASE_URL: 'postgresql://user:password@database/onnich',
   BETTER_AUTH_SECRET: 'auth-secret-at-least-32-characters-long',
   S3_ACCESS_KEY_ID: 'access-key',
   S3_SECRET_ACCESS_KEY: 'secret-key'

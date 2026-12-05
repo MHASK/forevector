@@ -6,9 +6,9 @@ import type {
   VariableCollectionMode,
   VariableLiteral,
   VariableValue
-} from '@open-pencil/scene-graph'
-import { isEasing, variableValueReferences } from '@open-pencil/scene-graph/variables'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@onnich/scene-graph'
+import { isEasing, variableValueReferences } from '@onnich/scene-graph/variables'
+import { appendAll } from '@onnich/std/arrays'
 
 import { cssColor } from '../export/css'
 import { formulaToCSS } from './formula'

@@ -1,9 +1,9 @@
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import type { PresencePersonRow } from '@/components/presence/rows'
 
 /**
- * Forevector: the card one of our agents' faces opens (`DesignPanelAgentFaces.vue`): us, with only
+ * The card one of our agents' faces opens (`DesignPanelAgentFaces.vue`): us, with only
  * that agent, on the page it works on, in its own colour, as its face and cursor wear it.
  */
 export function agentFaceCard(

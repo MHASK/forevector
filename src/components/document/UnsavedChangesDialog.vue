@@ -2,7 +2,7 @@
 import { useFocus } from '@vueuse/core'
 import { useTemplateRef } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { answerClosePrompt, closePrompt } from '@/app/document/close/prompt'
 import AppButton from '@/components/ui/button/AppButton.vue'
@@ -34,7 +34,7 @@ function updateOpen(open: boolean) {
       :show-close="false"
       :ui="documentCloseUI"
     >
-      <!-- Forevector: a line about where the document's work is, as a branch (close-note.ts). -->
+      <!-- A line about where the document's work is, as a branch (close-note.ts). -->
       <template v-if="prompt?.note" #description>
         {{ files.saveBeforeClosingDescription }}
         <span class="mt-1.5 block" data-test-id="close-prompt-note">{{ prompt.note }}</span>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useHead } from '@unhead/vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { usePortalTheme } from '@/app/cloud-portal/theme'
 import AppButton from '@/components/ui/button/AppButton.vue'

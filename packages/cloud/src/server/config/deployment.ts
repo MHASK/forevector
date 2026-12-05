@@ -2,7 +2,7 @@ import { staticEntitlementsFromTOML } from '#cloud/server/policy/static'
 import { parse as parseTOML } from 'smol-toml'
 import * as v from 'valibot'
 
-import { DAY_MS } from '@open-pencil/std/timing'
+import { DAY_MS } from '@onnich/std/timing'
 
 import { environmentValue } from './environment'
 import { parseCloudServerConfig, type CloudServerConfig } from './schema'
@@ -18,7 +18,7 @@ export function parseCloudDeploymentSource(source: string): CloudDeploymentConfi
   return v.parse(cloudDeploymentConfigSchema, parseTOML(source))
 }
 
-// Forevector: secrets are read through `environmentValue`, which also takes their names from before the rename.
+// Secrets are read through `environmentValue`, which also takes their older names.
 function requiredSecret(environment: CloudEnvironment, reference: CloudSecretReference): string {
   const value = environmentValue(environment, reference.from_env)
   if (!value) throw new Error(`Required secret binding is unavailable: ${reference.from_env}`)
@@ -101,8 +101,10 @@ function workerConfig(config: CloudDeploymentConfig) {
     cleanupLeaseDurationMs: cleanup?.lease_ms,
     documentRetentionMs: config.documents.retention_days * DAY_MS,
     documentPurgeGraceMs: config.documents.purge_grace_days * DAY_MS,
-    // Forevector: team files are stored here only when the deployment turns it on.
-    teamFileStorage: config.documents.team_file_storage === 'on'
+    // Team files are stored here only when the deployment turns it on.
+    teamFileStorage: config.documents.team_file_storage === 'on',
+    // Files move to room protocol 2 unless the deployment turns it off.
+    roomProtocolV2: config.collaboration.room_protocol_v2 === 'on'
   }
 }
 
@@ -150,7 +152,7 @@ function errorTrackingConfig(config: CloudDeploymentConfig, environment: CloudEn
 }
 
 /**
- * Forevector: `[collaboration.peer_to_peer]`. Its TURN secret is required only when it names
+ * `[collaboration.peer_to_peer]`. Its TURN secret is required only when it names
  * TURN servers, whose credentials it signs.
  */
 function peerToPeerConfig(config: CloudDeploymentConfig, environment: CloudEnvironment) {
@@ -237,7 +239,7 @@ export function parseCloudDeploymentConfig(
     s3KmsKeyId: config.object_storage.kms_key_id,
     s3DeletedPrefix: config.object_storage.deleted_prefix,
     relayURL: config.collaboration.relay_url,
-    // Forevector: the room ceiling and activity logs of `[collaboration]`.
+    // The room ceiling and activity logs of `[collaboration]`.
     collaborationMaximumRoomBytes: config.collaboration.maximum_room_bytes,
     collaborationActivityLogs: config.collaboration.activity_logs,
     peerToPeer: peerToPeerConfig(config, environment),

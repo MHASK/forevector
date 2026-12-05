@@ -1,58 +1,44 @@
+<!--
+  The file browser's sidebar, its places in Figma's order (research/figma-home.md at the
+  Forevector root) drawn as Aura's app navigation (theme/forevector/file-browser.ts). At the top the
+  workspace switcher, which holds the account too; then Home, Reviews and Community; then the places
+  of the workspace it shows, Starred, that workspace's teams and their projects, and the status line
+  at its foot. A workspace is one of the person's on the server Home shows, whose places, teams and
+  switcher items come from Cloud through the `places`, `teams` and `menu` slots; or this device,
+  with its drafts and Resources, the only one while signed out or in a build without Cloud.
+-->
 <script setup lang="ts">
+import { computed } from 'vue'
+
+import { useMessages } from '@onnich/vue/i18n'
+
 import {
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuPortal,
-  DropdownMenuTrigger
-} from 'reka-ui'
-import { computed, ref, watch } from 'vue'
-
-import { useMessages } from '@open-pencil/vue/i18n'
-
+  homeWorkspaceLocation,
+  THIS_DEVICE,
+  useHomeWorkspace
+} from '@/app/forevector/home/workspace'
 import HomeStatusLine from '@/components/forevector/character/HomeStatusLine.vue'
 import type { HomeCloudAccount, HomeLocation } from '@/components/home/cloud/types'
 import IconButton from '@/components/ui/button/IconButton.vue'
 import AppSkeleton from '@/components/ui/feedback/AppSkeleton.vue'
-import AppDropdownMenuRoot from '@/components/ui/menu/AppDropdownMenuRoot.vue'
-import { menu } from '@/components/ui/menu/menu'
 
-import FileBrowserAccount from './FileBrowserAccount.vue'
 import FileBrowserStarred from './FileBrowserStarred.vue'
+import FileBrowserSwitcher from './FileBrowserSwitcher.vue'
 import { fileBrowser } from './ui'
 
-/**
- * Forevector: the file browser's sidebar, its places in Figma's order (research/figma-home.md at
- * the Forevector root) and drawn as Aura's app navigation (theme/forevector/file-browser.ts): the
- * account, Board and Home in Aura's order, and Community, then the team: a
- * Cloud workspace with its drafts, projects, Resources, teams, and Trash from the `workspace`
- * slot, or this device with its drafts and Resources while signed out. Then the storage bucket as
- * Aura's sidebar notice, Starred, and the status line at its foot.
- */
 const {
   active,
   account = null,
   workspaces = [],
-  storage = null,
   cloud = true,
   checking = false,
   drafts = false
 } = defineProps<{
   active: HomeLocation
-  /** The build has Cloud, so its sign-in and workspaces have a place. */
   cloud?: boolean
-  /** Cloud has yet to say whether this app is signed in, so neither its places nor sign-in show. */
   checking?: boolean
   account?: HomeCloudAccount | null
-  workspaces?: {
-    id: string
-    name: string
-    attention?: boolean
-    /** The server's community gallery, which anyone may open. */
-    public?: boolean
-  }[]
-  /** The configured storage bucket, or a prompt to set it up. */
-  storage?: { label: string; detail: string } | null
-  /** This device keeps recent files, so its drafts can be listed. */
+  workspaces?: readonly { id: string; name: string; attention?: boolean; public?: boolean }[]
   drafts?: boolean
 }>()
 
@@ -67,7 +53,6 @@ const emit = defineEmits<{
 }>()
 
 const ui = fileBrowser()
-const menuUI = menu()
 const t = useMessages('cloud/editor')
 const teams = useMessages('cloud/teams')
 const files = useMessages('files')
@@ -78,52 +63,42 @@ const isActive = (location: HomeLocation) =>
 const RECENT = { kind: 'recent', id: 'recent' } as const satisfies HomeLocation
 const REVIEWS = { kind: 'reviews', id: 'reviews' } as const satisfies HomeLocation
 const DRAFTS = { kind: 'drafts', id: 'drafts' } as const satisfies HomeLocation
-const STORAGE = { kind: 'storage', id: 'storage' } as const satisfies HomeLocation
 const RESOURCES = { kind: 'resources', id: 'resources' } as const satisfies HomeLocation
-// Files shared with the account show on Recents' tab, so Recents stays marked there.
 const onRecents = computed(() => active.kind === 'recent' || active.kind === 'shared')
 
-/**
- * Community, always there as Figma's: the server's gallery when it has one, or a page saying it
- * has none yet.
- */
 const community = computed((): HomeLocation => {
   const gallery = workspaces.find((workspace) => workspace.public)
   return gallery ? { kind: 'workspace', id: gallery.id } : { kind: 'community', id: 'community' }
 })
-/** The team the sidebar shows: the workspace last opened, or the first of the person's own. */
-const lastWorkspace = ref<string | null>(null)
-watch(
-  () => active,
-  (location) => {
-    const opened = workspaces.find((workspace) => workspace.id === location.id)
-    if (location.kind === 'workspace' && !opened?.public) lastWorkspace.value = location.id
-  },
-  { immediate: true }
-)
-const team = computed(() => {
-  const own = workspaces.filter((workspace) => !workspace.public)
-  return own.find((workspace) => workspace.id === lastWorkspace.value) ?? own[0] ?? null
-})
+const listed = computed(() => (cloud && account ? workspaces : []))
+const { current } = useHomeWorkspace(() => ({ location: active, workspaces: listed.value }))
+const workspaceId = computed(() => (current.value === THIS_DEVICE ? null : current.value))
 </script>
 
 <template>
   <nav :class="ui.root()" :aria-label="t.homeLocations">
-    <FileBrowserAccount
+    <FileBrowserSwitcher
+      :current="current"
       :account="account"
+      :workspaces="listed"
       :cloud="cloud"
       :checking="checking"
+      @switch="emit('select', homeWorkspaceLocation($event))"
       @connect="emit('connect')"
       @open-account="emit('openAccount')"
       @switch-server="emit('switchServer')"
       @new-workspace="emit('newWorkspace')"
       @sign-out="emit('signOut')"
-    />
+    >
+      <template #menu><slot name="menu" :workspace-id="workspaceId" /></template>
+    </FileBrowserSwitcher>
     <!-- Search is the list's own, in its toolbar (aura-shell components/ui/cloud-home.tsx:182-190). -->
 
     <div :class="ui.group()">
       <!-- Home as Aura's Home row (aura-shell components/nav/AppSidebar.tsx:78-92), then Reviews
-           (user, 2026-12-04: "Reviews"), plain, with no count. -->
+           (user, 2026-12-04: "Reviews"), plain, with no count; then Community, always there as
+           Figma's: the server's gallery when it has one, or a page saying it has none yet. Files
+           shared with the account show on Home's tab, so Home stays marked there. -->
       <button
         type="button"
         :class="ui.primaryItem()"
@@ -156,59 +131,17 @@ const team = computed(() => {
       </button>
     </div>
 
-    <!-- Forevector: the projects and what is in them, as Aura's workspace list (WorkspaceRoster). -->
-    <template v-if="$slots.projects">
-      <div :class="ui.divider()" />
-      <slot name="projects" />
-    </template>
-
     <div :class="ui.divider()" />
 
-    <div :class="ui.group()">
-      <!-- The workspace's team row, drafts, projects, teams, and Trash, from Cloud. -->
-      <slot
-        v-if="cloud && account && team"
-        name="workspace"
-        :workspace-id="team.id"
-        :attention="team.attention ?? false"
-      />
-      <div
-        v-else-if="cloud && checking"
-        :class="ui.item()"
-        role="status"
-        :aria-label="t.checkingServer"
-      >
+    <!-- The places of the workspace the switcher shows: a Cloud workspace's drafts, all its
+         projects, Resources and Trash, or this device's drafts and Resources. -->
+    <div :class="ui.group()" data-test-id="home-places">
+      <div v-if="cloud && checking" :class="ui.item()" role="status" :aria-label="t.checkingServer">
         <AppSkeleton class="size-4 shrink-0 rounded-full" />
         <AppSkeleton class="w-28" />
       </div>
+      <slot v-else-if="workspaceId" name="places" :workspace-id="workspaceId" />
       <template v-else>
-        <AppDropdownMenuRoot v-if="cloud" :modal="false">
-          <DropdownMenuTrigger :class="ui.team()" data-test-id="home-this-device">
-            <span :class="ui.teamMark()"><icon-lucide-monitor class="size-3" /></span>
-            <span :class="ui.teamName()">{{ files.thisDevice }}</span>
-            <icon-lucide-chevron-down :class="ui.teamChevron()" />
-          </DropdownMenuTrigger>
-          <DropdownMenuPortal>
-            <DropdownMenuContent
-              side="bottom"
-              align="start"
-              :side-offset="4"
-              :class="[menuUI.content(), 'w-56']"
-            >
-              <DropdownMenuItem
-                :class="menuUI.item({ justify: 'start' })"
-                @select="emit('connect')"
-              >
-                <icon-lucide-log-in :class="menuUI.icon()" />
-                {{ t.homeSignIn }}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenuPortal>
-        </AppDropdownMenuRoot>
-        <div v-else :class="ui.team()">
-          <span :class="ui.teamMark()"><icon-lucide-monitor class="size-3" /></span>
-          <span :class="ui.teamName()">{{ files.thisDevice }}</span>
-        </div>
         <div v-if="drafts" :class="ui.itemRow()">
           <button
             type="button"
@@ -242,23 +175,11 @@ const team = computed(() => {
       </template>
     </div>
 
-    <button
-      v-if="storage"
-      type="button"
-      :class="ui.card()"
-      :data-active="isActive(STORAGE)"
-      data-test-id="home-storage"
-      @click="emit('select', STORAGE)"
-    >
-      <span :class="ui.cardBody()">
-        <span :class="ui.cardTitle()">{{ storage.label }}</span>
-        <span :class="ui.cardDetail()">{{ storage.detail }}</span>
-      </span>
-      <icon-lucide-chevron-right :class="ui.cardChevron()" data-direction="reading" />
-    </button>
-
     <div :class="ui.divider()" />
     <FileBrowserStarred />
+    <div v-if="workspaceId && $slots.teams" :class="ui.teams()">
+      <slot name="teams" :workspace-id="workspaceId" />
+    </div>
     <!-- The quiet status row at the foot, kept in view as the places scroll. -->
     <HomeStatusLine />
   </nav>

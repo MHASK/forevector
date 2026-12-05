@@ -9,7 +9,7 @@ import type { SkillScan, SkillSourceID } from '../types'
 export const HOME_SKILL_SOURCES: readonly { id: SkillSourceID; folder: readonly string[] }[] = [
   { id: 'agents', folder: ['.agents', 'skills'] },
   { id: 'claude', folder: ['.claude', 'skills'] },
-  // Forevector: Codex's and Cursor's skills folders too, so every agent's skills reach the chat.
+  // Codex's and Cursor's skills folders too, so every agent's skills reach the chat.
   { id: 'codex', folder: ['.codex', 'skills'] },
   { id: 'cursor', folder: ['.cursor', 'skills'] }
 ]

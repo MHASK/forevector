@@ -9,9 +9,9 @@ import { pathToFileURL } from 'node:url'
 
 import { omit } from 'es-toolkit'
 
-import { readHTMLDocument } from '@open-pencil/core/io/formats/html/import'
-import { exportStorybook, variantStories } from '@open-pencil/dom-css'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import { readHTMLDocument } from '@onnich/core/io/formats/html/import'
+import { exportStorybook, variantStories } from '@onnich/dom-css'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 
 import { compileKitStylesheet, renderKitPage } from '../build'
 import type { KitDefinition, KitSources } from '../kit'

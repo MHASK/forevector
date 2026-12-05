@@ -7,7 +7,7 @@ import { useFileFacts } from './useFileFacts'
 import WorkCard from './WorkCard.vue'
 
 /**
- * Forevector: a file as a card of work (`WorkCard`, Aura's `WorkspacePreviewCard`): its project,
+ * A file as a card of work (`WorkCard`, Aura's `WorkspacePreviewCard`): its project,
  * its name, its description when the server has one, and how long ago it was active. A file has no
  * stage of its own; the work on it is its tasks', each a card of the Board.
  */

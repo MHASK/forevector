@@ -7,7 +7,7 @@ import {
 } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { STATUS_STAGE, TASK_STATUSES } from '@/app/forevector/work/model'
 import type { TaskStatus } from '@/app/forevector/work/types'
@@ -20,7 +20,7 @@ import statusTheme from '@/theme/forevector/work/tasks/status'
 import { useTaskNames } from './names'
 
 /**
- * Forevector: a task's status on a row or a card, and the way to change it: Aura's `TaskStatusTag`
+ * A task's status on a row or a card, and the way to change it: Aura's `TaskStatusTag`
  * (aura-shell `components/tasks/taskGlyphs.tsx:117-147`) on `TaskStatusMenu` and
  * `TaskStatusBadge` (`components/ui/tasks-status.tsx:21-86`). The face is the stage glyph, or the
  * glyph and the status's name with `named`; the menu lists the four statuses, the current one

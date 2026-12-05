@@ -1,4 +1,4 @@
-/** Forevector: project spaces as the app writes them, for the work routes' tests. */
+/** Project spaces as the app writes them, for the work routes' tests. */
 import { WORK_PREVIEWS_ROOT, WORK_SPACE_ROOTS } from '#cloud/contract'
 import * as Y from 'yjs'
 

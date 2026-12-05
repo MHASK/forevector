@@ -74,7 +74,7 @@ export const documentsContract = {
     .meta(at('POST', '/documents/{documentId}/uploads', { successStatus: 201 }))
     .input(v.object({ params: documentParamsSchema, body: createUploadSchema }))
     .output(v.object({ id: v.pipe(v.string(), v.uuid()), upload: objectUploadSchema })),
-  // Forevector: a save that would turn a canvas into a design, or back, answers its own code.
+  // A save that would turn a canvas into a design, or back, answers its own code.
   commitUpload: route
     .errors({ wrong_document_kind: {} })
     .meta(at('POST', '/uploads/{uploadId}/commit'))

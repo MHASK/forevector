@@ -18,8 +18,8 @@ export function typeDetailsDriver(page: Page) {
       await page.goto('/?test')
       await new CanvasHelper(page).waitForInit()
       id = await page.evaluate(() => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        const store = window.onnich?.getStore?.()
+        if (!store) throw new Error('Onnich store not initialized')
         const text = store.createShape('TEXT', 120, 120, 300, 40)
         store.updateNode(text, { text: 'Hello world 0123', fontSize: 24 })
         store.select([text])
@@ -31,8 +31,8 @@ export function typeDetailsDriver(page: Page) {
     selectWithSecondText(features: { tag: string; enabled: boolean }[]) {
       return page.evaluate(
         ({ nodeId, fontFeatures }) => {
-          const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          const store = window.onnich?.getStore?.()
+          if (!store) throw new Error('Onnich store not initialized')
           const second = store.createShape('TEXT', 120, 220, 300, 40)
           store.updateNode(second, { text: 'Second 0123', fontSize: 24, fontFeatures })
           store.select([nodeId, second])
@@ -45,8 +45,8 @@ export function typeDetailsDriver(page: Page) {
     selectCharacters(start: number, end: number) {
       return page.evaluate(
         ({ nodeId, from, to }) => {
-          const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          const store = window.onnich?.getStore?.()
+          if (!store) throw new Error('Onnich store not initialized')
           store.startTextEditing(nodeId)
           const state = store.textEditor?.state
           if (!state) throw new Error('Text is not being edited')
@@ -60,7 +60,7 @@ export function typeDetailsDriver(page: Page) {
 
     details() {
       return page.evaluate((nodeId) => {
-        const node = window.openPencil?.getStore?.().graph.getNode(nodeId)
+        const node = window.onnich?.getStore?.().graph.getNode(nodeId)
         if (!node) throw new Error('Text not found')
         return {
           textDecoration: node.textDecoration,
@@ -75,7 +75,7 @@ export function typeDetailsDriver(page: Page) {
     },
 
     undo() {
-      return page.evaluate(() => window.openPencil?.getStore?.().undoAction())
+      return page.evaluate(() => window.onnich?.getStore?.().undoAction())
     }
   }
 }

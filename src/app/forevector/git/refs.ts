@@ -1,5 +1,5 @@
 /**
- * Forevector: where a Tomadora branch lives in git (user, 2026-12-04: task branches are pushed
+ * Where a Onnich branch lives in git (user, 2026-12-04: task branches are pushed
  * automatically once they have commits). A person's task branch is
  * `refs/heads/tomadora/<slug>-<branch id>`, an agent's `refs/heads/agents/<agent>/<slug>-<branch
  * id>`. The branch id keeps two branches with one name apart, and the name stays the same for the
@@ -31,7 +31,7 @@ export interface BranchRefInput {
   readonly agent?: string | null
 }
 
-/** The full ref of a Tomadora branch in the file's repository. */
+/** The full ref of a Onnich branch in the file's repository. */
 export function branchRefName(branch: BranchRefInput): string {
   const leaf = `${refSlug(branch.name)}-${refSlug(branch.id)}`
   return branch.agent
@@ -39,7 +39,7 @@ export function branchRefName(branch: BranchRefInput): string {
     : `refs/heads/tomadora/${leaf}`
 }
 
-/** Whether a ref is one Tomadora makes and may commit to without checking it out. */
-export function isTomadoraRef(ref: string): boolean {
+/** Whether a ref is one Onnich makes and may commit to without checking it out. */
+export function isOnnichRef(ref: string): boolean {
   return /^refs\/heads\/(?:tomadora|agents\/[a-z0-9-]+)\/[a-z0-9-]+$/u.test(ref)
 }

@@ -1,18 +1,18 @@
 import { countBy } from 'es-toolkit/array'
 import { isEmptyObject, isPlainObject } from 'es-toolkit/predicate'
 
-import type { ColorProfile, Effect, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { lineHeightPixels, textLengthPixels } from '@open-pencil/scene-graph/text'
+import type { ColorProfile, Effect, SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { lineHeightPixels, textLengthPixels } from '@onnich/scene-graph/text'
 import {
   effectBindingField,
   effectBindingTarget,
   type EffectBindingProperty
-} from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/variables'
 
 import { toFigmaEffect } from '#core/figma-api/effects'
 
 import { pathName, placeTokens, tokenPath, tokenReference } from './paths'
-import { OPENPENCIL_EXTENSION, type DesignToken, type DesignTokenIssue } from './types'
+import { ONNICH_EXTENSION, type DesignToken, type DesignTokenIssue } from './types'
 import { colorTokenValue, dimensionTokenValue, trimNumber } from './values'
 
 /** Where a variable's token sits, for references to it. */
@@ -96,7 +96,7 @@ export function typographyValue(
   }
 }
 
-/** A text style as a typography token; its own fields ride along so OpenPencil reads it back exactly. */
+/** A text style as a typography token; its own fields ride along so Onnich reads it back exactly. */
 function typographyToken(
   graph: SceneGraph,
   node: SceneNode,
@@ -107,7 +107,7 @@ function typographyToken(
     $type: 'typography',
     $value: typographyValue(node, bound),
     $extensions: {
-      [OPENPENCIL_EXTENSION]: {
+      [ONNICH_EXTENSION]: {
         text: {
           fontFamily: node.fontFamily,
           fontWeight: node.fontWeight,
@@ -190,7 +190,7 @@ function effectReferences(node: SceneNode, references: TokenReferences): ShadowR
 
 /**
  * An effect style's shadows as a shadow token. Effects a shadow token cannot express, such as
- * blurs or hidden shadows, ride along whole in OpenPencil's extension, in the plugin API's shape;
+ * blurs or hidden shadows, ride along whole in Onnich's extension, in the plugin API's shape;
  * a style with no visible shadow has no token.
  */
 function shadowToken(
@@ -211,7 +211,7 @@ function shadowToken(
   // Bindings ride along so a file read back binds them where `$value` has no place for them.
   const own: Record<string, unknown> = ownBindings(graph, node, bindings)
   if (!exact) {
-    // Forevector: shader effects have no place in Figma's effect list.
+    // Shader effects have no place in Figma's effect list.
     own.effects = node.effects
       .filter((effect) => effect.type !== 'SHADER')
       .map((effect) => toFigmaEffect(effect))
@@ -219,7 +219,7 @@ function shadowToken(
     own.colorSpace = graph.documentColorSpace
   }
   if (isEmptyObject(own)) return { $type: 'shadow', $value }
-  return { $type: 'shadow', $value, $extensions: { [OPENPENCIL_EXTENSION]: own } }
+  return { $type: 'shadow', $value, $extensions: { [ONNICH_EXTENSION]: own } }
 }
 
 /** Whether a style's token writes a reference for this bound field. */
@@ -273,19 +273,19 @@ export function styleTokens(
   return { tokens, issues }
 }
 
-/** Keeps a name the token path could not hold, such as one with a `.`, in OpenPencil's extension. */
+/** Keeps a name the token path could not hold, such as one with a `.`, in Onnich's extension. */
 export function withOriginalName(
   token: DesignToken,
   name: string,
   path: readonly string[]
 ): DesignToken {
   if (pathName(path) === name) return token
-  const own = token.$extensions?.[OPENPENCIL_EXTENSION]
+  const own = token.$extensions?.[ONNICH_EXTENSION]
   return {
     ...token,
     $extensions: {
       ...token.$extensions,
-      [OPENPENCIL_EXTENSION]: { ...(isPlainObject(own) ? own : {}), name }
+      [ONNICH_EXTENSION]: { ...(isPlainObject(own) ? own : {}), name }
     }
   }
 }

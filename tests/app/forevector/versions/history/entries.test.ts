@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { DocumentVersion } from '@open-pencil/cloud/contract'
-import { DAY_MS, MINUTE_MS } from '@open-pencil/std/timing'
+import type { DocumentVersion } from '@onnich/cloud/contract'
+import { DAY_MS, MINUTE_MS } from '@onnich/std/timing'
 
 import { dayName, fileHistory, historyByDay } from '@/app/forevector/versions/history/entries'
 import { runSnapshotKey } from '@/app/forevector/versions/history/runs'

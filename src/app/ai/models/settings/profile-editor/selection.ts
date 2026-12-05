@@ -7,7 +7,7 @@ import {
   type AIProviderID,
   type ModelOption,
   providerKind
-} from '@open-pencil/core/constants'
+} from '@onnich/core/constants'
 
 import { AGENT_CHOICE_CATEGORIES, type AgentChoiceCategory } from '@/app/ai/agents/acp/options'
 import type { AIModelProfileDraft, AIModelCapability } from '@/app/ai/models'
@@ -16,7 +16,7 @@ import { useProviderModelCatalog } from '@/app/ai/models/catalog/use'
 import { profileModelID } from '@/app/ai/models/language-model'
 import { modelPickerOptions, type ModelPickerLabels } from '@/app/ai/models/picker/options'
 import { supportsThinkingLevel } from '@/app/ai/models/thinking'
-import { OPENPENCIL_AI_PROVIDER } from '@/app/ai/providers/openpencil/provider'
+import { ONNICH_AI_PROVIDER } from '@/app/ai/providers/onnich/provider'
 
 import { HOST_AGENT_MODELS, useAgentModelSelection, type AgentModelSource } from './agent'
 import { useCloudModelSelection } from './cloud'
@@ -233,7 +233,7 @@ export function useProfileModelSelection(
     draft.customBaseURL = ''
     draft.customAPIType = 'completions'
     draft.agentChoices = {}
-    if (providerID !== OPENPENCIL_AI_PROVIDER) draft.cloudWorkspaceId = undefined
+    if (providerID !== ONNICH_AI_PROVIDER) draft.cloudWorkspaceId = undefined
     if (isACP.value || isHarness.value) {
       draft.capabilities = ['tools']
       followImageInput = isACP.value

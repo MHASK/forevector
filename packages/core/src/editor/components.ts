@@ -1,4 +1,4 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@onnich/scene-graph'
 
 import { createComponentAuthoringActions } from './components/authoring'
 import { createBehaviourActions } from './components/behaviours'
@@ -92,7 +92,7 @@ export function createComponentActions(ctx: EditorContext) {
     ...createComponentAuthoringActions(ctx),
     ...createSlotAuthoringActions(ctx),
     ...createBehaviourActions(ctx, variantActions),
-    // Forevector: Reset, Push changes, Swap instance, Create multiple components, descriptions.
+    // Reset, Push changes, Swap instance, Create multiple components, descriptions.
     ...createInstanceEditActions(ctx)
   }
 }

@@ -1,11 +1,11 @@
 import { expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { materializeDocument, parseFigBuffer } from '@open-pencil/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { readFixture } from '@open-pencil/test-support/fig/fixtures'
-import { capturedFigRecordsSchema } from '@open-pencil/test-support/fig/schema'
+import { createEditor } from '@onnich/core'
+import { exportFigFile } from '@onnich/core/io/formats/fig'
+import { materializeDocument, parseFigBuffer } from '@onnich/fig'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { readFixture } from '@onnich/test-support/fig/fixtures'
+import { capturedFigRecordsSchema } from '@onnich/test-support/fig/schema'
 
 const fixture = readFixture('nested-binding-ownership-records.json', capturedFigRecordsSchema)
 

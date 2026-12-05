@@ -2,7 +2,7 @@
 import { compact } from 'es-toolkit'
 import { computed, onMounted, ref } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   isIceURL,
@@ -24,7 +24,7 @@ import AppTextarea from '@/components/ui/input/AppTextarea.vue'
 import AppSwitch from '@/components/ui/toggle/AppSwitch.vue'
 
 /**
- * Forevector: where live-sharing rooms meet and relay when no team server provides it: a
+ * Where live-sharing rooms meet and relay when no team server provides it: a
  * signaling broker, STUN and TURN servers, and the opt-in to public ones, which stays off unless
  * the person turns it on.
  */

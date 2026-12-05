@@ -1,5 +1,5 @@
 /**
- * Forevector: everyone working on a room's file, as an agent asks with `get_collaborators`: the
+ * Everyone working on a room's file, as an agent asks with `get_collaborators`: the
  * people, each with the page they are on, what they selected and the frames that is in, and the
  * cursor chat they are typing (`forevector/presence/chat`), read only; and the agents, each with
  * whose it is, what it is doing, what it said it works on, and the frames it holds

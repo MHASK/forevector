@@ -2,15 +2,15 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@onnich/scene-graph'
 import {
   animatedLayers,
   animationSlide,
   animationTarget,
   slideSettings
-} from '@open-pencil/scene-graph/slides'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
+} from '@onnich/scene-graph/slides'
+import { useMessages } from '@onnich/vue/i18n'
+import { useSceneComputed } from '@onnich/vue/internal/scene-computed'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import animateTheme from '@/theme/slides/animate'

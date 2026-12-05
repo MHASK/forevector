@@ -1,12 +1,12 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { getAxisAlignedWorldBounds, getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import { canCreateInstance } from '@open-pencil/scene-graph/instances'
+import type { SceneNode } from '@onnich/scene-graph'
+import { getAxisAlignedWorldBounds, getWorldMatrix } from '@onnich/scene-graph/coordinate'
+import { canCreateInstance } from '@onnich/scene-graph/instances'
 import {
   cloneInstanceOverrideState,
   type InstanceOverrideState
-} from '@open-pencil/scene-graph/instances/overrides'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph/instances/overrides'
+import Matrix from '@onnich/scene-graph/matrix'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import { prepareSlotEdits } from '#core/editor/components/slots'
 import type { EditorContext } from '#core/editor/types'

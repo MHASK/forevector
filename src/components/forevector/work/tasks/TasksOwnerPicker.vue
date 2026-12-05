@@ -10,7 +10,7 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed, type HTMLAttributes } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { peopleOf, type TaskPerson } from '@/app/forevector/work/tasks/view/people'
 import { ownersFace } from '@/app/forevector/work/tasks/view/text'
@@ -20,7 +20,7 @@ import { menuItem, useMenuUI } from '@/components/ui/menu/menu'
 import menuTheme from '@/theme/forevector/work/tasks/menu'
 
 /**
- * Forevector: who a task is for, Aura's `TaskOwnerPicker` drawn `inline` (aura-shell
+ * Who a task is for, Aura's `TaskOwnerPicker` drawn `inline` (aura-shell
  * `components/ui/tasks-form.tsx:31-138`): a quiet button naming nobody, one or two people, or the
  * first and how many more, opening a checklist that stays open while several are ticked, Unassigned
  * at its top. `xs` on a property row, `sm` beside the create dialog's other pickers.

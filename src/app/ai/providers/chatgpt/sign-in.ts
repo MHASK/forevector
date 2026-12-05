@@ -1,7 +1,7 @@
 import { invoke } from '@tauri-apps/api/core'
 import * as v from 'valibot'
 
-import { messageStores } from '@open-pencil/vue/i18n'
+import { messageStores } from '@onnich/vue/i18n'
 
 import { openExternalLink } from '@/app/shell/ui'
 import { tauriFetch } from '@/app/tauri/http'

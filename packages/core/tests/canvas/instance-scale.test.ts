@@ -1,21 +1,21 @@
 import { expect, test } from 'bun:test'
 import { resolve } from 'node:path'
 
-import { createEditor } from '@open-pencil/core'
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { renderNodesToImage } from '@open-pencil/core/io/formats/raster'
-import { materializeDocument } from '@open-pencil/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { rescaleNodeTree } from '@open-pencil/scene-graph/scaling'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { readFixture } from '@open-pencil/test-support/fig/fixtures'
-import { inheritedNestedBindingRecords } from '@open-pencil/test-support/fig/nested-binding'
+import { createEditor } from '@onnich/core'
+import { SkiaRenderer } from '@onnich/core/canvas'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import { renderNodesToImage } from '@onnich/core/io/formats/raster'
+import { materializeDocument } from '@onnich/fig'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { rescaleNodeTree } from '@onnich/scene-graph/scaling'
+import { expectDefined } from '@onnich/test-support/assert'
+import { readFixture } from '@onnich/test-support/fig/fixtures'
+import { inheritedNestedBindingRecords } from '@onnich/test-support/fig/nested-binding'
 import {
   capturedFigRecordsSchema,
   nestedLayoutScaleFixtureSchema
-} from '@open-pencil/test-support/fig/schema'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+} from '@onnich/test-support/fig/schema'
+import { FIXTURES } from '@onnich/test-support/paths'
 const fixture = readFixture('nested-layout-scale.json', nestedLayoutScaleFixtureSchema)
 
 const declared = readFixture('nested-binding-ownership-records.json', capturedFigRecordsSchema)

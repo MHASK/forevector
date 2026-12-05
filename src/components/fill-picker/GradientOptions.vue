@@ -3,9 +3,9 @@ import { PopoverClose, PopoverContent, PopoverPortal, PopoverTrigger } from 'rek
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { Fill, GradientInterpolation } from '@open-pencil/scene-graph'
-import { DEFAULT_GRADIENT_TRANSFORM } from '@open-pencil/scene-graph/gradient'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { Fill, GradientInterpolation } from '@onnich/scene-graph'
+import { DEFAULT_GRADIENT_TRANSFORM } from '@onnich/scene-graph/gradient'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   INTERPOLATION_SPACES,
@@ -51,7 +51,7 @@ const interpolations = computed<AppSelectOption<GradientInterpolation>[]>(() => 
 </script>
 
 <template>
-  <!-- Forevector: the measured Gradient options popover: the angle, flip and a quarter turn, and
+  <!-- The measured Gradient options popover: the angle, flip and a quarter turn, and
   Distribute colors, which spaces the stops evenly. -->
   <AppPopoverRoot>
     <PopoverTrigger as-child>
@@ -95,7 +95,7 @@ const interpolations = computed<AppSelectOption<GradientInterpolation>[]>(() => 
               <icon-lucide-rotate-cw class="size-3" />
             </IconButton>
           </div>
-          <!-- Forevector: the space the stops blend in; plain sRGB is stored as no setting. -->
+          <!-- The space the stops blend in; plain sRGB is stored as no setting. -->
           <div :class="blend.row()">
             <span>{{ picker.gradientInterpolation }}</span>
             <AppSelect

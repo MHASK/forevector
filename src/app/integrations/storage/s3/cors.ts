@@ -3,17 +3,17 @@ import { compact } from 'es-toolkit/array'
 
 import { IS_BROWSER, WEB_APP_ORIGIN } from '@/constants'
 
-/** Origins OpenPencil may run from when calling S3 from the browser. */
+/** Origins Onnich may run from when calling S3 from the browser. */
 export const CLOUD_CORS_STATIC_ORIGINS = [
   // Exact production origin — providers without partial-wildcard support
   // (e.g. R2) need it verbatim even when CORS is configured from dev.
   WEB_APP_ORIGIN,
-  // Wildcards: any tomadora.com subdomain and any local dev port (Forevector: never upstream's
-  // openpencil.dev or its Pages previews, which have no business with a team's bucket). S3/B2 allow one '*' per origin.
+  // Wildcards: any onnich.com subdomain and any local dev port (never another
+  // site or its Pages previews, which have no business with a team's bucket). S3/B2 allow one '*' per origin.
   // collectCloudCORSOrigins() also appends the current origin, so strict
   // providers still get an exact match for wherever the app is running when
   // CORS is applied.
-  'https://*.tomadora.com',
+  'https://*.onnich.com',
   'http://localhost:*',
   'http://127.0.0.1:*'
 ] as const

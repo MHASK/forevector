@@ -1,14 +1,14 @@
 import { pick } from 'es-toolkit/object'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@onnich/scene-graph'
 import {
   applyComponentPropertyValue,
   componentPropertyDefinitions,
   findComponentPropertyTargets,
   recordAssignmentOverride
-} from '@open-pencil/scene-graph/components'
-import { findInstanceAncestor } from '@open-pencil/scene-graph/instances'
-import { cloneInstanceOverrideState } from '@open-pencil/scene-graph/instances/overrides'
+} from '@onnich/scene-graph/components'
+import { findInstanceAncestor } from '@onnich/scene-graph/instances'
+import { cloneInstanceOverrideState } from '@onnich/scene-graph/instances/overrides'
 
 import type { EditorContext } from '#core/editor/types'
 

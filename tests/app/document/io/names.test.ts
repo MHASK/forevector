@@ -26,7 +26,7 @@ describe('document names from paths', () => {
   })
 })
 
-// Forevector: Save As offers the document's own name.
+// Save As offers the document's own name.
 describe('Save As names', () => {
   test('offer the document’s name, under its kind’s extension', () => {
     expect(saveAsFileName('Coffee roaster', 'design')).toBe('Coffee roaster.fig')

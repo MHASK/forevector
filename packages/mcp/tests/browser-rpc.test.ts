@@ -4,7 +4,7 @@ import { createServer, type Server } from 'node:http'
 
 import { WebSocket, WebSocketServer } from 'ws'
 
-import { AUTOMATION_SUPERSEDED_CLOSE_CODE } from '@open-pencil/collab/automation'
+import { AUTOMATION_SUPERSEDED_CLOSE_CODE } from '@onnich/collab/automation'
 
 import { createMCPAccess } from '#mcp/auth'
 import { createBrowserRPCBridge } from '#mcp/browser-rpc'
@@ -169,7 +169,7 @@ describe('BrowserRpcBridge reconnection', () => {
     expect(elapsed).toBeLessThan(5_000)
   })
 
-  // Forevector: the older editor learns it was superseded, so it waits for focus to take MCP back.
+  // The older editor learns it was superseded, so it waits for focus to take MCP back.
   test('closes the superseded browser with the superseded code', async () => {
     const pairA = await setupWsPair()
     track(pairA)
@@ -313,11 +313,11 @@ describe('BrowserRpcBridge reconnection', () => {
 
     // No browser registered — sendRPC rejects as not connected, saying none ever registered.
     await expect(bridge.sendRPC(RPC_BODY)).rejects.toThrow(
-      'Tomadora app is not connected. No Tomadora editor has connected to this MCP server'
+      'Onnich app is not connected. No Onnich editor has connected to this MCP server'
     )
   })
 
-  // Forevector: an editor that left is told apart from one that never came.
+  // An editor that left is told apart from one that never came.
   test('sendRPC says the editor disconnected once a registered one leaves', async () => {
     const pair = await setupWsPair()
     track(pair)
@@ -334,7 +334,7 @@ describe('BrowserRpcBridge reconnection', () => {
       })
     }
     await expect(bridge.sendRPC(RPC_BODY)).rejects.toThrow(
-      /The Tomadora editor disconnected from this MCP server \d+ s ago/
+      /The Onnich editor disconnected from this MCP server \d+ s ago/
     )
   })
 

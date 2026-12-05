@@ -3,10 +3,10 @@
  * (`512w`, `64h`) in one field, a suffix that names the file, and SVG's options. Turns a setting
  * into what the export pipeline renders.
  */
-import type { ExportSetting, ExportSize, SceneNode } from '@open-pencil/scene-graph'
-import { EXPORT_OPTION_DEFAULTS, type ExportFormatId } from '@open-pencil/scene-graph/export-format'
-import { clampExportScale } from '@open-pencil/scene-graph/export-scale'
-import { EXPORT_FORMAT_OPTIONS } from '@open-pencil/vue/document/export'
+import type { ExportSetting, ExportSize, SceneNode } from '@onnich/scene-graph'
+import { EXPORT_OPTION_DEFAULTS, type ExportFormatId } from '@onnich/scene-graph/export-format'
+import { clampExportScale } from '@onnich/scene-graph/export-scale'
+import { EXPORT_FORMAT_OPTIONS } from '@onnich/vue/document/export'
 
 import type { ExportOptions } from '@/app/document/export/types'
 

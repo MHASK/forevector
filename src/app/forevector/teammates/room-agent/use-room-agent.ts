@@ -1,5 +1,5 @@
 /**
- * Forevector: the shared agent sessions of the active tab's room, for the Share popover
+ * The shared agent sessions of the active tab's room, for the Share popover
  * (`src/components/forevector/teammates/RoomAgentSession.vue`): our agents we may share, the one
  * we share with its transcript and controls, and the sessions others share with us.
  */

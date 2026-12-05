@@ -1,5 +1,5 @@
 /**
- * Forevector: where an agent's question shows. Under its call, while a transcript on screen shows
+ * Where an agent's question shows. Under its call, while a transcript on screen shows
  * that call (`showInline`). Otherwise with the other questions: in the editor's chat while a file
  * is in front, with a quiet count on the rail's Agents item while that chat is not open; in the
  * canvas's own agent chat while an artboard canvas is in front, with the same count on its rail

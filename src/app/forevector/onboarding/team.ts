@@ -17,7 +17,7 @@ import {
 import { homeLocation } from '@/app/home/location'
 
 /**
- * Forevector: the team step. A company is one workspace on the server, so the person picks
+ * The team step. A company is one workspace on the server, so the person picks
  * theirs, which Home then opens on, joins one an invitation waits with, or makes one. The
  * server's community gallery is no team. Each team says the person's part in it and how many
  * people are in it.

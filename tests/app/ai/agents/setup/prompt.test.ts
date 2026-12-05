@@ -12,12 +12,12 @@ describe('coding agent setup prompt', () => {
     expect(prompt).toContain('`cursor-agent login`')
   })
 
-  // Forevector: the desktop app ships its MCP server, so only the agent is installed.
+  // The desktop app ships its MCP server, so only the agent is installed.
   test('installs only the agent, and names connecting it from a terminal', () => {
     const prompt = codingAgentSetupPrompt('codex')
-    expect(prompt).toContain('the MCP server that comes with Tomadora')
+    expect(prompt).toContain('the MCP server that comes with Onnich')
     expect(prompt).toContain('Settings → AI → "Connect a terminal agent"')
-    expect(prompt).not.toMatch(/openpencil|open-pencil/i)
+    expect(prompt).not.toMatch(/open-?pencil/i)
   })
 
   test('gives an npm-installed agent its install command', () => {

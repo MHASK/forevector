@@ -1,5 +1,5 @@
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { emptyBehaviour, withBehaviour } from '@open-pencil/scene-graph/behaviours'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import { emptyBehaviour, withBehaviour } from '@onnich/scene-graph/behaviours'
 
 import { collapsibleSet, toggleSet } from './controls'
 import { COLORS, componentSet, slot, withTextProperty } from './sets'

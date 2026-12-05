@@ -1,8 +1,8 @@
 import { inject, provide } from 'vue'
 import type { InjectionKey, MaybeRefOrGetter } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
-import type { ColorProfile } from '@open-pencil/scene-graph'
+import type { Editor } from '@onnich/core'
+import type { ColorProfile } from '@onnich/scene-graph'
 
 import {
   isolateCanvasPresentation,
@@ -11,12 +11,12 @@ import {
 } from '#vue/controls/color-model/space'
 
 /**
- * Injection key for the current OpenPencil editor instance.
+ * Injection key for the current Onnich editor instance.
  *
  * Most SDK consumers should use {@link provideEditor} and {@link useEditor}
  * instead of interacting with this symbol directly.
  */
-export const EDITOR_KEY: InjectionKey<Editor> = Symbol('open-pencil-editor')
+export const EDITOR_KEY: InjectionKey<Editor> = Symbol('onnich-editor')
 
 export interface ProvideEditorOptions {
   /**
@@ -28,7 +28,7 @@ export interface ProvideEditorOptions {
 }
 
 /**
- * Provides an OpenPencil editor instance to the current Vue subtree.
+ * Provides an Onnich editor instance to the current Vue subtree.
  *
  * Call this once near the top of your editor shell so descendant composables
  * and headless primitives can access the editor with {@link useEditor}.
@@ -45,7 +45,7 @@ export function provideEditor(editor: Editor, options: ProvideEditorOptions = {}
 }
 
 /**
- * Returns the current injected OpenPencil editor.
+ * Returns the current injected Onnich editor.
  *
  * Throws if called outside a subtree where {@link provideEditor} has already
  * been called.
@@ -53,9 +53,9 @@ export function provideEditor(editor: Editor, options: ProvideEditorOptions = {}
 export function useEditor(): Editor {
   const editor = inject(EDITOR_KEY)
   if (!editor) {
-    // Forevector: messages carry the rebranded prefix.
+    // Messages carry the rebranded prefix.
     throw new Error(
-      '[tomadora] useEditor() called without an injected editor. ' +
+      '[onnich] useEditor() called without an injected editor. ' +
         'Call provideEditor(editor) near the top of your Vue subtree first.'
     )
   }

@@ -16,7 +16,7 @@ export interface QueuedMessage {
   submission: ChatSubmission
 }
 
-/** One chat's waiting messages. Forevector: each chat instance (`instance.ts`) has its own. */
+/** One chat's waiting messages. Each chat instance (`instance.ts`) has its own. */
 export interface MessageQueue {
   /** Messages the person wrote while the agent was working, in the order they wrote them. */
   readonly queuedMessages: ComputedRef<readonly QueuedMessage[]>

@@ -1,5 +1,5 @@
 /*
- * Forevector: cursor chat, as a small state machine. `/` on the canvas opens a bubble at your
+ * Cursor chat, as a small state machine. `/` on the canvas opens a bubble at your
  * cursor; what you type shows beside your cursor for everyone in the room as you type it; Enter
  * keeps it there a few seconds before it fades, and Escape takes it away. It lives only in the
  * room's presence: nothing is stored, nothing reaches the document, its history, or undo.

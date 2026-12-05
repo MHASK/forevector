@@ -12,7 +12,7 @@ import {
 import { uuidParamSchema } from './params'
 import { at } from './route'
 
-/** Forevector: what a project space route may answer besides its result. */
+/** What a project space route may answer besides its result. */
 export const WORK_ERRORS = {
   not_found: {},
   forbidden: {},
@@ -31,7 +31,7 @@ const taskParamsSchema = v.object({
 })
 
 /**
- * Forevector: the server's text copy of a project's work space (`../work.ts`): members pull what
+ * The server's text copy of a project's work space (`../work.ts`): members pull what
  * their copy lacks, editors push what the server lacks, and taking a run its runner left is decided
  * here when the server can be reached. Every route takes a signed-in session alone.
  */

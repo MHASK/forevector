@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 import { writeCloudMCPCatalog } from '#mcp-catalog/catalog'
 
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools'
+import { resolveWorkspaceRoot } from '@onnich/package-artifacts-tools'
 
 await writeCloudMCPCatalog(await resolveWorkspaceRoot(process.cwd()))

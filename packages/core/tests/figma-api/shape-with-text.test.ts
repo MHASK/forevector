@@ -2,9 +2,9 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 
 import { pick } from 'es-toolkit'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { shapeWithTextFrameFields } from '@open-pencil/scene-graph/generated'
-import { registerTestFont } from '@open-pencil/test-support/fonts/bundled'
+import { SceneGraph } from '@onnich/scene-graph'
+import { shapeWithTextFrameFields } from '@onnich/scene-graph/generated'
+import { registerTestFont } from '@onnich/test-support/fonts/bundled'
 
 import { FigmaAPI } from '#core/figma-api'
 

@@ -1,5 +1,5 @@
 /**
- * Forevector: the tabs whose last save went to a branch, so the file header says so plainly (user,
+ * The tabs whose last save went to a branch, so the file header says so plainly (user,
  * 2026-12-04): "Saved to <branch> · the file on disk updates when you merge", with Review & merge.
  * No toast and no dialog: the line stays in the header until the tab's next edit.
  */

@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { VectorNetwork } from '@open-pencil/scene-graph'
-import { parseSVGPath } from '@open-pencil/scene-graph/parse-path'
+import type { VectorNetwork } from '@onnich/scene-graph'
+import { parseSVGPath } from '@onnich/scene-graph/parse-path'
 import {
   mergeVectorNetworks,
   vectorNetworkPaths,
   vectorNetworkToSVGPaths
-} from '@open-pencil/scene-graph/vector-network'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@onnich/scene-graph/vector-network'
+import { expectDefined } from '@onnich/test-support/assert'
 function lineNetwork(x: number): VectorNetwork {
   return {
     vertices: [

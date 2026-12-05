@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import * as v from 'valibot'
 import type { HeadConfig } from 'vitepress'
 
-export const BASE = 'https://openpencil.dev'
+export const BASE = 'https://onnich.com'
 
 const docsRoot = fileURLToPath(new URL('..', import.meta.url))
 
@@ -22,25 +22,19 @@ const { version } = v.parse(
 const SOFTWARE_APPLICATION = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name: 'OpenPencil',
+  name: 'Onnich',
   applicationCategory: 'DesignApplication',
   operatingSystem: 'Windows, macOS, Linux, Web',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  url: 'https://cloud.openpencil.dev',
+  url: 'https://onnich.com',
   description:
     'Open-source design editor that opens Figma .fig files, runs locally, and is programmable by you or your AI agent.',
   softwareVersion: version,
   license: 'https://opensource.org/licenses/MIT',
   screenshot: `${BASE}/screenshot.png`,
   downloadUrl: `${BASE}/download`,
-  // Another, unrelated project is also named OpenPencil; these profiles say which one this is.
-  sameAs: [
-    'https://github.com/open-pencil/open-pencil',
-    'https://www.npmjs.com/package/@open-pencil/cli',
-    'https://x.com/openpencildev',
-    'https://alternativeto.net/software/open-pencil/about/',
-    'https://openalternative.co/openpencil'
-  ],
+  // Onnich's own profiles only.
+  sameAs: ['https://github.com/MHASK/forevector'],
   featureList: [
     'Opens and saves Figma .fig files',
     'AI agents that design on the canvas with your own provider keys',
@@ -75,13 +69,12 @@ export const siteHead: [string, Record<string, string>][] = [
     { rel: 'alternate', type: 'text/plain', title: 'llms-full.txt', href: '/llms-full.txt' }
   ],
   ['meta', { property: 'og:type', content: 'website' }],
-  ['meta', { property: 'og:site_name', content: 'OpenPencil' }],
+  ['meta', { property: 'og:site_name', content: 'Onnich' }],
   ['meta', { property: 'og:image', content: `${BASE}/social.png` }],
   ['meta', { property: 'og:image:width', content: '2400' }],
   ['meta', { property: 'og:image:height', content: '1260' }],
-  ['meta', { property: 'og:image:alt', content: 'OpenPencil — Open-Source Design Editor' }],
+  ['meta', { property: 'og:image:alt', content: 'Onnich — Open-Source Design Editor' }],
   ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-  ['meta', { name: 'twitter:site', content: '@openpencildev' }],
   ['meta', { name: 'twitter:image', content: `${BASE}/social.png` }]
 ]
 
@@ -182,7 +175,7 @@ export function applyPageSeo(pageData: PageDataLike): void {
   head.push(['link', { rel: 'alternate', hreflang: 'x-default', href: enSlug }])
 
   if (pageData.title) {
-    const ogTitle = `${pageData.title} — OpenPencil`
+    const ogTitle = `${pageData.title} — Onnich`
     head.push(['meta', { property: 'og:title', content: ogTitle }])
     head.push(['meta', { name: 'twitter:title', content: ogTitle }])
   }

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { moveFileKey } from '@/app/forevector/versions/app/file-keys'
 import { branchesOf } from '@/app/forevector/versions/model'

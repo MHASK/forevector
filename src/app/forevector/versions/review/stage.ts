@@ -1,12 +1,12 @@
 /**
- * Forevector: the geometry of the Review screen's canvas (plans: `diff.md`, Simplified for design).
+ * The geometry of the Review screen's canvas (plans: `diff.md`, Simplified for design).
  * A screen's before and after images are laid on one stage in the screen's own coordinates, so the
  * two sides line up and a changed layer's outline sits over both; the view pans and zooms the
  * stage, and side by side locks both sides to one view. Also where a changed layer sits in its
  * screen, and which one a click lands on.
  */
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import type { SceneGraph } from '@onnich/scene-graph'
+import type { Rect } from '@onnich/scene-graph/primitives'
 
 import type { FrameDiffRender, FrameImage } from '@/app/forevector/versions/engine/types'
 

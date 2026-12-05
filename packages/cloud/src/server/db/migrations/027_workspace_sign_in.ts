@@ -3,7 +3,7 @@ import type { Kysely } from 'kysely'
 import { addChecks, addIndexes, dropTables, now, required, ROLES } from './schema'
 
 /**
- * Forevector: how people join a workspace without an emailed invitation. A workspace claims email
+ * How people join a workspace without an emailed invitation. A workspace claims email
  * domains, and someone who signs in with a verified address there joins at the role it sets,
  * viewer until an administrator says otherwise; a domain belongs to one workspace on the server.
  * An invite link lets anyone holding it join the workspace, or one of its teams, at a role until

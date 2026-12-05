@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useHomeStarred } from '@/app/forevector/starred'
 import FileBrowserFolder from '@/components/forevector/home/FileBrowserFolder.vue'
@@ -9,7 +9,7 @@ import { fileBrowser } from '@/components/forevector/home/ui'
 import type { CloudProjectCard } from './types'
 
 /**
- * Forevector: projects as Figma's file browser shows folders: cards, or rows, under the name of the
+ * Projects as Figma's file browser shows folders: cards, or rows, under the name of the
  * team each belongs to when they come from more than one.
  */
 const { groups } = defineProps<{
@@ -20,7 +20,7 @@ const emit = defineEmits<{ open: [id: string] }>()
 
 const files = useMessages('files')
 const ui = fileBrowser()
-// Forevector: a project is starred on the server, as Figma stars a folder.
+// A project is starred on the server, as Figma stars a folder.
 const stars = useHomeStarred()
 const starOf = (id: string) => ({ source: 'cloud', target: { type: 'project', id } }) as const
 </script>

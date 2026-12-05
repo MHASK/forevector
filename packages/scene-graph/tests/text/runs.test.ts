@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { StyleRun } from '@open-pencil/scene-graph'
+import type { StyleRun } from '@onnich/scene-graph'
 import {
   appendStyleRun,
   characterOverrides,
   styleRunAt,
   styleRunPieces,
   textLanguageAt
-} from '@open-pencil/scene-graph/text'
+} from '@onnich/scene-graph/text'
 
 const BOLD = { fontWeight: 700 }
 const ITALIC = { italic: true }

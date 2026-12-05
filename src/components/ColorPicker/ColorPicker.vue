@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import type { VNode } from 'vue'
 
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import type { OkHCLControls } from '@open-pencil/vue/controls/color-model'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { ColorPickerRoot, type PickerCancelCause } from '@open-pencil/vue/primitives/ColorPicker'
+import type { Color } from '@onnich/scene-graph/primitives'
+import type { OkHCLControls } from '@onnich/vue/controls/color-model'
+import { useMessages } from '@onnich/vue/i18n'
+import { ColorPickerRoot, type PickerCancelCause } from '@onnich/vue/primitives/ColorPicker'
 
 import ColorPickerPanel from '@/components/color-picker-panel/ColorPickerPanel.vue'
 import { useEyedropperKeepOpen } from '@/components/color-picker-panel/eyedropper'
@@ -59,7 +59,7 @@ const keepOpen = eyedropper ? useEyedropperKeepOpen() : undefined
         <FillSwatchTrigger :fill="solidFill(color)" :label="pickerMessages.editColor" />
       </slot>
     </template>
-    <!-- Forevector: the measured 530 x 292 picker on the panel grey, radius 6. Settings has no
+    <!-- The measured 530 x 292 picker on the panel grey, radius 6. Settings has no
     document behind it to sample, nor always an editor to sample with, so it may go without the
     eyedropper. -->
     <template #default="{ color: currentColor, update }">

@@ -25,7 +25,7 @@ import { dateString } from '#cloud/server/sharing/contracts'
 import { uniq } from 'es-toolkit'
 import type { ExpressionBuilder, Kysely, Transaction } from 'kysely'
 
-import { extractFigThumbnailFromReader } from '@open-pencil/fig'
+import { extractFigThumbnailFromReader } from '@onnich/fig'
 
 type DocumentExpression = ExpressionBuilder<CloudDatabase, 'document'>
 

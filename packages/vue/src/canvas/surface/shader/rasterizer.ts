@@ -1,5 +1,5 @@
-import type { ShaderRasterizer } from '@open-pencil/core'
-import { stillFrameEncoding } from '@open-pencil/scene-graph/paints'
+import type { ShaderRasterizer } from '@onnich/core'
+import { stillFrameEncoding } from '@onnich/scene-graph/paints'
 
 /** Whether this browser can draw shaders, which need WebGPU. */
 export function canDrawShaders(): boolean {

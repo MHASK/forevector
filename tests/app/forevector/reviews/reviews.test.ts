@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@onnich/scene-graph'
 import {
   agentReviewerId,
   approvalIsCurrent,
@@ -8,8 +8,8 @@ import {
   decideReview,
   readComments,
   reviewState
-} from '@open-pencil/scene-graph/comments'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@onnich/scene-graph/comments'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { createEditorStore, type EditorStore } from '@/app/editor/session'
 import { changeComments, decide, requestReview } from '@/app/forevector/reviews/actions'

@@ -3,34 +3,34 @@ import { copyFile, mkdir, writeFile } from 'node:fs/promises'
 import { cloudDeployPath, cloudPackagePath } from '#cloud-tests/helpers/paths'
 import { composeCommand, runProcess } from '#cloud-tests/helpers/process'
 
-import { repoPath } from '@open-pencil/test-support/paths'
+import { repoPath } from '@onnich/test-support/paths'
 
 // Runs the Cloudflare Worker under `wrangler dev`, against PostgreSQL and SeaweedFS from Compose,
 // then checks it from outside as clients reach it: see checks.ts. The Worker is a copy of the
 // deploy/cloudflare template in deploy/generated, with a TOML for these services, as a
 // self-hosted deployment would be.
 const deployDirectory = cloudDeployPath()
-// Forevector: Tomadora's names.
-const compose = composeCommand(`tomadora-cloud-workers-e2e-${process.pid}`, 'compose.yml')
+// Onnich's names.
+const compose = composeCommand(`onnich-cloud-workers-e2e-${process.pid}`, 'compose.yml')
 const portOffset = process.pid % 1_000
 const workerPort = 23_000 + portOffset
-const databaseURL = `postgresql://openpencil:openpencil-development-password@127.0.0.1:${20_000 + portOffset}/openpencil`
+const databaseURL = `postgresql://onnich:onnich-development-password@127.0.0.1:${20_000 + portOffset}/onnich`
 const s3Endpoint = `http://127.0.0.1:${21_000 + portOffset}`
 const secrets = {
   BETTER_AUTH_SECRET: 'cloudflare-e2e-secret-at-least-32-characters',
-  S3_ACCESS_KEY_ID: 'openpencil',
-  S3_SECRET_ACCESS_KEY: 'openpencil-development-secret'
+  S3_ACCESS_KEY_ID: 'onnich',
+  S3_SECRET_ACCESS_KEY: 'onnich-development-secret'
 }
 const environment = {
   ...process.env,
-  S3_BUCKET: 'openpencil',
+  S3_BUCKET: 'onnich',
   POSTGRES_PORT: String(20_000 + portOffset),
   SEAWEEDFS_S3_PORT: String(21_000 + portOffset),
   SEAWEEDFS_MASTER_PORT: String(22_000 + portOffset),
   ...secrets,
   DATABASE_URL: databaseURL,
   CLOUD_WORKER_URL: `http://127.0.0.1:${workerPort}`,
-  TOMADORA_CLOUD_CONFIG: cloudDeployPath('generated/tomadora-cloud.toml'),
+  ONNICH_CLOUD_CONFIG: cloudDeployPath('generated/tomadora-cloud.toml'),
   CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE: databaseURL
 }
 
@@ -55,7 +55,7 @@ addresses = []
 [object_storage]
 endpoint = "${s3Endpoint}"
 region = "us-east-1"
-bucket = "openpencil"
+bucket = "onnich"
 force_path_style = true
 checksum_verification = "metadata"
 
@@ -90,7 +90,7 @@ try {
   for (const file of ['wrangler.jsonc', 'worker.ts']) {
     await copyFile(cloudDeployPath('cloudflare', file), cloudDeployPath('generated', file))
   }
-  await writeFile(environment.TOMADORA_CLOUD_CONFIG, config)
+  await writeFile(environment.ONNICH_CLOUD_CONFIG, config)
   await run([...compose, 'up', '-d', '--wait', 'postgres', 'seaweedfs'])
   await run([...compose, 'run', '--rm', 'seaweedfs-init'])
   await run(['bun', cloudPackagePath('src/runtime/node/migrate.ts')], cloudPackagePath())

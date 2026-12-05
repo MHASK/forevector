@@ -3,7 +3,7 @@ import { useTimeoutFn } from '@vueuse/core'
 import { tv } from 'tailwind-variants'
 import { shallowRef, watch } from 'vue'
 
-import { SECOND_MS } from '@open-pencil/std/timing'
+import { SECOND_MS } from '@onnich/std/timing'
 
 import { AGENT_SCAN_STILL, agentScanFrame } from '@/app/forevector/character/agent-scan'
 import { agentScanTheme } from '@/theme/forevector/editor-character'
@@ -15,7 +15,7 @@ import TypedText from './TypedText.vue'
 const CAPTION_HOLD_MS = 1.5 * SECOND_MS
 
 /**
- * Forevector: the Agent scan, in place of a spinner while an agent works: something being drawn
+ * The Agent scan, in place of a spinner while an agent works: something being drawn
  * resolves line by line, and under it the step the agent is on types in.
  */
 const { caption } = defineProps<{ caption: string }>()

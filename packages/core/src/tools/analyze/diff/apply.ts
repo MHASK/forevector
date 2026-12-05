@@ -9,11 +9,11 @@ import {
   resolveToTree,
   sceneNodeAttributes,
   type JSXAttributeSource
-} from '@open-pencil/design-jsx'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { recordInstanceOverride } from '@open-pencil/scene-graph/instances'
-import { appendAll, insertAll } from '@open-pencil/std/arrays'
-import { errorMessage } from '@open-pencil/std/errors'
+} from '@onnich/design-jsx'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { recordInstanceOverride } from '@onnich/scene-graph/instances'
+import { appendAll, insertAll } from '@onnich/std/arrays'
+import { errorMessage } from '@onnich/std/errors'
 
 import { assertNodeEditable } from '#core/editor/capabilities'
 import type { FigmaAPI } from '#core/figma-api'

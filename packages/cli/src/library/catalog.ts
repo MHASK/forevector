@@ -9,7 +9,7 @@ import type {
   LibrarySummary,
   PublishLibraryInput,
   StoredLibraryLatestManifest
-} from '@open-pencil/core/library'
+} from '@onnich/core/library'
 import {
   assertPublishesOnLatest,
   COMPONENT_LIBRARY_SCHEMA_VERSION,
@@ -22,9 +22,9 @@ import {
   storedLibraryLatestManifestSchema,
   storedLibraryRevisionSchema,
   validateLibraryRevision
-} from '@open-pencil/core/library'
-import { writeFileAtomic } from '@open-pencil/core/node/fs'
-import { createKeyedMutex } from '@open-pencil/std/async'
+} from '@onnich/core/library'
+import { writeFileAtomic } from '@onnich/core/node/fs'
+import { createKeyedMutex } from '@onnich/std/async'
 
 const catalogPublications = createKeyedMutex<string>()
 

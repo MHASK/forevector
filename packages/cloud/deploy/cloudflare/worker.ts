@@ -1,6 +1,6 @@
-import { createCloudflareCloud } from '@open-pencil/cloud/runtime/cloudflare'
+import { createCloudflareCloud } from '@onnich/cloud/runtime/cloudflare'
 
-// Forevector: the deployment TOML's name.
+// The deployment TOML's name.
 import config from './tomadora-cloud.toml'
 
 const cloud = createCloudflareCloud(config)

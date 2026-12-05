@@ -1,4 +1,4 @@
-import { IS_BROWSER, IS_TAURI } from '@open-pencil/core/constants'
+import { IS_BROWSER, IS_TAURI } from '@onnich/core/constants'
 
 export {
   IS_BROWSER,
@@ -57,9 +57,9 @@ export {
   COMPONENT_LABEL_ICON_GAP,
   RULER_TARGET_PIXEL_SPACING,
   RULER_MAJOR_TOLERANCE
-} from '@open-pencil/core/constants'
+} from '@onnich/core/constants'
 
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import { PRESENCE_PALETTE } from '@/theme/forevector/presence/palette'
 
@@ -79,46 +79,46 @@ export const ROOM_UNREACHABLE_MS = 20_000
 /** How often a room tab rechecks its connection while it waits for the file. */
 export const ROOM_STATUS_TICK_MS = 500
 
-// Forevector: the web app is served at tomadora.com; this build never sends anyone to openpencil.dev.
-export const WEB_APP_ORIGIN = 'https://tomadora.com'
+// The web app is served at onnich.com.
+export const WEB_APP_ORIGIN = 'https://onnich.com'
 /**
- * The privacy page: every request the app makes, and every usage event and field. Forevector:
- * upstream's is on openpencil.dev, which this build never links to, so there is none yet.
+ * The privacy page: every request the app makes, and every usage event and field.
+ * There is none yet.
  */
 export const PRIVACY_URL: string | undefined = undefined
 /**
- * The hosted OpenPencil Cloud server, offered first when connecting. An official deployment's own
+ * The hosted Onnich Cloud server, offered first when connecting. An official deployment's own
  * editor build names that deployment, such as staging.
  */
 export const OFFICIAL_CLOUD_URL =
-  (typeof __OPENPENCIL_OFFICIAL_CLOUD_URL__ === 'string' && __OPENPENCIL_OFFICIAL_CLOUD_URL__) ||
-  // Forevector: tomadora.com, the shared coordination server, never upstream's.
-  'https://tomadora.com'
+  (typeof __ONNICH_OFFICIAL_CLOUD_URL__ === 'string' && __ONNICH_OFFICIAL_CLOUD_URL__) ||
+  // onnich.com, the shared coordination server.
+  'https://onnich.com'
 /** Whether this is the editor a Cloud server serves on its own address (`bun run build:cloud`). */
 /**
  * Forevector is self-hosted first: the editor lists only servers its people add (Settings → Cloud)
- * and never asks OpenPencil's official server whether it is open, at launch or otherwise.
+ * and never asks Onnich's official server whether it is open, at launch or otherwise. Typed as
+ * a switch: the official server's code stays in place behind it, for upstream merges.
  */
-export const FOREVECTOR_SELF_HOSTED_ONLY = true
+export const FOREVECTOR_SELF_HOSTED_ONLY: boolean = true
 
 /**
- * Forevector: billing, plans, credits and seats, upstream's paid tiers. Off, nothing about them
+ * Billing, plans, credits and seats: the paid tiers. Off, nothing about them
  * shows or runs in the editor or a server's portal, whatever a server advertises. The code stays
  * for a later paid team plan (team file storage on the server is its first candidate).
  */
 export const FOREVECTOR_BILLING: boolean = false
 
-/** Forevector: the product's name, as its wordmark spells it in every language. */
-export const FOREVECTOR_PRODUCT_NAME = 'Tomadora'
+/** The product's name, as its wordmark spells it in every language. */
+export const FOREVECTOR_PRODUCT_NAME = 'Onnich'
 
 /** The team server this build connects to first, such as a company's own; empty when unset. */
 export const FOREVECTOR_TEAM_SERVER_URL =
   (typeof __FOREVECTOR_TEAM_SERVER_URL__ === 'string' && __FOREVECTOR_TEAM_SERVER_URL__) || ''
 
-export const IS_CLOUD_SITE =
-  typeof __OPENPENCIL_CLOUD_SITE__ === 'boolean' && __OPENPENCIL_CLOUD_SITE__
+export const IS_CLOUD_SITE = typeof __ONNICH_CLOUD_SITE__ === 'boolean' && __ONNICH_CLOUD_SITE__
 /** Where the desktop app's installers are published. */
-// Forevector: our releases, which installed apps also update from.
+// Our releases, which installed apps also update from.
 export const DESKTOP_DOWNLOAD_URL = 'https://github.com/MHASK/forevector/releases/latest'
 export const NODE_DOWNLOAD_URL = 'https://nodejs.org/en/download'
 
@@ -126,7 +126,7 @@ export const NODE_DOWNLOAD_URL = 'https://nodejs.org/en/download'
  * Published guides. Settings links each integration section to its guide with one "Learn more"
  * at the end of the section description; alerts link only to the fix, never to docs.
  *
- * Forevector: upstream's guides are on openpencil.dev, which this build never links to, and
+ * This build links to no outside guides, and
  * Forevector publishes none yet, so every guide is undefined and its link is left out. Name the
  * origin of Forevector's own guides here to bring them back.
  */
@@ -135,7 +135,7 @@ function guideURL(path: string): string | undefined {
   return DOCS_ORIGIN === undefined ? undefined : `${DOCS_ORIGIN}${path}`
 }
 export const MCP_SERVER_DOCS_URL = guideURL('/programmable/mcp-server')
-/** The guide to OpenPencil Cloud, linked from the Cloud server's own pages. */
+/** The guide to Onnich Cloud, linked from the Cloud server's own pages. */
 export const CLOUD_DOCS_URL = guideURL('/cloud/')
 export const WEBMCP_DOCS_URL = guideURL('/programmable/mcp-server#webmcp')
 export const MCP_CONNECTIONS_DOCS_URL = guideURL('/programmable/ai-chat#external-mcp-connections')
@@ -145,12 +145,12 @@ export const KEYBOARD_SHORTCUTS_URL = guideURL('/reference/keyboard-shortcuts')
 /** Where SF Symbols are offered and how to get them, for hosts that cannot draw them. */
 export const SF_SYMBOLS_DOCS_URL = guideURL('/user-guide/icons#sf-symbols')
 /**
- * Forevector: upstream's community is its own chat server, which this build never sends people
+ * A community is a chat server people would be sent
  * to, and Forevector runs none, so the community link is left out (`community` menu feature);
  * questions go to the repository's issues. Name a community here to bring it back.
  */
 export const COMMUNITY_URL: string | undefined = undefined
-// Forevector: our repository, which the releases below are published from.
+// Our repository, which the releases below are published from.
 export const REPOSITORY_URL = 'https://github.com/MHASK/forevector'
 export const CODING_AGENTS_GUIDE_URL = guideURL('/programmable/coding-agents')
 export const PI_GUIDE_URL = guideURL('/programmable/coding-agents#pi')
@@ -166,8 +166,8 @@ export function getShareURL(roomId: string): string {
 }
 
 /**
- * Forevector: people's colours in a room are the curated multiplayer palette, tuned to read on
- * both canvas themes (tokens/tomadora-controls.tokens.json `multiplayer.palette`).
+ * People's colours in a room are the curated multiplayer palette, tuned to read on
+ * both canvas themes (tokens/onnich-controls.tokens.json `multiplayer.palette`).
  */
 export const PEER_COLORS: Color[] = [...PRESENCE_PALETTE]
 
@@ -177,7 +177,7 @@ export {
   ZOOM_DIVISOR,
   ZOOM_SCALE_MIN,
   ZOOM_SCALE_MAX
-} from '@open-pencil/core/constants'
+} from '@onnich/core/constants'
 
 export const ASSET_GRID_THUMBNAIL_SIZE = 96
 export const ASSET_LIST_THUMBNAIL_SIZE = 40

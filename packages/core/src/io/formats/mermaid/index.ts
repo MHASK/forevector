@@ -1,5 +1,5 @@
-import { parseFlowchart } from '@open-pencil/mermaid'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { parseFlowchart } from '@onnich/mermaid'
+import { SceneGraph } from '@onnich/scene-graph'
 
 import { addFlowchart } from './layers'
 

@@ -1,5 +1,5 @@
 /**
- * Forevector: building a piece's property rows and churn. A property is a line: a value changed
+ * Building a piece's property rows and churn. A property is a line: a value changed
  * is −1 +1, a value set where there was none +1, one cleared −1 (diff.md rule 1).
  */
 import { encodedEqual } from '../codec'

@@ -53,7 +53,7 @@ export const cloudLibrarySchema = v.object({
    */
   available: v.optional(v.boolean(), true),
   /**
-   * Forevector: whether the whole workspace sees it, rather than the team its document is filed
+   * Whether the whole workspace sees it, rather than the team its document is filed
    * in alone; servers from before teams share every library with the workspace, so none reads
    * as true.
    */

@@ -1,5 +1,5 @@
 /**
- * Forevector: keeps every open document's reviews honest, as Ready for dev is kept
+ * Keeps every open document's reviews honest, as Ready for dev is kept
  * (`handoff/watch.ts`):
  *
  * - **Approval.** Once every reviewer approved, from this tab, a peer or an agent, the review
@@ -13,7 +13,7 @@
  */
 import { computed, effectScope, watch } from 'vue'
 
-import type { CommentThread, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { CommentThread, SceneGraph, SceneNode } from '@onnich/scene-graph'
 import {
   approvalIsCurrent,
   commentTimestamp,
@@ -21,7 +21,7 @@ import {
   readComments,
   reopenReview,
   reviewState
-} from '@open-pencil/scene-graph/comments'
+} from '@onnich/scene-graph/comments'
 
 import type { EditorStore } from '@/app/editor/session'
 import { placeOf, roomEdits } from '@/app/forevector/activity/edits'

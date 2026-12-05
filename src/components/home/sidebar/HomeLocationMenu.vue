@@ -11,7 +11,7 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import AppSkeleton from '@/components/ui/feedback/AppSkeleton.vue'
 import AppDropdownMenuRoot from '@/components/ui/menu/AppDropdownMenuRoot.vue'
@@ -56,13 +56,13 @@ const ui = homeLocationMenu()
 const menuUI = menu()
 const t = useMessages('cloud/editor')
 const teams = useMessages('cloud/teams')
-// Forevector: Home and Reviews lead the menu, as they lead the sidebar.
+// Home and Reviews lead the menu, as they lead the sidebar.
 const work = useMessages('work/home')
 const reviews = useMessages('reviews/home')
 const current = computed(() => {
   if (active.kind === 'reviews') return reviews.value.reviews
   if (active.kind === 'recent') return work.value.home
-  // Forevector: this device's drafts, from the file browser's sidebar.
+  // This device's drafts, from the file browser's sidebar.
   if (active.kind === 'drafts') return teams.value.drafts
   if (active.kind === 'shared') return t.value.homeSharedWithYou
   if (active.kind === 'trash') return t.value.homeTrash
@@ -103,7 +103,7 @@ const isActive = (location: HomeLocation) =>
             :class="ui.check()"
           />
         </DropdownMenuItem>
-        <!-- Forevector: Home › Reviews, after Home. -->
+        <!-- Home › Reviews, after Home. -->
         <DropdownMenuItem
           :class="menuUI.item({ justify: 'start' })"
           @select="emit('select', { kind: 'reviews', id: 'reviews' })"

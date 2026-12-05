@@ -1,8 +1,8 @@
 import type { Ref } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
-import { BLACK } from '@open-pencil/core/constants'
-import type { SceneNode, ColorProfile } from '@open-pencil/scene-graph'
+import type { Editor } from '@onnich/core'
+import { BLACK } from '@onnich/core/constants'
+import type { SceneNode, ColorProfile } from '@onnich/scene-graph'
 import {
   okhclInProfile,
   paintOkHCL,
@@ -11,7 +11,7 @@ import {
   setNodeFillOkHCL,
   setNodeStrokeOkHCL,
   type OkHCLColor
-} from '@open-pencil/scene-graph/color'
+} from '@onnich/scene-graph/color'
 
 import type { ColorFieldFormat } from '#vue/controls/color-model/types'
 
@@ -128,7 +128,7 @@ export function createOkHCLFieldFormats(
   profile: () => ColorProfile
 ) {
   function getFieldFormat(node: SceneNode | null, index: number, kind: ColorKind) {
-    // Forevector: a colour field reads as hex until another format is chosen, as the measured
+    // A colour field reads as hex until another format is chosen, as the measured
     // picker and Figma's do.
     if (!node) return 'hex' as const
     const key = fieldKey(kind, node.id, index)

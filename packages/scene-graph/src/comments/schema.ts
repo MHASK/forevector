@@ -17,7 +17,7 @@ const commentImageSchema = v.object({
 })
 
 /**
- * Forevector: the pictures of a comment; one that cannot be read is left out, and a list that
+ * The pictures of a comment; one that cannot be read is left out, and a list that
  * cannot be read reads as none.
  */
 const commentImagesSchema = v.fallback(
@@ -44,7 +44,7 @@ const reviewerSchema = v.object({
   logo: v.fallback(v.optional(v.string()), undefined)
 })
 
-/** Forevector: a reply's review step; one that cannot be read reads as a plain reply. */
+/** A reply's review step; one that cannot be read reads as a plain reply. */
 const reviewEventSchema = v.fallback(
   v.optional(
     v.object({
@@ -65,7 +65,7 @@ const reviewApprovalSchema = v.object({
 })
 
 /**
- * Forevector: what a review thread reviews; a part that cannot be read leaves a plain comment,
+ * What a review thread reviews; a part that cannot be read leaves a plain comment,
  * and reviewers that cannot be read are left out.
  */
 const reviewSchema = v.fallback(
@@ -103,7 +103,7 @@ const commentReactionSchema = v.object({
 })
 
 /**
- * Forevector: the emoji people reacted to a comment or reply with; one that cannot be read is left
+ * The emoji people reacted to a comment or reply with; one that cannot be read is left
  * out, and a list that cannot be read reads as none.
  */
 const commentReactionsSchema = v.fallback(
@@ -128,7 +128,7 @@ const commentEntry = {
   agent: v.fallback(v.optional(v.string()), undefined),
   text: v.fallback(v.string(), ''),
   images: commentImagesSchema,
-  // Forevector: when the text was last edited, and the reactions to it.
+  // When the text was last edited, and the reactions to it.
   editedAt: v.fallback(v.optional(v.string()), undefined),
   reactions: commentReactionsSchema,
   createdAt: v.fallback(v.string(), ''),

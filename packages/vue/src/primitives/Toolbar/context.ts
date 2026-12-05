@@ -1,6 +1,6 @@
 import { type ComputedRef, type InjectionKey, type Ref, inject, provide } from 'vue'
 
-import type { Editor, EditorToolDef, Tool } from '@open-pencil/core'
+import type { Editor, EditorToolDef, Tool } from '@onnich/core'
 
 /** The canvas edges a toolbar can dock to. */
 export const TOOLBAR_SIDES = ['top', 'right', 'bottom', 'left'] as const
@@ -57,7 +57,7 @@ export function provideToolbar(ctx: ToolbarContext) {
 
 export function useToolbar(): ToolbarContext {
   const ctx = inject(TOOLBAR_KEY)
-  // Forevector: messages carry the rebranded prefix.
-  if (!ctx) throw new Error('[tomadora] useToolbar() called outside <ToolbarRoot>')
+  // Messages carry the rebranded prefix.
+  if (!ctx) throw new Error('[onnich] useToolbar() called outside <ToolbarRoot>')
   return ctx
 }

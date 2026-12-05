@@ -1,6 +1,6 @@
-import type { Canvas, Path } from '@open-pencil/canvaskit'
-import { WHITE } from '@open-pencil/scene-graph/constants'
-import type { Color, Rect } from '@open-pencil/scene-graph/primitives'
+import type { Canvas, Path } from '@onnich/canvaskit'
+import { WHITE } from '@onnich/scene-graph/constants'
+import type { Color, Rect } from '@onnich/scene-graph/primitives'
 
 import type { PresenceCursor, SkiaRenderer } from '#core/canvas/renderer/skia'
 
@@ -37,7 +37,7 @@ import { presenceStyle, type PresenceStyle } from './style'
 import { drawPresenceText, presenceText } from './text'
 
 /*
- * Forevector: one person's or agent's cursor on the canvas, in screen pixels: the pointer in their
+ * One person's or agent's cursor on the canvas, in screen pixels: the pointer in their
  * colour with a light ring and a layered shadow, and the name label that hangs off it, or, while
  * they chat, a bubble with their message, all in the controls' semi-3D bevel. Moving, the pointer
  * leans about its tip and the label and bubble trail a little behind, clear of it. An agent

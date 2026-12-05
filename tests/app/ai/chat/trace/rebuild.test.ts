@@ -5,8 +5,8 @@ import { readUIMessageStream, simulateReadableStream } from 'ai'
 import type { UIMessage } from 'ai'
 import { MockLanguageModelV4 } from 'ai/test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import type { ContextLimits } from '@/app/ai/chat/compaction/limits'
 import { messagesSinceCompaction, replyCompactions } from '@/app/ai/chat/compaction/marker'

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useTemplateRef, watch } from 'vue'
 
-import type { InlineRenameState } from '@open-pencil/vue/editor/inline-rename'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { InlineRenameState } from '@onnich/vue/editor/inline-rename'
+import { useMessages } from '@onnich/vue/i18n'
 
 const { pageId, rename } = defineProps<{
   pageId: string

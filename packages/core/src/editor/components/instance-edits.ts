@@ -1,9 +1,9 @@
-import type { SceneNode, SymbolLink } from '@open-pencil/scene-graph'
+import type { SceneNode, SymbolLink } from '@onnich/scene-graph'
 import {
   canCreateInstance,
   findInstanceAncestor,
   instanceMainComponent
-} from '@open-pencil/scene-graph/instances'
+} from '@onnich/scene-graph/instances'
 
 import { assertNodeEditable } from '#core/editor/capabilities'
 import { becomesComponent, componentWrapProps } from '#core/editor/components/create'
@@ -32,7 +32,7 @@ function outermostLayers(ctx: EditorContext, nodes: readonly SceneNode[]): Scene
 }
 
 /**
- * Forevector: Figma's instance essentials as editor actions, each one undo step: Reset (all
+ * Figma's instance essentials as editor actions, each one undo step: Reset (all
  * changes or one property), Push changes to main component, Swap instance, Create multiple
  * components, and a component's description and documentation link.
  */

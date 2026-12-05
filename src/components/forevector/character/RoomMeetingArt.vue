@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { peersFrame } from '@/app/forevector/character/peers'
 import { ROOM_CLOCK_EPOCH, useRoomPeers } from '@/app/forevector/character/room-peers'
@@ -9,7 +9,7 @@ import { ROOM_CLOCK_EPOCH, useRoomPeers } from '@/app/forevector/character/room-
 import AsciiArt from './AsciiArt.vue'
 
 /**
- * Forevector: the active room's devices finding each other, drawn in characters: a line out to
+ * The active room's devices finding each other, drawn in characters: a line out to
  * each peer as they arrive, packets along the lines while they stay, a dim line and an open dot to
  * one who went quiet while others stay, a dashed line looking while nobody is here.
  */

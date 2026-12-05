@@ -281,7 +281,7 @@ export function createAccountDeletionService(database: Kysely<CloudDatabase>) {
           'notificationSetting',
           'commentRead',
           'commentMention',
-          // Forevector: what it starred.
+          // What it starred.
           'star',
           // Apps the account connected, which, like its tokens, have no key to cascade from.
           'oauthAccessToken',

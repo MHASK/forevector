@@ -10,7 +10,7 @@ import {
 import { RELAY_CLOSE, RELAY_FRAGMENT_BYTES, relayClientMessages } from '#cloud/contract'
 import * as Y from 'yjs'
 
-import { COLLAB_ACTIONS, RELAY_SERVER_PEER } from '@open-pencil/collab'
+import { COLLAB_ACTIONS, RELAY_SERVER_PEER } from '@onnich/collab'
 
 const documentId = crypto.randomUUID()
 

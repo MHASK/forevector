@@ -2,10 +2,10 @@ import { describe, expect, it } from 'bun:test'
 
 import { createClipboardGraph } from '#core-tests/helpers/clipboard'
 
-import { importClipboardNodes } from '@open-pencil/core/clipboard'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { percentLength, pixelLength } from '@open-pencil/scene-graph/text'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { importClipboardNodes } from '@onnich/core/clipboard'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { percentLength, pixelLength } from '@onnich/scene-graph/text'
+import { getNodeOrThrow } from '@onnich/test-support/assert'
 
 describe('importClipboardNodes: text metrics', () => {
   it('imports fontWeight from fontName.style via styleToWeight', () => {

@@ -20,7 +20,7 @@ function opens(facts: DocumentAccessFacts | undefined): boolean {
 }
 
 /**
- * Forevector: the files and projects a person starred, for Home's Starred list. A star is the
+ * The files and projects a person starred, for Home's Starred list. A star is the
  * person's own; it outlives losing access, but the list leaves out what they can no longer open,
  * and anything in Trash; either shows again once it is back.
  */

@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { Rect } from '@onnich/scene-graph/primitives'
+import { maxOf, minOf } from '@onnich/std/arrays'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import {
   arrangeBoxes,

@@ -5,24 +5,24 @@ import type {
   SceneGraph,
   SceneNode,
   Stroke
-} from '@open-pencil/scene-graph'
-import { colorToProfileCSS, colorToSRGBHex } from '@open-pencil/scene-graph/color'
-import { computeBounds, type VisualBounds } from '@open-pencil/scene-graph/geometry'
+} from '@onnich/scene-graph'
+import { colorToProfileCSS, colorToSRGBHex } from '@onnich/scene-graph/color'
+import { computeBounds, type VisualBounds } from '@onnich/scene-graph/geometry'
 import {
   gradientPoint,
   invertGradientTransform,
   isGradientFill,
   isIdentityGradientTransform
-} from '@open-pencil/scene-graph/gradient'
+} from '@onnich/scene-graph/gradient'
 import {
   drawnImageHash,
   imageDataURL,
   imageFillMatrix,
   imageSize
-} from '@open-pencil/scene-graph/images'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import { densifyGradientStops } from '@open-pencil/scene-graph/paints'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph/images'
+import Matrix, { type Mat3 } from '@onnich/scene-graph/matrix'
+import { densifyGradientStops } from '@onnich/scene-graph/paints'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import type { SVGBooleanOutlines } from './boolean/outline'
 import type { ExportEffectWarning } from './effects'
@@ -52,11 +52,11 @@ export interface SVGExportContext {
    */
   layerIds?: { names: Map<string, number>; taken: Set<string> }
   /**
-   * Forevector: each text layer's glyphs as path data in its box, for Figma's "Outline text";
+   * Each text layer's glyphs as path data in its box, for Figma's "Outline text";
    * null keeps the text as `<text>`.
    */
   textOutline?: SVGTextOutline
-  /** Forevector: Figma's "Simplify stroke", a box's or ellipse's aligned stroke without a clip. */
+  /** Figma's "Simplify stroke", a box's or ellipse's aligned stroke without a clip. */
   simplifyStroke?: boolean
 }
 
@@ -169,7 +169,7 @@ function createGradientDef(
 ): { id: string; node: SVGNode } | null {
   const t = fill.gradientTransform
   if (!fill.gradientStops || !t) return null
-  // Forevector: SVG blends stops in sRGB only, so OKLab and OKLCH write their sampled stops.
+  // SVG blends stops in sRGB only, so OKLab and OKLCH write their sampled stops.
   const stops = densifyGradientStops(
     fill.gradientStops,
     fill.gradientInterpolation,

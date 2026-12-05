@@ -1,6 +1,6 @@
 import type { Ref } from 'vue'
 
-import type { Variable } from '@open-pencil/scene-graph'
+import type { Variable } from '@onnich/scene-graph'
 
 import type { LibraryVariableOption } from '#vue/controls/library-assets/types'
 

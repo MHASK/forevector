@@ -11,7 +11,7 @@ let service: TestService
 let signingKey: CryptoKey
 let strangerKey: CryptoKey
 
-const POSTHOG_QUERY = 'https://eu.posthog.com/api/projects/267806/query/'
+const POSTHOG_QUERY = 'https://eu.posthog.com/api/projects/1234/query/'
 const NOW = new Date('2026-10-20T12:00:00.000Z')
 const TABLES = [
   'usagePings',
@@ -315,7 +315,7 @@ describe('metrics snapshot API', () => {
     expect((await snapshot()).earliest).toBe('2026-10-12')
     await database()
       .insertInto('siteVisits')
-      .values({ day: '2026-09-22', host: 'openpencil.dev', visits: 2000 })
+      .values({ day: '2026-09-22', host: 'onnich.com', visits: 2000 })
       .execute()
     expect((await snapshot()).earliest).toBe('2026-09-22')
   })
@@ -384,10 +384,10 @@ describe('metrics snapshot API', () => {
         .insertInto('npmDownloads')
         .values({ day, package: name, downloads: count })
         .execute()
-    await downloads('2026-10-13', '@open-pencil/core', 900)
-    await downloads('2026-10-15', '@open-pencil/core', 120)
-    await downloads('2026-10-15', '@open-pencil/vue', 30)
-    await downloads('2026-10-16', '@open-pencil/vue', 45)
+    await downloads('2026-10-13', '@onnich/core', 900)
+    await downloads('2026-10-15', '@onnich/core', 120)
+    await downloads('2026-10-15', '@onnich/vue', 30)
+    await downloads('2026-10-16', '@onnich/vue', 45)
     const { npm } = await snapshot('2026-10-15', '2026-10-17')
     expect(npm).toEqual({
       daily: [
@@ -396,8 +396,8 @@ describe('metrics snapshot API', () => {
         { day: '2026-10-17', downloads: 0 }
       ],
       packages: [
-        { name: '@open-pencil/core', value: 120 },
-        { name: '@open-pencil/vue', value: 75 }
+        { name: '@onnich/core', value: 120 },
+        { name: '@onnich/vue', value: 75 }
       ]
     })
     expect((await snapshot('2026-10-17', '2026-10-17')).npm).toEqual({ daily: [], packages: [] })
@@ -407,9 +407,9 @@ describe('metrics snapshot API', () => {
     await database()
       .insertInto('siteVisits')
       .values([
-        { day: '2026-10-14', host: 'openpencil.dev', visits: 3884 },
-        { day: '2026-10-14', host: 'app.openpencil.dev', visits: 729 },
-        { day: '2026-10-14', host: 'cloud.openpencil.dev', visits: 310 }
+        { day: '2026-10-14', host: 'onnich.com', visits: 3884 },
+        { day: '2026-10-14', host: 'app.example.com', visits: 729 },
+        { day: '2026-10-14', host: 'cloud.example.com', visits: 310 }
       ])
       .execute()
     await database()
@@ -529,7 +529,7 @@ describe('metrics snapshot API', () => {
     await ping('2026-10-15', { platform: 'macos', app: 'desktop' }, 400)
     await database()
       .insertInto('siteVisits')
-      .values({ day: '2026-10-15', host: 'openpencil.dev', visits: 3000 })
+      .values({ day: '2026-10-15', host: 'onnich.com', visits: 3000 })
       .execute()
     const response = await getSnapshot(
       'start=2026-10-14&end=2026-10-20',

@@ -225,4 +225,12 @@ export function refuseTokenRoute(
 }
 
 /** What a signed-in contract route knows of its request: the actor, and an app's grant reach. */
-export type SignedInProcedureContext = { actor: CloudActor; grantReach?: GrantReach }
+export type SignedInProcedureContext = {
+  actor: CloudActor
+  grantReach?: GrantReach
+  /**
+   * The latest room protocol the editor opens team files' rooms with, as its request
+   * names it (`ROOM_PROTOCOL_HEADER`); 1 when it names none.
+   */
+  roomProtocol?: number
+}

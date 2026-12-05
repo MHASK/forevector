@@ -1,6 +1,6 @@
 import { computed, shallowRef } from 'vue'
 
-import { canMakeBooleanSourceNode, layersToOutline } from '@open-pencil/core/canvas'
+import { canMakeBooleanSourceNode, layersToOutline } from '@onnich/core/canvas'
 
 import { useEditorEvent } from '#vue/editor/events/use'
 import { useSelectionState } from '#vue/editor/selection-state/use'
@@ -63,7 +63,7 @@ export function useSelectionCapabilities() {
       () => layersToOutline(editor.getSelectedNodes(), editor.graph).length > 0
     ),
     canGoToMainComponent: computed(() => selection.isInstance.value),
-    // Forevector: the instance menu's Reset all changes and Push changes, Create multiple components.
+    // The instance menu's Reset all changes and Push changes, Create multiple components.
     canResetOverrides: useSceneComputed(() =>
       [...selectedIds.value].some((id) => editor.hasInstanceOverrides(id))
     ),

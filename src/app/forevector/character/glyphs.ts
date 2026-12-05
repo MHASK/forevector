@@ -1,5 +1,5 @@
 /**
- * Forevector: the characters a picture is drawn with, and how to pick one for a patch of ink.
+ * The characters a picture is drawn with, and how to pick one for a patch of ink.
  *
  * Each character's ink was measured in Geist Mono (400, at 96px, in a cell 0.6 wide and 1.2 tall,
  * set on the baseline the app's mono text uses), in six parts of its cell: two across, three down.

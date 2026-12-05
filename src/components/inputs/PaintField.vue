@@ -62,7 +62,7 @@ const styles = computed(() => tv(paintFieldTheme)({ tone }))
       :class="styles.divider({ class: ui?.divider })"
       data-slot="divider"
     />
-    <!-- Forevector: the measured row's opacity is right-aligned inside the field, without an edge. -->
+    <!-- The measured row's opacity is right-aligned inside the field, without an edge. -->
     <NumberField
       v-if="opacity !== undefined"
       :inherit-binding="false"

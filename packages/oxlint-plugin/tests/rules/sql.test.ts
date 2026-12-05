@@ -4,12 +4,12 @@ import { lint, ruleDiagnostics } from '#oxlint-plugin-tests/helpers/lint'
 
 async function diagnostics(source: string) {
   return ruleDiagnostics(
-    await lint(source, { '@open-pencil/data/no-raw-sql': 'error' }),
-    '@open-pencil/data/no-raw-sql'
+    await lint(source, { '@onnich/data/no-raw-sql': 'error' }),
+    '@onnich/data/no-raw-sql'
   )
 }
 
-describe('@open-pencil/data/no-raw-sql', () => {
+describe('@onnich/data/no-raw-sql', () => {
   test.each(['sql`select 1`', 'sql.raw`drop table x`', 'sql<number>`count(*)`'])(
     'rejects %s',
     async (source) => {

@@ -1,4 +1,4 @@
-import { Frame, Rectangle, type TreeNode } from '@open-pencil/design-jsx'
+import { Frame, Rectangle, type TreeNode } from '@onnich/design-jsx'
 
 import type { WelcomeCopy } from '../copy'
 import {
@@ -18,7 +18,7 @@ import {
 const BRANCH_NAME = 'tighten-card-spacing'
 const MAIN_BRANCH = 'main'
 
-/** Forevector: the welcome file's column B, branching, review and merge. */
+/** The welcome file's column B, branching, review and merge. */
 export function branchColumn(copy: WelcomeCopy): ColumnSpec {
   const { t } = copy
   return {

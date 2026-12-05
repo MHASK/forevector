@@ -2,12 +2,8 @@ import { until, useSessionStorage } from '@vueuse/core'
 import * as v from 'valibot'
 import { ref, watch } from 'vue'
 
-import {
-  cloudDocumentPath,
-  cloudDocumentURL,
-  parseCloudLinkPath
-} from '@open-pencil/cloud/contract'
-import { messageStores } from '@open-pencil/vue/i18n'
+import { cloudDocumentPath, cloudDocumentURL, parseCloudLinkPath } from '@onnich/cloud/contract'
+import { messageStores } from '@onnich/vue/i18n'
 
 import { useComments } from '@/app/comments/use'
 import type { EditorStore } from '@/app/editor/session'
@@ -37,7 +33,7 @@ export type CloudDocumentLink = {
   server: string
   versionId: string | null
   threadId?: string | null
-  /** Forevector: a layer to select and zoom to, as `?node=…` names it (Copy link). */
+  /** A layer to select and zoom to, as `?node=…` names it (Copy link). */
   nodeId?: string | null
 }
 
@@ -54,7 +50,7 @@ const THREAD_WAIT_MS = 30_000
 
 /** The link this tab is opening while it signs in, kept for the tab so it survives leaving. */
 const stored = IS_BROWSER
-  ? useSessionStorage<string | null>('open-pencil:cloud-document-link', null)
+  ? useSessionStorage<string | null>('onnich:cloud-document-link', null)
   : ref<string | null>(null)
 
 /** The document link a web address carries, if it is one; its server is the address's own. */
@@ -108,7 +104,7 @@ export function cloudVersionLinkURL(store: EditorStore, versionId: string): stri
 }
 
 /**
- * Forevector: the link to copy for a layer of the Cloud document in `store`, as Figma's Copy link
+ * The link to copy for a layer of the Cloud document in `store`, as Figma's Copy link
  * does: the document's own address on its server, with `?node=…` naming the layer.
  */
 export function cloudLayerLinkURL(store: EditorStore, nodeId: string): string | null {
@@ -154,7 +150,7 @@ export async function openCloudDocumentLink(link: CloudDocumentLink): Promise<vo
     toast.error(messages.documentLinkFailed)
     return
   }
-  // Forevector: a canvas project opens in the canvas, not in an editor tab.
+  // A canvas project opens in the canvas, not in an editor tab.
   if (document.kind === 'canvas') {
     globalThis.location.assign(cloudCanvasPath({ server: server.url, documentId: document.id }))
     return
@@ -175,7 +171,7 @@ export async function openCloudDocumentLink(link: CloudDocumentLink): Promise<vo
     }
   ).catch(() => null)
   if (store && link.threadId) await openThread(link.threadId)
-  // Forevector: a link to a layer selects it and zooms to it, on its own page; one to a page opens it.
+  // A link to a layer selects it and zooms to it, on its own page; one to a page opens it.
   if (store && link.nodeId) await focusLinkedNode(store, link.nodeId)
   if (!store || !link.versionId) return
   const shown = await client.getDocumentVersion(document.id, link.versionId).catch(() => null)

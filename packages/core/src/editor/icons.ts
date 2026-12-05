@@ -1,14 +1,9 @@
 import { isEqual } from 'es-toolkit'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { BLACK } from '@open-pencil/scene-graph/constants'
-import {
-  isIconModified,
-  readIcon,
-  type Icon,
-  type IconOptions
-} from '@open-pencil/scene-graph/icons'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { SceneNode } from '@onnich/scene-graph'
+import { BLACK } from '@onnich/scene-graph/constants'
+import { isIconModified, readIcon, type Icon, type IconOptions } from '@onnich/scene-graph/icons'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import { restoreSubtree, snapshotSubtree } from '#core/editor/history/subtree'
 import type { EditorContext } from '#core/editor/types'

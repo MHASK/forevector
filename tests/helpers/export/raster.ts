@@ -2,14 +2,14 @@ import { readFileSync } from 'node:fs'
 
 import { expect, type Page } from '@playwright/test'
 
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import { withOffscreenRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { renderNodesToImage } from '@open-pencil/core/io/formats/raster'
-import { fontManager } from '@open-pencil/core/text'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { svgDataURL } from '@open-pencil/scene-graph/images'
-import { repoPath } from '@open-pencil/test-support/paths'
+import type { CanvasKit } from '@onnich/canvaskit'
+import { withOffscreenRenderer } from '@onnich/core/canvas'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import { renderNodesToImage } from '@onnich/core/io/formats/raster'
+import { fontManager } from '@onnich/core/text'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { svgDataURL } from '@onnich/scene-graph/images'
+import { repoPath } from '@onnich/test-support/paths'
 
 export type RGB = [number, number, number]
 

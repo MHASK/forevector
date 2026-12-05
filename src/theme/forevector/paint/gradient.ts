@@ -1,9 +1,9 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 import { CHECKERBOARD_BACKGROUND } from '@/theme/paint/checkerboard'
 
 /**
- * Forevector: the measured gradient maker.
+ * The measured gradient maker.
  *
  * - The stop bar runs the full field width, 18 tall with radius 2.5, the gradient over the
  *   checkerboard with a 1px gray-5 ring. A press on it adds a stop.

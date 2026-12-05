@@ -2,8 +2,8 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import {
   statusLetter,
@@ -17,7 +17,7 @@ import screensTheme from '@/theme/forevector/versions/review/screens'
 import ScreenThumb from './ScreenThumb.vue'
 
 /**
- * Forevector: one changed screen, Aura's `.ui-sidebar-item`: its after-thumbnail, its name (and,
+ * One changed screen, Aura's `.ui-sidebar-item`: its after-thumbnail, its name (and,
  * when only affected, what reached it), its letter, and its Viewed tick.
  */
 const { row, comparison, selected, viewed } = defineProps<{

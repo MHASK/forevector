@@ -1,5 +1,5 @@
 /**
- * Forevector: the shapes a space stores, as its Yjs maps hold them and as peers and the server
+ * The shapes a space stores, as its Yjs maps hold them and as peers and the server
  * copy send them, so what arrives from outside is checked before it is read. `types.ts` explains
  * the model and derives its types from these.
  */
@@ -122,11 +122,11 @@ export const agentRunSchema = v.object({
   claim: v.nullable(runClaimSchema),
   /** The runner chose "Pass it on": anyone may take the run now. */
   passed: v.nullable(stampSchema),
-  /** Forevector versions: how the run works (Live unless recorded: `versions/agents/mode.ts`). */
+  /** Versions: how the run works (Live unless recorded: `versions/agents/mode.ts`). */
   mode: v.optional(agentModeSchema),
-  /** Forevector versions: each step the run asked about, and who allowed or refused it. */
+  /** Versions: each step the run asked about, and who allowed or refused it. */
   approvals: v.optional(v.array(runApprovalSchema)),
-  /** Forevector versions: what the run handed its reviewer when it finished on its branch. */
+  /** Versions: what the run handed its reviewer when it finished on its branch. */
   packet: v.optional(v.nullable(reviewPacketSchema))
 })
 
@@ -182,7 +182,7 @@ export const taskRecordSchema = v.object({
   /** The branch the task owns (`@/app/forevector/versions`); absent or null until it starts. */
   branch: v.optional(v.nullable(v.string())),
   /**
-   * Forevector versions: the exploration task this one is a direction of, one of N agent runs
+   * Versions: the exploration task this one is a direction of, one of N agent runs
    * each on a branch of its own (`versions/agents/directions.ts`).
    */
   parent: v.optional(v.nullable(v.string()))

@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import * as v from 'valibot'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { CommentReply, CommentThread } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@onnich/scene-graph'
+import type { CommentReply, CommentThread } from '@onnich/scene-graph'
 import {
   commentThreadsSchema,
   editMessage,
@@ -15,7 +15,7 @@ import {
   shownReactions,
   toggleReaction,
   writeComments
-} from '@open-pencil/scene-graph/comments'
+} from '@onnich/scene-graph/comments'
 
 const T = (minute: number) => `2026-12-04T10:${String(minute).padStart(2, '0')}:00.000Z`
 

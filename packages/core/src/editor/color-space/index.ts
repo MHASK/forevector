@@ -1,6 +1,6 @@
-import type { ColorProfile, SceneGraph } from '@open-pencil/scene-graph'
-import { convertColor } from '@open-pencil/scene-graph/color'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { ColorProfile, SceneGraph } from '@onnich/scene-graph'
+import { convertColor } from '@onnich/scene-graph/color'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import type { EditorContext } from '#core/editor/types'
 

@@ -1,18 +1,11 @@
-/** @jsxImportSource @open-pencil/design-jsx */
+/** @jsxImportSource @onnich/design-jsx */
 /**
  * A launch talk for the tour's music player, Lumen 2: the tour's Theme collection and player,
  * laid out as a deck. Every slide's background follows the Theme, the player and its controls are
  * the real components, and each slide has a transition, a build where one helps, and notes.
  */
-import {
-  Frame,
-  Instance,
-  Text,
-  shader,
-  type DesignMode,
-  type TreeNode
-} from '@open-pencil/design-jsx'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import { Frame, Instance, Text, shader, type DesignMode, type TreeNode } from '@onnich/design-jsx'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 import {
   createSlide,
   createSlideRow,
@@ -23,8 +16,8 @@ import {
   type LayerAnimation,
   type SlideSettings,
   type SlideTransition
-} from '@open-pencil/scene-graph/slides'
-import { bindVariable, easingPreset } from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/slides'
+import { bindVariable, easingPreset } from '@onnich/scene-graph/variables'
 
 import { variantOf } from '../document/chapters/controls'
 import { HERO_PRESET } from '../document/chapters/hello'

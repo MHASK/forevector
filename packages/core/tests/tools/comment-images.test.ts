@@ -2,15 +2,15 @@ import { describe, expect, test } from 'bun:test'
 
 import { toUint8Array } from 'js-base64'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { SceneGraph, type CommentImage } from '@open-pencil/scene-graph'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { SceneGraph, type CommentImage } from '@onnich/scene-graph'
 import {
   createCommentReply,
   readComments,
   replyToCommentThread,
   writeComments
-} from '@open-pencil/scene-graph/comments'
-import { computeImageHash } from '@open-pencil/scene-graph/images'
+} from '@onnich/scene-graph/comments'
+import { computeImageHash } from '@onnich/scene-graph/images'
 
 import { addComment, getCommentImage, getComments } from '#core/tools/comments'
 

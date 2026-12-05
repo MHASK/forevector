@@ -1,12 +1,12 @@
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { STATUS_STAGE, TASK_STATUSES } from '@/app/forevector/work/model'
 import type { RunState, Stage, TaskPriority, TaskStatus } from '@/app/forevector/work/types'
 
 /**
- * Forevector: the words the Tasks tab says a task's status, priority and run state in. A status is
+ * The words the Tasks tab says a task's status, priority and run state in. A status is
  * named as the stage it wears (aura-shell `components/tasks/taskGlyphs.tsx:27-32`), so a task's
  * lane and a file's column read alike, and a status added to `TASK_STATUSES` is named with no
  * change here.

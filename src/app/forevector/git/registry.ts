@@ -1,5 +1,5 @@
 /**
- * Forevector: the open git sessions, by folder, and the checkpoint signal. Kept apart from
+ * The open git sessions, by folder, and the checkpoint signal. Kept apart from
  * `session.ts`, which reaches rooms and tabs, so the document's save path (`save.ts`) can find a
  * session without importing either: they import the save path themselves.
  */

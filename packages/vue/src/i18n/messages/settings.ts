@@ -4,7 +4,7 @@ export const settingsMessageDefaults = {
   appearance: 'Appearance',
   interfaceScale: 'Interface size',
   interfaceScaleDescription: 'Scale panels, text, and controls without changing canvas zoom.',
-  // Forevector: the desktop app's Interface scale, which zooms its whole window.
+  // The desktop app's Interface scale, which zooms its whole window.
   desktopInterfaceScaleDescription: 'Scale everything in the window, the canvas included.',
   mirrorInterface: 'Mirror the interface',
   mirrorInterfaceDescription:
@@ -14,7 +14,7 @@ export const settingsMessageDefaults = {
   animationsOff: 'Off',
   windowFrame: 'Title bar',
   windowFrameDescription:
-    'Compact puts the tabs in the title bar, with Tomadora’s own window buttons.',
+    'Compact puts the tabs in the title bar, with Onnich’s own window buttons.',
   windowFrameCompact: 'Compact',
   windowFrameSystem: 'System',
   accentColor: 'Accent color',
@@ -90,7 +90,7 @@ export const settingsMessageDefaults = {
   usage: 'Usage',
   privacy: 'Privacy',
   diagnostics: 'Diagnostics',
-  // Forevector: the Settings search, matching each page's name and these words for what it holds.
+  // The Settings search, matching each page's name and these words for what it holds.
   searchSettings: 'Search settings…',
   keywordsGeneral:
     'language, theme, appearance, dark, light, accent color, interface size, animations, updates, window frame, recent files',
@@ -142,9 +142,17 @@ export const settingsMessageDefaults = {
   advanced: 'Advanced',
   mobilePanelNavigation: 'Mobile panel navigation',
   notifications: 'Notifications',
-  // Forevector: Nudge amount, under Advanced.
+  // Nudge amount, under Advanced.
   nudgeAmount: 'Nudge amount',
   nudgeAmountDescription: 'How far the arrow keys move a selection.',
   smallNudge: 'Small nudge',
-  bigNudge: 'Big nudge'
+  bigNudge: 'Big nudge',
+  // Which renderer draws the canvas on this device.
+  renderer: 'Renderer',
+  rendererDescription: 'How the canvas is drawn on this device. GPU is faster on large files.',
+  rendererAuto: 'Auto',
+  rendererGpu: 'GPU (beta)',
+  rendererClassic: 'Classic',
+  rendererGpuUnavailable:
+    "GPU needs WebGPU or WebGL 2, which this device doesn't have, so the canvas uses Classic."
 } as const

@@ -5,7 +5,7 @@ import { floatingMotion, floatingSurface } from '@/theme/overlay'
 
 const popoverTheme = {
   slots: {
-    // Forevector: Aura's popover, which grows in as its flyouts do.
+    // Aura's popover, which grows in as its flyouts do.
     content: ['z-[100]', floatingSurface, floatingMotion],
     header: '',
     body: '',

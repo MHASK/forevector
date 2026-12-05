@@ -1,5 +1,5 @@
 /**
- * Forevector: "open task" from a notification, a work tool or the agent pane: the task's file
+ * "open task" from a notification, a work tool or the agent pane: the task's file
  * comes to the front on the layer or page the task is about. The task itself lives on Home's
  * Board; the editor has no Tasks tab.
  */

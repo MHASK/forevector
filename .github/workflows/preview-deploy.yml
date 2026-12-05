@@ -13,7 +13,10 @@ concurrency:
 
 jobs:
   deploy:
+    # Off until the repository variable PREVIEW_DEPLOY is `on`, so a pull request
+    # publishes nothing on its own.
     if: >-
+      vars.PREVIEW_DEPLOY == 'on' &&
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.head_repository.full_name == github.repository &&
       github.event.workflow_run.pull_requests[0].number != null
@@ -43,7 +46,7 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           packageManager: npm
-          command: pages deploy dist --project-name=openpencil-app --branch=pr-${{ github.event.workflow_run.pull_requests[0].number }}
+          command: pages deploy dist --project-name=onnich-app --branch=pr-${{ github.event.workflow_run.pull_requests[0].number }}
 
       - name: Comment preview URL
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0

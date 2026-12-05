@@ -3,8 +3,8 @@ import { RadioGroupItem, RadioGroupRoot } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { CLOUD_SOCIAL_PROVIDER_NAMES } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { CLOUD_SOCIAL_PROVIDER_NAMES } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   cloudAuthFailureMessage,
@@ -33,11 +33,11 @@ import type {
 const cloudConnect = tv(cloudConnectTheme)
 
 /**
- * Connecting the editor to an OpenPencil Cloud server and signing in: the server's address when
+ * Connecting the editor to an Onnich Cloud server and signing in: the server's address when
  * none was chosen yet, then email and password right here, or a provider in the browser. The
  * desktop app and other editors approve a one-time code in the browser for providers.
  *
- * Forevector: Figma has no such dialog, so it is made of Figma's dialog parts
+ * Figma has no such dialog, so it is made of Figma's dialog parts
  * (research/figma-overlays.md): the 320 dialog of Rename with a labelled 32px field, the title
  * naming the server, a problem said in the danger text colour under the field rather than in a
  * callout, providers as Figma's large secondary buttons, and Cancel then the action in the footer.
@@ -75,7 +75,7 @@ const {
   desktop?: boolean
   canGoBack?: boolean
   /**
-   * Forevector: the dialog is on the team's server, and offers a company's own server as the other
+   * The dialog is on the team's server, and offers a company's own server as the other
    * way in.
    */
   offersOwnServer?: boolean
@@ -104,7 +104,7 @@ const ui = cloudConnect()
 const t = useMessages('cloud/editor')
 const portal = useMessages('cloud/portal')
 const common = useMessages('common')
-// Forevector: the prompt to create an account names the team server, as the heading does.
+// The prompt to create an account names the team server, as the heading does.
 const newHere = computed(() =>
   server?.host ? t.value.newOnHost({ host: server.host }) : portal.value.newHere
 )
@@ -147,7 +147,7 @@ const heading = computed(() => {
     case 'device':
       return t.value.deviceHeading
     case 'sign-in': {
-      // Forevector: the title names the server, as the server's own sign-in page does.
+      // The title names the server, as the server's own sign-in page does.
       const name = kind.value === 'official' ? t.value.productName : server?.host
       return name ? t.value.signInHeading({ name }) : t.value.signIn
     }
@@ -159,7 +159,7 @@ const heading = computed(() => {
       return choosing ? t.value.connectHeading : t.value.connectServerHeading
   }
 })
-// Forevector: the title names the server, so only steps that ask something of the person add a
+// The title names the server, so only steps that ask something of the person add a
 // line under it.
 const description = computed(() => {
   const host = server?.host
@@ -211,7 +211,7 @@ function submitAccount(credentials: CloudAccountCredentials) {
           <span :class="ui.choiceMark()" aria-hidden="true" />
         </RadioGroupItem>
       </RadioGroupRoot>
-      <!-- Forevector: checking the team's server shows only that it is checking. -->
+      <!-- Checking the team's server shows only that it is checking. -->
       <form
         v-if="kind === 'self-hosted' && (step === 'server' || !offersOwnServer)"
         :class="choosing ? ui.address() : ui.addressAlone()"
@@ -270,7 +270,7 @@ function submitAccount(credentials: CloudAccountCredentials) {
             </template>
             {{ methodLabel(method) }}
           </AppButton>
-          <!-- Forevector: a company that runs its own server signs in there instead. -->
+          <!-- A company that runs its own server signs in there instead. -->
           <AppButton
             v-if="offersOwnServer"
             size="md"

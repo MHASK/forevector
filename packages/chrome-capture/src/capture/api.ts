@@ -4,7 +4,7 @@
  */
 
 /** The name the capture script is reached by in the page. */
-export const CAPTURE_GLOBAL = 'tomadoraCapture'
+export const CAPTURE_GLOBAL = 'onnichCapture'
 
 /** A capture's scope: the whole page, or one element. */
 export type CaptureScope = 'page' | 'element'

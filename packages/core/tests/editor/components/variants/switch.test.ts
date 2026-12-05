@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test'
 
-import { FigmaAPI, type FigmaInstanceNode } from '@open-pencil/core/figma-api'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { instanceMainComponent } from '@open-pencil/scene-graph/instances'
-import { setInstanceOverride } from '@open-pencil/scene-graph/instances/overrides'
+import { FigmaAPI, type FigmaInstanceNode } from '@onnich/core/figma-api'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { instanceMainComponent } from '@onnich/scene-graph/instances'
+import { setInstanceOverride } from '@onnich/scene-graph/instances/overrides'
 
 import { createEditor } from '#core/editor'
 

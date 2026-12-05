@@ -1,7 +1,7 @@
 import { uniq } from 'es-toolkit/array'
 import * as v from 'valibot'
 
-import { OpenPencilAPI } from '#core/openpencil-api'
+import { OnnichAPI } from '#core/onnich-api'
 import { defineTool } from '#core/tools/schema'
 
 export const getFontStatus = defineTool({
@@ -16,7 +16,7 @@ export const getFontStatus = defineTool({
     family: v.optional(v.pipe(v.string(), v.description('Filter by family name (substring)')))
   }),
   execute: (figma, { family }) => {
-    const status = new OpenPencilAPI(figma).getFontStatus()
+    const status = new OnnichAPI(figma).getFontStatus()
     if (!family) return status
     const query = family.toLowerCase()
     const matches = (face: { family: string }) => face.family.toLowerCase().includes(query)

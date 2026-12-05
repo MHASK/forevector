@@ -1,5 +1,5 @@
 /**
- * Forevector: the gradient options' Interpolation row (measured reference, § 15).
+ * The gradient options' Interpolation row (measured reference, § 15).
  *
  * - The label and a select on the popover's grid, the select taking the rest of the row.
  * - Each menu row is two lines: the choice in gray-1 and its colour space in gray-2 under it,

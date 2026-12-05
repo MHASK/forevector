@@ -1,5 +1,5 @@
-import type { CloudLegalDiscovery } from '@open-pencil/cloud/contract'
-import type { MessagesOf } from '@open-pencil/vue/i18n'
+import type { CloudLegalDiscovery } from '@onnich/cloud/contract'
+import type { MessagesOf } from '@onnich/vue/i18n'
 
 type CloudPortalMessages = MessagesOf<'cloud/portal'>
 

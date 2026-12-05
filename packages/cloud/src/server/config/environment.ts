@@ -1,28 +1,33 @@
 /**
- * Forevector: the server's own environment variables are named `TOMADORA_CLOUD_*` and
- * `TOMADORA_SERVICES_*`. A deployment set up before the rename names them `OPENPENCIL_CLOUD_*` and
- * `OPENPENCIL_SERVICES_*`, which are read when the new name is unset or empty.
+ * The server's own environment variables are named `ONNICH_CLOUD_*` and `ONNICH_SERVICES_*`. A
+ * deployment set up before the rename names them with an older prefix, read when the new name is
+ * unset or empty; a configuration file's `from_env` may name a variable under any of them.
+ *
+ * TODO(beta.7): read the `ONNICH_` names alone, once the deployed servers' environments use them
+ * (`flip.md` lists the keys).
  */
-const RENAMED_PREFIXES = [
-  ['TOMADORA_CLOUD_', 'OPENPENCIL_CLOUD_'],
-  ['TOMADORA_SERVICES_', 'OPENPENCIL_SERVICES_']
+const PREFIX_NAMES = [
+  ['ONNICH_CLOUD_', 'TOMADORA_CLOUD_', 'OPENPENCIL_CLOUD_'],
+  ['ONNICH_SERVICES_', 'TOMADORA_SERVICES_', 'OPENPENCIL_SERVICES_']
 ] as const
 
-/** What a variable was called before the rename, or undefined for one that kept its name. */
-export function legacyEnvironmentName(name: string): string | undefined {
-  for (const [current, legacy] of RENAMED_PREFIXES) {
-    if (name.startsWith(current)) return `${legacy}${name.slice(current.length)}`
+/** The names a variable goes by, the current one first; only itself for one that kept its name. */
+export function environmentNames(name: string): string[] {
+  for (const names of PREFIX_NAMES) {
+    const prefix = names.find((candidate) => name.startsWith(candidate))
+    if (prefix) return names.map((other) => `${other}${name.slice(prefix.length)}`)
   }
-  return undefined
+  return [name]
 }
 
-/** The value of `name`, else of what it was called before the rename. */
+/** The value of `name` under its current name, else under an older one. */
 export function environmentValue(
   environment: Readonly<Record<string, string | undefined>>,
   name: string
 ): string | undefined {
-  const value = environment[name]
-  if (value) return value
-  const legacy = legacyEnvironmentName(name)
-  return (legacy && environment[legacy]) || value
+  for (const candidate of environmentNames(name)) {
+    const value = environment[candidate]
+    if (value) return value
+  }
+  return environment[name]
 }

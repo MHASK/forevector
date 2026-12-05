@@ -6,8 +6,8 @@ import type {
 } from '@figma/plugin-typings/plugin-api-standalone'
 import { fromUint8Array, isValid, toUint8Array } from 'js-base64'
 
-import type { SceneGraph, SceneNode as CoreSceneNode } from '@open-pencil/scene-graph'
-import type { GroupFitOptions } from '@open-pencil/scene-graph/group-bounds'
+import type { SceneGraph, SceneNode as CoreSceneNode } from '@onnich/scene-graph'
+import type { GroupFitOptions } from '@onnich/scene-graph/group-bounds'
 
 import type { SkiaRenderer } from '#core/canvas'
 import { groupFitOptions } from '#core/canvas/boolean'
@@ -337,7 +337,7 @@ export class FigmaAPI extends FigmaStructureMethods implements NodeProxyHost {
 
   /**
    * The axis tags a variable family takes in `variationSettings`, or `null` for a static family.
-   * Figma answers for any family it lists; OpenPencil reads the axes from a file the family has
+   * Figma answers for any family it lists; Onnich reads the axes from a file the family has
    * loaded, so a family has to be loaded first.
    */
   getFontFamilyVariationAxes(family: string): string[] | null {

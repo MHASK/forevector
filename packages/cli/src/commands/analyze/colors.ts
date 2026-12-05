@@ -1,6 +1,6 @@
 import { defineCommand } from 'citty'
 
-import type { AnalyzeColorsResult } from '@open-pencil/core/tools'
+import type { AnalyzeColorsResult } from '@onnich/core/tools'
 
 import { pageOptions } from '#cli/app/target'
 import { bold, fmtHistogram, fmtList, fmtSummary } from '#cli/format'

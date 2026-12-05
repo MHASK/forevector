@@ -1,8 +1,8 @@
 import { variableModeLayer } from '#fig/node-change/variable/maps'
 
-import type { GUID } from '@open-pencil/kiwi/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
+import type { GUID } from '@onnich/kiwi/fig'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { guidToString } from '@onnich/kiwi/fig/guid'
 
 import type { PropertyLayer } from '../layers'
 import { parentIdOf, recordMatches, sameGuid, type InterpreterIndex } from '../source-index'

@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { CloudAPIError } from '@open-pencil/cloud/client'
-import type { ProjectSummary, TeamSummary, WorkspaceBrowser } from '@open-pencil/cloud/contract'
+import { CloudAPIError } from '@onnich/cloud/client'
+import type { ProjectSummary, TeamSummary, WorkspaceBrowser } from '@onnich/cloud/contract'
 
 import { homeScope, inHomeScope, scopeTarget, selectHomeScope } from '@/app/cloud/teams/browser'
 import { teamFailureOf } from '@/app/cloud/teams/client'

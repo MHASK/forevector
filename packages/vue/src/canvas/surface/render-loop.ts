@@ -1,4 +1,4 @@
-import type { Editor, EditorState } from '@open-pencil/core'
+import type { Editor, EditorState } from '@onnich/core'
 
 import type { CanvasRenderLayer } from './types'
 
@@ -11,7 +11,7 @@ type RenderLoopOptions = {
 type EditorRenderScheduler = {
   schedule: (callback: () => void) => void
   cancel: (callback: () => void) => void
-  /** Forevector: runs `callback` at the next frame, before the frame draws. */
+  /** Runs `callback` at the next frame, before the frame draws. */
   scheduleFirst: (callback: () => void) => void
 }
 
@@ -26,7 +26,7 @@ function getRenderScheduler(editor: Editor): EditorRenderScheduler {
   const firstCallbacks = new Set<() => void>()
 
   function flush() {
-    // Forevector: input held for the frame applies first, so the frame draws it; what it asks
+    // Input held for the frame applies first, so the frame draws it; what it asks
     // to draw joins this frame, as the frame is still scheduled meanwhile.
     const first = [...firstCallbacks]
     firstCallbacks.clear()
@@ -63,7 +63,7 @@ function getRenderScheduler(editor: Editor): EditorRenderScheduler {
 }
 
 /**
- * Forevector: runs `callback` at the editor's next frame, before its canvases draw, so input that
+ * Runs `callback` at the editor's next frame, before its canvases draw, so input that
  * waits for the frame is drawn by it. `cancelBeforeNextFrame` takes it back.
  */
 export function runBeforeNextFrame(editor: Editor, callback: () => void): void {

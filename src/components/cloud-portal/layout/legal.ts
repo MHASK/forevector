@@ -1,6 +1,6 @@
 import { inject, type InjectionKey } from 'vue'
 
-import type { CloudLegalDiscovery } from '@open-pencil/cloud/contract'
+import type { CloudLegalDiscovery } from '@onnich/cloud/contract'
 
 /**
  * The server's legal links, which every public portal page shows in its footer. The portal's root

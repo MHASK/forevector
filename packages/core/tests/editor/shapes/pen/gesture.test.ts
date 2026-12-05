@@ -1,12 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 
-import {
-  createEditor,
-  type Editor,
-  type PenPressEvent,
-  type PenReleaseEvent
-} from '@open-pencil/core'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { createEditor, type Editor, type PenPressEvent, type PenReleaseEvent } from '@onnich/core'
+import { SceneGraph } from '@onnich/scene-graph'
 
 let editor: Editor
 

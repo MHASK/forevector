@@ -43,7 +43,7 @@ type EmailDefinition<Payload> = {
 
 function documentInvitationSubject(payload: DocumentInvitationEmailPayload, t: EmailMessages) {
   const names = { inviter: payload.inviterName ?? t.someone, document: payload.documentName }
-  // Forevector: an invitation to comment says so.
+  // An invitation to comment says so.
   if (payload.permission === 'comment') return t.documentInvitationCommentSubject(names)
   return payload.permission === 'edit'
     ? t.documentInvitationEditSubject(names)
@@ -166,7 +166,7 @@ function renderKind<Kind extends TransactionalEmailKind>(
 }
 
 /**
- * An email as its reader gets it. Forevector: `serverURL`, the team server sending it, is the
+ * An email as its reader gets it. `serverURL`, the team server sending it, is the
  * name and address it gives for where it comes from.
  */
 export async function renderTransactionalEmail(

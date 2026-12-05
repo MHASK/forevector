@@ -1,4 +1,4 @@
-// Forevector: how late a thread's event loop runs, logged when it lags and kept for the internal
+// How late a thread's event loop runs, logged when it lags and kept for the internal
 // metrics. A loop held by synchronous work fires every timer due meanwhile before it reads the
 // sockets that answered, which is how a stall turns into PostgreSQL connect timeouts.
 import { monitorEventLoopDelay } from 'node:perf_hooks'

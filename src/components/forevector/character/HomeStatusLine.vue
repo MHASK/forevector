@@ -3,7 +3,7 @@ import { useOnline } from '@vueuse/core'
 import { compact } from 'es-toolkit/array'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { roomForStore } from '@/app/collab/rooms'
 import { STATUS_LINE_SEPARATOR, useWorkSyncStatus } from '@/app/forevector/character/status-line'
@@ -15,7 +15,7 @@ import { fileBrowser } from '@/components/forevector/home/ui'
 import { roomCaption } from './room-caption'
 
 /**
- * Forevector: Home's foot, the same quiet row as the editor's: who is in the rooms open in tabs,
+ * Home's foot, the same quiet row as the editor's: who is in the rooms open in tabs,
  * and whether every file is saved and synced, "Live · 3 here · all saved". It sits in the file
  * browser's sidebar as Aura's sidebar footer (`status` in theme/forevector/file-browser.ts). A new
  * version waiting takes its place, as the line that installs it (`app/forevector/updates`).

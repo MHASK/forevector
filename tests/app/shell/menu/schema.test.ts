@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { appendAll } from '@open-pencil/std/arrays'
+import { appendAll } from '@onnich/std/arrays'
 
 import type { AppMenuEntry } from '@/app/shell/menu/schema'
 import { APP_MENU_SCHEMA } from '@/app/shell/menu/schema'
@@ -57,7 +57,7 @@ describe('APP_MENU_SCHEMA', () => {
       'theme-light',
       'theme-dark',
       'theme-auto',
-      // Forevector: View › Interface scale, in the desktop app.
+      // View › Interface scale, in the desktop app.
       'interface-scale-reset',
       'interface-scale-larger',
       'interface-scale-smaller',
@@ -75,7 +75,7 @@ describe('APP_MENU_SCHEMA', () => {
       'diagnostics',
       'help-community',
       'help-github',
-      'support-openpencil'
+      'support-onnich'
     ])
   })
 
@@ -86,7 +86,7 @@ describe('APP_MENU_SCHEMA', () => {
       'type' in entry ? '' : entry.id
     )
 
-    // Forevector: Design only for now, so no New Board.
+    // Design only for now, so no New Board.
     expect(ids.slice(0, 3)).toEqual(['new', 'new-tab', 'open'])
     expect(ids).not.toContain('browse-files')
     expect(ids).toContain('save-to')
@@ -112,7 +112,7 @@ describe('APP_MENU_SCHEMA', () => {
       'diagnostics',
       'help-community',
       'help-github',
-      'support-openpencil'
+      'support-onnich'
     ])
     const fileMenu = APP_MENU_SCHEMA.find((group) => group.label === 'File')
     const fileIds = (fileMenu ? actionItems(fileMenu.items) : []).map((entry) =>
@@ -125,7 +125,7 @@ describe('APP_MENU_SCHEMA', () => {
     ).toMatchObject({
       feature: 'self-update'
     })
-    // Forevector: only while the build names a community to link (`COMMUNITY_URL`).
+    // Only while the build names a community to link (`COMMUNITY_URL`).
     expect(
       help?.items.find((entry) => 'id' in entry && entry.id === 'help-community')
     ).toMatchObject({

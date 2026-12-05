@@ -1,5 +1,5 @@
-import { SceneGraph, type HyperlinkTarget, type SceneNode } from '@open-pencil/scene-graph'
-import { UndoManager } from '@open-pencil/scene-graph/undo'
+import { SceneGraph, type HyperlinkTarget, type SceneNode } from '@onnich/scene-graph'
+import { UndoManager } from '@onnich/scene-graph/undo'
 
 import { prefetchFigmaSchema } from '#core/clipboard'
 import { IS_BROWSER } from '#core/constants'
@@ -123,7 +123,7 @@ export function createEditor(options?: EditorOptions) {
     emitEditorEvent('font:loaded', family, style)
   )
   // Text blocked while its fonts were prepared is missing from the tiles drawn meanwhile.
-  // Forevector: only text a drawing left out; a page prepared before it shows has none.
+  // Only text a drawing left out; a page prepared before it shows has none.
   const stopUnblockEvents = fontManager.onNodesUnblocked((graph, _nodeIds, leftOut) => {
     if (graph !== _graph || leftOut.length === 0) return
     for (const renderer of _renderers) for (const id of leftOut) renderer.redrawNode(id, graph)
@@ -133,7 +133,7 @@ export function createEditor(options?: EditorOptions) {
   void prefetchFigmaSchema()
 
   const graphReads = createGraphReadActions(() => _graph)
-  // Forevector: the context takes the layout runner whole, `deferringLayout` with it.
+  // The context takes the layout runner whole, `deferringLayout` with it.
   const layoutRunner = createLayoutRunner(() => _graph)
   const { runLayoutForNode, runMutationWithLayout, deferringLayout } = layoutRunner
   const pendingTextLayout = createPendingTextLayout({
@@ -211,7 +211,7 @@ export function createEditor(options?: EditorOptions) {
   const designIssues = createDesignIssueActions(ctx)
   const structure = createStructureActions(ctx)
   const components = createComponentActions(ctx)
-  const clipboard = createClipboardActions(ctx, options?.videoReader) // Forevector: video clips
+  const clipboard = createClipboardActions(ctx, options?.videoReader) // Video clips
   const colorSpace = createColorSpaceActions(ctx, {
     loadPageNodes: pages.loadPageNodes,
     withoutComponentSync,

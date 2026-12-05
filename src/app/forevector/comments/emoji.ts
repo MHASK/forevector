@@ -1,5 +1,5 @@
 /**
- * Forevector: the reaction picker's emoji (user, 2026-12-04: comment-mode parity, "reactions"):
+ * The reaction picker's emoji (user, 2026-12-04: comment-mode parity, "reactions"):
  * finding them by name, the skin tone this device picked, and the ones it uses most, which stay
  * on this device and never go into the file.
  */

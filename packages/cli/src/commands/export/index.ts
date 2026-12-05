@@ -4,7 +4,7 @@ import { basename, dirname, extname, join, resolve } from 'node:path'
 import { defineCommand } from 'citty'
 import { toUint8Array } from 'js-base64'
 
-import type { ExportResult } from '@open-pencil/core/io'
+import type { ExportResult } from '@onnich/core/io'
 
 import { isAppMode, requireFile, rpc } from '#cli/app/client'
 import {
@@ -34,8 +34,7 @@ const FORMAT_LIST = `${FORMAT_IDS.slice(0, -1).join(', ')}, or ${FORMAT_IDS.at(-
 function formatSupportsScale(format: string): boolean {
   return io.getFormat(format.toLowerCase())?.exportOptions?.scale ?? false
 }
-// Forevector: the native style is `tomadora`; `openpencil` still names it for older scripts.
-const JSX_STYLES = new Set(['tomadora', 'openpencil', 'tailwind'])
+const JSX_STYLES = new Set(['tomadora', 'tailwind'])
 const HTML_STYLES = new Set(['inline', 'tailwind'])
 const HTML_MODES = new Set(['fragment', 'standalone'])
 const HTML_ASSETS = new Set(['inline', 'external'])
@@ -290,7 +289,7 @@ export default defineCommand({
     },
     style: {
       type: 'string',
-      description: 'JSX style: tomadora or tailwind (default: tomadora)',
+      description: 'JSX style: onnich or tailwind (default: onnich)',
       default: 'tomadora'
     },
     html: {
@@ -334,7 +333,7 @@ export default defineCommand({
     },
     rules: {
       type: 'string',
-      // Forevector: names the rebranded default rules file (`storybook/rules.ts`).
+      // Names the rebranded default rules file (`storybook/rules.ts`).
       description:
         'Storybook: rules file for which stories each component gets and its title (default: tomadora.stories.json when present)'
     },
@@ -355,7 +354,7 @@ export default defineCommand({
     }
 
     if (format === 'JSX' && !JSX_STYLES.has(args.style)) {
-      printError(`Invalid JSX style "${args.style}". Use tomadora or tailwind.`)
+      printError(`Invalid JSX style "${args.style}". Use onnich or tailwind.`)
       process.exit(1)
     }
 

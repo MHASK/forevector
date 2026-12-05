@@ -2,12 +2,12 @@ import { expect, test } from 'bun:test'
 
 import { computed, effectScope } from 'vue'
 
-import { applySampledColor, createEditor } from '@open-pencil/core'
-import { exportFigFile, parseFigFile, populateFigPage } from '@open-pencil/core/io/formats/fig'
-import { computeAllLayouts } from '@open-pencil/core/layout'
-import { fontManager } from '@open-pencil/core/text'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { applySampledColor, createEditor } from '@onnich/core'
+import { exportFigFile, parseFigFile, populateFigPage } from '@onnich/core/io/formats/fig'
+import { computeAllLayouts } from '@onnich/core/layout'
+import { fontManager } from '@onnich/core/text'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph } from '@onnich/scene-graph'
 
 import { createDocumentChanges } from '@/app/document/io/changes'
 

@@ -2,18 +2,18 @@ import { describe, expect, test } from 'bun:test'
 
 import { reactive } from 'vue'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { colorToFill } from '@open-pencil/scene-graph/color'
-import { createShapeWithText } from '@open-pencil/scene-graph/generated'
-import { withIcon } from '@open-pencil/scene-graph/icons'
-import { OPEN_PENCIL_PLUGIN_ID } from '@open-pencil/scene-graph/plugin-data'
-import { createRect, firstPageId, makeSceneGraph } from '@open-pencil/test-support/scene'
+import { SceneGraph } from '@onnich/scene-graph'
+import { colorToFill } from '@onnich/scene-graph/color'
+import { createShapeWithText } from '@onnich/scene-graph/generated'
+import { withIcon } from '@onnich/scene-graph/icons'
+import { ONNICH_PLUGIN_ID } from '@onnich/scene-graph/plugin-data'
+import { createRect, firstPageId, makeSceneGraph } from '@onnich/test-support/scene'
 import {
   buildLayerTreeModel,
   patchLayerNode,
   layerSelectionForTarget,
   visibleLayerRows
-} from '@open-pencil/vue/primitives/LayerTree'
+} from '@onnich/vue/primitives/LayerTree'
 
 import { createLayerTreeModel, dropIndex } from '#vue/primitives/LayerTree/model'
 
@@ -81,7 +81,7 @@ describe('layer tree model', () => {
         name: kind,
         pluginData: [
           {
-            pluginId: OPEN_PENCIL_PLUGIN_ID,
+            pluginId: ONNICH_PLUGIN_ID,
             key: 'specBlock',
             value: JSON.stringify({ kind, source: kind })
           }
@@ -178,7 +178,7 @@ describe('layer marks', () => {
     expect(row.image).toBe(false)
   })
 
-  // Forevector: a video is marked apart from an image, as Figma's Video/GIF icon does.
+  // A video is marked apart from an image, as Figma's Video/GIF icon does.
   test('marks a layer that plays a video', () => {
     const graph = new SceneGraph()
     const pageId = graph.getPages()[0].id

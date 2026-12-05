@@ -1,11 +1,11 @@
 import { isEqual, noop } from 'es-toolkit'
 
-import type { ColorProfile, Effect, SceneNode, SceneGraph, Fill } from '@open-pencil/scene-graph'
-import { toExtendedSRGB } from '@open-pencil/scene-graph/color'
-import { unionVisualBounds, type VisualBounds } from '@open-pencil/scene-graph/geometry'
-import type { Mat3 } from '@open-pencil/scene-graph/matrix'
-import type { Color, Rect, Vector } from '@open-pencil/scene-graph/primitives'
-import { slotPropertyId } from '@open-pencil/scene-graph/slots'
+import type { ColorProfile, Effect, SceneNode, SceneGraph, Fill } from '@onnich/scene-graph'
+import { toExtendedSRGB } from '@onnich/scene-graph/color'
+import { unionVisualBounds, type VisualBounds } from '@onnich/scene-graph/geometry'
+import type { Mat3 } from '@onnich/scene-graph/matrix'
+import type { Color, Rect, Vector } from '@onnich/scene-graph/primitives'
+import { slotPropertyId } from '@onnich/scene-graph/slots'
 
 import { createImageFilterCache, createMaskFilterCache } from '#core/canvas/effects'
 import { createGlassMapCache } from '#core/canvas/glass/map'
@@ -68,8 +68,8 @@ import type {
   Surface,
   TextureSource,
   TypefaceFontProvider
-} from '@open-pencil/canvaskit'
-import type { PathTrim } from '@open-pencil/scene-graph/motion'
+} from '@onnich/canvaskit'
+import type { PathTrim } from '@onnich/scene-graph/motion'
 
 import * as Effects from '#core/canvas/effects'
 import * as Fills from '#core/canvas/fills/paint'
@@ -87,6 +87,7 @@ import * as TextRender from '#core/canvas/text/draw/text'
 import { createSceneGeometry, type RotationPreview, type SceneGeometry } from '#core/geometry'
 
 import { TiledSceneController } from './tiles'
+import type { SubtreePictureSource } from './tiles/lift-subtrees'
 import type { TransientCanvasPreview } from './transient-previews'
 import type { RenderOverlays, RulerTheme, SelectionTheme } from './types'
 import { RenderedBoundsCache } from './visual-bounds'
@@ -154,7 +155,7 @@ export class SkiaRenderer {
   viewportHeight = 0
   worldViewport = { x: 0, y: 0, w: 0, h: 0 }
   /**
-   * Forevector: a layer whose drawing spans less than this many canvas units either way is left
+   * A layer whose drawing spans less than this many canvas units either way is left
    * out, as a small thumbnail cannot show it; 0 draws every layer.
    */
   minDrawnExtent = 0
@@ -207,7 +208,7 @@ export class SkiaRenderer {
   readonly chromeFonts = createChromeFonts()
   /** Which text waits for fonts, and what each layer's fonts answered for this generation. */
   readonly textFonts = createTextFontState()
-  // Forevector: shared with the other renderers on this CanvasKit; see `acquireTextPreparationCache`.
+  // Shared with the other renderers on this CanvasKit; see `acquireTextPreparationCache`.
   readonly textPreparationCache: TextPreparationCache
   readonly textCaches = createTextCaches()
   /** Label widths by font and text, so chrome measures a label once. */
@@ -234,6 +235,8 @@ export class SkiaRenderer {
   /** WebGL has built the programs of progressive blurs and glass (`warmUpEffectPrograms`). */
   effectProgramsWarm = false
   recordingPictures = 0
+  /** While a lifted layer draws, its parts left as they were (`tiles/lift-subtrees`). */
+  subtreePictures: SubtreePictureSource | null = null
   readonly backdropFreeLayers: boolean[] = []
   /**
    * The page and document version last found without effects worth warming up, so a page is
@@ -742,7 +745,7 @@ export class SkiaRenderer {
 
   /** Where `node`'s glyphs draw ink in its box, as `measureTextInkAsDrawn` finds it. */
   measureTextInk(node: SceneNode): VisualBounds | null | undefined {
-    // Forevector: indexing the page, or drawing below 100%, needs no text shaped for its bounds.
+    // Indexing the page, or drawing below 100%, needs no text shaped for its bounds.
     const estimated = estimatesTextInk() ? estimatedTextInk(this, node) : undefined
     if (estimated) return estimated
     if (TextRender.drawsOnlySavedGlyphs(this, node)) {
@@ -833,6 +836,21 @@ export class SkiaRenderer {
     parentAbsY?: number,
     frame?: Mat3 | null
   ): void {
+    // A part of a lifted layer left as it was draws from its picture.
+    const pictures = this.subtreePictures
+    if (
+      pictures?.draw(
+        this,
+        canvas,
+        graph,
+        nodeId,
+        overlays,
+        parentAbsX ?? 0,
+        parentAbsY ?? 0,
+        frame ?? null
+      )
+    )
+      return
     Scene.renderNode(this, canvas, graph, nodeId, overlays, parentAbsX, parentAbsY, frame)
   }
 

@@ -1,12 +1,18 @@
 import * as v from 'valibot'
 
-import { DEFAULT_FONT_FAMILY } from '@open-pencil/scene-graph/constants'
-import { faceLoadKey } from '@open-pencil/scene-graph/font-style'
+import { DEFAULT_FONT_FAMILY } from '@onnich/scene-graph/constants'
+import { faceLoadKey } from '@onnich/scene-graph/font-style'
 
 import type { FigmaNodeProxy } from '#core/figma-api'
 import { graphOf } from '#core/figma-api/graph'
 import { prepareSlotInsertion } from '#core/figma-api/slots'
-import { layoutLength, positionInputs, defineTool, nodeSummary } from '#core/tools/schema'
+import {
+  layoutLength,
+  positionInputs,
+  defineTool,
+  noTargets,
+  nodeSummary
+} from '#core/tools/schema'
 
 interface ShapeSize {
   width?: number
@@ -92,6 +98,7 @@ export const createPage = defineTool({
   input: v.strictObject({
     name: v.pipe(v.string(), v.description('Page name'))
   }),
+  targets: noTargets,
   execute: (figma, { name }) => {
     const page = figma.createPage()
     page.name = name

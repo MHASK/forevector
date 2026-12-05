@@ -1,5 +1,5 @@
 /**
- * Forevector: a branch's life, from its task starting to its merge or close (plans:
+ * A branch's life, from its task starting to its merge or close (plans:
  * `versions-build.md`, Decisions). It ties the work store's records, this device's snapshots, the
  * branch documents and the engine together; each of those is given (`BranchLifecycleDeps`), so
  * the same rules run in the app (`app.ts`) and in tests with fakes.
@@ -18,7 +18,7 @@
  *
  * Snapshots are `.fig` bytes, kept on this device alone (`snapshots.ts`).
  */
-import type { DocumentKind, SceneGraph } from '@open-pencil/scene-graph'
+import type { DocumentKind, SceneGraph } from '@onnich/scene-graph'
 
 import type { FileKey, Task, TaskId, WorkStore } from '@/app/forevector/work/types'
 
@@ -311,7 +311,7 @@ export function createBranchLifecycle(deps: BranchLifecycleDeps) {
     async mergeBranch(id: BranchId, pick: MergePick = {}): Promise<MergeOutcome> {
       const { author = PERSON, ...selection } = pick
       const branch = branchOf(id)
-      // Forevector: a person merging their own branch needs no one else's approval.
+      // A person merging their own branch needs no one else's approval.
       const merger = store().actor.user
       const early = mergeBlocks(branch, author, 0, merger)
       if (early.length) return { merged: false, blocks: early, plan: null, result: null }

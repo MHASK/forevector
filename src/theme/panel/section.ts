@@ -1,5 +1,5 @@
 /**
- * Forevector: the measured properties section. Sections stack under a 1px separator each. The
+ * The measured properties section. Sections stack under a 1px separator each. The
  * head is a 32px row 12 in from either side, its title 12px at weight 500 in gray-1 over 1px of
  * padding, its buttons 24px squares with radius 6 and no gap, their icons in the title's colour.
  * Rows follow the head straight away on a 32px pitch (24px controls 8 apart, 4 above the first),

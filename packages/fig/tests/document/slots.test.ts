@@ -3,13 +3,13 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 import { materializeDocument, materializeFigArchive } from '#fig/document/materialize'
 import { DEFAULT_SLOT_CONTENT } from '#fig/instance-overrides/types'
 
-import { parseFigBuffer } from '@open-pencil/fig'
-import type { GUID } from '@open-pencil/kiwi/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { guid } from '@open-pencil/test-support/fig/guid'
-import { readFixtureArrayBuffer } from '@open-pencil/test-support/paths'
+import { parseFigBuffer } from '@onnich/fig'
+import type { GUID } from '@onnich/kiwi/fig'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { guidToString } from '@onnich/kiwi/fig/guid'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { guid } from '@onnich/test-support/fig/guid'
+import { readFixtureArrayBuffer } from '@onnich/test-support/paths'
 
 /**
  * `slots.fig` was built with Figma's plugin API (`createSlot`, `appendChild`, `resetSlot`,
@@ -69,7 +69,7 @@ describe('slot properties', () => {
   })
 
   // The file gives each variant a copy of the set's slot, linked by `parentPropDefId`; Figma's
-  // scripts see the set's property alone (desktop 126), and so does OpenPencil.
+  // scripts see the set's property alone (desktop 126), and so does Onnich.
   test("variants sharing a slot bind the set's definition", () => {
     const panel = topLevel('Panel')
     expect(panel.componentPropertyDefinitions.map(({ name, type }) => [name, type])).toEqual([

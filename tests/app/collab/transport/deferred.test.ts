@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { noop } from 'es-toolkit'
 
-import type { CollabActionReceiver, CollabRoomTransport } from '@open-pencil/collab'
+import type { CollabActionReceiver, CollabRoomTransport } from '@onnich/collab'
 
 import { deferredCollabRoom } from '@/app/collab/transport/deferred'
 

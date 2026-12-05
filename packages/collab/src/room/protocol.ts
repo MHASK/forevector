@@ -22,20 +22,27 @@ export const COLLAB_ACTIONS = {
    */
   agentTools: 'agent-tools',
   /**
-   * Forevector: between peers only, in a room with no server between them: a peer's pass, which
+   * Between peers only, in a room with no server between them: a peer's pass, which
    * shows its role, made for the one peer it is sent to (`access.ts`).
    */
-  roomPass: 'room-pass'
+  roomPass: 'room-pass',
+  /**
+   * The room protocol a peer follows (`overlay/`), said to each peer that joins; a peer
+   * on another one is refused, as its document would not be this one's.
+   */
+  roomHello: 'room-hello',
+  /** A protocol 2 room's base file, asked of and sent between peers by its hash. */
+  roomBase: 'room-base'
 } as const
 
 /** The origin a peer's live update is applied with. */
 export const REMOTE_ORIGIN = 'remote'
 /**
- * Forevector: the origin of what a peer's sync reply brings, the room's document as it stood: what
+ * The origin of what a peer's sync reply brings, the room's document as it stood: what
  * this tab lacked, not an edit someone made now, so the Activity of who edits what passes it by.
  */
 export const REMOTE_BACKLOG_ORIGIN = 'remote-backlog'
-/** Forevector: the origin of a tab putting its whole document into a room, as Share does. */
+/** The origin of a tab putting its whole document into a room, as Share does. */
 export const ROOM_UPLOAD_ORIGIN = 'room-upload'
 
 /**

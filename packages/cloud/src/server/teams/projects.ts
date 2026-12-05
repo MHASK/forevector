@@ -25,7 +25,7 @@ import {
 } from './scope'
 import { projectSummaryOf } from './teams'
 
-/** Forevector: the projects of a team, and who is given a role over each beyond the team's. */
+/** The projects of a team, and who is given a role over each beyond the team's. */
 export function createProjectsService(database: Kysely<CloudDatabase>) {
   async function summary(userId: string, projectId: string): Promise<ProjectSummary> {
     const { project, access } = await requireProject(database, userId, projectId, 'see')

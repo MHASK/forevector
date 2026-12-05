@@ -8,9 +8,9 @@ import {
   type CloudAPIClient,
   type CloudObjectFetch,
   type PreparedCloudDocument
-} from '@open-pencil/cloud/client'
-import type { DocumentCredit, DocumentSummary, DocumentVersion } from '@open-pencil/cloud/contract'
-import { figArchiveKind } from '@open-pencil/fig'
+} from '@onnich/cloud/client'
+import type { DocumentCredit, DocumentSummary, DocumentVersion } from '@onnich/cloud/contract'
+import { figArchiveKind } from '@onnich/fig'
 
 /** What publishing needs of the API client, so tests can pass a fake one. */
 export type GalleryClient = Pick<

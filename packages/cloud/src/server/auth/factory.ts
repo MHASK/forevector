@@ -1,4 +1,4 @@
-/* eslint-disable max-lines -- Forevector: the rename's few lines take it past 600 */
+/* eslint-disable max-lines -- A few lines over 600 */
 import { createEnrollmentService, type EnrollmentService } from '#cloud/admin/enrollment/service'
 import {
   CLOUD_ACCESS_TOKEN_MAX_DAYS,
@@ -85,8 +85,8 @@ export function createBetterAuthAdapter(
   // A new address is confirmed through a link sent to it, so changing one needs email delivery.
   const emailChangeAvailable = Boolean(config.emailPasswordEnabled && authenticationEmail)
   const providers = signInProviders(config)
-  // Forevector: authenticator apps and Better Auth call the server by its own name, else the product's.
-  const serverName = config.branding?.name ?? 'Tomadora'
+  // Authenticator apps and Better Auth call the server by its own name, else the product's.
+  const serverName = config.branding?.name ?? 'Onnich'
   // The plugins are built first, so the options below name their endpoints by the paths they declare.
   const twoStep = twoFactor({
     issuer: serverName,
@@ -208,7 +208,7 @@ export function createBetterAuthAdapter(
         { twoStep: twoStep.endpoints, passkeys: passkeys.endpoints, devices: devices.endpoints },
         (user) => notifyTwoStep(user, 'passkey-added')
       ),
-      domainJoin(database), // Forevector: verified provider addresses join workspaces by domain.
+      domainJoin(database), // Verified provider addresses join workspaces by domain.
       providerPictures(createUserPictures(database, { publicURL: config.publicURL })),
       accessTokens,
       ...(appProvider ? [appProvider] : [])

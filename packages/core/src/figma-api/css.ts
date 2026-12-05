@@ -1,4 +1,4 @@
-import { sceneNodeToDesignDocument } from '@open-pencil/dom-css/export'
+import { sceneNodeToDesignDocument } from '@onnich/dom-css/export'
 
 import { raw, type NodeProxyInternals, type ProxyThis } from '#core/figma-api/accessors/utils'
 import { graphOf } from '#core/figma-api/graph'
@@ -6,7 +6,7 @@ import { flushPendingLayout } from '#core/figma-api/pending-layout'
 import { vectorElement } from '#core/io/formats/html/vectors'
 
 /**
- * `getCSSAsync()` on every node, as Figma's `BaseNodeMixin` has it: the CSS OpenPencil's HTML
+ * `getCSSAsync()` on every node, as Figma's `BaseNodeMixin` has it: the CSS Onnich's HTML
  * export writes for the layer, which draws it in a browser. A hidden layer gives the CSS it would
  * have shown; a page and the document give none.
  */

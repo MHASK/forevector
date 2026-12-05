@@ -1,11 +1,11 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { Fill, SceneNode } from '@open-pencil/scene-graph'
+import type { Canvas } from '@onnich/canvaskit'
+import type { Fill, SceneNode } from '@onnich/scene-graph'
 import {
   textDecorationOverflow,
   unionVisualBounds,
   type VisualBounds
-} from '@open-pencil/scene-graph/geometry'
-import { textLinesReach } from '@open-pencil/scene-graph/text'
+} from '@onnich/scene-graph/geometry'
+import { textLinesReach } from '@onnich/scene-graph/text'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { canDrawSavedText, drawDerivedText } from '#core/canvas/text/derived'
@@ -13,7 +13,7 @@ import { savedTextInk } from '#core/canvas/text/ink-bounds'
 import { DEFAULT_FONT_SIZE } from '#core/constants'
 
 /**
- * Forevector: text whose largest letters come out smaller than this many device pixels is drawn
+ * Text whose largest letters come out smaller than this many device pixels is drawn
  * without being shaped: from its saved glyphs, or as a bar for each line. Below it no letter can
  * be told apart, and shaping thousands of texts made a zoomed-out page slow to draw.
  */

@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { ACP_AGENTS } from '@open-pencil/core/constants'
-import { createDeferred } from '@open-pencil/std/async'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { ACP_AGENTS } from '@onnich/core/constants'
+import { createDeferred } from '@onnich/std/async'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { connectAgent, withinDeadline } from '@/app/ai/agents/acp/connection'
 

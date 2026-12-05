@@ -4,7 +4,7 @@ import { computed, shallowRef } from 'vue'
  * What the canvas's file menu does: open a folder, save to one, start over; and how the file's
  * saving reads under its name.
  */
-import { errorMessage, isAbortError } from '@open-pencil/std/errors'
+import { errorMessage, isAbortError } from '@onnich/std/errors'
 
 import { IS_TAURI } from '@/constants'
 

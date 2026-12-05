@@ -1,11 +1,11 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { copyDerivedGlyphs, copyGeometryPaths } from '@open-pencil/scene-graph/copy'
-import { faceStyleKey } from '@open-pencil/scene-graph/font-style'
+import type { SceneNode } from '@onnich/scene-graph'
+import { copyDerivedGlyphs, copyGeometryPaths } from '@onnich/scene-graph/copy'
+import { faceStyleKey } from '@onnich/scene-graph/font-style'
 import {
   cloneInstanceOverrideState,
   setInstanceOverride,
   type InstanceOverrideState
-} from '@open-pencil/scene-graph/instances/overrides'
+} from '@onnich/scene-graph/instances/overrides'
 
 import { isNodeFontLoaded } from '#core/canvas/text'
 import { textAutoResizeChanges } from '#core/layout/text-auto-resize'

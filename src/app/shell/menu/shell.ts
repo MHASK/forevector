@@ -1,4 +1,4 @@
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { requestAppExit } from '@/app/document/close/exit'
 import { useActiveEditorStoreRef } from '@/app/editor/active-store'
@@ -68,7 +68,7 @@ export function useShellMenu() {
     }
   )
 
-  // Forevector: View → Preferences → Zoom into selection, as stored.
+  // View → Preferences → Zoom into selection, as stored.
   void syncNativeZoomIntoSelectionMenu(zoomIntoSelectionOn.value).catch((error: unknown) => {
     console.error('[Menu] Failed to synchronize the native zoom into selection menu:', error)
   })
@@ -95,10 +95,10 @@ export function useShellMenu() {
     'view-design-issues': () =>
       setDesignIssuesOnCanvas(!appPreferences.value.designCheck.showOnCanvas),
     'view-minimap': () => setMinimapShown(!appPreferences.value.navigation.showMinimap),
-    // Forevector: View → Preferences → Zoom into selection and Nudge amount….
+    // View → Preferences → Zoom into selection and Nudge amount….
     'zoom-into-selection': () => setZoomIntoSelection(!zoomIntoSelectionOn.value),
     'nudge-amount': openNudgeSettings,
-    // Forevector: View → Interface scale (`forevector/interface-scale`).
+    // View → Interface scale (`forevector/interface-scale`).
     ...interfaceScaleMenuActions(),
     'theme-light': () => setTheme('light'),
     'theme-dark': () => setTheme('dark'),

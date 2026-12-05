@@ -20,7 +20,7 @@ test('email-only desktop authorization stays on its issuing instance', async () 
     }
   })
   try {
-    // Forevector: Tomadora's names.
+    // Onnich's names.
     const clientId = 'tomadora-desktop:test-connection'
     const issued = await fixture.app.fetch(
       accountAuthenticationRequest('/api/auth/device/code', {
@@ -123,7 +123,7 @@ test('reopening the desktop sign-in page keeps looking its code up', async () =>
   }
 })
 
-test('device codes go to desktop apps, named as Tomadora or as before the rename', async () => {
+test('device codes go to desktop apps alone', async () => {
   const fixture = await createAccountAuthenticationFixture()
   try {
     const ask = async (clientId: string) =>
@@ -133,7 +133,6 @@ test('device codes go to desktop apps, named as Tomadora or as before the rename
         )
       ).status
     expect(await ask('tomadora-desktop:connection')).toBe(200)
-    expect(await ask('openpencil-desktop:connection')).toBe(200)
     expect(await ask('another-app:connection')).toBe(400)
   } finally {
     await fixture.close()

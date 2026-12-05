@@ -1,14 +1,14 @@
 /**
- * Forevector: what Home's Starred holds, apart from where it is kept (`./starred`). Files and
+ * What Home's Starred holds, apart from where it is kept (`./starred`). Files and
  * projects on a team server are starred there; what is on this device (a file opened by path or,
  * in a browser, by handle, a file in a storage bucket, and a canvas project) is starred on this
  * device, keeping what opens it again.
  */
-import type { StarredItem, StarTarget } from '@open-pencil/cloud/contract'
-import type { DocumentKind } from '@open-pencil/scene-graph'
+import type { StarredItem, StarTarget } from '@onnich/cloud/contract'
+import type { DocumentKind } from '@onnich/scene-graph'
 
 import type { RecentCanvas } from '@/app/forevector/canvas/recents'
-import type { RecentsItem } from '@/app/forevector/home-recents'
+import type { RecentsItem } from '@/app/forevector/home/recents'
 import type { RecentDocument } from '@/app/recent-files'
 
 interface StarBase {

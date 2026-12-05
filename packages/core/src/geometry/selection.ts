@@ -1,6 +1,6 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { computeBounds } from '@open-pencil/scene-graph/geometry'
-import type { Vector, Rect } from '@open-pencil/scene-graph/primitives'
+import type { SceneNode } from '@onnich/scene-graph'
+import { computeBounds } from '@onnich/scene-graph/geometry'
+import type { Vector, Rect } from '@onnich/scene-graph/primitives'
 
 import { ROTATION_HANDLE_DISTANCE } from '#core/constants'
 import { fitTextPathBoxToGlyphs, getTextPathData, sampleTextPath } from '#core/text/path'

@@ -1,10 +1,10 @@
 import 'fake-indexeddb/auto'
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { readComments, writeComments } from '@open-pencil/scene-graph/comments'
-import { computeImageHash } from '@open-pencil/scene-graph/images'
-import { createMemoryRooms } from '@open-pencil/test-support/collab/memory-transport'
+import { SceneGraph } from '@onnich/scene-graph'
+import { readComments, writeComments } from '@onnich/scene-graph/comments'
+import { computeImageHash } from '@onnich/scene-graph/images'
+import { createMemoryRooms } from '@onnich/test-support/collab/memory-transport'
 
 import { executeWithDocumentUndo } from '@/app/automation/execution/editor'
 import { openRoomSession, type RoomSession } from '@/app/collab/session'

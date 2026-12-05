@@ -11,7 +11,7 @@ interface FileInput {
   /** The Core argument the file's bytes fill, as Base64. */
   data: string
   description: string
-  /** Forevector: the tool runs without either argument, as `set_video_fill` without a poster. */
+  /** The tool runs without either argument, as `set_video_fill` without a poster. */
   optional?: boolean
 }
 
@@ -30,7 +30,7 @@ const FILE_INPUTS: Partial<Record<string, readonly FileInput[]>> = {
         'Use it instead of image_data for photos.'
     }
   ],
-  // Forevector: a clip and its poster frame, each as a file or inline.
+  // A clip and its poster frame, each as a file or inline.
   set_video_fill: [
     {
       path: 'video_path',
@@ -54,7 +54,8 @@ const FILE_INPUTS: Partial<Record<string, readonly FileInput[]>> = {
 export function withFileInput(toolName: string, entries: v.ObjectEntries): v.ObjectEntries {
   let result = entries
   for (const input of FILE_INPUTS[toolName] ?? []) {
-    const data = result[input.data]
+    // A tool may not take this file's data at all.
+    const data = result[input.data] as v.ObjectEntries[string] | undefined
     if (!data) continue
     result = {
       ...result,

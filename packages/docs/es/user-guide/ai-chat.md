@@ -15,7 +15,7 @@ La primera vez, la configuración guiada te pregunta en qué quieres que te ayud
 - un [agente de programación](./coding-agents) que tengas, como Claude Code o Codex, en la app de escritorio;
 - una cuenta con un proveedor de IA, como OpenRouter, Anthropic, OpenAI o Google, o tu plan de ChatGPT;
 - un modelo que se ejecute en tu ordenador o en el servidor de tu empresa;
-- tu cuenta de [OpenPencil Cloud](/cloud/ai).
+- tu cuenta de [Onnich Cloud](/cloud/ai).
 
 [Modelos y proveedores](./models-and-providers) indica lo que necesita cada uno. Para volver a ejecutar la configuración, abre **Ajustes → Modelos → Iniciar la configuración guiada**.
 
@@ -105,14 +105,14 @@ La pestaña **Local MCP** define las herramientas para los [agentes de programac
 
 ::: v-pre
 
-**Ajustes → Prompts** contiene lo que OpenPencil le dice a la IA:
+**Ajustes → Prompts** contiene lo que Onnich le dice a la IA:
 
-- **Agente de diseño**: tus instrucciones para el chat, añadidas después de las de OpenPencil. **Replace OpenPencil's** usa las tuyas en su lugar; sin las de OpenPencil, la IA puede usar mal sus herramientas.
+- **Agente de diseño**: tus instrucciones para el chat, añadidas después de las de Onnich. **Replace Onnich's** usa las tuyas en su lugar; sin las de Onnich, la IA puede usar mal sus herramientas.
 - **Revisión**, **Títulos de chats** y **Resúmenes de compactación**: los prompts de esas tareas. Son plantillas de [Knap](https://knap.md), donde `{{ focus }}` inserta un valor. El editor marca los errores y muestra una vista previa del resultado.
 
 :::
 
-**Restablecer valores predeterminados** recupera las de OpenPencil.
+**Restablecer valores predeterminados** recupera las de Onnich.
 
 ## Conectar otras herramientas {#external-mcp-connections}
 
@@ -120,4 +120,4 @@ En la app de escritorio, los agentes de programación también pueden usar otros
 
 ## Recibir notificaciones
 
-Cuando la IA pide permiso y no respondes en unos segundos, OpenPencil envía una notificación, para que puedas trabajar mientras tanto en otra app. **Ajustes → Notificaciones** también puede avisarte cuando termina una respuesta. En el navegador, haz clic primero ahí en **Permitir notificaciones**.
+Cuando la IA pide permiso y no respondes en unos segundos, Onnich envía una notificación, para que puedas trabajar mientras tanto en otra app. **Ajustes → Notificaciones** también puede avisarte cuando termina una respuesta. En el navegador, haz clic primero ahí en **Permitir notificaciones**.

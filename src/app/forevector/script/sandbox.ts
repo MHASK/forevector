@@ -1,5 +1,5 @@
 /**
- * Forevector: the sandbox a script layer runs in, the Code panel's own
+ * The sandbox a script layer runs in, the Code panel's own
  * (`src/app/code/sandbox/evaluate.ts`), loaded the first time a script runs: a session that never
  * runs one never loads its compiler and frame.
  */

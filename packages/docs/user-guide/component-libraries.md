@@ -42,7 +42,7 @@ Instances keep the changes you made to them, also on layers the library renamed.
 
 ## Where Libraries Live
 
-**Local** libraries stay in this browser or app. **Storage** libraries live in the [S3-compatible bucket](./cloud-storage) you set up, so other people can use them. **Workspace** libraries live in the OpenPencil Cloud workspace of the file you have open. Switch between them at the top of **Browse libraries**.
+**Local** libraries stay in this browser or app. **Storage** libraries live in the [S3-compatible bucket](./cloud-storage) you set up, so other people can use them. **Workspace** libraries live in the Onnich Cloud workspace of the file you have open. Switch between them at the top of **Browse libraries**.
 
 ### Workspace Libraries
 
@@ -55,6 +55,6 @@ On Cloud, a library is a file of the workspace. Publishing it saves the file, ad
 
 ### Community Libraries
 
-Libraries published by the OpenPencil Cloud gallery, such as **shadcn/ui**, show under **Community** in **Browse libraries**, whichever source you choose and without signing in. Any file can turn them on, place their components, and take their updates as the gallery publishes new versions. They can't be published from your files. Each library shows its license beside its asset count, and its gallery page credits the projects it is made from; shadcn/ui comes under the MIT License, and its file's cover credits shadcn/ui, Radix Primitives, Lucide, and Geist.
+Libraries published by the Onnich Cloud gallery, such as **shadcn/ui**, show under **Community** in **Browse libraries**, whichever source you choose and without signing in. Any file can turn them on, place their components, and take their updates as the gallery publishes new versions. They can't be published from your files. Each library shows its license beside its asset count, and its gallery page credits the projects it is made from; shadcn/ui comes under the MIT License, and its file's cover credits shadcn/ui, Radix Primitives, Lucide, and Geist.
 
 Versions you've used are kept on your computer, so their components still show and can be placed while you're offline. A file keeps the library versions it uses when you save it, and opens the same way even when the library can't be reached.

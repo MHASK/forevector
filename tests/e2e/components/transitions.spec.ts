@@ -45,8 +45,8 @@ test('a transition follows its variables in the mode the instance is in', async 
   const ids = await createSwitch(editor.page)
   await editor.canvas.waitForRender()
   await editor.page.evaluate((setId) => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const motion = store.graph.createCollection('Motion')
     const reduced = store.graph.createMode(motion.id, 'Reduced') ?? ''
     const fast = store.graph.createVariable('Duration/Fast', 'TIMING', motion.id, 0.15)
@@ -71,7 +71,7 @@ test('a transition follows its variables in the mode the instance is in', async 
     })
 
   await editor.page.evaluate((instanceId) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.onnich?.getStore?.()
     const motion = [...(store?.graph.variableCollections.values() ?? [])].find(
       (collection) => collection.name === 'Motion'
     )

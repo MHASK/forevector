@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { CanvasHelper } from '#tests/helpers/canvas'
 import { getSelectedNode, getEditingTextId, getNodeById } from '#tests/helpers/store'
@@ -18,8 +18,8 @@ test.beforeAll(async ({ browser }) => {
   await canvas.clearCanvas()
 
   await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     store.state.zoom = 1
     store.state.panX = 0
     store.state.panY = 0
@@ -98,7 +98,7 @@ test('advanced typography controls update case, alignment, truncation, and featu
   await canvas.waitForRender()
 
   const node = await page.evaluate((id) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.onnich?.getStore?.()
     const current = store?.graph.getNode(id)
     return current
       ? {
@@ -129,8 +129,8 @@ test('bold button toggles fontWeight to 700 then back to 400', async () => {
 
   // ensure starting weight is 400 via undo-safe store method
   await page.evaluate(async (id: string) => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     store.updateNodeWithUndo(id, { fontWeight: 400 }, 'reset')
     store.state.sceneVersion++
     await new Promise(requestAnimationFrame)

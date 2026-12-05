@@ -1,14 +1,8 @@
 import { omit } from 'es-toolkit/object'
 
-import type {
-  Fill,
-  SceneGraph,
-  SceneNode,
-  StyleRun,
-  TextBoundVariables
-} from '@open-pencil/scene-graph'
-import { copyFills } from '@open-pencil/scene-graph/copy'
-import { applyVariableColor, paintBindingTarget } from '@open-pencil/scene-graph/variables'
+import type { Fill, SceneGraph, SceneNode, StyleRun, TextBoundVariables } from '@onnich/scene-graph'
+import { copyFills } from '@onnich/scene-graph/copy'
+import { applyVariableColor, paintBindingTarget } from '@onnich/scene-graph/variables'
 
 import { characterStyles, styleRunsWithPatch, type CharacterStyle } from './style'
 

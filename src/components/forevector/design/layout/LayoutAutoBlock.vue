@@ -5,9 +5,9 @@ import {
   editorCommandMetadata,
   formatShortcut,
   useEditorCommands
-} from '@open-pencil/vue/editor/commands'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useLayoutControlsContext } from '@open-pencil/vue/primitives/LayoutControls'
+} from '@onnich/vue/editor/commands'
+import { useMessages } from '@onnich/vue/i18n'
+import { useLayoutControlsContext } from '@onnich/vue/primitives/LayoutControls'
 
 import { useLayoutRows } from '@/app/forevector/design/use-layout-rows'
 import PanelReveal from '@/components/forevector/design/PanelReveal.vue'
@@ -33,7 +33,7 @@ function setAutoLayout(on: boolean) {
 </script>
 
 <template>
-  <!-- Forevector: the auto layout part of the Layout section. With auto layout on, a 24px sub-head
+  <!-- The auto layout part of the Layout section. With auto layout on, a 24px sub-head
   names it with a remove button, then come the flows and the flex or grid block. Without it, a
   frame offers the full-width Add auto layout button, and any other layer offers Wrap in auto
   layout, both with their Shift+A shortcut. Clip content follows in the Layout section, after the

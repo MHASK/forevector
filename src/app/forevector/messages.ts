@@ -1,4 +1,4 @@
-/** Forevector's own interface strings (English), kept apart from upstream's i18n catalogs. */
+/** Forevector's own interface strings (English), kept apart from the i18n catalogs. */
 export const fvMessages = {
   mainMenu: 'Main menu',
   backToFiles: 'Back to files',

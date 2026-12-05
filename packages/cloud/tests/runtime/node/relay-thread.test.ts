@@ -1,4 +1,4 @@
-// Forevector: the collaboration relay on its worker thread (`src/runtime/node/relay-thread.ts`).
+// The collaboration relay on its worker thread (`src/runtime/node/relay-thread.ts`).
 import { afterEach, describe, expect, test } from 'bun:test'
 import { monitorEventLoopDelay } from 'node:perf_hooks'
 
@@ -21,7 +21,7 @@ import {
 import type { RelayConnection, RelaySocket } from '#cloud/server'
 import * as Y from 'yjs'
 
-import { COLLAB_ACTIONS, encodeSyncReply, RELAY_SERVER_PEER } from '@open-pencil/collab'
+import { COLLAB_ACTIONS, encodeSyncReply, RELAY_SERVER_PEER } from '@onnich/collab'
 
 import type { TestRelaySetupData } from './relay-thread-setup'
 

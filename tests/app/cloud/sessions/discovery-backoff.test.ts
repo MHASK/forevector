@@ -1,13 +1,13 @@
 import { afterEach, beforeEach, describe, expect, setSystemTime, spyOn, test } from 'bun:test'
 
-import { fetchStub } from '@open-pencil/test-support/fetch'
+import { fetchStub } from '@onnich/test-support/fetch'
 
 import { DISCOVERY_RETRY_MS, discoverCloudServer } from '@/app/cloud/sessions/connection'
 
 import { cloudDiscoveryFixture } from '#tests/helpers/cloud/discovery'
 
 /*
- * Forevector: a server whose discovery fails, as one that is down or refuses this page's origin
+ * A server whose discovery fails, as one that is down or refuses this page's origin
  * does, is not asked again until a wait that doubles with each failure; a check the person starts
  * asks at once.
  */

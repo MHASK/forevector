@@ -1,7 +1,7 @@
 import { compact } from 'es-toolkit'
 
 /**
- * Forevector: the name a new workspace starts with, from the domain of the person's email: a work
+ * The name a new workspace starts with, from the domain of the person's email: a work
  * address names its company ("ada@acme.com" gives "Acme"), and a personal mailbox names
  * nothing, so the field starts empty. The person can change it either way.
  */

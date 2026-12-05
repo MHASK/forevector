@@ -2,15 +2,12 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 
 import { nodeChangeToProps, sceneNodeToKiwi } from '#fig/node-change/index'
 
-import { getCompiledSchema, initCodec, type NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type Effect } from '@open-pencil/scene-graph'
-import {
-  OPEN_PENCIL_PLUGIN_DATA,
-  OPEN_PENCIL_PLUGIN_ID
-} from '@open-pencil/scene-graph/plugin-data'
-import { createShaderEffect } from '@open-pencil/scene-graph/shaders'
+import { getCompiledSchema, initCodec, type NodeChange } from '@onnich/kiwi/fig/codec'
+import { SceneGraph, type Effect } from '@onnich/scene-graph'
+import { ONNICH_PLUGIN_DATA, ONNICH_PLUGIN_ID } from '@onnich/scene-graph/plugin-data'
+import { createShaderEffect } from '@onnich/scene-graph/shaders'
 
-// Forevector: shader effects have no effect type in a .fig file and no counterpart in Figma's
+// Shader effects have no effect type in a .fig file and no counterpart in Figma's
 // library shaders, so the record leaves them out of its effects and keeps them as plugin data.
 
 const shadow: Effect = {
@@ -48,8 +45,7 @@ function record(effects: Effect[], boundVariables: Record<string, string> = {}):
 const note = (change: NodeChange) =>
   change.pluginData?.find(
     (entry) =>
-      entry.pluginID === OPEN_PENCIL_PLUGIN_ID &&
-      entry.key === OPEN_PENCIL_PLUGIN_DATA.shaderEffects.key
+      entry.pluginID === ONNICH_PLUGIN_ID && entry.key === ONNICH_PLUGIN_DATA.shaderEffects.key
   )
 
 describe('shader effects in a .fig file', () => {

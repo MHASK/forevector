@@ -5,7 +5,7 @@ import {
   parseCSSNumber,
   parseCSSURLReferences,
   parseFragmentReference
-} from '@open-pencil/scene-graph/css'
+} from '@onnich/scene-graph/css'
 
 describe('parseCSSNumber', () => {
   test.each([

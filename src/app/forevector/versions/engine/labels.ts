@@ -1,8 +1,8 @@
 /**
- * Forevector: property values in plain words, "Fill Neutral/900 → Sand/500". A bound variable or
+ * Property values in plain words, "Fill Neutral/900 → Sand/500". A bound variable or
  * a used style is named rather than its value; ids are never shown.
  */
-import { colorToHex } from '@open-pencil/scene-graph/color'
+import { colorToHex } from '@onnich/scene-graph/color'
 
 import { isEncodedObject } from './codec'
 import { fieldLabel, humanizeEnum } from './fields'

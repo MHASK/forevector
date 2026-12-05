@@ -14,7 +14,7 @@ import { createPromptRecall, type RecallStep } from './recall'
 const OWN_KEYS = { listenToStorageChanges: false, writeDefaults: false } as const
 
 /**
- * Forevector: what the chat composer remembers of a conversation, as Aura's does: the message half
+ * What the chat composer remembers of a conversation, as Aura's does: the message half
  * typed in it, kept as it changes and brought back when the conversation is shown again, and the
  * messages sent in it, walked with the arrow keys. A conversation nothing has been sent in yet is
  * not kept by the chat, so a reload starts another; its draft is also kept in the chat's own

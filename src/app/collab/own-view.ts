@@ -1,11 +1,11 @@
 /**
- * Forevector: the person's own view holds while others edit, teammates in a room and agents alike.
+ * The person's own view holds while others edit, teammates in a room and agents alike.
  * Their edits show in place; the person's page and selection change only where what they show is
  * gone: a selected layer someone deleted leaves the selection quietly, and when the page on screen
  * is deleted the view moves to the page beside it, as deleting a page yourself does, with a toast.
  */
-import type { Editor } from '@open-pencil/core'
-import { messageStores } from '@open-pencil/vue/i18n'
+import type { Editor } from '@onnich/core'
+import { messageStores } from '@onnich/vue/i18n'
 
 import { getActiveEditorStoreOrNull } from '@/app/editor/active-store'
 import { toast } from '@/app/shell/ui'

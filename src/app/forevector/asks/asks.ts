@@ -1,5 +1,5 @@
 /**
- * Forevector: every question an agent waits on the person for, as a card in the agent chat,
+ * Every question an agent waits on the person for, as a card in the agent chat,
  * never a window over the file (user, 2026-12-04: "Card in the chat"). From the desktop app
  * (`desktop.ts`): an ACP agent's tool call or mode switch, an outside agent's file or work step
  * through the MCP server. From the page: a chat agent's risky work step

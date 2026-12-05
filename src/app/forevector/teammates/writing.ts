@@ -1,5 +1,5 @@
 /**
- * Forevector: whose edit an edit is, where a person and their own agent edit the same room. An
+ * Whose edit an edit is, where a person and their own agent edit the same room. An
  * agent says it is writing just before its edit goes out and stops saying so just after
  * (`writing` on its presence), so this tab and every peer credit what arrives in between to the
  * agent and the rest to its owner (`src/app/forevector/activity/edits.ts`). It says which frames

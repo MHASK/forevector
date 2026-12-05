@@ -1,8 +1,8 @@
 import { isEqual } from 'es-toolkit'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { DECK_TYPES } from '@open-pencil/scene-graph/generated'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { SceneNode } from '@onnich/scene-graph'
+import { DECK_TYPES } from '@onnich/scene-graph/generated'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import { collectNodePositions, pushPositionUndo } from './history/position'
 import { fitEnclosingGroupsWithUndo } from './structure/group/bounds'
@@ -188,7 +188,7 @@ export function createNudgeActions(ctx: EditorContext) {
       }
     }
 
-    // Forevector: the nudged layers are laid out once, not around each in turn.
+    // The nudged layers are laid out once, not around each in turn.
     ctx.deferringLayout(() => {
       for (const id of nudged) {
         const node = ctx.graph.getNode(id)

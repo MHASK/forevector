@@ -6,7 +6,7 @@ import { useSettingsLayoutTheme } from '@/app/forevector/settings/layout'
 
 import SettingsResetButton from './SettingsResetButton.vue'
 
-// Forevector: the Settings window lays its pages out as Aura's.
+// The Settings window lays its pages out as Aura's.
 const ui = tv(useSettingsLayoutTheme())()
 
 /**

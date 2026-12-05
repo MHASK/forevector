@@ -9,14 +9,11 @@ import type {
   ImageFilters as SceneImageFilters,
   ImageScaleMode,
   SceneGraph
-} from '@open-pencil/scene-graph'
-import { BLACK } from '@open-pencil/scene-graph/constants'
-import {
-  gradientTransformRows,
-  IDENTITY_GRADIENT_TRANSFORM
-} from '@open-pencil/scene-graph/gradient'
-import type { Color, Vector } from '@open-pencil/scene-graph/primitives'
-import { regionFills } from '@open-pencil/scene-graph/vector-network'
+} from '@onnich/scene-graph'
+import { BLACK } from '@onnich/scene-graph/constants'
+import { gradientTransformRows, IDENTITY_GRADIENT_TRANSFORM } from '@onnich/scene-graph/gradient'
+import type { Color, Vector } from '@onnich/scene-graph/primitives'
+import { regionFills } from '@onnich/scene-graph/vector-network'
 
 import { invalid, parseFigma } from '#core/figma-api/validation'
 
@@ -36,7 +33,7 @@ const PAINT_TYPES = [
   'VIDEO'
 ] as const
 
-/** Paint types Figma's plugin API takes that OpenPencil does not model yet. */
+/** Paint types Figma's plugin API takes that Onnich does not model yet. */
 const UNSUPPORTED_PAINT_TYPES = new Set(['SHADER'])
 
 const GRADIENT_TYPES = [
@@ -155,8 +152,8 @@ type MediaFields = PaintBase & {
   readonly filters?: Partial<ImageFilters>
 }
 
-/** A paint OpenPencil models that Figma's plugin API has no type for, read as the model holds it. */
-export type OpenPencilPaint = Omit<Fill, 'type' | 'gradientTransform' | 'imageTransform'> & {
+/** A paint Onnich models that Figma's plugin API has no type for, read as the model holds it. */
+export type OnnichPaint = Omit<Fill, 'type' | 'gradientTransform' | 'imageTransform'> & {
   readonly type: 'NOISE' | 'CUSTOM'
   readonly gradientTransform?: FigmaTransform
   readonly imageTransform?: FigmaTransform
@@ -166,7 +163,7 @@ export type OpenPencilPaint = Omit<Fill, 'type' | 'gradientTransform' | 'imageTr
  * A paint as Figma's plugin API gives and takes it (`Paint` in `@figma/plugin-typings`): a solid
  * colour is RGB with its alpha in the opacity, transforms are two rows of three, and an image or
  * video names its scale mode, rotation, and tile scaling as Figma does. Like Figma, the setters
- * refuse a pattern; OpenPencil's own paints read as {@link OpenPencilPaint}.
+ * refuse a pattern; Onnich's own paints read as {@link OnnichPaint}.
  */
 export type FigmaPaint =
   | (PaintBase &
@@ -199,11 +196,11 @@ export type FigmaPaint =
       readonly spacing: Vector
       readonly horizontalAlignment: NonNullable<Fill['horizontalAlignment']>
     })
-  | OpenPencilPaint
+  | OnnichPaint
 
 type ReadBase = Required<PaintBase>
 
-/** Figma's complaint about a paint type it does not take, or OpenPencil does not model. */
+/** Figma's complaint about a paint type it does not take, or Onnich does not model. */
 function typeProblem(value: readonly unknown[]): string | null {
   for (const [index, paint] of value.entries()) {
     // A paint without a type is refused as one of an unknown type, as in Figma.
@@ -415,7 +412,7 @@ function figmaPatternPaint(paint: Fill, base: ReadBase): FigmaPaint {
   }
 }
 
-function openPencilPaint(paint: Fill, type: OpenPencilPaint['type']): OpenPencilPaint {
+function onnichPaint(paint: Fill, type: OnnichPaint['type']): OnnichPaint {
   const { gradientTransform, imageTransform, ...rest } = paint
   return {
     ...structuredClone(rest),
@@ -444,7 +441,7 @@ export function toFigmaPaint(paint: Fill, variableId?: string): FigmaPaint {
   }
   if (type === 'IMAGE' || type === 'VIDEO') return figmaMediaPaint(paint, type, base)
   if (type === 'PATTERN') return figmaPatternPaint(paint, base)
-  if (type === 'NOISE' || type === 'CUSTOM') return openPencilPaint(paint, type)
+  if (type === 'NOISE' || type === 'CUSTOM') return onnichPaint(paint, type)
   return {
     type,
     ...base,

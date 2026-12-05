@@ -1,7 +1,7 @@
 import { panelFieldBase, panelFieldState } from '#theme/panel/field/base'
 
 /**
- * Forevector: a form's field is the measured elevated control too (no border, the control wash and
+ * A form's field is the measured elevated control too (no border, the control wash and
  * its shadow stack, a 2px focus outline), so dialogs and Settings match the panel.
  */
 const defaultInputBase =

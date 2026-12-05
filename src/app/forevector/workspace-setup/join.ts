@@ -1,7 +1,7 @@
 import { shallowRef } from 'vue'
 
-import { CloudAPIError } from '@open-pencil/cloud/client'
-import type { PendingWorkspaceInvitation } from '@open-pencil/cloud/contract'
+import { CloudAPIError } from '@onnich/cloud/client'
+import type { PendingWorkspaceInvitation } from '@onnich/cloud/contract'
 
 import { findCloudServer, showCloudServerOnHome } from '@/app/cloud/servers/store'
 import { cloudConnection, refreshCloudConnection } from '@/app/cloud/sessions/connection'
@@ -9,7 +9,7 @@ import { teamsChanged } from '@/app/cloud/teams/browser'
 import { teamClient } from '@/app/cloud/teams/client'
 
 /**
- * Forevector: invitations waiting for the signed-in account, addressed to its verified email, so
+ * Invitations waiting for the signed-in account, addressed to its verified email, so
  * someone invited joins from the workspace menu or the first run without the email's link. A
  * server from before them lists none.
  */

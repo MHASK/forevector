@@ -14,7 +14,7 @@ import type { Kysely } from 'kysely'
 import { roomPassKey, signRoomPass } from './pass'
 
 /*
- * Forevector: passes to the peer-to-peer rooms of a project's files. The files live on members'
+ * Passes to the peer-to-peer rooms of a project's files. The files live on members'
  * devices and meet in rooms the project's space names; this server sees none of their edits, so
  * it signs each member a pass of their role over the project's files, which the other members'
  * tabs check their writes against. Passes are short lived and renewed while the room is open, so

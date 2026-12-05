@@ -5,8 +5,8 @@ import {
   CLOUD_ACCESS_TOKEN_NAME_MAX_LENGTH,
   type CloudAccessTokenAccess,
   type CloudAccessTokenCreate
-} from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import AppButton from '@/components/ui/button/AppButton.vue'
 import AppCopyButton from '@/components/ui/button/AppCopyButton.vue'

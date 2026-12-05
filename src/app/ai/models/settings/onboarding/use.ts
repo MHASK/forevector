@@ -1,13 +1,9 @@
 import { uniq } from 'es-toolkit'
 import { computed, reactive, ref, watch } from 'vue'
 
-import { acpAgentFor } from '@open-pencil/core/constants'
+import { acpAgentFor } from '@onnich/core/constants'
 
-import {
-  codingAgentDetection,
-  piDetection,
-  type AgentDetection
-} from '@/app/ai/agents/setup/detection'
+import { codingAgentDetection, type AgentDetection } from '@/app/ai/agents/setup/detection'
 import { useAgentSetup } from '@/app/ai/agents/setup/use'
 import { refreshAIProviderStatus } from '@/app/ai/chat/storage'
 import {
@@ -112,10 +108,8 @@ export function useAIOnboarding({
     const found: Partial<Record<OnboardingAccess, AgentDetection>> = {}
     if (!agentsAvailable) return found
     for (const providerID of ONBOARDING_AGENTS) {
-      const pi = agents.piSetup(providerID)
       const agent = acpAgentFor(providerID)
-      if (pi) found[providerID] = piDetection(pi)
-      else if (agent) found[providerID] = codingAgentDetection(agent, agents.agentSetup(providerID))
+      if (agent) found[providerID] = codingAgentDetection(agent, agents.agentSetup(providerID))
     }
     return found
   })

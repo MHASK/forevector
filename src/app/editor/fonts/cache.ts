@@ -3,8 +3,8 @@ import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js'
 import { sumBy } from 'es-toolkit'
 import * as v from 'valibot'
 
-import type { DownloadedFontCache } from '@open-pencil/core/text'
-import { maxOf } from '@open-pencil/std/arrays'
+import type { DownloadedFontCache } from '@onnich/core/text'
+import { maxOf } from '@onnich/std/arrays'
 
 import {
   readCacheBytes,

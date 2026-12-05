@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, watch } from 'vue'
 
-import { CloudPortalAPIError } from '@open-pencil/cloud/client'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { CloudPortalAPIError } from '@onnich/cloud/client'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { usePortal } from '@/app/cloud-portal/context'
 import { usePortalAction, usePortalLoad } from '@/app/cloud-portal/state'

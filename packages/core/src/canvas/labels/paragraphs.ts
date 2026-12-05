@@ -1,13 +1,7 @@
-import type {
-  Canvas,
-  CanvasKit,
-  Font,
-  Paragraph,
-  TypefaceFontProvider
-} from '@open-pencil/canvaskit'
-import { faceLoadKey } from '@open-pencil/scene-graph/font-style'
-import type { Size } from '@open-pencil/scene-graph/primitives'
-import { detectTextDirection } from '@open-pencil/scene-graph/text/direction'
+import type { Canvas, CanvasKit, Font, Paragraph, TypefaceFontProvider } from '@onnich/canvaskit'
+import { faceLoadKey } from '@onnich/scene-graph/font-style'
+import type { Size } from '@onnich/scene-graph/primitives'
+import { detectTextDirection } from '@onnich/scene-graph/text/direction'
 
 import { ResourceCache } from '#core/cache/resource'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

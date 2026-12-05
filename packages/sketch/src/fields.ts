@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { BLACK } from '@open-pencil/scene-graph/constants'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { BLACK } from '@onnich/scene-graph/constants'
 
 import type { SketchAssets } from './assets'
 import { constraints } from './constraints'

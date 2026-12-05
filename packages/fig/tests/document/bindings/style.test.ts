@@ -3,13 +3,13 @@ import { expect, test } from 'bun:test'
 import { applyDocumentTextStyleBindings } from '#fig/document/bindings/style'
 import { materializeDocument } from '#fig/document/materialize'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { createDefaultSourceMetadata } from '@open-pencil/scene-graph/node-defaults'
-import type { GUID } from '@open-pencil/scene-graph/primitives'
-import { reconcileVariableBindings } from '@open-pencil/scene-graph/variables'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { guidToString } from '@onnich/kiwi/fig/guid'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import { createDefaultSourceMetadata } from '@onnich/scene-graph/node-defaults'
+import type { GUID } from '@onnich/scene-graph/primitives'
+import { reconcileVariableBindings } from '@onnich/scene-graph/variables'
+import { guid } from '@onnich/test-support/fig/guid'
 
 const page = guid(1)
 const frame = guid(2)

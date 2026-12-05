@@ -1,7 +1,7 @@
 import { reactive } from 'vue'
 
-import { editedMeshLayout, type MeshEdit } from '@open-pencil/core'
-import { hitTestMeshHandles } from '@open-pencil/core/geometry'
+import { editedMeshLayout, type MeshEdit } from '@onnich/core'
+import { hitTestMeshHandles } from '@onnich/core/geometry'
 
 import { useEditorStore } from '@/app/editor/active-store'
 

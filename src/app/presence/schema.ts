@@ -1,7 +1,7 @@
 import * as v from 'valibot'
 
-import { MAX_PRESENCE_NAME_LENGTH } from '@open-pencil/cloud/contract'
-import { ZOOM_MAX, ZOOM_MIN } from '@open-pencil/core/constants'
+import { MAX_PRESENCE_NAME_LENGTH } from '@onnich/cloud/contract'
+import { ZOOM_MAX, ZOOM_MIN } from '@onnich/core/constants'
 
 import type { RemotePeer } from '@/app/collab/types'
 import { clampChatText } from '@/app/forevector/presence/chat/state'
@@ -16,19 +16,20 @@ const MAX_SELECTION = 256
 export const MAX_OUTLINE = 32
 export const MAX_NAME_LENGTH = MAX_PRESENCE_NAME_LENGTH
 const MAX_ID = 64
-/** Forevector: the longest text a peer may send for a chat message or a task title. */
+/** The longest text a peer may send for a chat message or a task title. */
 const MAX_SENT_TEXT = 1_000
-/** Forevector: the longest task title an agent's cursor shows. */
+/** The longest task title an agent's cursor shows. */
 const MAX_TASK_LENGTH = 60
-/** Forevector: the most frames an agent holds at once (`forevector/teammates/claims.ts`). */
+/** The most frames an agent holds at once (`forevector/teammates/claims.ts`). */
 export const MAX_AGENT_CLAIMS = 16
 
-/** Forevector: a task title on one line, cut to what a cursor label shows. */
+/** A task title on one line, cut to what a cursor label shows. */
 function taskTitle(text: string): string {
   return clampChatText(text.trim(), MAX_TASK_LENGTH)
 }
 
 const finiteSchema = v.pipe(v.number(), v.finite())
+const taskSchema = v.pipe(v.string(), v.maxLength(MAX_SENT_TEXT), v.transform(taskTitle))
 const unitSchema = v.pipe(finiteSchema, v.minValue(0), v.maxValue(1))
 const idSchema = v.pipe(v.string(), v.maxLength(MAX_ID))
 const nameSchema = v.pipe(v.string(), v.trim(), v.minLength(1), v.maxLength(MAX_NAME_LENGTH))
@@ -62,18 +63,20 @@ const agentSchema = v.object({
   model: lenient(v.pipe(v.string(), v.maxLength(MAX_NAME_LENGTH))),
   status: v.picklist(AGENT_STATUSES),
   pageId: lenient(idSchema),
-  // Forevector: an agent's cursor carries its own view's zoom once it moved it, as a person's does.
+  // An agent's cursor carries its own view's zoom once it moved it, as a person's does.
   cursor: lenient(personPointSchema),
   selection: lenient(selectionSchema),
   outline: lenient(outlineSchema),
-  // Forevector: the board task it works on, by its title, cut to a label's length.
-  task: lenient(v.pipe(v.string(), v.maxLength(MAX_SENT_TEXT), v.transform(taskTitle))),
-  // Forevector: whose agent it is, the frames it holds, and whether it writes now (`teammates/`).
+  // The board task it works on, by its title, cut to a label's length.
+  task: lenient(taskSchema),
+  // Whose agent it is, the frames it holds, and whether it writes now (`teammates/`).
   agent: lenient(v.pipe(v.string(), v.maxLength(MAX_NAME_LENGTH))),
   owner: lenient(v.pipe(v.string(), v.maxLength(MAX_NAME_LENGTH))),
   claims: lenient(
     v.pipe(
-      v.array(v.object({ id: idSchema, since: finiteSchema, at: finiteSchema })),
+      v.array(
+        v.object({ id: idSchema, since: finiteSchema, at: finiteSchema, task: lenient(taskSchema) })
+      ),
       v.maxLength(MAX_AGENT_CLAIMS)
     )
   ),
@@ -82,7 +85,7 @@ const agentSchema = v.object({
 })
 
 /**
- * Forevector: a person's cursor chat, cut to a message's length; a much longer one is dropped.
+ * A person's cursor chat, cut to a message's length; a much longer one is dropped.
  * Only the room's presence carries it (`forevector/presence/chat`).
  */
 const chatSchema = v.object({
@@ -98,7 +101,7 @@ const peerStateSchema = v.object({
   user: v.object({
     name: lenient(nameSchema),
     color: lenient(colorSchema),
-    // Forevector: when they came into the room, so a colour clash knows who keeps the colour.
+    // When they came into the room, so a colour clash knows who keeps the colour.
     since: lenient(finiteSchema)
   }),
   chat: lenient(chatSchema),

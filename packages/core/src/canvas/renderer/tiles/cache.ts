@@ -1,5 +1,5 @@
-import type { Image as CKImage } from '@open-pencil/canvaskit'
-import { intersectVisualBounds } from '@open-pencil/scene-graph/geometry'
+import type { Image as CKImage } from '@onnich/canvaskit'
+import { intersectVisualBounds } from '@onnich/scene-graph/geometry'
 
 import { ResourceCache } from '#core/cache/resource'
 
@@ -94,7 +94,7 @@ export class TileImageCache {
   private clock = 0
   /** Levels whose evictions the controller counts: those its current plan still needs. */
   private watchedLevels: ReadonlySet<number> = new Set()
-  /** Forevector: the page those levels are of; another page's tiles kept to show again are not. */
+  /** The page those levels are of; another page's tiles kept to show again are not. */
   private watchedPage: string | null = null
   private watchedEvictions = 0
 
@@ -294,7 +294,7 @@ export class TileImageCache {
   }
 
   /**
-   * Forevector: `invalidateBounds` under each of `bounds`, in one pass over the tiles; a gesture
+   * `invalidateBounds` under each of `bounds`, in one pass over the tiles; a gesture
    * marks hundreds of bounds a frame, which a pass each spent most of the frame on.
    */
   invalidateBoundsList(
@@ -334,7 +334,7 @@ export class TileImageCache {
     this.entries.clear()
   }
 
-  /** Forevector: drops the tiles of `pageId`, a page whose content is no longer kept. */
+  /** Drops the tiles of `pageId`, a page whose content is no longer kept. */
   dropPage(pageId: string): void {
     const levels = this.entriesByLevel.get(pageId)
     if (!levels) return

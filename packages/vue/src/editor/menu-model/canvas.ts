@@ -1,4 +1,4 @@
-import { appendAll } from '@open-pencil/std/arrays'
+import { appendAll } from '@onnich/std/arrays'
 
 import type { EditorCommandId } from '#vue/editor/commands/types'
 import type { useEditorCommands } from '#vue/editor/commands/use'
@@ -99,7 +99,7 @@ function arrangeItem({ commandMenuItem, selection, t }: CanvasMenuOptions): Menu
   return [{ label: t.autoArrange, sub } satisfies MenuActionNode]
 }
 
-/** Forevector: an entry offered only while its command can run, as Figma's instance menu does. */
+/** An entry offered only while its command can run, as Figma's instance menu does. */
 function whenEnabled(commandMenuItem: CommandMenuItem, id: EditorCommandId): MenuEntry[] {
   const item = commandMenuItem(id)
   return item.disabled === false ? [item] : []
@@ -110,7 +110,7 @@ function componentItems({ commandMenuItem, selection }: CanvasMenuOptions): Menu
     selection.isComponent.value
       ? commandMenuItem('selection.createInstance')
       : commandMenuItem('selection.createComponent'),
-    // Forevector: Figma's "Create multiple components" for a selection of several layers.
+    // Figma's "Create multiple components" for a selection of several layers.
     ...whenEnabled(commandMenuItem, 'selection.createMultipleComponents'),
     ...(selection.canCreateSlot.value ? [commandMenuItem('selection.createSlot')] : [])
   ]
@@ -126,7 +126,7 @@ function instanceItems({ commandMenuItem, selection }: CanvasMenuOptions): MenuE
   return selection.isInstance.value
     ? [
         commandMenuItem('selection.goToMainComponent'),
-        // Forevector: Figma's Push changes to main component and Reset all changes.
+        // Figma's Push changes to main component and Reset all changes.
         ...whenEnabled(commandMenuItem, 'selection.pushOverridesToMain'),
         ...whenEnabled(commandMenuItem, 'selection.resetAllOverrides'),
         commandMenuItem('selection.detachInstance')

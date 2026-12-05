@@ -1,5 +1,5 @@
-import type { PDFDocument } from '@open-pencil/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { PDFDocument } from '@onnich/canvaskit'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import type { SkiaRenderer } from '#core/canvas'
 import { drawingExport } from '#core/canvas/images/exporting'
@@ -8,7 +8,7 @@ import { exportBounds, prepareSelectionRenderGraph } from '#core/io/formats/rast
 import { extractExportGraph } from '#core/io/subgraph'
 
 import type { PDFPageSpec } from './plan'
-import { withTomadoraProducer } from './producer'
+import { withOnnichProducer } from './producer'
 
 /**
  * Resolution, in dots per inch of the page, of what PDF cannot draw as vectors and Skia draws as
@@ -40,8 +40,8 @@ export function renderPagesToPDF(
   specs: readonly PDFPageSpec[],
   options: PDFExportOptions = {}
 ): PDFExportResult | null {
-  // Forevector: the PDF's Creator and Producer name the rebranded app.
-  const doc = new renderer.ck.PDFDocument(options.title ?? '', 'Tomadora', PDF_RASTER_DPI)
+  // The PDF's Creator and Producer name the rebranded app.
+  const doc = new renderer.ck.PDFDocument(options.title ?? '', 'Onnich', PDF_RASTER_DPI)
   try {
     const pages = renderer.withoutTextEdit(() =>
       drawingExport(renderer.images, null, () =>
@@ -55,8 +55,8 @@ export function renderPagesToPDF(
     const data = doc.close()
     // Null only for a document closed or aborted before, which this one is not.
     if (!data) throw new Error('The PDF document was closed before its pages were written')
-    // Forevector: the Producer names Tomadora, not the CanvasKit build's `OpenPencil`.
-    return { data: withTomadoraProducer(data), pages }
+    // The Producer names the product, not the name the CanvasKit build writes.
+    return { data: withOnnichProducer(data), pages }
   } finally {
     doc.delete()
   }

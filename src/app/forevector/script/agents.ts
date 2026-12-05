@@ -1,5 +1,5 @@
 /**
- * Forevector: script layers as agents use them over MCP (`packages/mcp/src/tool/script/`).
+ * Script layers as agents use them over MCP (`packages/mcp/src/tool/script/`).
  * `get_script` reads a frame's script and values, or lists the page's script layers;
  * `set_script` writes them, making a frame a script layer, and runs it unless told not to;
  * `run_script` runs it again, with any values given kept. A run goes through the same sandbox

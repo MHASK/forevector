@@ -1,7 +1,7 @@
 import * as v from 'valibot'
 
 import { graphOf } from '#core/figma-api/graph'
-import { OpenPencilAPI } from '#core/openpencil-api'
+import { OnnichAPI } from '#core/onnich-api'
 import {
   layoutFactor,
   layoutSpacing,
@@ -67,7 +67,7 @@ export const setLayout = defineTool({
     if (args.align !== undefined) node.primaryAxisAlignItems = args.align
     if (args.counter_align !== undefined) node.counterAxisAlignItems = args.counter_align
     if (args.flow_direction !== undefined)
-      new OpenPencilAPI(figma).setLayoutDirection(node, args.flow_direction)
+      new OnnichAPI(figma).setLayoutDirection(node, args.flow_direction)
 
     if (args.padding !== undefined) {
       node.paddingTop = args.padding

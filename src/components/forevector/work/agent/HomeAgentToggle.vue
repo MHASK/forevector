@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { formatShortcut } from '@open-pencil/vue/editor/commands'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { formatShortcut } from '@onnich/vue/editor/commands'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useAgentAsks } from '@/app/forevector/asks/asks'
 import { asksAt, inlineCalls } from '@/app/forevector/asks/placement'
@@ -16,7 +16,7 @@ import AppButton from '@/components/ui/button/AppButton.vue'
 import Tip from '@/components/ui/overlay/Tip.vue'
 
 /**
- * Forevector: the list toolbar's switch for the agent pane, Aura's `AuraPanelToggle` (aura-shell
+ * The list toolbar's switch for the agent pane, Aura's `AuraPanelToggle` (aura-shell
  * `components/home/HomeAuraPanel.tsx`:127-140): a small ghost button that spells its name, since
  * an icon alone would leave you guessing what the pane is, pressed while the pane shows.
  */

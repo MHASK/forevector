@@ -4,13 +4,13 @@ import { exportHTMLBundle } from '#dom-css/export/bundle'
 import { serializeHTML } from '#dom-css/export/html'
 import { parseHTMLDocument } from '#dom-css/import/markup'
 
-import { createCSSRuntime } from '@open-pencil/dom-css'
-import { cardDocument, simpleCardDocument } from '@open-pencil/test-support/dom-css'
+import { createCSSRuntime } from '@onnich/dom-css'
+import { cardDocument, simpleCardDocument } from '@onnich/test-support/dom-css'
 
-describe('@open-pencil/dom-css runtime', () => {
+describe('@onnich/dom-css runtime', () => {
   it('serializes DesignDOM as HTML', () => {
     expect(serializeHTML(cardDocument)).toContain('<article class="card">')
-    expect(serializeHTML(cardDocument)).toContain('OpenPencil')
+    expect(serializeHTML(cardDocument)).toContain('Onnich')
   })
 
   it('keeps attributes without a value, which selectors such as scoped styles match', () => {
@@ -49,14 +49,14 @@ describe('@open-pencil/dom-css runtime', () => {
               gap: '8px',
               'background-color': 'white'
             },
-            children: [{ type: 'text', text: 'OpenPencil' }]
+            children: [{ type: 'text', text: 'Onnich' }]
           }
         ]
       },
       { style: 'tailwind' }
     )
 
-    expect(html).toBe('<section class="card flex p-4 gap-2 bg-white">OpenPencil</section>')
+    expect(html).toBe('<section class="card flex p-4 gap-2 bg-white">Onnich</section>')
   })
 
   it('exports standalone HTML documents when requested', async () => {
@@ -65,7 +65,7 @@ describe('@open-pencil/dom-css runtime', () => {
 
     expect(html).toContain('<!doctype html>')
     expect(html).toContain('data-tomadora-html="standalone"')
-    expect(html).toContain('OpenPencil')
+    expect(html).toContain('Onnich')
     expect(html).not.toContain('@tailwindcss/browser@4')
   })
 
@@ -82,10 +82,10 @@ describe('@open-pencil/dom-css runtime', () => {
   })
 })
 
-describe('@open-pencil/dom-css', () => {
+describe('@onnich/dom-css', () => {
   it('serializes DesignDOM as HTML', () => {
     expect(serializeHTML(simpleCardDocument)).toBe(
-      '<div class="card" data-id="node-1">OpenPencil</div>'
+      '<div class="card" data-id="node-1">Onnich</div>'
     )
   })
 
@@ -104,14 +104,14 @@ describe('@open-pencil/dom-css', () => {
               gap: '8px',
               'background-color': 'white'
             },
-            children: [{ type: 'text', text: 'OpenPencil' }]
+            children: [{ type: 'text', text: 'Onnich' }]
           }
         ]
       },
       { style: 'tailwind' }
     )
 
-    expect(html).toBe('<section class="card flex p-4 gap-2 bg-white">OpenPencil</section>')
+    expect(html).toBe('<section class="card flex p-4 gap-2 bg-white">Onnich</section>')
   })
 
   it('exports standalone HTML documents when requested', async () => {
@@ -120,7 +120,7 @@ describe('@open-pencil/dom-css', () => {
 
     expect(html).toContain('<!doctype html>')
     expect(html).toContain('data-tomadora-html="standalone"')
-    expect(html).toContain('OpenPencil')
+    expect(html).toContain('Onnich')
     expect(html).not.toContain('@tailwindcss/browser@4')
   })
 

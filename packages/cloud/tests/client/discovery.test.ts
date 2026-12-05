@@ -3,7 +3,7 @@ import { describe, expect, test } from 'bun:test'
 import { CloudClientError, discoverCloud } from '#cloud/client'
 import { CLOUD_PROTOCOL_VERSION } from '#cloud/contract'
 
-// Forevector: Tomadora's names.
+// Onnich's names.
 /** The path a request asks for. */
 const pathOf = (input: RequestInfo | URL) =>
   new URL(input instanceof Request ? input.url : input).pathname
@@ -53,37 +53,8 @@ describe('discoverCloud', () => {
     expect(result).toEqual(discovery)
   })
 
-  test('asks at upstream’s address when a server from before the rename has no Tomadora one', async () => {
-    const requested: string[] = []
-    const result = await discoverCloud('https://cloud.example.com/custom', {
-      fetch: async (input) => {
-        requested.push(pathOf(input))
-        return pathOf(input) === '/.well-known/openpencil'
-          ? Response.json(discovery)
-          : new Response(null, { status: 404 })
-      }
-    })
-
-    expect(requested).toEqual(['/.well-known/tomadora', '/.well-known/openpencil'])
-    expect(result).toEqual(discovery)
-  })
-
-  test('asks at upstream’s address when a browser blocks the old server’s 404 for Tomadora’s', async () => {
-    const requested: string[] = []
-    const result = await discoverCloud('https://cloud.example.com', {
-      fetch: async (input) => {
-        requested.push(pathOf(input))
-        if (pathOf(input) === '/.well-known/openpencil') return Response.json(discovery)
-        throw new TypeError('Load failed')
-      }
-    })
-
-    expect(requested).toEqual(['/.well-known/tomadora', '/.well-known/openpencil'])
-    expect(result).toEqual(discovery)
-  })
-
-  test('asks only at Tomadora’s address unless it is not found', async () => {
-    for (const status of [500, 502, 403]) {
+  test('asks only at Onnich’s address', async () => {
+    for (const status of [404, 500, 502, 403]) {
       const requested: string[] = []
       const request = discoverCloud('https://cloud.example.com', {
         fetch: async (input) => {
@@ -106,11 +77,11 @@ describe('discoverCloud', () => {
     })
 
     await expect(request).rejects.toThrow('HTTP 404')
-    expect(requested).toEqual(['/.well-known/tomadora', '/.well-known/openpencil'])
+    expect(requested).toEqual(['/.well-known/tomadora'])
   })
 
   test('rejects non-HTTP server URLs before fetching', async () => {
-    const request = discoverCloud('file:///tmp/tomadora', {
+    const request = discoverCloud('file:///tmp/onnich', {
       fetch: async () => Response.json(discovery)
     })
 

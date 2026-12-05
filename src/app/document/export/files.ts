@@ -1,20 +1,20 @@
 import { save } from '@tauri-apps/plugin-dialog'
 import { writeFile as tauriWrite } from '@tauri-apps/plugin-fs'
 
-import type { Editor, EditorState } from '@open-pencil/core'
+import type { Editor, EditorState } from '@onnich/core'
 import {
   findPageId,
   type ExportRequest,
   type IOFormatAdapter,
   type IORegistry
-} from '@open-pencil/core/io'
+} from '@onnich/core/io'
 import {
   headlessRenderNodes,
   type RasterExportFormat,
   renderNodesToImage
-} from '@open-pencil/core/io/formats/raster'
-import type { ColorProfile, SceneGraph } from '@open-pencil/scene-graph'
-import { isAbortError } from '@open-pencil/std/errors'
+} from '@onnich/core/io/formats/raster'
+import type { ColorProfile, SceneGraph } from '@onnich/scene-graph'
+import { isAbortError } from '@onnich/std/errors'
 
 import type { ExportOptions } from '@/app/document/export/types'
 import { pickBrowserSaveFile, supportsFileSystemAccess } from '@/app/document/io/capability'
@@ -45,7 +45,7 @@ export function getExportOptions(format: IOFormatAdapter, options?: ExportOption
   if (format.exportOptions?.scale) {
     return { scale: options?.scale ?? 1, quality: options?.quality }
   }
-  // Forevector: a layer's SVG export settings.
+  // A layer's SVG export settings.
   if (format.id === 'svg' && options?.svg) return options.svg
   return undefined
 }
@@ -56,7 +56,7 @@ export function getExportFileName(
   extension: string,
   options?: ExportOptions
 ): string {
-  // Forevector: a setting's suffix names the file in place of the scale, as in Figma.
+  // A setting's suffix names the file in place of the scale, as in Figma.
   if (options?.suffix) return `${baseName}${options.suffix}.${extension}`
   return format.exportOptions?.scale
     ? `${baseName}@${options?.scale ?? 1}x.${extension}`

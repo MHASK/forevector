@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test'
 
-import { interpretInstance, materializeInstance } from '@open-pencil/fig/instance-overrides'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { getNodeLocalMatrix } from '@open-pencil/scene-graph/coordinate'
+import { interpretInstance, materializeInstance } from '@onnich/fig/instance-overrides'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { SceneGraph } from '@onnich/scene-graph'
+import { getNodeLocalMatrix } from '@onnich/scene-graph/coordinate'
 
 for (const reflected of [false, true]) {
   test(`derived size keeps the original local matrix (reflected=${reflected})`, () => {

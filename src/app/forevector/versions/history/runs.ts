@@ -1,5 +1,5 @@
 /**
- * Forevector: a copy of the document as each Live agent run left it, kept on the device the run
+ * A copy of the document as each Live agent run left it, kept on the device the run
  * worked on, so the version history can show the run's moment and bring a layer back from it. A
  * run's Live session (`agents/live/session.ts`) ends when the run does; its document is then kept
  * in the engine's form (JSON, images by hash) in the device's snapshot store. Never sent anywhere.

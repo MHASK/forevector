@@ -1,14 +1,14 @@
 import { useNow } from '@vueuse/core'
 import { computed, type MaybeRefOrGetter, toValue } from 'vue'
 
-import { MINUTE_MS } from '@open-pencil/std/timing'
-import { useLocale, useMessages } from '@open-pencil/vue/i18n'
+import { MINUTE_MS } from '@onnich/std/timing'
+import { useLocale, useMessages } from '@onnich/vue/i18n'
 
 import { ageLabel } from '@/app/home/files/time'
 import type { HomeFiles, HomeListRow } from '@/app/home/files/use'
 
 /**
- * Forevector: what a file's card and preview say of it: its picture, how long ago it was active
+ * What a file's card and preview say of it: its picture, how long ago it was active
  * ("3m ago", `workspace-preview-card.tsx:105`), and the people on it, its owner while that is all
  * the server says.
  */

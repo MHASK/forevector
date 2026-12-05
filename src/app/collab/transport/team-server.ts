@@ -1,5 +1,5 @@
 /*
- * Forevector: the signaling and STUN/TURN servers a team server hands out for peer-to-peer rooms.
+ * The signaling and STUN/TURN servers a team server hands out for peer-to-peer rooms.
  * Cloud provides them once it starts (`startCloud`), so live sharing never imports Cloud and a
  * build without Cloud simply has none.
  */

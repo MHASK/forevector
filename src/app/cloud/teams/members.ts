@@ -7,13 +7,13 @@ import type {
   TeamMembers,
   TeamSummary,
   UserGroups
-} from '@open-pencil/cloud/contract'
+} from '@onnich/cloud/contract'
 
 import { teamsChanged } from './browser'
 import { teamDialog, type TeamClient, type WorkspaceRef } from './client'
 
 /**
- * Forevector: who holds a role in a team or a project, directly or through a group, and the
+ * Who holds a role in a team or a project, directly or through a group, and the
  * workspace's groups themselves.
  */
 

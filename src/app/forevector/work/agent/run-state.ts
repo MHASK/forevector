@@ -1,5 +1,5 @@
 /**
- * Forevector: the rules of an agent run (plan section 6), kept pure so tests read them without
+ * The rules of an agent run (plan section 6), kept pure so tests read them without
  * a model or a document: where a run goes on each event, which run this device starts next,
  * what a run left running when the app closed settles as, and which controls a task offers whom.
  */

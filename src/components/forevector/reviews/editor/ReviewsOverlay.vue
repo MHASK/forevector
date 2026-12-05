@@ -3,9 +3,9 @@ import { PopoverContent, PopoverPortal } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { computed, useTemplateRef } from 'vue'
 
-import { worldRectToScreen, type ViewportTransform } from '@open-pencil/core/geometry'
-import { useCanvasVirtualReference } from '@open-pencil/vue/canvas/overlays'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { worldRectToScreen, type ViewportTransform } from '@onnich/core/geometry'
+import { useCanvasVirtualReference } from '@onnich/vue/canvas/overlays'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useComments } from '@/app/comments/use'
 import { useEditorStore } from '@/app/editor/active-store'
@@ -89,7 +89,7 @@ function onOpen(event: Event) {
 
 <template>
   <div class="pointer-events-none absolute inset-0 overflow-hidden" data-canvas-overlay="reviews">
-    <!-- Forevector: reviews on the canvas: the frames an open or hovered review covers, ringed in
+    <!-- Reviews on the canvas: the frames an open or hovered review covers, ringed in
          its pin's accent; the request popover beside the frames asked about; See changes. -->
     <div
       v-for="box in outlines"

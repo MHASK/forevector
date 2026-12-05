@@ -2,14 +2,12 @@ import { hash, INK, set, type Grid, type Ink } from '../ascii'
 import { fillPolygons, polyline, type Raster } from '../raster'
 
 /**
- * Forevector: the things the onboarding hero draws besides its subject: the canvas's dots, the
- * pointers and pens of the people working on it, and the handles of a selection.
+ * The things the onboarding hero draws besides its subject: the canvas's dots, the
+ * pointers of the people working on it, and the handles of a selection.
  */
 
 /** A pointer's outline, its tip at 0, 0, in column widths. */
 const ARROW = [0, 0, 0, 4.4, 1.1, 3.4, 2, 5.2, 2.7, 4.9, 1.8, 3.1, 3.2, 3.1]
-/** A pen nib's outline, its point at 0, 0, angled up and to the right. */
-const PEN = [0, 0, 0.7, -2, 2.6, -4.2, 3.6, -3.2, 2, -1.3]
 
 function shape(
   r: Raster,
@@ -39,18 +37,6 @@ export function arrowCursor(
   alpha = 1
 ): void {
   shape(r, ARROW, x, y, scale, ink, alpha)
-}
-
-/** The pen tool's nib, its point at `x`, `y`. */
-export function penCursor(
-  r: Raster,
-  x: number,
-  y: number,
-  scale = 0.7,
-  ink: Ink = INK.bright,
-  alpha = 1
-): void {
-  shape(r, PEN, x, y, scale, ink, alpha)
 }
 
 /**

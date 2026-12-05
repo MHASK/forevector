@@ -1,12 +1,12 @@
 ---
 layout: doc
 title: User Guide
-description: How to design in OpenPencil — getting around, drawing, design systems, AI, and checking and sharing your work.
+description: How to design in Onnich — getting around, drawing, design systems, AI, and checking and sharing your work.
 ---
 
 # User Guide
 
-How to design in OpenPencil, grouped by what you want to do. New here? Start with [Getting Started](/getting-started).
+How to design in Onnich, grouped by what you want to do. New here? Start with [Getting Started](/getting-started).
 
 ::: tip Shortcuts
 Some pages show the shortcuts for your keyboard, which you can change at the end of the sidebar. The others use Mac keys: <kbd>⌘</kbd> is <kbd>Ctrl</kbd> on Windows and Linux, <kbd>⌥</kbd> is <kbd>Alt</kbd>, and <kbd>⇧</kbd> is <kbd>Shift</kbd>.
@@ -14,7 +14,7 @@ Some pages show the shortcuts for your keyboard, which you can change at the end
 
 ## Get Started
 
-- [Getting Started](/getting-started) — open OpenPencil, find your way around, and make a first design
+- [Getting Started](/getting-started) — open Onnich, find your way around, and make a first design
 - [Build a Responsive Card](./responsive-card) — a first project, step by step: a card that adapts to any width
 - [Coming from Figma](./coming-from-figma) — bring your Figma files and layers, and what works differently
 - [Coming from pen.dev](./coming-from-pen-dev) — open `.pen` files and keep working with your AI agent
@@ -50,16 +50,15 @@ Some pages show the shortcuts for your keyboard, which you can change at the end
 - [Checking Designs](./checking-designs) — find text that is hard to read, controls too small to tap, and colors that should use a variable
 - [Exporting](./exporting) — images, PDF, slides, and copying into other apps
 - [Collaboration](./collaboration) — edit a file together with other people
-- [OpenPencil Cloud](/cloud/) — files on OpenPencil Cloud or your team's server
+- [Onnich Cloud](/cloud/) — files on Onnich Cloud or your team's server
 - [Cloud Storage](./cloud-storage) — files and libraries in your own S3-compatible bucket
 
-## About OpenPencil
+## About Onnich
 
-- [Features](/overview/features) — what OpenPencil can do
-- [Comparison](/overview/comparison/) — how it compares with other design tools
-- [Privacy](/overview/privacy) — what OpenPencil sends over the network, and how to turn it off
+- [Features](/overview/features) — what Onnich can do
+- [Privacy](/overview/privacy) — what Onnich sends over the network, and how to turn it off
 
 ## Reference
 
 - [Keyboard Shortcuts](/reference/keyboard-shortcuts) — every shortcut, for Mac and for Windows and Linux
-- [Figma Feature Matrix](/reference/figma-compatibility) — which Figma features OpenPencil supports
+- [Figma Feature Matrix](/reference/figma-compatibility) — which Figma features Onnich supports

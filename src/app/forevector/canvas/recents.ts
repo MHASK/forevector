@@ -11,7 +11,7 @@ import { useLocalStorage } from '@vueuse/core'
 import type { DBSchema } from 'idb'
 import { computed, watch } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@onnich/std/errors'
 
 import { cloudCanvasURL } from '@/app/cloud/integration'
 import { handleAccess } from '@/app/forevector/handle-access'
@@ -122,8 +122,7 @@ export async function forgetCanvas(id: string): Promise<void> {
 export async function recentFolderHandle(id: string): Promise<FileSystemDirectoryHandle> {
   const root = await (await handles.open()).get('handles', id)
   if (!root) throw new Error('This folder is no longer known here. Open it again.')
-  if (!(await handleAccess(root)))
-    throw new Error('Tomadora needs access to this folder to open it.')
+  if (!(await handleAccess(root))) throw new Error('Onnich needs access to this folder to open it.')
   return root
 }
 

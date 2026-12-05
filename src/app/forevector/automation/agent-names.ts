@@ -1,10 +1,10 @@
-import { ACP_AGENTS } from '@open-pencil/core/constants'
+import { ACP_AGENTS } from '@onnich/core/constants'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import { presenceOf } from '@/app/presence/registry'
 
 /**
- * Forevector: what an agent outside the app goes by on the canvas, as a teammate goes by their
+ * What an agent outside the app goes by on the canvas, as a teammate goes by their
  * name: its program's, such as "Claude Code" for the client that says it is `claude-code`, or
  * "Codex" for `codex-mcp-client`. A second session of the same program counts on, "Codex 2"; a
  * program not known here keeps its callsign (null).

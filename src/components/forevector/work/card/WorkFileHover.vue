@@ -9,7 +9,7 @@ import cardTheme from '@/theme/forevector/work/card'
 import WorkFilePreview from './WorkFilePreview.vue'
 
 /**
- * Forevector: a file's card shown while the pointer rests on its row or card, Aura's
+ * A file's card shown while the pointer rests on its row or card, Aura's
  * `WorkspaceHoverPreview` (aura-shell `components/ui/workspace-preview-card.tsx:133-166`): after
  * 450ms, gone 150ms after the pointer leaves, below and lined up with its start, 6 away (10 beside),
  * kept 12 inside the window.

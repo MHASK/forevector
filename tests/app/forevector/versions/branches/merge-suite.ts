@@ -1,6 +1,6 @@
 import { describe, expect, spyOn, test } from 'bun:test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { validateGraph } from '@/app/forevector/versions/engine/validate'
 import { mergedVersionLabel } from '@/app/forevector/versions/lifecycle'

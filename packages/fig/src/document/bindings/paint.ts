@@ -1,10 +1,10 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 import {
   applyBoundPaintColor,
   copiesComponentPaints,
   paintBindingTarget,
   recordWrittenBoundPaints
-} from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/variables'
 
 /**
  * A saved bound paint is Figma's cache of its variable, edits included, and stays as saved until

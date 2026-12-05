@@ -1,13 +1,13 @@
 /**
- * Forevector: the choices of Figma's Swap instance menu, which opens from an instance's name in
+ * The choices of Figma's Swap instance menu, which opens from an instance's name in
  * the Design panel. It lists this file's components by page, the instance's own page first, then
  * each enabled library's, and swaps the instance in one undo step, keeping overrides on layers
  * whose names match.
  */
 import { useLocalStorage } from '@vueuse/core'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { canCreateInstance, instanceMainComponent } from '@open-pencil/scene-graph/instances'
+import type { SceneNode } from '@onnich/scene-graph'
+import { canCreateInstance, instanceMainComponent } from '@onnich/scene-graph/instances'
 
 import type { EditorStore } from '@/app/editor/session/create'
 import type { EnabledLibraryAsset, LibraryService } from '@/app/libraries'

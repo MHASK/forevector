@@ -2,7 +2,7 @@ import type { RouterContract } from '@orpc/contract'
 import { ResponseValidationLinkPlugin } from '@orpc/contract/plugins'
 import { OpenAPILink } from '@orpc/openapi/fetch'
 
-import { anySignal } from '@open-pencil/std/timing'
+import { anySignal } from '@onnich/std/timing'
 
 import type { ServiceContractClientOptions } from '.'
 

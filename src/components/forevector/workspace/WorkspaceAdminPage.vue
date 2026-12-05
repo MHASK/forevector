@@ -1,13 +1,13 @@
 <!--
-  Forevector: one of the pages the workspace's administrators keep, as Workspace settings' tabs
+  One of the pages the workspace's administrators keep, as Workspace settings' tabs
   were: Sign-in, the email domains whose people join on their own and the role they get; Invite
   links, made and revoked; and the Audit log of what changed.
 -->
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 
-import type { AccessRole, InviteLink, WorkspaceRole } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { AccessRole, InviteLink, WorkspaceRole } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   addDomain,

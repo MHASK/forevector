@@ -85,10 +85,10 @@ describe('Resize to fit', () => {
 describe('Copy link', () => {
   test('a file on this computer links through the app’s own scheme, by name', () => {
     expect(desktopLayerLink('/Users/me/Designs/Shop.fig', 'Checkout')).toBe(
-      'tomadora://open?file=Shop.fig&node=Checkout'
+      'onnich://open?file=Shop.fig&node=Checkout'
     )
     expect(desktopLayerLink('C:\\Designs\\Shop.fig', 'Hero image')).toBe(
-      'tomadora://open?file=Shop.fig&node=Hero+image'
+      'onnich://open?file=Shop.fig&node=Hero+image'
     )
   })
 

@@ -1,8 +1,8 @@
 import { basename, dirname, join } from 'pathe'
 import { filename } from 'pathe/utils'
 
-import { DOCUMENT_EXTENSIONS } from '@open-pencil/core/io'
-import type { DocumentKind } from '@open-pencil/scene-graph'
+import { DOCUMENT_EXTENSIONS } from '@onnich/core/io'
+import type { DocumentKind } from '@onnich/scene-graph'
 
 /** Whether a file is a Figma archive: a design's `.fig`, a FigJam board's `.jam`, or a Slides `.deck`. */
 export function isFigArchiveName(name: string): boolean {
@@ -25,7 +25,7 @@ export function documentNameFromFigPath(path: string): string {
 }
 
 /**
- * Forevector: the file name Save As offers for a document named `name`, as a branch's tab keeps
+ * The file name Save As offers for a document named `name`, as a branch's tab keeps
  * its file's name: that name, with what a file name cannot hold made a dash, or Untitled.
  */
 export function saveAsFileName(name: string, kind: DocumentKind): string {

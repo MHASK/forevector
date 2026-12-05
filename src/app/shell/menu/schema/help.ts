@@ -15,13 +15,13 @@ export const HELP_MENU: AppMenuGroupSchema = {
   items: [
     {
       id: 'help-docs',
-      label: 'Tomadora Documentation',
-      // Forevector: only while the build names published guides (`DOCS_URL`).
+      label: 'Onnich Documentation',
+      // Only while the build names published guides (`DOCS_URL`).
       feature: 'docs',
       handler: 'shell',
       palette: { keywords: ['docs', 'guide', 'manual', 'help'] }
     },
-    // Forevector: the app's own sheet of every key (forevector/shortcuts), not a web page.
+    // The app's own sheet of every key (forevector/shortcuts), not a web page.
     {
       id: 'help-shortcuts',
       label: 'Keyboard Shortcuts',
@@ -35,7 +35,7 @@ export const HELP_MENU: AppMenuGroupSchema = {
       handler: 'shell',
       palette: { keywords: ['release notes', 'changelog', 'version', 'updates'] }
     },
-    // Forevector: the welcome file (forevector/welcome), under the tour's id.
+    // The welcome file (forevector/welcome), under the tour's id.
     {
       id: 'open-tour',
       label: 'Open Welcome File',
@@ -65,21 +65,21 @@ export const HELP_MENU: AppMenuGroupSchema = {
     {
       id: 'help-community',
       label: 'Community on Discord',
-      // Forevector: only while the build names a community (`COMMUNITY_URL`).
+      // Only while the build names a community (`COMMUNITY_URL`).
       feature: 'community',
       handler: 'shell',
       palette: { keywords: ['discord', 'chat', 'community', 'ask'] }
     },
     {
       id: 'help-github',
-      label: 'Tomadora on GitHub',
+      label: 'Onnich on GitHub',
       handler: 'shell',
       palette: { keywords: ['github', 'source', 'code', 'repository'] }
     },
     {
-      id: 'support-openpencil',
+      id: 'support-onnich',
       feature: 'donation',
-      label: 'Support Tomadora…',
+      label: 'Support Onnich…',
       handler: 'shell',
       palette: { keywords: ['donate', 'donation', 'sponsor', 'fund', 'tip'] }
     }

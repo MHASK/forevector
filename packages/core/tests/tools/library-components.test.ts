@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { registerComponentCatalog } from '@open-pencil/core/tools'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { registerComponentCatalog } from '@onnich/core/tools'
+import { SceneGraph } from '@onnich/scene-graph'
 
 import { getComponents, insertLibraryComponent, listLibraries } from '#core/tools/read'
 

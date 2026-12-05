@@ -1,4 +1,4 @@
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import type { RemotePeer } from '@/app/collab/types'
 import { agentLogo, type AILogo } from '@/app/forevector/ai/agent-logo'
@@ -12,13 +12,13 @@ export interface PresenceAgentRow {
   /** The page the agent works on, when it is working. */
   page?: string
   renamable: boolean
-  /** Forevector: the logo of the AI system it is, or null for the agent mark (`agent-logo.ts`). */
+  /** The logo of the AI system it is, or null for the agent mark (`agent-logo.ts`). */
   logo?: AILogo | null
-  /** Forevector: its own colour, as its face and cursor wear it, when it is not its person's. */
+  /** Its own colour, as its face and cursor wear it, when it is not its person's. */
   color?: Color
 }
 
-/** Forevector: the colour an agent's row draws its logo in: its own, else its person's. */
+/** The colour an agent's row draws its logo in: its own, else its person's. */
 export function agentRowColor(person: PresencePersonRow, agent: PresenceAgentRow): Color {
   return agent.color ?? person.color
 }

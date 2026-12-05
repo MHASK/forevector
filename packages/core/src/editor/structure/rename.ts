@@ -1,7 +1,7 @@
 import { escapeRegExp } from 'es-toolkit/string'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { defaultNodeName } from '@open-pencil/scene-graph/node-defaults'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { defaultNodeName } from '@onnich/scene-graph/node-defaults'
 
 export interface RenameSelectionOptions {
   match: string

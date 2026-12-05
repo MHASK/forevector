@@ -18,8 +18,8 @@ import IconSlidersHorizontal from '~icons/lucide/sliders-horizontal'
 import IconSparkles from '~icons/lucide/sparkles'
 import IconType from '~icons/lucide/type'
 
-import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useViewportKind } from '@onnich/vue/editor/viewport-kind'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { CLOUD_INCLUDED } from '@/app/cloud/integration'
 import {
@@ -150,7 +150,7 @@ function onOpenChange(open: boolean): void {
     data-test-id="app-settings-dialog"
     @update:open="onOpenChange"
   >
-    <!-- Forevector: Figma's settings window has no line of description under its header. -->
+    <!-- Figma's settings window has no line of description under its header. -->
     <AppDialogHeader :heading="settings.title">
       <!-- An open editor turns the title into the path back to where it was opened from. On a
            phone the section picker below already names the section, so the path starts at the

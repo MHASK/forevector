@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 
-import { materializeDocument } from '@open-pencil/fig'
-import type { GUID, Matrix, Vector } from '@open-pencil/kiwi/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import { materializeDocument } from '@onnich/fig'
+import type { GUID, Matrix, Vector } from '@onnich/kiwi/fig'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import type { SceneGraph } from '@onnich/scene-graph'
+import type { Rect } from '@onnich/scene-graph/primitives'
 
 const COMPONENT_SIZE = { x: 1920, y: 1080 }
 const LOCKED_WIDTH_AT_768 = (768 * COMPONENT_SIZE.x) / COMPONENT_SIZE.y

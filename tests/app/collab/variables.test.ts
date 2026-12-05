@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { Variable } from '@open-pencil/scene-graph'
-import { parseVariableFormula } from '@open-pencil/scene-graph/variables'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import type { Variable } from '@onnich/scene-graph'
+import { parseVariableFormula } from '@onnich/scene-graph/variables'
+import { expectDefined, getNodeOrThrow } from '@onnich/test-support/assert'
 
 import type { EditorStore } from '@/app/editor/session'
 

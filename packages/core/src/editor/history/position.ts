@@ -1,4 +1,4 @@
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import type { EditorContext } from '#core/editor/types'
 
@@ -36,7 +36,7 @@ export function commitPositionChange(
   label: string,
   originals: Map<string, Vector>
 ): void {
-  // Forevector: the layers aligned, distributed, or tidied are laid out once, not around each.
+  // The layers aligned, distributed, or tidied are laid out once, not around each.
   ctx.deferringLayout(() => {
     for (const id of originals.keys()) ctx.runLayoutForNode(id)
   })

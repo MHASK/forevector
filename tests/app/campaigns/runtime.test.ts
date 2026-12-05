@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, test } from 'bun:test'
 import * as v from 'valibot'
 import { toRaw } from 'vue'
 
-import { campaignSchema, type Campaign } from '@open-pencil/feedback/contract'
+import { campaignSchema, type Campaign } from '@onnich/feedback/contract'
 
 import {
   campaignNote,
@@ -20,7 +20,7 @@ import { receiveCampaigns } from '@/app/campaigns/served'
 import { appPreferences, DEFAULT_APP_PREFERENCES } from '@/app/settings/preferences/store'
 
 const DAY = 24 * 60 * 60 * 1000
-const URL = 'https://ko-fi.com/openpencil'
+const URL = 'https://ko-fi.com/onnich'
 const FIRST_RUN = Date.UTC(2026, 10, 3)
 const OWN = campaignsFor([], URL)
 
@@ -108,7 +108,7 @@ describe('campaigns in the app', () => {
   })
 
   test('shows served campaigns only while the daily ping is on', () => {
-    // Forevector: the ping is off until the person turns it on.
+    // The ping is off until the person turns it on.
     appPreferences.value.sharing.dailyPing = true
     const cloud = served({})
     receiveCampaigns({ campaigns: [cloud] })

@@ -1,13 +1,13 @@
 /**
- * Forevector: the activity of a project's files, as its page on Home lists it: each file's
+ * The activity of a project's files, as its page on Home lists it: each file's
  * branches, reviews, merges and agent runs from the project's shared work, and, for a file open in
  * a tab, who edited which frame in its room, its comments and its frames marked Ready for dev.
  * Nothing is fetched or stored for it (`entries.ts`).
  */
 import { computed, shallowRef, toValue, watch, type MaybeRefOrGetter } from 'vue'
 
-import { readComments } from '@open-pencil/scene-graph/comments'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { readComments } from '@onnich/scene-graph/comments'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { listHomeCloudMembers } from '@/app/cloud/integration'
 import { useComments } from '@/app/comments/use'

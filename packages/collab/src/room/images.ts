@@ -1,7 +1,7 @@
 import { compact, partition } from 'es-toolkit'
 import type * as Y from 'yjs'
 
-import { BACKOFF, backoffDelay } from '@open-pencil/std/timing'
+import { BACKOFF, backoffDelay } from '@onnich/std/timing'
 
 import type { CollabEditor } from '../editor'
 

@@ -1,7 +1,7 @@
-import { computeAllLayouts } from '@open-pencil/core/layout'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { withBehaviour } from '@open-pencil/scene-graph/behaviours'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import { computeAllLayouts } from '@onnich/core/layout'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { withBehaviour } from '@onnich/scene-graph/behaviours'
+import type { Rect } from '@onnich/scene-graph/primitives'
 
 import { solid } from '../paints'
 

@@ -7,7 +7,7 @@ export type SaveDestination = {
   location: StorageLocation
   /** What the person picks, such as a workspace's or the bucket's name. */
   label: string
-  /** Forevector: or a folder in a git repository, chosen when saving (`forevector/git`). */
+  /** Or a folder in a git repository, chosen when saving (`forevector/git`). */
   kind: 'workspace' | 'bucket' | 'git'
   /** The server it is on, which the dialog groups by; the bucket has none. */
   place: { id: string; label: string } | null

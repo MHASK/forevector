@@ -8,9 +8,9 @@ import {
   type PrototypeAction,
   type PrototypeOverlaySettings,
   type SceneNode
-} from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@onnich/scene-graph'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { commitPreviewed, editPrototype, previewPrototype } from '@/app/forevector/prototype/edit'
@@ -32,7 +32,7 @@ import PrototypeTextField from './PrototypeTextField.vue'
 import PrototypeTransitionFields from './PrototypeTransitionFields.vue'
 
 /**
- * Forevector: one action of an interaction: what it does, where it goes, how it gets there, and
+ * One action of an interaction: what it does, where it goes, how it gets there, and
  * for an overlay, the overlay frame's own settings, which every interaction opening it shares.
  */
 const { node, action } = defineProps<{ node: SceneNode; action: PrototypeAction }>()

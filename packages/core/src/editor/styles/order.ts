@@ -1,15 +1,10 @@
 /**
- * Forevector: the document's local styles in the order its Local styles list shows them. A style
+ * The document's local styles in the order its Local styles list shows them. A style
  * is a layer on the internal page, and its place among that page's layers is its place in the
  * list, so reordering is a layer move that undo, collaboration and `.fig` files already carry.
  */
-import type {
-  SceneGraph,
-  SceneNode,
-  SharedStyleKind,
-  SharedStyleType
-} from '@open-pencil/scene-graph'
-import { referencedStyleIds, sharedStyleTypeForKind } from '@open-pencil/scene-graph/shared-styles'
+import type { SceneGraph, SceneNode, SharedStyleKind, SharedStyleType } from '@onnich/scene-graph'
+import { referencedStyleIds, sharedStyleTypeForKind } from '@onnich/scene-graph/shared-styles'
 
 /** A local style as the panel lists it. */
 export interface LocalSharedStyle {

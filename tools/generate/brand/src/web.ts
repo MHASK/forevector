@@ -5,16 +5,16 @@ import {
 } from '@realfavicongenerator/generate-favicon'
 import sharp from 'sharp'
 
-import { appArtwork, bimiArtwork, loadArtwork, recolor } from './artwork.ts'
+import { appArtwork, bimiArtwork, loadArtwork, monochromeArtwork, recolor } from './artwork.ts'
 
 export type BrandFiles = Map<string, Buffer>
 
 export async function generateWeb(root: string): Promise<BrandFiles> {
   const { adapter, main, micro } = await loadArtwork(root)
-  const darkMicro = recolor(micro, adapter, 'dark')
   const app = appArtwork(main, adapter, 'web')
   const tile = appArtwork(main, adapter, 'tile')
-  const favicon = appArtwork(micro, adapter, 'tile')
+  // At favicon sizes the tile carries the hinted 16px master, larger in its square.
+  const favicon = appArtwork(micro, adapter, 'tile', { micro: true })
   const maskable = appArtwork(main, adapter, 'maskable')
   const icon = initFaviconIconSettings()
   icon.desktop.darkIconType = 'specific'
@@ -42,12 +42,19 @@ export async function generateWeb(root: string): Promise<BrandFiles> {
   files.set('brand/app-icon.svg', Buffer.from(tile))
   files.set('brand/bimi.svg', Buffer.from(bimiArtwork(main, adapter)))
   files.set('brand/app-icon-1024.png', await sharp(Buffer.from(tile)).png().toBuffer())
-  files.set('brand/mark.svg', Buffer.from(main))
+  files.set('brand/mark.svg', Buffer.from(recolor(main, adapter, 'light')))
   files.set('brand/mark-dark.svg', Buffer.from(recolor(main, adapter, 'dark')))
-  files.set('brand/mark-micro.svg', Buffer.from(micro))
-  files.set('brand/mark-micro-dark.svg', Buffer.from(darkMicro))
+  files.set('brand/mark-micro.svg', Buffer.from(recolor(micro, adapter, 'light')))
+  files.set('brand/mark-micro-dark.svg', Buffer.from(recolor(micro, adapter, 'dark')))
   files.set('brand/mark-mono.svg', Buffer.from(recolor(main, adapter, 'mono')))
   files.set('brand/mark-mono-dark.svg', Buffer.from(recolor(main, adapter, 'mono-dark')))
+  // Android's themed icons take a monochrome glyph and paint it themselves.
+  files.set(
+    'brand/pwa-monochrome-512.png',
+    await sharp(Buffer.from(monochromeArtwork(main, adapter)))
+      .png()
+      .toBuffer()
+  )
   for (const size of [192, 512]) {
     files.set(
       `brand/pwa-${size}.png`,

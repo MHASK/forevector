@@ -5,7 +5,7 @@ import {
   Container,
   Head,
   Heading,
-  // eslint-disable-next-line @open-pencil/structure/no-mixed-case-acronym-identifiers -- Upstream export spelling.
+  // eslint-disable-next-line @onnich/structure/no-mixed-case-acronym-identifiers -- Upstream export spelling.
   Html as HTML,
   Img,
   Link,
@@ -18,7 +18,7 @@ import { LOGO_PATH, styles } from './brand'
 import { useEmailLocalization } from './localization'
 
 /**
- * The branded email every OpenPencil service sends, in its reader's language and direction: a
+ * The branded email every Onnich service sends, in its reader's language and direction: a
  * heading, the paragraphs in the default slot, one button, and small print in `note`.
  */
 const { preview, heading, action } = defineProps<{
@@ -38,13 +38,13 @@ const { locale, dir, t, server } = useEmailLocalization()
     <Preview>{{ preview }}</Preview>
     <Body :style="styles.body">
       <Container :style="styles.card">
-        <!-- Forevector: the logo and the footer's link come from the server sending it. -->
+        <!-- The logo and the footer's link come from the server sending it. -->
         <Img
           v-if="server"
           :src="`${server.url}${LOGO_PATH}`"
           :width="44"
           :height="44"
-          alt="Tomadora"
+          alt="Onnich"
           :style="styles.logo"
         />
         <Heading as="h1" :style="styles.heading">{{ heading }}</Heading>

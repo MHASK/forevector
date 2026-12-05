@@ -3,8 +3,8 @@ import { join } from 'node:path'
 
 import { fakeGoogleFonts, type GoogleFontFile } from '#core-tests/helpers/google-fonts'
 
-import { isVariableFont, isWOFF2, WebFontResolver } from '@open-pencil/core/text'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import { isVariableFont, isWOFF2, WebFontResolver } from '@onnich/core/text'
+import { FIXTURES } from '@onnich/test-support/paths'
 
 const FONT_URL = 'https://fonts.gstatic.com/s/test/faces.woff2'
 
@@ -65,7 +65,14 @@ const SPLIT_FILES: Omit<GoogleFontFile, 'data'>[] = [
  * its Japanese subset in numbered unicode-range shards with no file of the subset's own. It records
  * the font files downloaded.
  */
-async function fontsourceResolver(family: string) {
+async function fontsourceResolver(
+  family: string,
+  unicodeRange: Record<string, string> = {
+    '[0]': 'U+4e00-4fff',
+    '[1]': 'U+3000-30ff',
+    latin: 'U+0000-00ff'
+  }
+) {
   const woff2 = await Bun.file(join(FIXTURES, 'fonts', 'InterVariable-Faces.woff2')).arrayBuffer()
   const id = family.toLowerCase().replaceAll(' ', '-')
   const downloads: string[] = []
@@ -91,10 +98,7 @@ async function fontsourceResolver(family: string) {
         axes: { wght: { default: '400', min: '100', max: '900', step: '1' } }
       })
     if (url === `https://api.fontsource.org/v1/fonts/${id}`)
-      return Response.json({
-        unicodeRange: { '[0]': 'U+4e00-4fff', '[1]': 'U+3000-30ff', latin: 'U+0000-00ff' },
-        variants: {}
-      })
+      return Response.json({ unicodeRange, variants: {} })
     if (url.startsWith('https://cdn.jsdelivr.net/')) {
       downloads.push(url.slice(url.lastIndexOf('/') + 1))
       return new Response(woff2.slice(0))
@@ -119,6 +123,31 @@ describe('web fonts', () => {
     // 語 asks for the Japanese shards, but the ones served stop short of it.
     await resolver.fetchFont([family], 'Regular', '語')
     expect(downloads).toEqual(['latin-wght-normal.woff2'])
+  })
+
+  test('picks the shards of a family split a hundred ways for a page of thousands of characters at once', async () => {
+    const family = 'Web Font Test Many Shards'
+    // 160 shards of eight spans each, every span 16 code points, past the characters asked for but
+    // the last shard's.
+    const unicodeRange: Record<string, string> = { latin: 'U+0000-00ff' }
+    for (let shard = 0; shard < 160; shard++) {
+      const spans = Array.from({ length: 8 }, (_, span) => {
+        const low = 0x20000 + (shard * 8 + span) * 16
+        return `U+${low.toString(16)}-${(low + 15).toString(16)}`
+      })
+      unicodeRange[`[${shard}]`] = spans.join(', ')
+    }
+    unicodeRange['[160]'] = 'U+4e00-9fff'
+    const { resolver, downloads } = await fontsourceResolver(family, unicodeRange)
+    // Twenty thousand ideographs, as a page of Chinese text holds, all in the last shard.
+    const characters = Array.from({ length: 20_000 }, (_, index) =>
+      String.fromCodePoint(0x4e00 + index)
+    ).join('')
+    const started = performance.now()
+    await resolver.fetchFont([family], 'Regular', characters)
+    // Read range by range for every character, the shards took seconds of the main thread.
+    expect(performance.now() - started).toBeLessThan(1000)
+    expect(downloads).toEqual(['160-wght-normal.woff2'])
   })
 
   test('downloads Google’s Latin file whole for Latin text, not a file cut to it', async () => {

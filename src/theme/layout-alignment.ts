@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: the measured alignment pad, 112 x 56 on the control wash with radius 4 and no
+ * The measured alignment pad, 112 x 56 on the control wash with radius 4 and no
  * shadow, a 3 x 3 grid of cells each holding a 2px dot in gray-3; the chosen cell shows a
  * three-bar alignment glyph in the accent blue, and a cell under the pointer lifts its dot to
  * gray-1.

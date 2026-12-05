@@ -30,7 +30,7 @@ export const cloudPresenceSchema = v.object({
 export type CloudPresence = v.InferOutput<typeof cloudPresenceSchema>
 
 /**
- * Forevector: a P-256 public key as a JWK: the key a peer proves itself with in a peer-to-peer
+ * A P-256 public key as a JWK: the key a peer proves itself with in a peer-to-peer
  * room, or the key the coordination server signs room passes with.
  */
 export const roomKeySchema = v.object({
@@ -41,12 +41,12 @@ export const roomKeySchema = v.object({
 })
 export type RoomKey = v.InferOutput<typeof roomKeySchema>
 
-/** Forevector: what a ticket request may add: the key this peer proves its pass with. */
+/** What a ticket request may add: the key this peer proves its pass with. */
 export const collaborationTicketRequestSchema = v.object({ peerKey: v.optional(roomKeySchema) })
 export type CollaborationTicketRequest = v.InferOutput<typeof collaborationTicketRequestSchema>
 
 /**
- * Forevector: what a room pass says, as the coordination server signs it: the room, the role its
+ * What a room pass says, as the coordination server signs it: the room, the role its
  * holder has there, who they are, and the key they prove it with, so a pass shown to one peer
  * cannot be shown again by another.
  */
@@ -61,7 +61,7 @@ export const roomPassClaimsSchema = v.object({
 export type RoomPassClaims = v.InferOutput<typeof roomPassClaimsSchema>
 
 /**
- * Forevector: the room name a project's server signs into the passes of one of the project's
+ * The room name a project's server signs into the passes of one of the project's
  * peer-to-peer rooms. It names the project, so a pass someone holds through another project, where
  * they may do more, never holds in this one's rooms.
  */
@@ -69,7 +69,7 @@ export function projectRoomPassRoom(projectId: string, roomId: string): string {
   return `project:${projectId}:${roomId}`
 }
 
-/** Forevector: asking a project's server for a pass to one of its peer-to-peer rooms. */
+/** Asking a project's server for a pass to one of its peer-to-peer rooms. */
 export const projectRoomPassRequestSchema = v.object({
   room: v.pipe(v.string(), v.regex(/^[a-z0-9]{32}$/u)),
   peerKey: roomKeySchema
@@ -77,7 +77,7 @@ export const projectRoomPassRequestSchema = v.object({
 export type ProjectRoomPassRequest = v.InferOutput<typeof projectRoomPassRequestSchema>
 
 /**
- * Forevector: a pass to a project's room, of the person's role over the project's files, short
+ * A pass to a project's room, of the person's role over the project's files, short
  * lived, so a role taken away ends at the latest when the pass it was last renewed with runs out.
  */
 export const projectRoomPassSchema = v.object({
@@ -111,17 +111,28 @@ export const collaborationTicketSchema = v.object({
    */
   relayHeartbeat: v.optional(v.boolean(), false),
   /**
-   * Forevector: the pass this peer shows the others in a peer-to-peer room, signed with its role
+   * The pass this peer shows the others in a peer-to-peer room, signed with its role
    * and bound to the key it asked with; only when it asked with one.
    */
   pass: v.optional(v.string()),
-  /** Forevector: the key the server signs passes with, which peers check each other's against. */
-  passKey: v.optional(roomKeySchema)
+  /** The key the server signs passes with, which peers check each other's against. */
+  passKey: v.optional(roomKeySchema),
+  /**
+   * The room protocol the file's room uses (`room-protocol.ts`); left out, as older
+   * servers do, it is 1.
+   */
+  roomProtocol: v.optional(v.picklist([1, 2])),
+  /**
+   * Whether the server would move this file's room to the editor's newer protocol
+   * once the editor saved it alone (`roomProtocol` routes): every editor its workspace saw lately
+   * opens that protocol.
+   */
+  roomProtocolUpgrade: v.optional(v.boolean())
 })
 export type CollaborationTicket = v.InferOutput<typeof collaborationTicketSchema>
 
 /**
- * Forevector: presence channels a room's viewers may send besides `awareness`, for rooms whose
+ * Presence channels a room's viewers may send besides `awareness`, for rooms whose
  * content carries its own presence, as a canvas project's room does (`fv-canvas:presence`). The
  * relay forwards them as it is; a viewer's document writes, on any other channel, never leave it.
  */

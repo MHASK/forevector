@@ -1,12 +1,12 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 import {
   getParentWorldMatrix,
   getWorldMatrix,
   localTransformFromWorld
-} from '@open-pencil/scene-graph/coordinate'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { scaleVectorNetworkForResize } from '@open-pencil/scene-graph/resize'
+} from '@onnich/scene-graph/coordinate'
+import Matrix, { type Mat3 } from '@onnich/scene-graph/matrix'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import { scaleVectorNetworkForResize } from '@onnich/scene-graph/resize'
 
 /** Which end of a line a handle drags: its origin or the far end along its length. */
 export type LineEnd = 'start' | 'end'

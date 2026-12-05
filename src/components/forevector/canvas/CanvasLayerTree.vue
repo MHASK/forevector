@@ -36,7 +36,7 @@ import IconShape from '~icons/lucide/square-dashed'
 import IconSticky from '~icons/lucide/sticky-note'
 import IconType from '~icons/lucide/type'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@onnich/std/errors'
 
 import { componentName, stateName } from '@/app/forevector/canvas/components'
 import { copySubjectAs, type ExportSubject } from '@/app/forevector/canvas/export'

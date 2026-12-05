@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode, Stroke } from '@open-pencil/scene-graph'
-import { recordInstanceOverride } from '@open-pencil/scene-graph/instances'
+import type { SceneGraph, SceneNode, Stroke } from '@onnich/scene-graph'
+import { recordInstanceOverride } from '@onnich/scene-graph/instances'
 
 /**
  * Sets the weight of all of a node's strokes and the weight it keeps with none, as Figma's

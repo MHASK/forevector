@@ -1,13 +1,13 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { exportPDFDocument } from '#core/io/formats/pdf'
-import { PDF_PRODUCER, withTomadoraProducer } from '#core/io/formats/pdf/producer'
+import { PDF_PRODUCER, withOnnichProducer } from '#core/io/formats/pdf/producer'
 import { fontManager } from '#core/text/font/manager'
 
-// Forevector: the Producer CanvasKit writes is rewritten to Tomadora's, in place.
+// The Producer CanvasKit writes is rewritten to Onnich's, in place.
 
 beforeAll(async () => {
   const inter = expectDefined(await fontManager.fetchBundledFont('/InterVariable.ttf'), 'Inter')
@@ -72,7 +72,7 @@ function literal(text: string, key: string, from: number): string {
 }
 
 describe('the PDF’s Producer', () => {
-  test('names Tomadora, and every object is still where the cross-references say', async () => {
+  test('names Onnich, and every object is still where the cross-references say', async () => {
     const text = await exported('Plain title')
     const { offsets, size } = crossReferences(text)
     expect(offsets.size).toBeGreaterThan(3)
@@ -85,7 +85,7 @@ describe('the PDF’s Producer', () => {
     const info = Number(expectDefined(/\/Info (\d+) 0 R/.exec(trailer), 'Info')[1])
     const at = expectDefined(offsets.get(info), 'Info offset')
     expect(literal(text, '/Producer', at)).toBe(PDF_PRODUCER)
-    expect(literal(text, '/Creator', at)).toBe('Tomadora')
+    expect(literal(text, '/Creator', at)).toBe('Onnich')
     expect(literal(text, '/Title', at)).toBe('Plain title')
     expect(text).not.toContain('OpenPencil')
   })
@@ -99,6 +99,6 @@ describe('the PDF’s Producer', () => {
 
   test('leaves a PDF alone when its Info dictionary holds another Producer', () => {
     const other = new TextEncoder().encode('%PDF-1.4\n1 0 obj\n<</Producer (Other)>>\nendobj\n')
-    expect(withTomadoraProducer(other)).toBe(other)
+    expect(withOnnichProducer(other)).toBe(other)
   })
 })

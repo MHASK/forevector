@@ -1,4 +1,4 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 import { floatingSurface } from '@/theme/overlay'
 
@@ -16,7 +16,7 @@ const button = [
 ]
 
 /**
- * Forevector: reviews in the editor, as RD's artboards draw them (design-review/gen.py), in the
+ * Reviews in the editor, as RD's artboards draw them (design-review/gen.py), in the
  * measured compact panel's tokens (forevector/controls.css):
  *
  * - **Request popover** (`request*`): 300 wide, padded 12, on the popup grey with the menu's ring

@@ -1,6 +1,6 @@
 import { pick } from 'es-toolkit'
 
-import type { Fill, SceneNode, Stroke } from '@open-pencil/scene-graph'
+import type { Fill, SceneNode, Stroke } from '@onnich/scene-graph'
 
 /** Which of a layer's paint lists a paint is set in. */
 export type PaintList = 'fills' | 'strokes'
@@ -14,7 +14,7 @@ const STROKE_FIELDS = [
   'dashPattern'
 ] as const satisfies readonly (keyof Stroke)[]
 
-/** What a paint drawn by OpenPencil keeps of the paint it replaced, for switching back. */
+/** What a paint drawn by Onnich keeps of the paint it replaced, for switching back. */
 const KEPT_PAINT_FIELDS = [
   'color',
   'gradientStops',
@@ -28,7 +28,7 @@ const replaceAt = <T>(items: readonly T[], index: number, item: T) =>
 
 /**
  * The node's fills and strokes with paint `index` of `list` shown as `paint`, an image paint of a
- * still frame (`@open-pencil/scene-graph/paints`). Like an image paint it keeps the colour or
+ * still frame (`@onnich/scene-graph/paints`). Like an image paint it keeps the colour or
  * gradient it replaced, with its opacity, visibility, and blend mode; a stroke keeps its weight and geometry.
  */
 export function withStillPaintAt(

@@ -5,7 +5,7 @@ import { h, useSlots } from 'vue'
 import { hairlineTheme } from '@/theme/forevector/character'
 
 /**
- * Forevector: a hairline drawing at its real size, 160 by 112 unless told otherwise. Its lines take
+ * A hairline drawing at its real size, 160 by 112 unless told otherwise. Its lines take
  * their look from `data-line` (see `hairlineTheme`); `ground` is the surface it sits on, which
  * `opaque` shapes fill to hide what is behind them.
  */

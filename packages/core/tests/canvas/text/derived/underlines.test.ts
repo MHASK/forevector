@@ -7,8 +7,8 @@ import {
   savedGlyphs
 } from '#core-tests/canvas/text/derived/helpers'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import { SceneGraph } from '@onnich/scene-graph'
 
 let ck: Awaited<ReturnType<typeof getCanvasKit>>
 

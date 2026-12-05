@@ -3,12 +3,12 @@ import { useDebounceFn, useDevicePixelRatio, useElementSize } from '@vueuse/core
 import { ContextMenuContent, ContextMenuItem, ContextMenuPortal } from 'reka-ui'
 import { computed, onBeforeUnmount, ref, shallowRef, useTemplateRef, watch } from 'vue'
 
-import type { EditorState } from '@open-pencil/core'
-import { colorToProfileCSS, readableForeground } from '@open-pencil/scene-graph/color'
-import { BLACK } from '@open-pencil/scene-graph/constants'
-import { getAxisAlignedWorldBounds } from '@open-pencil/scene-graph/coordinate'
-import { unionVisualBounds, type VisualBounds } from '@open-pencil/scene-graph/geometry'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { EditorState } from '@onnich/core'
+import { colorToProfileCSS, readableForeground } from '@onnich/scene-graph/color'
+import { BLACK } from '@onnich/scene-graph/constants'
+import { getAxisAlignedWorldBounds } from '@onnich/scene-graph/coordinate'
+import { unionVisualBounds, type VisualBounds } from '@onnich/scene-graph/geometry'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import {
@@ -243,7 +243,7 @@ function onWheel(event: WheelEvent) {
   <AppContextMenuRoot v-if="shown" :modal="false">
     <AppContextMenuTrigger as-child>
       <!-- Its own right-click menu, in place of the canvas's (`data-canvas-overlay`). -->
-      <!-- Forevector: on a dark page its edge is Aura's popover edge (1px border, menu shadow), as the toolbelt's. -->
+      <!-- On a dark page its edge is Aura's popover edge (1px border, menu shadow), as the toolbelt's. -->
       <div
         data-test-id="canvas-minimap"
         data-canvas-obstacle

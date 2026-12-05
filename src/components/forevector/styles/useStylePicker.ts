@@ -1,9 +1,9 @@
 import { computed } from 'vue'
 
-import type { SharedStyleKind } from '@open-pencil/scene-graph'
-import { MIXED, useNodeProps } from '@open-pencil/vue/controls/node-props'
-import { useSharedStyleBinding } from '@open-pencil/vue/controls/shared-style'
-import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
+import type { SharedStyleKind } from '@onnich/scene-graph'
+import { MIXED, useNodeProps } from '@onnich/vue/controls/node-props'
+import { useSharedStyleBinding } from '@onnich/vue/controls/shared-style'
+import { equalComputed } from '@onnich/vue/internal/scene-computed'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { splitStyleName, styleSwatch } from '@/app/forevector/styles'
@@ -32,7 +32,8 @@ export function useStylePicker(kind: SharedStyleKind) {
   const binding = useSharedStyleBinding(kind)
   const { active, styleId, libraryStyles } = binding
 
-  const local = useSceneComputed<PickerStyle[]>(() => {
+  // Kept while they are the same, so the picker draws again only as the styles change.
+  const local = equalComputed<PickerStyle[]>(() => {
     void store.state.sceneVersion
     return store.listSharedStyles(kind).map((style) => ({
       id: style.id,
@@ -55,7 +56,7 @@ export function useStylePicker(kind: SharedStyleKind) {
     typeof styleId.value === 'string' && !applied.value ? styleId.value : null
   )
 
-  const items = computed<PickerItem[]>(() => [
+  const items = equalComputed<PickerItem[]>(() => [
     ...local.value.map((style) => {
       const { folder, leaf } = splitStyleName(style.name)
       return { value: style.id, label: leaf, group: folder || undefined }

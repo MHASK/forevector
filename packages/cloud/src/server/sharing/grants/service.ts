@@ -49,7 +49,7 @@ export function createGrantService(database: Kysely<CloudDatabase>) {
         ])
         .executeTakeFirst()
       if (!row) throw new DocumentNotFoundError()
-      // Forevector: the workspace's audit log.
+      // The workspace's audit log.
       await recordDocumentEvent(database, {
         documentId,
         actorId: userId,
@@ -72,7 +72,7 @@ export function createGrantService(database: Kysely<CloudDatabase>) {
           .executeTakeFirst()
         if (Number(result.numUpdatedRows) === 0) throw new DocumentNotFoundError()
         await advanceCollaborationEpoch(transaction, documentId)
-        // Forevector: the workspace's audit log.
+        // The workspace's audit log.
         await recordDocumentEvent(transaction, {
           documentId,
           actorId: userId,

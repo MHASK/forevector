@@ -14,15 +14,15 @@ import {
 
 import { uniq } from 'es-toolkit'
 
-import { vectorElement } from '@open-pencil/core/io'
+import { vectorElement } from '@onnich/core/io'
 import {
   exportStorybook,
   STORYBOOK_FRAMEWORKS,
   type StorybookFile,
   type StorybookFramework
-} from '@open-pencil/dom-css'
-import { appendAll } from '@open-pencil/std/arrays'
-import { errorMessage } from '@open-pencil/std/errors'
+} from '@onnich/dom-css'
+import { appendAll } from '@onnich/std/arrays'
+import { errorMessage } from '@onnich/std/errors'
 
 import { requireFile } from '#cli/app/client'
 import { requestedPage } from '#cli/app/target'
@@ -63,7 +63,7 @@ function toPosix(path: string): string {
   return path.split(sep).join(posix.sep)
 }
 
-/** Repository-relative path for `tomadora://` links, when the file sits under the cwd. */
+/** Repository-relative path for `onnich://` links, when the file sits under the cwd. */
 function linkPath(file: string): string | undefined {
   const path = toPosix(relative(process.cwd(), resolve(file)))
   return path.startsWith('../') || isAbsolute(path) ? undefined : path
@@ -144,8 +144,8 @@ async function replaceGeneratedFiles(
     throw conflict(outputDir, path, manifest, scope)
   }
   for (const path of owned) await rm(join(outputDir, path), { force: true })
-  // Forevector: deepest first and with the folders above, so a shared folder under upstream's
-  // `openpencil/` goes entirely once a re-export moves it to `tomadora/`.
+  // Deepest first and with the folders above, so a shared folder the removal empties goes with
+  // the folder above it.
   const folders = uniq([...owned].flatMap(foldersAbove)).sort((a, b) => b.length - a.length)
   for (const folder of folders) {
     // Only a folder the removal emptied goes; anything else someone put there stays.
@@ -209,7 +209,7 @@ async function writeStories(
   await mkdir(outputDir, { recursive: true })
   // Staged next to the output so a failed write leaves the previous export in place,
   // and in a dot folder, which Storybook's story globs skip.
-  // Forevector: staged under the rebranded name.
+  // Staged under the rebranded name.
   const staging = await mkdtemp(join(outputDir, '.tomadora-export-'))
   try {
     for (const story of files) {

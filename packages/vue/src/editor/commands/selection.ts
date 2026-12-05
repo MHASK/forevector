@@ -1,5 +1,5 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { readIcon } from '@open-pencil/scene-graph/icons'
+import type { SceneNode } from '@onnich/scene-graph'
+import { readIcon } from '@onnich/scene-graph/icons'
 
 import type { EditorCommandMapOptions } from './context'
 import type { EditorCommand, EditorCommandId } from './types'
@@ -210,7 +210,7 @@ export function createSelectionCommands({
       enabled: capabilities.canGoToMainComponent,
       run: () => void editor.goToMainComponent()
     },
-    // Forevector: Figma's instance menu entries and its "Create multiple components".
+    // Figma's instance menu entries and its "Create multiple components".
     'selection.resetAllOverrides': {
       id: 'selection.resetAllOverrides',
       get label() {

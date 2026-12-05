@@ -1,9 +1,9 @@
 import 'fake-indexeddb/auto'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'bun:test'
 
-import * as figModule from '@open-pencil/core/io/formats/fig'
-import * as layoutModule from '@open-pencil/core/layout'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import * as figModule from '@onnich/core/io/formats/fig'
+import * as layoutModule from '@onnich/core/layout'
+import { SceneGraph } from '@onnich/scene-graph'
 
 import type { EditorStore } from '@/app/editor/session'
 import { onTabDocumentIn } from '@/app/forevector/versions/app/document-in'
@@ -19,7 +19,7 @@ function setupGlobals() {
         return 0
       },
       cancelAnimationFrame: vi.fn(),
-      openPencil: {},
+      onnich: {},
       location: { href: 'http://localhost/' },
       addEventListener: vi.fn(),
       removeEventListener: vi.fn()

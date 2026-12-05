@@ -51,7 +51,7 @@ async function watchScripts(page: Page): Promise<{ ran: string[]; images: string
   return { ran, images }
 }
 
-test.describe('@open-pencil/dom-css browser runtime with untrusted markup', () => {
+test.describe('@onnich/dom-css browser runtime with untrusted markup', () => {
   test('lays imported HTML out without running its scripts', async ({ page }) => {
     const { ran, images } = await watchScripts(page)
 
@@ -89,7 +89,7 @@ test.describe('@open-pencil/dom-css browser runtime with untrusted markup', () =
             type: 'element',
             tagName: 'p',
             attrs: { class: 'note' },
-            children: [{ type: 'text', text: 'OpenPencil' }]
+            children: [{ type: 'text', text: 'Onnich' }]
           }
         ]
       },

@@ -1,18 +1,18 @@
 import { omit, omitBy, pick } from 'es-toolkit/object'
 
-import { materializeFigFragment } from '@open-pencil/fig'
-import { parseFigmaClipboard } from '@open-pencil/fig/clipboard'
-import type { SceneGraph, SceneNode, StyleRun } from '@open-pencil/scene-graph'
+import { materializeFigFragment } from '@onnich/fig'
+import { parseFigmaClipboard } from '@onnich/fig/clipboard'
+import type { SceneGraph, SceneNode, StyleRun } from '@onnich/scene-graph'
 import {
   AUTO_LAYOUT_FIELDS,
   CORNER_FIELDS,
   PAINT_FIELDS,
   STROKE_FIELDS,
   TEXT_STYLE_FIELDS
-} from '@open-pencil/scene-graph/fields'
-import { copyImages, paintMediaHashes } from '@open-pencil/scene-graph/images'
-import { STYLE_LINK_FIELDS, sharedStyleRefKey } from '@open-pencil/scene-graph/shared-styles'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@onnich/scene-graph/fields'
+import { copyImages, paintMediaHashes } from '@onnich/scene-graph/images'
+import { STYLE_LINK_FIELDS, sharedStyleRefKey } from '@onnich/scene-graph/shared-styles'
+import { appendAll } from '@onnich/std/arrays'
 
 import { importClipboardDependenciesWithUndo } from '#core/editor/clipboard/dependencies'
 import type { ClipboardSnapshot } from '#core/editor/clipboard/snapshot'
@@ -182,7 +182,7 @@ export function createClipboardPropertiesActions(
     images: ReadonlyMap<string, Uint8Array>,
     nodes: SceneNode[]
   ): string[] {
-    // Forevector: a video paint brings its clip along with its poster frame.
+    // A video paint brings its clip along with its poster frame.
     copyImages(images, ctx.graph.images, paintMediaHashes([...source.fills, ...source.strokes]))
     return nodes.flatMap((target) => {
       const changes = pastedPropertyChanges(source, target)

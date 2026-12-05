@@ -10,7 +10,7 @@ import type { RouterContract, RouterContractClient } from '@orpc/contract'
 import type { JsonifiedClient } from '@orpc/openapi'
 import * as v from 'valibot'
 
-import { untilAborted } from '@open-pencil/std/timing'
+import { untilAborted } from '@onnich/std/timing'
 
 import { CloudAPIError } from '../response'
 
@@ -22,9 +22,9 @@ export type CloudContractClient = JsonifiedClient<RouterContractClient<typeof co
 /** The error an answer's status and `{ "error": { "code": … } }` body stand for. */
 function cloudAPIError(status: number, body: unknown): CloudAPIError {
   const parsed = v.safeParse(cloudAPIErrorBodySchema, body)
-  // Forevector: the server product's name.
+  // The server product's name.
   return new CloudAPIError(
-    `Tomadora Cloud request failed with HTTP ${status}`,
+    `Onnich Cloud request failed with HTTP ${status}`,
     status,
     parsed.success ? parsed.output.error.code : undefined,
     typeof body !== 'object' || body === null

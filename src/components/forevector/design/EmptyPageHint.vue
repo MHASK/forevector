@@ -2,11 +2,11 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { resolveEditorProfile } from '@open-pencil/core'
-import { readableForeground } from '@open-pencil/scene-graph/color'
-import { BLACK } from '@open-pencil/scene-graph/constants'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
+import { resolveEditorProfile } from '@onnich/core'
+import { readableForeground } from '@onnich/scene-graph/color'
+import { BLACK } from '@onnich/scene-graph/constants'
+import { useMessages } from '@onnich/vue/i18n'
+import { useSceneComputed } from '@onnich/vue/internal/scene-computed'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { toolShortcutLabels } from '@/app/editor/toolbar/shortcuts'
@@ -43,7 +43,7 @@ const hint = computed(() => {
 
 <template>
   <div v-if="shown" :class="ui.root()" data-test-id="canvas-empty-hint">
-    <!-- Forevector: a brand-new page says how to draw its first frame, in plain words. It goes as
+    <!-- A brand-new page says how to draw its first frame, in plain words. It goes as
          soon as the page holds anything, and shows only where a key draws a frame (not on a
          board, a deck's own keys, or a file opened to view). -->
     <p :class="ui.hint()">

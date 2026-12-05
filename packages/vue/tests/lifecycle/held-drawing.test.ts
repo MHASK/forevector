@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 
 import { defineComponent, h, KeepAlive, nextTick, ref, type Ref } from 'vue'
 
-import { createTestRenderer, hostNode } from '@open-pencil/test-support/vue/renderer'
+import { createTestRenderer, hostNode } from '@onnich/test-support/vue/renderer'
 
 import { provideRetainedActivity } from '#vue/lifecycle/retention/context'
 import { createRetainedScopePlugin } from '#vue/lifecycle/retention/plugin'

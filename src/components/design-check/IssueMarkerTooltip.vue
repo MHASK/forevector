@@ -10,8 +10,8 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { PlacedIssueMarker } from '@open-pencil/core/canvas'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { PlacedIssueMarker } from '@onnich/core/canvas'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { issueDetail, ruleTitle } from '@/app/editor/design-check/format'

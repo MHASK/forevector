@@ -1,4 +1,4 @@
-import { Frame, Rectangle, Section, type TreeNode } from '@open-pencil/design-jsx'
+import { Frame, Rectangle, Section, type TreeNode } from '@onnich/design-jsx'
 
 import type { WelcomeCopy } from '../copy'
 import {
@@ -24,7 +24,7 @@ const AREA = { side: 56, top: 96, bottom: 56 } as const
 export const SCREENS_BESIDE = 'F'
 
 /**
- * Forevector: the welcome file's column D, a prototype and its hand off. A prototype plays the
+ * The welcome file's column D, a prototype and its hand off. A prototype plays the
  * frames at the top of a page or section, so the two screens it wires sit in a titled section of
  * their own beside the last column, and the column shows the flow they make.
  */

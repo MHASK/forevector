@@ -1,4 +1,4 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@onnich/scene-graph'
 
 // Not the format's barrel: the editor always loads this file, and the exporter is loaded on demand.
 import {
@@ -83,6 +83,6 @@ export function createDesignTokenActions(
     })
   }
 
-  // Forevector: local styles made, edited, ordered and deleted from the panel (styles authoring).
+  // Local styles made, edited, ordered and deleted from the panel (styles authoring).
   return { importDesignTokens, ...createSharedStyleActions(ctx) }
 }

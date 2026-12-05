@@ -7,18 +7,18 @@ import type {
   PrototypeTriggerType,
   SceneGraph,
   SceneNode
-} from '@open-pencil/scene-graph'
+} from '@onnich/scene-graph'
 import {
   transitionDirection,
   transitionKind,
   transitionStyle,
   type MotionDirection,
   type SlideTransitionKind
-} from '@open-pencil/scene-graph/slides'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/slides'
+import { easingPreset } from '@onnich/scene-graph/variables'
 
 /**
- * Forevector: a layer's prototype as the Prototype tab and the canvas edit it. Every function
+ * A layer's prototype as the Prototype tab and the canvas edit it. Every function
  * here is pure: it takes reactions or a graph and gives new values, which the caller writes back
  * in one undo step.
  */

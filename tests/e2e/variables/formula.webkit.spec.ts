@@ -175,7 +175,7 @@ test('the variable picker shows the numeric value of the edited mode', async ({ 
   await canvas.waitForInit()
   const ids = await seedFormulaScene(page)
   await page.evaluate(({ base, width }) => {
-    const editor = window.openPencil?.getStore?.()
+    const editor = window.onnich?.getStore?.()
     const variable = editor?.graph.variables.get(base)
     if (!editor || !variable) throw new Error('Missing variable')
     const mode = editor.graph.createMode(variable.collectionId, 'Dense')

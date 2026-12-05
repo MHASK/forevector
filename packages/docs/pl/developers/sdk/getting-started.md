@@ -1,6 +1,6 @@
 ---
 title: Pierwsze kroki z SDK
-description: Podłącz @open-pencil/vue, utwórz edytor i skonfiguruj obszar roboczy.
+description: Podłącz @onnich/vue, utwórz edytor i skonfiguruj obszar roboczy.
 ---
 
 # Pierwsze kroki z SDK
@@ -8,25 +8,25 @@ description: Podłącz @open-pencil/vue, utwórz edytor i skonfiguruj obszar rob
 ## Instalacja
 
 ```bash
-bun add @open-pencil/core @open-pencil/vue @open-pencil/canvaskit
+bun add @onnich/core @onnich/vue @onnich/canvaskit
 ```
 
-Płótno wczytuje w czasie działania `canvaskit.wasm` z `@open-pencil/canvaskit/dist/` oraz dołączone fonty; jak je udostępnić, opisuje [Serve the engine’s files](/developers/sdk/getting-started#serve-the-engine-s-files) (po angielsku).
+Płótno wczytuje w czasie działania `canvaskit.wasm` z `@onnich/canvaskit/dist/` oraz dołączone fonty; jak je udostępnić, opisuje [Serve the engine’s files](/developers/sdk/getting-started#serve-the-engine-s-files) (po angielsku).
 
-SDK znajduje się w monorepo OpenPencil i jest publikowany jako pakiet `@open-pencil/vue`.
+SDK znajduje się w monorepo Onnich i jest publikowany jako pakiet `@onnich/vue`.
 
 ```ts
-import { createEditor } from '@open-pencil/core'
-import { provideEditor } from '@open-pencil/vue'
-import { useCanvas } from '@open-pencil/vue/canvas/surface'
+import { createEditor } from '@onnich/core'
+import { provideEditor } from '@onnich/vue'
+import { useCanvas } from '@onnich/vue/canvas/surface'
 ```
 
 ## Warstwy aplikacji
 
 Aplikacja oparta na SDK składa się z trzech warstw:
 
-1. `@open-pencil/core` — silnik edytora niezależny od frameworka;
-2. `@open-pencil/vue` — composables i komponenty bez narzuconego wyglądu dla Vue;
+1. `@onnich/core` — silnik edytora niezależny od frameworka;
+2. `@onnich/vue` — composables i komponenty bez narzuconego wyglądu dla Vue;
 3. aplikacja — wygląd, routing, obsługa plików i interfejs produktu.
 
 ## Minimalna konfiguracja
@@ -34,7 +34,7 @@ Aplikacja oparta na SDK składa się z trzech warstw:
 ### 1. Utwórz edytor
 
 ```ts
-import { createEditor } from '@open-pencil/core'
+import { createEditor } from '@onnich/core'
 
 const editor = createEditor({
   width: 1200,
@@ -46,9 +46,9 @@ const editor = createEditor({
 
 ```vue
 <script setup lang="ts">
-import { provideEditor } from '@open-pencil/vue'
+import { provideEditor } from '@onnich/vue'
 
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@onnich/core'
 
 const props = defineProps<{
   editor: Editor
@@ -70,8 +70,8 @@ provideEditor(props.editor)
 <script setup lang="ts">
 import { ref } from 'vue'
 
-import { useCanvas } from '@open-pencil/vue/canvas/surface'
-import { useEditor } from '@open-pencil/vue'
+import { useCanvas } from '@onnich/vue/canvas/surface'
+import { useEditor } from '@onnich/vue'
 
 const canvasRef = ref<HTMLCanvasElement | null>(null)
 const editor = useEditor()
@@ -89,8 +89,8 @@ useCanvas(canvasRef, editor)
 Po wywołaniu `provideEditor()` komponenty potomne mogą odczytywać zaznaczenie i wykonywać polecenia edytora:
 
 ```ts
-import { useEditorCommands } from '@open-pencil/vue/editor/commands'
-import { useSelectionState } from '@open-pencil/vue/editor/selection-state'
+import { useEditorCommands } from '@onnich/vue/editor/commands'
+import { useSelectionState } from '@onnich/vue/editor/selection-state'
 
 const selection = useSelectionState()
 const commands = useEditorCommands()
@@ -102,9 +102,9 @@ const commands = useEditorCommands()
 <script setup lang="ts">
 import { ref } from 'vue'
 
-import { useCanvas } from '@open-pencil/vue/canvas/surface'
-import { useEditor } from '@open-pencil/vue'
-import { useSelectionState } from '@open-pencil/vue/editor/selection-state'
+import { useCanvas } from '@onnich/vue/canvas/surface'
+import { useEditor } from '@onnich/vue'
+import { useSelectionState } from '@onnich/vue/editor/selection-state'
 
 const canvasRef = ref<HTMLCanvasElement | null>(null)
 const editor = useEditor()

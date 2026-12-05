@@ -1,6 +1,6 @@
-import type { PresenceCursor } from '@open-pencil/core/canvas'
-import { screenToWorld } from '@open-pencil/core/geometry'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { PresenceCursor } from '@onnich/core/canvas'
+import { screenToWorld } from '@onnich/core/geometry'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import { animationsEnabled } from '@/app/shell/motion'

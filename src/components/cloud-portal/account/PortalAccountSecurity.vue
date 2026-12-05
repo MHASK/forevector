@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { usePortalSignInMethodLabel } from '@/app/cloud-portal/methods'
 import SettingsGroup from '@/components/settings/layout/SettingsGroup.vue'

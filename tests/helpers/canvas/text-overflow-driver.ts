@@ -20,8 +20,8 @@ export function textOverflowDriver(page: () => Page) {
     show(align: TextOverflowAlign = 'TOP', top = 40): Promise<TextOverflowState[]> {
       return page().evaluate(
         ({ align, top }) => {
-          const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          const store = window.onnich?.getStore?.()
+          if (!store) throw new Error('Onnich store not initialized')
           const pageId = store.state.currentPageId
           const boxFill = [
             {

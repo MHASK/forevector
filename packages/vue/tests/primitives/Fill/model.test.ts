@@ -2,14 +2,14 @@ import { describe, expect, test } from 'bun:test'
 
 import { ref } from 'vue'
 
-import type { Fill } from '@open-pencil/scene-graph'
+import type { Fill } from '@onnich/scene-graph'
 import {
   fillCategory,
   fillIsTransparent,
   fillSwatchBackground,
   useFill
-} from '@open-pencil/vue/primitives/Fill'
-import { useGradientStops } from '@open-pencil/vue/primitives/GradientEditor'
+} from '@onnich/vue/primitives/Fill'
+import { useGradientStops } from '@onnich/vue/primitives/GradientEditor'
 
 const solid: Fill = {
   type: 'SOLID',
@@ -66,7 +66,7 @@ describe('fill model', () => {
     expect(updates[1].type).toBe('IMAGE')
   })
 
-  // Forevector: video fills are a category of their own.
+  // Video fills are a category of their own.
   test('starts a video paint without the image another paint showed', () => {
     expect(fillCategory({ ...solid, type: 'VIDEO' })).toBe('VIDEO')
     const source = ref<Fill>({ ...solid, type: 'IMAGE', imageHash: 'photo', imageScaleMode: 'FIT' })

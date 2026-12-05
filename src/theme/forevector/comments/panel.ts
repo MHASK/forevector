@@ -1,7 +1,7 @@
-import { focusStyles, panelFieldBase } from '@open-pencil/theme'
+import { focusStyles, panelFieldBase } from '@onnich/theme'
 
 /**
- * Forevector: the comments sidebar as Paper draws it (spec `figma-comments-spec.md` §2.1), inside
+ * The comments sidebar as Paper draws it (spec `figma-comments-spec.md` §2.1), inside
  * Figma's structure. A 32px header reads "Comments" at 12/16 500 in gray-1, our zoom at its end.
  * Two control rows follow, 24 tall, 8 apart and 12 in: the Search field (the elevated control, a
  * 12px glyph in a 24px slot, a clear button once it holds text) and the sort button, then the

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import HairlineDrawing from '../HairlineDrawing.vue'
 
-/** Forevector: a fan of swatches and a type specimen with its guides. */
+/** A fan of swatches and a type specimen with its guides. */
 </script>
 
 <template>

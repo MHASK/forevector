@@ -12,14 +12,14 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed, useTemplateRef } from 'vue'
 
-import type { CommentThread } from '@open-pencil/scene-graph'
+import type { CommentThread } from '@onnich/scene-graph'
 import {
   COMMENT_SORTS,
   commentListAuthors,
   listCommentThreads,
   type CommentSort
-} from '@open-pencil/scene-graph/comments'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@onnich/scene-graph/comments'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useComments } from '@/app/comments/use'
 import { useEditorStore } from '@/app/editor/active-store'
@@ -40,7 +40,7 @@ import CommentListItem from './CommentListItem.vue'
 
 /**
  * The comments list that takes over the right sidebar while the Comment tool is active.
- * Forevector: Paper's sidebar (spec §1.2) in Figma's place: "Comments" with our zoom, then the
+ * Paper's sidebar (spec §1.2) in Figma's place: "Comments" with our zoom, then the
  * Search field and the sort menu, then the author and page selects and the Show resolved toggle
  * in place of one Filter and sort menu, over a flat list of Paper's rows.
  */
@@ -54,7 +54,7 @@ const menuCls = useMenuUI({ content: 'min-w-32' })
 const sortMenu = useMenuUI({ item: ['justify-start', ui.menuItem()].join(' ') })
 const { listQuery, listShowResolved, listAuthor, listPage, listSort } = comments
 
-/** Forevector: the selects' "Anyone" and "Any page", which no name or page id can be. */
+/** The selects' "Anyone" and "Any page", which no name or page id can be. */
 const ANY = '\u0000any'
 
 const searchField = useTemplateRef<HTMLInputElement>('searchField')
@@ -149,7 +149,7 @@ function toggleResolved(thread: CommentThread) {
 
 <template>
   <section :class="ui.panel()" :aria-label="messages.comments" data-slot="comments-panel">
-    <!-- Forevector: Paper's 32px header, no icon; the zoom stays where Figma puts it. -->
+    <!-- Paper's 32px header, no icon; the zoom stays where Figma puts it. -->
     <header :class="ui.header()">
       <span :class="ui.title()">{{ messages.comments }}</span>
       <ZoomDropdown />
@@ -242,7 +242,7 @@ function toggleResolved(thread: CommentThread) {
       </div>
     </div>
 
-    <!-- Forevector: Paper's plain empty texts, no picture. -->
+    <!-- Paper's plain empty texts, no picture. -->
     <p v-if="listed.length === 0" :class="ui.empty()" data-slot="comments-empty">
       {{ filtered ? text.noMatches : text.empty }}
     </p>

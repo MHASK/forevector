@@ -4,7 +4,7 @@
 
 Please do not report security vulnerabilities through public GitHub issues or pull requests.
 
-If you believe you have found a security issue in Tomadora, report it privately using GitHub Security Advisories:
+If you believe you have found a security issue in Onnich, report it privately using GitHub Security Advisories:
 
 https://github.com/MHASK/forevector/security/advisories/new
 

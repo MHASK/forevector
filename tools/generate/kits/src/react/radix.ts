@@ -2,8 +2,8 @@ import { join } from 'node:path'
 
 import type { Plugin } from 'vite'
 
-import { REKA_ELEMENTS, type RekaRole } from '@open-pencil/design-jsx'
-import { COMPONENT_ATTRIBUTES } from '@open-pencil/dom-css/scene-graph'
+import { REKA_ELEMENTS, type RekaRole } from '@onnich/design-jsx'
+import { COMPONENT_ATTRIBUTES } from '@onnich/dom-css/scene-graph'
 
 import { REVEALED } from '../kit'
 import type { MarkAttributes, PartMark } from './mark'
@@ -49,7 +49,7 @@ export function markedRadixPlugin(): Plugin {
     revealed: REVEALED
   }
   return {
-    name: 'open-pencil:marked-radix',
+    name: 'onnich:marked-radix',
     enforce: 'pre',
     resolveId(id, importer) {
       return id === RADIX && importer !== MARKED ? MARKED : undefined

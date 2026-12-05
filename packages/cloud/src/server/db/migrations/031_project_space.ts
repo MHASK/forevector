@@ -3,7 +3,7 @@ import { sql, type Kysely } from 'kysely'
 import { dropTables, now, required } from './schema'
 
 /**
- * Forevector: the server's text copy of each project's work space, the Yjs document Home's Board
+ * The server's text copy of each project's work space, the Yjs document Home's Board
  * and tasks keep (files' stages and archived flags, tasks, their history and agent runs), merged
  * into one state on every write. Preview images never reach it. Deleting the project takes it.
  */

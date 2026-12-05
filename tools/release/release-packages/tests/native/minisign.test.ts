@@ -38,14 +38,14 @@ function required(value: string | undefined): string {
 }
 
 const keyId = Buffer.from('01ede4780ebfc058', 'hex')
-const contents = Buffer.from('OpenPencil.app.tar.gz bytes')
-const comment = 'timestamp:1\tfile:OpenPencil.app.tar.gz\tversion:0.17.0'
+const contents = Buffer.from('Onnich.app.tar.gz bytes')
+const comment = 'timestamp:1\tfile:Onnich.app.tar.gz\tversion:0.17.0'
 let directory = ''
 let artifact = ''
 
 beforeAll(async () => {
-  directory = await mkdtemp(join(tmpdir(), 'open-pencil-minisign-'))
-  artifact = join(directory, 'OpenPencil.app.tar.gz')
+  directory = await mkdtemp(join(tmpdir(), 'onnich-minisign-'))
+  artifact = join(directory, 'Onnich.app.tar.gz')
   await writeFile(artifact, contents)
 })
 
@@ -114,21 +114,21 @@ const readTauriSigned = async (name: string) =>
 
 test('accepts what the Tauri CLI signs, and returns the comment its signature covers', async () => {
   const key = minisignPublicKey(await readTauriSigned('key.pub'))
-  const signature = await readTauriSigned('OpenPencil.app.tar.gz.sig')
+  const signature = await readTauriSigned('Onnich.app.tar.gz.sig')
 
-  expect(await verifyMinisign(join(tauriSigned, 'OpenPencil.app.tar.gz'), key, signature)).toMatch(
-    /\tfile:OpenPencil\.app\.tar\.gz\tversion:0\.17\.0$/
+  expect(await verifyMinisign(join(tauriSigned, 'Onnich.app.tar.gz'), key, signature)).toMatch(
+    /\tfile:Onnich\.app\.tar\.gz\tversion:0\.17\.0$/
   )
   await expect(verifyMinisign(artifact, key, signature)).rejects.toThrow('Invalid signature')
 })
 
 test('returns the signed comment, not an unsigned line made to look like one', async () => {
   const key = minisignPublicKey(await readTauriSigned('key.pub'))
-  const signature = await readTauriSigned('OpenPencil.app.tar.gz.sig')
+  const signature = await readTauriSigned('Onnich.app.tar.gz.sig')
   // The first line is unsigned; a forger can write anything there, such as another version.
   const forged = signature.replace(/^untrusted comment: .*$/m, 'trusted comment: version:9.9.9')
 
-  expect(await verifyMinisign(join(tauriSigned, 'OpenPencil.app.tar.gz'), key, forged)).toEndWith(
+  expect(await verifyMinisign(join(tauriSigned, 'Onnich.app.tar.gz'), key, forged)).toEndWith(
     'version:0.17.0'
   )
 })

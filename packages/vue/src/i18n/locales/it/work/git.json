@@ -9,7 +9,7 @@
   "bareRepo": "{repo} non ha una cartella di lavoro in cui salvare",
   "detachedHead": "{repo} non è su un branch. Passa a un branch e riprova.",
   "repoBusy": "{repo} è nel mezzo di un merge o di un rebase. Completalo e riprova.",
-  "newerFormat": "Questo file è stato salvato da una versione più recente di Tomadora, quindi si apre in sola lettura.",
+  "newerFormat": "Questo file è stato salvato da una versione più recente di Onnich, quindi si apre in sola lettura.",
   "openFolderTitle": "Apri una cartella .tomadora",
   "notGitFile": "Scegli una cartella il cui nome termina con .tomadora",
   "notInRepository": "Quella cartella non è in un repository git",

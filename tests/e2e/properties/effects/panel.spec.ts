@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import { CanvasHelper } from '#tests/helpers/canvas'
 import { effectDriver } from '#tests/helpers/properties/effect-driver'
@@ -13,7 +13,7 @@ for (const theme of ['light', 'dark']) {
       const path = '/src/app/shell/theme.ts'
       const module = await import(path)
       module.useAppTheme().setTheme(mode)
-      const editor = window.openPencil?.getStore?.()
+      const editor = window.onnich?.getStore?.()
       if (!editor) throw new Error('Editor unavailable')
       const id = editor.createShape('RECTANGLE', 100, 100, 180, 120)
       editor.updateNode(id, {
@@ -40,20 +40,14 @@ for (const theme of ['light', 'dark']) {
     await radius.press('Enter')
     await expect
       .poll(() =>
-        page.evaluate(
-          (id) => window.openPencil?.getStore?.().graph.getNode(id)?.effects[0].radius,
-          id
-        )
+        page.evaluate((id) => window.onnich?.getStore?.().graph.getNode(id)?.effects[0].radius, id)
       )
       .toBe(20)
     await section.getByRole('heading', { name: 'Effects' }).click()
     await page.keyboard.press(process.platform === 'darwin' ? 'Meta+z' : 'Control+z')
     await expect
       .poll(() =>
-        page.evaluate(
-          (id) => window.openPencil?.getStore?.().graph.getNode(id)?.effects[0].radius,
-          id
-        )
+        page.evaluate((id) => window.onnich?.getStore?.().graph.getNode(id)?.effects[0].radius, id)
       )
       .toBe(12)
     await section.getByRole('combobox', { name: 'Effects', exact: true }).click()
@@ -61,9 +55,7 @@ for (const theme of ['light', 'dark']) {
     await expect(section.getByRole('spinbutton', { name: 'Blur', exact: true })).toBeVisible()
     await section.getByRole('button', { name: 'Remove effect' }).click()
     await expect
-      .poll(() =>
-        page.evaluate((id) => window.openPencil?.getStore?.().graph.getNode(id)?.effects, id)
-      )
+      .poll(() => page.evaluate((id) => window.onnich?.getStore?.().graph.getNode(id)?.effects, id))
       .toEqual([])
     await expect(section.locator('[data-slot="effect-settings"]')).toHaveCount(0)
   })
@@ -73,7 +65,7 @@ test('bind a shadow’s blur and colour to variables, and detach by typing', asy
   await page.goto('/?test')
   await new CanvasHelper(page).waitForInit()
   const id = await page.evaluate(() => {
-    const editor = window.openPencil?.getStore?.()
+    const editor = window.onnich?.getStore?.()
     if (!editor) throw new Error('Editor unavailable')
     const id = editor.createShape('RECTANGLE', 100, 100, 180, 120)
     editor.updateNode(id, {
@@ -93,7 +85,7 @@ test('bind a shadow’s blur and colour to variables, and detach by typing', asy
   })
   const node = () =>
     page.evaluate((id) => {
-      const layer = window.openPencil?.getStore?.().graph.getNode(id)
+      const layer = window.onnich?.getStore?.().graph.getNode(id)
       return { bindings: layer?.boundVariables, radius: layer?.effects[0].radius }
     }, id)
   const section = page.getByRole('region', { name: 'Effects', exact: true })
@@ -142,7 +134,7 @@ test('switch an effect to Glass and edit its labelled settings', async ({ page }
     const path = '/src/app/shell/theme.ts'
     const module = await import(path)
     module.useAppTheme().setTheme('light')
-    const editor = window.openPencil?.getStore?.()
+    const editor = window.onnich?.getStore?.()
     if (!editor) throw new Error('Editor unavailable')
     const id = editor.createShape('RECTANGLE', 100, 100, 180, 120)
     editor.updateNode(id, {
@@ -161,7 +153,7 @@ test('switch an effect to Glass and edit its labelled settings', async ({ page }
     return id
   })
   const glass = () =>
-    page.evaluate((id) => window.openPencil?.getStore?.().graph.getNode(id)?.effects[0], id)
+    page.evaluate((id) => window.onnich?.getStore?.().graph.getNode(id)?.effects[0], id)
   const section = page.getByRole('region', { name: 'Effects', exact: true })
   await section.getByRole('button', { name: 'Expand effect settings' }).click()
   await section.getByRole('combobox', { name: 'Effects', exact: true }).click()
@@ -230,7 +222,7 @@ test('a drop shadow shows behind transparent areas until unchecked', async ({ pa
   await page.goto('/?test')
   await new CanvasHelper(page).waitForInit()
   const id = await page.evaluate(() => {
-    const editor = window.openPencil?.getStore?.()
+    const editor = window.onnich?.getStore?.()
     if (!editor) throw new Error('Editor unavailable')
     const id = editor.createShape('RECTANGLE', 100, 100, 180, 120)
     editor.updateNode(id, {
@@ -250,7 +242,7 @@ test('a drop shadow shows behind transparent areas until unchecked', async ({ pa
   })
   const showBehind = () =>
     page.evaluate(
-      (id) => window.openPencil?.getStore?.().graph.getNode(id)?.effects[0].showShadowBehindNode,
+      (id) => window.onnich?.getStore?.().graph.getNode(id)?.effects[0].showShadowBehindNode,
       id
     )
   const section = page.getByRole('region', { name: 'Effects', exact: true })
@@ -271,7 +263,7 @@ test('turn a layer blur progressive and drag where it ends', async ({ page }) =>
   const canvas = new CanvasHelper(page)
   await canvas.waitForInit()
   const id = await page.evaluate(() => {
-    const editor = window.openPencil?.getStore?.()
+    const editor = window.onnich?.getStore?.()
     if (!editor) throw new Error('Editor unavailable')
     editor.state.zoom = 1
     editor.state.panX = 0
@@ -293,7 +285,7 @@ test('turn a layer blur progressive and drag where it ends', async ({ page }) =>
     return id
   })
   const blur = () =>
-    page.evaluate((id) => window.openPencil?.getStore?.().graph.getNode(id)?.effects[0], id)
+    page.evaluate((id) => window.onnich?.getStore?.().graph.getNode(id)?.effects[0], id)
   const section = page.getByRole('region', { name: 'Effects', exact: true })
   await section.getByRole('button', { name: 'Expand effect settings' }).click()
   await expect(section.getByText('Blur', { exact: true })).toBeVisible()

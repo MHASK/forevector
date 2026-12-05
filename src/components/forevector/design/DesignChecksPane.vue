@@ -6,7 +6,7 @@
  */
 import { computed } from 'vue'
 
-import { resolveEditorProfile } from '@open-pencil/core'
+import { resolveEditorProfile } from '@onnich/core'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { fvMessages } from '@/app/forevector/messages'
@@ -24,7 +24,7 @@ const lints = computed(() => resolveEditorProfile(store.state).lint)
     class="flex min-h-0 flex-1 flex-col"
     :aria-label="fvMessages.checksView.title"
   >
-    <!-- Forevector: Aura's sidebar header (theme/forevector/left-pane.ts), as Brand heads its view. -->
+    <!-- Aura's sidebar header (theme/forevector/left-pane.ts), as Brand heads its view. -->
     <div :class="sidebar.header">
       <h2 :class="sidebar.paneTitle">{{ fvMessages.checksView.title }}</h2>
     </div>

@@ -12,7 +12,7 @@ export interface StarredPlaces {
 }
 
 /**
- * Forevector: opens a starred file where it lives, as Recents opens it: by path, by handle (asking
+ * Opens a starred file where it lives, as Recents opens it: by path, by handle (asking
  * again for access, so run it from the click), from the bucket, or from the team server: a
  * project on its page on Home, a canvas this app has open as it is, any other at its address.
  */

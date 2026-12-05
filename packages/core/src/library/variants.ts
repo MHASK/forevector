@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { defaultVariant } from '@open-pencil/scene-graph/components'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { defaultVariant } from '@onnich/scene-graph/components'
 
 export interface AssetComponent {
   component: SceneNode

@@ -25,7 +25,7 @@ import { CHAT_COMPOSER_KEYS } from './keys'
 import { composerAppContext, referenceChips } from './references'
 
 /**
- * Forevector: the open `@` or `/` list as Aura's composer draws it (aura-shell
+ * The open `@` or `/` list as Aura's composer draws it (aura-shell
  * `components/ui/composer.tsx`, its suggestions): the rows CodeMirror's completion keeps, the one
  * the keys are on, and what was typed after the sigil, whose letters each row marks.
  */
@@ -84,7 +84,7 @@ interface ChatEditorOptions {
    */
   onTakeBack?: () => string | null
   /**
-   * Forevector: Up with the caret at the very start, or Down at the very end, walks the messages
+   * Up with the caret at the very start, or Down at the very end, walks the messages
    * sent before (Aura's prompt recall); null leaves the key to move the caret.
    */
   onRecall?: (direction: 'up' | 'down', current: string) => RecallStep | null
@@ -93,7 +93,7 @@ interface ChatEditorOptions {
   /** Every change to the message, typed or set. */
   onChange?: (text: string) => void
   /**
-   * Forevector: the ID of the composer's `@` / `/` list, which the field names as the list it
+   * The ID of the composer's `@` / `/` list, which the field names as the list it
    * controls and whose rows' IDs (`<id>-<index>`) it reports as the active one.
    */
   listboxId?: string
@@ -102,7 +102,7 @@ interface ChatEditorOptions {
 /**
  * The chat's message field: CodeMirror owns typing, composition, history, and completions,
  * and references in the text show as chips that edit as one unit. Enter sends unless a
- * completion is open, and Shift+Enter starts a new line. Forevector: the completion list is
+ * completion is open, and Shift+Enter starts a new line. The completion list is
  * drawn by the composer as Aura's (`suggestions`); CodeMirror's own is not shown.
  */
 export function useChatEditor(
@@ -143,7 +143,7 @@ export function useChatEditor(
       }),
       EditorView.lineWrapping,
       EditorView.contentAttributes.of(options.attributes),
-      // Forevector: the list on screen is the composer's, so the field points at it rather than
+      // The list on screen is the composer's, so the field points at it rather than
       // at CodeMirror's own, which is not shown. The first source wins, hence the precedence.
       Prec.highest(
         EditorView.contentAttributes.of((editor) => {

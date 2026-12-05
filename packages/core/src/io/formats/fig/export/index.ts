@@ -5,7 +5,7 @@ import {
   renameFigArchive,
   streamFigArchive,
   type FigUnreadVariable
-} from '@open-pencil/fig'
+} from '@onnich/fig'
 import {
   isUnusedDeletedComponent,
   nameImagesForFigma,
@@ -14,14 +14,15 @@ import {
   type FigNodeChangeExportRuntime,
   sceneNodeToKiwi,
   videoReferenceNames
-} from '@open-pencil/fig/node-change'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { readComments } from '@open-pencil/scene-graph/comments'
-import { fractionalPosition } from '@open-pencil/scene-graph/order-keys'
-import type { GUID } from '@open-pencil/scene-graph/primitives'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@onnich/fig/node-change'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { readComments } from '@onnich/scene-graph/comments'
+import { hashImagesAhead } from '@onnich/scene-graph/images'
+import { fractionalPosition } from '@onnich/scene-graph/order-keys'
+import type { GUID } from '@onnich/scene-graph/primitives'
+import { appendAll } from '@onnich/std/arrays'
 
 import { sharedStyleNodesInOrder } from '#core/editor/styles/order'
 import { figCompressionLevel } from '#core/io/formats/fig/compression'
@@ -31,11 +32,13 @@ import {
   hasPendingReaderPages,
   populateFigInternalPages,
   populateReaderExport,
-  readerCheckpoint
+  readerCheckpoint,
+  readerDroppedRecords
 } from '#core/kiwi/fig/session/document-state'
 import { originalFigArchive } from '#core/kiwi/fig/session/original-archive'
 
 import { compressFigCanvas } from './compress'
+import { type ExportPace, writeInSlices } from './pace'
 import { archiveImagesNamedForFigma, writePatchedFigFile } from './patch'
 import { withFigExportRuntime } from './runtime'
 import { exportSchema } from './schema'
@@ -74,7 +77,7 @@ function appendInternalResources(context: InternalResourceContext): void {
   const { graph, internalCanvasGuid, nodeChanges } = context
   if (!internalCanvasGuid) return
   const written = countCanvasChildren(nodeChanges, internalCanvasGuid)
-  // Forevector: styles go out in the Local styles list's order, their place on the internal page.
+  // Styles go out in the Local styles list's order, their place on the internal page.
   const listed = new Map(sharedStyleNodesInOrder(graph).map((node, index) => [node.id, index]))
   const sharedStyleNodes = [...graph.nodes.values()]
     .filter((node) => node.sharedStyleType !== null)
@@ -136,13 +139,16 @@ export async function exportFigFileStream(
   sourceGraph: SceneGraph,
   options: FigFileExtrasOptions = {}
 ): Promise<ReadableStream<Uint8Array>> {
+  // The images of an archive are hashed off the main thread before they are checked.
+  if (figArchive(sourceGraph)) await hashImagesAhead(sourceGraph.images.values())
   // An archive whose images Figma cannot read is written whole rather than reused.
   const reuseArchive = await archiveImagesNamedForFigma(sourceGraph)
   // The document's comments may be in the opened archive, and this write leaves them out.
   const dropsComments = !!options.withoutComments && readComments(sourceGraph).length > 0
   // A read that left out an instance whose component would contain itself changed the document,
   // and the archive still holds that instance.
-  const repairedLoops = (readerCheckpoint(sourceGraph)?.droppedRecordIds?.length ?? 0) > 0
+  // Asked of the reader directly, without a copy of its checkpoint.
+  const repairedLoops = readerDroppedRecords(sourceGraph).length > 0
   const originalArchive =
     reuseArchive && !dropsComments && !repairedLoops ? await originalFigArchive(sourceGraph) : null
   if (originalArchive) {
@@ -151,12 +157,15 @@ export async function exportFigFileStream(
       : bytesStream(originalArchive)
     if (reused) return reused
   }
-  return withFigExportRuntime(
-    sourceGraph,
-    options.ck,
-    async (runtime) =>
-      (reuseArchive ? await writePatchedFigFile(sourceGraph, runtime, options) : null) ??
-      writeFigFile(sourceGraph, runtime, options)
+  // Over the editor's slices, when it gives them, starting over as the document changes.
+  return withFigExportRuntime(sourceGraph, options.ck, (runtime) =>
+    writeInSlices(
+      sourceGraph,
+      options.slices,
+      async (pace) =>
+        (reuseArchive ? await writePatchedFigFile(sourceGraph, runtime, options, pace) : null) ??
+        writeFigFile(sourceGraph, runtime, options, pace)
+    )
   )
 }
 
@@ -171,7 +180,8 @@ export async function exportFigFile(
 async function writeFigFile(
   sourceGraph: SceneGraph,
   runtime: FigNodeChangeExportRuntime,
-  options: FigFileExtrasOptions
+  options: FigFileExtrasOptions,
+  pace: ExportPace
 ): Promise<ReadableStream<Uint8Array>> {
   await initCodec()
   populateFigInternalPages(sourceGraph)
@@ -184,13 +194,15 @@ async function writeFigFile(
     checkpoint = populateReaderExport(sourceGraph, graph) ?? checkpoint
   }
   const archived = await figArchive(sourceGraph)?.info()
+  await pace.check()
   const setup = await prepareFigExport(graph, runtime, {
     withoutComments: options.withoutComments,
     // Records read from the file keep their GUIDs, slot content among them, and new ones start
     // past every GUID the file holds.
     recordOwners: checkpoint && figCheckpointRecords(checkpoint),
     nextLocalId: archived?.nextLocalId,
-    unreadVariables: archived?.unreadVariables
+    unreadVariables: archived?.unreadVariables,
+    pace
   })
   const { compiled, schemaDeflated } = exportSchema(graph)
   const { canvasEntries, internalCanvasGuid, localIdCounter, blobs } = setup
@@ -209,7 +221,13 @@ async function writeFigFile(
   ]
   const slotContentRecords: KiwiNodeChange[] = []
   const keyframeRecords: KiwiNodeChange[] = []
-  const recordOptions = { ...figExportRecordOptions(setup), slotContentRecords, keyframeRecords }
+  const recordOptions = {
+    ...figExportRecordOptions(setup),
+    slotContentRecords,
+    keyframeRecords,
+    // A room's order keys, where it gives them (`positions`).
+    ...(options.positions && { orderKeys: options.positions })
+  }
   for (const { page, canvasGuid } of orderedCanvasEntries) {
     const children = graph
       .getChildren(page.id)
@@ -221,6 +239,7 @@ async function writeFigFile(
       )
     const base = countCanvasChildren(nodeChanges, canvasGuid)
     for (let i = 0; i < children.length; i++) {
+      await pace.check()
       appendAll(
         nodeChanges,
         sceneNodeToKiwi(
@@ -256,6 +275,8 @@ async function writeFigFile(
     )
     appendAll(nodeChanges, keyframeRecords)
   }
+  // The records hold the document as one state of it; the rest keeps its own pace.
+  pace.seal()
 
   const msg: Record<string, unknown> = {
     type: 'NODE_CHANGES',
@@ -270,7 +291,7 @@ async function writeFigFile(
 
   const imageNames = nameImagesForFigma(nodeChanges, graph.images)
   const kiwiData = compiled.encodeMessage(msg)
-  // Forevector: the clips video paints play go under `videos/`.
+  // The clips video paints play go under `videos/`.
   const extras = await figFileExtras(graph, imageNames, options, videoReferenceNames(nodeChanges))
 
   const canvasFig = await compressFigCanvas({

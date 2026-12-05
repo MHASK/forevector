@@ -81,7 +81,7 @@ export function createDocumentToolService(options: {
       }
       const access = await options.documents.access(actor.userId, documentId)
       if (effect === 'write' && !canEditDocument(access)) throw new DocumentForbiddenError()
-      // Forevector: every kind is read, since design tools never reach a canvas project.
+      // Every kind is read, since design tools never reach a canvas project.
       const { kind } = await options.database
         .selectFrom('document')
         .select('kind')

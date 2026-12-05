@@ -21,7 +21,7 @@ export function createDefaultEditorSharedState(): EditorSharedState {
     codeFocusNodeId: null,
     presentation: null,
     buildPreview: null,
-    // Forevector: Motion mode's playhead.
+    // Motion mode's playhead.
     motionPreview: null,
     rulerTheme: undefined,
     selectionTheme: undefined,

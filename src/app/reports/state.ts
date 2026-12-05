@@ -1,7 +1,7 @@
 import { ref, shallowRef } from 'vue'
 
-import type { ReportErrorSource, ReportException } from '@open-pencil/feedback/contract'
-import { messageStores } from '@open-pencil/vue/i18n'
+import type { ReportErrorSource, ReportException } from '@onnich/feedback/contract'
+import { messageStores } from '@onnich/vue/i18n'
 
 import type { ToastAction } from '@/app/shell/ui'
 import { FEEDBACK_ENABLED } from '@/app/telemetry/config'
@@ -50,7 +50,7 @@ export function reportAction(exceptions: ReportException[]): ToastAction {
 
 /**
  * The Report action for an uncaught error's notice, or none when this build sends nothing or the
- * error came from an extension or a page script rather than OpenPencil. The stack is read now,
+ * error came from an extension or a page script rather than Onnich. The stack is read now,
  * while the code that threw is still the code running.
  */
 export function reportErrorAction(

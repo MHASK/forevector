@@ -2,9 +2,9 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { CommentReviewStatus, CommentThread } from '@open-pencil/scene-graph'
-import { reviewState } from '@open-pencil/scene-graph/comments'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { CommentReviewStatus, CommentThread } from '@onnich/scene-graph'
+import { reviewState } from '@onnich/scene-graph/comments'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { myReviewerIn } from '@/app/forevector/reviews/actions'
@@ -31,7 +31,7 @@ const statusWords = computed<Record<CommentReviewStatus, string>>(() => ({
 
 <template>
   <ul :aria-label="text.reviewers" :class="ui.reviewers()">
-    <!-- Forevector: who reviews, each with where they stand in this round. -->
+    <!-- Who reviews, each with where they stand in this round. -->
     <li
       v-for="reviewer in reviewers"
       :key="reviewer.id"

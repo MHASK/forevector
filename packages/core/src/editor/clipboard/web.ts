@@ -1,5 +1,5 @@
-import type { DesignDocument, DesignViewport } from '@open-pencil/dom-css'
-import type { StyleRun } from '@open-pencil/scene-graph'
+import type { DesignDocument, DesignViewport } from '@onnich/dom-css'
+import type { StyleRun } from '@onnich/scene-graph'
 
 import { parentLocalPoint, resolvePasteTarget } from '#core/editor/clipboard/paste/target'
 import { layerTheme, newLayerDefaults } from '#core/editor/shapes/defaults'
@@ -30,7 +30,7 @@ function linkRuns(links: readonly PastedTextLink[]): StyleRun[] {
   }))
 }
 
-/** Text and web pages pasted from outside OpenPencil, as Figma pastes them, and as layers. */
+/** Text and web pages pasted from outside Onnich, as Figma pastes them, and as layers. */
 export function createClipboardWebActions(ctx: EditorContext, deps: WebPasteDependencies) {
   /**
    * Pastes text as one text layer in the default text style, sized to its content and centred on
@@ -73,7 +73,7 @@ export function createClipboardWebActions(ctx: EditorContext, deps: WebPasteDepe
    * Builds a styled, laid-out document's layers as HTML import builds them, ready to paste as
    * copied layers are; null when it shows nothing. Building first lets a caller keep what it would
    * replace until the layers exist. `matchIcon` names the icons its inline SVG draws, and
-   * `pageFamilies` are the page's own fonts, as `loadPageFontFaces` loaded them. Forevector: a
+   * `pageFamilies` are the page's own fonts, as `loadPageFontFaces` loaded them. A
    * whole web page pasted as its address passes the `pageWindow` it was laid out in, so its
    * layers go in one frame of that window, as opening it does.
    */

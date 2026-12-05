@@ -1,5 +1,5 @@
 /**
- * Forevector: the letters in an avatar with no picture, Aura's one answer app-wide (aura-shared
+ * The letters in an avatar with no picture, Aura's one answer app-wide (aura-shared
  * `monogram.ts`), copied as it is: up to two characters for a person, first and last initial, or
  * the first two letters of a one-word name; split by code point, so a name opening with an emoji
  * never shows half of one; an email or `user@agent` id read by the part before the `@`; `?` for no

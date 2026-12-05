@@ -1,5 +1,5 @@
 //! Agent Skills folders the chat reads from the user's other agents (`~/.agents/skills`,
-//! `~/.claude/skills`; Forevector: also Codex's `~/.codex/skills` and Cursor's `~/.cursor/skills`).
+//! `~/.claude/skills`; Also Codex's `~/.codex/skills` and Cursor's `~/.cursor/skills`).
 //! Skills there are often symlinks into a checkout elsewhere, which the fs plugin's scope judges
 //! by their real path, so reading goes through these commands instead: they read only `skills`
 //! folders inside those agents' folders (`AGENT_FOLDERS`), only the folders in them that hold a
@@ -18,7 +18,7 @@ const MAX_FILE_BYTES: u64 = 1024 * 1024;
 /// Bounds the listing of a skill that is a whole repository checkout.
 const MAX_LISTED_FILES: usize = 200;
 const MAX_DEPTH: usize = 4;
-/// Forevector: the agents' folders whose `skills` folder is read, in the order a repeated name
+/// The agents' folders whose `skills` folder is read, in the order a repeated name
 /// resolves: the shared Agent Skills folder, then Claude Code's, Codex's and Cursor's.
 const AGENT_FOLDERS: [&str; 4] = [".agents", ".claude", ".codex", ".cursor"];
 

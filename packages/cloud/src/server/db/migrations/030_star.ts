@@ -3,7 +3,7 @@ import { sql, type Kysely } from 'kysely'
 import { addIndexes, dropTables, now, required } from './schema'
 
 /**
- * Forevector: what a person starred, a file or a project, for Home's Starred list. Each star is
+ * What a person starred, a file or a project, for Home's Starred list. Each star is
  * one person's alone and names exactly one of the two; deleting the file or project takes its
  * stars with it. Stars are listed per workspace, so each keeps the workspace it was made in.
  */

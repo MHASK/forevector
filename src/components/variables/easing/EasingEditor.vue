@@ -2,8 +2,8 @@
 import { tv } from 'tailwind-variants'
 import { computed, ref, watch } from 'vue'
 
-import type { CubicBezier, Easing, EasingCurve, Spring } from '@open-pencil/scene-graph'
-import { parseCSSEasing } from '@open-pencil/scene-graph/css'
+import type { CubicBezier, Easing, EasingCurve, Spring } from '@onnich/scene-graph'
+import { parseCSSEasing } from '@onnich/scene-graph/css'
 import {
   easingBezier,
   easingForBezier,
@@ -12,8 +12,8 @@ import {
   isSpringCurve,
   springBounce,
   springWithBounce
-} from '@open-pencil/scene-graph/variables'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@onnich/scene-graph/variables'
+import { useMessages } from '@onnich/vue/i18n'
 
 import NumberField from '@/components/inputs/NumberField.vue'
 import IconButton from '@/components/ui/button/IconButton.vue'

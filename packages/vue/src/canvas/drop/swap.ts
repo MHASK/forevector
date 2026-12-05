@@ -1,10 +1,10 @@
 /**
- * Forevector: Figma's ⌥-drag swap. A component dragged from Assets with ⌥ held swaps the instance
+ * Figma's ⌥-drag swap. A component dragged from Assets with ⌥ held swaps the instance
  * it is dropped on instead of placing a new one: the top-level instance under the pointer, or
  * with ⌘ too the innermost, nested one. Overrides on layers whose names match are kept.
  */
-import type { Editor } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { Editor } from '@onnich/core'
+import type { SceneNode } from '@onnich/scene-graph'
 
 /** The instance an ⌥-drop at (`cx`, `cy`) swaps; `nested` (⌘) takes the innermost one. */
 export function swapDropTarget(

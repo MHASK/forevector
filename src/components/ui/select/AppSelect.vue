@@ -10,7 +10,7 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed, inject, ref, useSlots, watch } from 'vue'
 
-import { useRetainedPopup } from '@open-pencil/vue/lifecycle/retention'
+import { useRetainedPopup } from '@onnich/vue/lifecycle/retention'
 
 import AppSelectContent from '@/components/ui/select/AppSelectContent.vue'
 import AppSelectItem from '@/components/ui/select/AppSelectItem.vue'
@@ -49,7 +49,7 @@ defineOptions({ inheritAttrs: false })
 const { options, groups, label, placeholder, displayLabel, placement, size, ui } =
   defineProps<AppSelectProps<T>>()
 const modelValue = defineModel<T>({ required: true })
-/** Forevector: a select that names no size takes its surface's, Aura's 32px in a dialog. */
+/** A select that names no size takes its surface's, Aura's 32px in a dialog. */
 const surfaceSize = inject(appSelectSizeKey, undefined)
 const slots = useSlots()
 const styles = tv(theme)()

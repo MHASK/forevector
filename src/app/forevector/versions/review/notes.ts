@@ -1,5 +1,5 @@
 /**
- * Forevector: the conflicts Note above the Review screen's conversation (plans: `diff.md`,
+ * The conflicts Note above the Review screen's conversation (plans: `diff.md`,
  * Simplified for design): the layers main changed too, each resolved inline as Keep main or Keep
  * this, held on this device until the merge takes them. The ripple and clash Notes are
  * `versions/notes`.

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
 
-import type { DocumentKind } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import type { DocumentKind } from '@onnich/scene-graph'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { openCanvasTab, SHOWS_TABS } from '@/app/forevector/canvas/tabs'
 import { offersKind, OFFERS_CANVAS } from '@/app/forevector/kinds'
@@ -14,7 +14,7 @@ import FileBrowserMore from './FileBrowserMore.vue'
 import { fileBrowser } from './ui'
 
 /**
- * Forevector: the file browser's header, drawn as Aura's 40px page header: the page's name,
+ * The file browser's header, drawn as Aura's 40px page header: the page's name,
  * Import where files land (Drafts, a workspace, a project), then a button for each kind of file
  * Home offers to create (`@/app/forevector/kinds`: Design only, for now), and More, which imports
  * from every page.

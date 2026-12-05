@@ -4,12 +4,12 @@ import { create as createPRNG } from 'lib0/prng'
 import * as Y from 'yjs'
 import { TestConnector, type TestYInstance } from 'yjs/testHelper'
 
-import { decodeNodeFromYjs, syncEncodedNodeToYMap } from '@open-pencil/collab'
-import { computeContentBounds } from '@open-pencil/core/io/formats/raster'
-import type { Fill, GeometryPath, SceneNode, VectorNetwork } from '@open-pencil/scene-graph'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createDefaultSourceMetadata } from '@open-pencil/scene-graph/node-defaults'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { decodeNodeFromYjs, syncEncodedNodeToYMap } from '@onnich/collab'
+import { computeContentBounds } from '@onnich/core/io/formats/raster'
+import type { Fill, GeometryPath, SceneNode, VectorNetwork } from '@onnich/scene-graph'
+import { SceneGraph } from '@onnich/scene-graph'
+import { createDefaultSourceMetadata } from '@onnich/scene-graph/node-defaults'
+import { expectDefined, getNodeOrThrow } from '@onnich/test-support/assert'
 
 import { withSyncedStores } from '#tests/helpers/collab/synced-stores'
 

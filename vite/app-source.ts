@@ -6,10 +6,10 @@ import Icons from 'unplugin-icons/vite'
 import Components from 'unplugin-vue-components/vite'
 import type { Alias, Plugin, PluginOption } from 'vite'
 
-import { openPencil } from '@open-pencil/core/node/vite'
+import { onnich } from '@onnich/core/node/vite'
 
 import rootManifest from '../package.json' with { type: 'json' }
-import { createOpenPencilAliases } from './aliases.ts'
+import { createOnnichAliases } from './aliases.ts'
 import { donationDefine } from './funding.ts'
 import { aiIconCollection, fvIconCollection } from './icons.ts'
 import { inlineScriptPlugin } from './inline-script.ts'
@@ -29,7 +29,7 @@ const RAW_TEXT_EXTENSIONS = ['.md', '.kiwi']
  */
 function appRawText(): Plugin {
   return {
-    name: 'open-pencil-app-raw-text',
+    name: 'onnich-app-raw-text',
     enforce: 'pre',
     async resolveId(source, importer) {
       if (!importer || !RAW_TEXT_EXTENSIONS.some((extension) => source.endsWith(extension))) {
@@ -61,21 +61,21 @@ export interface AppSourceConfig {
  */
 export function appSourceConfig(): AppSourceConfig {
   return {
-    alias: [...createOpenPencilAliases(REPO_ROOT)],
+    alias: [...createOnnichAliases(REPO_ROOT)],
     define: {
-      __OPENPENCIL_APP_VERSION__: JSON.stringify(rootManifest.version),
+      __ONNICH_APP_VERSION__: JSON.stringify(rootManifest.version),
       ...donationDefine(REPO_ROOT),
-      __OPENPENCIL_LOCAL_AUTOMATION_TOKEN__: JSON.stringify(''),
-      __OPENPENCIL_LOCAL_AUTOMATION_URL__: JSON.stringify(''),
-      __OPENPENCIL_LOCAL_AUTOMATION_HTTP_URL__: JSON.stringify('')
+      __ONNICH_LOCAL_AUTOMATION_TOKEN__: JSON.stringify(''),
+      __ONNICH_LOCAL_AUTOMATION_URL__: JSON.stringify(''),
+      __ONNICH_LOCAL_AUTOMATION_HTTP_URL__: JSON.stringify('')
     },
     plugins: [
       appRawText(),
       inlineScriptPlugin(),
       // The app's canvas module imports the module that points Core at the engine's files.
-      openPencil({ inject: false }),
-      // The app's own logos, `~icons/ai/*`, such as Cloud's sign-in providers. Forevector: and
-      // Tomadora's own glyphs, `<icon-fv-*>`, such as the stage marks.
+      onnich({ inject: false }),
+      // The app's own logos, `~icons/ai/*`, such as Cloud's sign-in providers. And
+      // Onnich's own glyphs, `<icon-fv-*>`, such as the stage marks.
       Icons({
         compiler: 'vue3',
         customCollections: { ai: aiIconCollection(), fv: fvIconCollection() }

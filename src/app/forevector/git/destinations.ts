@@ -1,10 +1,10 @@
 /**
- * Forevector: "Git folder…" among Save to's places, on the desktop app. It is never picked on its
+ * "Git folder…" among Save to's places, on the desktop app. It is never picked on its
  * own and never the reason Save to asks: it shows only when the dialog does, beside the Cloud
  * workspaces and the bucket, so Save to works as before for anyone who does not choose it.
  * Choosing it asks for the folder (`open.ts`).
  */
-import { messageStores } from '@open-pencil/vue/i18n'
+import { messageStores } from '@onnich/vue/i18n'
 
 import type { SaveDestination } from '@/app/storage/save-to/model'
 import { IS_TAURI } from '@/constants'

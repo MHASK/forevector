@@ -47,7 +47,7 @@ export function useCommandPalette(options: MaybeRefOrGetter<UseCommandPaletteOpt
   const items = computed(() =>
     currentGroups.value.filter((group) => !group.searched).flatMap((group) => group.items)
   )
-  // Forevector: a searched group's items already match what is typed.
+  // A searched group's items already match what is typed.
   const searchedItems = computed(() =>
     currentGroups.value.filter((group) => group.searched).flatMap((group) => group.items)
   )

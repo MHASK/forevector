@@ -1,5 +1,5 @@
 /**
- * Forevector: Aura's text area (`.ui-input.ui-textarea`): the text field's hairline well, padded
+ * Aura's text area (`.ui-input.ui-textarea`): the text field's hairline well, padded
  * 8 12, at least 80 tall, 14/20 text.
  */
 export default {

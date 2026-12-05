@@ -1,10 +1,10 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import { type SceneNode, type SceneGraph, type Fill } from '@open-pencil/scene-graph'
-import { getNodeLocalMatrix } from '@open-pencil/scene-graph/coordinate'
-import { intersectVisualBounds, type VisualBounds } from '@open-pencil/scene-graph/geometry'
-import { asMaskShape, isVisibleMask } from '@open-pencil/scene-graph/masks'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import { clipsChildren, isLayerContainer } from '@open-pencil/scene-graph/node-defaults'
+import type { Canvas } from '@onnich/canvaskit'
+import { type SceneNode, type SceneGraph, type Fill } from '@onnich/scene-graph'
+import { getNodeLocalMatrix } from '@onnich/scene-graph/coordinate'
+import { intersectVisualBounds, type VisualBounds } from '@onnich/scene-graph/geometry'
+import { asMaskShape, isVisibleMask } from '@onnich/scene-graph/masks'
+import Matrix, { type Mat3 } from '@onnich/scene-graph/matrix'
+import { clipsChildren, isLayerContainer } from '@onnich/scene-graph/node-defaults'
 
 import { nodeOrientationMatrix, projectedNode } from '#core/geometry'
 import { drawnLayerReadReach, mapVisualBounds } from '#core/geometry/render-bounds'
@@ -150,7 +150,7 @@ function isCulled(
           maxX: absX + own.maxX,
           maxY: absY + own.maxY
         }
-  // Forevector: a layer too small to show, every layer inside it with it.
+  // A layer too small to show, every layer inside it with it.
   const smallest = r.minDrawnExtent
   if (smallest > 0 && bounds.maxX - bounds.minX < smallest && bounds.maxY - bounds.minY < smallest)
     return true
@@ -456,7 +456,7 @@ export function renderNode(
           )
         : null
     const drawLayer = () => {
-      // Forevector: CSS-style filters and shader effects run on everything the layer draws.
+      // CSS-style filters and shader effects run on everything the layer draws.
       const layerEffects = beginLayerEffects(r, canvas, node, overlays, layerBounds)
       if (layerBlur) {
         beginLayerBlur(r, canvas, graph, node, overlays, layerBlur, layerBounds)

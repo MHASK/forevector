@@ -1,5 +1,5 @@
 /**
- * A field in a panel. Forevector: the measured elevated control. It has no border: a 6% wash of
+ * A field in a panel. The measured elevated control. It has no border: a 6% wash of
  * white (`bg-control`) at 24px with radius 6, and its edge comes from a four-layer shadow (a top
  * inner highlight, a soft inner rim, a small drop and a dark halo; five in light), so it reads as
  * lifted off the panel. Hovering leaves it as it is; focus is a 2px outline in the focus blue on

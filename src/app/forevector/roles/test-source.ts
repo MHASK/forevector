@@ -1,14 +1,14 @@
 import * as v from 'valibot'
 
-import { roomKeySchema } from '@open-pencil/cloud/contract'
-import type { PeerRole } from '@open-pencil/collab'
+import { roomKeySchema } from '@onnich/cloud/contract'
+import type { PeerRole } from '@onnich/collab'
 
 import { IS_BROWSER } from '@/constants'
 
 import { createRoomAccess, type RoomPassSource, type RoomRoleAccess } from './access'
 
 /*
- * Forevector: room passes from a test server named by the page's `collabPass` parameter, as the
+ * Room passes from a test server named by the page's `collabPass` parameter, as the
  * test relay is by `collabRelay`, over the test relay or a real peer-to-peer transport alike.
  * Only a development build asks; the test server decides the role, as a team server would.
  */
@@ -41,5 +41,10 @@ export function testRoomAccess(roomId: string, limit?: PeerRole): RoomRoleAccess
   if (!import.meta.env.DEV || !IS_BROWSER) return undefined
   const url = new URLSearchParams(window.location.search).get('collabPass')
   if (!url) return undefined
-  return createRoomAccess({ room: roomId, source: testPassSource(url, roomId), limit })
+  return createRoomAccess({
+    room: roomId,
+    source: testPassSource(url, roomId),
+    limit,
+    accounts: true
+  })
 }

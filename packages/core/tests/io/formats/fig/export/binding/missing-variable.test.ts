@@ -2,16 +2,16 @@ import { expect, test } from 'bun:test'
 
 import { encodeArchive, open } from '#core-tests/helpers/fig/archive'
 
-import { createEditor } from '@open-pencil/core'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { exportFigFile, populateFigPage } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { rescaleNodeTree } from '@open-pencil/scene-graph/scaling'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor } from '@onnich/core'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { exportFigFile, populateFigPage } from '@onnich/core/io/formats/fig'
+import { parseFigBuffer } from '@onnich/fig'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { guidToString } from '@onnich/kiwi/fig/guid'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import { rescaleNodeTree } from '@onnich/scene-graph/scaling'
+import { expectDefined } from '@onnich/test-support/assert'
 
 const BLUE = {
   type: 'SOLID' as const,

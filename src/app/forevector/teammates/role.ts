@@ -1,5 +1,5 @@
 /**
- * Forevector: an agent acts with its owner's role. A person who may only view a room's file has
+ * An agent acts with its owner's role. A person who may only view a room's file has
  * an agent that only reads it; one who may comment has an agent that reads and comments; only an
  * editor's agent edits. The role is the one the tab's room pass gives it
  * (`forevector/roles/access.ts`, as the room session binds it in `./room-role.ts`), whichever way the pass came: a team
@@ -7,8 +7,8 @@
  * (`store.state.hostRestrictions`) restricts its agent the same. Commands and tools that only read always run. While it works on a prompt from
  * the room's shared session (`room-agent/`), it also acts within that prompt's author's role.
  */
-import { ALL_TOOLS, isToolExposed } from '@open-pencil/core/tools'
-import { isRecord } from '@open-pencil/std/records'
+import { ALL_TOOLS, isToolExposed, toolChangesDocument } from '@onnich/core/tools'
+import { isRecord } from '@onnich/std/records'
 
 import { agentHandleOf, readAgentSession, withSubagent } from '@/app/automation/agents'
 import type { EditorStore } from '@/app/editor/active-store'
@@ -25,7 +25,7 @@ const COMMENT_TOOLS: ReadonlySet<string> = new Set([
   'add_comment',
   'reply_to_comment',
   'resolve_comment',
-  // Forevector reviews: asking for one and deciding one are comments (`#core/tools/reviews`).
+  // Reviews: asking for one and deciding one are comments (`#core/tools/reviews`).
   'request_review',
   'review'
 ])
@@ -60,7 +60,8 @@ export function commandNeeds(command: string, args: unknown): AgentRole {
   if (typeof name !== 'string') return 'view'
   if (COMMENT_TOOLS.has(name)) return name === 'list_comments' ? 'view' : 'comment'
   const def = ALL_TOOLS.find((tool) => tool.name === name && isToolExposed(tool, 'mcp'))
-  return def?.mutates ? 'edit' : 'view'
+  // Moving the agent's own view, as zoom_to_fit does, changes nothing anyone else sees.
+  return def && toolChangesDocument(def) ? 'edit' : 'view'
 }
 
 const RANK: Record<AgentRole, number> = { view: 0, comment: 1, edit: 2 }

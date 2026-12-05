@@ -1,4 +1,4 @@
-import { executeRPCCommand } from '@open-pencil/core/rpc'
+import { executeRPCCommand } from '@onnich/core/rpc'
 
 import { isAppMode, requireFile, rpc } from '#cli/app/client'
 import { appPageTargetRPCArgs, requestedPage, type PageCLIArgs } from '#cli/app/target'

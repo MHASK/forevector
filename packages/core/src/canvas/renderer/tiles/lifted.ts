@@ -1,7 +1,7 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
+import type { Canvas } from '@onnich/canvaskit'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { getWorldMatrix } from '@onnich/scene-graph/coordinate'
+import type { VisualBounds } from '@onnich/scene-graph/geometry'
 
 import {
   clipToChunkContext,
@@ -18,15 +18,16 @@ import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { contains, expanded, intersection, moved } from './lift-bounds'
 import { coveringChunks } from './lift-cover'
 import { liftRootIds, planLiftedRoot, type LiftedRaster, type LiftedRoot } from './lift-plan'
+import { LiftedSubtrees } from './lift-subtrees'
 import { makeOffscreenSurface } from './surface-pool'
 
 /**
- * Forevector: the layers a drag moves, resizes, or rotates, drawn over the tiles every frame
+ * The layers a drag moves, resizes, or rotates, drawn over the tiles every frame
  * instead of inside them. Kept in the tiles, each frame of the gesture recorded their chunks
  * again, rendered every tile under them again, and walked their chunks for every layer that
  * changed; lifted, the tiles under them render once without them and they draw over the tiles.
- * A layer changing, as under a resize, draws straight from the graph; one that only moves is
- * drawn once to an image, which moves. At the gesture's end they go back into the tiles, and keep
+ * A layer changing, as under a resize, draws straight from the graph, the parts of it left as they
+ * were from pictures (`./lift-subtrees`); one that only moves is drawn once to an image, which moves. At the gesture's end they go back into the tiles, and keep
  * drawing over the tiles not yet rendered with them.
  *
  * A layer is lifted only where drawing it last is drawing it in its place: nothing the page draws
@@ -63,10 +64,21 @@ export interface LiftStats {
   drawnDirect: number
   rasterized: number
   moved: number
+  /** Parts of changing layers drawn from pictures. */
+  pictured: number
 }
 
 export function emptyLiftStats(): LiftStats {
-  return { lifts: 0, refused: 0, refusal: '', lands: 0, drawnDirect: 0, rasterized: 0, moved: 0 }
+  return {
+    lifts: 0,
+    refused: 0,
+    refusal: '',
+    lands: 0,
+    drawnDirect: 0,
+    rasterized: 0,
+    moved: 0,
+    pictured: 0
+  }
 }
 
 type WorldMatrix = ReturnType<typeof getWorldMatrix>
@@ -119,6 +131,8 @@ export class LiftedLayers {
   broken = false
   /** Their images were drawn ahead of the first move. */
   private prepared = false
+  /** Each root's parts left as they were, drawn from pictures while it changes. */
+  private readonly subtrees = new Map<string, LiftedSubtrees>()
 
   private constructor(
     readonly selectionKey: string,
@@ -126,7 +140,10 @@ export class LiftedLayers {
     private readonly pictureCache: RenderChunkPictureCache,
     private readonly stats: LiftStats
   ) {
-    for (const root of roots) for (const chunk of root.chunks) this.chunkIds.add(chunk.id)
+    for (const root of roots) {
+      for (const chunk of root.chunks) this.chunkIds.add(chunk.id)
+      this.subtrees.set(root.nodeId, new LiftedSubtrees(root.nodeId))
+    }
   }
 
   /**
@@ -194,9 +211,10 @@ export class LiftedLayers {
    * Records a change to a lifted layer. A root's place, size, and turn are read as it is drawn;
    * its other fields and its descendants' changes draw it again from the graph.
    */
-  noteChange(nodeId: string, changedKeys?: readonly string[]): void {
+  noteChange(nodeId: string, changedKeys?: readonly string[], graph?: SceneGraph): void {
     const root = this.owners.get(nodeId)
     if (!root) return
+    this.subtrees.get(root.nodeId)?.noteChange(graph, nodeId, changedKeys)
     if (root.nodeId === nodeId && changedKeys?.every((key) => PLACE_KEYS.has(key))) return
     root.dirty = true
   }
@@ -272,7 +290,7 @@ export class LiftedLayers {
       root.dirty = false
       root.pristine = false
       this.dropRaster(root)
-      this.drawDirect(renderer, canvas, graph, root, context, viewport)
+      this.drawDirect(renderer, canvas, graph, root, context, viewport, level)
       return
     }
     let raster = root.raster
@@ -287,7 +305,7 @@ export class LiftedLayers {
     }
     raster ??= this.rasterize(renderer, graph, root, node, world, context, viewport, level)
     if (!raster) {
-      this.drawDirect(renderer, canvas, graph, root, context, viewport)
+      this.drawDirect(renderer, canvas, graph, root, context, viewport, level)
       return
     }
     // Moved by whole device pixels, its texels sit on pixels as an exact tile's do, and copy
@@ -334,13 +352,25 @@ export class LiftedLayers {
     graph: SceneGraph,
     root: LiftedRoot,
     context: RenderChunkContext,
-    viewport: VisualBounds
+    viewport: VisualBounds,
+    level: number
   ): void {
     const bounds = subtreeBounds(graph, root.nodeId)
     if (!bounds) return
     root.bounds = bounds
     const shown = intersection(bounds, viewport)
-    if (shown) drawRenderChunkDirect(renderer, canvas, graph, liftedChunk(root, context, shown))
+    const subtrees = this.subtrees.get(root.nodeId)
+    if (shown && subtrees) {
+      subtrees.begin(renderer, viewport, level)
+      const before = subtrees.drawn
+      renderer.subtreePictures = subtrees
+      try {
+        drawRenderChunkDirect(renderer, canvas, graph, liftedChunk(root, context, shown))
+      } finally {
+        renderer.subtreePictures = null
+      }
+      this.stats.pictured += subtrees.drawn - before
+    }
     this.stats.drawnDirect++
   }
 
@@ -417,5 +447,6 @@ export class LiftedLayers {
 
   dispose(): void {
     for (const root of this.roots) this.dropRaster(root)
+    for (const subtrees of this.subtrees.values()) subtrees.clear()
   }
 }

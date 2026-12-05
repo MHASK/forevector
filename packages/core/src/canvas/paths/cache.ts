@@ -1,6 +1,8 @@
-import type { Path } from '@open-pencil/canvaskit'
+import type { Path } from '@onnich/canvaskit'
 
-import { ResourceCache } from '#core/cache/resource'
+import { ResourceCache, type ResourceCacheOptions } from '#core/cache/resource'
+
+import { NodeKeyedCache } from './node-keyed'
 
 /**
  * Points one node path cache keeps, about 64 MB of CanvasKit heap. A page of 20,000 icons with 100
@@ -30,17 +32,18 @@ function deletePaths(value: CachedPaths): void {
   else for (const path of value) path.delete()
 }
 
-/** Owns cached paths, weighed by point count; evicted, replaced, and deleted entries delete them. */
-export function createPathCache<K = string, V extends CachedPaths = Path[]>({
+function pathCacheOptions<K, V extends CachedPaths>({
   maxPoints = PATH_CACHE_POINTS,
   maxEntries = PATH_CACHE_ENTRIES
-}: PathCacheLimits = {}): ResourceCache<K, V> {
-  return new ResourceCache<K, V>({
-    maxEntries,
-    maxWeight: maxPoints,
-    weight: pathWeight,
-    dispose: deletePaths
-  })
+}: PathCacheLimits): ResourceCacheOptions<K, V> {
+  return { maxEntries, maxWeight: maxPoints, weight: pathWeight, dispose: deletePaths }
+}
+
+/** Owns cached paths, weighed by point count; evicted, replaced, and deleted entries delete them. */
+export function createPathCache<K = string, V extends CachedPaths = Path[]>(
+  limits: PathCacheLimits = {}
+): ResourceCache<K, V> {
+  return new ResourceCache<K, V>(pathCacheOptions(limits))
 }
 
 export type NodePathCache = ResourceCache<string, Path[]>
@@ -53,22 +56,23 @@ export type NodePathCache = ResourceCache<string, Path[]>
 export class NodePathCaches {
   readonly vector: NodePathCache
   readonly vectorStroke: NodePathCache
-  readonly strokeOutline: NodePathCache
+  readonly strokeOutline: NodeKeyedCache<Path[]>
   readonly fillGeometry: NodePathCache
   readonly strokeGeometry: NodePathCache
   readonly shared: NodePathCache
-  readonly sharedKeys: ResourceCache<string, string>
+  readonly sharedKeys: NodeKeyedCache<string>
   private readonly caches: readonly NodePathCache[]
   private uncached: Path[][] = []
 
   constructor(limits: PathCacheLimits = {}) {
     this.vector = createPathCache(limits)
     this.vectorStroke = createPathCache(limits)
-    this.strokeOutline = createPathCache(limits)
+    // Keyed `<nodeId>|…`, indexed by node (`./node-keyed`).
+    this.strokeOutline = new NodeKeyedCache<Path[]>(pathCacheOptions(limits))
     this.fillGeometry = createPathCache(limits)
     this.strokeGeometry = createPathCache(limits)
     this.shared = createPathCache(limits)
-    this.sharedKeys = new ResourceCache<string, string>({
+    this.sharedKeys = new NodeKeyedCache<string>({
       maxEntries: limits.maxEntries ?? PATH_CACHE_ENTRIES
     })
     this.caches = [
@@ -89,9 +93,8 @@ export class NodePathCaches {
   /** Deletes every path built for a node. */
   invalidate(nodeId: string): void {
     for (const cache of this.caches) cache.delete(nodeId)
-    const outlinePrefix = `${nodeId}|`
-    this.strokeOutline.deleteWhere((_, key) => key.startsWith(outlinePrefix))
-    this.sharedKeys.deleteWhere((_, key) => key.startsWith(outlinePrefix))
+    this.strokeOutline.deleteNode(nodeId)
+    this.sharedKeys.deleteNode(nodeId)
   }
 
   /** Deletes the paths `store` could not cache. */

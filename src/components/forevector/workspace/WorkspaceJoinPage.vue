@@ -1,13 +1,13 @@
 <!--
-  Forevector: joining a workspace from an invitation waiting for the account, as the workspace
+  Joining a workspace from an invitation waiting for the account, as the workspace
   menu lists them: which workspace, who invited, and the role it gives; Join opens it on Home.
 -->
 <script setup lang="ts">
 import { computed, shallowRef } from 'vue'
 import { useRouter } from 'vue-router'
 
-import type { PendingWorkspaceInvitation, WorkspaceRole } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { PendingWorkspaceInvitation, WorkspaceRole } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useInvitationTimeLeft } from '@/app/forevector/workspace-setup/expires'
 import {

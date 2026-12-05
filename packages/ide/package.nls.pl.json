@@ -1,7 +1,7 @@
 {
-  "displayName": "Tomadora",
-  "description": "Otwieraj i edytuj pliki projektów Tomadora (.fig, .jam, .deck) w swoim edytorze, za pomocą uruchomionej przez siebie aplikacji Tomadora.",
-  "customEditor.displayName": "Tomadora",
-  "configuration.title": "Tomadora",
-  "configuration.appUrl": "Adres aplikacji internetowej Tomadora, która otwiera Twoje pliki projektów, na przykład `http://localhost:1440` dla aplikacji działającej na tym komputerze. Dla aplikacji na innym komputerze użyj https. Pliki otworzą się dopiero po ustawieniu tego adresu."
+  "displayName": "Onnich",
+  "description": "Otwieraj i edytuj pliki projektów Onnich (.fig, .jam, .deck) w swoim edytorze, za pomocą uruchomionej przez siebie aplikacji Onnich.",
+  "customEditor.displayName": "Onnich",
+  "configuration.title": "Onnich",
+  "configuration.appUrl": "Adres aplikacji internetowej Onnich, która otwiera Twoje pliki projektów, na przykład `http://localhost:1440` dla aplikacji działającej na tym komputerze. Dla aplikacji na innym komputerze użyj https. Pliki otworzą się dopiero po ustawieniu tego adresu."
 }

@@ -1,5 +1,5 @@
-import type { CloudComment, CloudCommentThread } from '@open-pencil/cloud/contract'
-import { messageStores } from '@open-pencil/vue/i18n'
+import type { CloudComment, CloudCommentThread } from '@onnich/cloud/contract'
+import { messageStores } from '@onnich/vue/i18n'
 
 import { commentPreview } from '@/app/comments/format'
 import { useComments } from '@/app/comments/use'

@@ -1,5 +1,5 @@
 /**
- * Forevector: what Aura's task menus add to the shared menu row (`src/components/ui/menu/menu.ts`):
+ * What Aura's task menus add to the shared menu row (`src/components/ui/menu/menu.ts`):
  * - `indicated`, `indicator`, `check`, `dot`: a checkbox or radio row, its mark in a 16px box 8 in
  *   from the start and the label 30 in (`.ui-menu-indicated`, `.ui-menu-indicator`,
  *   interface.css:489-499); the check 16px at stroke 2.5 and the radio dot 8px, both in the text

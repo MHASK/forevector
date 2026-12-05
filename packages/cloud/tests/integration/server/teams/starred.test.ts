@@ -1,4 +1,4 @@
-/** Forevector: the files and projects a person stars, which Home's Starred list shows. */
+/** The files and projects a person stars, which Home's Starred list shows. */
 import { describe, expect, test } from 'bun:test'
 
 import { outcome } from '#cloud-tests/helpers/contract'

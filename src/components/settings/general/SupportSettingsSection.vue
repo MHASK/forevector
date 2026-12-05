@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { donate, DONATION_URL } from '@/app/donation'
 import SettingsSection from '@/components/settings/layout/SettingsSection.vue'

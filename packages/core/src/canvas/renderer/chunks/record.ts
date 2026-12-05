@@ -1,7 +1,7 @@
-import type { Canvas, SkPicture } from '@open-pencil/canvaskit'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import Matrix from '@open-pencil/scene-graph/matrix'
+import type { Canvas, SkPicture } from '@onnich/canvaskit'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { getWorldMatrix } from '@onnich/scene-graph/coordinate'
+import Matrix from '@onnich/scene-graph/matrix'
 
 import { recordWorldPicture, withWorldViewport } from '#core/canvas/renderer/picture'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
@@ -53,7 +53,7 @@ function clipAncestor(r: SkiaRenderer, canvas: Canvas, graph: SceneGraph, node: 
   if (inverse) canvas.concat(inverse)
 }
 
-/** Forevector: clips a world-space canvas as the layers around a chunk of `context` clip it. */
+/** Clips a world-space canvas as the layers around a chunk of `context` clip it. */
 export function clipToChunkContext(
   r: SkiaRenderer,
   canvas: Canvas,

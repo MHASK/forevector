@@ -1,5 +1,5 @@
 /**
- * Forevector: an MCP client transport over a stdio server the desktop app runs for the editor
+ * An MCP client transport over a stdio server the desktop app runs for the editor
  * (`startHostProgram({ kind: 'mcpStdio' })`): JSON-RPC messages one per line each way, as the MCP
  * stdio transport has them. The app passes the server's output on as it came, so lines are put
  * back together here.
@@ -12,7 +12,7 @@ import {
   type Transport
 } from '@modelcontextprotocol/client'
 
-import { toError } from '@open-pencil/std/errors'
+import { toError } from '@onnich/std/errors'
 
 import type { HostChild, HostHandlers, HostProgram } from '@/app/tauri/host'
 

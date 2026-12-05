@@ -1,16 +1,16 @@
 import type { PrimitiveProps } from 'reka-ui'
 
-import type { Fill } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Fill } from '@onnich/scene-graph'
+import type { Color } from '@onnich/scene-graph/primitives'
 
-/** Forevector: VIDEO is a category of its own, as the fill picker's Video tab is in Figma. */
+/** VIDEO is a category of its own, as the fill picker's Video tab is in Figma. */
 export type FillCategory = 'SOLID' | 'GRADIENT' | 'IMAGE' | 'VIDEO'
 
 export interface FillActions {
   toSolid: () => void
   toGradient: () => void
   toImage: () => void
-  /** Forevector: a video paint with no clip yet, which shows the empty pattern until one is chosen. */
+  /** A video paint with no clip yet, which shows the empty pattern until one is chosen. */
   toVideo: () => void
 }
 

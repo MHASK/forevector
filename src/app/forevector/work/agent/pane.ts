@@ -1,5 +1,5 @@
 /**
- * Forevector: the agent pane beside Home's list, copied from Aura's panel on Home
+ * The agent pane beside Home's list, copied from Aura's panel on Home
  * (`lib/homeAuraPanel.ts`, `components/ui/resizable.tsx`): whether it is open and how wide,
  * remembered on this device, and the rules for where its toggle and shortcut take you.
  *
@@ -10,7 +10,7 @@ import { matchesKeyboardEvent, type HotkeyChord } from '@tanstack/hotkeys'
 import { useEventListener, useLocalStorage } from '@vueuse/core'
 import { computed, ref, shallowRef } from 'vue'
 
-import { IS_BROWSER } from '@open-pencil/core/constants'
+import { IS_BROWSER } from '@onnich/core/constants'
 
 import { homeLocation } from '@/app/home/location'
 import { activeTab, createHomeTab } from '@/app/tabs'

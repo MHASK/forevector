@@ -30,7 +30,7 @@ type GroupRecord = {
 }
 
 /**
- * Forevector: a workspace's user groups, which teams, projects, and files grant roles to as they do
+ * A workspace's user groups, which teams, projects, and files grant roles to as they do
  * to people. Every member sees them, to pick one when sharing; its administrators change them.
  */
 export function createGroupsService(database: Kysely<CloudDatabase>) {

@@ -2,8 +2,8 @@
 import { tv } from 'tailwind-variants'
 import { useTemplateRef } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import type { TaskFilters } from '@/app/forevector/work/tasks/view/filter'
 import type { TaskOrderBy, TaskOrderDir } from '@/app/forevector/work/tasks/view/order'
@@ -18,7 +18,7 @@ import TasksSortMenu from './TasksSortMenu.vue'
 export type TasksLens = 'list' | 'board'
 
 /**
- * Forevector: the two bars over the Tasks tab, Aura's (aura-shell `components/ui/tasks-toolbar.tsx`,
+ * The two bars over the Tasks tab, Aura's (aura-shell `components/ui/tasks-toolbar.tsx`,
  * `components/TasksBoard.tsx:949-999`): the view strip, `TaskViewStrip` with `WorkLensTabs` List and
  * Board, ending with how much of the work shows; then `TaskToolbar`, the search and the Filter and
  * Sort menus and New task. Arrow keys walk the view tabs; Escape empties the search.

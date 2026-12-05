@@ -37,7 +37,7 @@ export const resolveDocumentShareSchema = v.object({
   secret: v.pipe(v.string(), v.minLength(32), v.maxLength(128)),
   guestName: v.optional(v.pipe(v.string(), v.trim(), v.minLength(1), v.maxLength(80))),
   guestId: v.optional(v.pipe(v.string(), v.minLength(16), v.maxLength(128))),
-  /** Forevector: for a live room's ticket, the key the follower proves its room pass with. */
+  /** For a live room's ticket, the key the follower proves its room pass with. */
   peerKey: v.optional(roomKeySchema)
 })
 export type ResolveDocumentShareInput = v.InferOutput<typeof resolveDocumentShareSchema>

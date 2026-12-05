@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { personAuthor } from '@/app/forevector/memory/author'
@@ -37,7 +37,7 @@ async function keep() {
 </script>
 
 <template>
-  <!-- Forevector: makes the Design JSX a script layer (`src/app/forevector/script/run.ts`). -->
+  <!-- Makes the Design JSX a script layer (`src/app/forevector/script/run.ts`). -->
   <IconButton
     :label="code.keepAsScript"
     size="xs"

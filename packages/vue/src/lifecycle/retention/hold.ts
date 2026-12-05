@@ -29,7 +29,7 @@ export interface HeldDrawing {
 type RenderFunction = (this: unknown, ...args: unknown[]) => unknown
 
 /**
- * Forevector: while a retained panel is being put away, its components keep what they last drew.
+ * While a retained panel is being put away, its components keep what they last drew.
  * The change that puts it away, such as a selection emptied, reaches its sections in the same
  * flush, and drawing them for it took their fields and menus down only to build them again for the
  * next selection. Once the panel's deactivation hooks have run, drawing resumes, so popups close.

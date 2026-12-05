@@ -9,7 +9,7 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   TASK_ORDER_BY,
@@ -24,7 +24,7 @@ import menuTheme from '@/theme/forevector/work/tasks/menu'
 import toolbarTheme from '@/theme/forevector/work/tasks/toolbar'
 
 /**
- * Forevector: the toolbar's Sort menu, Aura's (aura-shell `components/tasks/TasksFilterBar.tsx:222-245`):
+ * The toolbar's Sort menu, Aura's (aura-shell `components/tasks/TasksFilterBar.tsx:222-245`):
  * a quiet button naming the order, opening the orders and then the two directions, each picked one
  * ticked. Aura's due date and estimate orders have no counterpart.
  */

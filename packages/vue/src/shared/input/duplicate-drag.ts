@@ -1,4 +1,4 @@
-import type { Editor, MovePlace } from '@open-pencil/core'
+import type { Editor, MovePlace } from '@onnich/core'
 
 import type { DragMove } from '#vue/shared/input/types'
 

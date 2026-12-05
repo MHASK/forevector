@@ -1,5 +1,5 @@
 /**
- * Forevector: a file edited alone changes main only by merge; a shared file, one in a room, is
+ * A file edited alone changes main only by merge; a shared file, one in a room, is
  * edited on main live (`auto.ts`). What keeps an edit to a lone main off main:
  * - merges write into main's tab as main's own (`withMainWrites`); every other local edit to a
  *   main edited alone branches (`auto.ts`);
@@ -9,7 +9,7 @@
  *   changes anything, so they keep main as it was. A room the tab opens later has a gate of its
  *   own and hears it as usual.
  */
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import type { EditorStore } from '@/app/editor/session'
 

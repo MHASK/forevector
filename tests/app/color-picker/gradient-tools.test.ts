@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { DEFAULT_GRADIENT_TRANSFORM } from '@open-pencil/scene-graph/gradient'
+import { DEFAULT_GRADIENT_TRANSFORM } from '@onnich/scene-graph/gradient'
 
 import { parseValueText } from '@/components/color-picker-panel/model-rows'
 import {

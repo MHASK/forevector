@@ -3,23 +3,23 @@ import { useElementSize } from '@vueuse/core'
 import { tv } from 'tailwind-variants'
 import { computed, ref, useTemplateRef, watch } from 'vue'
 
-import type { VariableTokenFields } from '@open-pencil/core'
-import type { TokenStylesheetFormat } from '@open-pencil/dom-css/export'
+import type { VariableTokenFields } from '@onnich/core'
+import type { TokenStylesheetFormat } from '@onnich/dom-css/export'
 import {
   isLibraryCollection,
   type VariableCollection,
   type VariableType,
   type VariableValue
-} from '@open-pencil/scene-graph'
+} from '@onnich/scene-graph'
 import {
   formatVariableFormula,
   parseVariableFormula,
   variableFormulaReference
-} from '@open-pencil/scene-graph/variables'
-import { collectionLabels } from '@open-pencil/vue/controls/variable-modes'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
-import { useVariables } from '@open-pencil/vue/variables'
+} from '@onnich/scene-graph/variables'
+import { collectionLabels } from '@onnich/vue/controls/variable-modes'
+import { useMessages } from '@onnich/vue/i18n'
+import { useSceneComputed } from '@onnich/vue/internal/scene-computed'
+import { useVariables } from '@onnich/vue/variables'
 
 import {
   aliasCandidates,
@@ -577,7 +577,7 @@ const groupOptions = computed(() => groupEntries.value.map((entry) => entry.path
           :total="collectionVariables.length"
           @add-collection="ctx.addCollection"
         />
-        <!-- Forevector: Move up, down, first and last from the row menu and its keys (onMove). -->
+        <!-- Move up, down, first and last from the row menu and its keys (onMove). -->
         <TokenTable
           ref="table"
           v-model:selected-ids="selectedIds"

@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { resolvedEffectBindings } from '@open-pencil/scene-graph/variables'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { resolvedEffectBindings } from '@onnich/scene-graph/variables'
 
 /**
  * Resolve bound effect values once hierarchy and modes exist: a file saves the default mode's

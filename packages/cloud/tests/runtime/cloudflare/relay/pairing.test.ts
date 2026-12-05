@@ -10,8 +10,8 @@ import {
 import { createPairingSockets } from '#cloud/runtime/cloudflare/relay/pairing'
 import { createAgentPairingHub, type PairedTabState } from '#cloud/server'
 
-import { COLLAB_ACTIONS, RELAY_SERVER_PEER } from '@open-pencil/collab'
-import { decodeAutomationMessage, encodeAutomationMessage } from '@open-pencil/collab/automation'
+import { COLLAB_ACTIONS, RELAY_SERVER_PEER } from '@onnich/collab'
+import { decodeAutomationMessage, encodeAutomationMessage } from '@onnich/collab/automation'
 
 const token = `opg_${'9f'.repeat(32)}`
 const call = { name: 'get_page_tree', args: {}, agent: { session: 'pairing:test' } }

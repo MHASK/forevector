@@ -1,4 +1,4 @@
-// Forevector: Trash as Aura's Home rows (`.ui-home-row`, aura-shell workflow-patterns.css:453-494):
+// Trash as Aura's Home rows (`.ui-home-row`, aura-shell workflow-patterns.css:453-494):
 // 44 tall, padded 16, 12 between the kind's 16px mark, the name and its other columns, a hairline
 // under each, 14px in the muted text with the columns at 12px, the 5% lift under the pointer. Rows
 // with a name over a detail line grow to fit them. Loading rows are Aura's skeleton
@@ -21,7 +21,7 @@ export default {
       design: {},
       board: { icon: 'text-board' },
       slides: { icon: 'text-slides' },
-      // Forevector: canvas projects.
+      // Canvas projects.
       canvas: {}
     }
   }

@@ -72,10 +72,14 @@ export async function createTestService() {
         )
     }),
     POSTHOG_HOST: 'https://eu.i.posthog.com',
+    // wrangler.jsonc leaves the zone and the PostHog project empty, and names one host.
+    SITE_ZONE_ID: 'test-zone',
+    SITE_HOSTS: 'onnich.com,app.example.com,cloud.example.com',
+    POSTHOG_PROJECT_ID: '1234',
     POSTHOG_KEY: 'phc_test',
     GITHUB_TOKEN: 'github-token',
     CLOUDFLARE_ANALYTICS_TOKEN: 'cloudflare-token',
-    ACCESS_TEAM_DOMAIN: 'https://openpencil.cloudflareaccess.com',
+    ACCESS_TEAM_DOMAIN: 'https://example.cloudflareaccess.com',
     ACCESS_AUD: 'admin-audience',
     POSTHOG_PERSONAL_KEY: 'phx_test',
     CLOUD_SERVICE_TOKEN: 'cloud-service-token',
@@ -133,7 +137,7 @@ export async function createTestService() {
     const headers = new Headers(init?.headers)
     if (typeof init?.body === 'string')
       headers.set('Content-Length', String(new TextEncoder().encode(init.body).length))
-    const sent = new Request(`https://feedback.openpencil.dev${path}`, { ...init, headers })
+    const sent = new Request(`https://feedback.onnich.com${path}`, { ...init, headers })
     if (cf) Object.defineProperty(sent, 'cf', { value: cf })
     return app.request(sent, undefined, env)
   }

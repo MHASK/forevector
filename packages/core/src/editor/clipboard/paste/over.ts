@@ -1,13 +1,13 @@
 import { isNotNil } from 'es-toolkit/predicate'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { getAxisAlignedBoundsInParent } from '@open-pencil/scene-graph/coordinate'
+import type { SceneNode } from '@onnich/scene-graph'
+import { getAxisAlignedBoundsInParent } from '@onnich/scene-graph/coordinate'
 
 import { translateOnCanvas } from '#core/editor/clipboard/placement'
 import type { EditorContext } from '#core/editor/types'
 
 /**
- * Forevector: Paste over selection (⌘⇧V), as in Figma: the copied layers go on top of the
+ * Paste over selection (⌘⇧V), as in Figma: the copied layers go on top of the
  * selection, beside it rather than inside a selected frame, at the selection's x and y.
  */
 

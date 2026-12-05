@@ -1,4 +1,4 @@
-import { isRecord } from '@open-pencil/std/records'
+import { isRecord } from '@onnich/std/records'
 
 import { agentHandleOf, moveAgentTo, readAgentSession, withSubagent } from '@/app/automation/agents'
 import type { AutomationTarget } from '@/app/automation/bridge/target'
@@ -10,7 +10,7 @@ import { readAutomationSettings, updateAutomationSettings } from '@/app/settings
 import { activeTab, switchTab, type TabOpenOptions } from '@/app/tabs'
 
 /**
- * Forevector: where an agent's new or opened document takes its tab. Behind the document the
+ * Where an agent's new or opened document takes its tab. Behind the document the
  * person is working in, which stays in front; with none in front, as on Home or a New file tab,
  * it comes forward, so the person sees what they asked for. A call with no agent behind it, the
  * person's own from the CLI, brings it forward.
@@ -24,7 +24,7 @@ export async function handleActivateDocument(
   target: AutomationTarget,
   args: unknown
 ): Promise<unknown> {
-  // Forevector: an agent's call never moves the person's tab or page. Its session works on the
+  // An agent's call never moves the person's tab or page. Its session works on the
   // document from now on (`rememberSessionDocument`), and on the page when it names one, where
   // it shows; the person follows it there if they choose. Only a call with no agent behind it,
   // the person's own from the CLI, brings the tab to the front.
@@ -64,7 +64,7 @@ function stepHistory(target: AutomationTarget, direction: HistoryDirection, args
       `The ${change}${label ? ` ("${label}")` : ''} was made in the editor, not through automation; ${direction} it there`
     )
   }
-  // Forevector: an agent steps back only through its own steps, never another agent's.
+  // An agent steps back only through its own steps, never another agent's.
   const session = isRecord(args) ? readAgentSession(args.agent) : null
   // One that has not worked here since it came back goes by its program's name.
   const own = session

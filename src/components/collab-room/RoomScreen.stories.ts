@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { expect, fn, userEvent, within } from 'storybook/test'
 
-import type { PendingRoomStatus } from '@open-pencil/collab'
+import type { PendingRoomStatus } from '@onnich/collab'
 
 import RoomScreen from './RoomScreen.vue'
 
@@ -26,7 +26,7 @@ const meta = {
     sender: null,
     othersWaiting: [],
     name: 'Teal Fox',
-    link: 'https://tomadora.com/rooms/abcdefghijklmnopqrstuvwxyz012345',
+    link: 'https://onnich.com/rooms/abcdefghijklmnopqrstuvwxyz012345',
     desktopLink: null,
     downloadURL: null,
     onLeave: fn(),

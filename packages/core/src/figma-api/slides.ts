@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import type { EasingCurve, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { EasingCurve, SceneGraph, SceneNode } from '@onnich/scene-graph'
 import {
   createSlide,
   createSlideGrid,
@@ -12,8 +12,8 @@ import {
   slideSettings,
   type SlideTransition,
   type SlideTransitionStyle
-} from '@open-pencil/scene-graph/slides'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/slides'
+import { easingPreset } from '@onnich/scene-graph/variables'
 
 import {
   raw,

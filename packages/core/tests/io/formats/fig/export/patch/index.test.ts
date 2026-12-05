@@ -12,18 +12,15 @@ import {
 } from '#core-tests/helpers/fig/patch'
 import { isEqual } from 'es-toolkit/predicate'
 
-import {
-  exportFigFile,
-  populateAllFigPages,
-  populateFigPage
-} from '@open-pencil/core/io/formats/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { cloneNodeProps } from '@open-pencil/scene-graph/copy'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { exportFigFile, populateAllFigPages, populateFigPage } from '@onnich/core/io/formats/fig'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { cloneNodeProps } from '@onnich/scene-graph/copy'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import {
   hasPendingReaderPages,
+  isReaderPagePending,
   populateFigInternalPages
 } from '#core/kiwi/fig/session/document-state'
 
@@ -206,6 +203,28 @@ describe('writing an edited document into its archive', () => {
     expect([...after.keys()].toSorted()).toEqual([...before.keys()].toSorted())
     for (const [guid, record] of before)
       expect(after.get(guid)?.parentIndex).toEqual(record.parentIndex)
+  })
+
+  // An instance takes its component's content, not where the component sits or its
+  // name, so the pages holding instances stay unloaded (loading them cost seconds on a large file).
+  test('moving or renaming a main component rewrites its record alone, leaving the pages of its instances unloaded', async () => {
+    const bytes = await fixtureBytes()
+    const graph = await open(bytes)
+    populateFigPage(graph, pageNamed(graph, 'Library').id)
+    const card = layerNamed(graph, 'Card')
+    expect(card.type).toBe('COMPONENT')
+    const pending = () => graph.getPages().filter((page) => isReaderPagePending(graph, page.id))
+    const unloaded = pending().map((page) => page.id)
+    expect(unloaded.length).toBeGreaterThan(0)
+
+    graph.updateNode(card.id, { x: card.x + 40, y: card.y + 10, name: 'Card moved' })
+    const patched = await exportFigFile(graph)
+
+    expect(pending().map((page) => page.id)).toEqual(unloaded)
+    const before = recordsOf(bytes)
+    const after = recordsOf(patched)
+    const changed = [...after].filter(([guid, record]) => !isEqual(before.get(guid), record))
+    expect(changed.map(([, record]) => record.name)).toEqual(['Card moved'])
   })
 
   test('rewrites instances on unopened pages when their component loses a layer', async () => {

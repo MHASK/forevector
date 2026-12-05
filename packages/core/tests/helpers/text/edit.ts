@@ -1,11 +1,11 @@
 import { noop } from 'es-toolkit'
 
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import { createTextActions, type EditorContext } from '@open-pencil/core'
-import { iconify } from '@open-pencil/core/icons'
-import { TextEditor } from '@open-pencil/core/text'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { UndoManager } from '@open-pencil/scene-graph/undo'
+import type { CanvasKit } from '@onnich/canvaskit'
+import { createTextActions, type EditorContext } from '@onnich/core'
+import { iconify } from '@onnich/core/icons'
+import { TextEditor } from '@onnich/core/text'
+import { SceneGraph } from '@onnich/scene-graph'
+import { UndoManager } from '@onnich/scene-graph/undo'
 
 import { createDefaultEditorState } from '#core/editor'
 

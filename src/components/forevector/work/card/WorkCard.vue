@@ -7,7 +7,7 @@ import WorkStageIcon from '@/components/forevector/work/WorkStageIcon.vue'
 import cardTheme from '@/theme/forevector/work/card'
 
 /**
- * Forevector: a card of work, Aura's `WorkspacePreviewCard` (aura-shell
+ * A card of work, Aura's `WorkspacePreviewCard` (aura-shell
  * `components/ui/workspace-preview-card.tsx:90-131`): what it belongs to, its change counts and
  * its stage's glyph; its title; one line of summary; and a footer with its actions, the link to
  * what it opened and the time. Every part but the title and time is optional, so a card shows

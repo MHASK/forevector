@@ -5,7 +5,7 @@ import IconLucideLink from '~icons/lucide/link'
 import IconLucideLock from '~icons/lucide/lock'
 import IconLucidePencilLine from '~icons/lucide/pencil-line'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { DocumentAccess } from '../console/content'
 

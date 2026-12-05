@@ -9,7 +9,7 @@ import {
 } from 'reka-ui'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import AccountAvatar from '@/components/presence/AccountAvatar.vue'
 import IconButton from '@/components/ui/button/IconButton.vue'
@@ -148,7 +148,7 @@ const workspaceLocations = computed(() =>
       </div>
       <div :class="ui.items()">
         <template v-if="account">
-          <!-- Forevector: the open workspace's teams and projects follow it, from the slot. -->
+          <!-- The open workspace's teams and projects follow it, from the slot. -->
           <template v-for="workspace in workspaceLocations" :key="workspace.id">
             <button
               type="button"

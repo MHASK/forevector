@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { PluginDataEntry } from '@open-pencil/scene-graph'
+import type { PluginDataEntry } from '@onnich/scene-graph'
 
 import {
   MEMORY_LIMITS,

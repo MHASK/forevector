@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { NO_FILTERS, toggleFilter, type TaskFilters } from '@/app/forevector/work/tasks/view/filter'
 import type { TaskAgentOption, TaskPerson } from '@/app/forevector/work/tasks/view/people'
@@ -13,7 +13,7 @@ import toolbarTheme from '@/theme/forevector/work/tasks/toolbar'
 import { useTaskNames } from './names'
 
 /**
- * Forevector: the row saying why not every task shows, Aura's `TasksAppliedFilters` (aura-shell
+ * The row saying why not every task shows, Aura's `TasksAppliedFilters` (aura-shell
  * `components/tasks/TasksFilterBar.tsx:294-359`): a chip per filter in force, the search included,
  * each with its X, then Clear all. Nothing when nothing is filtered.
  */

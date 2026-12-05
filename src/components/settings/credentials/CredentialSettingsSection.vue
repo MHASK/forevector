@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { IS_TAURI } from '@open-pencil/core/constants'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { IS_TAURI } from '@onnich/core/constants'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useCredentialSettings } from '@/app/settings/credentials/preferences/use'
 import SettingsGroup from '@/components/settings/layout/SettingsGroup.vue'

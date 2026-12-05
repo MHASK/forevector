@@ -2,11 +2,11 @@ import { describe, expect, mock, test } from 'bun:test'
 
 import { asCanvas, asDouble } from '#core-tests/canvas/helpers'
 
-import type { ImageFilter } from '@open-pencil/canvaskit'
-import { type Effect, SceneGraph } from '@open-pencil/scene-graph'
-import { blurReach } from '@open-pencil/scene-graph/geometry'
-import { createDefaultSourceMetadata } from '@open-pencil/scene-graph/node-defaults'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { ImageFilter } from '@onnich/canvaskit'
+import { type Effect, SceneGraph } from '@onnich/scene-graph'
+import { blurReach } from '@onnich/scene-graph/geometry'
+import { createDefaultSourceMetadata } from '@onnich/scene-graph/node-defaults'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { applyClippedBlur } from '#core/canvas/effects'
 import { renderNode } from '#core/canvas/scene'

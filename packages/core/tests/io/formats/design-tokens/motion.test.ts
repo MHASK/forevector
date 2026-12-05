@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
+import { SceneGraph } from '@onnich/scene-graph'
+import { easingPreset } from '@onnich/scene-graph/variables'
 
 import {
   defaultTokenImportOptions,

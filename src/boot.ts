@@ -1,21 +1,21 @@
 import { createHead } from '@unhead/vue/client'
 import { createApp, nextTick } from 'vue'
 
-import { RefusedEditError } from '@open-pencil/core'
-import { messageStores } from '@open-pencil/vue/i18n'
-import { createOpenOverlaysPlugin } from '@open-pencil/vue/lifecycle/overlays'
+import { RefusedEditError } from '@onnich/core'
+import { messageStores } from '@onnich/vue/i18n'
+import { createOpenOverlaysPlugin } from '@onnich/vue/lifecycle/overlays'
 
 import './app.css'
-import { createRetainedScopePlugin } from '@open-pencil/vue/lifecycle/retention'
+import { createRetainedScopePlugin } from '@onnich/vue/lifecycle/retention'
 
 import { recordRuntimeError } from '@/app/diagnostics'
 import { installNativeFigArchives } from '@/app/document/io/native-fig'
 import { preloadCanvasKit } from '@/app/editor/canvas/canvaskit'
 import { preloadFonts } from '@/app/editor/fonts'
 import { registerInterfaceFont } from '@/app/editor/fonts/interface'
-// Forevector: agents' `generate_image` (forevector/images/generate).
+// Agents' `generate_image` (forevector/images/generate).
 import { installImageGeneration } from '@/app/forevector/images/generate/install'
-// Forevector: the desktop window's interface scale (forevector/interface-scale).
+// The desktop window's interface scale (forevector/interface-scale).
 import { startInterfaceScale } from '@/app/forevector/interface-scale/state'
 import { reportErrorAction } from '@/app/reports/state'
 import { announceViteReloads } from '@/app/shell/reload/vite'
@@ -36,7 +36,7 @@ export async function boot(): Promise<void> {
   registerInterfaceFont()
   if (IS_TAURI) {
     installNativeFigArchives()
-    // Forevector: before the app mounts, so its first frame is drawn at the scale.
+    // Before the app mounts, so its first frame is drawn at the scale.
     startInterfaceScale()
   }
   announceViteReloads()

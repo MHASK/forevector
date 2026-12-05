@@ -1,7 +1,7 @@
-import type { Canvas, CanvasKit, Path, PathBuilder } from '@open-pencil/canvaskit'
-import type { SceneNode, Stroke } from '@open-pencil/scene-graph'
-import { nodeHasSmoothCorners } from '@open-pencil/scene-graph/corners'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Canvas, CanvasKit, Path, PathBuilder } from '@onnich/canvaskit'
+import type { SceneNode, Stroke } from '@onnich/scene-graph'
+import { nodeHasSmoothCorners } from '@onnich/scene-graph/corners'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import { appendVerb, forEachVerb } from '#core/canvas/paths/verbs'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

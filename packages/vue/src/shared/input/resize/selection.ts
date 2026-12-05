@@ -1,17 +1,13 @@
 import { compact } from 'es-toolkit'
 import { toRaw } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
-import {
-  createSceneGeometry,
-  transformZoneAt,
-  type HandlePosition
-} from '@open-pencil/core/geometry'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { placeInResizedBounds, selectionPlacement } from '@open-pencil/scene-graph/coordinate'
-import { layerResizes } from '@open-pencil/scene-graph/generated'
-import { computeBounds } from '@open-pencil/scene-graph/geometry'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import type { Editor } from '@onnich/core'
+import { createSceneGeometry, transformZoneAt, type HandlePosition } from '@onnich/core/geometry'
+import type { SceneNode } from '@onnich/scene-graph'
+import { placeInResizedBounds, selectionPlacement } from '@onnich/scene-graph/coordinate'
+import { layerResizes } from '@onnich/scene-graph/generated'
+import { computeBounds } from '@onnich/scene-graph/geometry'
+import type { Rect } from '@onnich/scene-graph/primitives'
 
 import {
   applyResizedRect,
@@ -115,7 +111,7 @@ function resizedBox(
     shiftKey && origBounds.width > 0 && origBounds.height > 0
       ? origBounds.width / origBounds.height
       : null
-  // Forevector: ⌥ resizes the selection's box from its centre, as in Figma.
+  // ⌥ resizes the selection's box from its centre, as in Figma.
   return (centred ? centredResizedRect : resizedRect)(
     d.handle,
     origBounds,
@@ -135,7 +131,7 @@ export function applySelectionResize(
   shiftKey: boolean,
   editor: Editor,
   ctrlKey = false,
-  // Forevector: ⌥ and ⌘ while resizing.
+  // ⌥ and ⌘ while resizing.
   modifiers: ResizeModifiers = {}
 ) {
   // As in applyResize: reactive drag state must not leak into graph writes.
@@ -169,7 +165,7 @@ export function commitSelectionResize(dragState: DragResizeSelection, editor: Ed
   const d = toRaw(dragState)
   editor.undo.runBatch('Resize', () => {
     // Each commit records a layer's new box and any angle or flip it took, in this one step.
-    // Forevector: laid out once at the end, not around each member and each layer it placed.
+    // Laid out once at the end, not around each member and each layer it placed.
     editor.deferringLayout(() => {
       for (const { drag } of d.members) commitResizePreview(drag, editor, { fitGroups: false })
     })

@@ -1,1 +1,1 @@
-export { buildFontDigestMap, settleFontDigestMap } from './font/digests'
+export { buildFontDigestMap, settleFontDigestMap, withFontDigestsOf } from './font/digests'

@@ -4,7 +4,7 @@ import { useDevicePixelRatio, useElementBounding } from '@vueuse/core'
 import { tv } from 'tailwind-variants'
 import { onBeforeUnmount, useTemplateRef, watchEffect, type StyleValue } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { windowState } from '@/app/shell/title-bar'
 import {

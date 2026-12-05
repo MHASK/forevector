@@ -28,8 +28,8 @@ const CLOUD: Campaign = v.parse(campaignSchema, {
   content: {
     en: {
       title: 'No API key?',
-      body: 'Use OpenPencil AI with **Cloud** credits.',
-      action: { label: 'Try Cloud', url: 'https://openpencil.dev/pricing' }
+      body: 'Use Onnich AI with **Cloud** credits.',
+      action: { label: 'Try Cloud', url: 'https://onnich.com/pricing' }
     }
   },
   timing: { repeatAfterDays: 30, afterActionDays: null }
@@ -74,12 +74,12 @@ describe('campaigns', () => {
     expect(readCampaigns(answer).map((campaign) => campaign.id)).toEqual(['try-cloud'])
   })
 
-  test('campaigns link only to openpencil.dev over HTTPS', () => {
-    expect(isCampaignLink('https://openpencil.dev/pricing')).toBe(true)
-    expect(isCampaignLink('https://billing.openpencil.dev/')).toBe(true)
-    expect(isCampaignLink('http://openpencil.dev/')).toBe(false)
-    expect(isCampaignLink('https://openpencil.dev.evil.test/')).toBe(false)
-    expect(isCampaignLink('ftp://openpencil.dev/')).toBe(false)
+  test('campaigns link only to onnich.com over HTTPS', () => {
+    expect(isCampaignLink('https://onnich.com/pricing')).toBe(true)
+    expect(isCampaignLink('https://billing.onnich.com/')).toBe(true)
+    expect(isCampaignLink('http://onnich.com/')).toBe(false)
+    expect(isCampaignLink('https://onnich.com.evil.test/')).toBe(false)
+    expect(isCampaignLink('ftp://onnich.com/')).toBe(false)
     const elsewhere = {
       ...CLOUD,
       content: { en: { ...CLOUD.content.en, action: { label: 'Go', url: 'https://evil.test/' } } }

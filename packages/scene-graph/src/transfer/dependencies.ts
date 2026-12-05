@@ -1,6 +1,6 @@
 import { uniq } from 'es-toolkit'
 
-import { appendAll } from '@open-pencil/std/arrays'
+import { appendAll } from '@onnich/std/arrays'
 
 import { readBehaviour } from '../behaviours/model'
 import { transitionVariableIds } from '../behaviours/transition'
@@ -53,7 +53,7 @@ export function layerVariableIds(node: SceneNode): string[] {
 
 /**
  * The images a layer paints with: its fills, strokes, vector regions, text decorations, and
- * characters. Forevector: with the clips its video paints play, which are kept as images are, and
+ * characters. With the clips its video paints play, which are kept as images are, and
  * for the document node the pictures its comments show, so a room carries them too.
  */
 export function layerImageHashes(node: SceneNode): string[] {

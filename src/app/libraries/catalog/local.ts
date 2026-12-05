@@ -6,14 +6,14 @@ import type {
   LibrarySummary,
   PublishLibraryInput,
   SerializedComponentLibraryRevision
-} from '@open-pencil/core/library'
+} from '@onnich/core/library'
 import {
   assertPublishesOnLatest,
   createLibraryRevision,
   deserializeLibraryRevision,
   librarySummary,
   serializeLibraryRevision
-} from '@open-pencil/core/library'
+} from '@onnich/core/library'
 
 import {
   APP_DATABASE_NAMES,

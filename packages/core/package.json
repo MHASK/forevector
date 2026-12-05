@@ -1,5 +1,5 @@
 {
-  "name": "@open-pencil/core",
+  "name": "@onnich/core",
   "version": "0.18.0-beta.1",
   "license": "Apache-2.0",
   "repository": {
@@ -7,7 +7,6 @@
     "url": "git+https://github.com/MHASK/forevector.git",
     "directory": "packages/core"
   },
-  "funding": "https://ko-fi.com/dannote",
   "files": [
     "dist",
     "src",
@@ -54,10 +53,10 @@
       "import": "./dist/vector/index.js",
       "default": "./dist/vector/index.js"
     },
-    "./openpencil-api": {
-      "types": "./dist/openpencil-api/index.d.ts",
-      "import": "./dist/openpencil-api/index.js",
-      "default": "./dist/openpencil-api/index.js"
+    "./onnich-api": {
+      "types": "./dist/onnich-api/index.d.ts",
+      "import": "./dist/onnich-api/index.js",
+      "default": "./dist/onnich-api/index.js"
     },
     "./figma-api": {
       "types": "./dist/figma-api/index.d.ts",
@@ -228,19 +227,19 @@
     "@figma/plugin-typings": "^1.143.0",
     "@iconify/utils": "^3.1.4",
     "@noble/hashes": "^2.4.0",
-    "@open-pencil/canvaskit": "workspace:*",
-    "@open-pencil/design-jsx": "workspace:*",
-    "@open-pencil/dom-css": "workspace:*",
-    "@open-pencil/drawio": "workspace:*",
-    "@open-pencil/fig": "workspace:*",
-    "@open-pencil/html-engine": "workspace:*",
-    "@open-pencil/kiwi": "workspace:*",
-    "@open-pencil/mermaid": "workspace:*",
-    "@open-pencil/pen": "workspace:*",
-    "@open-pencil/scene-graph": "workspace:*",
-    "@open-pencil/sketch": "workspace:*",
-    "@open-pencil/std": "workspace:*",
-    "@open-pencil/taffy": "workspace:*",
+    "@onnich/canvaskit": "workspace:*",
+    "@onnich/design-jsx": "workspace:*",
+    "@onnich/dom-css": "workspace:*",
+    "@onnich/drawio": "workspace:*",
+    "@onnich/fig": "workspace:*",
+    "@onnich/html-engine": "workspace:*",
+    "@onnich/kiwi": "workspace:*",
+    "@onnich/mermaid": "workspace:*",
+    "@onnich/pen": "workspace:*",
+    "@onnich/scene-graph": "workspace:*",
+    "@onnich/sketch": "workspace:*",
+    "@onnich/std": "workspace:*",
+    "@onnich/taffy": "workspace:*",
     "@tauri-apps/api": "^2.12.1",
     "@valibot/to-json-schema": "^1.8.0",
     "@xmldom/xmldom": "^0.9.12",
@@ -278,8 +277,8 @@
     "woff2-encoder": "2.0.0"
   },
   "devDependencies": {
-    "@open-pencil/package-artifacts-tools": "workspace:*",
-    "@open-pencil/test-support": "workspace:*",
+    "@onnich/package-artifacts-tools": "workspace:*",
+    "@onnich/test-support": "workspace:*",
     "@types/bun": "^1.3.14",
     "@types/culori": "^4.0.1",
     "@types/diff": "^8.0.0",

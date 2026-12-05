@@ -33,7 +33,7 @@ async function workErrors<T>(options: { next: () => Promise<T> }): Promise<T> {
 }
 
 /**
- * Forevector: the server's copy of each project's work space, for the signed-in person. No access
+ * The server's copy of each project's work space, for the signed-in person. No access
  * token reaches it: it is not among the routes `#cloud/server/api/tokens` lets one through.
  */
 export function createWorkProcedures(work: WorkService) {

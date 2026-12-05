@@ -1,20 +1,14 @@
 import { promiseTimeout } from '@vueuse/core'
 import { ref } from 'vue'
 
-import { AUTOMATION_HTTP_PORT } from '@open-pencil/core/constants'
-import { parseToolDescriptor, type ToolDescriptor } from '@open-pencil/mcp/tools'
-import { DEADLINE_MS } from '@open-pencil/std/timing'
+import { AUTOMATION_HTTP_PORT } from '@onnich/core/constants'
+import { parseToolDescriptor, type ToolDescriptor } from '@onnich/mcp/tools'
+import { DEADLINE_MS } from '@onnich/std/timing'
 
 import { APP_VERSION } from '@/app/runtime/version'
 import { canRunHostProcesses } from '@/app/tauri/capabilities'
 
-import {
-  mcpFailure,
-  MCP_INSTALL_COMMAND,
-  MCP_PACKAGE_NAME,
-  MCPStartupError,
-  type MCPFailure
-} from './failure'
+import { mcpFailure, MCPStartupError, type MCPFailure } from './failure'
 import { mcpPort } from './preferences'
 
 export interface AutomationHealth {
@@ -30,7 +24,7 @@ export interface AutomationHealth {
 }
 
 /**
- * The port the desktop app started the server on, which `OPENPENCIL_MCP_PORT` may have chosen
+ * The port the desktop app started the server on, which `ONNICH_MCP_PORT` may have chosen
  * over Settings; null while it runs none.
  */
 export const runningAutomationPort = ref<number | null>(null)
@@ -42,14 +36,14 @@ export const runningAutomationPort = ref<number | null>(null)
  * it may read (`discovery_for_sandbox` in `desktop/src/lib.rs`).
  */
 export function automationHTTPURL(): string {
-  if (import.meta.env.DEV) return __OPENPENCIL_LOCAL_AUTOMATION_HTTP_URL__
+  if (import.meta.env.DEV) return __ONNICH_LOCAL_AUTOMATION_HTTP_URL__
   const configured = canRunHostProcesses() ? mcpPort.value : AUTOMATION_HTTP_PORT
   return `http://127.0.0.1:${runningAutomationPort.value ?? configured}`
 }
 
 /** Where the editor registers with the server: the development server's, else the same port. */
 export function automationWebSocketURL(): string {
-  if (import.meta.env.DEV) return __OPENPENCIL_LOCAL_AUTOMATION_URL__
+  if (import.meta.env.DEV) return __ONNICH_LOCAL_AUTOMATION_URL__
   return automationHTTPURL().replace(/^http/, 'ws')
 }
 
@@ -169,7 +163,7 @@ function pageOrigin(): string {
 }
 
 /**
- * Forevector: whether the server answers a request the page may not read: a health probe that
+ * Whether the server answers a request the page may not read: a health probe that
  * failed although this succeeds was refused by the server's CORS policy, not unanswered.
  */
 async function answersOtherOrigins(): Promise<boolean> {
@@ -185,7 +179,7 @@ async function answersOtherOrigins(): Promise<boolean> {
 }
 
 /**
- * Forevector: why waiting for a server's health failed: what the last probe heard when the server
+ * Why waiting for a server's health failed: what the last probe heard when the server
  * answered, as a refused token or origin, rather than a timeout; a timeout when nothing answered.
  */
 export function healthWaitFailure(detail?: string): MCPFailure {
@@ -193,6 +187,13 @@ export function healthWaitFailure(detail?: string): MCPFailure {
     ? healthFailure
     : mcpFailure('timeout', detail)
 }
+
+/**
+ * What fixes a server that does not match this app: the server the app ships matches it, so a
+ * restart replaces another one this app started; one that something else runs must be stopped.
+ */
+const MISMATCH_FIX =
+  'Restart the MCP server in Settings › MCP, or stop the server that holds its port.'
 
 /**
  * Returns the major.minor portion of a semver string (e.g. "0.5.1" → "0.5").
@@ -212,18 +213,15 @@ export function assertCompatibleMCPVersion(health: AutomationHealth): void {
     if (health.clientTokens) return
     throw new MCPStartupError(
       `The running MCP server (v${health.version ?? 'unknown'}) predates the client tokens ` +
-        `Tomadora desktop v${APP_VERSION} gives its agents. ` +
-        `Run: ${MCP_INSTALL_COMMAND}, then restart the MCP server.`,
+        `Onnich desktop v${APP_VERSION} gives its agents. ${MISMATCH_FIX}`,
       mcpFailure('outdated', health.version)
     )
   }
   const runningVersion = health.version ? `v${health.version}` : 'an older version'
-  // The running server's own install command names its own version, so the fix always
-  // comes from this app's version.
   throw new MCPStartupError(
-    `Tomadora desktop v${APP_VERSION} requires ${MCP_PACKAGE_NAME} v${oursMajorMinor}.x ` +
+    `Onnich desktop v${APP_VERSION} requires its MCP server at v${oursMajorMinor}.x ` +
       `(major.minor compatibility), but the running MCP server is ${runningVersion}. ` +
-      `Run: ${MCP_INSTALL_COMMAND}, then restart the MCP server.`,
+      MISMATCH_FIX,
     mcpFailure('outdated', health.version)
   )
 }

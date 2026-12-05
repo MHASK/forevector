@@ -1,5 +1,5 @@
 /**
- * Forevector: a task's details over Home, Aura's `FullscreenOverlay` (aura-shell
+ * A task's details over Home, Aura's `FullscreenOverlay` (aura-shell
  * `components/FullscreenOverlay.tsx`, `components/ui/focus-overlay.css:1-26`) value for value:
  * - `overlay`: the dialog's own dim (`.ui-focus-backdrop`, `--fv-backdrop`), which a click does not
  *   close; Escape and the Esc chip are the way out.

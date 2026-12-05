@@ -10,8 +10,8 @@ async function count(rule: string, source: string, path?: string): Promise<numbe
   return ruleDiagnostics(await lint(source, on(rule), path), rule).length
 }
 
-describe('@open-pencil/runtime/no-inline-delay', () => {
-  const rule = '@open-pencil/runtime/no-inline-delay'
+describe('@onnich/runtime/no-inline-delay', () => {
+  const rule = '@onnich/runtime/no-inline-delay'
 
   test('rejects a duration written in place', async () => {
     for (const source of [
@@ -39,35 +39,35 @@ describe('@open-pencil/runtime/no-inline-delay', () => {
   })
 })
 
-describe('@open-pencil/runtime/no-math-random', () => {
+describe('@onnich/runtime/no-math-random', () => {
   test('rejects Math.random()', async () => {
-    expect(
-      await count('@open-pencil/runtime/no-math-random', 'export const pick = Math.random()')
-    ).toBe(1)
+    expect(await count('@onnich/runtime/no-math-random', 'export const pick = Math.random()')).toBe(
+      1
+    )
   })
 
   test('accepts crypto.getRandomValues()', async () => {
     const source = 'export const bytes = crypto.getRandomValues(new Uint8Array(4))'
-    expect(await count('@open-pencil/runtime/no-math-random', source)).toBe(0)
+    expect(await count('@onnich/runtime/no-math-random', source)).toBe(0)
   })
 })
 
-describe('@open-pencil/runtime/no-silent-catch', () => {
+describe('@onnich/runtime/no-silent-catch', () => {
   test('rejects an empty catch block', async () => {
-    expect(await count('@open-pencil/runtime/no-silent-catch', 'try { run() } catch {}')).toBe(1)
+    expect(await count('@onnich/runtime/no-silent-catch', 'try { run() } catch {}')).toBe(1)
     expect(
-      await count('@open-pencil/runtime/no-silent-catch', 'try { run() } catch (error) { ; }')
+      await count('@onnich/runtime/no-silent-catch', 'try { run() } catch (error) { ; }')
     ).toBe(1)
   })
 
   test('accepts a catch block that handles the error', async () => {
     const source = 'try { run() } catch (error) { console.warn(error) }'
-    expect(await count('@open-pencil/runtime/no-silent-catch', source)).toBe(0)
+    expect(await count('@onnich/runtime/no-silent-catch', source)).toBe(0)
   })
 })
 
-describe('@open-pencil/runtime/no-reflect-delete-global-this-outside-tests', () => {
-  const rule = '@open-pencil/runtime/no-reflect-delete-global-this-outside-tests'
+describe('@onnich/runtime/no-reflect-delete-global-this-outside-tests', () => {
+  const rule = '@onnich/runtime/no-reflect-delete-global-this-outside-tests'
   const source = "Reflect.deleteProperty(globalThis, 'fetch')"
 
   test('rejects deleting a global outside tests and accepts it in tests', async () => {
@@ -85,8 +85,8 @@ describe('@open-pencil/runtime/no-reflect-delete-global-this-outside-tests', () 
   })
 })
 
-describe('@open-pencil/runtime/no-conditional-object-spreads', () => {
-  const rule = '@open-pencil/runtime/no-conditional-object-spreads'
+describe('@onnich/runtime/no-conditional-object-spreads', () => {
+  const rule = '@onnich/runtime/no-conditional-object-spreads'
 
   test('accepts a simple one-property projection', async () => {
     const source = 'export const result = { ...(enabled ? { value: 1 } : {}) }'

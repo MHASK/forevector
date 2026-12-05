@@ -7,7 +7,7 @@ import {
   Rectangle,
   Text,
   type TreeNode
-} from '@open-pencil/design-jsx'
+} from '@onnich/design-jsx'
 
 import type { WelcomeCopy } from '../copy'
 import { caption, FONT, LOOK, row, words, type ColumnSpec } from '../kit'
@@ -27,7 +27,7 @@ const VARIANT_LABEL_ROOM = 64
 type Size = 'small' | 'large'
 type State = 'default' | 'hover'
 
-/** Forevector: the welcome file's column C, a component with variants bound to variables. */
+/** The welcome file's column C, a component with variants bound to variables. */
 export function componentsColumn(copy: WelcomeCopy): ColumnSpec {
   const { t } = copy
   const tokens = defineVars(t.componentsCollection, {

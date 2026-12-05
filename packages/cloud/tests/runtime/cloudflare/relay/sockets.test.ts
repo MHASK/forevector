@@ -16,7 +16,7 @@ import { createCollaborationRelay, type CollaborationStateStore } from '#cloud/s
 import { readRelayPeerState, type RelayPeerState } from '#cloud/server/collaboration/relay/resume'
 import * as Y from 'yjs'
 
-import { COLLAB_ACTIONS } from '@open-pencil/collab'
+import { COLLAB_ACTIONS } from '@onnich/collab'
 
 const documentId = crypto.randomUUID()
 const room = { documentId, roomEpoch: 0 }

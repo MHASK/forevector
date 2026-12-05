@@ -1,5 +1,5 @@
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { guidToString } from '@onnich/kiwi/fig/guid'
 
 /** Record identities by key, then by version (`''` for a record without one), first record first. */
 function resourceKeys(resources: readonly NodeChange[]) {
@@ -40,7 +40,7 @@ export function createResourceResolver(resources: readonly NodeChange[]) {
 }
 
 /**
- * Records past the first of a key and version, which Figma never writes: OpenPencil 0.17 saved
+ * Records past the first of a key and version, which Figma never writes: Onnich 0.17 saved
  * one each time a paste brought in a library style or variable the document already had, and
  * opening such a document makes them its own (`makeDuplicateResourcesLocal` in Core).
  * Remove in 0.19.

@@ -24,7 +24,7 @@ export const S3_STORAGE_PROVIDER = defineStorageProvider({
 export const storageProviderRegistry = new StorageProviderRegistry([
   S3_STORAGE_PROVIDER,
   ...CLOUD_STORAGE_PROVIDERS,
-  // Forevector: a folder in a git repository on this computer (forevector/git/provider.ts).
+  // A folder in a git repository on this computer (forevector/git/provider.ts).
   GIT_FOLDER_STORAGE_PROVIDER
 ])
 

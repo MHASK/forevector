@@ -1,5 +1,5 @@
 /**
- * Forevector: the design memory's tools. A file keeps the team's durable guidance: frames pinned
+ * The design memory's tools. A file keeps the team's durable guidance: frames pinned
  * as its look, written rules, and rules agents suggested, which only a person accepts. Agents read
  * it before designing and may suggest a rule; they never write one. Nothing here reaches Node, as
  * the app reads the list in the browser; the server sends both to the app (`./call`), which

@@ -2,9 +2,9 @@ import type { UIMessage } from 'ai'
 import { omit } from 'es-toolkit'
 import { computed, ref, shallowRef } from 'vue'
 
-import { createMutex } from '@open-pencil/std/async'
+import { createMutex } from '@onnich/std/async'
 
-// Forevector: the document identity lives in app/document, shared with Home's work.
+// The document identity lives in app/document, shared with Home's work.
 import { documentIdentity, resolveDocumentIdentity } from '@/app/document/identity'
 
 import { createConversationStore } from './idb'
@@ -64,7 +64,7 @@ export function createConversationHistory<TChat extends HistoryChat>(
   }
 
   /**
-   * Forevector: the conversation key the chat's conversations go by: the document's identity, or
+   * The conversation key the chat's conversations go by: the document's identity, or
    * the key a chat instance fixed, as Home's and an agent run's.
    */
   function identityOf(editor: ChatDocumentEditor): string {

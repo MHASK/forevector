@@ -1,14 +1,14 @@
-import type { VariableDataEntry } from '@open-pencil/kiwi/fig/codec'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { VariableDataEntry } from '@onnich/kiwi/fig/codec'
+import type { SceneNode } from '@onnich/scene-graph'
 import {
   motionBaseValue,
   motionTarget,
   type KeyframeTrack,
   type KeyframeValue,
   type MotionTarget
-} from '@open-pencil/scene-graph/motion'
-import type { GUID } from '@open-pencil/scene-graph/primitives'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@onnich/scene-graph/motion'
+import type { GUID } from '@onnich/scene-graph/primitives'
+import { appendAll } from '@onnich/std/arrays'
 
 import type { KiwiNodeChange, SceneNodeToKiwiContext } from '../export/context'
 import { modeledEffectIndexes } from '../paint'

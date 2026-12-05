@@ -92,7 +92,7 @@ describe('built-in design skills', () => {
       expect(skill.source).toBe('tomadora')
       expect(skill.userInvocable).toBe(true)
       expect(skill.instructions.length).toBeGreaterThan(200)
-      expect(skill.instructions).not.toMatch(/figma|anthropic|openpencil|open pencil/i)
+      expect(skill.instructions).not.toMatch(/figma|anthropic|open.?pencil/i)
     }
   })
 })

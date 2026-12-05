@@ -1,7 +1,7 @@
 import { invoke } from '@tauri-apps/api/core'
 
-import { IS_TAURI } from '@open-pencil/core/constants'
-import type { ReadDocumentInput } from '@open-pencil/core/io'
+import { IS_TAURI } from '@onnich/core/constants'
+import type { ReadDocumentInput } from '@onnich/core/io'
 
 /**
  * Reads the files a document opened from `path` names relative to itself, such as a `.pen`

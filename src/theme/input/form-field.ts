@@ -10,7 +10,7 @@ export default {
   variants: {
     size: {
       /**
-       * Dialogs and panels. Forevector: Aura's field (`ui/field.tsx`, `.ui-label`): the label 14/20
+       * Dialogs and panels. Aura's field (`ui/field.tsx`, `.ui-label`): the label 14/20
        * at weight 450 in the text colour, 8 above its control; the hint and error 12/16 under it.
        */
       md: {

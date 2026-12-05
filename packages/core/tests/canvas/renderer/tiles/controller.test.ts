@@ -1,17 +1,18 @@
-import { beforeAll, describe, expect, test } from 'bun:test'
+import { beforeAll, describe, expect, spyOn, test } from 'bun:test'
 
 import {
   color,
   createGridScene,
   isPending,
+  isUnsettled,
   renderFramesWhile,
   renderUntilSettled,
   steppedClock,
   stillController
 } from '#core-tests/canvas/renderer/tiles/helpers'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import { TiledSceneController } from '#core/canvas/renderer/tiles'
 
@@ -31,6 +32,79 @@ describe('tile scheduling', () => {
       expect(first.covered).toBe(true)
       expect(first.metrics.interruptibleCompleted).toBeGreaterThan(1)
       expect(first.metrics.skippedWithFallback).toBe(0)
+    } finally {
+      controller.destroy()
+      renderer.destroy()
+    }
+  })
+
+  test('builds a page index over frames, as pending work, and then renders its tiles', () => {
+    const { graph, surface, renderer } = createGridScene(ck)
+    const controller = stillController()
+    // Every step of the index finds its time spent: one layer a frame.
+    let clock = 0
+    const now = spyOn(performance, 'now').mockImplementation(() => (clock += 10))
+    try {
+      const first = controller.renderFrame(renderer, surface.getCanvas(), graph, 1, 0)
+      expect(first.pending).toBe(true)
+      expect(first.covered).toBe(false)
+      expect(first.metrics.interruptibleCompleted).toBe(0)
+      const covered = renderFramesWhile(controller, { renderer, graph }, 200, isPending)
+      expect(covered.covered).toBe(true)
+    } finally {
+      now.mockRestore()
+      controller.destroy()
+      renderer.destroy()
+    }
+  })
+
+  test('shows a page again at once while another page builds its index, as it was kept', () => {
+    const { graph, surface, renderer, pageId } = createGridScene(ck)
+    const second = graph.addPage('Second')
+    for (let index = 0; index < 48; index++)
+      graph.createNode('RECTANGLE', second.id, { x: (index % 12) * 100, width: 80, height: 80 })
+    const controller = stillController()
+    try {
+      expect(renderFramesWhile(controller, { renderer, graph }, 10, isPending).covered).toBe(true)
+      // The second page's index finds its time spent at every step: one layer a frame.
+      let clock = 0
+      const now = spyOn(performance, 'now').mockImplementation(() => (clock += 10))
+      try {
+        renderer.pageId = second.id
+        const building = controller.renderFrame(renderer, surface.getCanvas(), graph, 1, 0)
+        expect(building.pending).toBe(true)
+        expect(building.covered).toBe(false)
+        renderer.pageId = pageId
+        const back = controller.renderFrame(renderer, surface.getCanvas(), graph, 1, 0)
+        expect(back.covered).toBe(true)
+      } finally {
+        now.mockRestore()
+      }
+    } finally {
+      controller.destroy()
+      renderer.destroy()
+    }
+  })
+
+  test('leaves background tiles waiting while a press holds layers', () => {
+    const { graph, renderer, pageId } = createGridScene(ck)
+    const controller = stillController()
+    try {
+      const covered = renderFramesWhile(controller, { renderer, graph }, 10, isPending)
+      expect(covered.covered).toBe(true)
+      // A press on a layer holds it: frames show the page, and draw no background tile.
+      controller.liftLayers(new Set([graph.getChildren(pageId)[0].id]))
+      for (let frame = 0; frame < 3; frame++) {
+        const pressed = controller.renderFrame(renderer, renderer.surface.getCanvas(), graph, 1, 0)
+        expect(pressed.covered).toBe(true)
+        expect(pressed.metrics.interruptibleCompleted).toBe(0)
+        expect(pressed.backgroundPending).toBe(false)
+      }
+      // As the press ends, the background tiles go on.
+      controller.liftLayers(null)
+      const released = controller.renderFrame(renderer, renderer.surface.getCanvas(), graph, 1, 0)
+      expect(released.metrics.interruptibleCompleted).toBeGreaterThan(0)
+      expect(isUnsettled(renderUntilSettled(controller, { renderer, graph }))).toBe(false)
     } finally {
       controller.destroy()
       renderer.destroy()

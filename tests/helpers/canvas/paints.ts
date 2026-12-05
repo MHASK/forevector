@@ -1,5 +1,5 @@
-import type { Fill, GradientTransform } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Fill, GradientTransform } from '@onnich/scene-graph'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 /** A visible solid paint of `color` at `opacity`, for scenes the canvas specs build. */
 export function paint(color: Color, opacity = 1): Fill {

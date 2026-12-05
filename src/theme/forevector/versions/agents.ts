@@ -1,5 +1,5 @@
 /**
- * Forevector: a Live run's line ("Claude changed 14 layers · Undo") and a Suggest run's
+ * A Live run's line ("Claude changed 14 layers · Undo") and a Suggest run's
  * suggestions in a task's Agent run section, in the section's own measures (`taskAgentTheme`):
  * 12px rows on hairlines in a bordered box as Aura's check box (`.ui-check-box`,
  * check-report.css:57-80), each with its piece's name, what happened to it muted, and its action
@@ -26,7 +26,7 @@ export const runLogTheme = {
 }
 
 /**
- * Forevector: the bar a Suggest run's suggestions show in over the canvas, Aura's floating toolbar
+ * The bar a Suggest run's suggestions show in over the canvas, Aura's floating toolbar
  * look (the popover surface, radius 8, 4 padding, 28 tall buttons) at the canvas's top centre;
  * the preview draws each suggested frame as the agent left it, its changed regions washed in the
  * accent.

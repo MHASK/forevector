@@ -1,5 +1,5 @@
 /**
- * The address of the Tomadora web app the editor opens files in, from the `tomadora.appUrl`
+ * The address of the Onnich web app the editor opens files in, from the `tomadora.appUrl`
  * setting. Plain http is for an app on this computer only, as a dev server at
  * `http://localhost:1440`; anything else needs https. An address with a name and password in it
  * is refused rather than cleaned, so a typo never sends either along.
@@ -21,7 +21,7 @@ export type AppURL =
 const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]'])
 
 /** Hosts this extension never loads, whatever the setting says. */
-const REFUSED_HOSTS = ['openpencil.dev']
+const REFUSED_HOSTS = ['onnich.dev']
 
 function isLoopback(hostname: string): boolean {
   return LOOPBACK_HOSTS.has(hostname) || hostname.endsWith('.localhost')

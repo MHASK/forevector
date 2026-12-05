@@ -1,5 +1,5 @@
 /**
- * Forevector: which layer fields a diff lists, and under what name.
+ * Which layer fields a diff lists, and under what name.
  *
  * - Noise is never recorded nor merged: collapsed state, derived caches.
  * - Bookkeeping is never listed or counted, but travels with a piece when it is merged, so an
@@ -14,7 +14,7 @@ import {
   STROKE_FIELDS,
   TEXT_DECORATION_FIELDS,
   TEXT_SHAPING_FIELDS
-} from '@open-pencil/scene-graph/fields'
+} from '@onnich/scene-graph/fields'
 
 import type { PropertyGroup } from './types'
 

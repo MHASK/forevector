@@ -1,9 +1,9 @@
 /**
- * Forevector: the work model's fixed values and the rules every part reads the same way: the
+ * The work model's fixed values and the rules every part reads the same way: the
  * stage lists, space ids, task handles, a file's stage, and when a run is free to take. The model
  * itself is described in `types.ts`.
  */
-import { MINUTE_MS, SECOND_MS } from '@open-pencil/std/timing'
+import { MINUTE_MS, SECOND_MS } from '@onnich/std/timing'
 
 import { stageSchema, taskStatusSchema } from './schema'
 import type {

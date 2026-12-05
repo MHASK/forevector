@@ -2,7 +2,7 @@
 import { isEqual } from 'es-toolkit'
 import { computed } from 'vue'
 
-import { type Locale, useMessages, useLocale } from '@open-pencil/vue/i18n'
+import { type Locale, useMessages, useLocale } from '@onnich/vue/i18n'
 
 import { recoveryEnabled, setRecoveryEnabled } from '@/app/document/recovery/preferences'
 import {
@@ -33,6 +33,7 @@ import { useAppTheme } from '@/app/shell/theme'
 import { WINDOW_FRAME_CHOOSABLE, windowFramePreference } from '@/app/shell/title-bar'
 import LiveSharingServersSection from '@/components/forevector/LiveSharingServersSection.vue'
 import NudgeSettingsSection from '@/components/forevector/settings/NudgeSettingsSection.vue'
+import RendererSettingsSection from '@/components/forevector/settings/RendererSettingsSection.vue'
 import SettingsAdvanced from '@/components/forevector/settings/SettingsAdvanced.vue'
 import CredentialSettingsSection from '@/components/settings/credentials/CredentialSettingsSection.vue'
 import AccentColorPicker from '@/components/settings/general/AccentColorPicker.vue'
@@ -102,7 +103,7 @@ const desktopScaleOptions = computed(() =>
 
 <template>
   <section class="flex flex-col gap-6" data-test-id="settings-general-panel">
-    <!-- Forevector: the page opens on its own rows, untitled, as Aura's General does. -->
+    <!-- The page opens on its own rows, untitled, as Aura's General does. -->
     <SettingsGroup>
       <SettingsRow as="label" :label="menu.language" :description="settings.languageDescription">
         <AppSelect
@@ -133,7 +134,7 @@ const desktopScaleOptions = computed(() =>
     <SettingsSection>
       <template #title>{{ settings.appearance }}</template>
       <SettingsGroup>
-        <!-- Forevector: the desktop app zooms its whole window, as View › Interface scale does. -->
+        <!-- The desktop app zooms its whole window, as View › Interface scale does. -->
         <SettingsRow
           v-if="IS_TAURI"
           :label="menu.interfaceScale"
@@ -229,11 +230,14 @@ const desktopScaleOptions = computed(() =>
       </SettingsGroup>
     </SettingsSection>
 
+    <!-- Which renderer draws the canvas on this device. -->
+    <RendererSettingsSection />
+
     <UpdatesSettingsSection />
 
-    <!-- Forevector: the rarer parts in one collapsed Advanced at the page's foot, as Aura's. -->
+    <!-- The rarer parts in one collapsed Advanced at the page's foot, as Aura's. -->
     <SettingsAdvanced>
-      <!-- Forevector: where live-sharing rooms meet and relay. -->
+      <!-- Where live-sharing rooms meet and relay. -->
       <LiveSharingServersSection />
 
       <SettingsSection>
@@ -279,7 +283,7 @@ const desktopScaleOptions = computed(() =>
         </SettingsGroup>
       </SettingsSection>
 
-      <!-- Forevector: Figma's Nudge amount, out of sight under Advanced. -->
+      <!-- Figma's Nudge amount, out of sight under Advanced. -->
       <NudgeSettingsSection />
 
       <CredentialSettingsSection />

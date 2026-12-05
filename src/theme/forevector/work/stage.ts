@@ -1,5 +1,5 @@
 /**
- * Forevector: a file's or task's stage glyph, Aura's `.ui-workspace-stage` (aura-shell
+ * A file's or task's stage glyph, Aura's `.ui-workspace-stage` (aura-shell
  * `components/ui/workflow-patterns.css:252-278`) value for value: 14px in the muted text, In
  * progress in `--ui-yellow` (`warning`), In review in `--ui-green` (`success`), and Done a check
  * 10px wide at stroke 3 on a disc of `--ui-link` (`--fv-link`, fixed, as Aura's: not the user's accent setting) in the page colour, padded 2.

@@ -1,7 +1,7 @@
 import { uniq } from 'es-toolkit/array'
 import * as v from 'valibot'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@onnich/scene-graph'
 import {
   animatedLayers,
   animationSlide,
@@ -23,13 +23,13 @@ import {
   transitionStyle,
   type LayerAnimation,
   type SlideTransition
-} from '@open-pencil/scene-graph/slides'
-import { motionFromSpec, motionSpecSchema, motionToSpec } from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/slides'
+import { motionFromSpec, motionSpecSchema, motionToSpec } from '@onnich/scene-graph/variables'
 
 import type { FigmaAPI } from '#core/figma-api'
 import { graphOf } from '#core/figma-api/graph'
 import { arrangeSlides, newSlideRow } from '#core/figma-api/slides'
-import { defineTool, toolFailure } from '#core/tools/schema'
+import { defineTool, noTargets, toolFailure } from '#core/tools/schema'
 
 /** How many text lines a slide's outline gives, enough to tell what it is about. */
 const OUTLINE_TEXT_LINES = 8
@@ -194,6 +194,8 @@ export const createSlides = defineTool({
     ),
     ...placementInput
   }),
+  // New slides go beside the one they follow.
+  targets: noTargets,
   execute: (figma, { count = 1, after, newSection = false }) => {
     try {
       const { graph, pageId } = deckPage(figma)
@@ -224,6 +226,7 @@ export const moveSlides = defineTool({
     'numbered again.',
   execution: { kind: 'sync', mutation: 'document' },
   input: v.strictObject({ slides: slideIdsSchema, ...placementInput }),
+  targets: (_figma, { slides }) => slides,
   execute: (figma, { slides, after, newSection = false }) => {
     try {
       const { graph, pageId } = deckPage(figma)
@@ -290,6 +293,7 @@ export const setSlides = defineTool({
     skipped: v.optional(v.pipe(v.boolean(), v.description('Whether presenting passes them by'))),
     transition: v.optional(v.nullable(transitionSpecSchema))
   }),
+  targets: (_figma, { slides }) => slides,
   execute: (figma, { slides, notes, skipped, transition }) => {
     try {
       const { graph, pageId } = deckPage(figma)
@@ -364,6 +368,7 @@ export const setAnimations = defineTool({
     layers: v.pipe(v.array(v.string()), v.minLength(1), v.description('Layer IDs on slides')),
     animation: v.nullable(animationSpecSchema)
   }),
+  targets: (_figma, { layers }) => layers,
   execute: (figma, { layers, animation }) => {
     try {
       const graph = graphOf(figma)

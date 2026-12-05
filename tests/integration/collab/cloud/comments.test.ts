@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { createCommentThread, readComments, writeComments } from '@open-pencil/scene-graph/comments'
+import { createCommentThread, readComments, writeComments } from '@onnich/scene-graph/comments'
 
 import { followCloudComments } from '@/app/cloud/comments/sync'
 

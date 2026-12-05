@@ -58,7 +58,7 @@ export const WithMenuAndDirective: Story = {
 }
 
 /**
- * Forevector: the reference's menu with Rename, Duplicate and Copy link carried out, the rest
+ * The reference's menu with Rename, Duplicate and Copy link carried out, the rest
  * greyed; a rename shows on the frame, and a starred file's star after its name.
  */
 export const WithRename: Story = {

@@ -1,4 +1,4 @@
-import { fetchCommunityExample, fetchCommunityTour } from '@open-pencil/cloud/client'
+import { fetchCommunityExample, fetchCommunityTour } from '@onnich/cloud/client'
 
 import { APP_VERSION } from '@/app/runtime/version'
 import { FOREVECTOR_SELF_HOSTED_ONLY, OFFICIAL_CLOUD_URL } from '@/constants'
@@ -12,7 +12,7 @@ import { cloudFetch } from '../sessions/connection'
  * the server and its storage list only web origins.
  */
 export async function fetchOfficialTour(): Promise<Uint8Array | null> {
-  // Forevector: the hosted server's gallery is never asked.
+  // The hosted server's gallery is never asked.
   if (FOREVECTOR_SELF_HOSTED_ONLY) return null
   const tour = await fetchCommunityTour(OFFICIAL_CLOUD_URL, {
     version: APP_VERSION,

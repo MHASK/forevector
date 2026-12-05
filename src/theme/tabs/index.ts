@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: Aura's tabs (`.ui-tabs-list`, `.ui-tabs-trigger`, interface.css:2063): 2 apart, 14px
+ * Aura's tabs (`.ui-tabs-list`, `.ui-tabs-trigger`, interface.css:2063): 2 apart, 14px
  * labels padded 6 10 with 6 between icon and label and radius 6, muted until chosen, the chosen
  * one on `--ui-hover` in the text colour; no hover state of their own.
  */

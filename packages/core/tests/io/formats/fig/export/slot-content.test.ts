@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { guid } from '@onnich/test-support/fig/guid'
 
 import { savedSlotContentFor } from '#core/io/formats/fig/export/slot-content'
 

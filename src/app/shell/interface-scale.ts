@@ -6,7 +6,7 @@ import { IS_TAURI } from '@/constants'
 
 /**
  * Application chrome only: document coordinates and canvas zoom never use this preference.
- * Forevector: the desktop app zooms its whole window instead (`forevector/interface-scale`), so
+ * The desktop app zooms its whole window instead (`forevector/interface-scale`), so
  * there the root font size stays at 100%.
  */
 export const interfaceScalePreference = computed({
@@ -15,6 +15,6 @@ export const interfaceScalePreference = computed({
 })
 
 export function interfaceScaleFactor(): number {
-  // Forevector: in the desktop app, the window's interface scale.
+  // In the desktop app, the window's interface scale.
   return (IS_TAURI ? desktopInterfaceScale.value : interfaceScalePreference.value) / 100
 }

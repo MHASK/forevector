@@ -1,5 +1,5 @@
 /**
- * Forevector: who a task can go to. Signed out, that is you alone; in a project, its members, as
+ * Who a task can go to. Signed out, that is you alone; in a project, its members, as
  * the server lists the workspace's members. Anyone else already on the space's tasks is listed too,
  * by their id, so a task never names someone the picker cannot show.
  */

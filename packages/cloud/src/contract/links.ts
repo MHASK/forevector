@@ -149,8 +149,8 @@ export function parseCloudEmbedPath(pathname: string): { kind: CloudEmbedKind; i
 }
 
 /**
- * Forevector: the desktop app's own scheme. It still answers to upstream's `openpencil://`, so
- * links made before the rename keep working (`desktop/src/launch/links.rs`).
+ * The desktop app's own scheme. It still answers to the schemes the app had before, so
+ * links made with them keep working (`desktop/src/launch/links.rs`).
  */
 const DESKTOP_CLOUD_LINK = 'forevector://cloud'
 

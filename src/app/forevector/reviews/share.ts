@@ -1,5 +1,5 @@
 /**
- * Forevector: the right panel's header asks Share to open (its "Only on this device · Share" and
+ * The right panel's header asks Share to open (its "Only on this device · Share" and
  * the Checks tab's "Not shared with the room yet · Share"), which the faces row owns
  * (`DesignPanelPeople.vue`): the Cloud document's popover or the room's.
  */

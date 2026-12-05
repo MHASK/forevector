@@ -2,8 +2,8 @@
  * Branch lifecycle tests' harness: Onboarding as edit lists (main's and each branch's), documents
  * whose bytes name a list, and a lifecycle over a memory work store and snapshot store.
  */
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { createBranchLifecycle, type BranchDocuments } from '@/app/forevector/versions/lifecycle'
 import { branchesOf } from '@/app/forevector/versions/model'

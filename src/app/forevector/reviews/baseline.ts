@@ -1,5 +1,5 @@
 /**
- * Forevector: what a review's covered frames were when every reviewer approved, and what changed
+ * What a review's covered frames were when every reviewer approved, and what changed
  * since. The approval keeps each frame's state key (`frameStateKey`, the versions engine's hash of
  * a frame's layers) and the frames themselves as a version snapshot (`snapshotDocument`, cut down
  * to the frames, their page and the document node), so See changes and the Changes tab compare
@@ -12,8 +12,8 @@ import type {
   CommentThread,
   SceneGraph,
   SceneNode
-} from '@open-pencil/scene-graph'
-import { reviewState } from '@open-pencil/scene-graph/comments'
+} from '@onnich/scene-graph'
+import { reviewState } from '@onnich/scene-graph/comments'
 
 import { frameStateKey } from '@/app/forevector/versions/engine/hash'
 import {

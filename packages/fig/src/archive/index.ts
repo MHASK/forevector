@@ -1,18 +1,18 @@
 import { unzipSync, zipSync, type Unzipped, type Zippable } from 'fflate'
 import * as v from 'valibot'
 
-import type { FigPageManifestEntry } from '@open-pencil/kiwi/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
+import type { FigPageManifestEntry } from '@onnich/kiwi/fig'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
 import {
   buildFigKiwi,
   figFileKind,
   parseFigKiwiChunks,
   type FigDataCompressor,
   type FigFileKind
-} from '@open-pencil/kiwi/fig/container'
-import { decodeFigKiwiCanvas, parseFigKiwiContainer } from '@open-pencil/kiwi/fig/parse'
-import type { HeaderFields } from '@open-pencil/kiwi/schema-runtime'
-import type { Color, Rect, Size } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/kiwi/fig/container'
+import { decodeFigKiwiCanvas, parseFigKiwiContainer } from '@onnich/kiwi/fig/parse'
+import type { HeaderFields } from '@onnich/kiwi/schema-runtime'
+import type { Color, Rect, Size } from '@onnich/scene-graph/primitives'
 
 import { figArchiveMetaSchema, type FigArchiveMetaJSON } from '../schema'
 import { isPNG } from '../thumbnail'
@@ -41,7 +41,7 @@ export interface FigParseResult {
   nodeChanges: NodeChange[]
   blobs: Uint8Array[]
   images: Array<[string, Uint8Array]>
-  /** Forevector: the video clips the file's video paints play, by name, as `videos/` holds them. */
+  /** The video clips the file's video paints play, by name, as `videos/` holds them. */
   videos: Array<[string, Uint8Array]>
   figKiwiVersion: number
   /** Deflated Kiwi schema bytes from the original file, retained for round-trip fidelity. */

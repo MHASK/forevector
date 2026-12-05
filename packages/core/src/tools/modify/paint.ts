@@ -1,10 +1,10 @@
 import { isValid, toUint8Array } from 'js-base64'
 import * as v from 'valibot'
 
-import { parseColor } from '@open-pencil/scene-graph/color'
-import { gradientTransformRows, linearGradientTransform } from '@open-pencil/scene-graph/gradient'
-import { parseDataURL } from '@open-pencil/scene-graph/images'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import { parseColor } from '@onnich/scene-graph/color'
+import { gradientTransformRows, linearGradientTransform } from '@onnich/scene-graph/gradient'
+import { parseDataURL } from '@onnich/scene-graph/images'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import { graphOf } from '#core/figma-api/graph'
 import { storeImage } from '#core/figma-api/images'

@@ -130,7 +130,6 @@ export interface LandingMessages {
     unavailable: string
     others: {
       title: string
-      homebrew: TitledDetail
       web: TitledDetail & { action: string }
       cli: TitledDetail
       source: TitledDetail & { action: string }

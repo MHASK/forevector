@@ -6,8 +6,8 @@ import {
   PRESENCE_BEVEL,
   PRESENCE_STYLES,
   presenceInk
-} from '@open-pencil/core/canvas'
-import { contrastRatio } from '@open-pencil/scene-graph/color'
+} from '@onnich/core/canvas'
+import { contrastRatio } from '@onnich/scene-graph/color'
 
 import { bevelCSS } from '@/app/forevector/presence/bevel'
 import { PRESENCE_PALETTE } from '@/theme/forevector/presence/palette'

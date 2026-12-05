@@ -1,4 +1,4 @@
-import { DEADLINE_MS } from '@open-pencil/std/timing'
+import { DEADLINE_MS } from '@onnich/std/timing'
 
 import { HTMLEngine } from './engine'
 
@@ -10,7 +10,7 @@ import { HTMLEngine } from './engine'
 export type HTMLEngineLocator = () => string
 
 let locator: HTMLEngineLocator = () =>
-  import.meta.resolve('@open-pencil/html-engine/wasm/html-engine.wasm')
+  import.meta.resolve('@onnich/html-engine/wasm/html-engine.wasm')
 
 let loading: Promise<HTMLEngine> | null = null
 

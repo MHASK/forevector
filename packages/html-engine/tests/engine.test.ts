@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 import { join } from 'node:path'
 
-import { loadHTMLEngine, rasterImageSize, type HTMLEngineCapture } from '@open-pencil/html-engine'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import { loadHTMLEngine, rasterImageSize, type HTMLEngineCapture } from '@onnich/html-engine'
+import { FIXTURES } from '@onnich/test-support/paths'
 
 const VIEWPORT = { width: 800, height: 600 }
 

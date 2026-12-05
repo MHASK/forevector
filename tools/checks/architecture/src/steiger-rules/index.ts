@@ -42,7 +42,7 @@ function domainFolderFor(stem: string, folders: Set<string>) {
 }
 
 const preferDomainFoldersOverFilenamePrefixes: Rule = {
-  name: 'open-pencil/prefer-domain-folders-over-filename-prefixes',
+  name: 'onnich/prefer-domain-folders-over-filename-prefixes',
   check(root) {
     const diagnostics: Diagnostic[] = []
     for (const folder of collectFolders(root)) {
@@ -98,7 +98,7 @@ const preferDomainFoldersOverFilenamePrefixes: Rule = {
 }
 
 const scriptsAreEntrypointShims = createTextRule(
-  'open-pencil/scripts-are-entrypoint-shims',
+  'onnich/scripts-are-entrypoint-shims',
   (sourceRel, content) => {
     if (!sourceRel.startsWith('scripts/')) return []
     if (/^#!\/usr\/bin\/env bun\s+import ['"]\.\.\/tools\/[^'"]+['"]\s*;?$/u.test(content.trim()))
@@ -115,7 +115,7 @@ const TOOL_ROLES = new Set(['checks', 'generate', 'release', 'ci', 'dev'])
 const TOOL_LAYOUT_MESSAGE =
   'Tool files must live under tools/<role>/<domain>/src/**, tests/**/*.test.ts, or tests/helpers/**.'
 
-const strictToolsLayout = createFileRule('open-pencil/strict-tools-layout', (sourceRel) => {
+const strictToolsLayout = createFileRule('onnich/strict-tools-layout', (sourceRel) => {
   if (!sourceRel.startsWith('tools/') || !TEXT_EXTENSIONS.has(path.extname(sourceRel))) return null
   const [, role, domain, segment] = sourceRel.split('/')
   if (!TOOL_ROLES.has(role))
@@ -132,34 +132,31 @@ const strictToolsLayout = createFileRule('open-pencil/strict-tools-layout', (sou
   return TOOL_LAYOUT_MESSAGE
 })
 
-const strictTestFilePlacement = createFileRule(
-  'open-pencil/strict-test-file-placement',
-  (sourceRel) => {
-    if (!sourceRel.startsWith('tests/')) return null
-    if (!TEXT_EXTENSIONS.has(path.extname(sourceRel))) return null
-    const name = path.basename(sourceRel)
-    if (name.includes('.tmp.') || name.includes('.profile.')) {
-      return 'Temporary/profile test files must not be committed. Move exploratory specs to scratch/ or delete them.'
-    }
-    if (sourceRel.startsWith('tests/e2e/')) {
-      if (sourceRel.endsWith('.spec.ts') || sourceRel.endsWith('/fixtures.ts')) return null
-      return 'E2E tests must live under tests/e2e/** and use *.spec.ts.'
-    }
-    if (sourceRel.startsWith('tests/figma/')) {
-      return sourceRel.endsWith('.spec.ts')
-        ? null
-        : 'Figma Playwright tests must live under tests/figma/** and use *.spec.ts.'
-    }
-    // Canonical unit-test homes from packages/docs/development/testing.md.
-    if (sourceRel.startsWith('tests/app/') || sourceRel.startsWith('tests/integration/')) {
-      return sourceRel.endsWith('.test.ts')
-        ? null
-        : 'App and integration unit tests must use *.test.ts under tests/app/** or tests/integration/**.'
-    }
-    if (sourceRel.startsWith('tests/helpers/')) return null
-    return 'Tests must live under tests/e2e/** (*.spec.ts), tests/figma/**, tests/app/** or tests/integration/** (*.test.ts), or tests/helpers/**; package unit tests live under packages/<owner>/tests.'
+const strictTestFilePlacement = createFileRule('onnich/strict-test-file-placement', (sourceRel) => {
+  if (!sourceRel.startsWith('tests/')) return null
+  if (!TEXT_EXTENSIONS.has(path.extname(sourceRel))) return null
+  const name = path.basename(sourceRel)
+  if (name.includes('.tmp.') || name.includes('.profile.')) {
+    return 'Temporary/profile test files must not be committed. Move exploratory specs to scratch/ or delete them.'
   }
-)
+  if (sourceRel.startsWith('tests/e2e/')) {
+    if (sourceRel.endsWith('.spec.ts') || sourceRel.endsWith('/fixtures.ts')) return null
+    return 'E2E tests must live under tests/e2e/** and use *.spec.ts.'
+  }
+  if (sourceRel.startsWith('tests/figma/')) {
+    return sourceRel.endsWith('.spec.ts')
+      ? null
+      : 'Figma Playwright tests must live under tests/figma/** and use *.spec.ts.'
+  }
+  // Canonical unit-test homes from packages/docs/development/testing.md.
+  if (sourceRel.startsWith('tests/app/') || sourceRel.startsWith('tests/integration/')) {
+    return sourceRel.endsWith('.test.ts')
+      ? null
+      : 'App and integration unit tests must use *.test.ts under tests/app/** or tests/integration/**.'
+  }
+  if (sourceRel.startsWith('tests/helpers/')) return null
+  return 'Tests must live under tests/e2e/** (*.spec.ts), tests/figma/**, tests/app/** or tests/integration/** (*.test.ts), or tests/helpers/**; package unit tests live under packages/<owner>/tests.'
+})
 
 /** Where unit tests live (packages/docs/development/testing.md), as opposed to E2E specs. */
 function isUnitTestPath(sourceRel: string) {
@@ -171,7 +168,7 @@ function isUnitTestPath(sourceRel: string) {
 }
 
 const noUnitAssertionsInE2E = createImportRule(
-  'open-pencil/no-unit-assertions-in-e2e',
+  'onnich/no-unit-assertions-in-e2e',
   (sourceRel, specifier, resolved) => {
     if (!sourceRel.startsWith('tests/e2e/')) return null
     if (specifier === 'bun:test' || (resolved && isUnitTestPath(resolved))) {
@@ -182,7 +179,7 @@ const noUnitAssertionsInE2E = createImportRule(
 )
 
 const noE2EImportsInUnitTests = createImportRule(
-  'open-pencil/no-e2e-imports-in-unit-tests',
+  'onnich/no-e2e-imports-in-unit-tests',
   (sourceRel, _specifier, resolved) => {
     if (!isUnitTestPath(sourceRel)) return null
     if (resolved?.startsWith('tests/e2e/')) {
@@ -192,18 +189,15 @@ const noE2EImportsInUnitTests = createImportRule(
   }
 )
 
-const noRootMarkdownClutter = createFileRule(
-  'open-pencil/no-root-markdown-clutter',
-  (sourceRel) => {
-    if (sourceRel.includes('/')) return null
-    if (!sourceRel.endsWith('.md')) return null
-    if (ROOT_MARKDOWN_ALLOWLIST.has(sourceRel)) return null
-    return 'Do not add ad hoc root Markdown files. Put durable docs under packages/docs/** or update the root allowlist deliberately.'
-  }
-)
+const noRootMarkdownClutter = createFileRule('onnich/no-root-markdown-clutter', (sourceRel) => {
+  if (sourceRel.includes('/')) return null
+  if (!sourceRel.endsWith('.md')) return null
+  if (ROOT_MARKDOWN_ALLOWLIST.has(sourceRel)) return null
+  return 'Do not add ad hoc root Markdown files. Put durable docs under packages/docs/** or update the root allowlist deliberately.'
+})
 
 const noPrototypeOrGeneratedImports = createImportRule(
-  'open-pencil/no-prototype-or-generated-imports',
+  'onnich/no-prototype-or-generated-imports',
   (sourceRel, _specifier, resolved) => {
     if (!resolved) return null
     if (resolved.startsWith('scratch/')) {
@@ -224,7 +218,7 @@ const noPrototypeOrGeneratedImports = createImportRule(
 )
 
 const noPropertyPanelImportsInCanvas = createImportRule(
-  'open-pencil/no-property-panel-imports-in-canvas',
+  'onnich/no-property-panel-imports-in-canvas',
   (sourceRel, _specifier, resolved) => {
     const isCanvasSurface =
       sourceRel === 'src/components/EditorCanvas.vue' ||
@@ -240,7 +234,7 @@ const noPropertyPanelImportsInCanvas = createImportRule(
 )
 
 const noAppImportsInWorkspacePackages = createImportRule(
-  'open-pencil/no-app-imports-in-workspace-packages',
+  'onnich/no-app-imports-in-workspace-packages',
   (sourceRel, specifier, resolved) => {
     const isWorkspacePackage = /^packages\/[^/]+\/src\//.test(sourceRel)
     if (isWorkspacePackage && (specifier.startsWith('@/') || resolved?.startsWith('src/'))) {
@@ -251,14 +245,14 @@ const noAppImportsInWorkspacePackages = createImportRule(
 )
 
 const noPackageInternalsInApp = createImportRule(
-  'open-pencil/no-package-internals-in-app',
+  'onnich/no-package-internals-in-app',
   (sourceRel, specifier, resolved) => {
     if (!sourceRel.startsWith('src/')) return null
     if (
       specifier in PACKAGE_ALIASES ||
       Object.keys(PACKAGE_ALIASES).some((alias) => specifier.startsWith(alias))
     ) {
-      return 'App code must use package public exports such as @open-pencil/core or @open-pencil/vue, not package-local aliases.'
+      return 'App code must use package public exports such as @onnich/core or @onnich/vue, not package-local aliases.'
     }
     if (resolved?.startsWith('packages/')) {
       return 'App code must not import workspace package internals. Use package public exports instead.'
@@ -268,7 +262,7 @@ const noPackageInternalsInApp = createImportRule(
 )
 
 const noForeignPackageLocalAliases = createImportRule(
-  'open-pencil/no-foreign-package-local-aliases',
+  'onnich/no-foreign-package-local-aliases',
   (sourceRel, specifier) => {
     if (sourceRel.startsWith('scripts/') || sourceRel.startsWith('tests/')) return null
     for (const [alias, owner] of Object.entries(PACKAGE_ALIAS_OWNERS)) {
@@ -281,7 +275,7 @@ const noForeignPackageLocalAliases = createImportRule(
 )
 
 const noAppImportsComponentsOrViews = createImportRule(
-  'open-pencil/no-app-imports-components-or-views',
+  'onnich/no-app-imports-components-or-views',
   (sourceRel, _specifier, resolved) => {
     if (!sourceRel.startsWith('src/app/')) return null
     const importsAppComponent =
@@ -294,7 +288,7 @@ const noAppImportsComponentsOrViews = createImportRule(
 )
 
 const noComponentsImportViews = createImportRule(
-  'open-pencil/no-components-import-views',
+  'onnich/no-components-import-views',
   (sourceRel, _specifier, resolved) => {
     if (!sourceRel.startsWith('src/components/')) return null
     if (resolved?.startsWith('src/views/')) {
@@ -305,7 +299,7 @@ const noComponentsImportViews = createImportRule(
 )
 
 const noNonUIImportsInSharedUI = createImportRule(
-  'open-pencil/no-non-ui-imports-in-shared-ui',
+  'onnich/no-non-ui-imports-in-shared-ui',
   (sourceRel, _specifier, resolved) => {
     if (!sourceRel.startsWith('src/components/ui/')) return null
     if (resolved?.startsWith('src/components/') && !resolved.startsWith('src/components/ui/')) {
@@ -331,7 +325,7 @@ const VIEW_ENTRYPOINTS = new Set([
 ])
 
 const noViewsImportedOutsideEntry = createImportRule(
-  'open-pencil/no-views-imported-outside-entry',
+  'onnich/no-views-imported-outside-entry',
   (sourceRel, _specifier, resolved) => {
     if (!resolved?.startsWith('src/views/')) return null
     if (VIEW_ENTRYPOINTS.has(sourceRel)) return null
@@ -359,11 +353,11 @@ const EDITOR_ONLY_MODULES = ['src/app/editor/', 'src/app/shell/']
 const LAZY_EDITOR_MODULES = ['src/components/document-viewer/', 'src/app/document-viewer/']
 
 const noEditorImportsInCloudPortal = createImportRule(
-  'open-pencil/no-editor-imports-in-cloud-portal',
+  'onnich/no-editor-imports-in-cloud-portal',
   (sourceRel, specifier, resolved) => {
     if (!CLOUD_PORTAL_SOURCES.some((prefix) => sourceRel.startsWith(prefix))) return null
     const editorOnly =
-      specifier.startsWith('@open-pencil/canvaskit') ||
+      specifier.startsWith('@onnich/canvaskit') ||
       EDITOR_ONLY_MODULES.some((prefix) => resolved?.startsWith(prefix)) ||
       LAZY_EDITOR_MODULES.some((prefix) => resolved?.startsWith(prefix))
     if (!editorOnly) return null
@@ -373,7 +367,7 @@ const noEditorImportsInCloudPortal = createImportRule(
 
 // A theme is data: the component side wraps it with tv() once and derives its UI type from it.
 const noTailwindVariantsInThemes = createImportRule(
-  'open-pencil/no-tailwind-variants-in-themes',
+  'onnich/no-tailwind-variants-in-themes',
   (sourceRel, specifier) => {
     if (!sourceRel.startsWith('src/theme/')) return null
     if (specifier !== 'tailwind-variants' && !specifier.startsWith('tailwind-variants/'))
@@ -383,7 +377,7 @@ const noTailwindVariantsInThemes = createImportRule(
 )
 
 const noAppImportsInSharedUI = createImportRule(
-  'open-pencil/no-app-imports-in-shared-ui',
+  'onnich/no-app-imports-in-shared-ui',
   (sourceRel, _specifier, resolved) => {
     if (!sourceRel.startsWith('src/components/ui/')) return null
     if (resolved?.startsWith('src/app/')) {
@@ -394,7 +388,7 @@ const noAppImportsInSharedUI = createImportRule(
 )
 
 const noPropertyPanelInternalsOutsidePanel = createImportRule(
-  'open-pencil/no-property-panel-internals-outside-panel',
+  'onnich/no-property-panel-internals-outside-panel',
   (sourceRel, _specifier, resolved) => {
     if (!resolved?.startsWith('src/components/properties/')) return null
     if (sourceRel.startsWith('src/components/properties/')) return null
@@ -406,7 +400,7 @@ const noPropertyPanelInternalsOutsidePanel = createImportRule(
 const MACOS_MODIFIER_GLYPH_PATTERN = /[⌘⌥⌃]/u
 
 const noHardcodedMacOSShortcutGlyphs = createTextRule(
-  'open-pencil/no-hardcoded-macos-shortcut-glyphs',
+  'onnich/no-hardcoded-macos-shortcut-glyphs',
   (sourceRel, content) => {
     if (!sourceRel.endsWith('.vue')) return []
     const diagnostics: Array<{ message: string; line?: number; column?: number }> = []
@@ -428,7 +422,7 @@ const SHARED_TEST_ID_ALLOWLIST = new Set([
 ])
 
 const noProductionTestIdsInSharedLayers = createTextRule(
-  'open-pencil/no-production-test-ids-in-shared-layers',
+  'onnich/no-production-test-ids-in-shared-layers',
   (sourceRel, content) => {
     const inSharedLayer =
       sourceRel.startsWith('src/components/ui/') ||
@@ -454,7 +448,7 @@ const noProductionTestIdsInSharedLayers = createTextRule(
 const SHORTCUT_LABEL_PATTERN = /(?:Shift|Ctrl|Alt|Option|Cmd|Command|⌘|⇧|⌥|⌃)\s*[+)\w]/u
 
 const noShortcutTextInLabels = createTextRule(
-  'open-pencil/no-shortcut-text-in-labels',
+  'onnich/no-shortcut-text-in-labels',
   (sourceRel, content) => {
     if (
       sourceRel !== 'packages/vue/src/i18n/messages.ts' &&
@@ -482,7 +476,7 @@ const noShortcutTextInLabels = createTextRule(
 )
 
 const noUIImportsInCore = createImportRule(
-  'open-pencil/no-ui-imports-in-core',
+  'onnich/no-ui-imports-in-core',
   (sourceRel, specifier) => {
     if (!sourceRel.startsWith('packages/core/src/')) return null
     if (
@@ -490,7 +484,7 @@ const noUIImportsInCore = createImportRule(
       specifier.startsWith('@vueuse/') ||
       specifier === 'reka-ui' ||
       specifier.startsWith('#vue/') ||
-      specifier.startsWith('@open-pencil/vue')
+      specifier.startsWith('@onnich/vue')
     ) {
       return 'Core must stay framework-agnostic and cannot import Vue/UI modules.'
     }
@@ -498,8 +492,8 @@ const noUIImportsInCore = createImportRule(
   }
 )
 
-export const openPencilArchitecturePlugin = {
-  meta: { name: 'open-pencil-architecture', version: '0.0.0' },
+export const onnichArchitecturePlugin = {
+  meta: { name: 'onnich-architecture', version: '0.0.0' },
   ruleDefinitions: [
     preferDomainFoldersOverFilenamePrefixes,
     noCrossPackageReexportShims,

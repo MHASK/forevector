@@ -17,7 +17,7 @@ import IconZai from '~icons/ai/zai'
 
 import type { AILogo } from '@/app/forevector/ai/agent-logo'
 
-/** Forevector: each AI system's logo as the app draws it in its interface (`agent-logo.ts`). */
+/** Each AI system's logo as the app draws it in its interface (`agent-logo.ts`). */
 export const AI_LOGO_ICONS: Readonly<Record<AILogo, Component>> = {
   anthropic: IconAnthropic,
   antigravity: IconAntigravity,

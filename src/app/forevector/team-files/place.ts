@@ -1,5 +1,5 @@
 /**
- * Forevector: where the file a tab shows lives, said plainly under its name. A file shared live
+ * Where the file a tab shows lives, said plainly under its name. A file shared live
  * lives on the devices of the people in its room; a file on a team server that stores team files
  * is also kept there; one a server that stopped storing them kept from before stays there, view
  * only, until someone saves a copy.

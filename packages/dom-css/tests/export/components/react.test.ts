@@ -34,7 +34,7 @@ import { createElement, type ComponentType } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import ts from 'typescript'
 
-import { cssRules, fileText } from '@open-pencil/test-support/dom-css'
+import { cssRules, fileText } from '@onnich/test-support/dom-css'
 
 /** The packages generated code imports, linked so it resolves them as an app would. */
 const APP_PACKAGES = [
@@ -47,7 +47,7 @@ const APP_PACKAGES = [
   '@types/react'
 ]
 
-const output = await mkdtemp(join(tmpdir(), 'open-pencil-react-'))
+const output = await mkdtemp(join(tmpdir(), 'onnich-react-'))
 await mkdir(join(output, 'node_modules'))
 await mkdir(join(output, 'node_modules', '@iconify'))
 await mkdir(join(output, 'node_modules', '@types'))

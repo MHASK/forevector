@@ -2,15 +2,15 @@
 import { templateRef } from '@vueuse/core'
 import { nextTick, watch } from 'vue'
 
-import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useViewportKind } from '@onnich/vue/editor/viewport-kind'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { activeTab } from '@/app/tabs'
 
 import { fileBrowser } from './ui'
 
 /**
- * Forevector: the file browser's search, at the top of its sidebar as Figma's is. It searches the
+ * The file browser's search, at the top of its sidebar as Figma's is. It searches the
  * files Home lists, and takes focus when Home shows, as the search above the files did.
  */
 const query = defineModel<string>({ required: true })

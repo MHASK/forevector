@@ -12,7 +12,7 @@ export {
 } from './read-only'
 export { DEFAULT_SNAPPING_PREFERENCES } from './preferences'
 export type { SnappingPreferences } from './preferences'
-// Forevector: Nudge amount.
+// Nudge amount.
 export { DEFAULT_NUDGE_PREFERENCES } from './preferences'
 export type { NudgePreferences } from './preferences'
 export { createDocumentGraph } from './document-settings'
@@ -81,9 +81,9 @@ export type {
   PathEdits
 } from './views'
 export type { ShaderRasterizer } from './shaders/types'
-// Forevector: Motion mode's playhead on the canvas.
+// Motion mode's playhead on the canvas.
 export type { MotionPreview } from './motion/preview'
-// Forevector: video clips placed on the canvas.
+// Video clips placed on the canvas.
 export { videoFill, type VideoClipInfo, type VideoReader } from './clipboard/video'
 export { editsHandlesOnly } from './vector/limits'
 export type { NodeEditExitOptions, NodeEditOptions, NodeEditState } from './vector/types'
@@ -100,7 +100,7 @@ export type {
 export type { ExposableComponentField } from './components/authoring/context'
 export type { VariableTokenFields } from './variables/actions'
 export { reapplyInstanceComponentProperties } from './components/properties'
-// Forevector: the properties the instance Reset menu names.
+// The properties the instance Reset menu names.
 export { OVERRIDE_PROPERTIES, type OverrideProperty } from './components/overrides'
 export { createGuideActions } from './guides'
 export { createPageLayouts } from './pages/layouts'
@@ -151,7 +151,7 @@ export type {
   MeshEdit,
   Tool
 } from './types'
-// Forevector: find and replace: layer search, text replace, and colour and variable replace.
+// Find and replace: layer search, text replace, and colour and variable replace.
 export {
   findLayers,
   isLayerSearchQuery,

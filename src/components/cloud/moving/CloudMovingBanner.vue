@@ -2,7 +2,7 @@
 import { getLocalTimeZone } from '@internationalized/date'
 import { computed } from 'vue'
 
-import { useLocale, useMessages } from '@open-pencil/vue/i18n'
+import { useLocale, useMessages } from '@onnich/vue/i18n'
 
 import { CLOUD_MOVE_DAY, isMovingSite, movedURL } from '@/app/cloud/moving'
 import { formatDate } from '@/app/i18n/date'
@@ -10,7 +10,7 @@ import AppBanner from '@/components/ui/feedback/AppBanner.vue'
 import { OFFICIAL_CLOUD_URL } from '@/constants'
 
 /**
- * On the web app's old address only: OpenPencil is moving to the official Cloud site, files kept
+ * On the web app's old address only: Onnich is moving to the official Cloud site, files kept
  * in this browser stay behind, and the same page opens there. It stays until the address
  * redirects, so nobody loses files to a notice they closed once.
  */

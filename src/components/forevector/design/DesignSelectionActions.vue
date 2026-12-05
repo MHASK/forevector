@@ -18,10 +18,10 @@ import {
 } from 'reka-ui'
 import { computed, shallowRef } from 'vue'
 
-import type { OverrideProperty } from '@open-pencil/core'
-import { useEditorCommands } from '@open-pencil/vue/editor/commands'
-import { useSelectionState } from '@open-pencil/vue/editor/selection-state'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { OverrideProperty } from '@onnich/core'
+import { useEditorCommands } from '@onnich/vue/editor/commands'
+import { useSelectionState } from '@onnich/vue/editor/selection-state'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { RESET_LABELS } from '@/app/forevector/instances/reset'

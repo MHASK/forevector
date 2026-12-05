@@ -4,7 +4,7 @@ import { getCurrentWindow } from '@tauri-apps/api/window'
 import { platform } from '@tauri-apps/plugin-os'
 import { shallowRef } from 'vue'
 
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import type { Rect } from '@onnich/scene-graph/primitives'
 
 import { IS_TAURI } from '@/constants'
 

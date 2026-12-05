@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { SelectSeparator } from 'reka-ui'
 
-import { panelNumber } from '@open-pencil/core/geometry'
-import type { LayoutSizing } from '@open-pencil/scene-graph'
-import type { SizeLimitProp } from '@open-pencil/vue/controls/layout'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useRetainedPopup } from '@open-pencil/vue/lifecycle/retention'
-import { useLayoutControlsContext } from '@open-pencil/vue/primitives/LayoutControls'
+import { panelNumber } from '@onnich/core/geometry'
+import type { LayoutSizing } from '@onnich/scene-graph'
+import type { SizeLimitProp } from '@onnich/vue/controls/layout'
+import { useMessages } from '@onnich/vue/i18n'
+import { useRetainedPopup } from '@onnich/vue/lifecycle/retention'
+import { useLayoutControlsContext } from '@onnich/vue/primitives/LayoutControls'
 
 import { useLayoutRows } from '@/app/forevector/design/use-layout-rows'
 import type { SizeAxisFieldProps } from '@/components/properties/layout/size/types'
@@ -82,7 +82,7 @@ function handleSelect(value: SizeSelectValue) {
 </script>
 
 <template>
-  <!-- Forevector: the menu offers only the sizings the layer's place allows (Fill in an auto
+  <!-- The menu offers only the sizings the layer's place allows (Fill in an auto
   layout flow, Hug for an auto layout frame or text), and min and max only where they apply. With
   nothing to choose the field has no chevron. As in the reference, a Hug or Fill size shows its
   mode in place of the number until the field is edited; a typed number makes it Fixed. -->

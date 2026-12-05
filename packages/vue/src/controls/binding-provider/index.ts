@@ -8,9 +8,9 @@ export {
   useBindingProvider
 } from '#vue/controls/binding-provider/context'
 export {
-  useOpenPencilBindingProvider,
-  type OpenPencilBindingProviderOptions
-} from '#vue/controls/binding-provider/open-pencil'
+  useOnnichBindingProvider,
+  type OnnichBindingProviderOptions
+} from '#vue/controls/binding-provider/onnich'
 export {
   createAndBindNumberVariable,
   useNumberBindingProvider

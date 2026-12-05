@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { LAYOUT_AFFECTING_KEYS } from '@open-pencil/scene-graph/fields'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { LAYOUT_AFFECTING_KEYS } from '@onnich/scene-graph/fields'
 
 /** Edits that make saved geometry stale: layout fields, visibility, and text laid out again. */
 const LAYOUT_EDIT_FIELDS: ReadonlySet<string> = new Set([
@@ -29,7 +29,7 @@ function graphState<T>(states: WeakMap<SceneGraph, T>, graph: SceneGraph, create
 }
 
 /**
- * Forevector: what building one frame's flex tree reads again for every child and does not change:
+ * What building one frame's flex tree reads again for every child and does not change:
  * each frame's flow, whether it changed, and whether saved sizes fill a parent. Read afresh for
  * every child, a frame of a few hundred layers took a quarter of a second to lay out.
  */
@@ -40,7 +40,7 @@ interface FlexBuildMemo {
 }
 let flexBuildMemo: FlexBuildMemo | null = null
 
-/** Forevector: runs `build`, a flex tree's build, reading each frame's flow once. */
+/** Runs `build`, a flex tree's build, reading each frame's flow once. */
 export function duringFlexBuild<T>(build: () => T): T {
   if (flexBuildMemo) return build()
   flexBuildMemo = { flows: new Map(), changed: new Map(), fits: new Map() }
@@ -51,7 +51,7 @@ export function duringFlexBuild<T>(build: () => T): T {
   }
 }
 
-/** Forevector: `compute` once per key while a flex tree is built, every time otherwise. */
+/** `compute` once per key while a flex tree is built, every time otherwise. */
 export function fitDuringFlexBuild(key: string, compute: () => boolean): boolean {
   const fits = flexBuildMemo?.fits
   if (!fits) return compute()

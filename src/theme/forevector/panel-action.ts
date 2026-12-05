@@ -1,5 +1,5 @@
 /**
- * Forevector: a full-width action button in a properties section, such as Add auto layout and Wrap
+ * A full-width action button in a properties section, such as Add auto layout and Wrap
  * in auto layout. It is the elevated control, 24 tall with radius 6, its label 12px at weight 500 in
  * gray-1 and its shortcut after it in gray-3, as the measured panel's Add flex button.
  */

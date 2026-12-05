@@ -6,8 +6,8 @@
  */
 import { computed, ref, watch } from 'vue'
 
-import { colorToCSS, colorToHexRaw, tryParseColor } from '@open-pencil/scene-graph/color'
-import type { KeyframeValue } from '@open-pencil/scene-graph/motion'
+import { colorToCSS, colorToHexRaw, tryParseColor } from '@onnich/scene-graph/color'
+import type { KeyframeValue } from '@onnich/scene-graph/motion'
 
 import type { MotionPropertyId } from '@/app/forevector/motion/keyframes'
 import NumberField from '@/components/inputs/NumberField.vue'

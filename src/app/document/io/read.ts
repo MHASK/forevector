@@ -1,9 +1,9 @@
 import { filename } from 'pathe/utils'
 
-import { resolveEditorProfile, type Editor } from '@open-pencil/core'
-import { stopFigReaderWorker } from '@open-pencil/core/io/formats/fig'
-import { errorMessage } from '@open-pencil/std/errors'
-import { nextFrame } from '@open-pencil/vue/shared/frame'
+import { resolveEditorProfile, type Editor } from '@onnich/core'
+import { stopFigReaderWorker } from '@onnich/core/io/formats/fig'
+import { errorMessage } from '@onnich/std/errors'
+import { nextFrame } from '@onnich/vue/shared/frame'
 
 import { describeDiagnosticError, recordDocumentFailure } from '@/app/diagnostics'
 import { viewDiagnosticsAction } from '@/app/diagnostics/view'

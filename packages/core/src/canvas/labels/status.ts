@@ -1,8 +1,8 @@
-import type { Canvas, Paragraph } from '@open-pencil/canvaskit'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import type { Color, Rect, Vector } from '@open-pencil/scene-graph/primitives'
-import type { StatusState } from '@open-pencil/scene-graph/statuses'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
+import type { Canvas, Paragraph } from '@onnich/canvaskit'
+import Matrix, { type Mat3 } from '@onnich/scene-graph/matrix'
+import type { Color, Rect, Vector } from '@onnich/scene-graph/primitives'
+import type { StatusState } from '@onnich/scene-graph/statuses'
+import { maxOf, minOf } from '@onnich/std/arrays'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 import {

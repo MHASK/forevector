@@ -1,9 +1,9 @@
 import { sum } from 'es-toolkit'
 
-import { dimension, parseCSSNumber } from '@open-pencil/scene-graph/css'
-import { computeBounds } from '@open-pencil/scene-graph/geometry'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { appendAll } from '@open-pencil/std/arrays'
+import { dimension, parseCSSNumber } from '@onnich/scene-graph/css'
+import { computeBounds } from '@onnich/scene-graph/geometry'
+import type { Rect } from '@onnich/scene-graph/primitives'
+import { appendAll } from '@onnich/std/arrays'
 
 import type { DesignElement, DesignLayout } from '../types'
 import { laysOutLines } from './white-space'
@@ -42,7 +42,7 @@ function lineTextNodes(element: Element, view: DocumentView): Text[] {
   const texts: Text[] = []
   for (const child of Array.from(element.childNodes)) {
     if (child instanceof view.Text) {
-      // Forevector: white space a `pre` keeps lays out lines too (`./white-space`).
+      // White space a `pre` keeps lays out lines too (`./white-space`).
       if (laysOutLines(child, (element) => view.getComputedStyle(element))) texts.push(child)
     } else if (child instanceof view.Element) {
       if (isInlineFlow(view.getComputedStyle(child).display)) {
@@ -106,7 +106,7 @@ interface LineMeasure {
  */
 function lineMeasure(host: Element, view: DocumentView): LineMeasure {
   const document = host.ownerDocument
-  const probe = document.createElement('openpencil-line-probe')
+  const probe = document.createElement('onnich-line-probe')
   probe.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;visibility:hidden'
   const root = probe.attachShadow({ mode: 'open' })
   host.append(probe)

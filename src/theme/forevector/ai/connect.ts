@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: the parts of connecting AI that the first run's rows (`theme/forevector/onboarding.ts`)
+ * The parts of connecting AI that the first run's rows (`theme/forevector/onboarding.ts`)
  * don't already draw, from Aura's first-run Agents step (aura-shell `ConnectAgentScreen.tsx`):
  *
  * - `.ui-cloud-setup-missing`: a bordered box (radius 8, padded 16) saying what is missing, its

@@ -3,6 +3,8 @@ import * as v from 'valibot'
 import { automationMessageTextSchema, type AutomationMessage } from './schema'
 
 export {
+  AGENT_SESSION_HEARTBEAT_MS,
+  AGENT_SESSION_SILENT_MS,
   AUTOMATION_SUPERSEDED_CLOSE_CODE,
   automationCancelSchema,
   automationMessageSchema,

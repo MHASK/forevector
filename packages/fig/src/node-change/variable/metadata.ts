@@ -1,4 +1,4 @@
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
 import {
   CODE_SYNTAX_PLATFORMS,
   VARIABLE_SCOPES,
@@ -7,7 +7,7 @@ import {
   type Variable,
   type VariableCollection,
   type VariableScope
-} from '@open-pencil/scene-graph'
+} from '@onnich/scene-graph'
 
 import { extractPluginData, mergePluginData } from '../plugin-data'
 import {

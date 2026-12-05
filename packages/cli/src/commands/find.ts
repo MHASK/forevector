@@ -1,6 +1,6 @@
 import { defineCommand } from 'citty'
 
-import type { FindNodesResult } from '@open-pencil/core/tools'
+import type { FindNodesResult } from '@onnich/core/tools'
 
 import { pageOptions } from '#cli/app/target'
 import { printNodeResults } from '#cli/format'
@@ -15,7 +15,7 @@ export default defineCommand({
       required: false
     },
     name: { type: 'string', description: 'Node name (partial match, case-insensitive)' },
-    // Forevector: text layers by their words, as the layers panel's search finds them.
+    // Text layers by their words, as the layers panel's search finds them.
     text: { type: 'string', description: 'Text layer content (partial match, case-insensitive)' },
     type: { type: 'string', description: 'Node type: FRAME, TEXT, RECTANGLE, INSTANCE, etc.' },
     limit: { type: 'string', description: 'Max results (default: 100)', default: '100' },

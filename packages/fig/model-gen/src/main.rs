@@ -1,8 +1,8 @@
-//! Writes `packages/fig/crate/src/model.rs`, the `open-pencil-fig` crate's typed records, from the
+//! Writes `packages/fig/crate/src/model.rs`, the `onnich-fig` crate's typed records, from the
 //! Kiwi schema the TypeScript reader decodes with (`packages/kiwi/src/fig/schema/fig.kiwi`): every
 //! definition a `NodeChange` reaches, deserialized from a file through serde.
 //!
-//! usage: `cargo run -p open-pencil-fig-model-gen [-- --check]`
+//! usage: `cargo run -p onnich-fig-model-gen [-- --check]`
 
 mod names;
 mod node_change;
@@ -51,8 +51,10 @@ fn run() -> Result<String, String> {
         return if current == source {
             Ok(String::new())
         } else {
-            Err("crate/src/model.rs is older than fig.kiwi; run cargo run -p open-pencil-fig-model-gen"
-                .to_owned())
+            Err(
+                "crate/src/model.rs is older than fig.kiwi; run cargo run -p onnich-fig-model-gen"
+                    .to_owned(),
+            )
         };
     }
     std::fs::write(&output, source).map_err(|error| format!("{OUTPUT}: {error}"))?;

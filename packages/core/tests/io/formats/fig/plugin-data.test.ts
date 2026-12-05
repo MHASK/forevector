@@ -1,14 +1,14 @@
 import { describe, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { materializeDocument } from '@open-pencil/fig'
-import { initCodec, type NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { deduplicateNodeChangePluginData } from '@open-pencil/kiwi/fig/parse'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { parseFixture } from '@open-pencil/test-support/fig/fixtures'
-import { uint8ArrayToArrayBuffer } from '@open-pencil/test-support/paths'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { materializeDocument } from '@onnich/fig'
+import { initCodec, type NodeChange } from '@onnich/kiwi/fig/codec'
+import { deduplicateNodeChangePluginData } from '@onnich/kiwi/fig/parse'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
+import { parseFixture } from '@onnich/test-support/fig/fixtures'
+import { uint8ArrayToArrayBuffer } from '@onnich/test-support/paths'
 function doc(): NodeChange {
   return {
     guid: { sessionID: 0, localID: 0 },
@@ -427,11 +427,11 @@ describe('plugin data namespace collision guards', () => {
     const keys = frame.getPluginDataKeys()
     expect(keys).toContain('foo')
     expect(keys).toContain('foo/bar')
-    expect(keys).not.toContain('open-pencil/bar')
+    expect(keys).not.toContain('onnich/bar')
     expect(keys).not.toContain('bar')
   })
 
-  test('getSharedPluginData does not read private open-pencil plugin data', () => {
+  test('getSharedPluginData does not read private onnich plugin data', () => {
     const graph = new SceneGraph()
     const api = new FigmaAPI(graph)
     const frame = api.createFrame()
@@ -449,7 +449,7 @@ describe('plugin data namespace collision guards', () => {
     expect(privateValue).toBe('RTL')
   })
 
-  test('setSharedPluginData does not delete private open-pencil plugin data', () => {
+  test('setSharedPluginData does not delete private onnich plugin data', () => {
     const graph = new SceneGraph()
     const api = new FigmaAPI(graph)
     const frame = api.createFrame()
@@ -471,11 +471,11 @@ describe('plugin data namespace collision guards', () => {
     // And the private data key list does not include the shared-format key
     const keys = frame.getPluginDataKeys()
     expect(keys).toContain('layoutDirection')
-    expect(keys).not.toContain('open-pencil/custom-key')
+    expect(keys).not.toContain('onnich/custom-key')
     expect(keys).not.toContain('custom-key')
   })
 
-  test('getSharedPluginDataKeys does not leak private open-pencil keys', () => {
+  test('getSharedPluginDataKeys does not leak private onnich keys', () => {
     const graph = new SceneGraph()
     const api = new FigmaAPI(graph)
     const frame = api.createFrame()
@@ -489,7 +489,7 @@ describe('plugin data namespace collision guards', () => {
     const sharedKeys = frame.getSharedPluginDataKeys('open-pencil')
     expect(sharedKeys).not.toContain('textDirection')
 
-    // Non-open-pencil shared data is accessible
+    // Non-onnich shared data is accessible
     const tokensKeys = frame.getSharedPluginDataKeys('tokens')
     expect(tokensKeys).toContain('accent')
   })

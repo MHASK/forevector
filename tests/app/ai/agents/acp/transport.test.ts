@@ -3,9 +3,9 @@ import { describe, expect, test } from 'bun:test'
 import type { SessionUpdate, ToolCallUpdate } from '@agentclientprotocol/sdk/unstable'
 import { readUIMessageStream, type UIMessage, type UIMessageChunk } from 'ai'
 
-import type { ACPAgentDef } from '@open-pencil/core/constants'
-import { appendAll } from '@open-pencil/std/arrays'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { ACPAgentDef } from '@onnich/core/constants'
+import { appendAll } from '@onnich/std/arrays'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { createUpdateMapper } from '@/app/ai/agents/acp/events'
 import { formatConnectionError } from '@/app/ai/agents/acp/session'
@@ -139,7 +139,7 @@ describe('an ACP turn in the chat', () => {
     const parts = await transcript([
       text('I’ll inspect '),
       text('the page.'),
-      codexCall('tomadora', 'get_page_tree', {}),
+      codexCall('onnich', 'get_page_tree', {}),
       codexDone(mcpText({ children: [] })),
       text('Done.')
     ])
@@ -167,9 +167,9 @@ describe('an ACP turn in the chat', () => {
     expect(parts[0]).toMatchObject({ text: 'Plan the grid' })
   })
 
-  test('OpenPencil’s own tools show as the built-in chat’s, with their arguments and result', async () => {
+  test('Onnich’s own tools show as the built-in chat’s, with their arguments and result', async () => {
     const [call] = await transcript([
-      codexCall('tomadora', 'render', { jsx: '<Frame name="Calendar" />' }),
+      codexCall('onnich', 'render', { jsx: '<Frame name="Calendar" />' }),
       codexDone(mcpText({ id: '1:2', name: 'Calendar' }))
     ])
     expect(shown(expectDefined(call, 'tool part'))).toMatchObject({
@@ -182,7 +182,7 @@ describe('an ACP turn in the chat', () => {
 
   test('an exported image is passed on as the built-in chat holds it', async () => {
     const [call] = await transcript([
-      codexCall('tomadora', 'export_image', { ids: ['1:2'] }),
+      codexCall('onnich', 'export_image', { ids: ['1:2'] }),
       codexDone({ content: [{ type: 'image', data: 'iVBORw0KGgo=', mimeType: 'image/png' }] })
     ])
     expect(shown(expectDefined(call, 'tool part'))?.output).toEqual({
@@ -193,9 +193,9 @@ describe('an ACP turn in the chat', () => {
 
   test('a tool error shows as a failed call with the tool’s message', async () => {
     const parts = await transcript([
-      codexCall('tomadora', 'describe', { id: '9:9' }, 'a'),
+      codexCall('onnich', 'describe', { id: '9:9' }, 'a'),
       codexDone(mcpText({ error: 'Node 9:9 not found' }, true), null, 'a'),
-      codexCall('tomadora', 'describe', { id: '9:9' }, 'b'),
+      codexCall('onnich', 'describe', { id: '9:9' }, 'b'),
       codexDone(null, { message: 'tool call timed out' }, 'b')
     ])
     expect(parts.map((part) => shown(part))).toMatchObject([
@@ -218,8 +218,8 @@ describe('an ACP turn in the chat', () => {
     })
   })
 
-  test('Claude’s calls to OpenPencil’s tools show the same way, input arriving later', async () => {
-    const meta = { claudeCode: { toolName: 'mcp__tomadora__render' } }
+  test('Claude’s calls to Onnich’s tools show the same way, input arriving later', async () => {
+    const meta = { claudeCode: { toolName: 'mcp__onnich__render' } }
     const [call] = await transcript([
       {
         sessionUpdate: 'tool_call',
@@ -252,12 +252,12 @@ describe('an ACP turn in the chat', () => {
     })
   })
 
-  test('Cursor’s calls to OpenPencil’s tools show the same way, named by their first update', async () => {
+  test('Cursor’s calls to Onnich’s tools show the same way, named by their first update', async () => {
     const [call] = await transcript([
       cursorStart('MCP: tool', 'other'),
       cursorUpdate({
-        title: 'tomadora: get_current_page',
-        rawInput: { providerIdentifier: 'tomadora', toolName: 'get_current_page', args: {} }
+        title: 'onnich: get_current_page',
+        rawInput: { providerIdentifier: 'onnich', toolName: 'get_current_page', args: {} }
       }),
       cursorUpdate({ status: 'in_progress' }),
       cursorUpdate({ status: 'completed', rawOutput: { success: true } })
@@ -283,11 +283,11 @@ describe('an ACP turn in the chat', () => {
     })
   })
 
-  test('Grok Build’s calls to OpenPencil’s tools show the same way, with their result or error', async () => {
+  test('Grok Build’s calls to Onnich’s tools show the same way, with their result or error', async () => {
     const [done, failed] = await transcript([
-      grokCall('grok-1', 'tomadora__get_node', { id: '1:2' }),
+      grokCall('grok-1', 'onnich__get_node', { id: '1:2' }),
       grokDone('grok-1', { OkayOutput: JSON.stringify({ id: '1:2', name: 'Card' }) }),
-      grokCall('grok-2', 'tomadora__describe', { id: '9:9' }),
+      grokCall('grok-2', 'onnich__describe', { id: '9:9' }),
       grokDone('grok-2', { Error: JSON.stringify({ error: 'Node 9:9 not found' }) })
     ])
     expect(shown(expectDefined(done, 'tool part'))).toMatchObject({
@@ -315,9 +315,9 @@ describe('an ACP turn in the chat', () => {
     })
   })
 
-  test('Antigravity CLI’s calls to OpenPencil’s tools show by name, without its summary', async () => {
+  test('Antigravity CLI’s calls to Onnich’s tools show by name, without its summary', async () => {
     const [own, other] = await transcript([
-      antigravityCall('agy-1', 'mcp_tomadora_get_node', { id: '1:2' }),
+      antigravityCall('agy-1', 'mcp_onnich_get_node', { id: '1:2' }),
       { sessionUpdate: 'tool_call_update', toolCallId: 'agy-1', status: 'completed' },
       antigravityCall('agy-2', 'mcp_github_create_issue', { title: 'Bug' })
     ])
@@ -331,7 +331,7 @@ describe('an ACP turn in the chat', () => {
 
   test('Antigravity CLI’s calls through call_mcp_tool show as the tool they ran', async () => {
     const [call] = await transcript([
-      antigravityCall('agy-1', 'mcp_tomadora_call_mcp_tool', {
+      antigravityCall('agy-1', 'mcp_onnich_call_mcp_tool', {
         toolName: 'create_shape',
         arguments: { type: 'FRAME', width: 200, height: 100 }
       })
@@ -371,7 +371,7 @@ describe('an ACP turn in the chat', () => {
       {
         sessionUpdate: 'tool_call',
         toolCallId: 'mcp_startup.tomadora',
-        title: 'mcp__tomadora__startup',
+        title: 'mcp__onnich__startup',
         kind: 'other',
         status: 'failed',
         content: [{ type: 'content', content: { type: 'text', text: 'failed to start' } }]

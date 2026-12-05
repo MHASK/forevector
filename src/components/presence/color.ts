@@ -1,5 +1,5 @@
-import { colorToCSS, darkenForContrast } from '@open-pencil/scene-graph/color'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import { colorToCSS, darkenForContrast } from '@onnich/scene-graph/color'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 /**
  * A person's color for white text drawn on it, such as their avatar's initials or the follow

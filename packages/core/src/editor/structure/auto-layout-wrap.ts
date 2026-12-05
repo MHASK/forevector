@@ -1,7 +1,7 @@
-import type { LayoutMode, SceneNode } from '@open-pencil/scene-graph'
-import { getAxisAlignedBoundsInParent } from '@open-pencil/scene-graph/coordinate'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
+import type { LayoutMode, SceneNode } from '@onnich/scene-graph'
+import { getAxisAlignedBoundsInParent } from '@onnich/scene-graph/coordinate'
+import type { Rect } from '@onnich/scene-graph/primitives'
+import { maxOf, minOf } from '@onnich/std/arrays'
 
 import { wrapParentId } from '#core/editor/structure/container-wrap'
 import type { EditorContext } from '#core/editor/types'

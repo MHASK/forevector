@@ -4,10 +4,11 @@
  * artboards and notes wholly inside it, as a Figma section carries its frames. The drop is one
  * step to undo.
  */
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import { guides, snapRect, SNAP_DISTANCE } from './guides'
 import { SECTION } from './notes'
+import type { NoteSpec } from './project'
 import {
   boardSpec,
   camera,
@@ -50,7 +51,7 @@ function within(rect: Rect, box: Rect): boolean {
 
 /** The page's artboards and notes as places to move, each with its box. */
 function placed(): { id: string; target: Vector; rect: Rect }[] {
-  const notes = project.value?.manifest.notes ?? {}
+  const notes: Partial<Record<string, NoteSpec>> = project.value?.manifest.notes ?? {}
   const boards = pageBoards.value.flatMap((name) => {
     const spec = boardSpec(name)
     return spec ? [{ id: name, target: spec, rect: spec }] : []

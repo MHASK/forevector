@@ -1,9 +1,9 @@
 import * as v from 'valibot'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { getAxisAlignedBoundsInParent } from '@open-pencil/scene-graph/coordinate'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { applyGraphTransfer, prepareGraphTransfer } from '@open-pencil/scene-graph/transfer'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { getAxisAlignedBoundsInParent } from '@onnich/scene-graph/coordinate'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import { applyGraphTransfer, prepareGraphTransfer } from '@onnich/scene-graph/transfer'
 
 import {
   agentFinished,
@@ -19,7 +19,7 @@ import { importIconMatcher } from '@/app/editor/icons/provider'
 import { fetchPublicPage } from '@/app/forevector/import-url/page'
 
 /**
- * Forevector: `import_html`, how an agent's HTML becomes editable layers (the blend: layers are
+ * `import_html`, how an agent's HTML becomes editable layers (the blend: layers are
  * the master copy, HTML only a way in). The page is laid out as the app's own browser lays it
  * out, at the width and height given, and its layers land in one frame the size of that window,
  * on the agent's page, as one undo step. Nothing moves the person's page, selection, or view.

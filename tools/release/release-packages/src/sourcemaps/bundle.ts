@@ -1,12 +1,12 @@
 import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
-/** The PostHog release every OpenPencil build's chunks are associated with, by version. */
-export const POSTHOG_RELEASE_NAME = 'openpencil'
+/** The PostHog release every Onnich build's chunks are associated with, by version. */
+export const POSTHOG_RELEASE_NAME = 'onnich'
 
 /** The release asset holding a version's source maps, beside its installers. */
 export function sourceMapsAssetName(version: string): string {
-  return `OpenPencil_${version}_sourcemaps.tar.gz`
+  return `Onnich_${version}_sourcemaps.tar.gz`
 }
 
 /** Every `.map` file under `dist`, as paths relative to it, sorted. */
@@ -32,7 +32,7 @@ export async function assertInjectedChunks(
   options: { linked?: boolean } = {}
 ): Promise<void> {
   if (maps.length === 0) {
-    throw new Error(`No source maps in ${dist}; release builds need VITE_OPENPENCIL_FEEDBACK=on`)
+    throw new Error(`No source maps in ${dist}; release builds need VITE_ONNICH_FEEDBACK=on`)
   }
   for (const map of maps) {
     const chunk = map.slice(0, -'.map'.length)

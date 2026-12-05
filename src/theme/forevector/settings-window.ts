@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: Settings as a page of its own, laid out as Aura's (`settings-layout.tsx` and
+ * Settings as a page of its own, laid out as Aura's (`settings-layout.tsx` and
  * `interface.css`): a 256px sidebar in the sidebar colour, its 40px header holding Back at the end,
  * the account, a 28px search on the page colour with ⌘F at its end, then the pages in groups, each
  * group named in 12px over 32px rows of 14px labels, the open one in `--ui-sidebar-fg`

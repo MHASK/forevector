@@ -1,6 +1,6 @@
 import { omit } from 'es-toolkit'
 
-import { maxOf, minOf } from '@open-pencil/std/arrays'
+import { maxOf, minOf } from '@onnich/std/arrays'
 
 import type { Fill, SceneNode, Stroke, VectorNetwork } from '../types'
 import { readIcon, readIconTint } from './model'

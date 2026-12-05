@@ -1,7 +1,7 @@
 import { shallowRef } from 'vue'
 
-import { CloudAPIError } from '@open-pencil/cloud/client'
-import type { DocumentReportReason } from '@open-pencil/cloud/contract'
+import { CloudAPIError } from '@onnich/cloud/client'
+import type { DocumentReportReason } from '@onnich/cloud/contract'
 
 import type { EditorStore } from '@/app/editor/session'
 

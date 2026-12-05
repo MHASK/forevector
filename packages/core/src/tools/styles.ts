@@ -1,12 +1,12 @@
 /**
- * Forevector: the document's shared styles for agents. Text styles came only from
+ * The document's shared styles for agents. Text styles came only from
  * `import_design_tokens`, and nothing put a layer on one: an agent asked for "a text style set"
  * made the styles, then set every text's font by hand. `list_styles` names them, `apply_style`
  * puts layers on one, as picking it in the panel does.
  */
 import * as v from 'valibot'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@onnich/std/errors'
 
 import type { FigmaAPI } from '#core/figma-api'
 import {

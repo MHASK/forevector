@@ -5,7 +5,7 @@ import {
   runCommand,
   type CommandRequest,
   type PackageManifest
-} from '@open-pencil/package-artifacts-tools'
+} from '@onnich/package-artifacts-tools'
 
 import { runPackageChecks } from '../checks/run'
 
@@ -55,12 +55,12 @@ export async function verifyPublicImports(
 ): Promise<void> {
   // The stdio server starts on import; the runtime assets module imports `?url` assets, which
   // only a Vite build resolves, and the plugin's Vite build test covers it instead. Cloud's
-  // Cloudflare runtime imports `cloudflare:workers`, which only Workers resolve; CI bundles the
-  // official Workers with it (`tools/ci/cloud-deploy/src/bundle.ts`).
+  // Cloudflare runtime imports `cloudflare:workers`, which only Workers resolve; CI runs the
+  // Worker under wrangler dev instead (`test:e2e:cloudflare`).
   const skipped = new Set([
-    '@open-pencil/mcp/stdio',
-    '@open-pencil/core/runtime-assets/install',
-    '@open-pencil/cloud/runtime/cloudflare'
+    '@onnich/mcp/stdio',
+    '@onnich/core/runtime-assets/install',
+    '@onnich/cloud/runtime/cloudflare'
   ])
   const specifiers = manifests
     .flatMap(concreteImportSpecifiers)
@@ -91,19 +91,8 @@ export async function verifyRuntimeScenarios(
 
 export async function verifyPackageBinaries(consumerDirectory: string): Promise<void> {
   const binaryDirectory = join(consumerDirectory, 'node_modules', '.bin')
-  // Forevector: Tomadora's command names, and upstream's, which stay installed as aliases.
-  const binaries = [
-    'tomadora',
-    'tomadora-mcp',
-    'tomadora-mcp-http',
-    'tomadora-cloud',
-    'tomadora-services',
-    'openpencil',
-    'openpencil-mcp',
-    'openpencil-mcp-http',
-    'openpencil-cloud',
-    'openpencil-services'
-  ]
+  // The command names the packages install.
+  const binaries = ['onnich', 'onnich-mcp', 'onnich-mcp-http', 'onnich-cloud', 'onnich-services']
   for (const runtime of RUNTIMES) {
     for (const binary of binaries) {
       await runCommand({

@@ -1,6 +1,6 @@
-import type { DocumentChange, PageSnapshot } from '@open-pencil/core'
-import type { StepBudget } from '@open-pencil/core/tools'
-import type { UndoEntry } from '@open-pencil/scene-graph/undo'
+import type { DocumentChange, PageSnapshot } from '@onnich/core'
+import type { StepBudget } from '@onnich/core/tools'
+import type { UndoEntry } from '@onnich/scene-graph/undo'
 
 import { describeUndoneCalls, type CallRef } from '@/app/ai/chat/context'
 import type { PreviewFocus } from '@/app/ai/preview/canvas'
@@ -30,7 +30,7 @@ export function aiUndoLabel(tool: string): string {
 }
 
 /**
- * Forevector: the chat a run belongs to in its document, so several chats reply in one document at
+ * The chat a run belongs to in its document, so several chats reply in one document at
  * once, each with its own run, step budget, view and agent: the editor's chat is this lane, and
  * each agent run of a task its own (`task:<id>`, `forevector/work/agent/runs.ts`).
  */
@@ -41,7 +41,7 @@ export class Run {
   /** Captured for the message in progress; settings changes apply to the next one. */
   readonly maxSteps: number
   /**
-   * Forevector: where the run's agent works and looks, apart from the person's view: its page,
+   * Where the run's agent works and looks, apart from the person's view: its page,
    * what it selected, and its own pan and zoom. The person's navigation does not move it, and
    * the agent's moves only it, which people see as the agent's presence.
    */
@@ -65,7 +65,7 @@ export class Run {
    * changes; an ACP agent's run shows through its own MCP session instead.
    */
   readonly presence: boolean
-  /** Forevector: the chat the run belongs to in its document (`EDITOR_RUN_LANE`). */
+  /** The chat the run belongs to in its document (`EDITOR_RUN_LANE`). */
   readonly lane: string
 
   constructor(
@@ -119,7 +119,7 @@ class RunState {
   }
 }
 
-/** Forevector: each document's runs, one per lane (`EDITOR_RUN_LANE`). */
+/** Each document's runs, one per lane (`EDITOR_RUN_LANE`). */
 const runStates = new WeakMap<EditorStore, Map<string, RunState>>()
 
 function getRunState(store?: EditorStore, lane = EDITOR_RUN_LANE): RunState {
@@ -137,7 +137,7 @@ function getRunState(store?: EditorStore, lane = EDITOR_RUN_LANE): RunState {
 }
 
 /**
- * Begin a run on the page the user is viewing, as a message is sent. Forevector: in `lane`, whose
+ * Begin a run on the page the user is viewing, as a message is sent. In `lane`, whose
  * agent says it works on `task` when the lane is a task's run.
  */
 export function startRun(
@@ -149,7 +149,7 @@ export function startRun(
 ): Run {
   const state = getRunState(store, lane)
   const pageId = store.state.currentPageId
-  // Forevector: what the agent's view shows goes to its presence while this run is at work.
+  // What the agent's view shows goes to its presence while this run is at work.
   const view = createAgentView(store, pageId, (presence) => {
     if (state.run === run) agentAtWork(store, lane)?.update(presence)
   })
@@ -203,7 +203,7 @@ export function endRun(store: EditorStore, run = currentRun(store)): void {
   const state = getRunState(store, run.lane)
   if (!run.active) return
   run.active = false
-  // Forevector: a run that changed the document is one git commit, once its tools settle.
+  // A run that changed the document is one git commit, once its tools settle.
   if (run.changedCalls.size > 0) commitFinishedRun(store, run, state.agent)
   if (state.run !== run || !run.presence) return
   state.agent?.update({
@@ -215,7 +215,7 @@ export function endRun(store: EditorStore, run = currentRun(store)): void {
 }
 
 /**
- * Forevector: commits a finished run (`forevector/teammates/run-commit.ts`) by its agent's name in
+ * Commits a finished run (`forevector/teammates/run-commit.ts`) by its agent's name in
  * the room, "Claude · Mo": the built-in chat's, or the ACP agent's that worked in the document.
  */
 function commitFinishedRun(store: EditorStore, run: Run, chatAgent: AgentHandle | null): void {
@@ -317,7 +317,7 @@ export function runAgentId(store: EditorStore, lane = EDITOR_RUN_LANE): string |
 }
 
 /**
- * Forevector: the agent a lane's runs show as in the document, once one replied; a task run's
+ * The agent a lane's runs show as in the document, once one replied; a task run's
  * claims frames as it edits (`forevector/work/agent/lanes.ts`).
  */
 export function runAgentHandle(store: EditorStore, lane = EDITOR_RUN_LANE): AgentHandle | null {

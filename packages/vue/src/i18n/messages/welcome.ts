@@ -1,10 +1,10 @@
 import { params } from '@nanostores/i18n'
 
 /**
- * Forevector: the words of the welcome file, the starter design file made on each device after
+ * The words of the welcome file, the starter design file made on each device after
  * the first run (`src/app/forevector/welcome`). It is a tour in six lettered columns; each column
  * has a two-line lowercase heading (`\n` breaks it), a one-line intro, then numbered steps with
- * an example to select. Product and feature names (Tomadora, Claude Code, OKLCH…) and the names
+ * an example to select. Product and feature names (Onnich, Claude Code, OKLCH…) and the names
  * of other screens are passed in, so they read the same here as everywhere else. Each column's
  * frame is named on the canvas by its letter and a one-word short name (`agentShort`…).
  */

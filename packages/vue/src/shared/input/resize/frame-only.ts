@@ -1,14 +1,14 @@
-import type { Editor } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { CONSTRAINT_PARENT_TYPES } from '@open-pencil/scene-graph/constraints'
-import { getNodeLocalMatrix } from '@open-pencil/scene-graph/coordinate'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import type { Editor } from '@onnich/core'
+import type { SceneNode } from '@onnich/scene-graph'
+import { CONSTRAINT_PARENT_TYPES } from '@onnich/scene-graph/constraints'
+import { getNodeLocalMatrix } from '@onnich/scene-graph/coordinate'
+import Matrix from '@onnich/scene-graph/matrix'
+import type { Rect } from '@onnich/scene-graph/primitives'
 
 import type { DragResize } from '#vue/shared/input/types'
 
 /**
- * Forevector: resizing a frame alone, as Figma's ⌘ (Ctrl elsewhere) does while a handle drags:
+ * Resizing a frame alone, as Figma's ⌘ (Ctrl elsewhere) does while a handle drags:
  * the frame takes its new box and its children stay where they are on the canvas, at their size,
  * whatever their constraints say.
  */

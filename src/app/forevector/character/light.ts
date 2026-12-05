@@ -2,7 +2,7 @@ import type { Ink } from './ascii'
 import { fillPolygons, parsePath, type Polygon, type Raster } from './raster'
 
 /**
- * Forevector: flat shapes given depth. Each part of a figure is drawn once, finely, then puffed up
+ * Flat shapes given depth. Each part of a figure is drawn once, finely, then puffed up
  * like a cushion (height rises from its edge, rounded), lit from the upper left and in front, and
  * stacked back to front, with a little shadow where a nearer part overlaps a farther one. The
  * result is a material: tone, coverage, ink colour and which part is in front, which a picture

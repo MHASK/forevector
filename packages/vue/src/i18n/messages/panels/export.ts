@@ -1,7 +1,7 @@
 import { count, params } from '@nanostores/i18n'
 
 /**
- * Forevector: an export setting's options (its suffix and SVG's), and Export (the file menu's
+ * An export setting's options (its suffix and SVG's), and Export (the file menu's
  * dialog that exports every layer with export settings at once).
  */
 export const exportPanelMessageDefaults = {

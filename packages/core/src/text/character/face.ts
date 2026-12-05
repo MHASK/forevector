@@ -1,5 +1,5 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { styleRunAt } from '@open-pencil/scene-graph/text'
+import type { SceneNode } from '@onnich/scene-graph'
+import { styleRunAt } from '@onnich/scene-graph/text'
 
 import { DEFAULT_FONT_FAMILY, DEFAULT_FONT_SIZE } from '#core/constants'
 import { drawnFontVariations, loadedFace, paragraphSourceFamilies } from '#core/text/font/families'

@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { BUILTIN_IO_FORMATS, IORegistry } from '@open-pencil/core/io'
-import { renderNodesToSVG } from '@open-pencil/core/io/formats/svg'
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { BUILTIN_IO_FORMATS, IORegistry } from '@onnich/core/io'
+import { renderNodesToSVG } from '@onnich/core/io/formats/svg'
+import { SceneGraph, type Fill } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { resolveExportNodes } from '#core/io/targets'
 

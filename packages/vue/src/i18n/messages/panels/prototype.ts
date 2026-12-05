@@ -1,7 +1,7 @@
 import { params } from '@nanostores/i18n'
 
 /**
- * Forevector: the right panel's Prototype tab, the connections it draws on the canvas, and the
+ * The right panel's Prototype tab, the connections it draws on the canvas, and the
  * player that runs a prototype. Transition styles, directions, duration and easing are the
  * `slides` namespace's.
  */
@@ -96,7 +96,7 @@ export const prototypePanelMessageDefaults = {
   closePlayer: 'Close',
   frameCounter: params('{current} of {total}'),
   nothingToPresent: 'Add a frame to the page to present it.',
-  // Forevector: a link that plays the prototype for whoever opens it (prototype/link.ts).
+  // A link that plays the prototype for whoever opens it (prototype/link.ts).
   copyPrototypeLink: 'Copy prototype link',
   prototypeLinkCopied: 'Prototype link copied',
   prototypeLinkNotSetUp: 'Live sharing isn’t set up yet, so the prototype has no link to share.',

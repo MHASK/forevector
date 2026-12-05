@@ -1,17 +1,17 @@
 import { sha1 } from '@noble/hashes/legacy.js'
 import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js'
 
-import { randomHex } from '@open-pencil/std/random'
+import { randomHex } from '@onnich/std/random'
 
 import { TRANSPARENT } from '../constants'
 import { imagePaintHashes } from '../images'
 import { readAllPluginData, withAllPluginData, type PluginDataField } from '../plugin-data/field'
-import { OPEN_PENCIL_PLUGIN_DATA } from '../plugin-data/fields'
+import { ONNICH_PLUGIN_DATA } from '../plugin-data/fields'
 import type { Size } from '../primitives'
 import type { Fill, SceneNode } from '../types'
 
 /**
- * Paints OpenPencil draws itself, such as shaders and mesh gradients, kept as an image fill of
+ * Paints Onnich draws itself, such as shaders and mesh gradients, kept as an image fill of
  * their still frame, so `.fig` files, the Figma clipboard, and every format that reads images
  * show them. What draws the frame is plugin data on the layer, one entry per paint, matched to
  * the paint by the frame's image hash. A paint whose image is replaced, as in Figma, then draws
@@ -130,12 +130,12 @@ function stillPaintRenamer<T extends StillPaint>(field: PluginDataField<T>) {
 
 /** The plugin-data fields whose entries name a paint's still frame: shaders and meshes. */
 const STILL_PAINT_RENAMERS = [
-  stillPaintRenamer(OPEN_PENCIL_PLUGIN_DATA.shader),
-  stillPaintRenamer(OPEN_PENCIL_PLUGIN_DATA.mesh)
+  stillPaintRenamer(ONNICH_PLUGIN_DATA.shader),
+  stillPaintRenamer(ONNICH_PLUGIN_DATA.mesh)
 ]
 
 /**
- * The stored value of OpenPencil plugin-data entry `key` with the still frame it names renamed by
+ * The stored value of Onnich plugin-data entry `key` with the still frame it names renamed by
  * `rename`, so the paint is found under its image's new name; null when the entry names no still
  * frame or its name stays.
  */

@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: the composer's model picker as Aura's (aura-shell `ui/model-picker.tsx`; values from
+ * The composer's model picker as Aura's (aura-shell `ui/model-picker.tsx`; values from
  * `visual-refinements.css:75-275`, `model-menu.css`, `patterns.css:109-129`):
  *
  * - `.ui-model-trigger`: a ghost sm button, its parts 6 apart, the name cut short, the effort 12px

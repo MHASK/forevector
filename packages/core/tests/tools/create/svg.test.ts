@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { importSVG } from '@open-pencil/core/tools'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { importSVG } from '@onnich/core/tools'
+import { SceneGraph } from '@onnich/scene-graph'
 
 describe('import_svg', () => {
   test('loads the faces its text imports as before creating the text', async () => {

@@ -1,20 +1,20 @@
 import { pick } from 'es-toolkit'
 
-import type { DesignDocument, DesignElement } from '@open-pencil/dom-css'
+import type { DesignDocument, DesignElement } from '@onnich/dom-css'
 import {
   COMPONENT_ATTRIBUTES,
   isMarked,
   isUnseen,
   type LayerSources
-} from '@open-pencil/dom-css/scene-graph'
+} from '@onnich/dom-css/scene-graph'
 import type {
   ComponentPropertyDefinition,
   ComponentPropertyReference,
   SceneGraph,
   SceneNode
-} from '@open-pencil/scene-graph'
-import { createComponentPropertyId } from '@open-pencil/scene-graph/components'
-import { createSlotProperty, slotOwner } from '@open-pencil/scene-graph/slots'
+} from '@onnich/scene-graph'
+import { createComponentPropertyId } from '@onnich/scene-graph/components'
+import { createSlotProperty, slotOwner } from '@onnich/scene-graph/slots'
 
 import { componentFromNode } from '#core/figma-api/components'
 import { combineComponentsAsVariants } from '#core/figma-api/variants'

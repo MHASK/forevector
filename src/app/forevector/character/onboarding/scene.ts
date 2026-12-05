@@ -1,7 +1,7 @@
 import { progress } from '../ascii'
 
 /**
- * Forevector: where the onboarding hero is in the setup. Each page of the setup is a step; the
+ * Where the onboarding hero is in the setup. Each page of the setup is a step; the
  * hero's picture changes with it, carrying on from where it was rather than starting over.
  */
 export type HeroStep = 'sign-in' | 'team' | 'ai' | 'start'

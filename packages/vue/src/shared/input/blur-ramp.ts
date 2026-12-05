@@ -1,11 +1,6 @@
-import {
-  blurRampHandleAt,
-  editedBlurRamp,
-  editedBlurRampLayout,
-  type Editor
-} from '@open-pencil/core'
-import { createSceneGeometry } from '@open-pencil/core/geometry'
-import type { Effect } from '@open-pencil/scene-graph'
+import { blurRampHandleAt, editedBlurRamp, editedBlurRampLayout, type Editor } from '@onnich/core'
+import { createSceneGeometry } from '@onnich/core/geometry'
+import type { Effect } from '@onnich/scene-graph'
 
 import type { DragBlurRamp, DragState } from '#vue/shared/input/types'
 

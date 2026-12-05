@@ -1,11 +1,11 @@
-import { RELAY_SERVER_PEER, type CollabAction } from '@open-pencil/collab'
+import { RELAY_SERVER_PEER, type CollabAction } from '@onnich/collab'
 import {
   decodeAutomationMessage,
   encodeAutomationMessage,
   type AutomationMessage
-} from '@open-pencil/collab/automation'
-import { errorMessage } from '@open-pencil/std/errors'
-import { isRecord, type UnknownRecord } from '@open-pencil/std/records'
+} from '@onnich/collab/automation'
+import { errorMessage } from '@onnich/std/errors'
+import { isRecord, type UnknownRecord } from '@onnich/std/records'
 
 import { isToolError } from '@/app/ai/tools/runner'
 import { makeFigmaFromStore } from '@/app/automation/bridge/figma-factory'

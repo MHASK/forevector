@@ -18,8 +18,8 @@ import {
   getSchemaBytes,
   initCodec,
   type NodeChange
-} from '@open-pencil/kiwi/fig/codec'
-import { guid } from '@open-pencil/test-support/fig/guid'
+} from '@onnich/kiwi/fig/codec'
+import { guid } from '@onnich/test-support/fig/guid'
 
 const record = (localID: number, parent: number | null, extra: Partial<NodeChange> = {}) =>
   ({

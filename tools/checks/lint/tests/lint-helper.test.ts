@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 
 import { lint, ruleDiagnostics } from './helpers/lint.ts'
 
-const rule = '@open-pencil/runtime/no-module-mocking'
+const rule = '@onnich/runtime/no-module-mocking'
 const rules = { [rule]: 'error' }
 
 test('rejects parser failures instead of treating them as valid examples', async () => {
@@ -10,9 +10,7 @@ test('rejects parser failures instead of treating them as valid examples', async
 })
 
 test('rejects invalid rule configuration', async () => {
-  await expect(
-    lint('export const value = 1', { 'open-pencil/missing-rule': 'error' })
-  ).rejects.toThrow()
+  await expect(lint('export const value = 1', { 'onnich/missing-rule': 'error' })).rejects.toThrow()
 })
 
 test('isolates concurrent fixtures and retains expected rule errors', async () => {

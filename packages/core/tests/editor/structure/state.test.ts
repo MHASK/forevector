@@ -2,9 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import { rect } from '#core-tests/helpers/layout'
 
-import { createEditor } from '@open-pencil/core'
-import { computeAllLayouts } from '@open-pencil/core/layout'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { createEditor } from '@onnich/core'
+import { computeAllLayouts } from '@onnich/core/layout'
+import { getNodeOrThrow } from '@onnich/test-support/assert'
 
 describe('structure state actions', () => {
   test('hiding a layer refits its group, and undo puts the group back', () => {

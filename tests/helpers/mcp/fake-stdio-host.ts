@@ -1,11 +1,23 @@
+import { compact } from 'es-toolkit/array'
+import * as v from 'valibot'
+
 import type { StartHostProgram } from '@/app/integrations/mcp/stdio/transport'
 import type { HostHandlers, HostProgram } from '@/app/tauri/host'
 
-interface Request {
-  id?: number | string
-  method: string
-  params?: { name?: string; arguments?: Record<string, unknown> }
-}
+/** One JSON-RPC message the client writes, with only the fields this server reads. */
+const requestSchema = v.looseObject({
+  id: v.optional(v.union([v.number(), v.string()])),
+  method: v.string(),
+  params: v.optional(
+    v.looseObject({
+      name: v.optional(v.string()),
+      arguments: v.optional(v.record(v.string(), v.unknown()))
+    })
+  )
+})
+const requestLine = v.pipe(v.string(), v.parseJson(), requestSchema)
+
+type Request = v.InferOutput<typeof requestSchema>
 
 /**
  * A desktop host that "runs" one tiny MCP server in memory: it answers `initialize`,
@@ -47,7 +59,7 @@ export function fakeStdioHost() {
     }
     return Promise.resolve({
       write: (data: string) => {
-        for (const line of data.split('\n').filter(Boolean)) answer(JSON.parse(line) as Request)
+        for (const line of compact(data.split('\n'))) answer(v.parse(requestLine, line))
         return Promise.resolve()
       },
       kill: () => {

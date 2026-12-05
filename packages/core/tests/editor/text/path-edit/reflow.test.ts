@@ -2,9 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import { straightLineNetwork } from '#core-tests/helpers/text/path'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { pixelLength } from '@open-pencil/scene-graph/text'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph } from '@onnich/scene-graph'
+import { pixelLength } from '@onnich/scene-graph/text'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { pathTextEditChanges, resizedPathTextGlyphs } from '#core/editor/text/path-edit'
 import { getGlyphOutlineMetricsSync } from '#core/text/font/glyphs'

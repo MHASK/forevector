@@ -1,12 +1,12 @@
 ---
 pageClass: guide
 title: Your Cloud Account
-description: Change your OpenPencil Cloud profile and email, choose comment emails, secure your sign-in, make access tokens, accept a server's terms, and delete your account.
+description: Change your Onnich Cloud profile and email, choose comment emails, secure your sign-in, make access tokens, accept a server's terms, and delete your account.
 ---
 
 # Your Account
 
-Each Cloud server has its own account pages. Open them from **Account and security** in the server's **⋯** menu in **Settings → Cloud**, or from **Account settings** in the **⋯** menu beside **OpenPencil Cloud** on Home.
+Each Cloud server has its own account pages. Open them from **Account and security** in the server's **⋯** menu in **Settings → Cloud**, or from **Account settings** in the **⋯** menu beside **Onnich Cloud** on Home.
 
 <GuideImage name="cloud/account/profile" alt="The account pages on Profile, with the picture, name, email, account ID, and Delete account" />
 
@@ -98,4 +98,4 @@ Restoring from Trash and opening version history both need the server's current 
 
 If you're the only admin of a workspace other people still use, make one of them an admin first. The server's only administrator has to make someone else a server administrator first too.
 
-On the hosted service, the [Privacy Policy](./legal/privacy#deleting) says how long deleted files are kept before they're removed for good. A self-hosted server's operator sets its own periods.
+A server's operator sets how long deleted files are kept before they're removed for good.

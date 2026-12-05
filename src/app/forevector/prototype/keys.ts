@@ -1,5 +1,5 @@
 /**
- * Forevector: a Key/Gamepad trigger's keys, which a file keeps as the browser's key codes, held
+ * A Key/Gamepad trigger's keys, which a file keeps as the browser's key codes, held
  * together: modifiers first, then the key.
  */
 

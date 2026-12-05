@@ -1,5 +1,5 @@
 /**
- * Forevector: asking the person before an agent takes a risky work step (plan section 6.5). The
+ * Asking the person before an agent takes a risky work step (plan section 6.5). The
  * question is always a card in the chat, never a window over the file: under the call that asks
  * while its chat is on screen (`ChatToolApprovalCard.vue`), else with the other agents' questions
  * in the editor's chat or Home's agent pane (`src/app/forevector/asks`). The agent waits until
@@ -7,7 +7,7 @@
  */
 import { shallowRef } from 'vue'
 
-import { messageStores } from '@open-pencil/vue/i18n'
+import { messageStores } from '@onnich/vue/i18n'
 
 import type { WorkApproval } from '../tools/host'
 import type { WorkRiskKind } from '../tools/risk'

@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { flowChildren } from '@open-pencil/scene-graph/layout'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { flowChildren } from '@onnich/scene-graph/layout'
 
 import { fitDuringFlexBuild, keepsSavedLayout } from './derived'
 
@@ -38,7 +38,7 @@ export function derivedMainAxisFitsParent(
   axis: 'width' | 'height'
 ): boolean {
   if (!keepsSavedLayout(graph, parent)) return false
-  // Forevector: the same for every child of `parent`, so read once per flex tree build.
+  // The same for every child of `parent`, so read once per flex tree build.
   const fits = fitDuringFlexBuild(`main:${axis}:${parent.id}`, () => {
     const children = flowChildren(graph, parent)
     if (children.length === 0) return false
@@ -61,7 +61,7 @@ export function derivedGrowingLeafFitsParent(
   if (child.type !== 'TEXT' || child.layoutGrow <= 0 || child.derivedLayout?.[axis] === undefined) {
     return false
   }
-  // Forevector: the same for every growing text in `parent`, so read once per flex tree build.
+  // The same for every growing text in `parent`, so read once per flex tree build.
   return fitDuringFlexBuild(`grow:${axis}:${parent.id}`, () => {
     const children = flowChildren(graph, parent)
     const sizes = children.map((candidate) => {

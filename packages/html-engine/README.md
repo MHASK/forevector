@@ -1,9 +1,9 @@
-# @open-pencil/html-engine
+# @onnich/html-engine
 
 HTML laid out as a browser lays it out, without a browser: [Blitz](https://github.com/DioxusLabs/blitz) (Stylo for style, Taffy for layout, Parley for text) compiled to WebAssembly. It captures every element's border box and computed styles (properties with a fixed initial value only when they differ from it, and always the ones whose initial value depends on the element or is inherited, such as `display`, `color`, sizes, and fonts), an inline element's boxes on each line, the text lines its text sets with their runs, and the text of every text node.
 
 ```ts
-import { loadHTMLEngine } from '@open-pencil/html-engine'
+import { loadHTMLEngine } from '@onnich/html-engine'
 
 const engine = await loadHTMLEngine()
 engine.addFont(await Bun.file('Inter.ttf').bytes())
@@ -20,7 +20,7 @@ const capture = await engine.layout(html, {
 })
 ```
 
-`createHTMLEngineRuntime()` is a `CSSRuntime` for `@open-pencil/dom-css`: it gives each element its computed style and, when asked, the box, inline fragments, and text lines a browser runtime records, so HTML imports headless as it does in a browser. Its `onFontFace` option receives each font the page's `@font-face` rules load, with the family, weight, and style the rule declares, so a host can draw the page's text in it.
+`createHTMLEngineRuntime()` is a `CSSRuntime` for `@onnich/dom-css`: it gives each element its computed style and, when asked, the box, inline fragments, and text lines a browser runtime records, so HTML imports headless as it does in a browser. Its `onFontFace` option receives each font the page's `@font-face` rules load, with the family, weight, and style the rule declares, so a host can draw the page's text in it.
 
 The engine fetches nothing itself: the host answers each stylesheet, font, and image the document asks for, or declines it. Raster images are laid out at their pixel size, read from their headers. The engine has no fonts of its own, so the host registers the ones layout may use and points `sans-serif` at one: without a font for its text, a paragraph lays nothing out, its inline boxes and images included.
 

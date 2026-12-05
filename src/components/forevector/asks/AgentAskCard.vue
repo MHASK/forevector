@@ -2,8 +2,8 @@
 import { tv } from 'tailwind-variants'
 import { computed, shallowRef } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { acpPermissionOptionTestId, vTestId } from '@open-pencil/vue/testing'
+import { useMessages } from '@onnich/vue/i18n'
+import { acpPermissionOptionTestId, vTestId } from '@onnich/vue/testing'
 
 import { answerAsk, type AgentAsk } from '@/app/forevector/asks/asks'
 import { ALLOW_MODE } from '@/app/shell/permission/questions'
@@ -12,7 +12,7 @@ import AppButton from '@/components/ui/button/AppButton.vue'
 import askTheme from '@/theme/forevector/asks/card'
 
 /**
- * Forevector: an agent's question as a card in the chat (user, 2026-12-04: "Card in the chat"),
+ * An agent's question as a card in the chat (user, 2026-12-04: "Card in the chat"),
  * with the permission window's words and answers (`PermissionQuestion.vue`): a tool call with
  * the agent's own options, a mode that never asks, a file an outside agent names, or a work step.
  * The answer goes to the desktop app, which takes it once (`asks/desktop.ts`), or to the chat

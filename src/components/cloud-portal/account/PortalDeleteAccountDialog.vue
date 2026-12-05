@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-import type { CloudAccountDeletion } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { CloudAccountDeletion } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { PortalAccountArchive } from '@/app/cloud-portal/archive'
 import AppButton from '@/components/ui/button/AppButton.vue'

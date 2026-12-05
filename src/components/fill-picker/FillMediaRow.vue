@@ -3,9 +3,9 @@ import { useFileDialog } from '@vueuse/core'
 import { omit } from 'es-toolkit'
 import { computed, type VNode } from 'vue'
 
-import type { Fill } from '@open-pencil/scene-graph'
-import { IMPORTABLE_VIDEO_TYPES } from '@open-pencil/scene-graph/images'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { Fill } from '@onnich/scene-graph'
+import { IMPORTABLE_VIDEO_TYPES } from '@onnich/scene-graph/images'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { readVideoForFill } from '@/app/forevector/video/reader'
@@ -93,7 +93,7 @@ function remove() {
 </script>
 
 <template>
-  <!-- Forevector: the measured image fill row: the thumbnail, the name at 10px over its size in
+  <!-- The measured image fill row: the thumbnail, the name at 10px over its size in
   gray-2, then the row's buttons at its end. Our fill opacity stays in the row, in gray-2 as the
   colour row has it. An image or clip then shows its Fit segments. -->
   <div class="flex flex-col gap-1" data-slot="fill-media" :data-media="media ?? undefined">

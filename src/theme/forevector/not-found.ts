@@ -1,5 +1,5 @@
 /**
- * Forevector: where a lost address lands, in plain words: one line, why if it is known, and the
+ * Where a lost address lands, in plain words: one line, why if it is known, and the
  * way to the files, centred. An address the app has no page for fills the window with it.
  */
 export const notFoundTheme = {

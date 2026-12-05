@@ -9,7 +9,7 @@ import {
   setImageGenerator,
   type ImageGenerationRequest,
   type ImageGenerator
-} from '@open-pencil/core/tools'
+} from '@onnich/core/tools'
 
 /** A PNG's signature and header, which is all a picture's size is read from. */
 function pngOfSize(width: number, height: number): Uint8Array {

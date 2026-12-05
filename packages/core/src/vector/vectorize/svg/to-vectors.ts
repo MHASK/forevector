@@ -7,14 +7,14 @@
  */
 import svgpath from 'svgpath'
 
-import type { Fill, Stroke, VectorNetwork } from '@open-pencil/scene-graph'
-import { parseColor } from '@open-pencil/scene-graph/color'
-import { parseCSSURLs, parsePaintFallback } from '@open-pencil/scene-graph/css'
-import { computeAccurateBounds, computeBounds } from '@open-pencil/scene-graph/geometry'
-import type { IconPaint } from '@open-pencil/scene-graph/icons'
-import type { Mat3 } from '@open-pencil/scene-graph/matrix'
-import { parseSVGPath } from '@open-pencil/scene-graph/parse-path'
-import type { Color, Rect, Size, Vector } from '@open-pencil/scene-graph/primitives'
+import type { Fill, Stroke, VectorNetwork } from '@onnich/scene-graph'
+import { parseColor } from '@onnich/scene-graph/color'
+import { parseCSSURLs, parsePaintFallback } from '@onnich/scene-graph/css'
+import { computeAccurateBounds, computeBounds } from '@onnich/scene-graph/geometry'
+import type { IconPaint } from '@onnich/scene-graph/icons'
+import type { Mat3 } from '@onnich/scene-graph/matrix'
+import { parseSVGPath } from '@onnich/scene-graph/parse-path'
+import type { Color, Rect, Size, Vector } from '@onnich/scene-graph/primitives'
 
 import { createPathStroke } from '#core/icons/path-style'
 import { extractSVGContent, isSVGPathShown, type SVGContent } from '#core/icons/svg'

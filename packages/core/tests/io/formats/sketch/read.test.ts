@@ -2,16 +2,16 @@ import { describe, expect, test } from 'bun:test'
 
 import { strToU8 } from 'fflate'
 
-import { IORegistry, sketchFormat } from '@open-pencil/core/io'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { IORegistry, sketchFormat } from '@onnich/core/io'
+import { expectDefined } from '@onnich/test-support/assert'
+import { repoPath } from '@onnich/test-support/paths'
 import {
   font,
   fontReference,
   frame,
   sketchArchive,
   text
-} from '@open-pencil/test-support/sketch/archive'
+} from '@onnich/test-support/sketch/archive'
 
 const io = new IORegistry([sketchFormat])
 

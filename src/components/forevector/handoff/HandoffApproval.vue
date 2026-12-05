@@ -5,7 +5,7 @@
  */
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { openHandoffCompare } from '@/app/forevector/handoff/compare'

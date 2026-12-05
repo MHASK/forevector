@@ -1,14 +1,14 @@
 import { isEmptyObject } from 'es-toolkit/predicate'
 
-import type { GUID } from '@open-pencil/kiwi/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString, isUnsetGuid } from '@open-pencil/kiwi/fig/guid'
+import type { GUID } from '@onnich/kiwi/fig'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { guidToString, isUnsetGuid } from '@onnich/kiwi/fig/guid'
 import type {
   CharacterStyleOverride,
   HyperlinkTarget,
   StyleRun,
   TextCase
-} from '@open-pencil/scene-graph'
+} from '@onnich/scene-graph'
 
 import { convertFontFeatures } from '../font/features'
 import { savedFace } from '../font/style'

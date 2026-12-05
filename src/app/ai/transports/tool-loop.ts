@@ -3,7 +3,7 @@ import { createUIMessageStream, DirectChatTransport, stepCountIs, ToolLoopAgent 
 import type { ChatTransport, LanguageModel, ToolExecutionOptions, ToolSet, UIMessage } from 'ai'
 import { compact, toMerged } from 'es-toolkit'
 
-import type { AIProviderID, ReasoningEffort } from '@open-pencil/core/constants'
+import type { AIProviderID, ReasoningEffort } from '@onnich/core/constants'
 
 import type { ContextLimits } from '@/app/ai/chat/compaction/limits'
 import { messagesSinceCompaction } from '@/app/ai/chat/compaction/marker'
@@ -37,7 +37,7 @@ import { recordModelStepCompleted } from '@/app/diagnostics/events'
 import type { AIDiagnosticContext } from '@/app/diagnostics/events/ai'
 import type { getActiveEditorStore } from '@/app/editor/active-store'
 import { designMemoryPrompt } from '@/app/forevector/memory/agents'
-// Forevector: the file's design memory, in the instructions, and suggesting rules to it.
+// The file's design memory, in the instructions, and suggesting rules to it.
 import { designMemoryAITools, SUGGEST_DESIGN_RULE } from '@/app/forevector/memory/ai'
 
 type EditorStore = ReturnType<typeof getActiveEditorStore>
@@ -64,16 +64,16 @@ export type ToolLoopTransportOptions = {
   /** The model's context limits, for compacting between steps; the Design model's by default. */
   contextLimits?: () => Promise<ContextLimits | null>
   /**
-   * Forevector: whether the design tools on `store`'s document are offered, as in the editor's
+   * Whether the design tools on `store`'s document are offered, as in the editor's
    * chat (the default); Home's chat has no document of its own and offers only `extraTools`.
    */
   designTools?: boolean
-  /** Forevector: tools offered beside the design tools, as Home's work tools. */
+  /** Tools offered beside the design tools, as Home's work tools. */
   extraTools?: ToolSet
-  /** Forevector: the prompt in place of the Design prompt, as Home's. */
+  /** The prompt in place of the Design prompt, as Home's. */
   instructions?: string
   /**
-   * Forevector: the chat's lane in the document, so its replies run beside other chats' there,
+   * The chat's lane in the document, so its replies run beside other chats' there,
    * each with its own run and agent (`reply/run.ts`); `laneTask` is the task its agent shows.
    */
   lane?: string
@@ -125,11 +125,11 @@ export function createToolLoopTransport({
     providerTakesWebPImages(providerID) ? encodeWebPModelImage : undefined,
     lane
   )
-  // Forevector: a chat without design tools keeps the catalog for reading its history only.
+  // A chat without design tools keeps the catalog for reading its history only.
   const tools: AITools = {
     ...aiTools,
     ...createSkillTools(() => offeredSkills),
-    // Forevector: a chat on a design suggests rules to its file's memory; a person accepts them.
+    // A chat on a design suggests rules to its file's memory; a person accepts them.
     ...(designTools ? designMemoryAITools(store) : {}),
     ...extraTools
   }
@@ -260,7 +260,7 @@ export function createToolLoopTransport({
       await skills.refresh()
       offeredSkills = modelSkills()
       const catalog = skillCatalog(offeredSkills)
-      // Forevector: the file's design memory, read again for each message as the skills are.
+      // The file's design memory, read again for each message as the skills are.
       const memory = designTools ? designMemoryPrompt(store) : ''
       instructions = compact([designPrompt, memory, catalog]).join('\n\n')
       const { sessionId, runId } = diagnosticContext

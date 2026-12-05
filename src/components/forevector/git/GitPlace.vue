@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { gitSessionOf } from '@/app/forevector/git/registry'
@@ -30,7 +30,7 @@ function reload() {
 
 <template>
   <!--
-    Forevector: where a file kept in a git folder is, in one quiet line: "brand-site · main",
+    Where a file kept in a git folder is, in one quiet line: "brand-site · main",
     then "Not committed" while the folder differs from its last commit, or "Changed on disk ·
     Reload" when the folder changed and the tab kept what it shows.
   -->

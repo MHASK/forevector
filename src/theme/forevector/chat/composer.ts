@@ -1,5 +1,5 @@
 /**
- * Forevector: the agent chat's message box, Aura's composer value for value (aura-shell
+ * The agent chat's message box, Aura's composer value for value (aura-shell
  * `components/ui/interface.css` 1111-1380, `.ui-composer*` and `.ui-attachment*`;
  * `patterns.css` 135-300, the ＋ and send strokes and the `@` / `/` list;
  * `workflow-patterns.css` 16-31, the ＋ menu; `chat-surface.css` 15-24, the band it sits in).

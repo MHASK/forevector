@@ -2,9 +2,9 @@
 import { computed } from 'vue'
 import IconSmilePlus from '~icons/lucide/smile-plus'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { toolbarPopupSide } from '@open-pencil/vue/primitives/Toolbar'
-import type { ToolbarAlign, ToolbarSide } from '@open-pencil/vue/primitives/Toolbar'
+import { useMessages } from '@onnich/vue/i18n'
+import { toolbarPopupSide } from '@onnich/vue/primitives/Toolbar'
+import type { ToolbarAlign, ToolbarSide } from '@onnich/vue/primitives/Toolbar'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { toast } from '@/app/shell/ui'

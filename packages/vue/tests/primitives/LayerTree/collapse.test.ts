@@ -2,8 +2,8 @@ import { afterEach, describe, expect, test } from 'bun:test'
 
 import { effectScope, shallowReactive } from 'vue'
 
-import { createDefaultEditorState, createEditor, type Editor } from '@open-pencil/core'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { createDefaultEditorState, createEditor, type Editor } from '@onnich/core'
+import { SceneGraph } from '@onnich/scene-graph'
 
 import { collapseAllLayers } from '#vue/editor/events/layers'
 import { useLayerTreeRows } from '#vue/primitives/LayerTree/rows'

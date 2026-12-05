@@ -1,7 +1,7 @@
 //! Features a package switches off in its launcher environment, so the app never asks which
 //! package it came from: a Snap or Flatpak sets both to `0`, an AUR or Nix package only
 //! `TOMADORA_SELF_UPDATE`. Unset keeps a feature on, as in the GitHub release builds.
-//! Forevector: upstream's `OPENPENCIL_` names still count while the new ones are unset
+//! The variables' older names still count while the new ones are unset
 //! (`crate::system::env::app_var`).
 
 use std::ffi::OsStr;
@@ -29,7 +29,7 @@ pub struct DesktopCapabilities {
 impl DesktopCapabilities {
     pub fn from_env() -> Self {
         Self {
-            // Forevector: a build without its own feed and key has no updater to turn on.
+            // A build without its own feed and key has no updater to turn on.
             self_update: env_flag(SELF_UPDATE_ENV) && crate::updates::build_feeds().is_some(),
             host_processes: env_flag(HOST_PROCESSES_ENV),
         }
@@ -42,11 +42,11 @@ impl DesktopCapabilities {
     )]
     pub fn init_script(&self) -> String {
         let json = serde_json::to_string(self).expect("two booleans serialize");
-        format!("window.__OPENPENCIL_DESKTOP_CAPABILITIES__ = Object.freeze({json});")
+        format!("window.__ONNICH_DESKTOP_CAPABILITIES__ = Object.freeze({json});")
     }
 }
 
-/// Forevector: the variable under its name or upstream's, and the error names the one read.
+/// The variable under its name or its older one, and the error names the one read.
 fn env_flag(suffix: &str) -> bool {
     crate::system::env::app_var(suffix).is_none_or(|(name, value)| enabled(&name, Some(&value)))
 }
@@ -106,7 +106,7 @@ mod tests {
         };
         assert_eq!(
             capabilities.init_script(),
-            r#"window.__OPENPENCIL_DESKTOP_CAPABILITIES__ = Object.freeze({"selfUpdate":false,"hostProcesses":true});"#
+            r#"window.__ONNICH_DESKTOP_CAPABILITIES__ = Object.freeze({"selfUpdate":false,"hostProcesses":true});"#
         );
     }
 }

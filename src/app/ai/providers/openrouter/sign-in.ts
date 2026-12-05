@@ -1,8 +1,8 @@
 import { listen } from '@tauri-apps/api/event'
 import * as v from 'valibot'
 
-import { IS_TAURI } from '@open-pencil/core/constants'
-import { createDeferred } from '@open-pencil/std/async'
+import { IS_TAURI } from '@onnich/core/constants'
+import { createDeferred } from '@onnich/std/async'
 
 import { openExternalLink } from '@/app/shell/ui'
 import { WEB_APP_ORIGIN } from '@/constants'
@@ -23,12 +23,12 @@ import {
 
 /** Served from `public/`; it relays the redirect to the editor over this channel. */
 export const OPENROUTER_CALLBACK_PATH = '/oauth/openrouter.html'
-export const OPENROUTER_CALLBACK_CHANNEL = 'open-pencil:openrouter-oauth'
+export const OPENROUTER_CALLBACK_CHANNEL = 'onnich:openrouter-oauth'
 /** Served from `public/` on the web app; it hands the redirect to the desktop app's deep link. */
 export const OPENROUTER_DESKTOP_CALLBACK_PATH = '/oauth/openrouter-desktop.html'
 /** Emitted by the desktop shell for an app-scheme `oauth/<provider>?…` link. */
 const OAUTH_CALLBACK_EVENT = 'oauth-callback'
-const POPUP_NAME = 'open-pencil-openrouter'
+const POPUP_NAME = 'onnich-openrouter'
 const POPUP_FEATURES = 'popup,width=520,height=720'
 
 export type OpenRouterSignInFailure = SignInFailure | 'blocked'

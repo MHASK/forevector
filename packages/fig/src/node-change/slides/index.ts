@@ -1,8 +1,8 @@
 import { readEffectiveFigmaRawField } from '#fig/source-metadata'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { slideSettings, type SlideSettings } from '@open-pencil/scene-graph/slides'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import type { SceneNode } from '@onnich/scene-graph'
+import { slideSettings, type SlideSettings } from '@onnich/scene-graph/slides'
 
 import type { KiwiNodeChange, SceneNodeToKiwiContext } from '../export/context'
 import { animationRecords } from './animations'

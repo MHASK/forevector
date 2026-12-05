@@ -1,6 +1,6 @@
 import { compact } from 'es-toolkit'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 import type { EditorContext } from '#core/editor/types'

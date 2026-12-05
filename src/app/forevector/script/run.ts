@@ -1,16 +1,16 @@
 /**
- * Forevector: running a script layer (`./model.ts`). The script runs in the Code panel's sandbox
+ * Running a script layer (`./model.ts`). The script runs in the Code panel's sandbox
  * (`src/app/code/sandbox/evaluate.ts`: an opaque-origin frame and a worker with no network, a
  * time limit and output limits), with its values as `params`; what it renders replaces the
  * frame's children, inside the frame, which keeps its own place, size, name and look. Writing the
  * record and rebuilding the children is one undo step, waiting its turn with agents' edits.
  */
-import { renderRoots } from '@open-pencil/core/design-jsx'
-import { findPageId } from '@open-pencil/core/io'
-import type { TreeNode } from '@open-pencil/design-jsx'
-import { Fragment } from '@open-pencil/design-jsx/jsx-runtime'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { errorMessage } from '@open-pencil/std/errors'
+import { renderRoots } from '@onnich/core/design-jsx'
+import { findPageId } from '@onnich/core/io'
+import type { TreeNode } from '@onnich/design-jsx'
+import { Fragment } from '@onnich/design-jsx/jsx-runtime'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import { errorMessage } from '@onnich/std/errors'
 
 import { executeWithDocumentUndo } from '@/app/automation/execution/editor'
 import { convertDesignJSXRoots } from '@/app/code/sandbox/convert'

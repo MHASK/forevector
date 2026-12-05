@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createDefaultNode } from '@onnich/scene-graph/node-defaults'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { nodeFontReadiness } from '#core/canvas/text'
 import { getCanvasKit } from '#core/canvaskit'

@@ -1,9 +1,9 @@
 /**
- * Forevector: the keyboard shortcuts sheet, the reference's Hotkeys sheet: a floating panel that
+ * The keyboard shortcuts sheet, the reference's Hotkeys sheet: a floating panel that
  * ⌃⇧? and Help › Keyboard shortcuts open, searchable, its keys in the reference's groups (Tools,
  * Navigation, Panels, Zoom, View, Selection, Edit, Arrange, Alignment, Layout, Design, Text,
- * Export), then File for Tomadora's own. Every key is read from where it is bound (the tool keys,
- * the menus, the editor's commands, Tomadora's key lists), so the sheet shows what each key does
+ * Export), then File for Onnich's own. Every key is read from where it is bound (the tool keys,
+ * the menus, the editor's commands, Onnich's key lists), so the sheet shows what each key does
  * now; only where a key is listed is written here, and a menu's key with no place below joins the
  * group its menu matches, so a new menu key is never left out.
  */

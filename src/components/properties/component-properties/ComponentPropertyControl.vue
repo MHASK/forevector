@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { ComponentPropertyControl } from '@open-pencil/vue/controls/component-props'
-import { MIXED } from '@open-pencil/vue/controls/node-props'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { ComponentPropertyControl } from '@onnich/vue/controls/component-props'
+import { MIXED } from '@onnich/vue/controls/node-props'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { AppPickerItem } from '@/components/ui/select/AppPicker.vue'
 import AppPickerField from '@/components/ui/select/AppPickerField.vue'

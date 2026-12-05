@@ -36,7 +36,7 @@ function cancel() {
 </script>
 
 <template>
-  <!-- Forevector: a comment's question in the measured reference's dialog: the title, a line under
+  <!-- A comment's question in the measured reference's dialog: the title, a line under
        it, then a ghost button and the strong one, which has focus. -->
   <AppAlertDialogRoot
     v-model:open="open"

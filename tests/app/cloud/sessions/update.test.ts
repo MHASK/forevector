@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
 
-import { fetchStub } from '@open-pencil/test-support/fetch'
+import { fetchStub } from '@onnich/test-support/fetch'
 
 import { addCloudServer, cloudServers, removeCloudServer } from '@/app/cloud/servers/store'
 import {
@@ -21,7 +21,7 @@ beforeEach(() => {
   spyOn(globalThis, 'fetch').mockImplementation(
     fetchStub(async (input) => {
       const url = new URL(input instanceof Request ? input.url : String(input))
-      // Forevector: Tomadora's names.
+      // Onnich's names.
       if (url.pathname === '/.well-known/tomadora') {
         return Response.json({
           ...cloudDiscoveryFixture(url.origin),

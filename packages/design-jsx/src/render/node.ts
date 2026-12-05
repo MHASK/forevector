@@ -1,11 +1,11 @@
 import { omitBy, range } from 'es-toolkit'
 import * as v from 'valibot'
 
-import type { NodeType, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { parseColor } from '@open-pencil/scene-graph/color'
-import { parseCSSNumber } from '@open-pencil/scene-graph/css'
-import { centerGlyph, iconOptionsSchema, readIconTint } from '@open-pencil/scene-graph/icons'
-import type { Size } from '@open-pencil/scene-graph/primitives'
+import type { NodeType, SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { parseColor } from '@onnich/scene-graph/color'
+import { parseCSSNumber } from '@onnich/scene-graph/css'
+import { centerGlyph, iconOptionsSchema, readIconTint } from '@onnich/scene-graph/icons'
+import type { Size } from '@onnich/scene-graph/primitives'
 
 import type { RekaScope } from '../behaviours'
 import { renderRekaNode } from '../behaviours/render'

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useMCPStdioSettings } from '@/app/integrations/mcp/stdio/use'
 import SettingsSection from '@/components/settings/layout/SettingsSection.vue'

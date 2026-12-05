@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, spyOn, test } from 'bun:test'
 
-import { fetchStub } from '@open-pencil/test-support/fetch'
+import { fetchStub } from '@onnich/test-support/fetch'
 
 import { cloudOfficialListed, checkCloudAvailability } from '@/app/cloud/availability'
 import { forgetCloudDiscoveryMisses } from '@/app/cloud/sessions/connection'

@@ -1,5 +1,5 @@
 /**
- * Forevector: the facts the right panel's header decides on (`header.ts`), read from the tab in
+ * The facts the right panel's header decides on (`header.ts`), read from the tab in
  * front: its room, its branch and where its review round stands, the people and agents in it, and
  * the reviews on its page. Layer counts read the reviews' kept frames against the document, so
  * they follow edits a moment later rather than on every keystroke. A branch's layers changed and
@@ -10,8 +10,8 @@
 import { watchDebounced } from '@vueuse/core'
 import { computed, onScopeDispose, shallowRef, watch, type ComputedRef, type ShallowRef } from 'vue'
 
-import type { CommentReview, CommentThread } from '@open-pencil/scene-graph'
-import { approvalIsCurrent, openedIsCurrent, reviewState } from '@open-pencil/scene-graph/comments'
+import type { CommentReview, CommentThread } from '@onnich/scene-graph'
+import { approvalIsCurrent, openedIsCurrent, reviewState } from '@onnich/scene-graph/comments'
 
 import { isCloudBinding } from '@/app/cloud/integration'
 import { roomForStore } from '@/app/collab/rooms'

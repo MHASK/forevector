@@ -1,5 +1,5 @@
 /**
- * Forevector: how a canvas project is stored on a team server. A revision of a `canvas` document
+ * How a canvas project is stored on a team server. A revision of a `canvas` document
  * is one gzipped JSON bundle holding the project's text files (`canvas.json`, its artboards, its
  * brand and token files) by path; its binary files (pictures, fonts) are the revision's images,
  * which the workspace keeps once for their bytes and later saves never send again. Paths name
@@ -10,8 +10,8 @@ import { bytesToHex } from '@noble/hashes/utils.js'
 import { gunzipSync, gzipSync, strFromU8, strToU8 } from 'fflate'
 import * as v from 'valibot'
 
-import { cloudChecksum, type PreparedCloudDocument } from '@open-pencil/cloud/client'
-import { CLOUD_IMAGE_NAME_PATTERN } from '@open-pencil/cloud/contract'
+import { cloudChecksum, type PreparedCloudDocument } from '@onnich/cloud/client'
+import { CLOUD_IMAGE_NAME_PATTERN } from '@onnich/cloud/contract'
 
 /** A canvas project as the files of its folder: text by path, and binary files by path. */
 export type CanvasFolder = {

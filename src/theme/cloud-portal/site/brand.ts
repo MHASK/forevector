@@ -1,4 +1,4 @@
-/** The site's name with its mark, or a self-hosted operator's logo, as openpencil.dev shows it. */
+/** The site's name with its mark, or a self-hosted operator's logo, as the official site shows it. */
 export default {
   slots: {
     root: 'flex min-w-0 items-center gap-2',

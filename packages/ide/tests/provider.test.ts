@@ -2,14 +2,14 @@ import { describe, expect, test } from 'bun:test'
 
 import type * as vscode from 'vscode'
 
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { asDouble } from '@onnich/test-support/doubles'
 
 import { readAppURL, type AppURL } from '../src/app-url'
-import { TomadoraEditorProvider, type HostDeps, type TomadoraDocument } from '../src/host/provider'
+import { OnnichEditorProvider, type HostDeps, type OnnichDocument } from '../src/host/provider'
 import { Emitter } from '../src/host/requests'
 import type { HostMessage, ViewMessage } from '../src/messages'
 
-// oxlint-disable-next-line @open-pencil/structure/no-mixed-case-acronym-identifiers -- VS Code's own name.
+// oxlint-disable-next-line @onnich/structure/no-mixed-case-acronym-identifiers -- VS Code's own name.
 type URI = vscode.Uri
 
 function uri(value: string): URI {
@@ -33,7 +33,7 @@ function fakePanel() {
       posted.push(message)
       return Promise.resolve(true)
     },
-    // oxlint-disable-next-line @open-pencil/structure/no-mixed-case-acronym-identifiers -- VS Code's own name.
+    // oxlint-disable-next-line @onnich/structure/no-mixed-case-acronym-identifiers -- VS Code's own name.
     asWebviewUri: (value: URI) => value
   }
   const panel = { webview, active: true, onDidDispose: disposed.event }
@@ -79,8 +79,8 @@ function setup(options: { app?: AppURL; saveEditor?: HostDeps['saveEditor'] } = 
     },
     exportTimeoutMs: 50
   }
-  const provider = new TomadoraEditorProvider(deps)
-  const dirty: TomadoraDocument[] = []
+  const provider = new OnnichEditorProvider(deps)
+  const dirty: OnnichDocument[] = []
   provider.onDidChangeCustomDocument(({ document }) => dirty.push(document))
   return { provider, files, writes, warnings, errors, dirty, deps }
 }
@@ -200,8 +200,8 @@ describe('editing and saving', () => {
 
   test('a save the app starts goes through the editor’s Save, which writes what the app sent', async () => {
     const saved: string[] = []
-    let provider: TomadoraEditorProvider | null = null
-    let open: TomadoraDocument | null = null
+    let provider: OnnichEditorProvider | null = null
+    let open: OnnichDocument | null = null
     const env = setup({
       saveEditor: async (target) => {
         saved.push(target.toString())

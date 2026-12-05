@@ -1,11 +1,7 @@
 import { detectPlatform, type HotkeyChord, type HotkeyPlatform } from '@tanstack/hotkeys'
 import { compact } from 'es-toolkit'
 
-import {
-  editorCommandMetadata,
-  formatShortcut,
-  parseShortcut
-} from '@open-pencil/vue/editor/commands'
+import { editorCommandMetadata, formatShortcut, parseShortcut } from '@onnich/vue/editor/commands'
 
 import { PLATFORM_MENU_SHORTCUTS } from '@/app/forevector/editing/keys'
 import type { AppMenuActionItem, AppMenuEntry, AppMenuGroupSchema } from '@/app/shell/menu/schema'
@@ -34,7 +30,7 @@ export function appMenuItemShortcut(
   platform?: HotkeyPlatform
 ): HotkeyChord | undefined {
   if (entry.shortcut) return entry.shortcut
-  // Forevector: a key that differs by system, as View › Layout guides' (`forevector/editing/keys`).
+  // A key that differs by system, as View › Layout guides' (`forevector/editing/keys`).
   const byPlatform = PLATFORM_MENU_SHORTCUTS[entry.id]
   if (byPlatform) return byPlatform(platform)
   return entry.command ? editorCommandMetadata(entry.command, platform).shortcut : undefined

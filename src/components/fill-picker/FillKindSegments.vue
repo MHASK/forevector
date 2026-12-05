@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   FILL_SEGMENT_KINDS,
@@ -28,7 +28,7 @@ function select(value: string) {
 </script>
 
 <template>
-  <!-- Forevector: a fill row's paint types as the measured 28 x 22 segments, each a mini swatch of
+  <!-- A fill row's paint types as the measured 28 x 22 segments, each a mini swatch of
   its kind; video, shader and mesh stay on the picker's tabs. -->
   <SegmentedControl
     :model-value="active"

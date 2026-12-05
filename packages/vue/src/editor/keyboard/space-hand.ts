@@ -1,7 +1,7 @@
 import { useEventListener } from '@vueuse/core'
 import type { ComputedRef } from 'vue'
 
-import { resolveEditorProfile, type Editor } from '@open-pencil/core'
+import { resolveEditorProfile, type Editor } from '@onnich/core'
 
 import { isButtonActivation } from './focus'
 

@@ -6,8 +6,8 @@ import {
   type CommentAnchor,
   type ImportCommentThreadsInput,
   type UpdateCommentThreadInput
-} from '@open-pencil/cloud/contract'
-import type { CommentReply, CommentThread } from '@open-pencil/scene-graph'
+} from '@onnich/cloud/contract'
+import type { CommentReply, CommentThread } from '@onnich/scene-graph'
 
 /**
  * A change the document's comments hold that its server does not have yet, as the requests that

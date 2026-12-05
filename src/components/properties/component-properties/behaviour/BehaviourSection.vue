@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-import type { Easing } from '@open-pencil/scene-graph'
-import type { BehaviourKind, InteractionState } from '@open-pencil/scene-graph/behaviours'
+import type { Easing } from '@onnich/scene-graph'
+import type { BehaviourKind, InteractionState } from '@onnich/scene-graph/behaviours'
 import type {
   BehaviourControl,
   BehaviourNumberControl,
   BehaviourPartControl,
   BehaviourValueControl
-} from '@open-pencil/vue/controls/behaviour'
-import { useMessages, useLocale } from '@open-pencil/vue/i18n'
+} from '@onnich/vue/controls/behaviour'
+import { useMessages, useLocale } from '@onnich/vue/i18n'
 
 import IconButton from '@/components/ui/button/IconButton.vue'
 import AppCollapsible from '@/components/ui/collapsible/AppCollapsible.vue'

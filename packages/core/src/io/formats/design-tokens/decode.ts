@@ -10,11 +10,11 @@ import {
   type TokenUnit,
   type VariableScope,
   type VariableType
-} from '@open-pencil/scene-graph'
-import { convertColor, tryParseColor } from '@open-pencil/scene-graph/color'
-import { parseCSSNumber } from '@open-pencil/scene-graph/css'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { easingForBezier, ROOT_FONT_SIZE_PX } from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph'
+import { convertColor, tryParseColor } from '@onnich/scene-graph/color'
+import { parseCSSNumber } from '@onnich/scene-graph/css'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { easingForBezier, ROOT_FONT_SIZE_PX } from '@onnich/scene-graph/variables'
 
 import type { ReadToken } from './read'
 import { ownExtension } from './types'
@@ -55,13 +55,11 @@ const colorObjectSchema = v.object({
 })
 
 /**
- * A DTCG color as components in `profile`, the importing document's. The 2025.10 object form
- * names its space; it is written as CSS and read as CSS colors are: an sRGB one keeps its numbers,
- * as Figma takes hex, and one in another space, such as Display P3, is converted into `profile`.
- * Earlier drafts wrote any CSS color string, which reads the same way.
+ * A DTCG 2025.10 color object as CSS: `color()` for the spaces it names, the space's own function
+ * for the others CSS has, or its hex where CSS has no name for the space. Null when the value is
+ * not such an object, or has neither.
  */
-export function decodeColor(value: unknown, profile: ColorProfile): Color | null {
-  if (typeof value === 'string') return tryParseColor(value, profile)
+export function colorTokenCSS(value: unknown): string | null {
   const parsed = v.safeParse(colorObjectSchema, value)
   if (!parsed.success) return null
   const { colorSpace, components, alpha = 1, hex } = parsed.output
@@ -69,8 +67,20 @@ export function decodeColor(value: unknown, profile: ColorProfile): Color | null
   const open = PREDEFINED_SPACES.has(colorSpace)
     ? `color(${colorSpace} ${parts.join(' ')}`
     : FUNCTION_SPACES[colorSpace]?.(parts)
-  if (!open) return hex ? tryParseColor(hex, profile) : null
-  return tryParseColor(`${open} / ${alpha})`, profile)
+  if (open) return `${open} / ${alpha})`
+  return hex === undefined || hex === '' ? null : hex
+}
+
+/**
+ * A DTCG color as components in `profile`, the importing document's. The 2025.10 object form
+ * names its space; it is written as CSS and read as CSS colors are: an sRGB one keeps its numbers,
+ * as Figma takes hex, and one in another space, such as Display P3, is converted into `profile`.
+ * Earlier drafts wrote any CSS color string, which reads the same way.
+ */
+export function decodeColor(value: unknown, profile: ColorProfile): Color | null {
+  if (typeof value === 'string') return tryParseColor(value, profile)
+  const css = colorTokenCSS(value)
+  return css === null ? null : tryParseColor(css, profile)
 }
 
 /**
@@ -160,7 +170,7 @@ export interface DecodedVariable {
   hiddenFromPublishing?: boolean
   description?: string
   /**
-   * Whether the token carries OpenPencil's own fields. Its unit, scopes, and code syntax then
+   * Whether the token carries Onnich's own fields. Its unit, scopes, and code syntax then
    * replace a variable's, missing ones included; other tools' tokens leave them as they are.
    */
   own: boolean
@@ -276,17 +286,17 @@ function impliedScopes(token: ReadToken): VariableScope[] | undefined {
   return undefined
 }
 
-/** A token as a variable value and OpenPencil's own token fields. */
+/** A token as a variable value and Onnich's own token fields. */
 export function decodeVariableToken(
   token: ReadToken,
   profile: ColorProfile
 ): DecodedVariable | DecodeFailure {
   const tokenType = variableTypeOf(token)
   if (tokenType === 'unsupported-type' || tokenType === 'invalid-value') return tokenType
-  // Forevector: our own key or upstream's (`ownExtension`).
+  // Our own key or the older one (`ownExtension`).
   const own = v.safeParse(ownFieldsSchema, ownExtension(token.extensions))
   const fields = own.success ? own.output : {}
-  // A duration is a timing, unless OpenPencil wrote it for a number kept in ms or s.
+  // A duration is a timing, unless Onnich wrote it for a number kept in ms or s.
   const type = token.type === 'duration' && !fields.unit ? 'TIMING' : tokenType
   const reference = referencePath(token.value)
   let value: DecodedValue

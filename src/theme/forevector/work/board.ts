@@ -1,11 +1,11 @@
 /**
- * Forevector: Home's Board, Aura's `WorkspaceDashboard` (aura-shell
+ * Home's Board, Aura's `WorkspaceDashboard` (aura-shell
  * `components/ui/workspace-dashboard.tsx`) drawn value for value from its rules in
  * `components/ui/workflow-patterns.css:279-396` and the user's screenshot of it (23.png): the
  * project tabs, five 300-wide stage columns 24 apart and padded 24, each card on the card colour in a 1px line with radius 8,
  * the drop outline in the link colour, and the empty state's button in the middle of the page.
  */
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 export default {
   slots: {

@@ -1,21 +1,21 @@
 import { findKey } from 'es-toolkit'
 import { filename } from 'pathe/utils'
 
-import { sceneNodeToJSX, selectionToJSX } from '@open-pencil/design-jsx'
-import { isDrawIOExportFileName } from '@open-pencil/drawio'
-import { SceneGraph, type DocumentKind } from '@open-pencil/scene-graph'
+import { sceneNodeToJSX, selectionToJSX } from '@onnich/design-jsx'
+import { isDrawIOExportFileName } from '@onnich/drawio'
+import { SceneGraph, type DocumentKind } from '@onnich/scene-graph'
 
 import { layoutAuthoredNodes } from '#core/layout'
 import { prepareGraphFonts } from '#core/text/prepare'
 
 import type { DrawIOExportTarget } from './formats/drawio/export'
 import { exportFigFile, parseFigFile } from './formats/fig'
+import { onnichFormat } from './formats/onnich/adapter'
 import { planExportPDFPages } from './formats/pdf/plan'
 import { readPenDocument } from './formats/pen/read'
 import type { PPTXExportOptions } from './formats/pptx'
 import { rasterFormat } from './formats/raster/adapter'
 import { withBooleanOutlines } from './formats/svg/boolean/combine'
-import { tomadoraFormat } from './formats/tomadora/adapter'
 import { extractExportGraph } from './subgraph'
 import {
   resolveExportNodes,
@@ -83,8 +83,8 @@ export function documentKindOfFile(name: string): DocumentKind | undefined {
 
 export const figFormat: IOFormatAdapter<'fig'> = {
   id: 'fig',
-  // Forevector: rebranded document label.
-  label: 'Tomadora Document',
+  // Rebranded document label.
+  label: 'Onnich Document',
   role: 'native-document',
   category: 'document',
   extensions: Object.values(DOCUMENT_EXTENSIONS),
@@ -211,7 +211,7 @@ export const drawioFormat: IOFormatAdapter<'drawio'> = {
     )
   },
   async readDocument(input) {
-    const { readDrawIOBytes } = await import('@open-pencil/drawio')
+    const { readDrawIOBytes } = await import('@onnich/drawio')
     const { drawioToSceneGraph } = await import('./formats/drawio')
     const file = readDrawIOBytes(input.data)
     if (!file) throw new Error('This file holds no draw.io diagram')
@@ -265,7 +265,7 @@ export const mermaidFormat: IOFormatAdapter<'mermaid'> = {
     return ext === 'mmd' || ext === 'mermaid' || mimeType === 'text/vnd.mermaid'
   },
   async readDocument(input) {
-    const { detectMermaidDiagram } = await import('@open-pencil/mermaid')
+    const { detectMermaidDiagram } = await import('@onnich/mermaid')
     const text = new TextDecoder().decode(input.data)
     if (!detectMermaidDiagram(text)) throw new Error('This file holds no Mermaid flowchart')
     // Mermaid stores a diagram's structure, which reading lays out with its text measured.
@@ -300,7 +300,7 @@ export const markdownFormat: IOFormatAdapter<'md'> = {
     const title = input.name?.replace(/\.(md|markdown)$/i, '')
     if (title) graph.updateNode(page.id, { name: title })
     // Drawn, its fonts prepared, and laid out, as a script's spec is.
-    const { createSpec } = await import('#core/openpencil-api/specs')
+    const { createSpec } = await import('#core/onnich-api/specs')
     const spec = await createSpec(graph, page.id, new TextDecoder().decode(input.data))
     if (title) graph.updateNode(spec.id, { name: title })
     return { graph, sourceFormat: 'md' }
@@ -322,7 +322,7 @@ export const markdownFormat: IOFormatAdapter<'md'> = {
 
 /** Pages or layers as a draw.io file, loading the writer only when one is saved. */
 async function writeDrawIO(graph: SceneGraph, target: DrawIOExportTarget): Promise<ExportResult> {
-  const { writeDrawIOFile } = await import('@open-pencil/drawio')
+  const { writeDrawIOFile } = await import('@onnich/drawio')
   const { sceneGraphToDrawIO } = await import('./formats/drawio')
   const warnings: NonNullable<ExportResult['warnings']> = []
   const rootIds = 'pageIds' in target ? target.pageIds : target.nodeIds
@@ -360,7 +360,7 @@ export const svgFormat: IOFormatAdapter<'svg'> = {
     if (!target) throw new Error('Nothing to export')
     const { renderNodesToLaidOutSVG } = await import('./formats/svg/text/layout')
     const warnings: NonNullable<ExportResult['warnings']> = []
-    // Forevector: Figma's "Outline text", drawn from the glyphs the host's renderer shapes.
+    // Figma's "Outline text", drawn from the glyphs the host's renderer shapes.
     const renderer = options?.outlineText ? context?.renderer : undefined
     const outlines = renderer ? await import('./formats/svg/text/outline') : undefined
     const data = await renderNodesToLaidOutSVG(request.graph, target.pageId, target.nodeIds, {
@@ -528,7 +528,7 @@ export const tailwindJSXFormat: IOFormatAdapter<'tailwind-jsx'> = {
   async exportContent(request) {
     const target = resolveExportNodes(request)
     if (!target) throw new Error('Nothing to export')
-    const { sceneNodesToTailwindJSX } = await import('@open-pencil/dom-css/export')
+    const { sceneNodesToTailwindJSX } = await import('@onnich/dom-css/export')
     const { vectorElementWith } = await import('#core/io/formats/html/vectors')
     const data = await withBooleanOutlines(request.graph, target.nodeIds, async (outlines) =>
       sceneNodesToTailwindJSX(request.graph, target.nodeIds, {
@@ -548,8 +548,8 @@ export const tailwindJSXFormat: IOFormatAdapter<'tailwind-jsx'> = {
 
 export const BUILTIN_IO_FORMATS = [
   figFormat,
-  // Forevector: before `.pen`, which takes any JSON, so a folder's `document.json` reads as one.
-  tomadoraFormat,
+  // Before `.pen`, which takes any JSON, so a folder's `document.json` reads as one.
+  onnichFormat,
   penFormat,
   sketchFormat,
   drawioFormat,

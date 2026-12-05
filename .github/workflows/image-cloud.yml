@@ -1,21 +1,14 @@
 name: Cloud image
 
-# Publishes ghcr.io/open-pencil/cloud, the server with the editor and pages it serves, for each
-# published release, and builds it without publishing when its inputs change in a pull request.
+# Publishes ghcr.io/mhask/tomadora-cloud, the server with the editor and pages it serves, for a
+# published release. Only when run by hand, so nothing publishes it on its own.
 on:
-  release:
-    types: [published]
   workflow_dispatch:
     inputs:
       tag:
-        description: Published release tag to rebuild the image for (vX.Y.Z or vX.Y.Z-beta.N).
+        description: Published release tag to build the image for (vX.Y.Z or vX.Y.Z-beta.N).
         required: true
         type: string
-  pull_request:
-    paths:
-      - 'packages/cloud/deploy/Dockerfile'
-      - 'packages/cloud/deploy/Dockerfile.dockerignore'
-      - '.github/workflows/image-cloud.yml'
 
 permissions:
   contents: read
@@ -57,7 +50,7 @@ jobs:
 
       - name: Build the HTML engine's WebAssembly module
         if: hashFiles('packages/html-engine/package.json') != ''
-        run: bun run --filter @open-pencil/html-engine build:wasm
+        run: bun run --filter @onnich/html-engine build:wasm
 
       # A rebuild of an older release must not move latest back to it.
       - name: Find the latest release
@@ -72,7 +65,7 @@ jobs:
       - uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         id: meta
         with:
-          images: ghcr.io/open-pencil/cloud
+          images: ghcr.io/mhask/tomadora-cloud
           tags: |
             type=semver,pattern={{version}},value=${{ env.RELEASE_TAG }}
             type=semver,pattern={{major}}.{{minor}},value=${{ env.RELEASE_TAG }}

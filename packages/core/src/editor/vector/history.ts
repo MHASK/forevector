@@ -1,5 +1,5 @@
-import type { VectorNetwork } from '@open-pencil/scene-graph'
-import { cloneVectorNetwork } from '@open-pencil/scene-graph/copy'
+import type { VectorNetwork } from '@onnich/scene-graph'
+import { cloneVectorNetwork } from '@onnich/scene-graph/copy'
 
 import type { EditorContext } from '#core/editor/types'
 

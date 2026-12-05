@@ -1,11 +1,11 @@
-import { Frame, Rectangle, Vector, type TreeNode } from '@open-pencil/design-jsx'
+import { Frame, Rectangle, Vector, type TreeNode } from '@onnich/design-jsx'
 
 import { TEAMMATES, type WelcomeCopy } from '../copy'
 import { caption, GLYPH, glyphPath, LOOK, pointer, ring, row, words, type ColumnSpec } from '../kit'
 
 const [MAYA, LEO, SAM] = TEAMMATES
 
-/** Forevector: the welcome file's column F, working together on files that stay yours. */
+/** The welcome file's column F, working together on files that stay yours. */
 export function teamColumn(copy: WelcomeCopy): ColumnSpec {
   const { t } = copy
   return {

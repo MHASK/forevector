@@ -1,10 +1,10 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@onnich/scene-graph'
 
 import { recordEdit } from '#core/editor/history/edit'
 import type { EditorContext } from '#core/editor/types'
 
 /**
- * Forevector: Duplicate page, as in Figma: a copy of the page and everything on it, named "Copy of"
+ * Duplicate page, as in Figma: a copy of the page and everything on it, named "Copy of"
  * the page, just below it in the pages list, as one undo step. Instances on the page point at the
  * copies of components copied with it. False for the internal page, which no list shows.
  */

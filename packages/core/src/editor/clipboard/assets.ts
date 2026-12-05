@@ -1,14 +1,14 @@
 import { sumBy } from 'es-toolkit'
 import { filename } from 'pathe/utils'
 
-import type { Fill } from '@open-pencil/scene-graph'
+import type { Fill } from '@onnich/scene-graph'
 import {
   computeImageHash,
   IMPORTABLE_RASTER_TYPES,
   isSVGFile,
   isVideoFile
-} from '@open-pencil/scene-graph/images'
-import { maxOf } from '@open-pencil/std/arrays'
+} from '@onnich/scene-graph/images'
+import { maxOf } from '@onnich/std/arrays'
 
 import { TRANSPARENT } from '#core/constants'
 import { parentLocalPoint, resolvePasteTarget } from '#core/editor/clipboard/paste/target'
@@ -43,7 +43,7 @@ interface PreparedSVGAsset {
   height: number
 }
 
-/** Forevector: a video clip with the poster frame its layer shows where it does not play. */
+/** A video clip with the poster frame its layer shows where it does not play. */
 interface PreparedVideoAsset {
   kind: 'video'
   bytes: Uint8Array
@@ -64,7 +64,7 @@ type PushCreatedNodesUndo = (
 export function createClipboardAssetActions(
   ctx: EditorContext,
   pushCreatedNodesUndo: PushCreatedNodesUndo,
-  // Forevector: what reads video clips placed on the canvas; none leaves them out.
+  // What reads video clips placed on the canvas; none leaves them out.
   videoReader: VideoReader | null = null
 ) {
   function storeImage(bytes: Uint8Array): string {
@@ -91,7 +91,7 @@ export function createClipboardAssetActions(
     return placedSize(width, height)
   }
 
-  /** Forevector: a clip as the host's video reader reads it; null without a reader. */
+  /** A clip as the host's video reader reads it; null without a reader. */
   async function prepareVideo(file: File): Promise<PreparedVideoAsset | null> {
     const info = await videoReader?.read(file)
     if (!info) return null
@@ -150,7 +150,7 @@ export function createClipboardAssetActions(
   }
 
   /**
-   * Forevector: a rectangle the clip's size with a video fill, as Figma places a clip: the clip
+   * A rectangle the clip's size with a video fill, as Figma places a clip: the clip
    * and its poster frame are kept with the document's images.
    */
   function createVideoNode(
@@ -218,7 +218,7 @@ export function createClipboardAssetActions(
   }
 
   /**
-   * Places pictures, SVG files, and (Forevector) video clips around a point; false when none of
+   * Places pictures, SVG files, and video clips around a point; false when none of
    * them could be read.
    */
   async function placeFiles(files: File[], cx: number, cy: number): Promise<boolean> {
@@ -243,7 +243,7 @@ export function createClipboardAssetActions(
    * the point; false when the text is not one.
    */
   async function pasteMermaid(text: string, cx: number, cy: number): Promise<boolean> {
-    const { detectMermaidDiagram, parseFlowchart } = await import('@open-pencil/mermaid')
+    const { detectMermaidDiagram, parseFlowchart } = await import('@onnich/mermaid')
     if (!detectMermaidDiagram(text)) return false
     const chart = parseFlowchart(text)
     const { addFlowchart } = await import('#core/io/formats/mermaid')

@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, jest, spyOn, test } from 'bun:test'
 
-import { AUTOMATION_SUPERSEDED_CLOSE_CODE } from '@open-pencil/collab/automation'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { AUTOMATION_SUPERSEDED_CLOSE_CODE } from '@onnich/collab/automation'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
+import { asDouble } from '@onnich/test-support/doubles'
 
 import {
   SESSION_GRACE_MS,
@@ -174,7 +174,7 @@ describe('automation bridge calls', () => {
   })
 })
 
-// Forevector: Settings says whether agents reach this window, from what its bridge saw.
+// Settings says whether agents reach this window, from what its bridge saw.
 describe('this window’s link to the MCP server', () => {
   test('follows the socket: registered, taken over, registered again on request, then off', () => {
     const { bridge, socket } = openBridge()

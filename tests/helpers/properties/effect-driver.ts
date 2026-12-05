@@ -13,8 +13,8 @@ export function effectDriver(page: () => Page) {
         const path = '/src/app/shell/theme.ts'
         const module = await import(path)
         module.useAppTheme().setTheme('light')
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        const store = window.onnich?.getStore?.()
+        if (!store) throw new Error('Onnich store not initialized')
         const rectangle = store.createShape('RECTANGLE', 100, 100, 180, 120)
         store.updateNode(rectangle, {
           effects: [
@@ -36,7 +36,7 @@ export function effectDriver(page: () => Page) {
     effect() {
       if (!id) throw new Error('Build the scene first')
       return page().evaluate(
-        (nodeId) => window.openPencil?.getStore?.().graph.getNode(nodeId)?.effects[0],
+        (nodeId) => window.onnich?.getStore?.().graph.getNode(nodeId)?.effects[0],
         id
       )
     }

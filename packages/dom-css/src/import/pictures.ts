@@ -1,5 +1,5 @@
-import { parseCSSURLs } from '@open-pencil/scene-graph/css'
-import { imageHeader, parseDataURL } from '@open-pencil/scene-graph/images'
+import { parseCSSURLs } from '@onnich/scene-graph/css'
+import { imageHeader, parseDataURL } from '@onnich/scene-graph/images'
 
 import type { DesignElement } from '../types'
 import { mergedStyle, pickStyle } from './css-values'

@@ -22,11 +22,11 @@ export type PostgresCloudDatabaseOptions = {
   statementTimeoutMs?: number | null
 }
 
-/** Forevector: what `pg-pool` rejects with when a new connection did not open in time. */
+/** What `pg-pool` rejects with when a new connection did not open in time. */
 const CONNECT_TIMEOUT_MESSAGE = 'Connection terminated due to connection timeout'
 
 /**
- * Forevector: the pool as Kysely takes it, opening a connection once more when the first one timed
+ * The pool as Kysely takes it, opening a connection once more when the first one timed
  * out. Nothing was sent on a connection that never opened, so the second try is safe whatever the
  * query; a stalled event loop fires the connect timer before reading the handshake's replies, and
  * the retry, started once the loop is free, opens at once. A database that is really down fails the
@@ -61,7 +61,7 @@ export function createPostgresCloudDatabase(options: PostgresCloudDatabaseOption
       pool: retryingConnects(
         new Pool({
           connectionTimeoutMillis: POSTGRES_CONNECTION_TIMEOUT_MS,
-          // Forevector: connections stay open across quiet spells, and TCP notices dead ones.
+          // Connections stay open across quiet spells, and TCP notices dead ones.
           idleTimeoutMillis: POSTGRES_IDLE_TIMEOUT_MS,
           keepAlive: true,
           keepAliveInitialDelayMillis: POSTGRES_KEEPALIVE_DELAY_MS,

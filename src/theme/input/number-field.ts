@@ -1,7 +1,7 @@
-import { panelFieldBase } from '@open-pencil/theme'
+import { panelFieldBase } from '@onnich/theme'
 
 /**
- * Forevector: the measured number field. Its 24px prefix cell (a letter at 12/500 or a 12px icon,
+ * The measured number field. Its 24px prefix cell (a letter at 12/500 or a 12px icon,
  * in the control-icon grey) is the scrub handle and shows the resize cursor; with no prefix the
  * value keeps 6 from the edge. Values are 12/16 in gray-1 with tabular digits, so a value holds its
  * width while it is scrubbed. A trailing menu or variable button is a 20px cell flush with the end.

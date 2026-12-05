@@ -2,10 +2,10 @@ import { describe, expect, test } from 'bun:test'
 
 import { publishExampleLibrary, type LibraryClient } from '#cloud-examples/library'
 
-import type { CloudLibrary, PublishLibraryInput } from '@open-pencil/cloud/contract'
-import { renderJSX } from '@open-pencil/core/design-jsx'
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import type { CloudLibrary, PublishLibraryInput } from '@onnich/cloud/contract'
+import { renderJSX } from '@onnich/core/design-jsx'
+import { exportFigFile } from '@onnich/core/io/formats/fig'
+import { SceneGraph } from '@onnich/scene-graph'
 
 const WORKSPACE = '0f6b1c1e-6a8e-4b8e-9a4f-3c2d1e0f9a8b'
 const NOW = '2026-12-01T00:00:00.000Z'

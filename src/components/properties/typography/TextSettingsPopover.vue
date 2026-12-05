@@ -2,8 +2,8 @@
 import { PopoverClose, PopoverContent, PopoverPortal, PopoverTrigger } from 'reka-ui'
 import { ref, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useRetainedPopup } from '@open-pencil/vue/lifecycle/retention'
+import { useMessages } from '@onnich/vue/i18n'
+import { useRetainedPopup } from '@onnich/vue/lifecycle/retention'
 
 import IconButton from '@/components/ui/button/IconButton.vue'
 import { useInlineSide } from '@/components/ui/direction/inline-side'
@@ -30,7 +30,7 @@ const styles = usePopoverUI({
 
 <template>
   <AppPopoverRoot v-model:open="open">
-    <!-- Forevector: the text settings the Text block leaves out (formatting, direction, trim,
+    <!-- The text settings the Text block leaves out (formatting, direction, trim,
     case, truncation, lists, axes, link, common features) open beside the section, out of the
     panel, as the measured sliders button does. -->
     <span ref="triggerWrap" class="contents">

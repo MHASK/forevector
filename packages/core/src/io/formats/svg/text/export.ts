@@ -1,7 +1,7 @@
-import type { CharacterStyleOverride, Fill, SceneNode } from '@open-pencil/scene-graph'
-import { isDrawnPaint } from '@open-pencil/scene-graph/paints'
-import { textLengthPixels } from '@open-pencil/scene-graph/text'
-import { resolveNodeTextDirection } from '@open-pencil/scene-graph/text/direction'
+import type { CharacterStyleOverride, Fill, SceneNode } from '@onnich/scene-graph'
+import { isDrawnPaint } from '@onnich/scene-graph/paints'
+import { textLengthPixels } from '@onnich/scene-graph/text'
+import { resolveNodeTextDirection } from '@onnich/scene-graph/text/direction'
 
 import { formatColor, resolveFill, type SVGExportContext } from '#core/io/formats/svg/defs'
 import { svg, type SVGNode } from '#core/io/formats/svg/node'
@@ -159,7 +159,7 @@ export function renderTextNode(
   ctx: SVGExportContext,
   fillOpacity?: number
 ): SVGNode {
-  // Forevector: Figma's "Outline text" draws the glyphs as one path in the layer's fill.
+  // Figma's "Outline text" draws the glyphs as one path in the layer's fill.
   const outline = ctx.textOutline?.(node)
   if (outline) {
     return svg('path', { d: outline, fill: fillAttr ?? undefined, 'fill-opacity': fillOpacity })

@@ -1,4 +1,4 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 import {
   getAxisAlignedBoundsInParent,
   getAxisAlignedWorldBounds,
@@ -6,9 +6,9 @@ import {
   getNodeRotationOrigin,
   getWorldHandles,
   getWorldMatrix
-} from '@open-pencil/scene-graph/coordinate'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import type { Vector, Rect } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph/coordinate'
+import Matrix, { type Mat3 } from '@onnich/scene-graph/matrix'
+import type { Vector, Rect } from '@onnich/scene-graph/primitives'
 
 import type { RotationPreview, ViewportTransform } from './types'
 

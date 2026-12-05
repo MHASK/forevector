@@ -1,8 +1,8 @@
 {
-  "name": "@tomadora/chrome-capture",
+  "name": "@onnich/chrome-capture",
   "version": "0.1.0",
   "private": true,
-  "description": "Tomadora Capture: copy a web page, or one part of it, and paste it into Tomadora as layers. Runs on your computer only.",
+  "description": "Onnich Capture: copy a web page, or one part of it, and paste it into Onnich as layers. Runs on your computer only.",
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {

@@ -9,7 +9,7 @@
  * text colour.
  */
 import DesignPanelPeople from '@/components/forevector/design/DesignPanelPeople.vue'
-// Forevector: Play presents the prototype (prototype/), its menu offering Preview.
+// Play presents the prototype (prototype/), its menu offering Preview.
 import PrototypePlayButton from '@/components/forevector/prototype/PrototypePlayButton.vue'
 import PresentButton from '@/components/slides/present/PresentButton.vue'
 </script>

@@ -1,12 +1,12 @@
-import type { Fill, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import type { AnimatedLayer } from '@open-pencil/scene-graph/motion'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import type { LayerFrame } from '@open-pencil/scene-graph/slides'
+import type { Fill, SceneGraph, SceneNode } from '@onnich/scene-graph'
+import type { AnimatedLayer } from '@onnich/scene-graph/motion'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import type { LayerFrame } from '@onnich/scene-graph/slides'
 
 import { boxInFrame } from './layout'
 
 /**
- * Forevector: Smart animate between two frames. Layers both frames hold under the same names, the
+ * Smart animate between two frames. Layers both frames hold under the same names, the
  * same way down, move, resize, fade and change colour from how the first frame has them to how
  * the second does; the second frame's other layers fade in over the first's, which fade out.
  */

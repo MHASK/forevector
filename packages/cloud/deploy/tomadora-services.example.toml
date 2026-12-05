@@ -1,8 +1,8 @@
-# The Tomadora services server: a minimal services implementation for a self-hosted Cloud. It accepts tokens your Cloud
+# The Onnich services server: a minimal services implementation for a self-hosted Cloud. It accepts tokens your Cloud
 # signs, forwards chat completions to one OpenAI-compatible upstream with one key, and holds each
 # workspace to the monthly credit allowance its Cloud entitlements grant. Point Cloud's `[services]`
-# endpoint at it. Run it with `TOMADORA_SERVICES_CONFIG=<this file>`.
-# Forevector: Tomadora's names.
+# endpoint at it. Run it with `ONNICH_SERVICES_CONFIG=<this file>`.
+# Onnich's names.
 schema_version = 1
 
 [relay]
@@ -21,7 +21,7 @@ max_request_bytes = 16777216
 
 [upstream]
 base_url = "https://openrouter.ai/api/v1"
-# The key defaults to TOMADORA_SERVICES_UPSTREAM_KEY.
+# The key defaults to ONNICH_SERVICES_UPSTREAM_KEY.
 
 # 1,000 credits are worth what your plan says they are; the services server only counts them. A request costs
 # its input and output tokens at these rates, rounded up.

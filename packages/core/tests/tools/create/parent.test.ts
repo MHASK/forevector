@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { BUILTIN_IO_FORMATS, IORegistry } from '@open-pencil/core/io'
-import { ALL_TOOLS, type ToolDef } from '@open-pencil/core/tools'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { BUILTIN_IO_FORMATS, IORegistry } from '@onnich/core/io'
+import { ALL_TOOLS, type ToolDef } from '@onnich/core/tools'
+import { SceneGraph } from '@onnich/scene-graph'
 
 import { graphOf } from '#core/figma-api/graph'
 
@@ -51,7 +51,7 @@ const ARGS: Partial<Record<string, ArgsFor>> = {
     asset_key: 'asset',
     parent_id: parent
   }),
-  // Forevector: generate_image refuses the parent before it asks an image service for a picture.
+  // Generate_image refuses the parent before it asks an image service for a picture.
   generate_image: (parent) => ({ prompt: 'a lighthouse at dusk', parent_id: parent })
 }
 

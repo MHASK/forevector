@@ -1,17 +1,15 @@
-import { computed, ref, toValue, watch, type MaybeRefOrGetter } from 'vue'
+import { computed, toValue, watch, type MaybeRefOrGetter } from 'vue'
 
 import {
   acpAgentFor,
   type ACPAgentDef,
   type ACPAgentID,
   providerKind
-} from '@open-pencil/core/constants'
-
-import { readPiAccount } from '@/app/ai/agents/pi/settings'
+} from '@onnich/core/constants'
 
 import { agentAccounts } from './accounts'
 import { agentDiscovery } from './discovery'
-import type { AgentSetupState, MCPServerSetupState, PiSetupState } from './view'
+import type { AgentSetupState, PiSetupState } from './view'
 
 type AgentDiscovery = typeof agentDiscovery
 type AgentAccounts = typeof agentAccounts
@@ -19,13 +17,8 @@ type AgentAccounts = typeof agentAccounts
 /** Setup state of the coding agents and Pi, for guided setup and model settings. */
 export function useAgentSetup(
   discovery: AgentDiscovery = agentDiscovery,
-  readPi: typeof readPiAccount = readPiAccount,
   accounts: AgentAccounts = agentAccounts
 ) {
-  const piDefaultModel = ref<string | null>(null)
-  const piSignedIn = ref<boolean | null>(null)
-  const readingPi = ref(false)
-
   function agentID(providerID: string): ACPAgentID | null {
     return acpAgentFor(providerID)?.id ?? null
   }
@@ -33,7 +26,11 @@ export function useAgentSetup(
   function agentSetup(providerID: string): AgentSetupState {
     const id = agentID(providerID)
     return {
-      ...mcpServerSetup(),
+      supported: discovery.supported,
+      checked: discovery.checked.value,
+      bridge: discovery.canvasBridgeAvailable.value,
+      npm: discovery.npmAvailable.value,
+      error: discovery.error.value,
       scanning: discovery.scanning.value,
       detected: discovery.agents.value.find((agent) => agent.definition.id === id) ?? null,
       adapterNeedsAdmin: discovery.adapterNeedsAdmin.value,
@@ -60,39 +57,17 @@ export function useAgentSetup(
     )
   }
 
+  /** Pi, for a model that still names it; setup offers Pi again once a release bundles it. */
   function piSetup(providerID: string): PiSetupState | undefined {
     if (providerKind(providerID) !== 'harness') return undefined
     return {
-      ...mcpServerSetup(),
-      scanning: discovery.scanning.value || readingPi.value,
-      companion: discovery.harnessAvailable.value,
-      companionOutdated: discovery.harnessOutdated.value,
-      companionCommand: discovery.harnessCommand.value,
-      companionNeedsAdmin: discovery.harnessNeedsAdmin.value,
-      companionInstallable: discovery.harnessInstallable.value,
-      installingCompanion: discovery.installing.value === 'harness',
-      defaultModel: piDefaultModel.value,
-      signedIn: piSignedIn.value
-    }
-  }
-
-  function mcpServerSetup(): MCPServerSetupState {
-    return {
       supported: discovery.supported,
       checked: discovery.checked.value,
-      bridge: discovery.canvasBridgeAvailable.value,
-      bridgeOutdated: discovery.canvasBridgeOutdated.value,
-      bridgeCommand: discovery.canvasBridgeCommand.value,
-      npm: discovery.npmAvailable.value,
-      bridgeNeedsAdmin: discovery.canvasBridgeNeedsAdmin.value,
-      bridgeInstallable: discovery.canvasBridgeInstallable.value,
-      installingBridge: discovery.installing.value === 'canvas',
-      error: discovery.error.value
+      companion: discovery.harnessAvailable.value
     }
   }
 
   async function installAgent(providerID: string): Promise<void> {
-    if (providerKind(providerID) === 'harness') return discovery.setupHarness()
     const detected = agentSetup(providerID).detected
     if (!detected) return
     await discovery.install(detected.definition.id)
@@ -100,32 +75,20 @@ export function useAgentSetup(
     if (installed) await accounts.check(installed)
   }
 
-  /** Runs `lookup` beside reading Pi's account, which is two file checks. */
-  async function lookupWithPi(lookup: Promise<void>): Promise<void> {
-    readingPi.value = true
-    try {
-      const [, account] = await Promise.all([lookup, readPi().catch(() => null)])
-      piDefaultModel.value = account?.defaultModel ?? null
-      piSignedIn.value = account?.signedIn ?? null
-    } finally {
-      readingPi.value = false
-    }
-  }
-
   async function refreshAgents(): Promise<void> {
     if (!discovery.supported) return
-    await lookupWithPi(discovery.refresh(true))
+    await discovery.refresh(true)
     await checkAccounts()
   }
 
   /**
-   * Fills in what this session has not checked: the lookup, Pi's account, and the login of each
-   * agent nobody has checked yet. Starting an agent takes seconds, so one already checked keeps
-   * its result until someone checks it again.
+   * Fills in what this session has not checked: the lookup, and the login of each agent nobody
+   * has checked yet. Starting an agent takes seconds, so one already checked keeps its result
+   * until someone checks it again.
    */
   async function checkOnce(): Promise<void> {
     if (!discovery.supported) return
-    await lookupWithPi(discovery.checked.value ? Promise.resolve() : discovery.refresh())
+    if (!discovery.checked.value) await discovery.refresh()
     const unchecked = discovery.agents.value.filter((agent) => {
       const account = accounts.account(agent.definition.id)
       return (
@@ -139,7 +102,7 @@ export function useAgentSetup(
     await Promise.all(unchecked.map((agent) => accounts.check(agent.definition)))
   }
 
-  /** Looks the agent up again and restarts it to read its login and reach OpenPencil's tools. */
+  /** Looks the agent up again and restarts it to read its login and reach Onnich's tools. */
   async function checkAgent(providerID: string): Promise<void> {
     if (!discovery.supported) return
     await discovery.refresh(true)
@@ -160,7 +123,6 @@ export function useAgentSetup(
   return {
     agentSetup,
     piSetup,
-    mcpServerSetup,
     installAgent,
     refreshAgents,
     checkOnce,
@@ -168,14 +130,13 @@ export function useAgentSetup(
     signInAgent,
     cancelAgentSignIn: (providerID: string) => agentAction(providerID, accounts.cancelSignIn),
     submitAgentSignInCode: (providerID: string, code: string) =>
-      agentAction(providerID, (id) => accounts.submitCode(id, code)),
-    setupCanvasBridge: () => discovery.setupCanvasBridge()
+      agentAction(providerID, (id) => accounts.submitCode(id, code))
   }
 }
 
 /**
  * A coding agent's setup while `providerID` names one, checked each time it does, so its model
- * settings show whether it is installed, signed in, and reaches OpenPencil's tools. Undefined
+ * settings show whether it is installed, signed in, and reaches Onnich's tools. Undefined
  * outside the desktop app, where agents cannot run.
  */
 export function useCodingAgentSetup(providerID: MaybeRefOrGetter<string>, setup = useAgentSetup()) {
@@ -198,56 +159,8 @@ export function useCodingAgentSetup(providerID: MaybeRefOrGetter<string>, setup 
     state,
     check,
     install: () => setup.installAgent(toValue(providerID)),
-    installBridge: setup.setupCanvasBridge,
     signIn: () => setup.signInAgent(toValue(providerID)),
     cancelSignIn: () => setup.cancelAgentSignIn(toValue(providerID)),
     submitSignInCode: (code: string) => setup.submitAgentSignInCode(toValue(providerID), code)
-  }
-}
-
-/**
- * Pi's setup while `active`, checked each time it becomes active. Undefined outside the desktop
- * app, where Pi cannot run and there is nothing to check.
- */
-export function usePiSetup(active: MaybeRefOrGetter<boolean>, setup = useAgentSetup()) {
-  const state = computed(() => {
-    const pi = toValue(active) ? setup.piSetup('harness:pi') : undefined
-    return pi?.supported ? pi : undefined
-  })
-  watch(
-    () => toValue(active),
-    (on) => {
-      if (on) void setup.refreshAgents()
-    },
-    { immediate: true }
-  )
-  return {
-    state,
-    refresh: setup.refreshAgents,
-    installCompanion: () => setup.installAgent('harness:pi'),
-    installBridge: setup.setupCanvasBridge
-  }
-}
-
-/**
- * The MCP server's setup while `active`, checked each time it becomes active, so Settings → MCP
- * can install or update the server with one click.
- */
-export function useMCPServerSetup(
-  active: MaybeRefOrGetter<boolean>,
-  discovery: AgentDiscovery = agentDiscovery
-) {
-  const setup = useAgentSetup(discovery)
-  watch(
-    () => toValue(active),
-    (on) => {
-      if (on) void discovery.refresh(true)
-    },
-    { immediate: true }
-  )
-  return {
-    state: computed(() => setup.mcpServerSetup()),
-    install: () => discovery.setupCanvasBridge(),
-    check: () => discovery.refresh(true)
   }
 }

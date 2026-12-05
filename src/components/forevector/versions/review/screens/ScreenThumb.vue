@@ -9,7 +9,7 @@ import type { ReviewComparison } from '@/app/forevector/versions/review/source'
 import FramePixels from '../stage/FramePixels.vue'
 
 /**
- * Forevector: a changed screen's small after-thumbnail (its before, for a deleted one), drawn only
+ * A changed screen's small after-thumbnail (its before, for a deleted one), drawn only
  * once its row scrolls into view, from the same render cache the centre reads.
  */
 const { comparison, frameId } = defineProps<{

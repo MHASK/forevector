@@ -24,7 +24,7 @@ export const codeMessageDefaults = {
   noSelectionDesignJSX: 'Or write Design JSX to add new layers to the page.',
   noSelectionComponents: params('{framework} components are generated for the selected layers.'),
   writeJSX: 'Write JSX',
-  // Forevector: script layers (`src/app/forevector/script`).
+  // Script layers (`src/app/forevector/script`).
   keepAsScript: 'Keep as script layer',
   scriptHint: 'A script builds this frame’s children. Change it or its values, then run it again.',
   scriptSource: 'Script',

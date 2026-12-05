@@ -1,17 +1,17 @@
-import type { NodeChange, StyleReference } from '@open-pencil/kiwi/fig/codec'
-import { guidToString, stringToGuid } from '@open-pencil/kiwi/fig/guid'
+import type { NodeChange, StyleReference } from '@onnich/kiwi/fig/codec'
+import { guidToString, stringToGuid } from '@onnich/kiwi/fig/guid'
 import type {
   ComponentPropertyDefinition,
   PluginDataEntry,
   SceneGraph,
   SceneNode
-} from '@open-pencil/scene-graph'
-import { DEFAULT_STROKE_WEIGHT } from '@open-pencil/scene-graph/constants'
-import { normalizeFontFamily } from '@open-pencil/scene-graph/font-style'
-import { fractionalPosition } from '@open-pencil/scene-graph/order-keys'
-import { OPEN_PENCIL_PLUGIN_DATA, withPluginData } from '@open-pencil/scene-graph/plugin-data'
-import type { GUID } from '@open-pencil/scene-graph/primitives'
-import type { JSONObject } from '@open-pencil/std/json'
+} from '@onnich/scene-graph'
+import { DEFAULT_STROKE_WEIGHT } from '@onnich/scene-graph/constants'
+import { normalizeFontFamily } from '@onnich/scene-graph/font-style'
+import { fractionalPosition } from '@onnich/scene-graph/order-keys'
+import { ONNICH_PLUGIN_DATA, withPluginData } from '@onnich/scene-graph/plugin-data'
+import type { GUID } from '@onnich/scene-graph/primitives'
+import type { JSONObject } from '@onnich/std/json'
 
 import { effectiveFigmaRawNodeFields } from '../source-metadata'
 import { computeExportTransform, mapToFigmaType } from './basics'
@@ -88,7 +88,7 @@ function serializeTextProps(
 ): void {
   node.pluginData = withPluginData(
     node.pluginData,
-    OPEN_PENCIL_PLUGIN_DATA.textDirection,
+    ONNICH_PLUGIN_DATA.textDirection,
     node.textDirection
   )
   nc.fontSize = node.fontSize
@@ -286,7 +286,7 @@ function applyEditedLayoutFields(node: SceneNode, nc: KiwiNodeChange): void {
 function writeLayoutDirection(node: SceneNode): void {
   node.pluginData = withPluginData(
     node.pluginData,
-    OPEN_PENCIL_PLUGIN_DATA.layoutDirection,
+    ONNICH_PLUGIN_DATA.layoutDirection,
     node.layoutDirection
   )
 }
@@ -437,7 +437,7 @@ function serializeVariableBindings(
   // empty map, and writing one leaves the record in every file the node is exported to.
   node.pluginData = withPluginData(
     node.pluginData,
-    OPEN_PENCIL_PLUGIN_DATA.boundVariables,
+    ONNICH_PLUGIN_DATA.boundVariables,
     Object.keys(roundtripBindings).length > 0 ? roundtripBindings : undefined
   )
   if (entries.length > 0) {
@@ -530,7 +530,7 @@ export function sceneNodeToKiwi(
     writeChildren,
     fractionalPosition,
     mapToFigmaType,
-    // Forevector: a layer's paints in the document's profile, for OKLab and OKLCH gradients.
+    // A layer's paints in the document's profile, for OKLab and OKLCH gradients.
     fillToKiwiPaint: fillToKiwiPaintIn,
     safeColor,
     computeExportTransform,

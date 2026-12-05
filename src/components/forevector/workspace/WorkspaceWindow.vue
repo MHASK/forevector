@@ -1,5 +1,5 @@
 <!--
-  Forevector: a workspace's people and settings as a page of its own, laid out as the Settings
+  A workspace's people and settings as a page of its own, laid out as the Settings
   window: the sidebar with Back, the workspace, and its pages, then the open page. Members, Groups
   and Workspace settings in Home's workspace menu open it on their page; the settings' tabs are
   pages of their own under Administration, for the workspace's administrators.
@@ -15,8 +15,8 @@ import IconSlidersHorizontal from '~icons/lucide/sliders-horizontal'
 import IconUsers from '~icons/lucide/users'
 import IconUsersRound from '~icons/lucide/users-round'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { cloudConnection } from '@/app/cloud/sessions/connection'
 import { admin, openWorkspaceAdmin } from '@/app/cloud/teams/admin'

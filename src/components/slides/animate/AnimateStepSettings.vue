@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { Easing } from '@open-pencil/scene-graph'
+import type { Easing } from '@onnich/scene-graph'
 import {
   layerAnimationDirection,
   layerAnimationStyle,
   type LayerAnimation,
   type MotionDirection
-} from '@open-pencil/scene-graph/slides'
-import { bindMotion, motionControl, setMotion } from '@open-pencil/vue/controls/motion'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@onnich/scene-graph/slides'
+import { bindMotion, motionControl, setMotion } from '@onnich/vue/controls/motion'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import MotionFields from '@/components/inputs/MotionFields.vue'

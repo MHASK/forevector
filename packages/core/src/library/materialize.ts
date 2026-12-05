@@ -1,6 +1,6 @@
-import type { LibraryAssetSource, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { cloneNodeProps } from '@open-pencil/scene-graph/copy'
-import { remapCopiedReferences } from '@open-pencil/scene-graph/transfer'
+import type { LibraryAssetSource, SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { cloneNodeProps } from '@onnich/scene-graph/copy'
+import { remapCopiedReferences } from '@onnich/scene-graph/transfer'
 
 import { isLibraryComponentAsset } from './asset-keys'
 import { findLibraryDefinition } from './definitions'
@@ -9,12 +9,12 @@ import { applyLibraryResources } from './resources'
 import type { ComponentLibraryRevision, LibraryAssetDescriptor } from './types'
 import { assetComponent } from './variants'
 
-// Forevector: new pages take the rebranded name; documents saved before keep upstream's, which
+// New pages take the current name; documents saved earlier keep an older one, which
 // still finds them.
-const INTERNAL_LIBRARY_PAGE_NAME = 'Tomadora library definitions'
+const INTERNAL_LIBRARY_PAGE_NAME = 'Onnich library definitions'
 const INTERNAL_LIBRARY_PAGE_NAMES: ReadonlySet<string> = new Set([
   INTERNAL_LIBRARY_PAGE_NAME,
-  'OpenPencil library definitions'
+  'Onnich library definitions'
 ])
 
 export interface MaterializedLibraryAsset {

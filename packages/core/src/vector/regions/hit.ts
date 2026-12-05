@@ -1,6 +1,6 @@
-import type { VectorNetwork } from '@open-pencil/scene-graph'
-import { containsByWinding, loopPoints } from '@open-pencil/scene-graph/outline'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { VectorNetwork } from '@onnich/scene-graph'
+import { containsByWinding, loopPoints } from '@onnich/scene-graph/outline'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 /** How far, in network units, a flattened curve may stray from the curve unless a caller says. */
 const DEFAULT_TOLERANCE = 0.25

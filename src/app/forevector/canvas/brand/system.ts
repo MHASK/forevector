@@ -7,7 +7,7 @@ import { watchDebounced } from '@vueuse/core'
 import { compact } from 'es-toolkit'
 import { computed, shallowRef, watch, type Ref } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@onnich/std/errors'
 
 import { canWrite, readFile, writeFile, type ProjectSource } from '../files'
 import { boardBody, boardSpec, frames, pageBoards, project, revision } from '../state'

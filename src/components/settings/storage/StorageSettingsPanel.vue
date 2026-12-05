@@ -2,7 +2,7 @@
 import { computed, ref, useTemplateRef } from 'vue'
 import { useRouter } from 'vue-router'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { homeLocation } from '@/app/home/location'
 import { useNotificationMessages } from '@/app/i18n/notifications'
@@ -213,11 +213,11 @@ async function testConnection() {
     <SettingsPage>
       <!-- Sections are spaced as other multi-section pages space them. -->
       <div class="flex flex-col gap-6">
-        <!-- Forevector: the page's opening section, named as the page is, reads as its intro. -->
+        <!-- The page's opening section, named as the page is, reads as its intro. -->
         <SettingsSection intro>
           <template #title>{{ settings.storage }}</template>
           <template #description>{{ provider.description }}</template>
-          <!-- Forevector: an open row, as Aura's settings rows. -->
+          <!-- An open row, as Aura's settings rows. -->
           <AppActionRow :ui="settingsActionRowUI" @click="edit">
             {{ provider.label }}
             <template #description>{{
@@ -228,7 +228,7 @@ async function testConnection() {
               }}<icon-lucide-chevron-right data-direction="reading" class="size-3.5"
             /></template>
           </AppActionRow>
-          <!-- Forevector: the page's action 24px under its row, its hint a help line under it. -->
+          <!-- The page's action 24px under its row, its hint a help line under it. -->
           <AppButton
             class="mt-6 self-start"
             variant="outline"
@@ -241,7 +241,7 @@ async function testConnection() {
             {{ settings.configureStorageHint }}
           </p>
         </SettingsSection>
-        <!-- Forevector: git folders, one more place a file can be kept, on the desktop app. -->
+        <!-- Git folders, one more place a file can be kept, on the desktop app. -->
         <GitStorageSection />
       </div>
     </SettingsPage>

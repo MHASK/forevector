@@ -1,5 +1,5 @@
 /**
- * Forevector: the measured panel grid on its 256px inner width: fields 8 apart, so three columns
+ * The measured panel grid on its 256px inner width: fields 8 apart, so three columns
  * are 80 each and two are 124; a row's own buttons follow 8 beyond them as 24px squares with
  * radius 6 and no gap between them. `wide-first` is the 168 | 80 split (a select beside a pad).
  */

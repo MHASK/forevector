@@ -13,7 +13,7 @@ export const commandMessageDefaults = {
   createComponent: 'Create component',
   createSlot: 'Create slot',
   createComponentSet: 'Create component set',
-  // Forevector: Figma's Create multiple components, and the instance menu's Reset and Push.
+  // Figma's Create multiple components, and the instance menu's Reset and Push.
   createMultipleComponents: 'Create multiple components',
   createInstance: 'Create instance',
   detachInstance: 'Detach instance',
@@ -72,7 +72,7 @@ export const commandMessageDefaults = {
   paletteSearchPlaceholder: 'Type a command or search…',
   paletteAriaLabel: 'Command palette',
   paletteSearchAriaLabel: 'Search commands',
-  paletteDescription: 'Search and run Tomadora commands.',
+  paletteDescription: 'Search and run Onnich commands.',
   paletteNoCommands: 'No commands found.',
   paletteBack: 'Back'
 } as const

@@ -1,7 +1,7 @@
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+import type { Rect, Vector } from '@onnich/scene-graph/primitives'
 
 /*
- * Forevector: a moving cursor's geometry. Its pointer tilts about its tip, so the point it means
+ * A moving cursor's geometry. Its pointer tilts about its tip, so the point it means
  * never moves, and its name label and chat bubble trail a little behind it; wherever the trail
  * and the tilt take them, they stay clear of the pointer, pushed below it or to its right,
  * whichever is the shorter move.

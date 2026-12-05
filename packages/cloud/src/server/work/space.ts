@@ -1,10 +1,10 @@
 import { WORK_PREVIEWS_ROOT, WORK_SPACE_MAX_BYTES, WORK_SPACE_ROOTS } from '#cloud/contract'
 import * as Y from 'yjs'
 
-import { isRecord } from '@open-pencil/std/records'
+import { isRecord } from '@onnich/std/records'
 
 /**
- * Forevector: what the server does with a project space's Yjs state, apart from the database: it
+ * What the server does with a project space's Yjs state, apart from the database: it
  * merges pushes into one compacted state, refuses previews and anything that does not apply, and
  * settles claims to take a run. It reads a task's fields as the app writes them (the app's
  * `src/app/forevector/work/space/`), and writes only a claim's take.

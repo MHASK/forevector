@@ -4,7 +4,7 @@ import { onMounted, useTemplateRef, watch } from 'vue'
 import type { FrameImage } from '@/app/forevector/versions/engine/types'
 
 /**
- * Forevector: a screen image the engine drew (`renderFrameDiff`), put on a canvas as it is. The
+ * A screen image the engine drew (`renderFrameDiff`), put on a canvas as it is. The
  * pixels are drawn once per image; the canvas is sized by its parent's styles.
  */
 const { image } = defineProps<{ image: FrameImage }>()

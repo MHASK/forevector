@@ -5,8 +5,8 @@ import {
   type AIProviderID,
   type ModelOption,
   providerKind
-} from '@open-pencil/core/constants'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@onnich/core/constants'
+import { appendAll } from '@onnich/std/arrays'
 
 import { modelProviderName } from '@/app/ai/models/provider-name'
 import type { AIModelCapability, AIModelProfileId, AIModelRole } from '@/app/ai/models/types'
@@ -15,17 +15,19 @@ import type { AIModelCapability, AIModelProfileId, AIModelRole } from '@/app/ai/
 export const ONBOARDING_GOALS = ['design', 'vision'] as const
 export type OnboardingGoal = (typeof ONBOARDING_GOALS)[number]
 
-/** Coding agents that run on this computer and bring their own subscription and model. */
+/**
+ * Coding agents that run on this computer and bring their own subscription and model. Pi joins
+ * them once a release bundles its harness (`desktop/src/host/bundled.rs`).
+ */
 export const ONBOARDING_AGENTS = [
   'acp:claude-code',
   'acp:codex',
   'acp:antigravity',
   'acp:gemini-cli',
   'acp:cursor',
-  'acp:grok-build',
-  'harness:pi'
+  'acp:grok-build'
 ] as const
-/** Subscriptions OpenPencil's own agent signs in to; the sign-in needs the desktop app. */
+/** Subscriptions Onnich's own agent signs in to; the sign-in needs the desktop app. */
 export const ONBOARDING_SUBSCRIPTIONS = ['chatgpt'] as const
 /** API accounts, in the order onboarding prefers them when several are available. */
 export const ONBOARDING_API_PROVIDERS = ['anthropic', 'openai', 'google', 'openrouter'] as const

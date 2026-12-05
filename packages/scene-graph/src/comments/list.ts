@@ -3,13 +3,13 @@ import { uniq } from 'es-toolkit'
 import type { CommentThread } from '../types'
 import { byCreatedAt, liveReplies, takesPartInThread } from './threads'
 
-// Forevector: Paper's sort menu, Newest first, Oldest first and By page (page order, then
+// Paper's sort menu, Newest first, Oldest first and By page (page order, then
 // oldest first, with no group headers).
 export const COMMENT_SORTS = ['newest', 'oldest', 'page'] as const
 export type CommentSort = (typeof COMMENT_SORTS)[number]
 
 /**
- * Forevector: the comments list's search and Paper's two control rows: the sort, the author
+ * The comments list's search and Paper's two control rows: the sort, the author
  * select ("Anyone"), the page select ("Any page") and the Show resolved toggle.
  */
 export interface CommentListOptions {
@@ -26,7 +26,7 @@ export interface CommentListOptions {
 
 function matches(thread: CommentThread, query: string): boolean {
   const words = [thread.text, thread.author, thread.nodeName ?? '', thread.pageName ?? '']
-  // Forevector: a review is found by its title too.
+  // A review is found by its title too.
   if (thread.review) words.push(thread.review.title)
   for (const entry of liveReplies(thread)) words.push(entry.text, entry.author)
   return words.some((word) => word.toLocaleLowerCase().includes(query))
@@ -42,7 +42,7 @@ export function commentThreadNumbers(threads: readonly CommentThread[]): Map<str
 }
 
 /**
- * Forevector: everyone who wrote in the document's threads, by name, for the author select: the
+ * Everyone who wrote in the document's threads, by name, for the author select: the
  * people its filter can pick, since it keeps the threads a person started or replied to.
  */
 export function commentListAuthors(threads: readonly CommentThread[]): string[] {
@@ -53,7 +53,7 @@ export function commentListAuthors(threads: readonly CommentThread[]): string[] 
 }
 
 /**
- * Forevector: a comment's text for its row in the list, without its Markdown, keeping its line
+ * A comment's text for its row in the list, without its Markdown, keeping its line
  * breaks, as Paper's rows show a message (a run of blank lines reads as one break).
  */
 export function commentListText(text: string): string {
@@ -86,7 +86,7 @@ export function listCommentThreads(
     const direction = options.sort === 'newest' ? -1 : 1
     return listed.sort((a, b) => direction * byCreatedAt(a, b))
   }
-  // Forevector: Paper's By page: the pages in their order, a page's threads oldest first; a
+  // Paper's By page: the pages in their order, a page's threads oldest first; a
   // thread whose page is gone comes last.
   const order = new Map((options.pageOrder ?? []).map((id, index) => [id, index]))
   const place = (thread: CommentThread) => order.get(thread.pageId) ?? order.size

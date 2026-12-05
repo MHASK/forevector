@@ -28,7 +28,7 @@ export function createNodeTransactionalEmailRuntime(
           secure: config.smtpSecure ?? config.smtpPort === 465,
           user: config.smtpUser,
           password: config.smtpPassword,
-          // Forevector: message IDs fall back to this server's host (`messageIdDomain`).
+          // Message IDs fall back to this server's host (`messageIdDomain`).
           siteURL: config.publicURL
         })
       : undefined
@@ -37,7 +37,7 @@ export function createNodeTransactionalEmailRuntime(
     from: config.emailFrom ?? '',
     replyTo: config.emailReplyTo,
     transport,
-    // Forevector: its emails name and link to this server.
+    // Its emails name and link to this server.
     publicURL: config.publicURL
   })
   return {

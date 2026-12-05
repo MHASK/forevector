@@ -5,8 +5,8 @@ import { simulateReadableStream } from 'ai'
 import { MockLanguageModelV4 } from 'ai/test'
 import { toRaw } from 'vue'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { markRunWork, runUndoEntries } from '@/app/ai/reply/run'
 import { currentRun, endRun, markRunPreview, runPageId, startRun } from '@/app/ai/tools'
@@ -154,7 +154,7 @@ test('a run keeps working on its page while the user views another', async () =>
   })
 })
 
-// Forevector: the agent's page is its own; the user's view stays where it is.
+// The agent's page is its own; the user's view stays where it is.
 test("the agent's switch_page moves the run and its agent, not the user's view", async () => {
   await withStore(async (store, { a, b }) => {
     await runMessage(store, [{ toolName: 'switch_page', input: { page: b } }, rectangle])

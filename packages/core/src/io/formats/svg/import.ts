@@ -1,10 +1,10 @@
 import { groupBy } from 'es-toolkit/array'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { WHITE } from '@open-pencil/scene-graph/constants'
-import { fitEnclosingGroups } from '@open-pencil/scene-graph/group-bounds'
-import type { IconPaint } from '@open-pencil/scene-graph/icons'
-import type { Size } from '@open-pencil/scene-graph/primitives'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { WHITE } from '@onnich/scene-graph/constants'
+import { fitEnclosingGroups } from '@onnich/scene-graph/group-bounds'
+import type { IconPaint } from '@onnich/scene-graph/icons'
+import type { Size } from '@onnich/scene-graph/primitives'
 
 import { BLACK } from '#core/constants'
 import type { SVGElementLayer } from '#core/icons/types'

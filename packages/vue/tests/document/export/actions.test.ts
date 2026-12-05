@@ -2,10 +2,10 @@ import { describe, expect, test } from 'bun:test'
 
 import { computed, defineComponent, h, reactive } from 'vue'
 
-import { createDefaultEditorState, createEditor } from '@open-pencil/core'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createTestRenderer, hostNode } from '@open-pencil/test-support/vue/renderer'
-import { useExport } from '@open-pencil/vue/document/export'
+import { createDefaultEditorState, createEditor } from '@onnich/core'
+import { SceneGraph } from '@onnich/scene-graph'
+import { createTestRenderer, hostNode } from '@onnich/test-support/vue/renderer'
+import { useExport } from '@onnich/vue/document/export'
 
 import { createExportSettingActions } from '#vue/document/export/helpers'
 import { provideEditor } from '#vue/editor/context'

@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import type { RoomKey } from '@open-pencil/cloud/contract'
-import { roomPassKey, signRoomPass } from '@open-pencil/cloud/server'
-import type { PeerRole } from '@open-pencil/collab'
+import type { RoomKey } from '@onnich/cloud/contract'
+import { roomPassKey, signRoomPass } from '@onnich/cloud/server'
+import type { PeerRole } from '@onnich/collab'
 
 import { createRoomAccess, ticketPassSource } from '@/app/forevector/roles/access'
 import {

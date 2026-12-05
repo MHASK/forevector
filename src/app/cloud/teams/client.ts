@@ -1,12 +1,12 @@
 import { ref, shallowRef, type Ref, type ShallowRef } from 'vue'
 
-import { CloudAPIError } from '@open-pencil/cloud/client'
-import type { messageStores } from '@open-pencil/vue/i18n'
+import { CloudAPIError } from '@onnich/cloud/client'
+import type { messageStores } from '@onnich/vue/i18n'
 
 import { findCloudServer } from '../servers/store'
 import { cloudAPIClient, cloudConnection } from '../sessions/connection'
 
-/** Forevector: why a change to teams, projects, groups, or sign-in did not go through. */
+/** Why a change to teams, projects, groups, or sign-in did not go through. */
 export type TeamFailure =
   | 'not-empty'
   | 'cleanup-pending'

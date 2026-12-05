@@ -1,11 +1,11 @@
 import { expect, test } from 'bun:test'
 
-import { computeAllLayouts } from '@open-pencil/core/layout'
-import { materializeDocument } from '@open-pencil/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import { computeAllLayouts } from '@onnich/core/layout'
+import { materializeDocument } from '@onnich/fig'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
+import { guid } from '@onnich/test-support/fig/guid'
 
 function at(x: number, y: number) {
   return { m00: 1, m01: 0, m02: x, m10: 0, m11: 1, m12: y }

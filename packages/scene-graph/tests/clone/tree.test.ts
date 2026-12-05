@@ -1,12 +1,12 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@onnich/scene-graph'
 import {
   cloneInstanceOverrideState,
   copiedComponentLayerId,
   setInstanceOverride
-} from '@open-pencil/scene-graph/instances/overrides'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+} from '@onnich/scene-graph/instances/overrides'
+import { expectDefined, getNodeOrThrow } from '@onnich/test-support/assert'
 describe('SceneGraph.cloneTree', () => {
   test('clone clears source.id from the clone', () => {
     const graph = new SceneGraph()

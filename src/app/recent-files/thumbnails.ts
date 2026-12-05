@@ -4,11 +4,11 @@ import { stat, open, SeekMode } from '@tauri-apps/plugin-fs'
 import { isEqual } from 'es-toolkit'
 import * as v from 'valibot'
 
-import type { Editor } from '@open-pencil/core'
-import { documentThumbnailSubject } from '@open-pencil/core/io/formats/fig'
-import { renderThumbnail } from '@open-pencil/core/io/formats/raster'
-import { extractFigThumbnailFromReader } from '@open-pencil/fig'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { Editor } from '@onnich/core'
+import { documentThumbnailSubject } from '@onnich/core/io/formats/fig'
+import { renderThumbnailInParts, type RasterSlices } from '@onnich/core/io/formats/raster'
+import { extractFigThumbnailFromReader } from '@onnich/fig'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import {
   readCacheBytes,
@@ -79,22 +79,26 @@ const RECENT_FILE_COVER = { width: 800, height: 450 }
 
 /**
  * Draws `graph`'s thumbnail as a Home card shows it: the layer chosen with Set as thumbnail, or
- * else its cover page. Null when there is nothing to draw.
+ * else its cover page. Null when there is nothing to draw. Drawn over `slices` of the
+ * main thread (`@/app/forevector/covers/slices`); drawn at once, a large page's cover held up the
+ * person's input for 300 ms or more after edits.
  */
-export function drawHomeCardCover(
+export async function drawHomeCardCover(
   graph: SceneGraph,
-  renderer: NonNullable<Editor['renderer']>
-): Uint8Array | null {
+  renderer: NonNullable<Editor['renderer']>,
+  slices: RasterSlices
+): Promise<Uint8Array | null> {
   const subject = documentThumbnailSubject(graph)
   if (!subject) return null
   const { width, height } = RECENT_FILE_COVER
-  return renderThumbnail(
+  return renderThumbnailInParts(
     renderer.ck,
     renderer,
     graph,
     subject.pageId,
     width,
     height,
+    slices,
     'letterbox',
     subject.nodeIds
   )
@@ -102,6 +106,8 @@ export function drawHomeCardCover(
 
 /** Cover writes still running, by file, so each file's covers are cached in the order drawn. */
 const coverWrites = new Map<string, Promise<void>>()
+/** The latest cover asked of each file; one asked before it is not kept. */
+const coverRequests = new Map<string, number>()
 
 /**
  * Draws the cover page of the document at `path` for its Home card and caches it for the file
@@ -112,14 +118,21 @@ const coverWrites = new Map<string, Promise<void>>()
 export async function cacheRecentFileCover(
   path: string,
   graph: SceneGraph,
-  renderer: NonNullable<Editor['renderer']>
+  renderer: NonNullable<Editor['renderer']>,
+  slices: RasterSlices
 ): Promise<boolean> {
   if (!isTauri()) return false
-  const bytes = drawHomeCardCover(graph, renderer)
-  if (!bytes) return false
-  // Read now, for the file this cover was drawn from, but queued at once, so covers keep the
-  // order they were drawn in however their reads finish.
+  // The file's size and time are read as the drawing starts, for the file as it was
+  // written; the cover then takes the slices it needs.
   const fingerprint = fileFingerprint(path)
+  const request = (coverRequests.get(path) ?? 0) + 1
+  coverRequests.set(path, request)
+  const bytes = await drawHomeCardCover(graph, renderer, slices)
+  if (!bytes) return false
+  // A later save's cover, of the file as it is now, is cached in its place.
+  if (coverRequests.get(path) !== request) return true
+  // Queued as soon as it is drawn, so covers keep the order they were drawn in however their
+  // reads finish.
   const previous = coverWrites.get(path) ?? Promise.resolve()
   const write = previous
     .catch(() => undefined)

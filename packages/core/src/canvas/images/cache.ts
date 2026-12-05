@@ -1,4 +1,4 @@
-import type { Image } from '@open-pencil/canvaskit'
+import type { Image } from '@onnich/canvaskit'
 
 import { ResourceCache } from '#core/cache/resource'
 

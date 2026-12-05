@@ -5,9 +5,9 @@ import { useHead } from '@unhead/vue'
 import { computed, defineAsyncComponent, onMounted, onUnmounted, provide, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
-import { readEmbedderOrigin } from '@open-pencil/embed'
-import { errorMessage } from '@open-pencil/std/errors'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { readEmbedderOrigin } from '@onnich/embed'
+import { errorMessage } from '@onnich/std/errors'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { exposeAutomationTestRequests } from '@/app/automation/bridge/test-hooks'
 import { startMCPRuntime, stopMCPRuntime } from '@/app/automation/mcp/runtime'
@@ -28,7 +28,7 @@ import type { PendingOpenFile } from '@/app/document/io/pending-open'
 import { openPendingFiles } from '@/app/document/io/pending-open'
 import { openWebLinkFromLocation, withoutWebLinkParams } from '@/app/document/io/web-link'
 import { setActiveEditorStore } from '@/app/editor/active-store'
-// Forevector: canvas projects open in tabs on the desktop (`app/forevector/canvas/tabs`).
+// Canvas projects open in tabs on the desktop (`app/forevector/canvas/tabs`).
 import { SHOWS_TABS } from '@/app/forevector/canvas/tabs'
 import { showLostLink } from '@/app/forevector/character/lost'
 import { focusLinkedName } from '@/app/forevector/editing/link-target'
@@ -83,7 +83,7 @@ import LoadingScreen from '@/components/shell/LoadingScreen.vue'
 import TabBar from '@/components/TabBar.vue'
 import { IS_BROWSER } from '@/constants'
 
-// Forevector: the artboard canvas, loaded the first time a canvas tab opens.
+// The artboard canvas, loaded the first time a canvas tab opens.
 const CanvasView = defineAsyncComponent(
   () => import('@/components/forevector/canvas/CanvasView.vue')
 )
@@ -98,7 +98,7 @@ const shown = computed(() => {
   const tab = activeTab.value
   if (!tab) return null
   return {
-    // Forevector: every file's version history shows its picked entry the same way.
+    // Every file's version history shows its picked entry the same way.
     tab: { ...tab, store: shownHistoryStore(shownEditorStore(tab.store)) },
     key: tab.id + versionPreviewKey(tab.store) + historyPreviewKey(tab.store)
   }
@@ -141,7 +141,7 @@ function openFirstTab(): Tab {
   const roomId = typeof route.params.roomId === 'string' ? route.params.roomId : null
   if (pinHome) createHomeTab()
   if (roomId) {
-    // Forevector: a prototype link joins its room read-only and plays the prototype, over the
+    // A prototype link joins its room read-only and plays the prototype, over the
     // whole window on the web (`prototype/viewer.ts`).
     const prototypeLink = route.meta.prototype ? prototypeLinkFromRoute(roomId, route.query) : null
     const joined = prototypeLink
@@ -151,7 +151,7 @@ function openFirstTab(): Tab {
         }) !== null
       : joinRoomFromInput(roomId)
     if (joined && activeTab.value) return activeTab.value
-    // A link that fails leaves the person on Home, not in an empty design. Forevector: on its
+    // A link that fails leaves the person on Home, not in an empty design. On its
     // lost page, which says why in place of a toast.
     if (pinHome) {
       showLostLink(collaboration.value.invalidRoomLink)
@@ -178,7 +178,7 @@ function openFirstTab(): Tab {
   }
 }
 
-// Forevector: a launch asks nothing over a file. The first-run screens open once, on a launch that
+// A launch asks nothing over a file. The first-run screens open once, on a launch that
 // lands on Home; a link, a room, the demo, or a file the launch opens leaves them for the next one.
 // No usage-stats question or campaign is offered: stats are opt-in, and no campaigns ship.
 offerOnboardingOnLaunch({
@@ -321,7 +321,7 @@ onMounted(async () => {
       })
     }
   }
-  // Forevector: the launch's own opens are done; from here the first run's screens end themselves.
+  // The launch's own opens are done; from here the first run's screens end themselves.
   stopLaunchDeferral()
 })
 
@@ -339,11 +339,11 @@ onUnmounted(() => {
 <template>
   <div data-test-id="editor-root" class="flex h-screen w-screen flex-col">
     <!-- First, because on the desktop it can be the window's title bar (`src/app/shell/title-bar`). -->
-    <!-- Forevector: tabs belong to the desktop app; the web app is one file at a time, as Figma's. -->
-    <!-- Forevector: `SHOWS_TABS` is the desktop app, or a development build with `?tabs`. -->
+    <!-- Tabs belong to the desktop app; the web app is one file at a time, as Figma's. -->
+    <!-- `SHOWS_TABS` is the desktop app, or a development build with `?tabs`. -->
     <TabBar v-if="SHOWS_TABS" />
-    <!-- Forevector: no CloudMovingBanner or CloudCreditsBanner; they are upstream's cloud only. -->
-    <!-- Forevector: a link's name opens a page of that name when no layer has it, as the Pages
+    <!-- No CloudMovingBanner or CloudCreditsBanner: no old address, no billing. -->
+    <!-- A link's name opens a page of that name when no layer has it, as the Pages
          list's Copy link makes (`app/forevector/editing/link-target`). -->
     <FileApiBanner />
     <ColorSpaceBanner />
@@ -352,9 +352,9 @@ onUnmounted(() => {
     <CloudCommunityBanner />
     <RenameSelectionDialog />
     <CommandPalette />
-    <!-- Forevector: Help › Keyboard shortcuts and ⌃⇧?, the sheet of every key. -->
+    <!-- Help › Keyboard shortcuts and ⌃⇧?, the sheet of every key. -->
     <ShortcutSheet />
-    <!-- Forevector: a canvas tab shows the canvas, kept mounted behind the other tabs. -->
+    <!-- A canvas tab shows the canvas, kept mounted behind the other tabs. -->
     <HomeWorkspace
       v-show="activeTab && (activeTab.kind === 'home' || activeTab.kind === 'new-file')"
       @new-document="createDocumentTab"
@@ -372,9 +372,9 @@ onUnmounted(() => {
       class="min-h-0 flex-1"
     />
     <LoadingScreen v-if="openingCloudLink" />
-    <!-- Forevector: the first run's screens, over Home and the tabs. -->
+    <!-- The first run's screens, over Home and the tabs. -->
     <OnboardingFlow v-if="onboardingOpen" />
-    <!-- Forevector: the prototype a prototype link plays, over the whole window. -->
+    <!-- The prototype a prototype link plays, over the whole window. -->
     <PrototypeLinkHost />
   </div>
 </template>

@@ -6,7 +6,7 @@ description: Dokumente und Komponentenbibliotheken in deinem eigenen S3-kompatib
 
 # Cloud-Speicher
 
-OpenPencil kann Dokumente in einem Bucket aufbewahren, der dir gehört, bei jedem S3-kompatiblen Dienst: AWS S3, Backblaze B2, Cloudflare R2, MinIO und anderen. Dazwischen steht kein OpenPencil-Server; der Editor spricht mit deinen eigenen Zugriffsschlüsseln direkt mit deinem Bucket.
+Onnich kann Dokumente in einem Bucket aufbewahren, der dir gehört, bei jedem S3-kompatiblen Dienst: AWS S3, Backblaze B2, Cloudflare R2, MinIO und anderen. Dazwischen steht kein Onnich-Server; der Editor spricht mit deinen eigenen Zugriffsschlüsseln direkt mit deinem Bucket.
 
 ## Einen Bucket verbinden
 
@@ -27,7 +27,7 @@ Beispiele für Endpunkte:
 - Cloudflare R2: `https://<account-id>.r2.cloudflarestorage.com`
 - MinIO: `http://localhost:9000` oder wo auch immer dein Server lauscht
 
-Wähle **Verbindung testen**, um Endpunkt, Schlüssel und Bucket vor dem Speichern zu prüfen, und dann **Speichern**. OpenPencil hängt den Bucket selbst an den Endpunkt an, als `{endpoint}/{bucket}/{key}`, lass den Bucket-Namen also aus dem Endpunkt weg.
+Wähle **Verbindung testen**, um Endpunkt, Schlüssel und Bucket vor dem Speichern zu prüfen, und dann **Speichern**. Onnich hängt den Bucket selbst an den Endpunkt an, als `{endpoint}/{bucket}/{key}`, lass den Bucket-Namen also aus dem Endpunkt weg.
 
 In der Desktop-App werden Zugriffsschlüssel im Anmeldedatenspeicher des Systems aufbewahrt. Im Browser werden sie verschlüsselt im Browserspeicher abgelegt oder nur bis zum Ende der Sitzung behalten, wenn **Einstellungen → Allgemein → API-Schlüssel auf diesem Gerät speichern** ausgeschaltet ist.
 
@@ -35,21 +35,21 @@ In der Desktop-App werden Zugriffsschlüssel im Anmeldedatenspeicher des Systems
 
 Der Browser kann einen Bucket nur erreichen, wenn dieser Anfragen vom Ursprung der Seite zulässt, daher braucht die Web-App eine CORS-Regel auf dem Bucket. Die Desktop-App sendet ihre Anfragen nativ und braucht keine.
 
-Füge eine Regel wie diese hinzu, mit den Ursprüngen, von denen aus du OpenPencil öffnest:
+Füge eine Regel wie diese hinzu, mit den Ursprüngen, von denen aus du Onnich öffnest:
 
 ```json
 [
   {
     "AllowedHeaders": ["*"],
     "AllowedMethods": ["GET", "PUT", "POST", "DELETE", "HEAD"],
-    "AllowedOrigins": ["https://cloud.openpencil.dev"],
+    "AllowedOrigins": ["https://onnich.com"],
     "ExposeHeaders": ["ETag", "Content-Range", "x-amz-request-id", "x-amz-id-2", "x-amz-version-id"],
     "MaxAgeSeconds": 3600
   }
 ]
 ```
 
-Die Web-App zieht von app.openpencil.dev nach cloud.openpencil.dev um: Bei einer Regel, die für die alte Adresse eingerichtet wurde, muss die neue ergänzt werden. Lege sie in der AWS-Konsole unter **Permissions → Cross-origin resource sharing** des Buckets fest, im Cloudflare-Dashboard unter **Settings → CORS policy** des R2-Buckets oder mit der CLI deines Anbieters. Fehlt die Regel, meldet **Verbindung testen**, dass der Browser den Bucket von der aktuellen Website aus nicht erreichen konnte.
+Die Web-App zieht von onnich.com nach onnich.com um: Bei einer Regel, die für die alte Adresse eingerichtet wurde, muss die neue ergänzt werden. Lege sie in der AWS-Konsole unter **Permissions → Cross-origin resource sharing** des Buckets fest, im Cloudflare-Dashboard unter **Settings → CORS policy** des R2-Buckets oder mit der CLI deines Anbieters. Fehlt die Regel, meldet **Verbindung testen**, dass der Browser den Bucket von der aktuellen Website aus nicht erreichen konnte.
 
 ## Ein Dokument im Speicher sichern
 
@@ -71,7 +71,7 @@ Der Bucket kann auch Komponentenbibliotheken enthalten. Stelle unter **Elemente 
 
 ## Was im Bucket liegt
 
-OpenPencil schreibt nur unter zwei Präfixen und lässt alles andere im Bucket unangetastet:
+Onnich schreibt nur unter zwei Präfixen und lässt alles andere im Bucket unangetastet:
 
 - `open_pencil_storage/canvases/` — jedes Dokument als `<id>.fig`, mit seinem Namen und seiner Änderungszeit in `<id>.meta.json`.
 - `open-pencil/libraries/` — die `manifest.json` jeder Bibliothek und ihre veröffentlichten Revisionen.

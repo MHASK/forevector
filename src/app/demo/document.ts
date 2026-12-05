@@ -1,5 +1,5 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { nextFrame } from '@open-pencil/vue/shared/frame'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { nextFrame } from '@onnich/vue/shared/frame'
 
 import { fetchOfficialTour } from '@/app/cloud/integration'
 import type { EditorStore } from '@/app/editor/session'
@@ -28,7 +28,7 @@ function untouched(store: EditorStore, blank: SceneGraph): boolean {
 }
 
 /**
- * Opens the tour from OpenPencil Cloud's gallery like any `.fig` file: decoded off the main
+ * Opens the tour from Onnich Cloud's gallery like any `.fig` file: decoded off the main
  * thread, behind the canvas loader. Once it is open it follows the app's theme and the view
  * settles on the first chapter. Resolves whether the demo opened: not when the tab was used
  * while it loaded.
@@ -75,5 +75,5 @@ export async function openTour(source?: TourSource): Promise<boolean> {
   }
 }
 
-// Forevector: Help opens the welcome file instead (`@/app/forevector/welcome/file`), so the menu's
+// Help opens the welcome file instead (`@/app/forevector/welcome/file`), so the menu's
 // way into the tour, with its failure toast, is gone.

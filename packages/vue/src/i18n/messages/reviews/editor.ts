@@ -1,7 +1,7 @@
 import { count, params, type TranslationFunction } from '@nanostores/i18n'
 
 /**
- * Forevector: copy for reviews in the editor (user, 2026-12-04: "Reviews"): the canvas menu's
+ * Copy for reviews in the editor (user, 2026-12-04: "Reviews"): the canvas menu's
  * item, the request popover, the review's thread card and its lines in the comments list, and See
  * changes.
  */

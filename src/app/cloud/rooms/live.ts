@@ -1,26 +1,30 @@
-import { isEqual } from 'es-toolkit'
-import * as v from 'valibot'
 import { effectScope, onScopeDispose, shallowRef, watch } from 'vue'
 
-import { cloudRoomImages, cloudTicketRelayJoin } from '@open-pencil/cloud/client'
-import { cloudPresenceSchema, type DocumentPermission } from '@open-pencil/cloud/contract'
-import { type JoinCollabRoom, RELAY_SERVER_PEER, type RoomImageStore } from '@open-pencil/collab'
-import { minOf } from '@open-pencil/std/arrays'
+import { cloudRoomImages, cloudTicketRelayJoin } from '@onnich/cloud/client'
+import type { DocumentPermission } from '@onnich/cloud/contract'
+import {
+  type JoinCollabRoom,
+  RELAY_SERVER_PEER,
+  type RoomBase,
+  type RoomImageStore
+} from '@onnich/collab'
+import { isAbortError } from '@onnich/std/errors'
 
 import { leaveRoom, openDocumentRoom, roomForStore } from '@/app/collab/rooms'
 import type { RoomIdentity, RoomSession } from '@/app/collab/session'
 import type { EditorStore } from '@/app/editor/session'
 import { applyRoomRole } from '@/app/forevector/roles/apply'
-import { createStorageAdapter } from '@/app/integrations/storage'
-import { storageFetch } from '@/app/integrations/storage/s3/fetch'
-import { getLocalCanvasStore } from '@/app/storage/local-store'
 import {
-  adoptStoredVersion,
-  dropCanvasUploads,
-  kickSyncEngine,
-  replaceStoredVersion
-} from '@/app/storage/sync'
-import { onStorageWorkspaceEvent } from '@/app/storage/workspace/events'
+  followOverlaySaver,
+  joinOverlayRoom,
+  moveCloudRoomToTwo,
+  prepareCloudRoomBase,
+  reopenCloudRoomAtBase
+} from '@/app/forevector/rooms/overlay'
+import { storageFetch } from '@/app/integrations/storage/s3/fetch'
+import type { StorageDocumentBinding } from '@/app/integrations/storage/types'
+import { getLocalCanvasStore } from '@/app/storage/local-store'
+import { adoptStoredVersion } from '@/app/storage/sync'
 import { allTabs, getTabForStore, getTabsSnapshot, reloadStorageDocumentInTab } from '@/app/tabs'
 
 import { cloudCommentsChanged } from '../comments/followers'
@@ -30,10 +34,11 @@ import { cloudShareTarget } from '../sharing/document'
 import { versionsChanged } from '../versions/history'
 import { serveRoomAgentTools } from './agent-tools'
 import { accountRoomIdentity } from './identity'
+import { electCloudSaver, followSaver } from './saver'
 import { onceOnServer, shareRoomUploads, uploadStoredDocument } from './upload'
 
 /** Each Cloud tab's permission in its room, for the status beside the name. */
-// Forevector: `comment` too, for people a document is shared with to comment on.
+// `comment` too, for people a document is shared with to comment on.
 export const cloudRoomPermissions = shallowRef<ReadonlyMap<EditorStore, DocumentPermission>>(
   new Map()
 )
@@ -58,124 +63,6 @@ function setAtStorageLimit(store: EditorStore, atLimit: boolean) {
   if (atLimit) next.add(store)
   else next.delete(store)
   cloudRoomsAtStorageLimit.value = next
-}
-
-/**
- * The editor that saves the room's document: the one with the lowest presence client among
- * signed-in editors, as the relay stamps them. Guests from a link may edit but cannot save.
- * Everyone else sees edits through the room, so nobody's revision conflicts with anyone else's.
- */
-export function electCloudSaver(
-  presence: ReadonlyMap<number, Record<string, unknown>>,
-  self: { clientId: number; canSave: boolean }
-): number | null {
-  const editors = [...presence]
-    .filter(([clientId, state]) => {
-      if (clientId === self.clientId) return self.canSave
-      const cloud = v.safeParse(cloudPresenceSchema, state.cloud)
-      return cloud.success && cloud.output.permission === 'edit' && cloud.output.kind === 'user'
-    })
-    .map(([clientId]) => clientId)
-  return editors.length ? minOf(editors) : null
-}
-
-/** Building on the server's latest revision: the room already holds every edit in it. */
-async function catchUpWithServer(store: EditorStore): Promise<void> {
-  const binding = store.getStorageBinding()
-  if (!binding) return
-  const documents = await createStorageAdapter(binding).listDocuments()
-  const current = documents.find((document) => document.id === binding.documentId)
-  if (current?.revision) {
-    await getLocalCanvasStore().updateMeta(binding.documentId, { remoteRevision: current.revision })
-  }
-}
-
-/**
- * Keeps this tab saving only while it is the room's saver, for as long as the current effect
- * scope runs. A tab that stops drops its queued uploads, since the room holds those edits; the
- * saver overwrites a revision it conflicts with, since the room's document already has every edit
- * in it, unless that revision is a restore, which moves the room on instead. The saver saves
- * whatever edits the room holds unsaved, its own or anyone's, and once the server has them tells
- * the room so. Returns whether this tab saves now.
- */
-function followSaver(
-  store: EditorStore,
-  session: RoomSession,
-  canSave: boolean,
-  roomIsCurrent: () => Promise<boolean>
-): () => boolean {
-  let saving: boolean | null = null
-  const documentId = () => store.getStorageBinding()?.documentId ?? null
-
-  async function decide() {
-    const saver = electCloudSaver(session.presence(), { clientId: session.clientId, canSave })
-    const next = saver === session.clientId
-    if (next === saving) return
-    saving = next
-    store.state.autosaveEnabled = next
-    // Edits an earlier saver left without uploading, or made where nobody saved, are this tab's now.
-    if (next && session.saves.unsaved()) store.markDocumentChanged()
-    const id = documentId()
-    if (!id) return
-    if (!next) {
-      await dropCanvasUploads(id)
-      return
-    }
-    if (!(await roomIsCurrent())) return
-    await catchUpWithServer(store).catch(() => undefined)
-    // Only a stored document saves without asking where; the room never adds a file prompt.
-    if (store.getStorageBinding() && store.hasUnsavedChanges()) await store.saveFigFile()
-  }
-
-  /** Tells the room its edits are saved once this tab's upload of all of them is on the server. */
-  async function markUploaded(id: string) {
-    const clean = () => saving === true && !store.hasUnsavedChanges()
-    if (!clean() || !session.saves.unsaved()) return
-    const counts = session.saves.counts()
-    const meta = await getLocalCanvasStore().getMeta(id)
-    // An edit that arrived meanwhile is in a later save, and so is not saved yet.
-    if (meta?.syncStatus !== 'synced' || !clean() || !isEqual(counts, session.saves.counts()))
-      return
-    session.saves.markSaved(counts)
-  }
-
-  async function settleConflict(id: string) {
-    if (!saving) return
-    const meta = await getLocalCanvasStore().getMeta(id)
-    if (meta?.syncStatus !== 'conflict' || !(await roomIsCurrent())) return
-    await replaceStoredVersion(id)
-    await kickSyncEngine()
-  }
-
-  watch(session.peers, () => void decide(), { immediate: true })
-  // Edits in a tab that does not save are kept by the room and uploaded by the saver, so the
-  // tab neither calls them unsaved nor asks about them on closing.
-  watch(
-    () => store.hasUnsavedChanges(),
-    (dirty) => {
-      if (dirty && saving === false) store.markDocumentSaved()
-      const id = documentId()
-      if (!dirty && id) void markUploaded(id)
-    }
-  )
-  // What the tab takes from the room is no edit of its own; the room says what is unsaved. It
-  // says so after the task, once a tab that seeded the room has called its document saved.
-  onScopeDispose(
-    session.saves.onChange(() =>
-      queueMicrotask(() => {
-        if (saving === true && session.saves.unsaved()) store.markDocumentChanged()
-      })
-    )
-  )
-  onScopeDispose(
-    onStorageWorkspaceEvent((event) => {
-      const id = documentId()
-      if (!id || event.documentId !== id) return
-      void settleConflict(id)
-      void markUploaded(id)
-    })
-  )
-  return () => saving === true
 }
 
 /**
@@ -232,6 +119,18 @@ export function openCloudDocumentRoom(
     identity?: RoomIdentity
     /** Where the room keeps its images: the document's workspace, so the room names them. */
     images?: RoomImageStore
+    /**
+     * The room is on protocol 2, over `base`, the stored revision the tab shows
+     * (`forevector/rooms/overlay.ts`); `otherBase` takes a room over another one.
+     */
+    overlay?: {
+      base: RoomBase
+      otherBase: (base: RoomBase) => void
+      client: Parameters<typeof followOverlaySaver>[2]['client']
+      documentId: string
+    }
+    /** The room is on protocol 1, and this tab moves it to 2 once the relay answers. */
+    moveToTwo?: (session: RoomSession, upload: () => Promise<boolean>) => Promise<void>
   }
 ) {
   const canEdit = options.permission === 'edit'
@@ -241,7 +140,9 @@ export function openCloudDocumentRoom(
     options.roomId,
     options.transport,
     options.identity,
-    options.images
+    options.images,
+    // A room on protocol 2 holds only the edits over the tab's base.
+    options.overlay && { base: options.overlay.base, reopen: options.overlay.otherBase }
   )
   // Everything the room follows lives in one scope, so stopping it leaves nothing behind.
   const scope = effectScope(true)
@@ -249,7 +150,7 @@ export function openCloudDocumentRoom(
     setPermission(store, options.permission)
     setAtStorageLimit(store, options.readOnly === 'storage-limit')
     // A viewer sees the room's edits and makes none, as Figma's view-only files do.
-    // Forevector: someone who may comment keeps the Comment tool.
+    // Someone who may comment keeps the Comment tool.
     if (canEdit) store.setReadOnly(false)
     else applyRoomRole(store, options.permission)
     if (!canSave) store.state.autosaveEnabled = false
@@ -264,9 +165,24 @@ export function openCloudDocumentRoom(
     onScopeDispose(session.onVersionsChanged(() => versionsChanged(store)))
     // Someone changed a comment thread: the tab fetches it from the server, which keeps them.
     onScopeDispose(session.onCommentsChanged((threadId) => cloudCommentsChanged(store, threadId)))
+    // What a protocol 2 room waits on before it follows the room's edits.
+    let stopJoining: () => void = () => undefined
+    onScopeDispose(() => stopJoining())
     const stopSynced = session.onSynced((peerId) => {
       if (peerId !== RELAY_SERVER_PEER) return
       stopSynced()
+      // A room on protocol 2 follows its edits over the tab's base; one on 1 that
+      // this tab may move to 2 moves, after its saver saved what it holds.
+      if (options.overlay) {
+        stopJoining = joinOverlayRoom(session, canEdit, options.overlay.otherBase)
+        return
+      }
+      if (options.moveToTwo && canSave) {
+        void options
+          .moveToTwo(session, () => uploads?.upload() ?? Promise.resolve(false))
+          .catch((error: unknown) => console.warn('[Rooms] Moving the room on failed:', error))
+        return
+      }
       if (!canEdit || session.roomHasDocument()) return
       session.shareDocument()
       // The tab's document is the stored revision unless it was edited first.
@@ -274,11 +190,23 @@ export function openCloudDocumentRoom(
     })
     onScopeDispose(stopSynced)
     // Unsure whether the document moved on, the saver waits rather than overwrite a restore.
-    const saving = followSaver(store, session, canSave, async () => {
+    const roomIsCurrent = async () => {
       const current = options.roomIsCurrent ? await options.roomIsCurrent().catch(() => null) : true
       if (current === false) options.onRestored?.()
       return current === true
-    })
+    }
+    // A protocol 2 room's saver saves by baking the room's edits into its base.
+    const baker = options.overlay
+      ? followOverlaySaver(store, session, {
+          client: options.overlay.client,
+          documentId: options.overlay.documentId,
+          isSaver: () =>
+            electCloudSaver(session.presence(), { clientId: session.clientId, canSave }) ===
+            session.clientId,
+          roomIsCurrent
+        })
+      : null
+    const saving = baker?.saving ?? followSaver(store, session, canSave, roomIsCurrent)
     const shared = shareRoomUploads(session.upload, {
       saving,
       saverPeer: () => {
@@ -287,7 +215,7 @@ export function openCloudDocumentRoom(
           ? null
           : (session.peerForClient(elected) ?? null)
       },
-      upload: options.uploadNow ?? (() => uploadStoredDocument(store))
+      upload: options.uploadNow ?? baker?.upload ?? (() => uploadStoredDocument(store))
     })
     onScopeDispose(() => shared.stop())
     // Apps the person connected run design tools through a tab where they edit, signed in.
@@ -350,7 +278,7 @@ export function leaveRefusedRoom(
 ): void {
   setRefused(store, true)
   leaveCloudRoom(store)
-  // Forevector: someone who may only comment stays read-only too.
+  // Someone who may only comment stays read-only too.
   if (room.permission !== 'edit') {
     store.setReadOnly(true)
     return
@@ -387,6 +315,20 @@ export function stopWithTab(store: EditorStore, room: LiveRoom): void {
   liveRooms.set(store, { room, stopWatching })
 }
 
+/** Whether the tab's document is a Cloud one whose room is not open, starting, or refused. */
+function awaitsRoom(
+  store: EditorStore,
+  binding: StorageDocumentBinding | null
+): binding is StorageDocumentBinding {
+  return (
+    binding !== null &&
+    isCloudBinding(binding) &&
+    !roomForStore(store) &&
+    !starting.has(store) &&
+    !cloudRoomsRefused.value.has(store)
+  )
+}
+
 /**
  * Joins a Cloud document's room on its server's relay, when the server runs one. Edits reach
  * everyone in the room as they happen; an empty room takes this tab's document once the relay
@@ -394,15 +336,7 @@ export function stopWithTab(store: EditorStore, room: LiveRoom): void {
  */
 export async function startCloudRoom(store: EditorStore): Promise<void> {
   const binding = store.getStorageBinding()
-  if (
-    !binding ||
-    !isCloudBinding(binding) ||
-    roomForStore(store) ||
-    starting.has(store) ||
-    cloudRoomsRefused.value.has(store)
-  ) {
-    return
-  }
+  if (!awaitsRoom(store, binding)) return
   const target = cloudShareTarget(binding)
   if (!target?.discovery.capabilities.collaboration) return
   starting.add(store)
@@ -421,8 +355,26 @@ export async function startCloudRoom(store: EditorStore): Promise<void> {
     // The document may have moved, or its tab closed, while the ticket was on its way.
     const current = store.getStorageBinding() === binding && getTabForStore(store)
     if (first.provider !== 'relay' || !first.serverURL || !current) return
+    // A room on protocol 2 opens over the stored revision the tab shows.
+    const base =
+      first.roomProtocol === 2
+        ? await prepareCloudRoomBase(store, target.client, binding.documentId)
+        : undefined
+    if (base && (store.getStorageBinding() !== binding || !getTabForStore(store))) return
     const nextTicket = () => target.client.getCollaborationTicket(binding.documentId)
-    const restart = () => void restartCloudRoom(store)
+    const restart = () =>
+      void restartCloudRoom(store).catch((error: unknown) =>
+        console.warn('[Rooms] Joining the room again failed:', error)
+      )
+    // A room over another file than the tab's: the tab opens that one and joins again.
+    // Outside the room's own handlers, which leaving it would end under them.
+    const otherBase = (roomBase: RoomBase) =>
+      setTimeout(() => {
+        leaveCloudRoom(store)
+        void reopenCloudRoomAtBase(store, target.client, binding.documentId, roomBase, () =>
+          startCloudRoom(store)
+        ).catch((error: unknown) => console.warn('[Rooms] Could not open the room’s file', error))
+      })
     const account = cloudConnection(target.server.id).account
     joinedAs.set(store, { serverId: target.server.id, accountId: account?.id ?? null })
     const room = openCloudDocumentRoom(store, {
@@ -444,7 +396,25 @@ export async function startCloudRoom(store: EditorStore): Promise<void> {
         objectFetch: storageFetch
       }),
       roomIsCurrent: async () => (await nextTicket()).roomId === first.roomId,
-      onRestored: restart
+      onRestored: restart,
+      overlay: base && {
+        base,
+        otherBase,
+        client: target.client,
+        documentId: binding.documentId
+      },
+      moveToTwo: first.roomProtocolUpgrade
+        ? (session, upload) =>
+            moveCloudRoomToTwo(store, session, {
+              client: target.client,
+              documentId: binding.documentId,
+              upload,
+              // The server ends the old room, which restarts the tab; this is in case it can't.
+              restart: async () => {
+                if (roomForStore(store) === session) await restartCloudRoom(store)
+              }
+            })
+        : undefined
     })
     stopWithTab(store, room)
   } finally {
@@ -462,6 +432,43 @@ export function uploadCloudDocument(store: EditorStore): Promise<boolean> {
 }
 
 const restarting = new WeakSet<EditorStore>()
+
+/** How many times a page switch may take over a restart's opening of the file. */
+const MAX_REOPENS = 3
+
+/**
+ * Whether the tab holds nothing unsaved and its copy is the stored file's latest
+ * revision, as `prepareCloudRoomBase` asks before a room's edits apply over it.
+ */
+async function showsStoredRevision(
+  store: EditorStore,
+  binding: StorageDocumentBinding
+): Promise<boolean> {
+  const target = cloudShareTarget(binding)
+  if (!target || store.hasUnsavedChanges()) return false
+  const local = await getLocalCanvasStore().getMeta(binding.documentId)
+  if (local?.syncStatus !== 'synced' || !local.remoteRevision) return false
+  const stored = await target.client.getDocument(binding.documentId).catch(() => null)
+  return stored?.revisionId === local.remoteRevision
+}
+
+/**
+ * Shows `bytes`, the stored file, in the tab again. A page switch can take over while
+ * it opens: once the file is in, that only shows another of its pages; before, it opens again.
+ */
+async function reopenStoredFile(store: EditorStore, bytes: Uint8Array): Promise<void> {
+  for (let attempt = 1; ; attempt++) {
+    const shown = store.graph
+    try {
+      await reloadStorageDocumentInTab(store, bytes)
+      return
+    } catch (error) {
+      if (!isAbortError(error)) throw error
+      if (store.graph !== shown) return
+      if (attempt >= MAX_REOPENS) throw error
+    }
+  }
+}
 
 /** Takes the tab out of its room, leaving the document it shows as it is. */
 export function leaveCloudRoom(store: EditorStore): void {
@@ -523,9 +530,16 @@ export async function restartCloudRoom(store: EditorStore): Promise<void> {
   if (!binding || restarting.has(store)) return
   restarting.add(store)
   try {
+    // A protocol 1 room that saved every edit leaves its tab showing the stored file.
+    const session = roomForStore(store)
+    const saved = session?.overlay === null && !session.saves.unsaved()
     leaveCloudRoom(store)
-    // The tab shows what it downloaded: another tab of the document may still write the local copy.
-    await reloadStorageDocumentInTab(store, await adoptStoredVersion(binding.documentId))
+    // A tab that shows the stored revision as it is, as the one that just moved its
+    // room to protocol 2, joins again as it is: opening a large file anew holds it twice a while.
+    if (!saved || !(await showsStoredRevision(store, binding))) {
+      // The tab shows what it downloaded: another tab of the document may still write the local copy.
+      await reopenStoredFile(store, await adoptStoredVersion(binding.documentId))
+    }
     // The restore is in the history now; the old room closed before it could say so.
     versionsChanged(store)
     await startCloudRoom(store)

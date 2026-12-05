@@ -67,7 +67,7 @@ export function createDocumentRequests(
     async getDocumentAccess(documentId: string): Promise<DocumentAccess> {
       return (await contract.access({ params: { documentId } })).access
     },
-    /** Forevector: with `peerKey`, the ticket carries a room pass bound to it. */
+    /** With `peerKey`, the ticket carries a room pass bound to it. */
     async getCollaborationTicket(
       documentId: string,
       request?: CollaborationTicketRequest

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, test } from 'bun:test'
 
 import { defineComponent, h, KeepAlive, nextTick, ref, shallowRef } from 'vue'
 
-import { createTestRenderer, hostNode } from '@open-pencil/test-support/vue/renderer'
+import { createTestRenderer, hostNode } from '@onnich/test-support/vue/renderer'
 
 import { afterCanvasFrame, drawPanelsAfterNextFrame } from '#vue/lifecycle/retention/canvas-first'
 import { provideRetainedActivity } from '#vue/lifecycle/retention/context'

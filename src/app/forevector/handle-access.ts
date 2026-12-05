@@ -1,5 +1,5 @@
 /**
- * Forevector: asking again for a handle the browser kept, a picked file or folder listed in Recents,
+ * Asking again for a handle the browser kept, a picked file or folder listed in Recents,
  * to be read and written. Must run from a click, as the browser asks only then.
  */
 

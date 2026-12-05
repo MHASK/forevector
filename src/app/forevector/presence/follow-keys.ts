@@ -1,10 +1,10 @@
-import type { EditorShortcut } from '@open-pencil/vue/editor/keyboard'
+import type { EditorShortcut } from '@onnich/vue/editor/keyboard'
 
 import { getActiveEditorStoreOrNull, type EditorStore } from '@/app/editor/active-store'
 import { follow, presenceOf } from '@/app/presence/registry'
 
 /**
- * Forevector: Escape stops following before the canvas takes it to clear the selection, however
+ * Escape stops following before the canvas takes it to clear the selection, however
  * the following started: from a face, its hover card or the people list. With nobody followed it
  * lets the key through. Viewers follow too, so it runs in a view-only file.
  */

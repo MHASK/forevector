@@ -9,9 +9,9 @@ import {
 import { writeRecord } from '#collab/records'
 import * as Y from 'yjs'
 
-import type { Fill, NodeType, SceneNode } from '@open-pencil/scene-graph'
-import { deserializeInstanceOverrideState } from '@open-pencil/scene-graph/instances/overrides'
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
+import type { Fill, NodeType, SceneNode } from '@onnich/scene-graph'
+import { deserializeInstanceOverrideState } from '@onnich/scene-graph/instances/overrides'
+import { createDefaultNode } from '@onnich/scene-graph/node-defaults'
 
 import pinnedDefaults from './fixtures/node-defaults.json'
 

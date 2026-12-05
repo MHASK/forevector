@@ -150,9 +150,9 @@ describe('tool call display', () => {
     expect(
       toolWebResults(call({ type: 'tool-get_jsx', state: 'output-available', output: { results } }))
     ).toBeNull()
-    // An agent such as Claude Code gets it from OpenPencil's MCP server as JSON text.
+    // An agent such as Claude Code gets it from Onnich's MCP server as JSON text.
     const throughMCP = call({
-      type: 'tool-mcp__open-pencil__search_web',
+      type: 'tool-mcp__onnich__search_web',
       state: 'output-available',
       output: { content: [{ type: 'text', text: JSON.stringify({ results }) }] }
     })
@@ -217,9 +217,8 @@ describe('toolHasInput', () => {
 
 describe('toolDisplayName', () => {
   test('drops the MCP server, however the agent writes its name', () => {
-    expect(toolDisplayName(call({ type: 'tool-mcp__open-pencil__get_nodes' }))).toBe('Get Nodes')
-    // Pi writes OpenPencil's server as `open_pencil`.
-    expect(toolDisplayName(call({ type: 'tool-mcp__open_pencil__get_nodes' }))).toBe('Get Nodes')
+    expect(toolDisplayName(call({ type: 'tool-mcp__onnich__get_nodes' }))).toBe('Get Nodes')
+    expect(toolDisplayName(call({ type: 'tool-mcp__onnich_docs__get_nodes' }))).toBe('Get Nodes')
   })
 
   test('shows a title an agent wrote, such as its command, as it came', () => {

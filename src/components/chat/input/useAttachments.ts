@@ -1,9 +1,9 @@
 import { useFileDialog } from '@vueuse/core'
 import { computed, onBeforeUnmount, ref, type Ref } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
-import { isSVGFile } from '@open-pencil/scene-graph/images'
-import { errorMessage } from '@open-pencil/std/errors'
+import type { Editor } from '@onnich/core'
+import { isSVGFile } from '@onnich/scene-graph/images'
+import { errorMessage } from '@onnich/std/errors'
 
 import {
   createImagePreviewURL,

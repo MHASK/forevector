@@ -6,13 +6,13 @@ import type {
   SceneGraph,
   SceneNode,
   VectorNetwork
-} from '@open-pencil/scene-graph'
-import { getNodeLocalMatrix } from '@open-pencil/scene-graph/coordinate'
-import { copyEffects, copyFills, copyStrokes } from '@open-pencil/scene-graph/copy'
-import { isGradientFill } from '@open-pencil/scene-graph/gradient'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import type { Rect, Size, Vector } from '@open-pencil/scene-graph/primitives'
-import { hasRegionFills, mergeVectorNetworks } from '@open-pencil/scene-graph/vector-network'
+} from '@onnich/scene-graph'
+import { getNodeLocalMatrix } from '@onnich/scene-graph/coordinate'
+import { copyEffects, copyFills, copyStrokes } from '@onnich/scene-graph/copy'
+import { isGradientFill } from '@onnich/scene-graph/gradient'
+import Matrix, { type Mat3 } from '@onnich/scene-graph/matrix'
+import type { Rect, Size, Vector } from '@onnich/scene-graph/primitives'
+import { hasRegionFills, mergeVectorNetworks } from '@onnich/scene-graph/vector-network'
 
 import { canContainFlattenableChildren, flattenSourcePath, placedPath } from './boolean'
 import { pathBounds, pathToNetwork } from './paths/network'

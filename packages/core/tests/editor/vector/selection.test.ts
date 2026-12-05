@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { SceneGraph, type VectorNetwork } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor } from '@onnich/core'
+import { SceneGraph, type VectorNetwork } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 const zero = { x: 0, y: 0 }
 
 /** An open path through four points: 0 → 1 → 2 → 3. */

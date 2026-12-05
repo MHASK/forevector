@@ -8,7 +8,7 @@ import {
   type Report,
   type ReportException,
   type ReportFileName
-} from '@open-pencil/feedback/contract'
+} from '@onnich/feedback/contract'
 
 import type { DiagnosticEvent } from '@/app/diagnostics'
 

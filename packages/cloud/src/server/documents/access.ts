@@ -12,7 +12,7 @@ export type { AccessDatabase }
 
 /**
  * Everything that gives a user access to a document, each checked against its role table: a live
- * document, or one in Trash. Forevector: one resolution for the workspace, its teams, projects,
+ * document, or one in Trash. One resolution for the workspace, its teams, projects,
  * groups, and the file's own grants (`#cloud/server/teams/access`), which everything that opens or
  * lists documents goes through.
  */
@@ -37,7 +37,7 @@ export async function resolveDocumentAccess(
 ): Promise<DocumentAccess | undefined> {
   const grants = await documentAccessGrants(database, userId, documentId)
   if (!grantsAllow(grants, { document: ['read'] })) return undefined
-  // Forevector: commenting is a permission of its own, between viewing and editing.
+  // Commenting is a permission of its own, between viewing and editing.
   let permission: DocumentPermission = 'view'
   if (grantsAllow(grants, { document: ['edit'] })) permission = 'edit'
   else if (grantsAllow(grants, { document: ['comment'] })) permission = 'comment'
@@ -50,7 +50,7 @@ export async function resolveDocumentAccess(
 
 /**
  * What the user may do with a live document's comments, or undefined when they may not read it:
- * those who may comment write them (Forevector: not those who may only view), and those who can
+ * those who may comment write them (Not those who may only view), and those who can
  * edit may delete anyone's comments.
  */
 export async function resolveDocumentCommentAccess(

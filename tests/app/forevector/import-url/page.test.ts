@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 
-import type { DesignResource, DesignResourceFetch } from '@open-pencil/dom-css'
+import type { DesignResource, DesignResourceFetch } from '@onnich/dom-css'
 
 import { fetchPublicPage as fetchPage } from '@/app/forevector/import-url/page'
 

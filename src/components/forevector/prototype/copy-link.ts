@@ -27,7 +27,7 @@ async function writePending(text: Promise<string>): Promise<void> {
 }
 
 /**
- * Forevector: Copy prototype link, for the Play menu and the player's bar: the file's prototype
+ * Copy prototype link, for the Play menu and the player's bar: the file's prototype
  * link from a frame, the file shared into a room first when it is in none, as Share does.
  */
 export function useCopyPrototypeLink() {

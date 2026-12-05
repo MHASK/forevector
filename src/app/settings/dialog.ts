@@ -20,7 +20,7 @@ export type SettingsSection =
 
 /**
  * A part of a page that opening Settings scrolls to, such as the toolbar on the Editor page.
- * Forevector: `nudge`, General's Nudge amount under Advanced (`forevector/settings/nudge`).
+ * `nudge`, General's Nudge amount under Advanced (`forevector/settings/nudge`).
  */
 export type SettingsAnchor = 'toolbar' | 'nudge'
 

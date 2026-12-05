@@ -1,11 +1,11 @@
-import { formatShortcut } from '@open-pencil/vue/editor/commands'
-import type { EditorShortcut } from '@open-pencil/vue/editor/keyboard'
+import { formatShortcut } from '@onnich/vue/editor/commands'
+import type { EditorShortcut } from '@onnich/vue/editor/keyboard'
 /**
  * What Text › Strikethrough, Alignment and Adjust run (items and keys in `./keys`): the menu's
  * actions, the editor's keys, and the canvas menu's Adjust text submenu, which lists the same
  * steps. Each waits, as the other Text items do, while a field has focus.
  */
-import type { MenuEntry } from '@open-pencil/vue/editor/menu-model'
+import type { MenuEntry } from '@onnich/vue/editor/menu-model'
 
 import type { EditorStore } from '@/app/editor/active-store'
 

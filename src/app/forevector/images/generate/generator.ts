@@ -1,13 +1,9 @@
 /**
- * Forevector: what makes pictures for Generate image and for `generate_image`, whether the agent
+ * What makes pictures for Generate image and for `generate_image`, whether the agent
  * is in the app or reaches it over MCP: the person's chosen service with their own key, and the
  * brand kit's imagery guidance in every prompt.
  */
-import type {
-  GeneratedImage,
-  ImageGenerationRequest,
-  ImageGenerator
-} from '@open-pencil/core/tools'
+import type { GeneratedImage, ImageGenerationRequest, ImageGenerator } from '@onnich/core/tools'
 
 import { system } from '@/app/forevector/canvas/brand/system'
 

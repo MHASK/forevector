@@ -27,7 +27,7 @@ export const SHOTS: Record<string, Shot> = {
     async take(page) {
       await openCloudSettings(page)
       await page.getByRole('button', { name: 'Connect a server' }).click()
-      const dialog = page.getByRole('dialog', { name: 'Connect to OpenPencil Cloud' })
+      const dialog = page.getByRole('dialog', { name: 'Connect to Onnich Cloud' })
       await dialog.getByRole('radio', { name: /Your team’s server/ }).click()
       await dialog
         .getByRole('textbox', { name: 'Server address' })
@@ -36,7 +36,7 @@ export const SHOTS: Record<string, Shot> = {
       await dialog.getByRole('heading').click()
       await page.mouse.move(0, 0)
       await settle(page)
-      return dialogPicture(page, 'Connect to OpenPencil Cloud')
+      return dialogPicture(page, 'Connect to Onnich Cloud')
     }
   },
   servers: {

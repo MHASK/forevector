@@ -1,10 +1,10 @@
 import { shallowReactive } from 'vue'
 
-import type { RoomEditor } from '@open-pencil/collab'
-import { createDefaultEditorState, createEditor, type Editor } from '@open-pencil/core'
-import { populateWholeFigDocument } from '@open-pencil/core/io/formats/fig'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createShaderRasterizer } from '@open-pencil/vue/canvas/surface'
+import type { RoomEditor } from '@onnich/collab'
+import { createDefaultEditorState, createEditor, type Editor } from '@onnich/core'
+import { populateWholeFigDocument } from '@onnich/core/io/formats/fig'
+import { SceneGraph } from '@onnich/scene-graph'
+import { createShaderRasterizer } from '@onnich/vue/canvas/surface'
 
 /**
  * The editor an embed shows its document in: Core's, as any SDK host builds it, read-only, so the
@@ -47,7 +47,7 @@ export function embedRoomEditor(editor: Editor): RoomEditor {
       editor.state.documentName = name
     },
     onDocumentRenamed: () => () => undefined,
-    // Forevector: the shared document loads whole before its room's layers reach it.
+    // The shared document loads whole before its room's layers reach it.
     loadWholeDocument: () => {
       populateWholeFigDocument(editor.graph)
     }

@@ -3,7 +3,7 @@ import {
   documentThumbnail,
   documentThumbnailId,
   setDocumentThumbnail
-} from '@open-pencil/scene-graph/thumbnail'
+} from '@onnich/scene-graph/thumbnail'
 
 import type { EditorContext } from '#core/editor/types'
 

@@ -1,7 +1,10 @@
 import { type Node, parse } from 'acorn'
 
 import type { FigmaAPI } from '#core/figma-api'
-import { OpenPencilAPI } from '#core/openpencil-api'
+import { OnnichAPI } from '#core/onnich-api'
+
+/** Names the scripting global had before; scripts written for them keep working. */
+const LEGACY_GLOBALS = ['tomadora'] as const
 
 /**
  * Wrap eval code so the last bare expression is returned (REPL-style).
@@ -43,15 +46,15 @@ type AsyncFunctionConstructor = new (...args: string[]) => (...args: unknown[]) 
 
 /**
  * Compile a script for a document: it sees the `figma` global, the Figma Plugin API, and the
- * `tomadora` global, what the app adds to it, both over the same document. Forevector:
- * `openpencil` stays as the same object, for scripts written before the rename.
+ * `onnich` global, what the app adds to it, both over the same document. `LEGACY_GLOBALS` name
+ * the same object.
  */
 export function compileScript(code: string): (figma: FigmaAPI) => Promise<unknown> {
   const AsyncFunction = Object.getPrototypeOf(async () => undefined)
     .constructor as AsyncFunctionConstructor
-  const run = new AsyncFunction('figma', 'openpencil', 'tomadora', wrapEvalCode(code))
+  const run = new AsyncFunction('figma', 'onnich', ...LEGACY_GLOBALS, wrapEvalCode(code))
   return (figma) => {
-    const api = new OpenPencilAPI(figma)
-    return run(figma, api, api)
+    const api = new OnnichAPI(figma)
+    return run(figma, api, ...LEGACY_GLOBALS.map(() => api))
   }
 }

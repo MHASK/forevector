@@ -1,9 +1,9 @@
 import { computed, inject, provide, type ComputedRef, type InjectionKey } from 'vue'
 
-import { settingsTheme } from '@open-pencil/theme'
+import { settingsTheme } from '@onnich/theme'
 
 /**
- * Forevector: how settings pages are laid out. The editor's Settings window lays its pages out as
+ * How settings pages are laid out. The editor's Settings window lays its pages out as
  * Aura's (`@/theme/forevector/settings-aura`); everything else, such as the Cloud console, keeps
  * the shared `settingsTheme`.
  */

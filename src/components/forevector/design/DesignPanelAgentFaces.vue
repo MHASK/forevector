@@ -3,7 +3,7 @@ import { HoverCardContent, HoverCardPortal, HoverCardRoot, HoverCardTrigger } fr
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useActiveEditorStoreRef } from '@/app/editor/active-store'
 import { agentLogo } from '@/app/forevector/ai/agent-logo'
@@ -18,7 +18,7 @@ import { isFollowing, type PresencePersonRow } from '@/components/presence/rows'
 import presenceAvatarsTheme from '@/theme/collaboration/presence-avatars'
 
 /**
- * Forevector: our own agents at work, among the faces at the start of the right panel's top row.
+ * Our own agents at work, among the faces at the start of the right panel's top row.
  * An agent works in a view of its own and never moves yours; its face says where it is, and a
  * click follows it, as a teammate's face does, until you move, press Escape, or click it again.
  */

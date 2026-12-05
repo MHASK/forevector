@@ -6,7 +6,7 @@ import { dateString } from '#cloud/server/sharing/contracts'
 import type { Kysely } from 'kysely'
 
 /**
- * Forevector: the workspace invitations waiting for the signed-in person, addressed to their email
+ * The workspace invitations waiting for the signed-in person, addressed to their email
  * once a sign-in provider or the server verified it, so they can join from the editor's workspace
  * menu or first run without the link the email carried.
  */

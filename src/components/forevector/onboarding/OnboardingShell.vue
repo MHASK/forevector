@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useOverlayOpen } from '@open-pencil/vue/lifecycle/overlays'
+import { useMessages } from '@onnich/vue/i18n'
+import { useOverlayOpen } from '@onnich/vue/lifecycle/overlays'
 
 import { nativeSizePx } from '@/app/forevector/interface-scale/native-size'
 import { titleBar, windowButtonsShown } from '@/app/shell/title-bar'
@@ -12,7 +12,7 @@ import OnboardingSteps from './OnboardingSteps.vue'
 import { onboarding } from './ui'
 
 /**
- * Forevector: the frame the first run sits in, as Aura's OnboardingShell and SetupFlow: the whole
+ * The frame the first run sits in, as Aura's OnboardingShell and SetupFlow: the whole
  * window, the steps down the left and one page beside them. A new page rises into place
  * (`pageKey` names it). On the desktop the top 56px are the window's title bar: they drag the
  * window, leave the macOS traffic lights their corner, and keep Windows' own buttons. There is no

@@ -1,5 +1,5 @@
 /**
- * Forevector: where a branch's review stands and what the Review screen's header offers next
+ * Where a branch's review stands and what the Review screen's header offers next
  * (plans: `diff.md`, Simplified for design), after Aura's `prWorkflow`; and the conversation the
  * right column reads: comments, reviews and round markers in the order they came.
  */

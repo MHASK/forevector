@@ -1,10 +1,10 @@
-import type { Fill, ImageScaleMode } from '@open-pencil/scene-graph'
-import { coverImageTransform } from '@open-pencil/scene-graph/images'
+import type { Fill, ImageScaleMode } from '@onnich/scene-graph'
+import { coverImageTransform } from '@onnich/scene-graph/images'
 
 type Size = { width: number; height: number }
 
 /**
- * Forevector: the framings a fill row's Fit segments offer, in their order. Contain and Cover are
+ * The framings a fill row's Fit segments offer, in their order. Contain and Cover are
  * the measured panel's two, our Fit and Fill; Crop and Tile follow as icon segments.
  */
 export const FIT_MODES = [
@@ -14,13 +14,13 @@ export const FIT_MODES = [
   'TILE'
 ] as const satisfies readonly ImageScaleMode[]
 
-/** Forevector: the framing an image or video fill draws with; none is Fill, as the renderer has it. */
+/** The framing an image or video fill draws with; none is Fill, as the renderer has it. */
 export function fitOf(fill: Fill): ImageScaleMode {
   return fill.imageScaleMode ?? 'FILL'
 }
 
 /**
- * Forevector: the fill framed by `mode`, or null when it already is. As the fill picker's framing
+ * The fill framed by `mode`, or null when it already is. As the fill picker's framing
  * select does, a new crop starts over from the Fill framing; without the layer's or image's size
  * the renderer frames it as Fill does.
  */

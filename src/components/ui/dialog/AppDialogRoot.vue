@@ -8,7 +8,7 @@ import {
 } from 'reka-ui'
 import { computed, provide } from 'vue'
 
-import { useOverlayOpen } from '@open-pencil/vue/lifecycle/overlays'
+import { useOverlayOpen } from '@onnich/vue/lifecycle/overlays'
 
 import { appButtonSizeKey } from '@/components/ui/button/button'
 import { useDialogUI, type DialogUI, type DialogVariants } from '@/components/ui/dialog/ui'
@@ -25,7 +25,7 @@ const {
 } = defineProps<{
   size?: DialogVariants['size']
   height?: DialogVariants['height']
-  /** Forevector: short dialogs sit centred and growing ones hang 10% from the top. */
+  /** Short dialogs sit centred and growing ones hang 10% from the top. */
   placement?: DialogVariants['placement']
   ui?: DialogUI
 }>()
@@ -39,7 +39,7 @@ const emit = defineEmits<{
 
 const open = defineModel<boolean>('open', { default: false })
 useOverlayOpen(open)
-// Forevector: Aura's dialog buttons, fields and select triggers are its default 32px control.
+// Aura's dialog buttons, fields and select triggers are its default 32px control.
 provide(appButtonSizeKey, 'md')
 provide(appInputSizeKey, 'md')
 provide(appSelectSizeKey, 'md')

@@ -1,15 +1,15 @@
 import { shallowRef, type ShallowRef } from 'vue'
 
-import { AI_ACTIVE_COLOR } from '@open-pencil/core/constants'
-import { computeContentBounds } from '@open-pencil/core/io/formats/raster'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { randomHex } from '@open-pencil/std/random'
+import { AI_ACTIVE_COLOR } from '@onnich/core/constants'
+import { computeContentBounds } from '@onnich/core/io/formats/raster'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { randomHex } from '@onnich/std/random'
 
 import type { RemotePeer } from '@/app/collab/types'
 import type { EditorStore } from '@/app/editor/active-store'
-// Forevector: an agent's cursor shows the logo of the AI system it is.
+// An agent's cursor shows the logo of the AI system it is.
 import { agentLogo } from '@/app/forevector/ai/agent-logo'
-// Forevector: cursors follow on springs, fade in and out, fold away idle, and carry cursor chat.
+// Cursors follow on springs, fade in and out, fold away idle, and carry cursor chat.
 import { showCursors, type CursorTarget } from '@/app/forevector/presence/cursors'
 import { agentDisplayName } from '@/app/forevector/teammates/label'
 import { appPreferences } from '@/app/settings/preferences/store'
@@ -47,7 +47,7 @@ interface Presence {
   peers: ShallowRef<readonly RemotePeer[]>
   /** The local collaborator's color while in a room. */
   ownerColor: ShallowRef<Color | null>
-  /** Forevector: the local collaborator's name while in a room, which our agents carry. */
+  /** The local collaborator's name while in a room, which our agents carry. */
   ownerName: ShallowRef<string | null>
   /** Who the viewport follows, if anyone. */
   following: ShallowRef<FollowTarget | null>
@@ -154,7 +154,7 @@ export function presenceByPage(store: EditorStore): Map<string, PagePresenceEntr
     add(agentPage(agent), {
       id: `agent:${agent.id}`,
       kind: 'agent',
-      // Forevector: "Claude Code · Mo" in a room, as everyone else sees it.
+      // "Claude Code · Mo" in a room, as everyone else sees it.
       name: agentDisplayName(agent, presenceOf(store).ownerName.value),
       color: localAgentColor(store, agent.id)
     })
@@ -175,9 +175,9 @@ function agentCursor(agent: AgentPresence, color: Color, pageId: string): Cursor
     selection: agent.selection,
     outline: agent.outline
   }
-  // Forevector: the task it works on, muted after its name.
+  // The task it works on, muted after its name.
   if (agent.task) target.detail = agent.task
-  // Forevector: and the logo of the AI system it is, before its name.
+  // And the logo of the AI system it is, before its name.
   const logo = agentLogo(agent)
   if (logo) target.logo = logo
   return [target]
@@ -198,7 +198,7 @@ export function refreshCursors(store: EditorStore): void {
               color: peer.color,
               ...peer.cursor,
               selection: peer.selection,
-              // Forevector: their cursor chat, beside their pointer.
+              // Their cursor chat, beside their pointer.
               message: peer.chat
             }
           ]
@@ -207,7 +207,7 @@ export function refreshCursors(store: EditorStore): void {
     ]),
     ...agents.value.flatMap((agent) =>
       agentCursor(
-        // Forevector: ours read "Claude Code · Mo" in a room, as everyone else sees them.
+        // Ours read "Claude Code · Mo" in a room, as everyone else sees them.
         { ...agent, name: agentDisplayName(agent, presenceOf(store).ownerName.value) },
         localAgentColor(store, agent.id),
         pageId
@@ -233,7 +233,7 @@ function isWorking(agent: AgentPresence): boolean {
  */
 function autoFollow(store: EditorStore): void {
   const presence = presenceOf(store)
-  // Forevector: an agent working over MCP never takes the view; its avatar still follows on click.
+  // An agent working over MCP never takes the view; its avatar still follows on click.
   const working = presence.agents.value.filter((agent) => isWorking(agent) && agent.kind !== 'mcp')
   for (const id of presence.declined) {
     if (!working.some((agent) => agent.id === id)) presence.declined.delete(id)
@@ -409,7 +409,7 @@ export function setOwnerColor(store: EditorStore, color: Color | null): void {
   refreshCursors(store)
 }
 
-/** Forevector: our name in the room, which our agents carry; null outside a room. */
+/** Our name in the room, which our agents carry; null outside a room. */
 export function setOwnerName(store: EditorStore, name: string | null): void {
   presenceOf(store).ownerName.value = name
   refreshCursors(store)

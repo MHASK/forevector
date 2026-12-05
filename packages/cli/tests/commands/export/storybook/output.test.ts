@@ -6,8 +6,8 @@ import { join } from 'node:path'
 import { CLI_ENTRY } from '#cli-tests/helpers/paths'
 import { runCLI } from '#cli-tests/helpers/run'
 
-import { BUILTIN_IO_FORMATS, IORegistry } from '@open-pencil/core/io'
-import { makeSceneGraph } from '@open-pencil/test-support/scene' /** A Storybook export without font files, which come from the network these tests leave out. */
+import { BUILTIN_IO_FORMATS, IORegistry } from '@onnich/core/io'
+import { makeSceneGraph } from '@onnich/test-support/scene' /** A Storybook export without font files, which come from the network these tests leave out. */
 const STORYBOOK_EXPORT = ['--format', 'storybook', '--fonts', 'none']
 
 /** Static stories, whose files and design images most of these tests manage. */
@@ -34,7 +34,7 @@ async function writeComponentFixture(dir: string, names: string[], file = 'libra
 }
 
 test('export CLI writes Storybook stories with design images', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-storybook-cli-'))
+  const dir = await mkdtemp(join(tmpdir(), 'onnich-storybook-cli-'))
   const figPath = await writeComponentFixture(dir, ['Badge'])
   const output = join(dir, 'stories')
 
@@ -68,7 +68,7 @@ test('export CLI writes Storybook stories with design images', async () => {
 })
 
 test('export CLI replaces stale generated stories and keeps hand-written ones', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-storybook-cli-'))
+  const dir = await mkdtemp(join(tmpdir(), 'onnich-storybook-cli-'))
   const output = join(dir, 'stories')
   const args = [...STORYBOOK, '--no-design-images', '--output', output]
   const setup = await runCLI(['export', await writeComponentFixture(dir, ['Old']), ...args])
@@ -84,47 +84,11 @@ test('export CLI replaces stale generated stories and keeps hand-written ones', 
   expect(await Bun.file(join(output, 'Mine.stories.ts')).text()).toBe('export default {}\n')
 })
 
-test('export CLI replaces what an export under the old names wrote and moves its manifest', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-storybook-cli-'))
-  const output = join(dir, 'stories')
-  const shared = 'openpencil/library/tokens.css'
-  await mkdir(join(output, 'openpencil/library'), { recursive: true })
-  await Bun.write(join(output, 'Old.stories.ts'), 'export default {}\n')
-  await Bun.write(join(output, shared), ':root {}\n')
-  const owner = { source: '../library.fig', page: 'Library' }
-  await Bun.write(
-    join(output, '.openpencil-stories.json'),
-    JSON.stringify({ version: 1, files: { 'Old.stories.ts': owner, [shared]: owner } })
-  )
-
-  const figPath = await writeComponentFixture(dir, ['New'])
-  const { exitCode } = await runCLI([
-    'export',
-    figPath,
-    ...STORYBOOK,
-    '--no-design-images',
-    '--output',
-    output
-  ])
-
-  expect(exitCode).toBe(0)
-  expect(await outputEntries(output)).toEqual(['New.stories.ts'])
-  expect(await Bun.file(join(output, '.openpencil-stories.json')).exists()).toBe(false)
-  const manifest: unknown = JSON.parse(await Bun.file(join(output, MANIFEST)).text())
-  expect(manifest).toEqual({ version: 1, files: { 'New.stories.ts': owner } })
-})
-
-test('export CLI reads rules under the old file name when the new one is missing', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-storybook-cli-'))
+test('export CLI reads the rules file in the working directory', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'onnich-storybook-cli-'))
   const figPath = await writeComponentFixture(dir, ['Badge'])
   const args = ['export', figPath, ...STORYBOOK, '--no-design-images', '--output', 'stories']
   const rules = (title: string) => JSON.stringify({ rules: [{ match: '**', title }] })
-  await Bun.write(join(dir, 'openpencil.stories.json'), rules('Old/{name}'))
-
-  expect((await runCLI(args, { cwd: dir })).exitCode).toBe(0)
-  expect(await Bun.file(join(dir, 'stories/Badge.stories.ts')).text()).toContain(
-    "title: 'Old/Badge'"
-  )
 
   await Bun.write(join(dir, 'tomadora.stories.json'), rules('New/{name}'))
   expect((await runCLI(args, { cwd: dir })).exitCode).toBe(0)
@@ -134,7 +98,7 @@ test('export CLI reads rules under the old file name when the new one is missing
 })
 
 test('export CLI re-exports generated components into the folder it wrote them to', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-storybook-cli-'))
+  const dir = await mkdtemp(join(tmpdir(), 'onnich-storybook-cli-'))
   const output = join(dir, 'stories')
   const args = [
     ...STORYBOOK_EXPORT,
@@ -155,7 +119,7 @@ test('export CLI re-exports generated components into the folder it wrote them t
 })
 
 test('export CLI --css tailwind styles components with utilities instead of a stylesheet', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-storybook-cli-'))
+  const dir = await mkdtemp(join(tmpdir(), 'onnich-storybook-cli-'))
   const figPath = await writeComponentFixture(dir, ['Badge'])
   const output = join(dir, 'stories')
   const args = [...STORYBOOK_EXPORT, '--framework', 'react', '--no-design-images']
@@ -179,7 +143,7 @@ test('export CLI --css tailwind styles components with utilities instead of a st
 })
 
 test('export CLI keeps stories of other documents and refuses to overwrite them', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-storybook-cli-'))
+  const dir = await mkdtemp(join(tmpdir(), 'onnich-storybook-cli-'))
   const output = join(dir, 'stories')
   const args = [...STORYBOOK, '--no-design-images', '--output', output]
   for (const [names, file] of [
@@ -210,7 +174,7 @@ test('export CLI keeps stories of other documents and refuses to overwrite them'
 })
 
 test('export CLI --page replaces that page and keeps the stories of other pages', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-storybook-cli-'))
+  const dir = await mkdtemp(join(tmpdir(), 'onnich-storybook-cli-'))
   const figPath = join(dir, 'library.fig')
   const writeDocument = async (second: string) => {
     const graph = makeSceneGraph()
@@ -233,7 +197,7 @@ test('export CLI --page replaces that page and keeps the stories of other pages'
 })
 
 test('export CLI tells apart documents that share a file name', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-storybook-cli-'))
+  const dir = await mkdtemp(join(tmpdir(), 'onnich-storybook-cli-'))
   const output = join(dir, 'stories')
   const args = [...STORYBOOK, '--no-design-images', '--output', output]
   for (const [folder, name] of [
@@ -250,7 +214,7 @@ test('export CLI tells apart documents that share a file name', async () => {
 })
 
 test('export CLI --page refuses to renumber stories of other pages', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-storybook-cli-'))
+  const dir = await mkdtemp(join(tmpdir(), 'onnich-storybook-cli-'))
   const figPath = join(dir, 'library.fig')
   const writeDocument = async (first: string) => {
     const graph = makeSceneGraph()
@@ -277,7 +241,7 @@ test('export CLI --page refuses to renumber stories of other pages', async () =>
 })
 
 test('export CLI refuses to overwrite a design image it did not generate', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-storybook-cli-'))
+  const dir = await mkdtemp(join(tmpdir(), 'onnich-storybook-cli-'))
   const figPath = await writeComponentFixture(dir, ['Badge'])
   const output = join(dir, 'stories')
   await mkdir(join(output, 'Badge.design'), { recursive: true })
@@ -299,7 +263,7 @@ test('export CLI refuses to overwrite a design image it did not generate', async
 })
 
 test('export CLI keeps files it did not generate in a design folder', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-storybook-cli-'))
+  const dir = await mkdtemp(join(tmpdir(), 'onnich-storybook-cli-'))
   const figPath = await writeComponentFixture(dir, ['Badge'])
   const output = join(dir, 'stories')
   const args = [...STORYBOOK, '--font-policy', 'allow', '--output', output]
@@ -312,7 +276,7 @@ test('export CLI keeps files it did not generate in a design folder', async () =
 })
 
 test('export CLI removes the design folder of a deleted component', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-storybook-cli-'))
+  const dir = await mkdtemp(join(tmpdir(), 'onnich-storybook-cli-'))
   const output = join(dir, 'stories')
   const args = [...STORYBOOK, '--font-policy', 'allow', '--output', output]
   const badge = await writeComponentFixture(dir, ['Badge'])
@@ -325,7 +289,7 @@ test('export CLI removes the design folder of a deleted component', async () => 
 })
 
 test('export CLI refuses a design folder that links outside the output', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-storybook-cli-'))
+  const dir = await mkdtemp(join(tmpdir(), 'onnich-storybook-cli-'))
   const figPath = await writeComponentFixture(dir, ['Badge'])
   const output = join(dir, 'stories')
   const args = [...STORYBOOK, '--font-policy', 'allow', '--output', output]
@@ -345,7 +309,7 @@ test('export CLI refuses a design folder that links outside the output', async (
 })
 
 test('export CLI --beside writes the stories of every matched document next to it', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-storybook-cli-'))
+  const dir = await mkdtemp(join(tmpdir(), 'onnich-storybook-cli-'))
   await mkdir(join(dir, 'button'))
   await mkdir(join(dir, 'forms/input'), { recursive: true })
   await writeComponentFixture(join(dir, 'button'), ['Button'], 'button.fig')
@@ -372,7 +336,7 @@ test('export CLI --beside writes the stories of every matched document next to i
 })
 
 test('export CLI expands an extglob pattern', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-storybook-cli-'))
+  const dir = await mkdtemp(join(tmpdir(), 'onnich-storybook-cli-'))
   await writeComponentFixture(dir, ['Card'], 'card.fig')
   await writeComponentFixture(dir, ['Chip'], 'chip.fig')
   await writeComponentFixture(dir, ['Draft'], 'draft.fig')
@@ -398,7 +362,7 @@ test('export CLI expands an extglob pattern', async () => {
 })
 
 test('export CLI opens a document whose name contains glob syntax', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-storybook-cli-'))
+  const dir = await mkdtemp(join(tmpdir(), 'onnich-storybook-cli-'))
   const file = await writeComponentFixture(dir, ['Card'], 'card[1].fig')
 
   const { stderr, exitCode } = await runCLI([
@@ -419,7 +383,7 @@ test('export CLI opens a document whose name contains glob syntax', async () => 
 })
 
 test('export CLI --beside records documents that share a folder in one manifest', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-storybook-cli-'))
+  const dir = await mkdtemp(join(tmpdir(), 'onnich-storybook-cli-'))
   const card = await writeComponentFixture(dir, ['Card'], 'card.fig')
   const chip = await writeComponentFixture(dir, ['Chip'], 'chip.fig')
 
@@ -445,7 +409,7 @@ test('export CLI --beside records documents that share a folder in one manifest'
 })
 
 test('export CLI needs an output choice and one document for --page', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-storybook-cli-'))
+  const dir = await mkdtemp(join(tmpdir(), 'onnich-storybook-cli-'))
   await writeComponentFixture(dir, ['Card'], 'card.fig')
   await writeComponentFixture(dir, ['Chip'], 'chip.fig')
   const pattern = join(dir, '*.fig')
@@ -467,7 +431,7 @@ test('export CLI needs an output choice and one document for --page', async () =
 })
 
 test('export CLI exports the other documents when one fails, then exits 1', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-storybook-cli-'))
+  const dir = await mkdtemp(join(tmpdir(), 'onnich-storybook-cli-'))
   await writeComponentFixture(dir, ['Card'], 'a.fig')
   await writeComponentFixture(dir, [], 'b.fig')
 
@@ -485,7 +449,7 @@ test('export CLI exports the other documents when one fails, then exits 1', asyn
 })
 
 test('export CLI --watch re-exports stories when the document changes', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-storybook-cli-'))
+  const dir = await mkdtemp(join(tmpdir(), 'onnich-storybook-cli-'))
   const figPath = await writeComponentFixture(dir, ['First'])
   const output = join(dir, 'stories')
   const proc = Bun.spawn(
@@ -527,7 +491,7 @@ test('export CLI --watch re-exports stories when the document changes', async ()
 })
 
 test('export CLI rejects Storybook export of a document without components', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-storybook-cli-'))
+  const dir = await mkdtemp(join(tmpdir(), 'onnich-storybook-cli-'))
   const figPath = await writeComponentFixture(dir, [])
 
   const { stderr, exitCode } = await runCLI([
@@ -543,7 +507,7 @@ test('export CLI rejects Storybook export of a document without components', asy
 })
 
 test('export CLI refuses a manifest that lists files outside the output', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-storybook-cli-'))
+  const dir = await mkdtemp(join(tmpdir(), 'onnich-storybook-cli-'))
   const figPath = await writeComponentFixture(dir, ['Badge'])
   const output = join(dir, 'stories')
   await Bun.write(join(dir, 'outside.png'), 'keep')
@@ -565,12 +529,12 @@ test('export CLI refuses a manifest that lists files outside the output', async 
   ])
 
   expect(exitCode).toBe(1)
-  expect(stderr).toContain('is not a valid Tomadora stories manifest')
+  expect(stderr).toContain('is not a valid Onnich stories manifest')
   expect(await Bun.file(join(dir, 'outside.png')).text()).toBe('keep')
 })
 
 test('export CLI treats stories as foreign once the manifest is gone', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-storybook-cli-'))
+  const dir = await mkdtemp(join(tmpdir(), 'onnich-storybook-cli-'))
   const figPath = await writeComponentFixture(dir, ['Badge'])
   const output = join(dir, 'stories')
   const args = [...STORYBOOK, '--no-design-images', '--output', output]

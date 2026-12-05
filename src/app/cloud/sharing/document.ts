@@ -1,10 +1,10 @@
-import type { CloudAPIClient } from '@open-pencil/cloud/client'
+import type { CloudAPIClient } from '@onnich/cloud/client'
 import {
   cloudShareURL,
   type CloudDiscovery,
   type DocumentPermission,
   type DocumentShare
-} from '@open-pencil/cloud/contract'
+} from '@onnich/cloud/contract'
 
 import type { StorageDocumentBinding } from '@/app/integrations/storage/types'
 

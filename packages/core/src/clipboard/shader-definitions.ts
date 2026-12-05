@@ -1,9 +1,9 @@
 import * as v from 'valibot'
 
-import { effectiveFigmaRawNodeFields } from '@open-pencil/fig'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { isFigmaShaderPaint } from '@open-pencil/scene-graph/paints'
+import { effectiveFigmaRawNodeFields } from '@onnich/fig'
+import { guidToString } from '@onnich/kiwi/fig/guid'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { isFigmaShaderPaint } from '@onnich/scene-graph/paints'
 
 const shaderEffectSchema = v.object({
   type: v.literal('CUSTOM'),

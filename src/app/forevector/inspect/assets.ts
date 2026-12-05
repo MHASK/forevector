@@ -3,9 +3,9 @@
  * for export (they have export settings), and the images its layers are filled with. Only those
  * two, said by the file itself: a layer is never taken for an icon by its shape or its name.
  */
-import type { ExportSetting, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { drawnImageHash, imageMimeType, type ImageMimeType } from '@open-pencil/scene-graph/images'
-import { appendAll } from '@open-pencil/std/arrays'
+import type { ExportSetting, SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { drawnImageHash, imageMimeType, type ImageMimeType } from '@onnich/scene-graph/images'
+import { appendAll } from '@onnich/std/arrays'
 
 import type { ExportTargetRequest } from '@/app/document/export/create'
 import type { ExportedFile } from '@/app/document/export/files'

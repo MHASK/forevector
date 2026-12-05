@@ -10,7 +10,7 @@ import { useActiveElement, useEventListener } from '@vueuse/core'
 import { groupBy, sortBy } from 'es-toolkit'
 import { computed, toValue, type MaybeRefOrGetter } from 'vue'
 
-import { RefusedEditError } from '@open-pencil/core'
+import { RefusedEditError } from '@onnich/core'
 
 import { useEditorCommands } from '#vue/editor/commands'
 import { useEditor } from '#vue/editor/context'
@@ -41,7 +41,7 @@ export interface EditorKeyboardOptions {
 }
 
 /**
- * Binds the editor's keyboard as OpenPencil binds it: the commands' shortcuts, the profile's
+ * Binds the editor's keyboard as Onnich binds it: the commands' shortcuts, the profile's
  * tool keys, a held Space for the hand, arrow nudges, Delete, Enter, Escape, opacity digits, and
  * zoom, with the host's own `shortcuts` beside them; a host shortcut on a key the editor uses
  * goes first, and the editor's runs when the host's declines it, as an Escape that closes the

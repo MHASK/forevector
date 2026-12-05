@@ -1,4 +1,4 @@
-import { providerKind } from '@open-pencil/core/constants'
+import { providerKind } from '@onnich/core/constants'
 
 import { THINKING_LEVELS, type ThinkingLevel } from '@/app/ai/models/types'
 

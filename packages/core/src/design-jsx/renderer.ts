@@ -1,12 +1,8 @@
-import {
-  createDesignJSXRenderer,
-  type DesignJSXRenderer,
-  type SVGSource
-} from '@open-pencil/design-jsx'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { computeAccurateBounds } from '@open-pencil/scene-graph/geometry'
-import { parseSVGViewBoxValue } from '@open-pencil/scene-graph/parse-path'
-import type { Size } from '@open-pencil/scene-graph/primitives'
+import { createDesignJSXRenderer, type DesignJSXRenderer, type SVGSource } from '@onnich/design-jsx'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { computeAccurateBounds } from '@onnich/scene-graph/geometry'
+import { parseSVGViewBoxValue } from '@onnich/scene-graph/parse-path'
+import type { Size } from '@onnich/scene-graph/primitives'
 
 import { drawMeshFrames } from '#core/canvas/mesh/frame'
 import { defaultIcons, placeIcon, type IconProvider } from '#core/icons'
@@ -97,7 +93,7 @@ function createRenderer(icons: IconProvider): DesignJSXRenderer {
 const renderers = new WeakMap<IconProvider, ReturnType<typeof createRenderer>>()
 
 /**
- * Design JSX rendering with OpenPencil's SVG conversion and layout, drawing `<Icon>` from
+ * Design JSX rendering with Onnich's SVG conversion and layout, drawing `<Icon>` from
  * `icons`, such as the `FigmaAPI`'s provider, so a host's own icons render too.
  */
 export function designJSXRenderer(icons: IconProvider = defaultIcons) {

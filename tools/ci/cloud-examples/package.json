@@ -1,5 +1,5 @@
 {
-  "name": "@open-pencil/cloud-examples-tools",
+  "name": "@onnich/cloud-examples-tools",
   "private": true,
   "type": "module",
   "imports": {
@@ -9,12 +9,12 @@
     "test": "bun test tests"
   },
   "dependencies": {
-    "@open-pencil/cloud": "workspace:*",
-    "@open-pencil/core": "workspace:*",
-    "@open-pencil/demo-tools": "workspace:*",
-    "@open-pencil/fig": "workspace:*",
-    "@open-pencil/kit-tools": "workspace:*",
-    "@open-pencil/scene-graph": "workspace:*",
+    "@onnich/cloud": "workspace:*",
+    "@onnich/core": "workspace:*",
+    "@onnich/demo-tools": "workspace:*",
+    "@onnich/fig": "workspace:*",
+    "@onnich/kit-tools": "workspace:*",
+    "@onnich/scene-graph": "workspace:*",
     "es-toolkit": "^1.52.0",
     "fflate": "^0.8.3"
   }

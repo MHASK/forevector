@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import HairlineDrawing from '../HairlineDrawing.vue'
 
-/** Forevector: a lens over a grid of files, the one empty slot under it. */
+/** A lens over a grid of files, the one empty slot under it. */
 </script>
 
 <template>

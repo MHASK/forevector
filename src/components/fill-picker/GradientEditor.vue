@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { tv } from 'tailwind-variants'
 
-import type { Fill } from '@open-pencil/scene-graph'
-import { useColorCSS } from '@open-pencil/vue/controls/color-model'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { Fill } from '@onnich/scene-graph'
+import { useColorCSS } from '@onnich/vue/controls/color-model'
+import { useMessages } from '@onnich/vue/i18n'
 import {
   GradientEditorRoot,
   GradientEditorBar,
   GradientEditorStop
-} from '@open-pencil/vue/primitives/GradientEditor'
-import { inputValue } from '@open-pencil/vue/shared/dom-events'
+} from '@onnich/vue/primitives/GradientEditor'
+import { inputValue } from '@onnich/vue/shared/dom-events'
 
 import ColorPicker from '@/components/ColorPicker/ColorPicker.vue'
 import { withStopAt } from '@/components/fill-picker/gradient-tools'
@@ -42,7 +42,7 @@ function addStopAt(position: number, select: (index: number) => void) {
 </script>
 
 <template>
-  <!-- Forevector: the measured gradient maker: the stop bar, the type select with the options and
+  <!-- The measured gradient maker: the stop bar, the type select with the options and
   add buttons, then a colour row per stop. -->
   <GradientEditorRoot
     v-model:active-stop-index="activeStop"

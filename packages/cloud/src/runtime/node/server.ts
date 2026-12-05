@@ -23,7 +23,7 @@ import { createPeerSignalingHub, verifySignalingCredentials } from '#cloud/serve
 import { environmentValue } from '#cloud/server/config/environment'
 import { fetchClientMetadataResource } from '@better-auth/cimd/node'
 
-import { MAX_COLLAB_MESSAGE_BYTES } from '@open-pencil/collab'
+import { MAX_COLLAB_MESSAGE_BYTES } from '@onnich/collab'
 
 import { migratedNodeCloudDatabase } from './bootstrap'
 import { loadNodeCloudServerConfig } from './config'
@@ -47,12 +47,12 @@ export type NodeCloudServerOptions = {
 function siteFiles(
   environment: Readonly<Record<string, string | undefined>>
 ): SiteFiles | undefined {
-  // Forevector: `TOMADORA_CLOUD_*`, else upstream's `OPENPENCIL_CLOUD_*`.
-  const developmentSite = environmentValue(environment, 'TOMADORA_CLOUD_DEV_SITE_URL')
+  // Each variable under its current name, else its older one (`environmentValue`).
+  const developmentSite = environmentValue(environment, 'ONNICH_CLOUD_DEV_SITE_URL')
   if (developmentSite) return developmentSiteFiles(developmentSite)
-  const siteDirectory = environmentValue(environment, 'TOMADORA_CLOUD_SITE_DIR')
+  const siteDirectory = environmentValue(environment, 'ONNICH_CLOUD_SITE_DIR')
   if (siteDirectory) return nodeSiteFiles(siteDirectory)
-  console.warn('[Cloud] TOMADORA_CLOUD_SITE_DIR is not set; the editor and sign-in pages are off.')
+  console.warn('[Cloud] ONNICH_CLOUD_SITE_DIR is not set; the editor and sign-in pages are off.')
   return undefined
 }
 
@@ -136,13 +136,13 @@ async function startConfiguredServer(
         maximumAnswerBytes: MAX_COLLAB_MESSAGE_BYTES
       })
     : undefined
-  // Forevector: how late the main thread's event loop runs, logged when it lags.
+  // How late the main thread's event loop runs, logged when it lags.
   const eventLoop = watchEventLoop({ source: 'server' })
-  // Forevector: rooms' joins, departures, and traffic, as counts, for logs and internal metrics.
+  // Rooms' joins, departures, and traffic, as counts, for logs and internal metrics.
   const activity = createRoomActivity({ log: config.collaborationActivityLogs })
   const trafficSummaries = setInterval(() => activity.summarize(), ROOM_TRAFFIC_LOG_MS)
   trafficSummaries.unref()
-  // Forevector: the relay runs on a worker thread, with its own database pool and object store,
+  // The relay runs on a worker thread, with its own database pool and object store,
   // built from the same configuration (`relay-resources.ts`): a large room's work there never
   // holds the main thread's event loop, which serves sessions, the API, and the workers.
   const relay = await startRelayThread({
@@ -205,7 +205,7 @@ async function startConfiguredServer(
     options.port ?? Number(environment.PORT ?? 8787),
     environment.HOST ?? '0.0.0.0'
   )
-  // Forevector: peer-to-peer rooms meet here when the deployment serves their signalling.
+  // Peer-to-peer rooms meet here when the deployment serves their signalling.
   const signaling = config.peerToPeer?.signaling
     ? createPeerSignalingHub({
         verify: (username, password) =>
@@ -221,7 +221,7 @@ async function startConfiguredServer(
     pairing,
     signaling
   )
-  // Forevector: internal metrics on a listener the public address never reaches (`metrics.ts`).
+  // Internal metrics on a listener the public address never reaches (`metrics.ts`).
   const metricsAddress = internalMetricsAddress(environment)
   const metrics = metricsAddress
     ? await listenInternalMetrics(metricsAddress, () =>

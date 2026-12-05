@@ -5,7 +5,7 @@
  */
 import { omit } from 'es-toolkit'
 
-import type { Easing, SceneNode } from '@open-pencil/scene-graph'
+import type { Easing, SceneNode } from '@onnich/scene-graph'
 import {
   applyKeyframeOperation,
   defaultKeyframeEasing,
@@ -15,7 +15,7 @@ import {
   type Keyframe,
   type KeyframeTrack,
   type KeyframeValue
-} from '@open-pencil/scene-graph/motion'
+} from '@onnich/scene-graph/motion'
 
 /** Keyframes closer in time than this, in seconds, are at the same moment: one frame at 1000 fps. */
 export const SAME_MOMENT = 0.001
@@ -55,9 +55,17 @@ export function valueAt(node: SceneNode, address: string, time: number): Keyfram
   const target = motionTarget(address)
   const base = target && motionBaseValue(node, target)
   if (!base) return null
-  const track = node.keyframeTracks[address]
+  const track = trackOf(node, address)
   const value = track && trackValueAt(track, time)
   return track && value ? applyKeyframeOperation(track, base, value) : base
+}
+
+/** The track that animates `address` on `node`; most properties have none. */
+export function trackOf(
+  node: Pick<SceneNode, 'keyframeTracks'>,
+  address: string
+): KeyframeTrack | undefined {
+  return node.keyframeTracks[address]
 }
 
 /** The keyframe a track has at `time`, if any. */

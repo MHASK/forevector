@@ -1,5 +1,5 @@
 /**
- * Forevector: an outside agent's undo steps carry its name, "Claude Code: render", so the Edit
+ * An outside agent's undo steps carry its name, "Claude Code: render", so the Edit
  * menu, the history, and the agent's own `undo` say whose step is on top. The tool runner labels
  * a step `<source>: <tool>` (`src/app/ai/tools/runner.ts`); each name an agent labelled with is
  * kept here, so automation still knows the step as an agent's (`isAutomationUndoLabel`) and an

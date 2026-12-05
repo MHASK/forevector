@@ -3,7 +3,7 @@ import { useNow } from '@vueuse/core'
 import { computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
 
-import { useLocale } from '@open-pencil/vue/i18n'
+import { useLocale } from '@onnich/vue/i18n'
 
 import { cloudConnectOpen, cloudSignedIn } from '@/app/cloud/connect/flow'
 import {
@@ -48,7 +48,7 @@ const shownInvitation = useHeldContent(summary, cloudInvitationOpen)
 const shownState = useHeldContent(cloudInvitationState, cloudInvitationOpen)
 const shownAccount = useHeldContent(cloudInvitationAccount, cloudInvitationOpen)
 
-// Forevector: signing in takes the invitation's place, as Figma's login page does, so the two
+// Signing in takes the invitation's place, as Figma's login page does, so the two
 // dialogs never stack; the invitation comes back when the sign-in closes.
 const shown = computed(
   () =>
@@ -65,7 +65,7 @@ watch(cloudSignedIn, () => {
 </script>
 
 <template>
-  <!-- Forevector: an invitation to a workspace opens its full-window Join page (WorkspaceSetupHost), not this dialog; nothing shows until the link says which it is. -->
+  <!-- An invitation to a workspace opens its full-window Join page (WorkspaceSetupHost), not this dialog; nothing shows until the link says which it is. -->
   <CloudInvitationDialog
     :open="shown"
     :state="shownState"

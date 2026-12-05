@@ -1,6 +1,6 @@
 import { RELAY_CLOSE, relayServerMessages, type RelayServerFrame } from '#cloud/contract'
 
-import { COLLAB_ACTIONS, decodeRoomUpdate, RELAY_SERVER_PEER } from '@open-pencil/collab'
+import { COLLAB_ACTIONS, decodeRoomUpdate, RELAY_SERVER_PEER } from '@onnich/collab'
 
 import type { RelayPeer, RelaySocket } from './connection'
 import type { RoomLog } from './log'

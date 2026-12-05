@@ -1,10 +1,10 @@
-# Packs the release .deb, built for the snap's architecture and copied here as tomadora.deb.
+# Packs the release .deb, built for the snap's architecture and copied here as onnich.deb.
 # Run `snapcraft pack` in this folder; packaging/AGENTS.md has the rules.
-name: tomadora
+name: onnich
 base: core24
 # Version from the .deb; title, summary, description, license, and links from the AppStream
 # metainfo it installs (desktop/linux/com.touchstage.forevector.metainfo.xml).
-adopt-info: tomadora
+adopt-info: onnich
 grade: stable
 confinement: strict
 
@@ -13,9 +13,9 @@ platforms:
   arm64:
 
 apps:
-  tomadora:
-    command: usr/bin/Tomadora
-    desktop: usr/share/applications/Tomadora.desktop
+  onnich:
+    command: usr/bin/Onnich
+    desktop: usr/share/applications/Onnich.desktop
     extensions: [gnome]
     environment:
       # The Snap Store delivers updates, and the sandbox cannot start host programs
@@ -41,16 +41,16 @@ slots:
     name: com.touchstage.forevector.SingleInstance
 
 parts:
-  tomadora:
+  onnich:
     plugin: nil
     source: .
     parse-info: [usr/share/metainfo/com.touchstage.forevector.metainfo.xml]
     override-build: |
-      dpkg-deb -x tomadora.deb "$CRAFT_PART_INSTALL"
-      craftctl set version="$(dpkg-deb -f tomadora.deb Version)"
+      dpkg-deb -x onnich.deb "$CRAFT_PART_INSTALL"
+      craftctl set version="$(dpkg-deb -f onnich.deb Version)"
       # Snap desktop files name their icon by path inside the snap.
-      sed -i 's|^Icon=.*|Icon=${SNAP}/usr/share/icons/hicolor/128x128/apps/Tomadora.png|' \
-        "$CRAFT_PART_INSTALL/usr/share/applications/Tomadora.desktop"
+      sed -i 's|^Icon=.*|Icon=${SNAP}/usr/share/icons/hicolor/128x128/apps/Onnich.png|' \
+        "$CRAFT_PART_INSTALL/usr/share/applications/Onnich.desktop"
       # The store icon is the metainfo's stock icon at the theme's largest size, but snapcraft
       # compares sizes as text, so 32x32 would win, and it skips Tauri's 256x256@2 folder. The
       # desktop entry above names its icon by path, so the snap needs neither folder.
@@ -58,4 +58,4 @@ parts:
       mv "$icons/256x256@2" "$icons/256x256"
       rm -r "$icons/32x32"
     prime:
-      - -tomadora.deb
+      - -onnich.deb

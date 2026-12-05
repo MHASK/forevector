@@ -4,7 +4,7 @@ import { cloudChecksum } from '#cloud/client/files/checksum'
 import { cloudRoomImages } from '#cloud/client/rooms/images'
 import type { DocumentImageLink } from '#cloud/contract'
 
-import { fetchStub } from '@open-pencil/test-support/fetch'
+import { fetchStub } from '@onnich/test-support/fetch'
 
 const DOCUMENT = 'document-1'
 const photo = new Uint8Array([137, 80, 78, 71, 1, 2, 3])

@@ -4,10 +4,10 @@ import { buildKitGraph } from '#kits/build'
 import { roundTrip } from '#kits/round-trip/index'
 import { SHADCN_KIT } from '#kits/shadcn/kit'
 
-import { duplicateLibraryAssetKeys, publishableLibraryRoots } from '@open-pencil/core/library'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { missingBindings, readBehaviour } from '@open-pencil/scene-graph/behaviours'
-import { documentThumbnail } from '@open-pencil/scene-graph/thumbnail'
+import { duplicateLibraryAssetKeys, publishableLibraryRoots } from '@onnich/core/library'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { missingBindings, readBehaviour } from '@onnich/scene-graph/behaviours'
+import { documentThumbnail } from '@onnich/scene-graph/thumbnail'
 
 let graph: SceneGraph
 

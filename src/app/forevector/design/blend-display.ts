@@ -1,5 +1,5 @@
-import type { BlendMode, NodeType, SceneNode } from '@open-pencil/scene-graph'
-import { LAYER_CONTAINER_TYPES } from '@open-pencil/scene-graph/node-defaults'
+import type { BlendMode, NodeType, SceneNode } from '@onnich/scene-graph'
+import { LAYER_CONTAINER_TYPES } from '@onnich/scene-graph/node-defaults'
 
 /**
  * How the Blending section names a layer's blend mode. Every layer is stored as Pass through by

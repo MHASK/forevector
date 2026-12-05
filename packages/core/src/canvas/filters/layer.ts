@@ -1,16 +1,16 @@
-import type { Canvas, CanvasKit, ImageFilter } from '@open-pencil/canvaskit'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { Canvas, CanvasKit, ImageFilter } from '@onnich/canvaskit'
+import type { SceneNode } from '@onnich/scene-graph'
 import {
   hasDrawnLayerFilter,
   layerFilterSteps,
   type LayerFilterStep
-} from '@open-pencil/scene-graph/paints'
+} from '@onnich/scene-graph/paints'
 
 import { resetEffectLayerPaint } from '#core/canvas/renderer/paints'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 
 /**
- * Forevector: a layer's CSS-style filters as one Skia image filter: each colour matrix and blur
+ * A layer's CSS-style filters as one Skia image filter: each colour matrix and blur
  * runs on the last one's result, as CSS chains its filter functions. A colour filter clamps its
  * result, so matrices are not folded together, which would skip the clamp in between.
  */

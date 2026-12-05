@@ -3,10 +3,10 @@ import type {
   CollabActionReceiver,
   CollabMediaTransport,
   CollabRoomTransport
-} from '@open-pencil/collab'
+} from '@onnich/collab'
 
 /*
- * Forevector: a room whose transport is joined once something asynchronous settles, such as the
+ * A room whose transport is joined once something asynchronous settles, such as the
  * team server handing out signalling credentials. Rooms are joined synchronously, so this stands in
  * until then: nobody can be in the room yet, so what is sent before is dropped, and handlers given
  * before are passed on. A room that never gets a transport never reaches signalling, so it shows
@@ -70,7 +70,7 @@ export function deferredCollabRoom(
   }
 
   return {
-    // Forevector: who this peer is on the room it joins, once joined.
+    // Who this peer is on the room it joins, once joined.
     get selfId() {
       return room?.selfId
     },

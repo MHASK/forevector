@@ -1,8 +1,8 @@
 import { computed, type Ref } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
-import { formatShortcut, type useEditorCommands } from '@open-pencil/vue/editor/commands'
-import type { MenuEntry } from '@open-pencil/vue/editor/menu-model'
+import type { Editor } from '@onnich/core'
+import { formatShortcut, type useEditorCommands } from '@onnich/vue/editor/commands'
+import type { MenuEntry } from '@onnich/vue/editor/menu-model'
 
 import type { CanvasContextTarget } from '@/app/editor/canvas/context-selection'
 import type { createCanvasMenuActions } from '@/app/editor/canvas/menu/actions'
@@ -55,19 +55,19 @@ export type CanvasMenuLabels = {
   copyProperties: string
   pasteProperties: string
   convertToVector: string
-  // Forevector: Select layer and Copy link.
+  // Select layer and Copy link.
   selectLayer: string
   copyLink: string
-  // Forevector: Copy as, and the Code panel's formats under it.
+  // Copy as, and the Code panel's formats under it.
   copyAs: string
   copyAsTailwind: string
   copyAsReact: string
   copyAsVue: string
   copyAsHTML: string
-  // Forevector: Remove background and Generate image (forevector/images).
+  // Remove background and Generate image (forevector/images).
   removeBackground: string
   generateImage: string
-  // Forevector: Paste over selection, Rename, Adjust text and its steps, Collapse all, and cursor
+  // Paste over selection, Rename, Adjust text and its steps, Collapse all, and cursor
   // chat (forevector/editing/canvas-menu).
   pasteOverSelection: string
   rename: string
@@ -84,10 +84,10 @@ export type CanvasMenuState = {
   guideSelected: boolean
   hasSelection: boolean
   canVectorizeImage: boolean
-  // Forevector: whether Remove background and Generate image are offered (forevector/images).
+  // Whether Remove background and Generate image are offered (forevector/images).
   canRemoveBackground?: boolean
   canGenerateImage?: boolean
-  // Forevector: whether Adjust text and Cursor chat are offered (forevector/editing/canvas-menu).
+  // Whether Adjust text and Cursor chat are offered (forevector/editing/canvas-menu).
   canAdjustText?: boolean
   canCursorChat?: boolean
 }
@@ -101,7 +101,7 @@ export type CanvasMenuSources = {
   labels: CanvasMenuLabels
 }
 
-/** Forevector: what a copy entry needs, which the Export section's copy button has too. */
+/** What a copy entry needs, which the Export section's copy button has too. */
 export type CopyMenuSources = Pick<CanvasMenuSources, 'editor' | 'actions'> & {
   labels: Pick<CanvasMenuLabels, CanvasContextLabelKey>
 }
@@ -134,10 +134,10 @@ function copyAction(
       return runAsync(actions.copyLink)
     case 'copy-as-jsx':
       return runAsync(() => actions.clipboardWrite(editor.copySelectionAsJSX(actions.ids()), 'JSX'))
-    // Forevector: the selection's CSS, as Dev Mode's Inspect shows it.
+    // The selection's CSS, as Dev Mode's Inspect shows it.
     case 'copy-as-css':
       return runAsync(() => actions.clipboardWrite(selectionCSS(editor, actions.ids()), 'CSS'))
-    // Forevector: the Code panel's code for the selection.
+    // The Code panel's code for the selection.
     case 'copy-as-tailwind':
       return runAsync(() => copySelectionCode(editor.graph, actions.ids(), 'tailwind'))
     case 'copy-as-react':
@@ -174,7 +174,7 @@ function copyEntry(
 }
 
 /**
- * Forevector: the Copy as entries, group by group: the picture, the code, the ids. The Export
+ * The Copy as entries, group by group: the picture, the code, the ids. The Export
  * section's copy button lists the first `groups` of them.
  */
 export function copyAsEntries(
@@ -187,7 +187,7 @@ export function copyAsEntries(
   ])
 }
 
-// Forevector: Copy as sits by Copy, as in Figma; Copy and Paste properties have their own group.
+// Copy as sits by Copy, as in Figma; Copy and Paste properties have their own group.
 function copyAsEntry(sources: CanvasMenuSources): MenuEntry {
   return {
     label: sources.labels.copyAs,
@@ -197,7 +197,7 @@ function copyAsEntry(sources: CanvasMenuSources): MenuEntry {
 }
 
 /**
- * The clipboard, which the layer commands follow without a separator. Forevector: as in Figma,
+ * The clipboard, which the layer commands follow without a separator. As in Figma,
  * a selection adds Copy link and Copy as after Copy and Cut, and Copy and Paste properties after
  * the pastes, each group parted by a line.
  */
@@ -221,7 +221,7 @@ function clipboardEntries(state: CanvasMenuState, sources: CanvasMenuSources): M
     },
     ...(noSelection ? [] : [copyEntry(CANVAS_COPY_LINK_ACTION, sources), copyAsEntry(sources)])
   ]
-  // Forevector: Paste over selection after Paste here, and Paste to replace with its key.
+  // Paste over selection after Paste here, and Paste to replace with its key.
   const pastes: MenuEntry[] = [
     pasteHereEntry(sources),
     {
@@ -298,7 +298,7 @@ function commentEntries(onLayer: boolean, sources: CanvasMenuSources): MenuEntry
 }
 
 /**
- * Forevector: the short menu over empty canvas, as the reference's: the pastes, the next and
+ * The short menu over empty canvas, as the reference's: the pastes, the next and
  * previous frame, cursor chat in a room, then how the canvas looks.
  */
 function emptyCanvasEntries(state: CanvasMenuState, sources: CanvasMenuSources): MenuEntry[] {
@@ -320,7 +320,7 @@ function emptyCanvasEntries(state: CanvasMenuState, sources: CanvasMenuSources):
   ])
 }
 
-/** Forevector: Rename and, for a text layer, Adjust text among the layer commands. */
+/** Rename and, for a text layer, Adjust text among the layer commands. */
 function layerEntries(state: CanvasMenuState, sources: CanvasMenuSources): MenuEntry[] {
   const { actions, labels } = sources
   return withLayerAdditions(sources.layerEntries, {
@@ -354,7 +354,7 @@ export function buildCanvasMenu(state: CanvasMenuState, sources: CanvasMenuSourc
       }
     ]
   }
-  // Forevector: over empty canvas, the reference's short menu.
+  // Over empty canvas, the reference's short menu.
   if (target === 'canvas' && !state.hasSelection && !commenting) {
     return emptyCanvasEntries(state, sources)
   }
@@ -362,13 +362,13 @@ export function buildCanvasMenu(state: CanvasMenuState, sources: CanvasMenuSourc
     ...clipboardEntries(state, sources),
     ...layerEntries(state, sources)
   ]
-  // Forevector: a right-click on the canvas lists the layers under it first, as Figma does.
+  // A right-click on the canvas lists the layers under it first, as Figma does.
   const selectLayer =
     target && target !== 'guide'
       ? selectLayerEntry(sources.editor, sources.labels.selectLayer)
       : null
   if (selectLayer) entries.unshift(selectLayer, separator)
-  // Forevector: the image actions share one group: Convert to vector, Remove background, and
+  // The image actions share one group: Convert to vector, Remove background, and
   // Generate image.
   const images: MenuEntry[] = []
   if (state.hasSelection && state.canVectorizeImage) {
@@ -393,7 +393,7 @@ export function buildCanvasMenu(state: CanvasMenuState, sources: CanvasMenuSourc
     })
   }
   const all = images.length > 0 ? [...entries, separator, ...images] : entries
-  // Forevector: the Layers panel's menu ends with Collapse all, as the reference's.
+  // The Layers panel's menu ends with Collapse all, as the reference's.
   if (target) return all
   return withCollapseAll(all, {
     label: sources.labels.collapseAll,
@@ -421,10 +421,10 @@ export function useCanvasContextMenu(
       {
         ...current,
         canVectorizeImage: current.hasSelection && actions.canVectorizeImage(),
-        // Forevector: Remove background and Generate image (forevector/images).
+        // Remove background and Generate image (forevector/images).
         canRemoveBackground: current.hasSelection && actions.canRemoveBackground(),
         canGenerateImage: !current.commenting && actions.canGenerateImage(),
-        // Forevector: Adjust text for a text layer, and Cursor chat in a room.
+        // Adjust text for a text layer, and Cursor chat in a room.
         canAdjustText: current.hasSelection && actions.hasText(),
         canCursorChat: actions.canCursorChat()
       },

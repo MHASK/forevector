@@ -1,6 +1,6 @@
-import type { VectorNetwork, VectorSegment } from '@open-pencil/scene-graph'
-import { cubicPoint } from '@open-pencil/scene-graph/geometry'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { VectorNetwork, VectorSegment } from '@onnich/scene-graph'
+import { cubicPoint } from '@onnich/scene-graph/geometry'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 export interface CubicPoints {
   p0: Vector

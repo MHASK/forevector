@@ -3,14 +3,14 @@ import type {
   ConnectorLineType,
   SceneNode,
   StrokeCap
-} from '@open-pencil/scene-graph'
+} from '@onnich/scene-graph'
 import {
   boundEndpoint,
   connectorSublayers,
   freeEndpoint,
   layoutConnector
-} from '@open-pencil/scene-graph/connectors'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph/connectors'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import {
   raw,

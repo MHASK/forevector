@@ -5,16 +5,16 @@ import {
 } from '#fig/instance-overrides/fields'
 import { compact } from 'es-toolkit'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 import {
   forEachInstanceOverride,
   overriddenAssignmentId,
   overriddenBindingField
-} from '@open-pencil/scene-graph/instances/overrides'
-import type { GUID, Vector } from '@open-pencil/scene-graph/primitives'
-import { scaleNodeChanges } from '@open-pencil/scene-graph/scaling'
-import { ownsSlotContent } from '@open-pencil/scene-graph/slots'
-import { paintBindingTarget } from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/instances/overrides'
+import type { GUID, Vector } from '@onnich/scene-graph/primitives'
+import { scaleNodeChanges } from '@onnich/scene-graph/scaling'
+import { ownsSlotContent } from '@onnich/scene-graph/slots'
+import { paintBindingTarget } from '@onnich/scene-graph/variables'
 
 import { instanceExportAddress } from '../instance/geometry'
 import { mergeVariableConsumptionMaps, overrideVariableBindingEntry } from '../variable/bindings'

@@ -3,9 +3,9 @@ import { describe, expect, test } from 'bun:test'
 import { componentPropDefsOf, componentPropRefsOf } from '#fig-tests/helpers/component-props'
 import { buildComponentPropIndex, sceneNodeToKiwi } from '#fig/node-change/index'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { GUID } from '@open-pencil/scene-graph/primitives'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph } from '@onnich/scene-graph'
+import type { GUID } from '@onnich/scene-graph/primitives'
+import { expectDefined } from '@onnich/test-support/assert'
 
 describe('exporting component properties', () => {
   test('reuses an export-scoped component property definition index', () => {

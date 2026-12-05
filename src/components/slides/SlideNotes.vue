@@ -2,10 +2,10 @@
 import { tv } from 'tailwind-variants'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 
-import { resolveEditorProfile } from '@open-pencil/core'
-import { slideSettings } from '@open-pencil/scene-graph/slides'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
+import { resolveEditorProfile } from '@onnich/core'
+import { slideSettings } from '@onnich/scene-graph/slides'
+import { useMessages } from '@onnich/vue/i18n'
+import { useSceneComputed } from '@onnich/vue/internal/scene-computed'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import slideNotesTheme from '@/theme/slides/notes'

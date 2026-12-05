@@ -1,8 +1,8 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { siblingOrderKeys } from '@open-pencil/scene-graph/order-keys'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { siblingOrderKeys } from '@onnich/scene-graph/order-keys'
 
 /**
- * Forevector: styles' positions on the internal canvas. A style's place there is its place in
+ * Styles' positions on the internal canvas. A style's place there is its place in
  * the Local styles list, so one made or moved in the file is keyed where it stands, and one that
  * cannot keep the key the archive saved is written; the others keep theirs.
  */

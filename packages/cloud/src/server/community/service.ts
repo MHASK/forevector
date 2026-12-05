@@ -18,7 +18,7 @@ import type { DocumentVersionService } from '#cloud/server/documents/versions'
 import type { ObjectStore } from '#cloud/server/objects'
 import type { Kysely } from 'kysely'
 
-import { extractFigThumbnailFromReader } from '@open-pencil/fig'
+import { extractFigThumbnailFromReader } from '@onnich/fig'
 
 const communityVersion = (version: DocumentVersion): CommunityVersion => ({
   id: version.id,

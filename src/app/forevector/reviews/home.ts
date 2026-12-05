@@ -1,5 +1,5 @@
 /**
- * Forevector: Home › Reviews (user, 2026-12-04: "Reviews"), the reviews that ask something of the
+ * Home › Reviews (user, 2026-12-04: "Reviews"), the reviews that ask something of the
  * person, from the summaries the work store carries (`./space.ts`), in three groups as the design
  * draws them: those waiting for them, those they or their agents asked for, and those reopened
  * by a change after approval. An approved review asks nothing more and leaves the list; so does

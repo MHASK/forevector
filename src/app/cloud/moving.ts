@@ -2,15 +2,18 @@ import { CalendarDate } from '@internationalized/date'
 
 import { IS_BROWSER, IS_CLOUD_SITE, IS_TAURI, OFFICIAL_CLOUD_URL } from '@/constants'
 
-/** The web app's old address, which moves to the official Cloud site's. */
-const MOVING_ORIGIN = 'https://app.openpencil.dev'
+/**
+ * The web app's old addresses, which move to the official Cloud site's. None; the old
+ * address is one this build is never served from and never names.
+ */
+const MOVING_ORIGINS: ReadonlySet<string> = new Set()
 
 /** The day the old address starts redirecting to the official Cloud site. */
 export const CLOUD_MOVE_DAY = new CalendarDate(2026, 12, 20)
 
-/** Whether `origin` is the web app's old address, in a browser build rather than Cloud's own. */
+/** Whether `origin` is an old address of the web app, in a browser build rather than Cloud's. */
 export function isMovingSite(origin: string): boolean {
-  return IS_BROWSER && !IS_TAURI && !IS_CLOUD_SITE && origin === MOVING_ORIGIN
+  return IS_BROWSER && !IS_TAURI && !IS_CLOUD_SITE && MOVING_ORIGINS.has(origin)
 }
 
 /**

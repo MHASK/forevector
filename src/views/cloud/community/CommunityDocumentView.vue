@@ -9,8 +9,8 @@ import {
   CLOUD_COMMUNITY_PATH,
   spdxLicenseURL,
   type CommunityDocument
-} from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   openCommunityInBrowser,
@@ -62,7 +62,7 @@ const kindLabel = computed(
       design: files.value.createDesign,
       board: files.value.createBoard,
       slides: files.value.createSlides,
-      // Forevector: canvas projects.
+      // Canvas projects.
       canvas: files.value.createCanvas
     })[document.value?.kind ?? 'design']
 )

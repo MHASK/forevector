@@ -1,16 +1,8 @@
-import type { GUID } from '@open-pencil/kiwi/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import {
-  buildFigKiwi,
-  type FigDataCompressor,
-  type FigFileKind
-} from '@open-pencil/kiwi/fig/container'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import {
-  ByteBuffer,
-  type RuntimeCodec,
-  type RuntimeMessage
-} from '@open-pencil/kiwi/schema-runtime'
+import type { GUID } from '@onnich/kiwi/fig'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { buildFigKiwi, type FigDataCompressor, type FigFileKind } from '@onnich/kiwi/fig/container'
+import { guidToString } from '@onnich/kiwi/fig/guid'
+import { ByteBuffer, type RuntimeCodec, type RuntimeMessage } from '@onnich/kiwi/schema-runtime'
 
 import { readFigArchiveParts, streamFigArchive, type FigImageEntry } from '../archive'
 import { createResourceResolver, duplicateResourceIds } from '../document/resource-reference'
@@ -56,7 +48,7 @@ export interface FigArchiveRecordInfo {
   /** The document record's GUID, as `session:local`. */
   documentId: string | null
   /**
-   * Variable records the reader leaves out of the document, such as one of a type OpenPencil does
+   * Variable records the reader leaves out of the document, such as one of a type Onnich does
    * not model; a save writes them back as they are.
    */
   unreadVariables: FigUnreadVariable[]
@@ -255,7 +247,7 @@ export function patchFigArchive(
 ): ReadableStream<Uint8Array> {
   const parts = readFigArchiveParts(bytes)
   const kiwiData = patchFigMessage(parts.schemaDeflated, parts.dataRaw, patch)
-  // Forevector: clips are kept under `videos/`, so entries are told apart by their whole names.
+  // Clips are kept under `videos/`, so entries are told apart by their whole names.
   const archived = new Set([
     ...parts.images.map(([name]) => `images/${name}`),
     ...parts.videos.map(([name]) => `videos/${name}`)

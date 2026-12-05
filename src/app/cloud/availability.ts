@@ -1,7 +1,7 @@
 import { useLocalStorage } from '@vueuse/core'
 import { computed, ref } from 'vue'
 
-import { isEditorVersionAtLeast } from '@open-pencil/cloud/contract'
+import { isEditorVersionAtLeast } from '@onnich/cloud/contract'
 
 import { APP_VERSION } from '@/app/runtime/version'
 import { IS_BROWSER, IS_CLOUD_SITE, OFFICIAL_CLOUD_URL } from '@/constants'
@@ -16,9 +16,9 @@ const PREVIEW_PARAM = 'cloud'
  * offline start shows what the last online one did.
  */
 const listedFrom = IS_BROWSER
-  ? useLocalStorage<string | null>('open-pencil:cloud-listed-from', null)
+  ? useLocalStorage<string | null>('onnich:cloud-listed-from', null)
   : ref<string | null>(null)
-const preview = IS_BROWSER ? useLocalStorage('open-pencil:cloud-preview', false) : ref(false)
+const preview = IS_BROWSER ? useLocalStorage('onnich:cloud-preview', false) : ref(false)
 
 /**
  * Whether the official server is open to this editor, being previewed here, or serving this

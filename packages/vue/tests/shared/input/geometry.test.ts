@@ -1,12 +1,12 @@
 import { expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
+import { createEditor } from '@onnich/core'
 import {
   createSceneGeometry,
   rotationHandleLayout,
   selectionHandleRect
-} from '@open-pencil/core/geometry'
-import { nestedGeometryFixture } from '@open-pencil/test-support/geometry'
+} from '@onnich/core/geometry'
+import { nestedGeometryFixture } from '@onnich/test-support/geometry'
 
 import {
   canvasToLocalPoint,

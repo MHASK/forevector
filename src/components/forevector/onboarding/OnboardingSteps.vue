@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { vTestId } from '@open-pencil/vue/testing'
+import { vTestId } from '@onnich/vue/testing'
 
 import { onboarding } from './ui'
 
 /**
- * Forevector: the steps down the left, as Aura's SetupFlow lists them (`setup-flow.tsx`): each
+ * The steps down the left, as Aura's SetupFlow lists them (`setup-flow.tsx`): each
  * numbered, the one showing marked current, one passed wearing a check and opening again on a
  * click, and one not reached yet shut.
  */

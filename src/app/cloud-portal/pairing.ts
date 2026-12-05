@@ -2,7 +2,7 @@ import {
   CLOUD_AGENT_PAIRING_PAGE,
   CLOUD_OAUTH_AUTHORIZE_PAGE,
   type CloudDiscovery
-} from '@open-pencil/cloud/contract'
+} from '@onnich/cloud/contract'
 
 /** Whether the server pairs an agent that signs in with an editor used without an account. */
 export function pairsAgents({ capabilities, localEditor }: CloudDiscovery): boolean {

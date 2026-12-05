@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: Aura's switch (`.ui-switch`): a borderless track padded 2, the field hairline's colour
+ * Aura's switch (`.ui-switch`): a borderless track padded 2, the field hairline's colour
  * while off and the text colour while on, its thumb the switch-thumb colour (`--ui-switch-thumb`),
  * sliding over 150ms. 32×16 with a 12px thumb small, 40×20 with a 16px thumb at its base size.
  */

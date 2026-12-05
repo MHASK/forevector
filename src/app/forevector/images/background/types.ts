@@ -1,5 +1,5 @@
 /**
- * Forevector: who removes a background. `device` is this Mac, through Apple's Vision framework in
+ * Who removes a background. `device` is this Mac, through Apple's Vision framework in
  * the desktop app; `fal` and `recraft` take the person's own key, the same one vectorization uses.
  */
 export const BACKGROUND_PROVIDER_IDS = ['device', 'fal', 'recraft'] as const

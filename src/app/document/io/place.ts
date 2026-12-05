@@ -1,10 +1,10 @@
 import { useFileDialog } from '@vueuse/core'
 
-import type { Editor } from '@open-pencil/core'
-import { IMPORTABLE_RASTER_TYPES, IMPORTABLE_VIDEO_TYPES } from '@open-pencil/scene-graph/images'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { errorMessage } from '@open-pencil/std/errors'
-import { filterCanvasFiles } from '@open-pencil/vue/canvas/drop'
+import type { Editor } from '@onnich/core'
+import { IMPORTABLE_RASTER_TYPES, IMPORTABLE_VIDEO_TYPES } from '@onnich/scene-graph/images'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import { errorMessage } from '@onnich/std/errors'
+import { filterCanvasFiles } from '@onnich/vue/canvas/drop'
 
 import { getActiveEditorStore } from '@/app/editor/active-store'
 import { pastePoint } from '@/app/editor/clipboard/paste/content'
@@ -74,7 +74,7 @@ function reportFailure(name: string, error: unknown): void {
 
 /**
  * What File → Place… offers: the images and SVG the canvas places, HTML pages, and Markdown.
- * Forevector: and video clips, which become video fills, as Figma's Place image/video does.
+ * And video clips, which become video fills, as Figma's Place image/video does.
  */
 const PLACEABLE = [
   ...IMPORTABLE_RASTER_TYPES,

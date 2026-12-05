@@ -2,8 +2,8 @@
 import { useAsyncState } from '@vueuse/core'
 import { computed, watch } from 'vue'
 
-import type { TeamMembers, TeamSummary } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { TeamMembers, TeamSummary } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { teamsRevision } from '@/app/cloud/teams/browser'
 import { teamClient } from '@/app/cloud/teams/client'
@@ -12,7 +12,7 @@ import { fileBrowser } from '@/components/forevector/home/ui'
 import AccountAvatar from '@/components/presence/AccountAvatar.vue'
 
 /**
- * Forevector: a team's members on its page, as Figma's Members tab lists them: each person and
+ * A team's members on its page, as Figma's Members tab lists them: each person and
  * group with their role in the team. Roles change in the members dialog Invite opens.
  */
 const { serverId, team } = defineProps<{ serverId: string; team: TeamSummary }>()
@@ -44,7 +44,7 @@ const roles = computed(() => ({
 const empty = computed(
   () => !isLoading.value && !holders.value.members.length && !holders.value.groups.length
 )
-// Forevector: a team of one, which the drawing of a seat waiting for the next person answers.
+// A team of one, which the drawing of a seat waiting for the next person answers.
 const alone = computed(
   () => !isLoading.value && holders.value.members.length === 1 && !holders.value.groups.length
 )

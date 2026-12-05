@@ -1,5 +1,5 @@
 /**
- * Forevector: what the Review screen reads and writes beyond the work store, behind one port so tests
+ * What the Review screen reads and writes beyond the work store, behind one port so tests
  * and fixtures can drive the page: the branch compared between two points of its history, the
  * merge (planned for the dialog, then run by the branch lifecycle), a round asked for, and the
  * rasterizer that draws screens. The app's own is in
@@ -7,7 +7,7 @@
  */
 import { inject, type InjectionKey } from 'vue'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import type {
   ChangeSet,

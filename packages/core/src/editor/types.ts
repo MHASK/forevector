@@ -1,4 +1,4 @@
-import type { CanvasKit } from '@open-pencil/canvaskit'
+import type { CanvasKit } from '@onnich/canvaskit'
 import type {
   ColorProfile,
   DocumentKind,
@@ -8,13 +8,13 @@ import type {
   VectorNetwork,
   VectorSegment,
   VectorVertex
-} from '@open-pencil/scene-graph'
-import type { CanvasGuide } from '@open-pencil/scene-graph/guides'
-import type { Color, Rect, Vector } from '@open-pencil/scene-graph/primitives'
-import type { ShapeWithTextType } from '@open-pencil/scene-graph/shape-with-text'
-import type { LayerFrame } from '@open-pencil/scene-graph/slides'
-import type { SnapGuide } from '@open-pencil/scene-graph/snap'
-import type { HistoryChange, UndoEntry, UndoManager } from '@open-pencil/scene-graph/undo'
+} from '@onnich/scene-graph'
+import type { CanvasGuide } from '@onnich/scene-graph/guides'
+import type { Color, Rect, Vector } from '@onnich/scene-graph/primitives'
+import type { ShapeWithTextType } from '@onnich/scene-graph/shape-with-text'
+import type { LayerFrame } from '@onnich/scene-graph/slides'
+import type { SnapGuide } from '@onnich/scene-graph/snap'
+import type { HistoryChange, UndoEntry, UndoManager } from '@onnich/scene-graph/undo'
 
 import type { GuideOverlayState } from '#core/canvas/guides/types'
 import type { DesignIssueOverlay } from '#core/canvas/issues/types'
@@ -62,7 +62,7 @@ export type Tool =
   | 'COMMENT'
   | 'EYEDROPPER'
   | 'SCALE'
-  | 'SLICE' // Forevector: Figma's Slice tool (S), an area to export
+  | 'SLICE' // Figma's Slice tool (S), an area to export
 
 /** The gradient whose handles the canvas shows while its paint picker is open. */
 export interface GradientEdit {
@@ -144,13 +144,13 @@ export interface EditorSharedState {
   documentKind: DocumentKind
   hostRestrictions: EditorRestrictions
   snappingPreferences: SnappingPreferences
-  /** Forevector: how far the arrow keys move the selection; 1 and 10 with Shift when unset. */
+  /** How far the arrow keys move the selection; 1 and 10 with Shift when unset. */
   nudgePreferences?: NudgePreferences
   /** Draw the pixel grid once zoomed in far enough, as Figma's View › Pixel grid; shown unless false. */
   showPixelGrid?: boolean
   /** Draw the selection's width × height under it, as Figma does; shown unless false. */
   showSizeLabels?: boolean
-  /** Forevector: draw frames' layout guides, as Figma's View › Layout guides; shown unless false. */
+  /** Draw frames' layout guides, as Figma's View › Layout guides; shown unless false. */
   showLayoutGuides?: boolean
   /** The gradient being edited, whose handles the canvas draws and drags. */
   gradientEdit?: GradientEdit | null
@@ -172,14 +172,14 @@ export interface EditorSharedState {
    */
   buildPreview: BuildPreview | null
   /**
-   * Forevector: a frame's timeline shown on the canvas at Motion mode's playhead: each animating
+   * A frame's timeline shown on the canvas at Motion mode's playhead: each animating
    * layer as it is drawn then. Null when the canvas shows the document as it is.
    */
   motionPreview: MotionPreview | null
   rulerTheme?: RulerTheme
   /** Selection chrome on the canvas, following the interface accent; the default blue when unset. */
   selectionTheme?: SelectionTheme
-  /** Forevector: the size label's Hug and Fill words, in the interface language. */
+  /** The size label's Hug and Fill words, in the interface language. */
   sizingWords?: SizingWords
   /** The interface theme new sections take their fill from; light when unset. */
   theme?: InterfaceTheme
@@ -372,6 +372,13 @@ export interface EditorEvents extends SceneGraphEvents {
   'gesture:cancelled': () => void
   'selection:changed': (selectedIds: string[], previousIds: string[]) => void
   'rotation:preview-changed': (preview: RotationPreview | null) => void
+  /**
+   * A live edit began (`beginInteractiveEdit`), of these layers as far as known; the
+   * set may grow while it runs. A renderer can lift them, or keep their caches, until it ends.
+   */
+  'interactive-edit:began': (ids: ReadonlySet<string>) => void
+  /** That live edit ended, committed or not; `ids` is the set it began with. */
+  'interactive-edit:ended': (ids: ReadonlySet<string>) => void
   'tool:changed': (tool: Tool, previousTool: Tool) => void
   'page:changed': (pageId: string, previousPageId: string) => void
   /** A page switch finished, its layers loaded, including one to the page already current. */
@@ -412,7 +419,7 @@ export interface EditorOptions {
   /** What draws shader frames, which needs a GPU; without one, saved frames stay. */
   shaderRasterizer?: ShaderRasterizer | null
   /**
-   * Forevector: what reads video clips placed on the canvas, which needs a media decoder; without
+   * What reads video clips placed on the canvas, which needs a media decoder; without
    * one, clips are left out.
    */
   videoReader?: VideoReader | null
@@ -451,7 +458,7 @@ export interface EditorContext {
   /** A document change the canvas does not draw: views and saving follow, nothing is redrawn. */
   requestRefresh: () => void
   requestRepaint: () => void
-  beginInteractiveEdit: () => () => void
+  beginInteractiveEdit: (ids?: ReadonlySet<string>) => () => void
   onEditorEvent: <K extends EditorEventName>(event: K, handler: EditorEvents[K]) => () => void
   emitEditorEvent: <K extends EditorEventName>(
     event: K,
@@ -461,7 +468,7 @@ export interface EditorContext {
   setActiveTool: (tool: Tool) => void
   setNavigationPhase: (phase: NavigationPhase, inputAt?: number) => void
   runLayoutForNode: (id: string) => void
-  /** Forevector: runs `edit`, laying out what it asks to once, at its end. */
+  /** Runs `edit`, laying out what it asks to once, at its end. */
   deferringLayout: <T>(edit: () => T) => T
   runLayoutForParents: (parentIds: Iterable<string>) => void
   runMutationWithLayout: <T>(

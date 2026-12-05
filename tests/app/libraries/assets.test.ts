@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createLibraryRevision } from '@open-pencil/core/library'
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
-import { getSharedStyles } from '@open-pencil/scene-graph/shared-styles'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createLibraryRevision } from '@onnich/core/library'
+import { SceneGraph, type Fill } from '@onnich/scene-graph'
+import { getSharedStyles } from '@onnich/scene-graph/shared-styles'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import {
   createLibraryAssetSource,

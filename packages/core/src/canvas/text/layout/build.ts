@@ -1,6 +1,6 @@
-import type { Paragraph } from '@open-pencil/canvaskit'
-import type { CharacterStyleOverride, StyleRun } from '@open-pencil/scene-graph'
-import { rangeFontStyle } from '@open-pencil/scene-graph/shared-styles'
+import type { Paragraph } from '@onnich/canvaskit'
+import type { CharacterStyleOverride, StyleRun } from '@onnich/scene-graph'
+import { rangeFontStyle } from '@onnich/scene-graph/shared-styles'
 import {
   hasParagraphSpacing,
   hasTextList,
@@ -13,8 +13,8 @@ import {
   topLevelNumberDigits,
   type TextListItem,
   type TextParagraphRange
-} from '@open-pencil/scene-graph/text'
-import { resolveNodeTextDirection } from '@open-pencil/scene-graph/text/direction'
+} from '@onnich/scene-graph/text'
+import { resolveNodeTextDirection } from '@onnich/scene-graph/text/direction'
 
 import {
   TextLayout,

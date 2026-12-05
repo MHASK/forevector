@@ -1,15 +1,15 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { computeAllLayouts, setTextMeasurer } from '@open-pencil/core/layout'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
+import { createEditor } from '@onnich/core'
+import { computeAllLayouts, setTextMeasurer } from '@onnich/core/layout'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
 import {
   boundEndpoint,
   buildConnectorSublayers,
   connectorSublayers,
   freeEndpoint
-} from '@open-pencil/scene-graph/connectors'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@onnich/scene-graph/connectors'
+import { expectDefined } from '@onnich/test-support/assert'
 
 /** Two boxes 300 apart with an elbow from the first's right side to the second's left. */
 function setup() {

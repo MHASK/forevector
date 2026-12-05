@@ -1,7 +1,7 @@
 import { sumBy } from 'es-toolkit'
 
-import type { MetricsUsage } from '@open-pencil/feedback/contract'
-import { maxOf } from '@open-pencil/std/arrays'
+import type { MetricsUsage } from '@onnich/feedback/contract'
+import { maxOf } from '@onnich/std/arrays'
 
 /** Installs first seen on `cohort`, then how many opened the app again each day after. */
 export type RetentionCohort = MetricsUsage['retention'][number]

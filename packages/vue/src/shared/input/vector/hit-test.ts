@@ -1,7 +1,7 @@
-import type { Editor } from '@open-pencil/core'
-import { nearestPointOnNetwork, regionAtPoint, shownHandles } from '@open-pencil/core/vector'
-import type { VectorSegment } from '@open-pencil/scene-graph'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import type { Editor } from '@onnich/core'
+import { nearestPointOnNetwork, regionAtPoint, shownHandles } from '@onnich/core/vector'
+import type { VectorSegment } from '@onnich/scene-graph'
+import type { Rect } from '@onnich/scene-graph/primitives'
 
 export const NODE_HIT_THRESHOLD = 8
 const HANDLE_HIT_THRESHOLD_NE = 6

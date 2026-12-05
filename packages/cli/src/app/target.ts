@@ -1,4 +1,4 @@
-import type { AutomationDocumentSummary } from '@open-pencil/core/rpc'
+import type { AutomationDocumentSummary } from '@onnich/core/rpc'
 
 import { rpc } from '#cli/app/client'
 import { printError } from '#cli/format'
@@ -31,7 +31,7 @@ export type AppTargetRPCArgs = {
 export const appTargetOptions = {
   'document-id': {
     type: 'string',
-    description: 'Target Tomadora document/tab ID when connected to the running app',
+    description: 'Target Onnich document/tab ID when connected to the running app',
     required: false
   },
   'page-id': {
@@ -55,7 +55,7 @@ export function pageOptions(fallback: string) {
     },
     'page-id': {
       type: 'string',
-      description: `Page ID, as \`tomadora pages\` lists it (default: ${fallback})`,
+      description: `Page ID, as \`onnich pages\` lists it (default: ${fallback})`,
       required: false
     }
   } as const

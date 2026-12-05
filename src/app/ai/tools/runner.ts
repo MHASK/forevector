@@ -1,12 +1,7 @@
-import { executeAtomicTool, isEmptyDocumentChange, type DocumentChange } from '@open-pencil/core'
-import type { FigmaAPI } from '@open-pencil/core/figma-api'
-import { graphOf } from '@open-pencil/core/figma-api'
-import {
-  isAtomicTool,
-  toolChangesDocument,
-  toolFailure,
-  type ToolDef
-} from '@open-pencil/core/tools'
+import { executeAtomicTool, isEmptyDocumentChange, type DocumentChange } from '@onnich/core'
+import type { FigmaAPI } from '@onnich/core/figma-api'
+import { graphOf } from '@onnich/core/figma-api'
+import { isAtomicTool, toolChangesDocument, toolFailure, type ToolDef } from '@onnich/core/tools'
 
 import {
   AI_UNDO_PREFIX,
@@ -46,7 +41,7 @@ export interface ReplyCall {
   toolCallId: string
 }
 
-/** One call of an OpenPencil tool, from the built-in chat, a coding agent, or another client. */
+/** One call of an Onnich tool, from the built-in chat, a coding agent, or another client. */
 export interface EditorToolCall {
   store: EditorStore
   figma: FigmaAPI
@@ -60,7 +55,7 @@ export interface EditorToolCall {
   /** False once the call's document closed, so a late edit is not drawn. */
   isLive?: () => boolean
   /**
-   * Forevector: the view of the agent making the call, which its page switches and selections
+   * The view of the agent making the call, which its page switches and selections
    * move instead of the person's; a reply's run's own when left out.
    */
   view?: AgentView
@@ -138,14 +133,14 @@ async function editAndRecord(
     if (settled) return
     settled = true
     try {
-      // Forevector: the page the call switched to and what it selected are its agent's own; the
+      // The page the call switched to and what it selected are its agent's own; the
       // person's view stays put. A stopped reply's late call moves its agent no more.
       const view = call.view ?? reply?.run.view
       if (view && (!reply || reply.run.active)) settleAgentView(view, figma, viewStart)
       if (reply && recorded.change) {
         await recordReplyCall(call, reply, recorded.change, undoBefore)
       }
-      // Forevector: a Live agent run logs its calls' changes and names their undo steps; each
+      // A Live agent run logs its calls' changes and names their undo steps; each
       // run's own, by the lane its reply is in, as several runs edit one document at once.
       if (recorded.change)
         noteAgentEdit(store, recorded.change, undoBefore, Date.now(), reply?.run.lane)
@@ -191,7 +186,7 @@ async function editAndRecord(
 }
 
 /**
- * Runs one call of an OpenPencil tool. An edit runs alone in its document, is recorded as one
+ * Runs one call of an Onnich tool. An edit runs alone in its document, is recorded as one
  * undo entry, and, for a call that belongs to a chat reply, joins the reply's run so the reply
  * can revert it and the transcript shows what it changed.
  */

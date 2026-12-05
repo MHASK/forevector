@@ -1,5 +1,5 @@
 /**
- * Forevector: every file Home knows, for its list and its Board: this device's recent files, files
+ * Every file Home knows, for its list and its Board: this device's recent files, files
  * opened from a handle, unsaved copies and canvas projects, the storage bucket's files, and the
  * files of the server Home shows, its workspaces' and those shared with the person. Each comes
  * once, under the project it is filed in, with its archive mark and open work from the work store,
@@ -10,8 +10,8 @@ import { useWindowFocus, watchImmediate } from '@vueuse/core'
 import { computed, type Ref } from 'vue'
 import { useRouter } from 'vue-router'
 
-import { errorMessage } from '@open-pencil/std/errors'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { errorMessage } from '@onnich/std/errors'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { recentCanvasList } from '@/app/forevector/canvas/recents'
 import { recentFileHandleList } from '@/app/forevector/file-recents'
@@ -162,7 +162,7 @@ export function useHomeFiles({ serverId, workspaces, storage }: HomeFilesOptions
     return change.catch(failed)
   }
 
-  // Forevector: the menu's Open in new tab, Copy link, Rename and Duplicate (row-actions.ts).
+  // The menu's Open in new tab, Copy link, Rename and Duplicate (row-actions.ts).
   const place = (): HomeRowPlace => ({ serverId: serverId.value, desktop: isTauri() })
   const refreshed = () => void Promise.all([cloud.refresh(), recents.refresh()]).catch(failed)
 

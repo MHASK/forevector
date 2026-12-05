@@ -2,13 +2,9 @@ import { useSessionStorage } from '@vueuse/core'
 import * as v from 'valibot'
 import { ref, watch } from 'vue'
 
-import {
-  cloudDesktopLinkURL,
-  parseCloudLinkPath,
-  type CloudLinkKind
-} from '@open-pencil/cloud/contract'
-import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
-import { messageStores } from '@open-pencil/vue/i18n'
+import { cloudDesktopLinkURL, parseCloudLinkPath, type CloudLinkKind } from '@onnich/cloud/contract'
+import { useViewportKind } from '@onnich/vue/editor/viewport-kind'
+import { messageStores } from '@onnich/vue/i18n'
 
 import type { EditorStore } from '@/app/editor/session'
 import { showLostLink } from '@/app/forevector/character/lost'
@@ -60,7 +56,7 @@ const desktopCloudLinkSchema = v.variant('kind', [
 ])
 
 /**
- * Forevector: a link to a team's server. One this app knows signs in to it unless it already is;
+ * A link to a team's server. One this app knows signs in to it unless it already is;
  * any other opens the connect dialog on its address, so the person sees where it leads and signs
  * in or cancels, since a link alone never adds a server.
  */
@@ -117,7 +113,7 @@ export function canOfferDesktopApp(): boolean {
  * the server's sign-in pages, as an invitation is.
  */
 const signingIn = IS_BROWSER
-  ? useSessionStorage<string | null>('open-pencil:cloud-share-link', null)
+  ? useSessionStorage<string | null>('onnich:cloud-share-link', null)
   : ref<string | null>(null)
 
 /** Drops a shared link kept while signing in, as when the tab opens with another link. */
@@ -165,7 +161,7 @@ export async function openCloudLink(link: CloudLink): Promise<void> {
       secret: link.secret
     })
   } catch {
-    // Forevector: a broken or expired link lands on Home's lost page, which says why.
+    // A broken or expired link lands on Home's lost page, which says why.
     showLostLink(messages.shareLinkFailed)
     return
   }

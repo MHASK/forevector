@@ -8,7 +8,7 @@ import {
 } from '@/app/forevector/automation/terminal-agents'
 
 /**
- * Forevector: the command that adds this app's own MCP server to Claude Code, for the AI step's
+ * The command that adds this app's own MCP server to Claude Code, for the AI step's
  * "Copy the MCP command", as Settings › AI words it: on the desktop, the app's own launcher, which
  * needs no token and survives restarts; in a browser on the dev server, its address and the token
  * agents connect with when the server asks for one, as pairing words it.

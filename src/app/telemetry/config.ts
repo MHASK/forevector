@@ -6,6 +6,6 @@ import { FOREVECTOR_SELF_HOSTED_ONLY } from '@/constants'
  */
 export const FEEDBACK_ENABLED: boolean =
   import.meta.env.PROD &&
-  import.meta.env.VITE_OPENPENCIL_FEEDBACK === 'on' &&
-  // Forevector: off until our own server takes stats; the feedback service is someone else's.
+  import.meta.env.VITE_ONNICH_FEEDBACK === 'on' &&
+  // Off until our own server takes stats; the feedback service is someone else's.
   !FOREVECTOR_SELF_HOSTED_ONLY

@@ -1,4 +1,4 @@
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@onnich/core'
 
 import {
   handleMarqueeMove as handleMarqueeMoveAction,
@@ -35,7 +35,7 @@ export function createTransformInputActions(editor: Editor, setDrag: SetDrag) {
     d: DragMarquee,
     cx: number,
     cy: number,
-    // Forevector: ⌘ (Ctrl elsewhere) selects nested layers, as in Figma.
+    // ⌘ (Ctrl elsewhere) selects nested layers, as in Figma.
     options?: MarqueeOptions
   ) {
     handleMarqueeMoveAction(editor, d, cx, cy, options)

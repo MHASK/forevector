@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, mock, spyOn, test, type Mock }
 
 import { nextTick } from 'vue'
 
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { asDouble } from '@onnich/test-support/doubles'
 
 import { conflictChoiceRequested } from '@/app/cloud/documents/conflict'
 import { watchCloudDocumentNotices } from '@/app/cloud/documents/notifications'

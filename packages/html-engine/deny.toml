@@ -32,11 +32,8 @@ skip = [
   { crate = "synstructure", reason = "proc-macro crates only, never compiled into the module" },
 ]
 
-# Crates come from crates.io, or from the forks and repositories named here.
+# Crates come from crates.io, or from vendor/ by path.
 [sources]
 unknown-registry = "deny"
 unknown-git = "deny"
-allow-git = [
-  "https://github.com/open-pencil/blitz",
-  "https://github.com/open-pencil/taffy",
-]
+allow-git = []

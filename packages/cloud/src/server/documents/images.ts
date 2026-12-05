@@ -15,7 +15,7 @@ import { uniq, uniqBy } from 'es-toolkit'
 import { imageSize } from 'image-size'
 import type { Kysely, Transaction } from 'kysely'
 
-import { DAY_MS, MINUTE_MS } from '@open-pencil/std/timing'
+import { DAY_MS, MINUTE_MS } from '@onnich/std/timing'
 
 /** Images are stored as the bytes their file holds, whatever format those are. */
 export const IMAGE_CONTENT_TYPE = 'application/octet-stream'

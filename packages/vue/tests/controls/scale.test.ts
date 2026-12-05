@@ -2,10 +2,10 @@ import { afterEach, describe, expect, test } from 'bun:test'
 
 import { defineComponent, h, reactive } from 'vue'
 
-import { createDefaultEditorState, createEditor, type Editor } from '@open-pencil/core'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createTestRenderer, hostNode } from '@open-pencil/test-support/vue/renderer'
-import { useScaleControls } from '@open-pencil/vue/controls/scale'
+import { createDefaultEditorState, createEditor, type Editor } from '@onnich/core'
+import { SceneGraph } from '@onnich/scene-graph'
+import { createTestRenderer, hostNode } from '@onnich/test-support/vue/renderer'
+import { useScaleControls } from '@onnich/vue/controls/scale'
 
 import { provideEditor } from '#vue/editor/context'
 

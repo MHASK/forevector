@@ -1,5 +1,5 @@
 /**
- * Forevector: whose agent an agent is, in the words everyone in a room sees: "Claude Code · Mo",
+ * Whose agent an agent is, in the words everyone in a room sees: "Claude Code · Mo",
  * the program and the person who runs it. Each person's app publishes its agents with the name
  * already put together, and with `agent` and `owner` apart for whoever styles the two parts
  * (`src/app/collab/local-awareness.ts`); outside a room an agent goes by its name alone.

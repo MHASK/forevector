@@ -42,7 +42,7 @@ const QUIET_SAVE_MS = 1000
 export const saveToSession = shallowRef<SaveToSession | null>(null)
 
 /** The destination saved to last, chosen first next time. */
-const lastDestination = IS_BROWSER ? useLocalStorage('open-pencil:save-destination', '') : ref('')
+const lastDestination = IS_BROWSER ? useLocalStorage('onnich:save-destination', '') : ref('')
 const online = useOnline()
 
 function fail(session: SaveToSession, failure: SaveFailure): void {
@@ -81,7 +81,7 @@ export async function openSaveTo(
   const { chosen, ask } = initialSaveChoice(destinations, lastDestination.value)
   saveToSession.value = reactive<SaveToSession>({
     store: markRaw(store),
-    // Forevector: and a git folder, offered whenever the dialog shows (forevector/git).
+    // And a git folder, offered whenever the dialog shows (forevector/git).
     destinations: [...destinations, ...gitSaveDestinations()],
     name: store.state.documentName || 'Untitled',
     chosen,
@@ -102,7 +102,7 @@ export async function confirmSaveTo(): Promise<void> {
   const name = session?.name.trim()
   if (!session || !destination || !canSaveTo(destination) || !name) return
   if (session.state.kind === 'saving') return
-  // Forevector: a git folder is picked, written and committed on this computer (forevector/git).
+  // A git folder is picked, written and committed on this computer (forevector/git).
   if (destination.kind === 'git') {
     saveToSession.value = null
     await saveToGitFolder(session.store, name)

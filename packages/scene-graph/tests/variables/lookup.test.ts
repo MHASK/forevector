@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { lookupCollection, lookupMode } from '@open-pencil/scene-graph/variables'
+import { SceneGraph } from '@onnich/scene-graph'
+import { lookupCollection, lookupMode } from '@onnich/scene-graph/variables'
 
 describe('variable lookup by ID or name', () => {
   test('a collection is found by its ID, then by its one exact name', () => {

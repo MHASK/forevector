@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { ToolDescriptor } from '@open-pencil/mcp/tools'
+import type { ToolDescriptor } from '@onnich/mcp/tools'
 
 import { createMCPRuntimeService, type MCPRuntimeDependencies } from '@/app/automation/mcp/runtime'
 
@@ -91,14 +91,14 @@ describe('MCP runtime service', () => {
     const { service } = setup({
       spawn: async () => null,
       readHealth: async () => null,
-      getStartupFailure: () => ({ code: 'not-installed', detail: '@open-pencil/mcp@0.15.0' })
+      getStartupFailure: () => ({ code: 'not-installed', detail: '/mock/app' })
     })
 
     await service.start(getStore)
 
     expect(service.state.failure).toEqual({
       code: 'not-installed',
-      detail: '@open-pencil/mcp@0.15.0'
+      detail: '/mock/app'
     })
   })
 
@@ -177,7 +177,7 @@ describe('MCP runtime service', () => {
   })
 })
 
-// Forevector: Settings says whether an editor is registered, and a restart waits for this one.
+// Settings says whether an editor is registered, and a restart waits for this one.
 describe('MCP runtime editor registration', () => {
   const quick = { attempts: 3, delayMs: 1 }
 

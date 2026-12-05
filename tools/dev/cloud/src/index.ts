@@ -4,23 +4,23 @@ import { join } from 'node:path'
 
 import { fromUint8Array } from 'js-base64'
 
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools'
-import { randomHex } from '@open-pencil/std/random'
+import { resolveWorkspaceRoot } from '@onnich/package-artifacts-tools'
+import { randomHex } from '@onnich/std/random'
 
 import { composeProjectName, localCloudDeploymentTOML } from './config'
 
 const root = await resolveWorkspaceRoot(import.meta.dir)
 const composeFile = join(root, 'packages/cloud/deploy/compose.yml')
 const generatedDirectory = join(root, 'packages/cloud/deploy/generated')
-const generatedConfig = join(generatedDirectory, 'openpencil-cloud.local.toml')
+const generatedConfig = join(generatedDirectory, 'onnich-cloud.local.toml')
 const generatedSecret = join(generatedDirectory, 'auth-secret')
 const generatedSigningKey = join(generatedDirectory, 'services-signing-key.pem')
 const generatedServiceToken = join(generatedDirectory, 'service-token')
 
 // Development-only credentials shared with compose.yml defaults.
-const POSTGRES_PASSWORD = 'openpencil-development-password'
-const S3_ACCESS_KEY_ID = 'openpencil'
-const S3_SECRET_ACCESS_KEY = 'openpencil-development-secret'
+const POSTGRES_PASSWORD = 'onnich-development-password'
+const S3_ACCESS_KEY_ID = 'onnich'
+const S3_SECRET_ACCESS_KEY = 'onnich-development-secret'
 
 async function output(command: string[]): Promise<string> {
   const child = Bun.spawn(command, { cwd: root, stdout: 'pipe', stderr: 'pipe' })
@@ -100,15 +100,15 @@ async function signingKeyPEM(): Promise<string> {
 }
 
 /**
- * A billing service to sell plans through, when `OPENPENCIL_CLOUD_DEV_BILLING_URL` names one, such
+ * A billing service to sell plans through, when `ONNICH_CLOUD_DEV_BILLING_URL` names one, such
  * as the official one on 127.0.0.1, with its secrets.
  */
 async function localBilling() {
-  const endpoint = process.env.OPENPENCIL_CLOUD_DEV_BILLING_URL
+  const endpoint = process.env.ONNICH_CLOUD_DEV_BILLING_URL
   if (!endpoint) return null
   return {
     endpoint,
-    servicesEndpoint: process.env.OPENPENCIL_CLOUD_DEV_SERVICES_URL || 'http://127.0.0.1:8788',
+    servicesEndpoint: process.env.ONNICH_CLOUD_DEV_SERVICES_URL || 'http://127.0.0.1:8788',
     signingKey: await keptSecret(generatedSigningKey, signingKeyPEM),
     serviceToken: await keptSecret(generatedServiceToken, async () => randomHex(32))
   }
@@ -116,11 +116,11 @@ async function localBilling() {
 
 async function start(project: string): Promise<void> {
   const [cloudURL, siteURL, mailURL, objectStorageURL, editorURL] = await Promise.all([
-    portlessURL('cloud.open-pencil'),
-    portlessURL('cloud-site.open-pencil'),
-    portlessURL('mail.open-pencil'),
-    portlessURL('s3.open-pencil'),
-    portlessURL('open-pencil')
+    portlessURL('cloud.onnich'),
+    portlessURL('cloud-site.onnich'),
+    portlessURL('mail.onnich'),
+    portlessURL('s3.onnich'),
+    portlessURL('onnich')
   ])
 
   // Port 0 lets Docker pick free loopback ports, so worktrees never collide.
@@ -154,7 +154,7 @@ async function start(project: string): Promise<void> {
       objectStorageURL,
       smtpPort,
       // A workspace of this local server to show as its community gallery.
-      communityWorkspace: process.env.OPENPENCIL_CLOUD_DEV_COMMUNITY_WORKSPACE || undefined,
+      communityWorkspace: process.env.ONNICH_CLOUD_DEV_COMMUNITY_WORKSPACE || undefined,
       billing: billing ?? undefined
     }),
     { mode: 0o600 }
@@ -173,11 +173,11 @@ async function start(project: string): Promise<void> {
   // The server serves the editor and its own pages from Vite's development server, so an edit
   // shows at once, through hot updates, with no build.
   const site = Bun.spawn(
-    ['bunx', 'portless', 'run', '--name', 'cloud-site.open-pencil', 'vite', '--mode', 'cloud'],
+    ['bunx', 'portless', 'run', '--name', 'cloud-site.onnich', 'vite', '--mode', 'cloud'],
     { cwd: root, stdout: 'inherit', stderr: 'inherit' }
   )
 
-  console.warn(`OpenPencil Cloud: ${cloudURL}`)
+  console.warn(`Onnich Cloud: ${cloudURL}`)
   console.warn(`Captured email:  ${mailURL}`)
   console.warn('Stop the services with `bun run cloud:dev:down`; their data is kept.')
   if (billing) {
@@ -188,16 +188,16 @@ async function start(project: string): Promise<void> {
   const serverEnvironment: Record<string, string | undefined> = {
     ...process.env,
     HOST: '127.0.0.1',
-    OPENPENCIL_CLOUD_CONFIG: generatedConfig,
-    OPENPENCIL_CLOUD_DEV_SITE_URL: siteURL,
-    DATABASE_URL: `postgresql://openpencil:${POSTGRES_PASSWORD}@127.0.0.1:${postgresPort}/openpencil`,
+    ONNICH_CLOUD_CONFIG: generatedConfig,
+    ONNICH_CLOUD_DEV_SITE_URL: siteURL,
+    DATABASE_URL: `postgresql://onnich:${POSTGRES_PASSWORD}@127.0.0.1:${postgresPort}/onnich`,
     BETTER_AUTH_SECRET: betterAuthSecret,
     S3_ACCESS_KEY_ID,
     S3_SECRET_ACCESS_KEY
   }
   if (billing) {
-    serverEnvironment.OPENPENCIL_CLOUD_SERVICES_SIGNING_KEY = billing.signingKey
-    serverEnvironment.OPENPENCIL_CLOUD_SERVICE_TOKEN = billing.serviceToken
+    serverEnvironment.ONNICH_CLOUD_SERVICES_SIGNING_KEY = billing.signingKey
+    serverEnvironment.ONNICH_CLOUD_SERVICE_TOKEN = billing.serviceToken
   }
 
   try {
@@ -209,7 +209,7 @@ async function start(project: string): Promise<void> {
         'portless',
         'run',
         '--name',
-        'cloud.open-pencil',
+        'cloud.onnich',
         'bun',
         'run',
         '--cwd',
@@ -229,7 +229,7 @@ async function start(project: string): Promise<void> {
 
 async function stop(project: string): Promise<void> {
   await execute(compose(project, 'down'), { allowFailure: true })
-  for (const name of ['mail.open-pencil', 's3.open-pencil']) {
+  for (const name of ['mail.onnich', 's3.onnich']) {
     const url = await portlessURL(name)
     await execute(['bunx', 'portless', 'alias', '--remove', aliasName(url)], {
       allowFailure: true

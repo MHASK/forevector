@@ -1,5 +1,5 @@
 /**
- * Forevector: script layers ("code on canvas"). A frame keeps the Design JSX that builds its
+ * Script layers ("code on canvas"). A frame keeps the Design JSX that builds its
  * children and the values that script reads (`params`), so anyone, or any agent, can change a
  * value and run it again. The record is one plugin-data entry on the frame (`./schema.ts`), under
  * the plugin id design memory uses, so it goes wherever the frame goes: a `.fig` save, a copy, a
@@ -7,7 +7,7 @@
  */
 import * as v from 'valibot'
 
-import type { PluginDataEntry, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { PluginDataEntry, SceneGraph, SceneNode } from '@onnich/scene-graph'
 
 import { MEMORY_PLUGIN_ID } from '@/app/forevector/memory/model'
 

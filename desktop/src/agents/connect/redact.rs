@@ -1,7 +1,7 @@
-//! Forevector: the settings file as the preview may show it. Other servers' environment and
+//! The settings file as the preview may show it. Other servers' environment and
 //! headers, any value whose name looks like a key, token, secret, or password, flags and
 //! `NAME=value` arguments of that kind, and links that carry a password or such a query value are
-//! masked here, in the app, so the editor never receives them. Tomadora's own entry holds none and
+//! masked here, in the app, so the editor never receives them. Onnich's own entry holds none and
 //! stays as it is. The file itself is written from the real text, never from this one.
 
 use std::ops::Range;
@@ -311,7 +311,7 @@ mod tests {
       "headers": { "Authorization": "Bearer sk-header" }
     },
     "query": { "url": "https://mcp.example/?access_token=sk-query&x=1" },
-    "tomadora": { "command": "/Applications/Tomadora.app/Contents/MacOS/Tomadora", "args": ["mcp"] }
+    "onnich": { "command": "/Applications/Onnich.app/Contents/MacOS/Onnich", "args": ["mcp"] }
   }
 }
 "#;
@@ -340,7 +340,7 @@ mod tests {
             "\"--api-key\"",
             "\"--verbose\"",
             "server-github",
-            "Tomadora",
+            "Onnich",
         ] {
             assert!(redacted.text.contains(kept), "{kept}");
         }
@@ -379,8 +379,8 @@ http_headers = { Authorization = "Bearer sk-header" }
 PASSWORD = '''
 sk-multiline'''
 
-[mcp_servers.tomadora]
-command = "/Applications/Tomadora.app/Contents/MacOS/Tomadora"
+[mcp_servers.onnich]
+command = "/Applications/Onnich.app/Contents/MacOS/Onnich"
 args = ["mcp"]
 "#;
         let redacted = redact_toml(text).unwrap();

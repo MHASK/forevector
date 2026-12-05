@@ -1,25 +1,25 @@
 ---
 pageClass: guide
 title: Primeros pasos
-description: Abre OpenPencil en el navegador o en tu ordenador, aprende a moverte por el editor y crea tu primer diseño.
+description: Abre Onnich en el navegador o en tu ordenador, aprende a moverte por el editor y crea tu primer diseño.
 ---
 
 # Primeros pasos
 
-OpenPencil es un editor de diseño para pantallas, desde un solo botón hasta una app completa. Abre y guarda archivos de Figma, y funciona en el navegador o como app de escritorio.
+Onnich es un editor de diseño para pantallas, desde un solo botón hasta una app completa. Abre y guarda archivos de Figma, y funciona en el navegador o como app de escritorio.
 
-## Abrir OpenPencil
+## Abrir Onnich
 
-- **En el navegador:** ve a [cloud.openpencil.dev](https://cloud.openpencil.dev). No hay nada que instalar.
-- **En tu ordenador:** descarga la app para macOS, Windows o Linux desde la [página de descarga](/es/download). En un Mac también puedes instalarla con Homebrew: `brew install --cask openpencil`.
+- **En el navegador:** ve a [onnich.com](https://onnich.com). No hay nada que instalar.
+- **En tu ordenador:** descarga la app para macOS, Windows o Linux desde la [página de descarga](/es/download).
 
-::: tip Nos hemos mudado desde app.openpencil.dev
-La app web se ha trasladado a cloud.openpencil.dev. Los archivos que guardaste en el navegador en [app.openpencil.dev](https://app.openpencil.dev) seguirán ahí hasta que esa dirección empiece a redirigir: ábrela para guardarlos en Cloud o descargarlos.
+::: tip Nos hemos mudado desde onnich.com
+La app web se ha trasladado a onnich.com. Los archivos que guardaste en el navegador en [onnich.com](https://onnich.com) seguirán ahí hasta que esa dirección empiece a redirigir: ábrela para guardarlos en Cloud o descargarlos.
 :::
 
 ## Requisitos del sistema
 
-En el navegador, OpenPencil necesita Chrome o Edge 111, Firefox 128 o Safari 16.4, o versiones posteriores. Los navegadores basados en Chrome, como Brave y Opera, funcionan a partir de las mismas versiones.
+En el navegador, Onnich necesita Chrome o Edge 111, Firefox 128 o Safari 16.4, o versiones posteriores. Los navegadores basados en Chrome, como Brave y Opera, funcionan a partir de las mismas versiones.
 
 La app de escritorio necesita:
 
@@ -27,7 +27,7 @@ La app de escritorio necesita:
 - **Windows** 10 o posterior, con el entorno de ejecución Microsoft Edge WebView2, que Windows mantiene actualizado.
 - **Linux** con WebKitGTK 2.40 o posterior (`webkit2gtk-4.1`).
 
-Si tu navegador o tu sistema es demasiado antiguo, OpenPencil te indica qué tienes que actualizar. Si ves ese aviso en un sistema que cumple estos requisitos, haz clic en **Informar de un problema** en el mensaje.
+Si tu navegador o tu sistema es demasiado antiguo, Onnich te indica qué tienes que actualizar. Si ves ese aviso en un sistema que cumple estos requisitos, haz clic en **Informar de un problema** en el mensaje.
 
 ## Orientarte en el editor
 
@@ -67,4 +67,4 @@ En una pantalla pequeña, los paneles pasan a un cajón en la parte inferior. Su
 - [Capas y páginas](./user-guide/layers-and-pages): organiza el contenido de tu archivo.
 - [Auto-layout](./user-guide/auto-layout): crea marcos que cambian de tamaño con su contenido.
 
-¿Quieres compilar OpenPencil tú mismo? Consulta [Contribuir](/development/contributing#build-from-source).
+¿Quieres compilar Onnich tú mismo? Consulta [Contribuir](/development/contributing#build-from-source).

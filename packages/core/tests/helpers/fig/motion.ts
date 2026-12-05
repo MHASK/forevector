@@ -1,5 +1,5 @@
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { GUID } from '@open-pencil/scene-graph/primitives'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import type { GUID } from '@onnich/scene-graph/primitives'
 
 /** A record's GUID as text, to match records by. */
 export const recordKey = (record: Pick<NodeChange, 'guid'>) =>

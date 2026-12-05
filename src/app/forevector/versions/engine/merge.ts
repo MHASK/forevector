@@ -1,5 +1,5 @@
 /**
- * Forevector: merging a branch's pieces into main (diff.md § Merge = semantic replay).
+ * Merging a branch's pieces into main (diff.md § Merge = semantic replay).
  *
  * `planMerge` picks pieces (all, some, or every piece of some frames), pulls in what they need
  * and says why, and applies conflict resolutions. `applyMerge` writes the plan into main through
@@ -7,8 +7,8 @@
  * collaborators like any edit, then checks the document and takes the whole edit back if the
  * merge would leave a new problem.
  */
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { errorMessage } from '@open-pencil/std/errors'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { errorMessage } from '@onnich/std/errors'
 
 import { entryOf } from './codec'
 import { addChurn, emptyChurn } from './diff/pieces'

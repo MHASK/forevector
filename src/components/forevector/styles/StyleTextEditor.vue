@@ -14,10 +14,10 @@ import {
   nearestFamilyFace,
   standardFace,
   textStyleName
-} from '@open-pencil/core/text'
-import type { SceneNode, TextLength } from '@open-pencil/scene-graph'
-import { faceLoadKey, faceStyleKey } from '@open-pencil/scene-graph/font-style'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@onnich/core/text'
+import type { SceneNode, TextLength } from '@onnich/scene-graph'
+import { faceLoadKey, faceStyleKey } from '@onnich/scene-graph/font-style'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { loadFont } from '@/app/editor/fonts'
 import type { StyleChanges } from '@/app/forevector/styles/authoring'

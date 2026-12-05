@@ -1,6 +1,6 @@
 import { isEqual } from 'es-toolkit/predicate'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 
 import type { SentLayer } from './sparse'
 
@@ -53,7 +53,7 @@ export function installFigMutationJournal(graph: SceneGraph): FigMutationJournal
   }
   graph.updateNode = (id, changes) => {
     const node = graph.getNode(id)
-    // Forevector: a layer this load created is sent whole, so its updates need no snapshot.
+    // A layer this load created is sent whole, so its updates need no snapshot.
     if (node && !created.has(id)) {
       const fields = (Object.keys(changes) as (keyof SceneNode)[]).filter(
         (field) => !isEqual(node[field], changes[field])

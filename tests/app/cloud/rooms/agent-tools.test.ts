@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 
-import { RELAY_SERVER_PEER, type CollabActionReceiver } from '@open-pencil/collab'
+import { RELAY_SERVER_PEER, type CollabActionReceiver } from '@onnich/collab'
 import {
   decodeAutomationMessage,
   encodeAutomationMessage,
   type AutomationMessage,
   type AutomationRequest
-} from '@open-pencil/collab/automation'
-import { asDouble } from '@open-pencil/test-support/doubles'
+} from '@onnich/collab/automation'
+import { asDouble } from '@onnich/test-support/doubles'
 
 import { serveRoomAgentTools, type RunAgentTool } from '@/app/cloud/rooms/agent-tools'
 import type { EditorStore } from '@/app/editor/session'

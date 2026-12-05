@@ -3,8 +3,8 @@ import { matchesKeyboardEvent } from '@tanstack/hotkeys'
 import { tv } from 'tailwind-variants'
 import { computed, ref, shallowRef, watch } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { errorMessage } from '@onnich/std/errors'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { reviewActions } from '@/app/forevector/versions/review/actions'
 import { useReviewSession } from '@/app/forevector/versions/review/session'
@@ -15,7 +15,7 @@ import AppTextarea from '@/components/ui/input/AppTextarea.vue'
 import dialogsTheme from '@/theme/forevector/versions/review/dialogs'
 
 /**
- * Forevector: a verdict with a note, Aura's `PrReviewDialog`: "Approve with a note", whose note is
+ * A verdict with a note, Aura's `PrReviewDialog`: "Approve with a note", whose note is
  * optional, or "Request changes", which needs one and says so in red. The field starts blank each
  * time, and ⌘Return sends it.
  */

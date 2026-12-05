@@ -2,10 +2,10 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 
 import { buildP3BlendCells } from '#core-tests/helpers/display-p3'
 
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import type { Fill, SceneNode } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import type { CanvasKit } from '@onnich/canvaskit'
+import type { Fill, SceneNode } from '@onnich/scene-graph'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { expectDefined, getNodeOrThrow } from '@onnich/test-support/assert'
 
 import { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { getCanvasKit } from '#core/canvaskit'

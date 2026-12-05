@@ -1,5 +1,5 @@
 /**
- * Forevector: the parts the workspace setup adds to the first run's frame
+ * The parts the workspace setup adds to the first run's frame
  * (`theme/forevector/onboarding.ts`), on its measures: fields and rows as wide as the page, 8
  * apart, the small text 12px muted, a problem in the error colour under its field.
  */

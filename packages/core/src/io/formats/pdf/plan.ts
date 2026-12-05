@@ -1,5 +1,5 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { slideSettings } from '@open-pencil/scene-graph/slides'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { slideSettings } from '@onnich/scene-graph/slides'
 
 import { resolveExportNodes, resolveExportSlides } from '#core/io/targets'
 import type { ExportRequest } from '#core/io/types'

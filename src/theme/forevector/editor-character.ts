@@ -1,5 +1,5 @@
 /**
- * Forevector: the character in the editor's working moments: the Agent scan in the chat, text an
+ * The character in the editor's working moments: the Agent scan in the chat, text an
  * agent types in, and the empty canvas's gesture.
  */
 

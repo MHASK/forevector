@@ -1,14 +1,14 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import type { CommentReview, CommentThread } from '@open-pencil/scene-graph'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import type { CommentReview, CommentThread } from '@onnich/scene-graph'
+import { SceneGraph } from '@onnich/scene-graph'
 import {
   agentReviewerId,
   commentTimestamp,
   decideReview,
   readComments
-} from '@open-pencil/scene-graph/comments'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@onnich/scene-graph/comments'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { createEditorStore, type EditorStore } from '@/app/editor/session'
 import { changeComments, decide, requestReview } from '@/app/forevector/reviews/actions'

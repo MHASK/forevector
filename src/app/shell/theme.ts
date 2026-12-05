@@ -1,10 +1,10 @@
 import { useLocalStorage, usePreferredDark } from '@vueuse/core'
 import { computed, watch } from 'vue'
 
-import type { RulerTheme } from '@open-pencil/core/canvas'
-import { IS_BROWSER } from '@open-pencil/core/constants'
-import { parseColor } from '@open-pencil/scene-graph/color'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { RulerTheme } from '@onnich/core/canvas'
+import { IS_BROWSER } from '@onnich/core/constants'
+import { parseColor } from '@onnich/scene-graph/color'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { getActiveEditorStoreOrNull, useActiveEditorStoreRef } from '@/app/editor/active-store'
 import {
@@ -21,7 +21,7 @@ const prefersDark = usePreferredDark()
 /** The theme in effect. */
 export const resolvedAppTheme = computed(() => resolveAppTheme(theme.value, prefersDark.value))
 const accentPalette = useAccentPalette(() => resolvedAppTheme.value)
-/** Forevector: the canvas size label's Hug and Fill words follow the interface language. */
+/** The canvas size label's Hug and Fill words follow the interface language. */
 const panels = useMessages('panels')
 
 function readRulerTheme(): RulerTheme | null {

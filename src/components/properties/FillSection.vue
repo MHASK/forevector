@@ -1,20 +1,20 @@
 <script setup lang="ts">
-import type { Fill, SceneNode } from '@open-pencil/scene-graph'
-import { colorToHexRaw } from '@open-pencil/scene-graph/color'
-import { isGradientFill } from '@open-pencil/scene-graph/gradient'
-import { meshOfPaint, type MeshGradient } from '@open-pencil/scene-graph/mesh'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { shaderOfPaint, type ShaderPreset } from '@open-pencil/scene-graph/shaders'
-import { useColorBindingProvider } from '@open-pencil/vue/controls/binding-provider'
-import { useFillControls } from '@open-pencil/vue/controls/fill'
-import { useOkHCL } from '@open-pencil/vue/controls/okhcl'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { Fill, SceneNode } from '@onnich/scene-graph'
+import { colorToHexRaw } from '@onnich/scene-graph/color'
+import { isGradientFill } from '@onnich/scene-graph/gradient'
+import { meshOfPaint, type MeshGradient } from '@onnich/scene-graph/mesh'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { shaderOfPaint, type ShaderPreset } from '@onnich/scene-graph/shaders'
+import { useColorBindingProvider } from '@onnich/vue/controls/binding-provider'
+import { useFillControls } from '@onnich/vue/controls/fill'
+import { useOkHCL } from '@onnich/vue/controls/okhcl'
+import { useMessages } from '@onnich/vue/i18n'
 import {
   BindableValueRoot,
   type BindableValueActions,
   type BindableValueSlotProps
-} from '@open-pencil/vue/primitives/BindableValue'
-import { FillRoot, type FillActions } from '@open-pencil/vue/primitives/Fill'
+} from '@onnich/vue/primitives/BindableValue'
+import { FillRoot, type FillActions } from '@onnich/vue/primitives/Fill'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { fvMessages } from '@/app/forevector/messages'
@@ -243,7 +243,7 @@ function updateSolidColor(
   >
     <PanelSection :label="panels.fill" :empty="!isMixed && items.length === 0">
       <template #actions>
-        <!-- Forevector: the style picker makes, edits and manages styles (styles authoring). -->
+        <!-- The style picker makes, edits and manages styles (styles authoring). -->
         <StyleHeaderButton kind="fill" :label="panels.fillStyle" />
         <IconButton :label="panels.addFill" @click="actions.add({ ...fillCtx.defaultFill })">
           <icon-lucide-plus class="size-3.5" />
@@ -269,7 +269,7 @@ function updateSolidColor(
             :value="fill.color"
             batch-label="Change fill color"
           >
-            <!-- Forevector: the paint type segments head the row, the rail beside them, as the
+            <!-- The paint type segments head the row, the rail beside them, as the
             measured panel has them; the colour row goes under them, a gradient's maker under
             that. -->
             <div class="flex min-w-0 flex-1 flex-col gap-2">
@@ -384,7 +384,7 @@ function updateSolidColor(
             </div>
           </BindableValueRoot>
 
-          <!-- Forevector: the button that shows a gradient's canvas handles sits on the rail before
+          <!-- The button that shows a gradient's canvas handles sits on the rail before
           the eye, as the measured panel's transform button does. -->
           <template v-if="inlineGradient(activeNode, fill) && selectedNodeIds.length === 1" #rail>
             <IconButton
@@ -401,7 +401,7 @@ function updateSolidColor(
             </IconButton>
           </template>
 
-          <!-- Forevector: Figma UI3 keeps a paint's blend mode out of the row; it shows here only
+          <!-- Figma UI3 keeps a paint's blend mode out of the row; it shows here only
           for a paint that already blends other than Normal. A gradient's maker opens under its row,
           as the measured panel edits a gradient in place: the stop bar, the type with its options
           and add buttons, a colour row per stop. An image, video or shader fill shows the measured

@@ -1,8 +1,8 @@
 import { isEqual } from 'es-toolkit'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { readSpecBlock } from '@open-pencil/scene-graph/specs'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import { readSpecBlock } from '@onnich/scene-graph/specs'
 
 import { layerEditRefusal } from '#core/editor/read-only'
 import type { EditorContext } from '#core/editor/types'

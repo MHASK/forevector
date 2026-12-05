@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { branchOfTask, branchesOf } from '@/app/forevector/versions/model'
 import type { Branch } from '@/app/forevector/versions/types'

@@ -1,7 +1,7 @@
-import { panelFieldBase } from '@open-pencil/theme'
+import { panelFieldBase } from '@onnich/theme'
 
 /**
- * Forevector: the parts of Share's popover, as the measured reference draws them (panel-spec § 18a).
+ * The parts of Share's popover, as the measured reference draws them (panel-spec § 18a).
  * The access field is the large elevated control, 32 tall, radius 7.5, its 15px icon centred in a
  * 32px cell at its start, its text 30 in and its caret in a 20px cell at its end, 12px in gray-1.
  * Its menu opens over it at its width, rows lit by an inset blue pill (radius 7.5, 4 in from each

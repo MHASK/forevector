@@ -9,9 +9,9 @@ import { computed } from 'vue'
 // Imported by path: the auto-import resolver maps `icon-lucide-grid-2x2` to a missing `grid2x2`.
 import IconGrid from '~icons/lucide/grid-2x2'
 
-import type { LayoutGrid } from '@open-pencil/scene-graph'
-import { AUTO_LAYOUT_GRID_COUNT, layoutGridCount } from '@open-pencil/scene-graph/layout'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { LayoutGrid } from '@onnich/scene-graph'
+import { AUTO_LAYOUT_GRID_COUNT, layoutGridCount } from '@onnich/scene-graph/layout'
+import { useMessages } from '@onnich/vue/i18n'
 
 import ColorInput from '@/components/ColorPicker/ColorInput.vue'
 import NumberField from '@/components/inputs/NumberField.vue'

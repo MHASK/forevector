@@ -6,10 +6,10 @@ import { parseFigBuffer } from '#fig/archive/index'
 import { symbolDataOf, type SymbolOverride } from '#fig/instance-overrides/types'
 import { isEqual } from 'es-toolkit'
 
-import type { GUID } from '@open-pencil/kiwi/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import { readFixtureArrayBuffer, readFixtureBytes } from '@open-pencil/test-support/paths'
+import type { GUID } from '@onnich/kiwi/fig'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { guidToString } from '@onnich/kiwi/fig/guid'
+import { readFixtureArrayBuffer, readFixtureBytes } from '@onnich/test-support/paths'
 
 const FIXTURES = [
   'gold-preview.fig',

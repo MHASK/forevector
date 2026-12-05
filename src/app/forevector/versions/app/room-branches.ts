@@ -1,5 +1,5 @@
 /**
- * Forevector: branches of a document in a peer-to-peer room, where the room's members see them.
+ * Branches of a document in a peer-to-peer room, where the room's members see them.
  * A room has no project space to keep branch records in, so the room's own shared document
  * carries them, beside the design:
  *

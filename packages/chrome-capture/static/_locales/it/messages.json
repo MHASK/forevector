@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Tomadora Capture"
+    "message": "Onnich Capture"
   },
   "extDescription": {
-    "message": "Copia una pagina web, o una sua parte, e incollala in Tomadora come livelli modificabili. Nulla lascia il tuo computer."
+    "message": "Copia una pagina web, o una sua parte, e incollala in Onnich come livelli modificabili. Nulla lascia il tuo computer."
   },
   "actionTitle": {
-    "message": "Copia questa pagina per Tomadora"
+    "message": "Copia questa pagina per Onnich"
   },
   "commandCapturePage": {
     "message": "Copia tutta la pagina"
@@ -21,7 +21,7 @@
     "message": "Scegli un elemento"
   },
   "popupHint": {
-    "message": "Poi incollala in un file di Tomadora."
+    "message": "Poi incollala in un file di Onnich."
   },
   "popupPrivacy": {
     "message": "Nulla lascia il tuo computer."
@@ -30,7 +30,7 @@
     "message": "Copia in corso…"
   },
   "statusCopied": {
-    "message": "Copiato. Incollalo in un file di Tomadora."
+    "message": "Copiato. Incollalo in un file di Onnich."
   },
   "statusTooLarge": {
     "message": "Questa pagina è troppo grande da copiare (oltre 15 MB). Scegline invece una parte."

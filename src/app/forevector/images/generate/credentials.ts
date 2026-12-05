@@ -1,5 +1,5 @@
 /**
- * Forevector: the keys image generation uses. OpenAI and Google take the key a Models connection
+ * The keys image generation uses. OpenAI and Google take the key a Models connection
  * to that service already holds, and Recraft and fal.ai the one Integrations keeps for them,
  * which vectorizing shares, so each service has one key however many features use it.
  */

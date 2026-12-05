@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import type { ShapeWithTextType } from '@open-pencil/scene-graph/shape-with-text'
+import type { Color } from '@onnich/scene-graph/primitives'
+import type { ShapeWithTextType } from '@onnich/scene-graph/shape-with-text'
 
 import { toolbarToolTestId } from '#tests/helpers/test-ids'
 
@@ -50,8 +50,8 @@ export function shapeWithTextDriver(page: () => Page) {
 
     place(shapes: readonly ShapeWithTextSetup[]) {
       return page().evaluate((setups) => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        const store = window.onnich?.getStore?.()
+        if (!store) throw new Error('Onnich store not initialized')
         const solid = ([r, g, b]: readonly [number, number, number]) => ({
           type: 'SOLID' as const,
           color: { r, g, b, a: 1 },

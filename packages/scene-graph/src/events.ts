@@ -12,7 +12,11 @@ export function bindNodeEvents(
     handlers.previewUpdated ? emitter.on('node:previewUpdated', handlers.previewUpdated) : null,
     handlers.deleted ? emitter.on('node:deleted', handlers.deleted) : null,
     handlers.reparented ? emitter.on('node:reparented', handlers.reparented) : null,
-    handlers.reordered ? emitter.on('node:reordered', handlers.reordered) : null
+    handlers.reordered ? emitter.on('node:reordered', handlers.reordered) : null,
+    // The batched events (`types.ts`).
+    handlers.peerUpdated ? emitter.on('nodes:updated', handlers.peerUpdated) : null,
+    handlers.layoutUpdated ? emitter.on('layout:updated', handlers.layoutUpdated) : null,
+    handlers.pageLoaded ? emitter.on('page:loaded', handlers.pageLoaded) : null
   ].filter((unbind): unbind is () => void => !!unbind)
 
   return () => {

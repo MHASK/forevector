@@ -6,7 +6,7 @@ import { canEditMemory, designMemoryOf } from './document'
 import { EMPTY_MEMORY, type DesignMemory } from './model'
 
 /**
- * Forevector: the open document's design memory as the Brand pane shows it, following the active
+ * The open document's design memory as the Brand pane shows it, following the active
  * editor. It is read again whenever the document node changes: here, from a collaborator in the
  * room, or by an agent's tool call.
  */

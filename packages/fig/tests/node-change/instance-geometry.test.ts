@@ -4,11 +4,11 @@ import type { DerivedSymbolOverride } from '#fig/instance-overrides/types'
 import { sceneNodeToKiwi } from '#fig/node-change/index'
 import { snapshotInstanceGeometry } from '#fig/node-change/instance/geometry'
 
-import { materializeDocument } from '@open-pencil/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { stringToGuid, UNSET_GUID } from '@open-pencil/kiwi/fig/guid'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { materializeDocument } from '@onnich/fig'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { stringToGuid, UNSET_GUID } from '@onnich/kiwi/fig/guid'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 function fixture() {
   const graph = new SceneGraph()
   const component = graph.createNode('COMPONENT', graph.getPages()[0].id)

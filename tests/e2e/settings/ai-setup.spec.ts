@@ -2,8 +2,8 @@ import { expect, test, type BrowserContext, type Page } from '@playwright/test'
 
 import { CanvasHelper } from '#tests/helpers/canvas'
 
-// Forevector: the guided setup dialog is unmounted; "set up AI" opens Settings > AI instead.
-test.skip(true, 'The guided setup dialog is not mounted in Tomadora')
+// The guided setup dialog is unmounted; "set up AI" opens Settings > AI instead.
+test.skip(true, 'The guided setup dialog is not mounted in Onnich')
 
 const SERVER_URL = 'http://ai-setup.test/v1'
 const CORS_HEADERS = {
@@ -115,7 +115,7 @@ async function serveOpenRouter(context: BrowserContext) {
       keyChecks.push(request.headers().authorization)
       await route.fulfill({
         headers: CORS_HEADERS,
-        json: { data: { label: 'OpenPencil', is_free_tier: false } }
+        json: { data: { label: 'Onnich', is_free_tier: false } }
       })
       return
     }

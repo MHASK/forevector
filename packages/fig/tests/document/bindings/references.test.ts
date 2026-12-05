@@ -5,9 +5,9 @@ import {
   resolveDocumentBindingReferences
 } from '#fig/document/bindings/references'
 
-import { nodeChangeToProps } from '@open-pencil/fig/node-change'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import { nodeChangeToProps } from '@onnich/fig/node-change'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { guid } from '@onnich/test-support/fig/guid'
 
 test('shadowed legacy resource references are not treated as required bindings', () => {
   const diagnostics: unknown[] = []

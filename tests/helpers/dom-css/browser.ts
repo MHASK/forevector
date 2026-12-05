@@ -3,12 +3,12 @@ import process from 'node:process'
 import { test, type Page } from '@playwright/test'
 import { pick } from 'es-toolkit'
 
-import type { CSSComputeOptions, DesignDocument, DesignNode } from '@open-pencil/dom-css'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import type { CSSComputeOptions, DesignDocument, DesignNode } from '@onnich/dom-css'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import type { Rect } from '@onnich/scene-graph/primitives'
 
 const BROWSER_RUNTIME_MODULE = `/@fs${process.cwd()}/packages/dom-css/src/runtime/browser.ts`
-const DOM_CSS_BROWSER_MODULE = '/@id/@open-pencil/dom-css/browser'
+const DOM_CSS_BROWSER_MODULE = '/@id/@onnich/dom-css/browser'
 
 async function ensureAppPage(page: Page) {
   const baseURL = test.info().project.use.baseURL
@@ -80,8 +80,8 @@ export async function browserTokenStylesheet(page: Page) {
       return { css, issues: issues.map((issue: { message: string }) => issue.message) }
     },
     {
-      exportModule: '/@id/@open-pencil/dom-css/export',
-      graphModule: '/@id/@open-pencil/scene-graph'
+      exportModule: '/@id/@onnich/dom-css/export',
+      graphModule: '/@id/@onnich/scene-graph'
     }
   )
 }
@@ -121,7 +121,7 @@ type BrowserImportSource = { html: string } | { classes: readonly string[] }
 
 /**
  * The first layer on the page a public browser import builds from `source`, and the image
- * hashes whose bytes it stored, read in the page through `@open-pencil/dom-css/browser`.
+ * hashes whose bytes it stored, read in the page through `@onnich/dom-css/browser`.
  */
 async function importedFirstLayer(page: Page, source: BrowserImportSource, cssText: string) {
   await ensureAppPage(page)
@@ -136,7 +136,7 @@ async function importedFirstLayer(page: Page, source: BrowserImportSource, cssTe
           : await browserJSXToSceneGraph(
               jsx('article', {
                 class: from.classes.join(' '),
-                children: jsx('h1', { children: 'OpenPencil' })
+                children: jsx('h1', { children: 'Onnich' })
               }),
               { cssText: css }
             )
@@ -205,7 +205,7 @@ export async function computedStyleProperties(
   }, properties)
 }
 
-const CORE_HTML_LAYERS_MODULE = '/@id/@open-pencil/core/io/formats/html/layers'
+const CORE_HTML_LAYERS_MODULE = '/@id/@onnich/core/io/formats/html/layers'
 
 /** A layer of imported HTML, as the probes below report it. */
 export interface ImportedLayerSummary {

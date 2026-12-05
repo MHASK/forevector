@@ -5,9 +5,7 @@ import { commentExcerpt } from '#cloud/server/comments/notify'
 describe('comment excerpt', () => {
   test('reads mentions and links as their text, on one line', async () => {
     expect(
-      await commentExcerpt(
-        '[@Ana](openpencil://person/1) see\n\n[the \\[spec\\]](https://example.com)'
-      )
+      await commentExcerpt('[@Ana](onnich://person/1) see\n\n[the \\[spec\\]](https://example.com)')
     ).toBe('@Ana see the [spec]')
   })
 

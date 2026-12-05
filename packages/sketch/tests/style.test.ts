@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { applyGradientTransform } from '@open-pencil/scene-graph/gradient'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { applyGradientTransform } from '@onnich/scene-graph/gradient'
+import { expectDefined } from '@onnich/test-support/assert'
 import {
   color,
   context,
@@ -11,7 +11,7 @@ import {
   rectangle,
   shadow,
   style
-} from '@open-pencil/test-support/sketch/archive'
+} from '@onnich/test-support/sketch/archive'
 
 import { readLayers } from './helpers/read'
 

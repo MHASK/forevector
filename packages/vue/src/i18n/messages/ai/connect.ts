@@ -1,7 +1,7 @@
 import { count, params } from '@nanostores/i18n'
 
 /**
- * Forevector: connecting AI (the rows the first run, Settings > AI and the agent chat share), the
+ * Connecting AI (the rows the first run, Settings > AI and the agent chat share), the
  * Settings > AI page laid out as Aura's Agents, and the composer's model picker.
  */
 export const aiConnectMessageDefaults = {
@@ -37,7 +37,7 @@ export const aiConnectMessageDefaults = {
   keyTitle: params('{name} API key'),
   keyDescription: params('Paste a key from your {name} account. It stays on this device.'),
   keyLabel: 'API key',
-  keyNote: 'Tomadora checks it with one short request, then keeps it in this computer’s keychain.',
+  keyNote: 'Onnich checks it with one short request, then keeps it in this computer’s keychain.',
   checking: 'Checking…',
   keyFailedAuth: params('{name} didn’t accept this key. Check it and try again.'),
   keyFailedNetwork: params('Can’t reach {name}. Check your connection and try again.'),
@@ -82,40 +82,40 @@ export const aiConnectMessageDefaults = {
     'Live shows its edits as it makes them, and you can undo a whole run. Suggestions wait for you to accept each change. Own copy works apart and lands after you review it.',
   terminalTitle: 'Connect a terminal agent',
   terminalDescription:
-    'Add Tomadora to an agent once. It can then design here whenever Tomadora is open.',
-  terminalClaudeCode: 'Run this in a terminal. It adds Tomadora for all your projects.',
-  terminalCodex: 'Run this in a terminal. It adds Tomadora to Codex.',
+    'Add Onnich to an agent once. It can then design here whenever Onnich is open.',
+  terminalClaudeCode: 'Run this in a terminal. It adds Onnich for all your projects.',
+  terminalCodex: 'Run this in a terminal. It adds Onnich to Codex.',
   terminalCodexExec: params('For {command}, add this so it can make changes without asking.'),
   terminalOther: 'Other MCP client',
   terminalOtherDescription: 'Add this to the client’s MCP settings.',
   terminalTemporary:
-    'Move Tomadora to Applications first: this path stops working when the app quits.',
+    'Move Onnich to Applications first: this path stops working when the app quits.',
   terminalReady: 'Ready: agents work in this window.',
   terminalNotConnected: 'This window isn’t connected to the MCP server yet.',
-  terminalTaken: 'Agents work in another Tomadora window.',
-  terminalServerOff: 'The MCP server is off, so agents can’t reach Tomadora.',
+  terminalTaken: 'Agents work in another Onnich window.',
+  terminalServerOff: 'The MCP server is off, so agents can’t reach Onnich.',
   terminalConnect: 'Connect this window',
   terminalStart: 'Start MCP server',
-  /** Forevector: one-click connect, which writes another app's MCP settings after a preview. */
+  /** One-click connect, which writes another app's MCP settings after a preview. */
   connectFileNote: params(
-    'Or let Tomadora add itself to the settings file of {name}. You see the change first.'
+    'Or let Onnich add itself to the settings file of {name}. You see the change first.'
   ),
   connectDesktopNote: params(
-    'Tomadora adds itself to the settings file of {name}. You see the change first.'
+    'Onnich adds itself to the settings file of {name}. You see the change first.'
   ),
-  connectCursorNote: params('Opens {name}, which asks you to confirm adding Tomadora.'),
-  connectRunNote: 'Or let Tomadora run the command for you.',
+  connectCursorNote: params('Opens {name}, which asks you to confirm adding Onnich.'),
+  connectRunNote: 'Or let Onnich run the command for you.',
   connectOpen: 'Connect…',
   connectRunForMe: 'Run for me…',
-  connectHeading: params('Add Tomadora to {name}'),
+  connectHeading: params('Add Onnich to {name}'),
   connectDescription:
-    'Tomadora writes this change to the file below and keeps a copy of the old file beside it.',
+    'Onnich writes this change to the file below and keeps a copy of the old file beside it.',
   connectFile: 'File',
-  connectNewFile: 'This file doesn’t exist yet. Tomadora creates it.',
-  connectUnchanged: params('{name} already has Tomadora. There is nothing to change.'),
-  connectApprove: 'Approve Tomadora’s tools',
+  connectNewFile: 'This file doesn’t exist yet. Onnich creates it.',
+  connectUnchanged: params('{name} already has Onnich. There is nothing to change.'),
+  connectApprove: 'Approve Onnich’s tools',
   connectApproveDescription: params(
-    '{name} runs Tomadora’s tools without asking each time. When off, it asks first.'
+    '{name} runs Onnich’s tools without asking each time. When off, it asks first.'
   ),
   connectUnchangedLines: count({
     one: '{count} unchanged line',
@@ -123,30 +123,33 @@ export const aiConnectMessageDefaults = {
   }),
   connectChange: 'Change',
   connectHidden: 'Other servers’ keys and tokens are hidden here. The file keeps them.',
-  connectFailed: 'Tomadora couldn’t change the file',
+  connectFailed: 'Onnich couldn’t change the file',
   connectMalformed: params(
-    'This file isn’t valid {format}, so Tomadora left it alone. Fix it, or use the command instead.'
+    'This file isn’t valid {format}, so Onnich left it alone. Fix it, or use the command instead.'
   ),
   connectUnsafe: params(
-    '{name} lists Tomadora in a form Tomadora can’t change safely. Use the command instead.'
+    '{name} lists Onnich in a form Onnich can’t change safely. Use the command instead.'
   ),
-  connectDone: params('Added to {name}. Restart it to load Tomadora.'),
+  connectDone: params('Added to {name}. Restart it to load Onnich.'),
   connectBackup: params('The old file is kept as {path}.'),
   connectCursorDescription: params(
-    '{name} opens and asks you to confirm this server. Tomadora writes no file.'
+    '{name} opens and asks you to confirm this server. Onnich writes no file.'
   ),
   connectCursorOpen: params('Open {name}'),
   connectCursorOpened: params(
     '{name} should now ask you to confirm. If it didn’t open, check that it is installed.'
   ),
-  connectRunDescription: 'Tomadora runs this command once, as you would in a terminal.',
+  connectRunDescription: 'Onnich runs this command once, as you would in a terminal.',
+  connectRunReplaceDescription: params(
+    'Onnich runs these commands once, in order, as you would in a terminal. Removing its entry under an old name first keeps {name} from listing it twice.'
+  ),
   connectRun: 'Run',
   connectRunning: 'Running…',
-  connectRunDone: params('Added to {name}. New sessions load Tomadora.'),
+  connectRunDone: params('Added to {name}. New sessions load Onnich.'),
   connectRunFailed: params('{name} stopped with an error. What it said is below.'),
   lookAgain: 'Look again',
   lookAgainDescription:
-    'Tomadora checks this computer for coding agents when it starts. Installed one since? Look again.',
+    'Onnich checks this computer for coding agents when it starts. Installed one since? Look again.',
   onboarding: 'Onboarding',
   onboardingDescription: 'Walk through connecting your agents again.',
   replaySetup: 'Replay setup',

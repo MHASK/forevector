@@ -1,5 +1,5 @@
 /**
- * Forevector: the shapes a branch's records take, as a work space's Yjs document holds them and as
+ * The shapes a branch's records take, as a work space's Yjs document holds them and as
  * peers and the server's text copy send them, so what arrives from outside is checked before it is
  * read. `types.ts` explains the model and derives its types from these.
  *

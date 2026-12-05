@@ -11,15 +11,15 @@ export function meshDriver(page: () => Page) {
     async show() {
       await showView(page(), { zoom: 2, panX: 100, panY: 100 })
       const { nodeId } = await scenes.build('createMeshScene')
-      await page().evaluate((id) => window.openPencil?.getStore?.().select([id]), nodeId)
+      await page().evaluate((id) => window.onnich?.getStore?.().select([id]), nodeId)
       return nodeId
     },
 
     /** Shows the mesh's points and the centre point's handles, without the picker. */
     edit(nodeId: string) {
       return page().evaluate((nodeId) => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        const store = window.onnich?.getStore?.()
+        if (!store) throw new Error('Onnich store not initialized')
         store.state.meshEdit = { nodeId, paint: 'fills', index: 0, point: 4, mirror: true }
         store.requestRender()
       }, nodeId)

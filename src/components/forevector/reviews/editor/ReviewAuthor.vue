@@ -13,7 +13,7 @@ const parts = computed(() => agentAuthorParts(author))
 
 <template>
   <span :class="ui.author()">
-    <!-- Forevector: an agent's name on its message, with the person it works for after it, quieter. -->
+    <!-- An agent's name on its message, with the person it works for after it, quieter. -->
     <span :class="ui.authorName()">{{ parts.name }}</span>
     <span v-if="parts.owner" :class="ui.authorOwner()">· {{ parts.owner }}</span>
   </span>

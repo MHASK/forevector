@@ -11,10 +11,10 @@ import { interpretInstance } from '#fig/instance-overrides/interpret'
 import { materializeInstance } from '#fig/instance-overrides/materialize-instance'
 import { mapInstanceSourceChildren } from '#fig/instance-overrides/source-children'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { hasInstanceOverride } from '@open-pencil/scene-graph/instances'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { SceneGraph } from '@onnich/scene-graph'
+import { hasInstanceOverride } from '@onnich/scene-graph/instances'
+import { guid } from '@onnich/test-support/fig/guid'
 
 test('materialization preserves explicit equal-to-default text', () => {
   const changes: NodeChange[] = [

@@ -2,7 +2,7 @@
 import { computed, shallowRef, watch } from 'vue'
 import { useRouter } from 'vue-router'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   acceptCloudInvitation,
@@ -25,7 +25,7 @@ import {
   stepAfter,
   type OnboardingPage
 } from '@/app/forevector/onboarding/steps'
-// Forevector: the welcome file, made when the first run ends.
+// The welcome file, made when the first run ends.
 import { welcomeAfterFirstRun } from '@/app/forevector/welcome/file'
 import { homeLocation } from '@/app/home/location'
 import { openFileDialog } from '@/app/shell/menu/files'
@@ -38,7 +38,7 @@ import OnboardingStart from './OnboardingStart.vue'
 import OnboardingTeam from './OnboardingTeam.vue'
 
 /**
- * Forevector: the first run, as Aura's SetupFlow: sign in, choose the team, connect AI, start. The
+ * The first run, as Aura's SetupFlow: sign in, choose the team, connect AI, start. The
  * steps down the left open any step reached so far. Team is left out when there is nothing to
  * choose: an invitation names the team, going on without an account has none, and a single team
  * is chosen for the person. It shows only on Home, never over a file; a file opened from the
@@ -173,7 +173,7 @@ function newFile(): void {
 
 function goHome(): void {
   finishOnboarding({ aiConnected: aiConnected.value })
-  // Forevector: the welcome file opens next, once.
+  // The welcome file opens next, once.
   welcomeAfterFirstRun({ open: true })
 }
 </script>

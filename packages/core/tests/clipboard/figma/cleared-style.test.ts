@@ -1,15 +1,15 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 import { join } from 'node:path'
 
-import { importClipboardNodes } from '@open-pencil/core/clipboard'
-import { exportFigFile, parseFigFile, populateAllFigPages } from '@open-pencil/core/io/formats/fig'
-import { parseFigmaClipboard } from '@open-pencil/fig/clipboard'
-import { symbolOverridesOf } from '@open-pencil/fig/instance-overrides'
-import { initCodec, type NodeChange, type StyleReference } from '@open-pencil/kiwi/fig/codec'
-import { isUnsetGuid } from '@open-pencil/kiwi/fig/guid'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import { importClipboardNodes } from '@onnich/core/clipboard'
+import { exportFigFile, parseFigFile, populateAllFigPages } from '@onnich/core/io/formats/fig'
+import { parseFigmaClipboard } from '@onnich/fig/clipboard'
+import { symbolOverridesOf } from '@onnich/fig/instance-overrides'
+import { initCodec, type NodeChange, type StyleReference } from '@onnich/kiwi/fig/codec'
+import { isUnsetGuid } from '@onnich/kiwi/fig/guid'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
+import { FIXTURES } from '@onnich/test-support/paths'
 
 /**
  * Outer instances of Middle, as Figma copies them. Middle holds an instance of Inner and styles

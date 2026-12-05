@@ -1,21 +1,21 @@
 import { clamp, omitBy } from 'es-toolkit'
 
-import { guidToString, isUnsetGuid } from '@open-pencil/kiwi/fig/guid'
+import { guidToString, isUnsetGuid } from '@onnich/kiwi/fig/guid'
 import {
   DEFAULT_FONT_FAMILY,
   DEFAULT_STROKE_MITER_LIMIT,
   DEFAULT_STROKE_WEIGHT,
   TRANSPARENT
-} from '@open-pencil/scene-graph/constants'
-import { getNodeLocalMatrix } from '@open-pencil/scene-graph/coordinate'
-import { enforcedAspectRatio, hasLayoutGridAlignment } from '@open-pencil/scene-graph/layout'
-import { createDefaultSourceMetadata } from '@open-pencil/scene-graph/node-defaults'
-import { restoreGradientInterpolation, restoreLayerFilters } from '@open-pencil/scene-graph/paints'
-import { OPEN_PENCIL_PLUGIN_DATA } from '@open-pencil/scene-graph/plugin-data'
-import { POINT_COUNT_RANGE } from '@open-pencil/scene-graph/polygon'
-import { isShapeWithTextType } from '@open-pencil/scene-graph/shape-with-text'
-import { pixelLength } from '@open-pencil/scene-graph/text'
-import { parseVariantName } from '@open-pencil/scene-graph/variant-name'
+} from '@onnich/scene-graph/constants'
+import { getNodeLocalMatrix } from '@onnich/scene-graph/coordinate'
+import { enforcedAspectRatio, hasLayoutGridAlignment } from '@onnich/scene-graph/layout'
+import { createDefaultSourceMetadata } from '@onnich/scene-graph/node-defaults'
+import { restoreGradientInterpolation, restoreLayerFilters } from '@onnich/scene-graph/paints'
+import { ONNICH_PLUGIN_DATA } from '@onnich/scene-graph/plugin-data'
+import { POINT_COUNT_RANGE } from '@onnich/scene-graph/polygon'
+import { isShapeWithTextType } from '@onnich/scene-graph/shape-with-text'
+import { pixelLength } from '@onnich/scene-graph/text'
+import { parseVariantName } from '@onnich/scene-graph/variant-name'
 /* eslint-disable max-lines -- kiwi↔scene conversion helpers are tightly coupled */
 
 import { isBlobIndexField } from './blobs'
@@ -38,7 +38,7 @@ import {
   extractPluginRelaunchData,
   readNodeChangePluginData
 } from './plugin-data'
-// Forevector: prototype interactions, scrolling, flows, overlays and devices.
+// Prototype interactions, scrolling, flows, overlays and devices.
 import { extractPrototypeProps } from './prototype/read'
 import { withShaderEffects } from './shader-effects'
 import { extractSlideSettings } from './slides'
@@ -70,7 +70,7 @@ export {
 } from './text/values'
 export { resolveGeometryPaths } from './vector/geometry'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
 import type {
   SceneNode,
   TextLength,
@@ -98,13 +98,13 @@ import type {
   SymbolLink,
   VariantPropSpec,
   VariableModeMap
-} from '@open-pencil/scene-graph'
-import type { Vector, GUID } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph'
+import type { Vector, GUID } from '@onnich/scene-graph/primitives'
 
 import { savedFace } from './font/style'
 import { numericVariableAssignmentScales, sourceVariableBindingScales } from './variable/bindings'
 export { VARIABLE_BINDING_FIELDS, VARIABLE_BINDING_FIELDS_INVERSE } from './variable/bindings'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
+import { maxOf, minOf } from '@onnich/std/arrays'
 
 import type { FigVariableModeMap } from './variable/maps'
 
@@ -147,7 +147,7 @@ const NODE_TYPE_MAP: Record<string, NodeType | 'DOCUMENT' | 'VARIABLE'> = {
   SLIDE_ROW: 'SLIDE_ROW',
   SLIDE_GRID: 'SLIDE_GRID',
   CODE_COMPONENT: 'CODE_COMPONENT',
-  SLICE: 'SLICE', // Forevector: slices stay slices, not empty rectangles
+  SLICE: 'SLICE', // Slices stay slices, not empty rectangles
   // Map to TEXT while retaining a format-neutral text path for rendering/editing.
   TEXT_PATH: 'TEXT'
 }
@@ -359,7 +359,7 @@ function convertPolygonProps(
 }
 
 /**
- * A text's line height. Figma writes auto as 100 percent, and OpenPencil once wrote none for
+ * A text's line height. Figma writes auto as 100 percent, and Onnich once wrote none for
  * it; a text in auto lines up each line at its own font's height. Figma saves each line at the
  * larger of its line height and its tallest font's height, so a first line shorter than the
  * text's height in pixels was laid out at another one, which a style the text uses set. A first
@@ -512,7 +512,7 @@ function convertTextProps(nc: NodeChange, blobs: Uint8Array[]): TextProps {
     opticalSizeFromFontSize: nc.detachOpticalSizeFromFontSize !== true,
     fontFeatures: convertFontFeatures(nc),
     textTruncation: (nc.textTruncation as string) === 'ENDING' ? 'ENDING' : 'DISABLED',
-    textDirection: readNodeChangePluginData(nc, OPEN_PENCIL_PLUGIN_DATA.textDirection) ?? 'AUTO',
+    textDirection: readNodeChangePluginData(nc, ONNICH_PLUGIN_DATA.textDirection) ?? 'AUTO',
     ...convertDerivedText(nc, blobs)
   }
 }
@@ -670,8 +670,7 @@ function convertLayoutProps(
       (nc.stackCounterAlignContent as string) === 'SPACE_BETWEEN' ? 'SPACE_BETWEEN' : 'AUTO',
     itemReverseZIndex: (nc.stackReverseZIndex ?? false) as boolean,
     strokesIncludedInLayout: (nc.strokesIncludedInLayout ?? false) as boolean,
-    layoutDirection:
-      readNodeChangePluginData(nc, OPEN_PENCIL_PLUGIN_DATA.layoutDirection) ?? 'AUTO',
+    layoutDirection: readNodeChangePluginData(nc, ONNICH_PLUGIN_DATA.layoutDirection) ?? 'AUTO',
     ...(derivedLayout ? { derivedLayout } : {})
   }
 }
@@ -767,15 +766,12 @@ function resolveNodeType(nc: NodeChange): NodeType | 'DOCUMENT' | 'VARIABLE' {
   const nodeType = mapNodeType(nc.type)
   if (
     (nodeType === 'FRAME' && isComponentSetRecord(nc)) ||
-    readNodeChangePluginData(nc, OPEN_PENCIL_PLUGIN_DATA.nodeType) === 'COMPONENT_SET'
+    readNodeChangePluginData(nc, ONNICH_PLUGIN_DATA.nodeType) === 'COMPONENT_SET'
   ) {
     return 'COMPONENT_SET'
   }
   // A spec is written as a frame marked as one, its blocks as the frame's children.
-  if (
-    nodeType === 'FRAME' &&
-    readNodeChangePluginData(nc, OPEN_PENCIL_PLUGIN_DATA.nodeType) === 'SPEC'
-  )
+  if (nodeType === 'FRAME' && readNodeChangePluginData(nc, ONNICH_PLUGIN_DATA.nodeType) === 'SPEC')
     return 'SPEC'
   if (isFrameStoredGroup(nc)) {
     return 'GROUP'
@@ -801,7 +797,7 @@ const MEANINGFUL_NAN_FIELDS: ReadonlySet<string> = new Set(['stackCounterSpacing
 
 /**
  * The record with each other top-level NaN or Infinity left out, so the layer takes the field's
- * default. OpenPencil 0.16 saved NaN stroke weights, and one non-finite size or position hides a
+ * default. Onnich 0.16 saved NaN stroke weights, and one non-finite size or position hides a
  * whole page from the renderer's spatial index. Nested values keep theirs: Figma saves Infinity
  * for an axis without a maximum size.
  */
@@ -824,6 +820,11 @@ function deletedFrom(nc: NodeChange): string[] {
 /** A node change as scene node properties, with the kind of node it makes. */
 export type NodeChangeProps = Partial<SceneNode> & { nodeType: NodeType | 'DOCUMENT' | 'VARIABLE' }
 
+/** A layer's CSS-style filters as props, when it has any. */
+function layerFiltersProps(filters: SceneNode['filters'] | undefined): Partial<SceneNode> {
+  return filters ? { filters } : {}
+}
+
 export function nodeChangeToProps(
   record: NodeChange,
   blobs: Uint8Array[],
@@ -834,12 +835,12 @@ export function nodeChangeToProps(
 
   const vectorAndStrokeProps = convertVectorAndStrokeProps(nc, blobs)
   const textPathData = convertTextPathData(nc, blobs)
-  // Forevector: OKLab and OKLCH gradients were written with sampled stops; this restores the
+  // OKLab and OKLCH gradients were written with sampled stops; this restores the
   // author's stops and blend space when the paint is still as written.
   const interpolation = extractGradientInterpolation(nc)
-  // Forevector: CSS-style filters, with the layer blur written in place of their blur taken back.
+  // CSS-style filters, with the layer blur written in place of their blur taken back.
   const filtered = restoreLayerFilters(convertEffects(nc.effects), extractLayerFilters(nc))
-  // Forevector: shader effects, back at their places, with the effect bindings after them moved.
+  // Shader effects, back at their places, with the effect bindings after them moved.
   const shaded = withShaderEffects(nc, filtered.effects, extractBoundVariables(nc))
 
   const props: NodeChangeProps = {
@@ -871,7 +872,7 @@ export function nodeChangeToProps(
     strokeWeight: nc.strokeWeight ?? DEFAULT_STROKE_WEIGHT,
     strokeAlign: convertStrokeAlign(nc.strokeAlign),
     effects: shaded.effects,
-    ...(filtered.filters ? { filters: filtered.filters } : {}),
+    ...layerFiltersProps(filtered.filters),
     layoutGrids: convertLayoutGrids(nc.layoutGrids),
     guides: importCanvasGuides(nc.guides),
     fillStyleId: styleRefId(nc.styleIdForFill),
@@ -927,7 +928,7 @@ export function nodeChangeToProps(
   // See path/text-layout.ts — expand the layout box before node creation so
   // clipsContent parents don't shave overflowing path lettering at first paint.
   expandPathTextLayoutBox(props, textPathData)
-  // A saved OpenPencil doc carries the true textPathBox (reflow may have
+  // A saved Onnich doc carries the true textPathBox (reflow may have
   // scaled it); the expand-time reconstruction is only right for pristine
   // Figma exports. Plugin box is in pre-expansion local coords — expand's
   // shift is textPathBox.x/y by construction, so re-home it.
@@ -1194,14 +1195,14 @@ function extractComponentMetadata(nc: NodeChange): ComponentMetadataProps {
 
 /**
  * Whether a record is a component set: typed as one, or a frame that defines a variant property
- * or that OpenPencil marked one.
+ * or that Onnich marked one.
  */
 export function isComponentSetRecord(nc: NodeChange): boolean {
   if (mapNodeType(nc.type) === 'COMPONENT_SET') return true
   const defs = nc.componentPropDefs as Array<{ type?: string }> | undefined
   return (
     !!defs?.some((d) => d.type === 'VARIANT') ||
-    readNodeChangePluginData(nc, OPEN_PENCIL_PLUGIN_DATA.nodeType) === 'COMPONENT_SET'
+    readNodeChangePluginData(nc, ONNICH_PLUGIN_DATA.nodeType) === 'COMPONENT_SET'
   )
 }
 
@@ -1402,7 +1403,7 @@ export const FIGMA_RAW_NODE_FIELD_KEYS = [
   'prototypeStartNodeID',
   'prototypeInteractions',
   'transitionInfo',
-  // Forevector: kept so a file saved again writes them as it had them (`prototype/write.ts`).
+  // Kept so a file saved again writes them as it had them (`prototype/write.ts`).
   'prototypeStartingPoint',
   'scrollDirection',
   'scrollBehavior',

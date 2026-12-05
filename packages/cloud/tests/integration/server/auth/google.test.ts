@@ -1,5 +1,5 @@
 /**
- * Forevector: signing in with Google on a self-hosted server, with Google stood in for: the
+ * Signing in with Google on a self-hosted server, with Google stood in for: the
  * authorization request (state and PKCE), the token exchange, a new account, linking to an
  * account with the same verified address, and approving the desktop app's sign-in after it.
  */

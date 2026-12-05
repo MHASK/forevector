@@ -21,7 +21,7 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed, nextTick, shallowRef, useTemplateRef } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import type { ListedStyleKind, LocalStyleGroup, LocalStyleRow } from '@/app/forevector/styles'

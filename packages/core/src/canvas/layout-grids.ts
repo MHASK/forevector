@@ -1,6 +1,6 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import { readEffectiveFigmaRawField } from '@open-pencil/fig'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { Canvas } from '@onnich/canvaskit'
+import { readEffectiveFigmaRawField } from '@onnich/fig'
+import type { SceneNode } from '@onnich/scene-graph'
 import {
   hasLayoutGridAlignment,
   layoutGridAlignment,
@@ -9,8 +9,8 @@ import {
   layoutGridPattern,
   layoutGuideLines,
   layoutGuideSections
-} from '@open-pencil/scene-graph/layout'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph/layout'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import type { SkiaRenderer } from './renderer/skia'
 
@@ -113,11 +113,11 @@ const GRID_CONTAINER_TYPES = new Set([
   'SLIDE'
 ])
 
-/** Forevector: the renderers with layout guides turned off, as Figma's View › Layout guides. */
+/** The renderers with layout guides turned off, as Figma's View › Layout guides. */
 const guidesHidden = new WeakSet<object>()
 
 /**
- * Forevector: shows or hides layout guides on a renderer's canvas. Guides are drawn into each
+ * Shows or hides layout guides on a renderer's canvas. Guides are drawn into each
  * layer's recorded picture, so a change records the pictures again.
  */
 export function setLayoutGuidesShown(
@@ -128,6 +128,17 @@ export function setLayoutGuidesShown(
   if (shown) guidesHidden.delete(r)
   else guidesHidden.add(r)
   r.invalidateAllPictures()
+}
+
+/** Whether a renderer's canvas shows layout guides. */
+export function layoutGuidesShown(r: object): boolean {
+  return !guidesHidden.has(r)
+}
+
+/** Whether `node` has a layout guide to draw when guides are shown. */
+export function hasLayoutGuides(node: SceneNode): boolean {
+  if (!GRID_CONTAINER_TYPES.has(node.type)) return false
+  return rawLayoutGrids(node).some((grid) => gridGeometry(grid) !== null)
 }
 
 export function drawLayoutGrids(r: SkiaRenderer, canvas: Canvas, node: SceneNode): void {

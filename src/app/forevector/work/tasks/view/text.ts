@@ -1,10 +1,10 @@
 /**
- * Forevector: the short words a task wears on a card, a row and in its detail, after Aura's:
+ * The short words a task wears on a card, a row and in its detail, after Aura's:
  * the description's first line (`taskSummary`, aura-shell `components/tasks/taskFacts.tsx:10-17`),
  * how long ago (`formatAgo`, `lib/freshness.ts:11-20`, which a row prints without "ago"), and the
  * owners' face (`TaskOwnerPicker`, `components/ui/tasks-form.tsx`).
  */
-import { DAY_MS, HOUR_MS, MINUTE_MS, SECOND_MS } from '@open-pencil/std/timing'
+import { DAY_MS, HOUR_MS, MINUTE_MS, SECOND_MS } from '@onnich/std/timing'
 
 /** The first line of a description with its markdown marks taken off; undefined when blank. */
 export function taskSummary(description: string): string | undefined {

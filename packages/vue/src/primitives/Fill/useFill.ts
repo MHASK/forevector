@@ -2,10 +2,10 @@ import { omit } from 'es-toolkit'
 import { computed } from 'vue'
 import type { Ref } from 'vue'
 
-import type { Fill, GradientStop } from '@open-pencil/scene-graph'
-import { DEFAULT_GRADIENT_TRANSFORM, defaultGradientStops } from '@open-pencil/scene-graph/gradient'
-import { densifyGradientStops } from '@open-pencil/scene-graph/paints'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Fill, GradientStop } from '@onnich/scene-graph'
+import { DEFAULT_GRADIENT_TRANSFORM, defaultGradientStops } from '@onnich/scene-graph/gradient'
+import { densifyGradientStops } from '@onnich/scene-graph/paints'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import {
   colorCSS,
@@ -24,7 +24,7 @@ const FILL_CATEGORY: Partial<Record<Fill['type'], FillCategory>> = {
   GRADIENT_ANGULAR: 'GRADIENT',
   GRADIENT_DIAMOND: 'GRADIENT',
   IMAGE: 'IMAGE',
-  // Forevector: video fills.
+  // Video fills.
   VIDEO: 'VIDEO'
 }
 
@@ -54,7 +54,7 @@ export function fillIsTransparent(fill: Fill): boolean {
 /** A swatch's CSS background for `fill`, whose colors are stored and shown in `spaces`. */
 export function fillSwatchBackground(fill: Fill, spaces: ColorSpaces = SRGB_SPACES): string {
   if (fillCategory(fill) === 'GRADIENT' && fill.gradientStops?.length) {
-    // Forevector: blended as the canvas draws it, in OKLab or OKLCH when the paint is set to.
+    // Blended as the canvas draws it, in OKLab or OKLCH when the paint is set to.
     const stops = densifyGradientStops(
       fill.gradientStops,
       fill.gradientInterpolation,
@@ -97,7 +97,7 @@ export function useFill(fill: Ref<Fill>, onUpdate: (fill: Fill) => void) {
   }
 
   /**
-   * Forevector: as Figma's Video tab, starts a video paint with no clip, shown as the empty
+   * As Figma's Video tab, starts a video paint with no clip, shown as the empty
    * pattern until one is chosen; another paint's image is not taken as a poster.
    */
   function toVideo() {

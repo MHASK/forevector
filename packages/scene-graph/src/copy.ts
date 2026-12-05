@@ -292,7 +292,7 @@ function copyArcData(a: ArcData): ArcData {
  */
 export type NodeCloneMode = 'deep' | 'fig-import'
 
-/** Forevector: a layer's prototype, copied so a clone never shares it. */
+/** A layer's prototype, copied so a clone never shares it. */
 function copyPrototype(
   src: SceneNode
 ): Pick<
@@ -349,7 +349,7 @@ export function cloneNodeProps(
 
     strokes: copyOpt(src.strokes, (value) => markCopySource(value, copyStrokes(value))),
     effects: copyOpt(src.effects, (value) => markCopySource(value, copyEffects(value))),
-    // Forevector: a layer's CSS-style filters, copied so a clone never shares them.
+    // A layer's CSS-style filters, copied so a clone never shares them.
     filters: copyOpt(src.filters, (filters) => filters.map((filter) => ({ ...filter }))),
     layoutGrids: copyOpt(src.layoutGrids, copyLayoutGrids),
     guides: copyOpt(src.guides, (guides) => guides.map((guide) => ({ ...guide }))),
@@ -396,7 +396,7 @@ export function cloneNodeProps(
     keyframeTracks: structuredClone(src.keyframeTracks),
     timeline: structuredClone(src.timeline),
     motionPresets: structuredClone(src.motionPresets),
-    // Forevector: prototyping.
+    // Prototyping.
     ...copyPrototype(src),
     connectorStart: src.connectorStart ? copyConnectorEndpoint(src.connectorStart) : null,
     connectorEnd: src.connectorEnd ? copyConnectorEndpoint(src.connectorEnd) : null,

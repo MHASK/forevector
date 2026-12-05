@@ -8,12 +8,12 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed, nextTick, ref, useTemplateRef, watch, type ComponentPublicInstance } from 'vue'
 
-import { resolveEditorProfile } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { slideNumbers, slideRows, slideSettings } from '@open-pencil/scene-graph/slides'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
-import { useFlatReorderDrag } from '@open-pencil/vue/shared/drag'
+import { resolveEditorProfile } from '@onnich/core'
+import type { SceneNode } from '@onnich/scene-graph'
+import { slideNumbers, slideRows, slideSettings } from '@onnich/scene-graph/slides'
+import { useMessages } from '@onnich/vue/i18n'
+import { useSceneComputed } from '@onnich/vue/internal/scene-computed'
+import { useFlatReorderDrag } from '@onnich/vue/shared/drag'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { useSlideThumbnails } from '@/app/editor/slides/thumbnails'

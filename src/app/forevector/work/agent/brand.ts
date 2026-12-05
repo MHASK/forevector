@@ -1,5 +1,5 @@
 /**
- * Forevector: the brand guide agents follow, as the canvas writes it for coding agents
+ * The brand guide agents follow, as the canvas writes it for coding agents
  * (`src/app/forevector/canvas/brand/guides.ts`), from the brand kit loaded now; null without one.
  */
 import { brandGuide, GUIDE_END, GUIDE_START } from '@/app/forevector/canvas/brand/guides'

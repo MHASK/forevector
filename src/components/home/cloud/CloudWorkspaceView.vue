@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, type Component } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditedTime } from '@/app/forevector/edited'
 import { useHomeStarred } from '@/app/forevector/starred'
@@ -23,7 +23,7 @@ import type { CloudDocumentRow } from './types'
  * One Cloud workspace on the home tab: its files with where each stands against the server, and
  * what needs attention.
  *
- * Forevector: the file browser's header names the page and its tabs row holds the grid or list,
+ * The file browser's header names the page and its tabs row holds the grid or list,
  * the members, and how much storage is used, so this lists the files alone.
  */
 const {
@@ -45,14 +45,14 @@ const {
   canCreate?: boolean
   /** The person may delete the designs listed here. */
   canDelete?: boolean
-  /** Forevector: more items for a document's menu, such as Move to project, where `shown`. */
+  /** More items for a document's menu, such as Move to project, where `shown`. */
   actions?: {
     id: string
     label: string
     icon?: Component
     shown?: (document: CloudDocumentRow) => boolean
   }[]
-  /** Forevector: Home's search, which an empty list then answers. */
+  /** Home's search, which an empty list then answers. */
   query?: string
 }>()
 
@@ -66,15 +66,15 @@ const emit = defineEmits<{
   action: [id: string, document: CloudDocumentRow]
   rename: [document: CloudDocumentRow, name: string]
 }>()
-// Forevector: a file is starred on the server, from its card's star or its menu.
+// A file is starred on the server, from its card's star or its menu.
 const stars = useHomeStarred()
 const starOf = (id: string) => ({ source: 'cloud', target: { type: 'document', id } }) as const
 
 const t = useMessages('cloud/editor')
-// Forevector: files in the file browser's grid.
+// Files in the file browser's grid.
 const fileBrowserUI = fileBrowser()
 const files = useMessages('files')
-// Forevector: the reference's card menu (card-menu.ts), for any list that acts on its files.
+// The reference's card menu (card-menu.ts), for any list that acts on its files.
 // Open in new tab opens a desktop tab, so the browser, which has none, leaves it out.
 const hidden: CardMenuAction[] = isTauri() ? [] : ['open-in-new-tab']
 function can(document: CloudDocumentRow): CardMenuAction[] {
@@ -98,7 +98,7 @@ const menu = (document: CloudDocumentRow) =>
       }
     : undefined
 const conflicts = computed(() => documents.filter((document) => document.sync === 'conflict'))
-// Forevector: when each changed, as Figma's cards ("Edited … ago") and rows ("… ago") say it.
+// When each changed, as Figma's cards ("Edited … ago") and rows ("… ago") say it.
 const edited = useEditedTime()
 function editedAt(document: CloudDocumentRow) {
   if (!document.updatedAt) return document.editedAt
@@ -147,7 +147,7 @@ const metadata = (document: CloudDocumentRow) =>
       <div v-for="index in 4" :key="index" :class="fileBrowserUI.skeleton()" />
     </FileBrowserGrid>
 
-    <!-- Forevector: the search found nothing here; or there is nothing yet, as drawings. -->
+    <!-- The search found nothing here; or there is nothing yet, as drawings. -->
     <FileBrowserNoResults v-else-if="documents.length === 0 && query" :query="query" />
     <FileBrowserNoFiles
       v-else-if="documents.length === 0"

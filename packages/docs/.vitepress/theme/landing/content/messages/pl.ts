@@ -13,7 +13,7 @@ export const pl: LandingMessages = {
     figma: {
       title: 'Otwórz to, co już masz',
       detail:
-        'OpenPencil czyta pliki .fig bezpośrednio: strony, komponenty, instancje, zmienne i auto layout trafiają jako edytowalne warstwy, a zapisać możesz znowu do .fig. Wklej SVG albo otwórz HTML i CSS, a one też stają się warstwami, ułożonymi tak, jak układa je przeglądarka.',
+        'Onnich czyta pliki .fig bezpośrednio: strony, komponenty, instancje, zmienne i auto layout trafiają jako edytowalne warstwy, a zapisać możesz znowu do .fig. Wklej SVG albo otwórz HTML i CSS, a one też stają się warstwami, ułożonymi tak, jak układa je przeglądarka.',
       hint: 'To przewodnik samej aplikacji, prawdziwy plik .fig. Otwórz rozdział w warstwach i poklikaj.'
     },
     design: {
@@ -49,7 +49,7 @@ export const pl: LandingMessages = {
     linting: {
       title: 'Linting',
       detail:
-        'OpenPencil sprawdza projekt w trakcie pracy: kontrast, zbyt mały tekst, domyślne nazwy, ukryte i puste warstwy, zbędne grupy. Problemy są oznaczane na obszarze roboczym, wiele z nich naprawisz jednym kliknięciem, a te same reguły działają w CLI i dla agentów.',
+        'Onnich sprawdza projekt w trakcie pracy: kontrast, zbyt mały tekst, domyślne nazwy, ukryte i puste warstwy, zbędne grupy. Problemy są oznaczane na obszarze roboczym, wiele z nich naprawisz jednym kliknięciem, a te same reguły działają w CLI i dla agentów.',
       hint: 'Kliknij znacznik na obszarze roboczym albo zastosuj poprawkę z listy.'
     },
     ai: {
@@ -73,13 +73,13 @@ export const pl: LandingMessages = {
     script: {
       title: 'Wszystko da się oskryptować',
       detail:
-        'CLI openpencil pracuje na pliku bez uruchomionej aplikacji albo steruje otwartą aplikacją. Przejrzyj dokument, odpytaj go przez XPath, sprawdź linterem, wyeksportuj albo uruchom na nim kod wtyczek Figmy przez eval. Serwer MCP daje agentom te same możliwości przez stdio lub HTTP.',
+        'CLI onnich pracuje na pliku bez uruchomionej aplikacji albo steruje otwartą aplikacją. Przejrzyj dokument, odpytaj go przez XPath, sprawdź linterem, wyeksportuj albo uruchom na nim kod wtyczek Figmy przez eval. Serwer MCP daje agentom te same możliwości przez stdio lub HTTP.',
       hint: 'Uruchom polecenie i obserwuj obszar roboczy.'
     },
     sdk: {
       title: 'Wbuduj go we własny produkt',
       detail:
-        'OpenPencil to nie tylko aplikacja, ale też zestaw narzędzi: silnik niezależny od frameworka, SDK Vue bez interfejsu oraz osobne pakiety dla grafu sceny i formatów plików. Osadź obszar roboczy w swoim produkcie, renderuj i sprawdzaj projekty w CI albo zbuduj inny edytor na tym samym silniku. Każdy obszar roboczy na tej stronie to właśnie to SDK działające w witrynie z dokumentacją.',
+        'Onnich to nie tylko aplikacja, ale też zestaw narzędzi: silnik niezależny od frameworka, SDK Vue bez interfejsu oraz osobne pakiety dla grafu sceny i formatów plików. Osadź obszar roboczy w swoim produkcie, renderuj i sprawdzaj projekty w CI albo zbuduj inny edytor na tym samym silniku. Każdy obszar roboczy na tej stronie to właśnie to SDK działające w witrynie z dokumentacją.',
       hint: 'Kod obok obszaru roboczego wystarczy, żeby go zamontować.'
     }
   },
@@ -121,7 +121,7 @@ export const pl: LandingMessages = {
     shipped: {
       label: 'Wydane',
       entries: [
-        { title: 'OpenPencil Cloud, także na własnym serwerze' },
+        { title: 'Onnich Cloud, także na własnym serwerze' },
         { title: 'Tablice w stylu FigJam' },
         { title: 'Strony WWW z adresu URL jako warstwy' },
         { title: 'Agent Skills i subagenci' },
@@ -146,10 +146,6 @@ export const pl: LandingMessages = {
         {
           title: 'Import stron internetowych',
           detail: 'Strony z adresu URL bliższe przeglądarce, w kilku rozmiarach okna.'
-        },
-        {
-          title: 'OpenPencil na Androidzie',
-          detail: 'Edytor na telefonach, tabletach i składanych urządzeniach z Androidem.'
         }
       ]
     },
@@ -157,9 +153,8 @@ export const pl: LandingMessages = {
       label: 'Następnie',
       leads: [
         {
-          title: 'OpenPencil w telefonie',
-          detail:
-            'Aplikacja towarzysząca na iOS i Androida oraz sam edytor na telefonach i tabletach.',
+          title: 'Onnich w telefonie',
+          detail: 'Aplikacja towarzysząca na iOS oraz sam edytor na tabletach.',
           features: [
             {
               title: 'Aplikacja towarzysząca',
@@ -233,9 +228,9 @@ export const pl: LandingMessages = {
   },
   cloud: {
     badge: 'Już dostępne',
-    title: 'OpenPencil Cloud',
+    title: 'Onnich Cloud',
     lede: 'Przestrzeń projektowa twojego zespołu, hostowana za ciebie. Wszyscy edytują te same pliki na żywo, udostępniają je linkiem i projektują z AI opłacaną kredytami planu, bez instalowania i utrzymywania czegokolwiek. Zacznij za darmo z 300 MB i eksportuj pliki jako .fig, kiedy chcesz.',
-    signUp: 'Wypróbuj OpenPencil Cloud',
+    signUp: 'Wypróbuj Onnich Cloud',
     plans: 'Zobacz plany',
     community: 'Pliki społeczności',
     features: [
@@ -263,9 +258,9 @@ export const pl: LandingMessages = {
   },
   closing: {
     title: 'Zabierz swoje projekty ze sobą.',
-    download: 'Pobierz OpenPencil',
+    download: 'Pobierz Onnich',
     docs: 'Czytaj dokumentację',
-    cloud: 'Wypróbuj OpenPencil Cloud'
+    cloud: 'Wypróbuj Onnich Cloud'
   },
   clipboard: {
     copy: 'Kopiuj',
@@ -301,7 +296,7 @@ export const pl: LandingMessages = {
     }
   },
   download: {
-    title: 'Pobierz OpenPencil',
+    title: 'Pobierz Onnich',
     lede: 'Aplikacja desktopowa na macOS, Windows i Linux. Darmowa i otwartoźródłowa, bez rejestracji.',
     version: 'Wersja {version}, wydana {date}',
     forPlatform: 'Pobierz na {platform}',
@@ -330,14 +325,9 @@ export const pl: LandingMessages = {
       'Nie udało się wczytać listy plików. Wszystkie pliki są na stronie wydań na GitHubie.',
     others: {
       title: 'Inne sposoby',
-      homebrew: {
-        title: 'Homebrew',
-        detail:
-          'Podpisana aplikacja na macOS z oficjalnego casku. Homebrew sprawdza każdą aktualizację, więc może trafić tam nieco później niż tutaj.'
-      },
       web: {
         title: 'W przeglądarce',
-        detail: 'Ten sam edytor na cloud.openpencil.dev, bez instalacji.',
+        detail: 'Ten sam edytor na onnich.com, bez instalacji.',
         action: 'Otwórz aplikację webową'
       },
       cli: {

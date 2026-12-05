@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import { effectScope } from 'vue'
 
-import { createEditor } from '@open-pencil/core'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
+import { createEditor } from '@onnich/core'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
 
 import { createLayoutActions } from '#vue/controls/layout/helpers'
 import { createSelectedNodeState } from '#vue/editor/selection-state/nodes'

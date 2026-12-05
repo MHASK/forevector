@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@onnich/scene-graph'
 
 import { endRun, forgetAgentChat, startAgentRun } from '@/app/ai/reply/run'
 import { readToolChange } from '@/app/ai/tools/changes/store'
@@ -111,7 +111,7 @@ describe("an ACP chat's edits during its reply", () => {
       null,
       null
     ])
-    // Forevector: an agent's own step carries its name, "Dune: create_shape", and counts as an
+    // An agent's own step carries its name, "Dune: create_shape", and counts as an
     // automation step (`forevector/teammates/undo.ts`).
     const agent = presenceOf(store).agents.value.at(-1)
     expect(store.undo.peekUndo()?.label).toStartWith(`${agent?.name}: `)

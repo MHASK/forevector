@@ -11,14 +11,15 @@ import {
   type CloudDiscoveryFailure,
   type CloudFetch,
   type CloudPortalClient
-} from '@open-pencil/cloud/client'
+} from '@onnich/cloud/client'
 import {
   CLOUD_EDITOR_VERSION_HEADER,
   type CloudDiscovery,
   type WorkspaceSummary
-} from '@open-pencil/cloud/contract'
-import { toError } from '@open-pencil/std/errors'
+} from '@onnich/cloud/contract'
+import { toError } from '@onnich/std/errors'
 
+import { roomProtocolFor } from '@/app/forevector/rooms/protocol'
 import { APP_VERSION } from '@/app/runtime/version'
 import { tauriFetch } from '@/app/tauri/http'
 import { IS_TAURI } from '@/constants'
@@ -69,14 +70,14 @@ const INITIAL: CloudConnection = {
 export const cloudConnections = shallowRef<Readonly<Record<string, CloudConnection>>>({})
 const discoveries = new Map<string, Promise<CloudDiscovery>>()
 /**
- * Forevector: addresses whose discovery failed, with how often in a row and why. They are not
+ * Addresses whose discovery failed, with how often in a row and why. They are not
  * asked again until `retryAt`, which doubles with each failure from `DISCOVERY_RETRY_MS.first`
  * up to `.longest`, so a server that is down or refuses this page is not asked in a loop.
  */
 const discoveryMisses = new Map<string, { failures: number; retryAt: number; error: Error }>()
 export const DISCOVERY_RETRY_MS = { first: 5_000, longest: 5 * 60_000 } as const
 
-/** Forevector: forgets every failed discovery, so tests start from a clean slate. */
+/** Forgets every failed discovery, so tests start from a clean slate. */
 export function forgetCloudDiscoveryMisses(): void {
   discoveryMisses.clear()
 }
@@ -140,7 +141,7 @@ export function cloudServerFetch(serverId: string): CloudFetch {
 }
 
 /**
- * The server's discovery, fetched once per address while the app runs. Forevector: a failure is
+ * The server's discovery, fetched once per address while the app runs. A failure is
  * answered again, without asking, until its wait runs out (`discoveryMisses`); `now` asks anyway,
  * for a check the person started, such as Connect or Try again.
  */
@@ -173,7 +174,11 @@ export function discoverCloudServer(
 }
 
 export function cloudAPIClient(server: CloudServer, discovery: CloudDiscovery): CloudAPIClient {
-  return createCloudAPIClient(discovery.apiURL, { fetch: cloudServerFetch(server.id) })
+  // With the room protocol this editor opens files' rooms with.
+  return createCloudAPIClient(discovery.apiURL, {
+    fetch: cloudServerFetch(server.id),
+    roomProtocol: roomProtocolFor(discovery)
+  })
 }
 
 /** The server's account pages' API, as this app's session there. */
@@ -282,7 +287,7 @@ export function refreshCloudConnection(
   server: CloudServer,
   options: CloudConnectionRefresh = {}
 ): Promise<CloudConnection> {
-  // Forevector: a refresh the person asks for asks the server, whatever an earlier failure said.
+  // A refresh the person asks for asks the server, whatever an earlier failure said.
   if (options.fresh) discoveryMisses.delete(server.url)
   if (options.background) {
     const running = checks.get(server.id)

@@ -1,7 +1,7 @@
 import { watchDebounced } from '@vueuse/core'
 import { computed, effectScope, watch } from 'vue'
 
-import { SECOND_MS } from '@open-pencil/std/timing'
+import { SECOND_MS } from '@onnich/std/timing'
 
 import type { EditorStore } from '@/app/editor/session'
 import { useWorkStore } from '@/app/forevector/work/use'
@@ -16,7 +16,7 @@ import { snapshotStore } from '../snapshots'
 import type { BranchId, Churn } from '../types'
 
 /**
- * Forevector: an open branch's churn as it is edited, not only once a review is asked for (plans:
+ * An open branch's churn as it is edited, not only once a review is asked for (plans:
  * `versions-build.md`): once its tab's edits settle and the browser is idle, never per keystroke,
  * the tab's layers are diffed against the branch's base, kept on this device, and the branch's
  * churn is set when it changed. The base is read once per tab and branch.

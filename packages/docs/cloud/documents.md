@@ -1,7 +1,7 @@
 ---
 pageClass: guide
 title: Cloud Documents
-description: Save documents to OpenPencil Cloud, find them on Home, see when one needs you, browse its version history, and restore it from Trash.
+description: Save documents to Onnich Cloud, find them on Home, see when one needs you, browse its version history, and restore it from Trash.
 ---
 
 # Documents
@@ -34,7 +34,7 @@ Home's sidebar lists **Recent**, the workspaces of the server Home shows, **Shar
 - **Shared with you** lists documents people invited you to in workspaces you're not a member of.
 - With more than one server connected, choose which one Home shows with **Show on Home** in **Settings → Cloud**.
 
-At the server's own editor address, OpenPencil opens on Home, in your first workspace until you pick another place.
+At the server's own editor address, Onnich opens on Home, in your first workspace until you pick another place.
 
 ## When a Document Needs You
 

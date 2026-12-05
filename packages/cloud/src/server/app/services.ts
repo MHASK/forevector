@@ -9,12 +9,13 @@ import { enrollmentEmailOptions } from '#cloud/server/auth'
 import { configuredSocialProviders } from '#cloud/server/auth/social-providers'
 import { createBillingTokenService, createSeatNotifier } from '#cloud/server/billing'
 import { createCollaborationTicketService } from '#cloud/server/collaboration'
+import { createRoomProtocolService } from '#cloud/server/collaboration/room-protocol'
 import { createCommentService } from '#cloud/server/comments'
 import { createCommunityService } from '#cloud/server/community'
 import { CloudConfigError, type CloudServerConfig } from '#cloud/server/config'
 import type { CloudDatabase } from '#cloud/server/db'
 import { createDocumentService } from '#cloud/server/documents'
-// Forevector: a server that doesn't store team files refuses their content writes.
+// A server that doesn't store team files refuses their content writes.
 import { withoutTeamFileWrites, withoutVersionWrites } from '#cloud/server/documents/storage'
 import { createDocumentToolService, type CallDocumentTool } from '#cloud/server/documents/tools'
 import { createDocumentVersionService } from '#cloud/server/documents/versions'
@@ -41,7 +42,7 @@ import {
   createTeamServices,
   DOMAIN_JOIN_PROVIDERS
 } from '#cloud/server/teams'
-// Forevector: the server's copy of each project's work space.
+// The server's copy of each project's work space.
 import { createWorkService } from '#cloud/server/work/service'
 import { createWorkspaceMemberService, createWorkspaceService } from '#cloud/server/workspaces'
 import type { Kysely } from 'kysely'
@@ -80,6 +81,11 @@ export type CloudServices = {
   onDocumentRestored?: (documentId: string) => void
   /** Ends a taken-down document's live rooms, saving them for when it is restored. */
   onDocumentTakenDown?: (documentId: string) => void
+  /**
+   * Whether team files wait to move to room protocol 2 until every editor their
+   * workspace saw lately opens it; off, the minimum editor version keeps older editors out.
+   */
+  roomProtocolWaitsForEditors?: boolean
   /** Tells a document's live rooms its version history changed, on the relay this runtime runs. */
   onDocumentVersionsChanged?: (documentId: string) => void
   /** Tells a document's live rooms one of its comment threads changed, on this runtime's relay. */
@@ -133,7 +139,7 @@ export function createAppServices(services: CloudServices) {
         if (services.runInBackground) services.runInBackground(task)
       }
     : undefined
-  // Forevector: with every membership change in the workspace's audit log.
+  // With every membership change in the workspace's audit log.
   const workspaceMembers = auditedWorkspaceMembers(
     database,
     createWorkspaceMemberService(database, {
@@ -142,7 +148,7 @@ export function createAppServices(services: CloudServices) {
       onSeatsChanged
     })
   )
-  // Forevector: teams, projects, groups, sign-in by domain, invite links, and the audit log.
+  // Teams, projects, groups, sign-in by domain, invite links, and the audit log.
   const teams = createTeamServices(database, {
     publicURL: config.publicURL,
     domainJoinProviders: DOMAIN_JOIN_PROVIDERS.filter((provider) =>
@@ -150,7 +156,7 @@ export function createAppServices(services: CloudServices) {
     ),
     onSeatsChanged
   })
-  // Forevector: the server's copy of each project's work space, and who takes a run.
+  // The server's copy of each project's work space, and who takes a run.
   const work = createWorkService(database, { authSecret: config.authSecret })
   const enrollment =
     services.enrollment ??
@@ -178,7 +184,7 @@ export function createAppServices(services: CloudServices) {
     onRestored: services.onDocumentRestored,
     onVersionsChanged: services.onDocumentVersionsChanged
   })
-  // Forevector: without team file storage, what the server stored stays readable and takes no writes.
+  // Without team file storage, what the server stored stays readable and takes no writes.
   const documents = config.teamFileStorage
     ? storedDocuments
     : withoutTeamFileWrites(storedDocuments)
@@ -203,7 +209,7 @@ export function createAppServices(services: CloudServices) {
     publicURL: config.publicURL,
     policy,
     deploymentMode: config.deployment,
-    // Forevector: an email invitation first, then an invite link.
+    // An email invitation first, then an invite link.
     workspaceInvitations: composeWorkspaceInvitations(workspaceMembers, teams.inviteLinks.resolver)
   })
   const collaboration = createCollaborationTicketService({
@@ -213,8 +219,14 @@ export function createAppServices(services: CloudServices) {
     relayURL: services.relayURL,
     policy,
     deploymentMode: config.deployment,
-    // Forevector: rooms of files the server stored before only view when it stores no more.
+    // Rooms of files the server stored before only view when it stores no more.
     teamFileStorage: config.teamFileStorage
+  })
+  // Which room protocol each team file's live room uses.
+  const roomProtocol = createRoomProtocolService(database, objects, {
+    enabled: config.roomProtocolV2,
+    waitForEditors: services.roomProtocolWaitsForEditors,
+    onMoved: services.onDocumentRestored
   })
   if (config.servicesSigningKey && !services.servicesSigningKey) {
     throw new CloudConfigError('Services need the signing key imported by loadServicesSigningKey')
@@ -265,7 +277,8 @@ export function createAppServices(services: CloudServices) {
     servicesTokens,
     billingTokens,
     comments,
-    reports
+    reports,
+    roomProtocol
   }
 }
 

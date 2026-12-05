@@ -1,5 +1,5 @@
-import { convertFills, convertStrokes } from '@open-pencil/fig/node-change'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import { convertFills, convertStrokes } from '@onnich/fig/node-change'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import { solid } from '../paints'
 

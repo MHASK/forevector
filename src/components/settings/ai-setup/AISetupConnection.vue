@@ -2,10 +2,10 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { acpAgentFor, AI_PROVIDERS } from '@open-pencil/core/constants'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { acpAgentFor, AI_PROVIDERS } from '@onnich/core/constants'
+import { useMessages } from '@onnich/vue/i18n'
 
-import type { AgentSetupState, PiSetupState } from '@/app/ai/agents/setup/view'
+import type { AgentSetupState } from '@/app/ai/agents/setup/view'
 import { modelProviderName } from '@/app/ai/models/provider-name'
 import {
   serverPresetFor,
@@ -22,7 +22,6 @@ import {
   type OnboardingSignInStatus
 } from '@/app/ai/models/settings/onboarding/sign-in'
 import AgentSetup from '@/components/settings/agents/AgentSetup.vue'
-import PiSetup from '@/components/settings/agents/PiSetup.vue'
 import ProviderConnectionTestButton from '@/components/settings/provider/ProviderConnectionTestButton.vue'
 import ProviderLogo from '@/components/settings/provider/ProviderLogo.vue'
 import ProviderSettingsKeyField from '@/components/settings/provider/ProviderSettingsKeyField.vue'
@@ -36,7 +35,6 @@ const {
   state,
   hasSavedKey = false,
   agentSetup,
-  piSetup,
   serverVision = false,
   signInStatus = 'idle',
   recommended = false,
@@ -48,8 +46,6 @@ const {
   hasSavedKey?: boolean
   /** Whether a coding agent and the MCP server it needs are installed. */
   agentSetup?: AgentSetupState
-  /** Whether Pi's companion and the MCP server are installed, and Pi's default model. */
-  piSetup?: PiSetupState
   /** The person says the server's model can read images. */
   serverVision?: boolean
   /** Progress of signing in with the provider, for providers that support it. */
@@ -68,7 +64,6 @@ const emit = defineEmits<{
   serverVision: [value: boolean]
   checkAgent: []
   installAgent: []
-  installBridge: []
   signInAgent: []
   cancelAgentSignIn: []
   submitAgentSignInCode: [code: string]
@@ -109,17 +104,9 @@ const keyHint = computed(() => {
       :setup="agentSetup"
       @check="emit('checkAgent')"
       @install-agent="emit('installAgent')"
-      @install-bridge="emit('installBridge')"
       @sign-in="emit('signInAgent')"
       @cancel-sign-in="emit('cancelAgentSignIn')"
       @submit-sign-in-code="emit('submitAgentSignInCode', $event)"
-    />
-    <PiSetup
-      v-else-if="piSetup"
-      :setup="piSetup"
-      @check="emit('checkAgent')"
-      @install-companion="emit('installAgent')"
-      @install-bridge="emit('installBridge')"
     />
 
     <template v-else>

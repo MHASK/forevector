@@ -1,6 +1,6 @@
 import { describe, expect, setDefaultTimeout, test } from 'bun:test'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
+import { getCanvasKit } from '@onnich/core/canvaskit'
 
 import { agentLogoArt, parseAgentLogo, registerAgentLogo } from '#core/canvas/presence/agent-logos'
 import { drawAgentMark } from '#core/canvas/presence/agent-mark'

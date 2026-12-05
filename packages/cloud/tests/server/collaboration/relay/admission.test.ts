@@ -15,7 +15,7 @@ import { RELAY_CLOSE } from '#cloud/contract'
 import { type CollaborationRelay } from '#cloud/server'
 import * as Y from 'yjs'
 
-import { COLLAB_ACTIONS, encodeSyncReply, RELAY_SERVER_PEER } from '@open-pencil/collab'
+import { COLLAB_ACTIONS, encodeSyncReply, RELAY_SERVER_PEER } from '@onnich/collab'
 
 const documentId = crypto.randomUUID()
 

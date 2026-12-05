@@ -7,7 +7,7 @@ import dialogTheme from '@/theme/dialog/index'
 export const dialog = tv(dialogTheme)
 
 /**
- * Forevector: set inside an alert dialog, whose footer outlines its plain buttons as Aura's
+ * Set inside an alert dialog, whose footer outlines its plain buttons as Aura's
  * `AlertDialogCancel` does; a dialog's footer leaves them ghost.
  */
 export const appAlertDialogKey: InjectionKey<boolean> = Symbol('app-alert-dialog')

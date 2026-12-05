@@ -1,7 +1,7 @@
 import { ref, shallowReactive, shallowRef } from 'vue'
 
-import { downloadCloudDocument } from '@open-pencil/cloud/client'
-import type { DocumentVersion } from '@open-pencil/cloud/contract'
+import { downloadCloudDocument } from '@onnich/cloud/client'
+import type { DocumentVersion } from '@onnich/cloud/contract'
 
 import { createEditorStore, type EditorStore } from '@/app/editor/session'
 import { storageFetch } from '@/app/integrations/storage/s3/fetch'

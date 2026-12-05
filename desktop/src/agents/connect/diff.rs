@@ -1,4 +1,4 @@
-//! Forevector: the change one-click connect shows before it writes, line by line, with a little
+//! The change one-click connect shows before it writes, line by line, with a little
 //! unchanged context around each change and the rest counted. Lines are compared with their line
 //! breaks, so a last line that gains one shows as changed.
 

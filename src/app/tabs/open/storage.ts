@@ -1,4 +1,4 @@
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@onnich/std/errors'
 
 import { describeDiagnosticError, recordStorageFailure } from '@/app/diagnostics'
 import { viewDiagnosticsAction } from '@/app/diagnostics/view'
@@ -100,7 +100,7 @@ async function showStorageDocument(
   given?: Uint8Array,
   options: TabOpenOptions = {}
 ): Promise<void> {
-  // Forevector: a file in a git folder is read from its folder (forevector/git/show.ts).
+  // A file in a git folder is read from its folder (forevector/git/show.ts).
   if (isGitBinding(binding)) {
     const git = await readGitDocumentToShow(binding, document, load)
     const bind = () => store.setStorageDocumentSource(git.binding, git.name)
@@ -163,7 +163,7 @@ export async function reloadStorageDocumentInTab(
 }
 
 /**
- * Opens a stored document in a tab, or shows the tab that has it. Forevector: `activate: false`
+ * Opens a stored document in a tab, or shows the tab that has it. `activate: false`
  * opens it behind the tab in front, as an agent does, and leaves a tab that has it where it is.
  */
 export async function openStorageDocumentInNewTab(

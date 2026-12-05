@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
 import { afterAll, afterEach, beforeAll, describe, expect, test } from 'bun:test'
 
-import type { PresenceCursor } from '@open-pencil/core/canvas'
+import type { PresenceCursor } from '@onnich/core/canvas'
 
 import { createEditorStore } from '@/app/editor/session/create'
 import { showCursors, type CursorTarget } from '@/app/forevector/presence/cursors'

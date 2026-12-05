@@ -3,13 +3,13 @@ import { createServer } from 'node:http'
 import { getRequestListener } from '@hono/node-server'
 
 /**
- * Forevector: how long an idle keep-alive connection stays open, longer than a proxy in front keeps
+ * How long an idle keep-alive connection stays open, longer than a proxy in front keeps
  * its own idle connections to the server (Caddy's default is two minutes). Closing first races the
  * proxy reusing the connection, which then answers its request 502, and a busy event loop fires the
  * close late, after the proxy already sent a request on it.
  */
 export const KEEP_ALIVE_TIMEOUT_MS = 130_000
-/** Forevector: how long a request's headers may take, which Node wants past the keep-alive time. */
+/** How long a request's headers may take, which Node wants past the keep-alive time. */
 export const HEADERS_TIMEOUT_MS = KEEP_ALIVE_TIMEOUT_MS + 5_000
 
 /** Serves a fetch handler over Node HTTP and resolves once the port is bound. */

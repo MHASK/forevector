@@ -1,4 +1,4 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 import { motionStyles } from '@/theme/motion/styles'
 import { floatingSurface } from '@/theme/overlay'
@@ -29,7 +29,7 @@ export default {
       design: { kind: 'text-primary', fallback: 'text-primary' },
       board: { kind: 'text-board', fallback: 'text-board' },
       slides: { kind: 'text-slides', fallback: 'text-slides' },
-      // Forevector: canvas projects.
+      // Canvas projects.
       canvas: { kind: 'text-primary', fallback: 'text-primary' }
     }
   }

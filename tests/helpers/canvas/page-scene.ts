@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 
-import type { ViewportTransform } from '@open-pencil/core/geometry'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { ViewportTransform } from '@onnich/core/geometry'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 /** A scene builder: draws on a graph's page, may take more arguments, and may return what it made. */
 type SceneBuilder = (graph: SceneGraph, pageId: string, ...args: never[]) => unknown
@@ -32,7 +32,7 @@ type SceneResult<Builder> = Builder extends (...args: never[]) => infer Result
  */
 export async function waitForSettledScene(page: Page) {
   await page.waitForFunction(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.onnich?.getStore?.()
     const renderer = store?.canvasRenderers.find((r) => r.tracksSceneSettlement)
     return (
       store?.state.navigation.phase === 'idle' &&
@@ -48,7 +48,7 @@ export async function waitForSettledScene(page: Page) {
 /** Loads the fonts of the texts `ids` names, then waits for the scene drawn with them to settle. */
 export async function loadSceneFonts(page: Page, ids: string[]) {
   await page.evaluate(async (textIds) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.onnich?.getStore?.()
     await store?.loadFontsForNodes(textIds)
     store?.requestRender()
   }, ids)
@@ -58,8 +58,8 @@ export async function loadSceneFonts(page: Page, ids: string[]) {
 /** Shows the open page at `view`: its zoom, and where the canvas origin sits in the canvas. */
 export function showView(page: Page, view: ViewportTransform) {
   return page.evaluate((next) => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     store.state.zoom = next.zoom
     store.state.panX = next.panX
     store.state.panY = next.panY
@@ -81,8 +81,8 @@ export function pageScene<Module>(page: () => Page, moduleURL: string) {
     ): Promise<SceneResult<Module[Name]>> {
       const built = await page().evaluate(
         async ({ url, builder, builderArgs }) => {
-          const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          const store = window.onnich?.getStore?.()
+          if (!store) throw new Error('Onnich store not initialized')
           const scenes: Record<string, (...args: unknown[]) => unknown> = await import(url)
           const scene = scenes[builder]
           if (!scene) throw new Error(`${url} has no scene ${builder}`)

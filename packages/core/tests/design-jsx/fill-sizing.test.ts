@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'bun:test'
 
-import { renderJSX } from '@open-pencil/core/design-jsx'
-import { computeAllLayouts } from '@open-pencil/core/layout'
-import { sceneNodeToJSX } from '@open-pencil/design-jsx'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { layoutSizing } from '@open-pencil/scene-graph/layout'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { renderJSX } from '@onnich/core/design-jsx'
+import { computeAllLayouts } from '@onnich/core/layout'
+import { sceneNodeToJSX } from '@onnich/design-jsx'
+import { SceneGraph } from '@onnich/scene-graph'
+import { layoutSizing } from '@onnich/scene-graph/layout'
+import { getNodeOrThrow } from '@onnich/test-support/assert'
 
 const makeSceneGraph = () => new SceneGraph()
 

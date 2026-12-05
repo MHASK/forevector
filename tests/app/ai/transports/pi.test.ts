@@ -3,12 +3,8 @@ import { expect, test } from 'bun:test'
 import { readUIMessageStream, type UIMessage } from 'ai'
 import * as v from 'valibot'
 
-import type {
-  HarnessSidecarMessage,
-  HarnessTurnEvent,
-  HarnessTurnUsage
-} from '@open-pencil/harness'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { HarnessSidecarMessage, HarnessTurnEvent, HarnessTurnUsage } from '@onnich/harness'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import {
   agentCompactionMessage,
@@ -267,13 +263,13 @@ test('text after a tool call starts a new part, and a stopped turn closes its te
   companion.event(turn, {
     type: 'tool-call',
     toolCallId: 'call-1',
-    toolName: 'mcp_open-pencil_get_page_tree',
+    toolName: 'mcp_onnich_get_page_tree',
     input: {}
   })
   companion.event(turn, {
     type: 'tool-result',
     toolCallId: 'call-1',
-    toolName: 'mcp_open-pencil_get_page_tree',
+    toolName: 'mcp_onnich_get_page_tree',
     output: {}
   })
   companion.text(turn, 'Done')

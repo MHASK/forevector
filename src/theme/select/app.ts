@@ -9,11 +9,11 @@ const appSelectTheme = {
     ...selectTheme.variants,
     /**
      * The control scale in `theme/control.ts`, with the padding and text of an input that size.
-     * Forevector: Aura's select trigger (`.ui-select-trigger`) is 32 tall, padded 4 12, 14px text,
+     * Aura's select trigger (`.ui-select-trigger`) is 32 tall, padded 4 12, 14px text,
      * radius 6, its 14px chevron 8 after the value; dialogs and Settings give it (`appSelectSizeKey`).
      * At 28 and below it takes 12px text, the 24px one the measured panel's 12/16.
      */
-    // Forevector: every size keeps the measured trigger's 20px chevron cell at its end; the 24px
+    // Every size keeps the measured trigger's 20px chevron cell at its end; the 24px
     // one is the panel's, 12/16.
     size: {
       xs: { trigger: 'h-6 ps-1.5 pe-0 text-xs' },

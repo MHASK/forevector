@@ -76,7 +76,7 @@ export function destroyRenderer(r: SkiaRenderer): void {
   clearNodePictures(r)
   r.issueMarkerStage.clear()
   r.labelParagraphCache.clear()
-  // Forevector: shared with the other renderers on its CanvasKit, which keep using it.
+  // Shared with the other renderers on its CanvasKit, which keep using it.
   releaseTextPreparationCache(r.ck, r.textPreparationCache)
   clearPatternTiles(r)
   r.tiledScene.destroy()

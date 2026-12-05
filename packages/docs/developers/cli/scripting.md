@@ -5,18 +5,18 @@ description: Execute JavaScript with a Figma-compatible Plugin API to query, bat
 
 # Scripting
 
-`openpencil eval` runs JavaScript against an OpenPencil document with a Figma-compatible `figma` global. Use it for headless batch edits, inspection, fixture setup, and automation without opening the editor UI.
+`onnich eval` runs JavaScript against a Onnich document with a Figma-compatible `figma` global. Use it for headless batch edits, inspection, fixture setup, and automation without opening the editor UI.
 
 ## Basic usage
 
 ```sh
-openpencil eval design.fig -c "return figma.currentPage.children.length"
+onnich eval design.fig -c "return figma.currentPage.children.length"
 ```
 
 The `-c` flag accepts JavaScript. Its last expression is the result, so `return` is optional; `await` works at the top level. A script whose last statement is not an expression, such as a declaration, has no result and prints nothing.
 
 ```sh
-openpencil eval design.fig -c "
+onnich eval design.fig -c "
   const frame = figma.createFrame()
   frame.name = 'Card'
   frame.resize(300, 200)
@@ -28,30 +28,30 @@ openpencil eval design.fig -c "
 
 ## Variable formulas
 
-Use `openpencil.setVariableFormula(collectionName, variableName, source, modeName?)` to replace a variable's definition with a formula. It validates before changing the document and returns the resolved value. Omitting the mode name edits the collection's default mode.
+Use `onnich.setVariableFormula(collectionName, variableName, source, modeName?)` to replace a variable's definition with a formula. It validates before changing the document and returns the resolved value. Omitting the mode name edits the collection's default mode.
 
 ```js
-openpencil.setVariableFormula('Spacing', 'large', '{base} * 2')
-openpencil.setVariableFormula('State', 'visible', '{viewport} > 1024 and not {loading}')
-openpencil.setVariableFormula('Copy', 'greeting', 'if({compact}, "Hi", "Hello, " + {name})')
+onnich.setVariableFormula('Spacing', 'large', '{base} * 2')
+onnich.setVariableFormula('State', 'visible', '{viewport} > 1024 and not {loading}')
+onnich.setVariableFormula('Copy', 'greeting', 'if({compact}, "Hi", "Hello, " + {name})')
 ```
 
 References use variable names or `{Collection::variable}` and are stored as stable IDs. Formulas use stored units, so lengths are in pixels. See [Variables](/user-guide/variables) for operators and export limitations.
 
 ## Variable bindings
 
-Figma's `node.setBoundVariable(field, variable)` binds with Figma's field names and type rules. Use `openpencil.bindVariable(node, field, variable)` to bind a layer field to a variable from `figma.variables` the way the layer panel does, and `openpencil.unbindVariable(node, field)` to let it go; the field keeps the value the variable last gave it. Fields use OpenPencil's names, such as `text`, `visible`, `opacity`, `paddingLeft`, `fills/0/color` or `effects/0/radius`. Bindings follow the layer panel, which takes more than Figma's `setBoundVariable`: text content takes a text or number variable, a number shown as text, and visibility a boolean or a text variable that shows the layer unless it is empty or reads `false`, `no` or `off`.
+Figma's `node.setBoundVariable(field, variable)` binds with Figma's field names and type rules. Use `onnich.bindVariable(node, field, variable)` to bind a layer field to a variable from `figma.variables` the way the layer panel does, and `onnich.unbindVariable(node, field)` to let it go; the field keeps the value the variable last gave it. Fields use Onnich's names, such as `text`, `visible`, `opacity`, `paddingLeft`, `fills/0/color` or `effects/0/radius`. Bindings follow the layer panel, which takes more than Figma's `setBoundVariable`: text content takes a text or number variable, a number shown as text, and visibility a boolean or a text variable that shows the layer unless it is empty or reads `false`, `no` or `off`.
 
 ```js
 const [price] = figma.variables.getLocalVariables('FLOAT')
 const label = figma.currentPage.findOne((node) => node.name === 'Price')
-openpencil.bindVariable(label, 'text', price)
+onnich.bindVariable(label, 'text', price)
 ```
 
 ## Query nodes
 
 ```sh
-openpencil eval design.fig -c "
+onnich eval design.fig -c "
   return figma.currentPage
     .findAll((node) => node.type === 'FRAME' && node.name.includes('Button'))
     .map((button) => ({
@@ -68,7 +68,7 @@ openpencil eval design.fig -c "
 Use `--write` / `-w` to write changes back to the input file:
 
 ```sh
-openpencil eval design.fig -c "
+onnich eval design.fig -c "
   figma.currentPage.children.forEach((node) => {
     node.opacity = 0.5
   })
@@ -78,21 +78,21 @@ openpencil eval design.fig -c "
 Use `--output` / `-o` to write to a new file:
 
 ```sh
-openpencil eval design.fig -c "figma.currentPage.name = 'Updated'" -o updated.fig
+onnich eval design.fig -c "figma.currentPage.name = 'Updated'" -o updated.fig
 ```
 
 ## Read scripts from stdin
 
 ```sh
-cat transform.js | openpencil eval design.fig --stdin --write
+cat transform.js | onnich eval design.fig --stdin --write
 ```
 
 ## One page of a large file
 
-A `.fig` script loads every page before it runs, which takes a while for a file with tens of pages. `--page` with a page name, or `--page-id` with an ID from `openpencil pages design.fig`, loads only that page, besides the first page every file opens on, and runs the script on it as `figma.currentPage`. Other pages have no layers until the script loads them, as in Figma's dynamic-page mode: `page.loadAsync()`, `figma.setCurrentPageAsync(page)`, `figma.getNodeByIdAsync(id)` and `figma.loadAllPagesAsync()` load them. `figma.getNodeById(id)`, and tools that take layer IDs, find layers on loaded pages only, and `getNodeByIdAsync` cannot find a layer inside an instance on a page not loaded yet. `--write` and `--output` save every page, loaded or not. Removing a variable or collection unbinds only the layers on loaded pages, so call `figma.loadAllPagesAsync()` first. `openpencil tool call` takes the same options.
+A `.fig` script loads every page before it runs, which takes a while for a file with tens of pages. `--page` with a page name, or `--page-id` with an ID from `onnich pages design.fig`, loads only that page, besides the first page every file opens on, and runs the script on it as `figma.currentPage`. Other pages have no layers until the script loads them, as in Figma's dynamic-page mode: `page.loadAsync()`, `figma.setCurrentPageAsync(page)`, `figma.getNodeByIdAsync(id)` and `figma.loadAllPagesAsync()` load them. `figma.getNodeById(id)`, and tools that take layer IDs, find layers on loaded pages only, and `getNodeByIdAsync` cannot find a layer inside an instance on a page not loaded yet. `--write` and `--output` save every page, loaded or not. Removing a variable or collection unbinds only the layers on loaded pages, so call `figma.loadAllPagesAsync()` first. `onnich tool call` takes the same options.
 
 ```sh
-openpencil eval design.fig --page "Components" -c "return figma.currentPage.children.length"
+onnich eval design.fig --page "Components" -c "return figma.currentPage.children.length"
 ```
 
 ## Live app mode
@@ -100,7 +100,7 @@ openpencil eval design.fig --page "Components" -c "return figma.currentPage.chil
 Omit the file path to run against the currently open document in the desktop app:
 
 ```sh
-openpencil eval -c "return figma.currentPage.name"
+onnich eval -c "return figma.currentPage.name"
 ```
 
 The desktop app must be running with a document open.
@@ -110,21 +110,21 @@ The desktop app must be running with a document open.
 By default, non-TTY output is JSON. Use `--json` to force JSON output:
 
 ```sh
-openpencil eval design.fig -c "return figma.currentPage.children.map((n) => n.name)" --json
+onnich eval design.fig -c "return figma.currentPage.children.map((n) => n.name)" --json
 ```
 
 Use `--quiet` / `-q` to suppress output when only writing a file.
 
-## The `openpencil` API
+## The `onnich` API
 
-Next to `figma`, scripts get `openpencil`: what OpenPencil adds to the Figma Plugin API, in the same style. The same global is available to the `eval` tool and the running app's automation.
+Next to `figma`, scripts get `onnich`: what Onnich adds to the Figma Plugin API, in the same style. The same global is available to the `eval` tool and the running app's automation.
 
 A main component or component set can [behave as a Reka UI control](/user-guide/components#make-a-component-work-like-a-control). Bind it by its own property and slot names:
 
 ```sh
-openpencil eval design.fig -w -c '
+onnich eval design.fig -w -c '
   const set = figma.currentPage.findOne((n) => n.type === "COMPONENT_SET" && n.name === "Switch")
-  const behaviour = openpencil.setBehaviour(set, "switch")
+  const behaviour = onnich.setBehaviour(set, "switch")
     .bindValue("value", "State")                          // On and Off guessed from the variants
     .bindPart("thumb", set.findOne((n) => n.name === "Thumb")) // the frame becomes a slot
   behaviour.states = "Interaction"
@@ -132,78 +132,78 @@ openpencil eval design.fig -w -c '
 '
 ```
 
-- `openpencil.setBehaviour(node, kindOrSpec)` replaces a component's behaviour: a kind alone, or a spec such as `{ kind: "slider", parts: { track: "Track", thumb: "Thumb" }, numbers: { value: { min: 0, max: 10 } } }`. It returns the behaviour.
-- `openpencil.getBehaviour(node)` reads one, or `null`; a variant reads its set's.
+- `onnich.setBehaviour(node, kindOrSpec)` replaces a component's behaviour: a kind alone, or a spec such as `{ kind: "slider", parts: { track: "Track", thumb: "Thumb" }, numbers: { value: { min: 0, max: 10 } } }`. It returns the behaviour.
+- `onnich.getBehaviour(node)` reads one, or `null`; a variant reads its set's.
 - A behaviour has `kind`, `spec` (by name), `missing` (required values and parts still unbound), and `states`, and `bindValue(valueId, property, { on, off })`, `bindPart(partId, slotNameOrFrame)`, `setNumber(valueId, { min, max, step, default })`, and `remove()`.
-- `openpencil.behaviourKinds` lists every kind with the values and parts it binds.
-- `openpencil.createSlot(frame)` makes a frame of a main component a slot and returns its name.
+- `onnich.behaviourKinds` lists every kind with the values and parts it binds.
+- `onnich.createSlot(frame)` makes a frame of a main component a slot and returns its name.
 
 Names the component does not have fail with an error that lists the ones it has.
 
-`await openpencil.setTextMarkdown(text, markdown)` sets a text layer's text from Markdown, styled over the layer's own style as FigJam styles Markdown typed into a text: `#` and `##` headings bold at 2.5× and 1.5× its size, deeper ones bold at its size, `**bold**`, `*italic*`, `~~strike~~`, `` `code` `` in Roboto Mono, links, lists, task boxes, and quotes. Load the fonts it uses first, as for `characters`; an unloaded one fails with the font to load. Over MCP, `set_text` takes `markdown: true` for the same.
+`await onnich.setTextMarkdown(text, markdown)` sets a text layer's text from Markdown, styled over the layer's own style as FigJam styles Markdown typed into a text: `#` and `##` headings bold at 2.5× and 1.5× its size, deeper ones bold at its size, `**bold**`, `*italic*`, `~~strike~~`, `` `code` `` in Roboto Mono, links, lists, task boxes, and quotes. Load the fonts it uses first, as for `characters`; an unloaded one fails with the font to load. Over MCP, `set_text` takes `markdown: true` for the same.
 
 ```sh
-openpencil eval design.fig -w -c '
+onnich eval design.fig -w -c '
   const text = figma.currentPage.findOne((n) => n.type === "TEXT" && n.name === "Notes")
   await figma.loadFontAsync({ family: "Inter", style: "Bold" })
-  await openpencil.setTextMarkdown(text, "## Next\n- **Ship** the beta\n- Write the post")
+  await onnich.setTextMarkdown(text, "## Next\n- **Ship** the beta\n- Write the post")
 '
 ```
 
 Specs are Markdown documents on the canvas, drawn as one layer per block. Their Markdown is Comark: headings, paragraphs, lists, task lists, quotes, code, rules, and `::instance{…}` blocks, whose attributes are the props design JSX's `<Instance>` takes:
 
 ```sh
-openpencil eval design.fig -w -c '
-  const spec = await openpencil.createSpec("# Checkout\n\nThe primary action:\n\n::instance{component=\"Button\" variant=\"Primary\"}\n::\n", { x: 0, y: -800 })
-  await openpencil.editSpecMarkdown(spec, "The primary action:", "Pay with one tap:")
-  await openpencil.getSpecMarkdown(spec)
+onnich eval design.fig -w -c '
+  const spec = await onnich.createSpec("# Checkout\n\nThe primary action:\n\n::instance{component=\"Button\" variant=\"Primary\"}\n::\n", { x: 0, y: -800 })
+  await onnich.editSpecMarkdown(spec, "The primary action:", "Pay with one tap:")
+  await onnich.getSpecMarkdown(spec)
 '
 ```
 
-- `openpencil.createSpec(markdown, { parent, x, y, width })` places a spec on the current page or in `parent` and returns it.
-- `await openpencil.getSpecMarkdown(spec)` reads its Markdown: each block as it was written, or as Comark writes it from the text once someone typed into it.
-- `openpencil.setSpecMarkdown(spec, markdown)` replaces it; blocks that stay the same keep their layers.
-- `openpencil.editSpecMarkdown(spec, oldText, newText)` replaces `oldText`, which must occur exactly once, and returns the new Markdown.
+- `onnich.createSpec(markdown, { parent, x, y, width })` places a spec on the current page or in `parent` and returns it.
+- `await onnich.getSpecMarkdown(spec)` reads its Markdown: each block as it was written, or as Comark writes it from the text once someone typed into it.
+- `onnich.setSpecMarkdown(spec, markdown)` replaces it; blocks that stay the same keep their layers.
+- `onnich.editSpecMarkdown(spec, oldText, newText)` replaces `oldText`, which must occur exactly once, and returns the new Markdown.
 
 Comments people leave with the Comment tool are part of the document, so scripts and agents can read the feedback on a file, act on it, and answer:
 
 ```sh
-openpencil eval design.fig -w -c '
-  for (const comment of openpencil.getComments({ resolved: false })) {
+onnich eval design.fig -w -c '
+  for (const comment of onnich.getComments({ resolved: false })) {
     console.log(comment.author, comment.node?.name, comment.text)
     comment.reply("Bumped the title to 24px", { author: "Claude" }).resolve()
   }
 '
 ```
 
-- `openpencil.getComments(filter)` lists threads oldest first: all of them, or `{ resolved: false }` for open ones, `{ page }` for one page's, `{ author }` for those a person started or replied to.
-- `openpencil.addComment(text, { node, page, x, y, author })` pins a comment on a layer, which it follows, or at a point of a page; the current page by default. `author` is `"Agent"` when left out.
-- A comment has `id`, `text` (Markdown), `author`, `createdAt`, `resolved`, `page`, `node` (the top-level layer it is pinned to), `position`, and `replies`, and `reply(text, { author })`, `resolve()`, `reopen()`, and `remove()`. `openpencil.getComment(id)` finds one.
+- `onnich.getComments(filter)` lists threads oldest first: all of them, or `{ resolved: false }` for open ones, `{ page }` for one page's, `{ author }` for those a person started or replied to.
+- `onnich.addComment(text, { node, page, x, y, author })` pins a comment on a layer, which it follows, or at a point of a page; the current page by default. `author` is `"Agent"` when left out.
+- A comment has `id`, `text` (Markdown), `author`, `createdAt`, `resolved`, `page`, `node` (the top-level layer it is pinned to), `position`, and `replies`, and `reply(text, { author })`, `resolve()`, `reopen()`, and `remove()`. `onnich.getComment(id)` finds one.
 
 Statuses mark where a section, frame, component, or instance stands, from the document's own list such as Draft, In review, or Ready for dev:
 
 ```sh
-openpencil eval design.fig -w -c '
+onnich eval design.fig -w -c '
   const checkout = figma.currentPage.findOne(n => n.name === "Checkout")
-  openpencil.setStatus(checkout, "Approved")
-  openpencil.statuses.map(status => status.name)
+  onnich.setStatus(checkout, "Approved")
+  onnich.statuses.map(status => status.name)
 '
 ```
 
-- `openpencil.statuses` lists the document's statuses in order, each with `name`, `color` (`#RRGGBB`), and `figma`, the status Figma shows for it (`READY_FOR_DEV`, `COMPLETED`, or `null`).
-- `openpencil.getStatus(node)` reads the name of the status a layer shows, or `null`, also while a section around it shows its own.
-- `openpencil.setStatus(node, name)` sets one by name, and `null` clears it. Only sections, frames, components, component sets, and instances directly on a page or in a section take one; anything else fails with an error that says why, and an unknown name lists the statuses there are.
+- `onnich.statuses` lists the document's statuses in order, each with `name`, `color` (`#RRGGBB`), and `figma`, the status Figma shows for it (`READY_FOR_DEV`, `COMPLETED`, or `null`).
+- `onnich.getStatus(node)` reads the name of the status a layer shows, or `null`, also while a section around it shows its own.
+- `onnich.setStatus(node, name)` sets one by name, and `null` clears it. Only sections, frames, components, component sets, and instances directly on a page or in a section take one; anything else fails with an error that says why, and an unknown name lists the statuses there are.
 
 Layer features Figma's API has no member for:
 
-- `openpencil.getLayoutDirection(node)` / `setLayoutDirection(node, direction)` and `getTextDirection(node)` / `setTextDirection(node, direction)` read and set which way an auto layout or a text runs: `AUTO`, `LTR`, or `RTL`.
-- `openpencil.getFillOkHCL(node, index?)` / `setFillOkHCL(node, color, index?)` and the `Stroke` pair read and set a paint's color in OkHCL, `{ h, c, l, a? }`; its RGB follows in the document's color space.
-- `openpencil.exposeInstanceSwap(instances, candidates, name?)` exposes swapping those instances as one instance swap property offering the candidate components, and returns the layer that holds it.
-- `openpencil.getFontStatus()` reports whether the current page's fonts are available: the faces asked for, where each loaded from, substitutions, and the layers affected.
+- `onnich.getLayoutDirection(node)` / `setLayoutDirection(node, direction)` and `getTextDirection(node)` / `setTextDirection(node, direction)` read and set which way an auto layout or a text runs: `AUTO`, `LTR`, or `RTL`.
+- `onnich.getFillOkHCL(node, index?)` / `setFillOkHCL(node, color, index?)` and the `Stroke` pair read and set a paint's color in OkHCL, `{ h, c, l, a? }`; its RGB follows in the document's color space.
+- `onnich.exposeInstanceSwap(instances, candidates, name?)` exposes swapping those instances as one instance swap property offering the candidate components, and returns the layer that holds it.
+- `onnich.getFontStatus()` reports whether the current page's fonts are available: the faces asked for, where each loaded from, substitutions, and the layers affected.
 
 ## Supported API surface
 
-The API is intentionally close to Figma's Plugin API, but it maps to OpenPencil's scene graph and file format.
+The API is intentionally close to Figma's Plugin API, but it maps to Onnich's scene graph and file format.
 
 ### Document and pages
 
@@ -273,18 +273,18 @@ The API is intentionally close to Figma's Plugin API, but it maps to OpenPencil'
 
 ### Export
 
-- `node.exportAsync(settings?)` on layers and pages writes `PNG` and `JPG` (sized by a `SCALE`, `WIDTH`, or `HEIGHT` constraint, cropped to the layer's box with `useAbsoluteBounds`), `SVG` as bytes, `SVG_STRING` as a string (with layer names as element ids when `svgIdAttribute` is set), and `PDF`. PNG and JPG need a renderer: the desktop app, the browser app, and `open-pencil eval` have one. PNG and JPG are in the document's colour profile, as with Figma's default `DOCUMENT` setting, whatever `colorProfile` says; SVG text stays `<text>` whatever `svgOutlineText` says, and `contentsOnly: false` exports the layer alone. A hidden or empty layer is refused with `The layer draws nothing to export`, where Figma exports a 1×1 image. OpenPencil also refuses an image at less than 0.01 or more than 1024 times the layer's size, or larger than 8192 by 8192 pixels. `JSON_REST_V1` and video formats are refused
+- `node.exportAsync(settings?)` on layers and pages writes `PNG` and `JPG` (sized by a `SCALE`, `WIDTH`, or `HEIGHT` constraint, cropped to the layer's box with `useAbsoluteBounds`), `SVG` as bytes, `SVG_STRING` as a string (with layer names as element ids when `svgIdAttribute` is set), and `PDF`. PNG and JPG need a renderer: the desktop app, the browser app, and `onnich eval` have one. PNG and JPG are in the document's colour profile, as with Figma's default `DOCUMENT` setting, whatever `colorProfile` says; SVG text stays `<text>` whatever `svgOutlineText` says, and `contentsOnly: false` exports the layer alone. A hidden or empty layer is refused with `The layer draws nothing to export`, where Figma exports a 1×1 image. Onnich also refuses an image at less than 0.01 or more than 1024 times the layer's size, or larger than 8192 by 8192 pixels. `JSON_REST_V1` and video formats are refused
 - `node.exportSettings` reads and sets the exports a layer keeps, with Figma's options and defaults; exports in formats Figma has no setting for, such as WebP or PowerPoint, are left out
 
 ### Geometry
 
-- `node.fillGeometry` and `node.strokeGeometry` on shapes, text, frames, components, instances, and boolean operations give Figma's `VectorPaths` in the layer's own box. `fillGeometry` is the outline of the layer's shape whatever its fills, and empty for lines and open vectors. `strokeGeometry` is the band every visible stroke covers, centred on the edge and twice the weight wide for inside and outside strokes, with dashes and per-side weights. It covers the same area as Figma's, though Figma writes a stroke as a piece per edge and corner where OpenPencil writes its outline
+- `node.fillGeometry` and `node.strokeGeometry` on shapes, text, frames, components, instances, and boolean operations give Figma's `VectorPaths` in the layer's own box. `fillGeometry` is the outline of the layer's shape whatever its fills, and empty for lines and open vectors. `strokeGeometry` is the band every visible stroke covers, centred on the edge and twice the weight wide for inside and outside strokes, with dashes and per-side weights. It covers the same area as Figma's, though Figma writes a stroke as a piece per edge and corner where Onnich writes its outline
 - `node.outlineStroke()` adds the layer's stroke as a vector filled with the stroke's paints, named `<name> (Stroke)` (a group of glyph vectors for text), at the end of the page at the layer's position in its parent, as Figma does, and keeps the layer. It returns `null` without a visible stroke
-- These measure with a renderer: the canvas's in the desktop and browser apps, and a headless one in `open-pencil eval`. Before a document's canvas is ready, or on a host without a renderer, they throw `This host has no renderer to measure geometry with`
+- These measure with a renderer: the canvas's in the desktop and browser apps, and a headless one in `onnich eval`. Before a document's canvas is ready, or on a host without a renderer, they throw `This host has no renderer to measure geometry with`
 
 ### CSS
 
-- `node.getCSSAsync()` resolves to the CSS OpenPencil's HTML export writes for a layer, as a record of property names and values: its size, auto layout and its place in its parent's, its fills as `background-color` and `background-image` (gradients, and colours stacked above another fill, top first), borders, corner radius, effects, and for text its font and colour. Like the HTML export, it leaves out diamond gradients, draws a rotated elliptical radial gradient unrotated, since CSS cannot turn one, and leaves out an image fill, which the export draws as an `<img>` element that covers any fill above it. Bound variables are written as the custom properties of OpenPencil's token stylesheet, such as `var(--color-brand-primary)`. A hidden layer gives the CSS it would show, and pages and the document give `{}`. The values describe the same layer as Figma's Dev Mode, but are not written in its exact format
+- `node.getCSSAsync()` resolves to the CSS Onnich's HTML export writes for a layer, as a record of property names and values: its size, auto layout and its place in its parent's, its fills as `background-color` and `background-image` (gradients, and colours stacked above another fill, top first), borders, corner radius, effects, and for text its font and colour. Like the HTML export, it leaves out diamond gradients, draws a rotated elliptical radial gradient unrotated, since CSS cannot turn one, and leaves out an image fill, which the export draws as an `<img>` element that covers any fill above it. Bound variables are written as the custom properties of Onnich's token stylesheet, such as `var(--color-brand-primary)`. A hidden layer gives the CSS it would show, and pages and the document give `{}`. The values describe the same layer as Figma's Dev Mode, but are not written in its exact format
 
 ### Properties
 
@@ -327,8 +327,8 @@ Common node properties are readable/writable through the proxy, including:
 
 These Figma APIs are not exposed as compatible helpers yet:
 
-- `figma.util.normalizeMarkdown()`, which fails because OpenPencil has no rich-text descriptions or annotations to normalize for
+- `figma.util.normalizeMarkdown()`, which fails because Onnich has no rich-text descriptions or annotations to normalize for
 - Library variables, extended collections, and variable bindings on layout grids
 - Full vector boolean operation parity
 
-Use OpenPencil CLI export commands, core tools, or direct scene-graph helpers where available.
+Use Onnich CLI export commands, core tools, or direct scene-graph helpers where available.

@@ -1,4 +1,4 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 function collectionWithTwoModes(graph: SceneGraph, name: string, first: string, second: string) {
   const collection = graph.createCollection(name)

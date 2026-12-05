@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: Replace color, an Aura form dialog: the colours to choose from as a bordered list of
+ * Replace color, an Aura form dialog: the colours to choose from as a bordered list of
  * 28px rows (Aura's menu rows: radius 4, the 5% lift under the pointer and while chosen), each a
  * swatch, its hex or variable name in mono, its opacity and how often it is used, muted; under it
  * the new colour as a form's colour field.

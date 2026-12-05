@@ -1,9 +1,9 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@onnich/scene-graph'
 
 import type { EditorStore } from '@/app/editor/active-store'
 
 /**
- * Forevector: how the Prototype tab and the canvas's connections change a layer's prototype:
+ * How the Prototype tab and the canvas's connections change a layer's prototype:
  * each change one undo step, which collaboration sends on as it sends every layer field.
  */
 

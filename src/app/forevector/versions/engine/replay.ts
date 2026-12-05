@@ -1,26 +1,26 @@
 /**
- * Forevector: writing piece states into a live graph through the graph's own mutation paths
+ * Writing piece states into a live graph through the graph's own mutation paths
  * (`createNodeWithId`, `updateNode`, `insertChildAt`, `deleteNode`, `addVariable`), so the edit
  * recorder sees every change (undo) and the graph's events reach collaboration. After the writes,
  * what derives from them is brought up to date: instances of changed components, layers of
  * changed styles and variables, and layout around every touched layer.
  */
-import { computeLayoutsAround } from '@open-pencil/core/layout'
+import { computeLayoutsAround } from '@onnich/core/layout'
 import type {
   SceneGraph,
   SceneNode,
   SharedStyleKind,
   Variable,
   VariableCollection
-} from '@open-pencil/scene-graph'
-import { captureTouchedCheckpoint } from '@open-pencil/scene-graph/checkpoint'
+} from '@onnich/scene-graph'
+import { captureTouchedCheckpoint } from '@onnich/scene-graph/checkpoint'
 import {
   referencedStyleIds,
   sharedStylePatch,
   sharedStyleRefKey,
   sharedStyleTypeForKind
-} from '@open-pencil/scene-graph/shared-styles'
-import { reconcileVariableBindings } from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/shared-styles'
+import { reconcileVariableBindings } from '@onnich/scene-graph/variables'
 
 import { decodeFields } from './snapshot'
 import type { EncodedValue, MergeEditor, PiecePlace, SnapshotNode } from './types'

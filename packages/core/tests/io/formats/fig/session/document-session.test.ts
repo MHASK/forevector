@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test'
 
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { createFigDocumentSession, materializeFigArchive } from '@open-pencil/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, CommittedGraphEventError } from '@open-pencil/scene-graph'
+import { exportFigFile } from '@onnich/core/io/formats/fig'
+import { createFigDocumentSession, materializeFigArchive } from '@onnich/fig'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph, CommittedGraphEventError } from '@onnich/scene-graph'
 
 test('a mid-load creation failure leaves existing nodes and loaded pages unchanged', async () => {
   await initCodec()

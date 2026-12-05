@@ -1,11 +1,11 @@
 /**
- * Forevector: hashes of a frame's state, for Viewed marks (`FrameChange.viewKey`) and the render
+ * Hashes of a frame's state, for Viewed marks (`FrameChange.viewKey`) and the render
  * cache. Equal states hash equal on one device; the hash is not a cross-version format.
  */
 import { sha256 } from '@noble/hashes/sha2.js'
 import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import { entryOf } from './codec'
 import { isPropertyField } from './fields'

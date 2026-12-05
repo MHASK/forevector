@@ -6,8 +6,8 @@
  */
 import { computed, useTemplateRef } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { isPageDivider, usePageList } from '@open-pencil/vue/primitives/PageList'
+import { useMessages } from '@onnich/vue/i18n'
+import { isPageDivider, usePageList } from '@onnich/vue/primitives/PageList'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { copyNodeLink } from '@/app/forevector/editing/link'

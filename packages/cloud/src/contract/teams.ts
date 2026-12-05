@@ -4,7 +4,7 @@ import { documentKindSchema, documentPermissionSchema } from './documents'
 import { workspaceRoleSchema } from './workspaces'
 
 /**
- * Forevector: a workspace's teams, their projects, groups of people, and who may do what in them.
+ * A workspace's teams, their projects, groups of people, and who may do what in them.
  * A workspace holds teams, a team holds projects, and a project holds files; a file in no project
  * is one of the workspace's drafts, which every member reaches through their workspace role.
  */
@@ -313,8 +313,18 @@ export const WORKSPACE_AUDIT_ACTIONS = [
   'invite_link.created',
   'invite_link.revoked',
   'invite_link.used',
-  'library.visibility_changed'
+  'library.visibility_changed',
+  // An administrator let the workspace's files move to room protocol 2 (`room-protocol.ts`).
+  'room_protocol.readied'
 ] as const
+
+/**
+ * Audit actions editors before room protocol 2 don't know, and refuse a page of the
+ * log with: the log leaves them out for an editor that doesn't name protocol 2.
+ */
+export const ROOM_PROTOCOL_2_AUDIT_ACTIONS: readonly WorkspaceAuditAction[] = [
+  'room_protocol.readied'
+]
 export const workspaceAuditActionSchema = v.picklist(WORKSPACE_AUDIT_ACTIONS)
 export type WorkspaceAuditAction = v.InferOutput<typeof workspaceAuditActionSchema>
 
@@ -413,7 +423,7 @@ export const starredItemSchema = v.variant('type', [
 export type StarredItem = v.InferOutput<typeof starredItemSchema>
 
 /**
- * Forevector: what the person starred in a workspace, newest star first: only what they can still
+ * What the person starred in a workspace, newest star first: only what they can still
  * open, and nothing in Trash.
  */
 export const starredSchema = v.object({ items: v.array(starredItemSchema) })

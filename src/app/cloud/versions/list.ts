@@ -1,6 +1,6 @@
 import { computed, effectScope, ref, shallowRef, watch } from 'vue'
 
-import type { DocumentVersion } from '@open-pencil/cloud/contract'
+import type { DocumentVersion } from '@onnich/cloud/contract'
 
 import type { EditorStore } from '@/app/editor/session'
 
@@ -62,7 +62,7 @@ function createVersionList(document: EditorStore) {
         (!onlyYours.value || version.createdBy.id === accountId.value)
     )
   )
-  // Forevector: someone who may only comment changes no versions either.
+  // Someone who may only comment changes no versions either.
   const canEdit = computed(() => {
     const permission = cloudRoomPermissions.value.get(document)
     return permission !== 'view' && permission !== 'comment'

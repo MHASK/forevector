@@ -1,12 +1,12 @@
 import { computed } from 'vue'
 
-import { useColorCSS } from '@open-pencil/vue/controls/color-model'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useColorCSS } from '@onnich/vue/controls/color-model'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { ColorPickerPanelContext } from '@/components/color-picker-panel/context'
 
 /**
- * Forevector: one channel of a picker model row: the value in the row's own units (degrees,
+ * One channel of a picker model row: the value in the row's own units (degrees,
  * percent, 0 to 255), its letter under the field, how far a pixel of scrubbing moves it, and how
  * many decimals the field shows.
  */

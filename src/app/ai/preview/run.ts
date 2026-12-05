@@ -10,7 +10,7 @@ import { publishAgentPreview } from '@/app/presence/preview-stream'
  * pointing at what it builds, and published so a room shows it to everyone else as it streams.
  */
 export function createRunPreview(store: EditorStore, lane = EDITOR_RUN_LANE) {
-  // Forevector: the run of the chat's own lane, as several chats reply in one document at once.
+  // The run of the chat's own lane, as several chats reply in one document at once.
   const preview = createCanvasJSXPreview(store, () => runPageId(store, lane), {
     onFocus: (focus) => markRunPreview(store, focus, lane)
   })

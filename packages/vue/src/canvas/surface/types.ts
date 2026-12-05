@@ -1,12 +1,31 @@
-import type { EditorState } from '@open-pencil/core'
-import type { ViewportTransform } from '@open-pencil/core/geometry'
-import type { ColorProfile } from '@open-pencil/scene-graph'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import type { EditorState } from '@onnich/core'
+import type { SkiaRenderer } from '@onnich/core/canvas'
+import type { ViewportTransform } from '@onnich/core/geometry'
+import type { ColorProfile } from '@onnich/scene-graph'
+import type { Rect } from '@onnich/scene-graph/primitives'
 
 /**
  * Options for {@link useCanvas}.
  */
 export type CanvasRenderLayer = 'full' | 'scene' | 'overlays'
+
+/** What a scene drawn by another renderer reports about its frame. */
+export interface ReplacedSceneFrame {
+  readonly tiledSceneCovered: boolean
+  readonly tiledScene: { readonly visibleTileProgress: number }
+  /** Work left that the next frame continues. */
+  readonly pending: boolean
+}
+
+/**
+ * Another renderer drawing a scene canvas's frames in its place (the GPU scene,
+ * Settings › General › Renderer), frame by frame as it can.
+ */
+export interface SceneReplacement {
+  /** Whether it draws this frame. Otherwise the canvas renderer does, in the same task. */
+  active(view: EditorState, renderer: SkiaRenderer): boolean
+  render(view: EditorState, canvas: HTMLCanvasElement): ReplacedSceneFrame
+}
 
 export interface UseCanvasOptions {
   shouldSuspendRender?: () => boolean
@@ -69,4 +88,6 @@ export interface UseCanvasOptions {
    * screen. Not called by default; on a page that scrolls, a move measured here includes scroll.
    */
   onViewportMove?: (dx: number, dy: number) => void
+  /** Another renderer that may draw this scene canvas's frames instead. */
+  sceneReplacement?: SceneReplacement
 }

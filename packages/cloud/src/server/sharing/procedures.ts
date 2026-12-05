@@ -1,7 +1,13 @@
-import { publicSharingContract, sharingContract } from '#cloud/contract'
+import {
+  publicSharingContract,
+  readRoomProtocolHeader,
+  ROOM_PROTOCOL_HEADER,
+  sharingContract
+} from '#cloud/contract'
 import { acceptedLocale } from '#cloud/email'
 import { sharingTokenRoutes } from '#cloud/server/api/tokens'
 import type { CloudActor, CloudSessionResolver } from '#cloud/server/auth'
+import type { RoomProtocolService } from '#cloud/server/collaboration/room-protocol'
 import type { CollaborationTicketService } from '#cloud/server/collaboration/service'
 import type { DocumentService } from '#cloud/server/documents'
 import { DocumentReportLimitError, type DocumentReportService } from '#cloud/server/reports/service'
@@ -15,7 +21,9 @@ import type { DocumentSharingService } from './service'
 /** Sharing a document, as the contract describes it, for the signed-in actor. */
 export function createSharingProcedures(
   sharing: DocumentSharingService,
-  collaboration: CollaborationTicketService
+  collaboration: CollaborationTicketService,
+  // Keeps editors on older room protocols out of rooms they would break.
+  rooms?: RoomProtocolService
 ) {
   const routes = implement(sharingContract)
     .$context<SignedInProcedureContext>()
@@ -79,14 +87,33 @@ export function createSharingProcedures(
     acceptInvitation: routes.acceptInvitation.handler(async ({ context, input }) => ({
       accepted: await sharing.acceptInvitation(context.actor, input.params.invitationId, input.body)
     })),
-    collaborationTicket: routes.collaborationTicket.handler(async ({ context, input }) => ({
-      ticket: await collaboration.issueUserTicket(
+    collaborationTicket: routes.collaborationTicket.handler(async ({ context, input }) => {
+      const ticket = await collaboration.issueUserTicket(
         context.actor,
         input.params.documentId,
         input.body
       )
-    }))
+      const admission = await rooms?.admit(
+        input.params.documentId,
+        context.actor.userId,
+        context.roomProtocol ?? 1
+      )
+      return { ticket: { ...ticket, ...roomOf(admission) } }
+    })
   })
+}
+
+/** What a ticket says of its file's room protocol. */
+function roomOf(admission: { roomProtocol: number; upgrade: boolean } | undefined) {
+  return {
+    roomProtocol: admission?.roomProtocol === 2 ? (2 as const) : (1 as const),
+    roomProtocolUpgrade: admission?.upgrade ?? false
+  }
+}
+
+/** The room protocol a public request's editor opens rooms with. */
+function requestRoomProtocol(request: Request): number {
+  return readRoomProtocolHeader(request.headers.get(ROOM_PROTOCOL_HEADER))
 }
 
 /** What a public route knows of its request: the request, and who to name in error reports. */
@@ -103,8 +130,10 @@ export function createPublicSharingProcedures(services: {
   collaboration: Pick<CollaborationTicketService, 'issueShareTicket'>
   reports: DocumentReportService
   resolveSession?: CloudSessionResolver
+  // Keeps editors on older room protocols out of rooms they would break.
+  roomProtocol?: RoomProtocolService
 }) {
-  const { sharing, documents, collaboration, reports, resolveSession } = services
+  const { sharing, documents, collaboration, reports, resolveSession, roomProtocol } = services
   const routes = implement(publicSharingContract)
     .$context<PublicProcedureContext>()
     .use(sharingErrors)
@@ -132,7 +161,12 @@ export function createPublicSharingProcedures(services: {
         input.body,
         await follower(context.request)
       )
-      return { resolution, document: await documents.downloadShared(resolution.documentId) }
+      const document = await documents.downloadShared(resolution.documentId)
+      const admission = await roomProtocol?.admitGuest(
+        resolution.documentId,
+        requestRoomProtocol(context.request)
+      )
+      return { resolution, document: { ...document, roomProtocol: roomOf(admission).roomProtocol } }
     }),
     imageLinks: routes.imageLinks.handler(async ({ context, input }) => {
       const { checksums, ...share } = input.body
@@ -146,9 +180,12 @@ export function createPublicSharingProcedures(services: {
     collaborationTicket: routes.collaborationTicket.handler(async ({ context, input }) => {
       const actor = await follower(context.request)
       if (actor) context.identify(actor)
-      return {
-        ticket: await collaboration.issueShareTicket(input.params.shareId, input.body, actor)
-      }
+      const ticket = await collaboration.issueShareTicket(input.params.shareId, input.body, actor)
+      const admission = await roomProtocol?.admitGuest(
+        ticket.documentId,
+        requestRoomProtocol(context.request)
+      )
+      return { ticket: { ...ticket, ...roomOf(admission) } }
     }),
     fileReport: routes.fileReport.handler(async ({ context, input, errors }) => {
       try {

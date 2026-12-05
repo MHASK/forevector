@@ -1,5 +1,5 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Canvas } from '@onnich/canvaskit'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 
@@ -11,7 +11,7 @@ import { presenceStyle } from './style'
 import { presenceText } from './text'
 
 /*
- * Forevector: a name tab, as the editing label sets on a frame's top edge: the person's colour
+ * A name tab, as the editing label sets on a frame's top edge: the person's colour
  * in the bevel with their name, or an agent's mark and name, in the cursor labels' family.
  */
 

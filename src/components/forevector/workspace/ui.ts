@@ -1,17 +1,17 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { WorkspaceFailure } from '@/app/cloud/workspaces/manage'
 import type { WorkspaceSetupFailure } from '@/app/forevector/workspace-setup/use'
 import workspacePagesTheme from '@/theme/forevector/workspace-pages'
 import workspaceSetupTheme from '@/theme/forevector/workspace-setup'
 
-/** Forevector: the parts the workspace setup adds to the first run's frame. */
+/** The parts the workspace setup adds to the first run's frame. */
 export const workspaceSetupUI = tv(workspaceSetupTheme)
 
-/** Forevector: the content of a workspace's full-window pages. */
+/** The content of a workspace's full-window pages. */
 export const workspacePagesUI = tv(workspacePagesTheme)
 
 /** The words for why a step's change did not go through. */

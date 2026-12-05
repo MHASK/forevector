@@ -1,10 +1,10 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 const toolbarTheme = {
   slots: {
     /** The desktop toolbar's position over the canvas. */
     dock: 'absolute z-10 flex',
-    // Forevector: the toolbelt as the measured tool rail, floating where the editor docks it: the
+    // The toolbelt as the measured tool rail, floating where the editor docks it: the
     // panel grey with the menus' ring-and-drop shadow (`--fv-shadow-menu`) for its edge, padded 4,
     // radius 10 (the tools' 6 plus that padding). Its tools are 28 square with radius 6, gray-2 at
     // rest, the ghost wash under the pointer, and the chosen tool on the pressed tool face in gray-1

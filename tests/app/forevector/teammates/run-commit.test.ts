@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
 import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@onnich/scene-graph'
 
 import { endRun, startRun } from '@/app/ai/reply/run'
 import { agentFinished, agentStarted, endAgentSession } from '@/app/automation/agents'

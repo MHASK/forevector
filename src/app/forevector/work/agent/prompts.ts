@@ -1,5 +1,5 @@
 /**
- * Forevector: the prompts of Home's chat and of an agent run's first message, filled from their
+ * The prompts of Home's chat and of an agent run's first message, filled from their
  * Knap templates. Unlike the review, title and summary prompts they are not offered in
  * Settings → Prompts yet.
  */
@@ -28,7 +28,7 @@ export function renderHomePrompt(context: { project?: string; filter?: string } 
 function targetLink(target: Task['target']): string {
   if (!target) return ''
   const id = target.nodeId ?? target.pageId
-  return id ? `[${target.label}](tomadora://node/${id})` : target.label
+  return id ? `[${target.label}](onnich://node/${id})` : target.label
 }
 
 /**

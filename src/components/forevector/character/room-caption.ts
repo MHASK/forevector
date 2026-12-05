@@ -1,13 +1,13 @@
 import { computed, toValue, type MaybeRefOrGetter } from 'vue'
 
-import type { RoomStatus } from '@open-pencil/collab'
-import { useMessages, type MessagesOf } from '@open-pencil/vue/i18n'
+import type { RoomStatus } from '@onnich/collab'
+import { useMessages, type MessagesOf } from '@onnich/vue/i18n'
 
 import { useRoomPeers, type RoomPeersView } from '@/app/forevector/character/room-peers'
 import { roomStatusText } from '@/components/collab-room/statusText'
 
 /**
- * Forevector: the one line that says where a room stands, wherever it is said: under the Share
+ * The one line that says where a room stands, wherever it is said: under the Share
  * popover's picture and in the status line at the left panel's foot. It is the popover's own
  * caption, "Live · 3 here" counting you, unless a peer just went quiet, came back, or is away.
  */

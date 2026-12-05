@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { fetchStub } from '@open-pencil/test-support/fetch'
+import { fetchStub } from '@onnich/test-support/fetch'
 
 import {
   exchangeOpenRouterCode,
@@ -14,7 +14,7 @@ describe('OpenRouter OAuth PKCE', () => {
       openRouterAuthorizationURL(
         'http://localhost:4123/callback',
         { verifier: 'v', challenge: 'c', state: 's' },
-        'OpenPencil'
+        'Onnich'
       )
     )
     expect(url.origin + url.pathname).toBe('https://openrouter.ai/auth')
@@ -23,7 +23,7 @@ describe('OpenRouter OAuth PKCE', () => {
       code_challenge: 'c',
       code_challenge_method: 'S256',
       state: 's',
-      key_label: 'OpenPencil'
+      key_label: 'Onnich'
     })
   })
 

@@ -1,5 +1,5 @@
 /**
- * Forevector: a local team server for development, beside the editor's own development server on
+ * A local team server for development, beside the editor's own development server on
  * http://localhost:1420. `up` starts compose.dev.yml's services, writes the server's settings, and
  * runs the server from source with its sign-in pages served by a second Vite server; `down` stops
  * the services and keeps their data (`down --volumes` deletes it).
@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url'
 import { stringify } from 'smol-toml'
 import * as v from 'valibot'
 
-import { randomHex } from '@open-pencil/std/random'
+import { randomHex } from '@onnich/std/random'
 
 const deployDirectory = resolve(dirname(fileURLToPath(import.meta.url)))
 const root = resolve(deployDirectory, '../../../..')
@@ -104,7 +104,7 @@ function deploymentTOML(google: GoogleClient | null): string {
       indexing: 'deny',
       trusted_origins: [...EDITOR_ORIGINS, PUBLIC_URL],
       local_editor: true,
-      branding: { name: 'Tomadora' }
+      branding: { name: 'Onnich' }
     },
     database: {},
     authentication: {
@@ -124,7 +124,7 @@ function deploymentTOML(google: GoogleClient | null): string {
         recovery_codes: true,
         trusted_device_lifetime_days: 14
       },
-      passkeys: { enabled: true, rp_name: 'Tomadora' },
+      passkeys: { enabled: true, rp_name: 'Onnich' },
       trusted_proxies: { headers: [], addresses: [] },
       // The secret is read from GOOGLE_CLIENT_SECRET, which the server gets below.
       providers: google ? { google: { client_id: { from_env: 'GOOGLE_CLIENT_ID' } } } : {}
@@ -155,7 +155,7 @@ function deploymentTOML(google: GoogleClient | null): string {
     },
     email: {
       transport: 'smtp',
-      from: 'Tomadora <forevector@localhost>',
+      from: 'Onnich <forevector@localhost>',
       smtp: { host: '127.0.0.1', port: PORTS.smtp, secure: false }
     },
     workers: {
@@ -258,7 +258,7 @@ async function up(): Promise<void> {
     ['vite', '--mode', 'cloud', '--port', String(PORTS.site), '--strictPort'],
     { cwd: root, env: process.env, stdio: 'inherit' }
   )
-  console.warn(`Tomadora team server: ${PUBLIC_URL}`)
+  console.warn(`Onnich team server: ${PUBLIC_URL}`)
   console.warn(`Captured email:         http://127.0.0.1:8025`)
   console.warn(
     google
@@ -271,10 +271,8 @@ async function up(): Promise<void> {
       ...process.env,
       HOST: '127.0.0.1',
       PORT: String(PORTS.server),
-      TOMADORA_CLOUD_CONFIG: configFile,
-      TOMADORA_CLOUD_DEV_SITE_URL: siteURL,
-      OPENPENCIL_CLOUD_CONFIG: configFile,
-      OPENPENCIL_CLOUD_DEV_SITE_URL: siteURL,
+      ONNICH_CLOUD_CONFIG: configFile,
+      ONNICH_CLOUD_DEV_SITE_URL: siteURL,
       DATABASE_URL: `postgresql://forevector:${secrets.POSTGRES_PASSWORD}@127.0.0.1:${PORTS.postgres}/forevector`,
       BETTER_AUTH_SECRET: secrets.BETTER_AUTH_SECRET,
       S3_ACCESS_KEY_ID: secrets.S3_ACCESS_KEY_ID,

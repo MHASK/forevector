@@ -1,14 +1,14 @@
 {
   "extName": {
-    "message": "Tomadora Capture",
+    "message": "Onnich Capture",
     "description": "The extension’s name"
   },
   "extDescription": {
-    "message": "Copy a web page, or one part of it, and paste it into Tomadora as layers you can edit. Nothing leaves your computer.",
+    "message": "Copy a web page, or one part of it, and paste it into Onnich as layers you can edit. Nothing leaves your computer.",
     "description": "What the extension does, in the store and the extensions page"
   },
   "actionTitle": {
-    "message": "Copy this page for Tomadora",
+    "message": "Copy this page for Onnich",
     "description": "Tooltip of the toolbar button"
   },
   "commandCapturePage": {
@@ -28,7 +28,7 @@
     "description": "Popup button"
   },
   "popupHint": {
-    "message": "Then paste it into a Tomadora file.",
+    "message": "Then paste it into a Onnich file.",
     "description": "Popup hint under the buttons"
   },
   "popupPrivacy": {
@@ -40,7 +40,7 @@
     "description": "Popup status"
   },
   "statusCopied": {
-    "message": "Copied. Paste it into a Tomadora file.",
+    "message": "Copied. Paste it into a Onnich file.",
     "description": "Status after copying"
   },
   "statusTooLarge": {

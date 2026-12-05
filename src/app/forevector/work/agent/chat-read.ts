@@ -1,11 +1,11 @@
 /**
- * Forevector: what an agent run's chat says, read for its task (plan section 6): the tool it is on,
+ * What an agent run's chat says, read for its task (plan section 6): the tool it is on,
  * its last message, and the pages and layers its calls named.
  */
 import type { Chat } from '@ai-sdk/vue'
 import type { UIMessage } from 'ai'
 
-import { isRecord } from '@open-pencil/std/records'
+import { isRecord } from '@onnich/std/records'
 
 import type { EditorStore } from '@/app/editor/session'
 

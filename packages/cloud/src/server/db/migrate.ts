@@ -26,17 +26,19 @@ import * as revisionCover from './migrations/022_revision_cover'
 import * as dailyActivity from './migrations/023_daily_activity'
 import * as documentLibraries from './migrations/024_document_libraries'
 import * as documentLicensing from './migrations/025_document_licensing'
-// Forevector: teams, projects, groups, joining by domain or link, and the workspace audit log.
+// Teams, projects, groups, joining by domain or link, and the workspace audit log.
 import * as teams from './migrations/026_teams'
 import * as workspaceSignIn from './migrations/027_workspace_sign_in'
 import * as workspaceAudit from './migrations/028_workspace_audit'
-// Forevector: canvas projects as a kind of document.
+// Canvas projects as a kind of document.
 import * as canvas from './migrations/029_canvas'
 import * as star from './migrations/030_star'
-// Forevector: the server's copy of each project's work space.
+// The server's copy of each project's work space.
 import * as projectSpace from './migrations/031_project_space'
-// Forevector: sharing a file to comment on it.
+// Sharing a file to comment on it.
 import * as commentPermission from './migrations/032_comment_permission'
+// Live rooms that hold only the edits made over a stored revision.
+import * as roomProtocol from './migrations/033_room_protocol'
 import type { CloudDatabase } from './tables'
 
 /**
@@ -79,7 +81,8 @@ const migrations: Record<string, CloudMigration> = {
   '029_canvas': canvas,
   '030_star': star,
   '031_project_space': projectSpace,
-  '032_comment_permission': commentPermission
+  '032_comment_permission': commentPermission,
+  '033_room_protocol': roomProtocol
 }
 
 /** Cloud's migrations, in order. */
@@ -155,8 +158,8 @@ export async function migrateCloudDatabase(
 ): Promise<void> {
   await migrateToLatest(
     new Migrator({ db: database, provider: new CloudMigrationProvider() }),
-    // Forevector: the server product's name.
-    'Tomadora Cloud database migration failed'
+    // The server product's name.
+    'Onnich Cloud database migration failed'
   )
   if (authMigration) await migrateAuthSchema(database, authMigration)
 }

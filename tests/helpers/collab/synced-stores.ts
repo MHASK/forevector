@@ -7,9 +7,9 @@ import {
   createYjsGraphSync,
   followRoomPages,
   registerYjsObservers
-} from '@open-pencil/collab'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+} from '@onnich/collab'
+import { SceneGraph } from '@onnich/scene-graph'
+import { getNodeOrThrow } from '@onnich/test-support/assert'
 
 import { collabEditor } from '@/app/collab/editor'
 import { createEditorStore } from '@/app/editor/session'

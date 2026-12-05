@@ -1,14 +1,13 @@
 {
-  "name": "@open-pencil/emit",
+  "name": "@onnich/emit",
   "version": "0.18.0-beta.1",
-  "description": "How OpenPencil exporters emit source: JavaScript, TypeScript, and JSX built as ESTree and printed with esrap.",
+  "description": "How Onnich exporters emit source: JavaScript, TypeScript, and JSX built as ESTree and printed with esrap.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/MHASK/forevector.git",
     "directory": "packages/emit"
   },
-  "funding": "https://ko-fi.com/dannote",
   "files": [
     "dist",
     "src",
@@ -50,7 +49,7 @@
     "esrap": "^2.3.11"
   },
   "devDependencies": {
-    "@open-pencil/package-artifacts-tools": "workspace:*",
+    "@onnich/package-artifacts-tools": "workspace:*",
     "@types/bun": "^1.3.14",
     "tsdown": "^0.22.14",
     "typescript": "npm:@typescript/typescript6@^6.0.2",

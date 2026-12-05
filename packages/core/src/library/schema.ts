@@ -1,7 +1,7 @@
 import * as v from 'valibot'
 
-import type { SceneNode, Variable, VariableCollection } from '@open-pencil/scene-graph'
-import { colorProfileSchema } from '@open-pencil/scene-graph/color'
+import type { SceneNode, Variable, VariableCollection } from '@onnich/scene-graph'
+import { colorProfileSchema } from '@onnich/scene-graph/color'
 
 import { decodeStoredLibraryValue } from './serialization'
 import type { SerializedComponentLibraryRevision } from './serialization'

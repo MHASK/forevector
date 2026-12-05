@@ -13,7 +13,7 @@ import { prototypePanelTheme } from '@/theme/forevector/prototype/panel'
 import { usePrototypeLabels } from './labels'
 
 /**
- * Forevector: the page's flows with nothing selected, as Figma UI3 lists them: each by name,
+ * The page's flows with nothing selected, as Figma UI3 lists them: each by name,
  * selecting its first frame when pressed, with a button that presents it.
  */
 const store = useEditorStore()

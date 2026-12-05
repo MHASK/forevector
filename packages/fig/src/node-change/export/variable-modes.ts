@@ -1,8 +1,8 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 import {
   getInstanceOverride,
   variableModeOverrideCollection
-} from '@open-pencil/scene-graph/instances/overrides'
+} from '@onnich/scene-graph/instances/overrides'
 
 import type { FigVariableModeMap } from '../variable/maps'
 import { parseGuidOrNull, type KiwiNodeChange, type SceneNodeToKiwiContext } from './context'

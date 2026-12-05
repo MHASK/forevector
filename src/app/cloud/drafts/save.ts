@@ -2,8 +2,8 @@ import { useLocalStorage } from '@vueuse/core'
 import * as v from 'valibot'
 import { markRaw, ref, shallowRef, watch, type Raw } from 'vue'
 
-import { DAY_MS } from '@open-pencil/std/timing'
-import { messageStores } from '@open-pencil/vue/i18n'
+import { DAY_MS } from '@onnich/std/timing'
+import { messageStores } from '@onnich/vue/i18n'
 
 import { recoverySessionId } from '@/app/document/recovery/session'
 import { getRecoveryStore, isRecoveryStoreMemoryFallback } from '@/app/document/recovery/store'
@@ -68,7 +68,7 @@ export function pendingDraftAction(
  * the browser rather than the tab, since confirming an email address opens a tab of its own.
  */
 const pendingDraft = IS_BROWSER
-  ? useLocalStorage<string | null>('open-pencil:cloud-draft-save', null)
+  ? useLocalStorage<string | null>('onnich:cloud-draft-save', null)
   : ref<string | null>(null)
 
 function parsePendingDraft(): PendingDraft | null {
@@ -113,7 +113,7 @@ export async function saveDraftOnDevice(): Promise<void> {
   cloudDraftSave.value = null
   if (!draft) return
   const id = draft.store.getRecoveryId()
-  // Forevector: the file saved to branches from its next edit (versions/app/placed.ts).
+  // The file saved to branches from its next edit (versions/app/placed.ts).
   if (await savePlacing(draft.store, () => draft.store.saveFigFileAs())) savedOnDevice.add(id)
 }
 

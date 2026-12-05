@@ -18,10 +18,10 @@ const test = chatTest.extend({
 
 async function turnOnInSettings(page: Page, label: string) {
   await page.keyboard.press(process.platform === 'darwin' ? 'Meta+,' : 'Control+,')
-  // Forevector: Notifications hangs under General in the Settings window's list.
+  // Notifications hangs under General in the Settings window's list.
   await page.getByTestId('settings-section-general').click()
   await page.getByTestId('settings-section-notifications').click()
-  // Forevector: replies and failures sit in the page's Advanced, below its section.
+  // Replies and failures sit in the page's Advanced, below its section.
   const shown = page.getByRole('tabpanel')
   await shown.getByTestId('settings-advanced').click()
   await shown.getByRole('switch', { name: label }).click()
@@ -71,7 +71,7 @@ test('a finished reply notifies only when turned on and away, and its click show
     .poll(() => page.evaluate(() => document.documentElement.dataset.closedNotifications))
     .toBe('2')
 
-  // Forevector: the web app has no tab bar. Home is in front, and the pane on File, when the
+  // The web app has no tab bar. Home is in front, and the pane on File, when the
   // notification is clicked; it brings back the chat's document with its chat in view.
   await page.getByTestId('fv-rail-file').click()
   await page.getByTestId('fv-rail-home').click()

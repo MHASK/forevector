@@ -7,8 +7,8 @@ import {
 } from 'reka-ui'
 import { onDeactivated, ref, watch } from 'vue'
 
-import type { ExportSize } from '@open-pencil/scene-graph'
-import { useRetainedPopup } from '@open-pencil/vue/lifecycle/retention'
+import type { ExportSize } from '@onnich/scene-graph'
+import { useRetainedPopup } from '@onnich/vue/lifecycle/retention'
 
 import { exportScaleText, parseExportScale } from '@/app/forevector/export/settings'
 import AppDropdownMenuRoot from '@/components/ui/menu/AppDropdownMenuRoot.vue'
@@ -22,7 +22,7 @@ interface ExportScaleInputProps {
   presets: readonly number[]
   clamp: (scale: number) => number
   label?: string
-  /** Forevector: a fixed width or height in place of the scale, typed as `512w` or `64h`. */
+  /** A fixed width or height in place of the scale, typed as `512w` or `64h`. */
   size?: ExportSize
 }
 
@@ -32,7 +32,7 @@ const { presets, clamp, label, size } = defineProps<ExportScaleInputProps>()
 
 const modelValue = defineModel<number>({ required: true })
 const emit = defineEmits<{ 'update:size': [size: ExportSize | undefined] }>()
-/** Forevector: the field's text, `2x`, or `512w` for a fixed width. */
+/** The field's text, `2x`, or `512w` for a fixed width. */
 const shownText = () => exportScaleText({ scale: modelValue.value, size })
 
 const { open, portalActive } = useRetainedPopup()
@@ -53,7 +53,7 @@ const menuCls = useMenuUI({ content: 'min-w-[7rem]' })
 const itemCls = menuItem({ justify: 'between' })
 
 function commit() {
-  // Forevector: `512w` and `64h` set a size, as in Figma; anything else reads as a scale.
+  // `512w` and `64h` set a size, as in Figma; anything else reads as a scale.
   const entry = parseExportScale(text.value)
   if (portalActive.value && entry && 'size' in entry) {
     emit('update:size', entry.size)

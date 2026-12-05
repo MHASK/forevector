@@ -1,15 +1,9 @@
 import { afterEach, expect, test } from 'bun:test'
 
-import { ACP_AGENTS } from '@open-pencil/core/constants'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { ACP_AGENTS } from '@onnich/core/constants'
+import { expectDefined } from '@onnich/test-support/assert'
 
-import {
-  installAgentAdapter,
-  installCanvasBridge,
-  installHarnessCompanion,
-  lookupAgents
-} from '@/app/ai/agents/setup/native'
-import { APP_VERSION } from '@/app/runtime/version'
+import { installAgentAdapter, lookupAgents } from '@/app/ai/agents/setup/native'
 
 import { clearTauriMocks, mockHost, mockTauriIPC } from '#tests/helpers/tauri/mocks'
 
@@ -20,14 +14,21 @@ test('validates native discovery responses', async () => {
     expect(command).toBe('agent_lookup')
     return {
       executables: { claude: '/bin/claude', npm: null },
-      versions: { '@open-pencil/mcp': '0.15.1' },
+      mcpServer: '/app/onnich-mcp',
+      harness: null,
       searchPath: '/bin'
     }
   })
   const lookup = await lookupAgents()
   expect(lookup.executables.claude).toBe('/bin/claude')
-  expect(lookup.versions['@open-pencil/mcp']).toBe('0.15.1')
-  await mockTauriIPC(() => ({ executables: { claude: true }, versions: {}, searchPath: '/bin' }))
+  expect(lookup.mcpServer).toBe('/app/onnich-mcp')
+  expect(lookup.harness).toBeNull()
+  await mockTauriIPC(() => ({
+    executables: { claude: true },
+    mcpServer: null,
+    harness: null,
+    searchPath: '/bin'
+  }))
   await expect(lookupAgents()).rejects.toThrow()
 })
 
@@ -44,19 +45,7 @@ test.each([0, 1])('installs the selected adapter and handles exit code %i', asyn
   if (code === 0) await installation
   else await expect(installation).rejects.toThrow('Adapter installation failed.')
   expect(host.started.map((start) => start.program)).toEqual([
-    { kind: 'install', manager: 'npm', package: { kind: 'adapter', agent: 'codex' } }
-  ])
-})
-
-test("installs the companions at this app's version with the chosen manager", async () => {
-  const host = await mockHost({
-    onStart: (start) => queueMicrotask(() => start.emit({ type: 'close', code: 0, signal: null }))
-  })
-  await installCanvasBridge('bun')
-  await installHarnessCompanion()
-  expect(host.started.map((start) => start.program)).toEqual([
-    { kind: 'install', manager: 'bun', package: { kind: 'mcp', version: APP_VERSION } },
-    { kind: 'install', manager: 'npm', package: { kind: 'harness', version: APP_VERSION } }
+    { kind: 'install', package: { kind: 'adapter', agent: 'codex' } }
   ])
 })
 

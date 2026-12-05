@@ -14,7 +14,7 @@ type Args = {
 const meta = {
   title: 'App/Cloud/Report a Shared File',
   tags: ['autodocs'],
-  args: { host: 'cloud.openpencil.dev', email: null, busy: false, failure: null },
+  args: { host: 'onnich.com', email: null, busy: false, failure: null },
   render: (args) => ({
     components: { CloudReportDialog },
     setup: () => ({ args, replyEmail: ref(args.email ?? '') }),

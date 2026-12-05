@@ -1,6 +1,6 @@
-import { screenCenterInWorld } from '@open-pencil/core/geometry'
+import { screenCenterInWorld } from '@onnich/core/geometry'
 /**
- * Forevector: Generate image on the canvas. The picture fills the selected leaf shape, or comes
+ * Generate image on the canvas. The picture fills the selected leaf shape, or comes
  * in as a new image layer where the menu opened, in one undo step. It is made by the service the
  * person chose with their own key, following the brand kit's imagery guidance (`generator.ts`).
  * The dialog loads this; the canvas menu only opens the dialog (`open.ts`).
@@ -10,13 +10,13 @@ import {
   generatedImageName,
   type GeneratedImage,
   type ImageAspect
-} from '@open-pencil/core/tools'
-import type { Fill } from '@open-pencil/scene-graph'
-import { TRANSPARENT } from '@open-pencil/scene-graph/constants'
-import { imageSize } from '@open-pencil/scene-graph/images'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { errorMessage } from '@open-pencil/std/errors'
-import { untilAborted } from '@open-pencil/std/timing'
+} from '@onnich/core/tools'
+import type { Fill } from '@onnich/scene-graph'
+import { TRANSPARENT } from '@onnich/scene-graph/constants'
+import { imageSize } from '@onnich/scene-graph/images'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import { errorMessage } from '@onnich/std/errors'
+import { untilAborted } from '@onnich/std/timing'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import { notificationMessages } from '@/app/i18n/notifications'

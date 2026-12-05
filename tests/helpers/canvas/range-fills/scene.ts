@@ -1,4 +1,4 @@
-import type { Fill, SceneGraph, TextDecoration } from '@open-pencil/scene-graph'
+import type { Fill, SceneGraph, TextDecoration } from '@onnich/scene-graph'
 
 import { linearGradient, solid } from '../paints'
 
@@ -9,7 +9,7 @@ const RED_TO_BLUE = linearGradient([
   { r: 0.15, g: 0.2, b: 0.95, a: 1 }
 ])
 
-/** "Open Pencil" rows whose second word has fills of its own over the layer's. */
+/** "Onnich" rows whose second word has fills of its own over the layer's. */
 const ROWS: { layer: Fill[]; range: Fill[] }[] = [
   { layer: [INK], range: [RED_TO_BLUE] },
   { layer: [INK], range: [GREEN, { ...RED_TO_BLUE, opacity: 0.5 }] },
@@ -27,7 +27,7 @@ export function createRangeFillScene(graph: SceneGraph, pageId: string): string[
         y: 30 + row * 72,
         width: 360,
         height: 64,
-        text: 'Open Pencil',
+        text: 'Onnich',
         fontSize: 52,
         textAutoResize: 'HEIGHT',
         fills: layer,
@@ -53,7 +53,7 @@ export function createRangeDecorationScene(graph: SceneGraph, pageId: string): s
         y: 30 + row * 72,
         width: 360,
         height: 64,
-        text: 'Open Pencil',
+        text: 'Onnich',
         fontSize: 52,
         textAutoResize: 'HEIGHT',
         textDecoration: decoration,

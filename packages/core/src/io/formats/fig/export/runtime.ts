@@ -1,11 +1,11 @@
-import type { CanvasKit } from '@open-pencil/canvaskit'
+import type { CanvasKit } from '@onnich/canvaskit'
 import {
   EMPTY_EXPORT_RUNTIME,
   type FigNodeChangeExportRuntime,
   type PlacedTextGlyph,
   type TextDecorationRecord
-} from '@open-pencil/fig/node-change'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+} from '@onnich/fig/node-change'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 
 import { getCanvasKit } from '#core/canvaskit'
 import { withTextShaper } from '#core/io/shaping'

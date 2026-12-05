@@ -1,13 +1,13 @@
 /**
- * Forevector: what a new shared style holds, taken from a layer as Figma's "Create style" takes
+ * What a new shared style holds, taken from a layer as Figma's "Create style" takes
  * the selection's current value, or Figma's default for a style made from the Local styles list.
  */
 import { omit, pick } from 'es-toolkit'
 
-import type { LayoutGrid, SceneNode, SharedStyleKind } from '@open-pencil/scene-graph'
-import { copyEffects, copyFills, copyLayoutGrids } from '@open-pencil/scene-graph/copy'
-import { isTextStyleField, SHARED_STYLE_FIELDS } from '@open-pencil/scene-graph/shared-styles'
-import { STROKE_LINE_KEYS } from '@open-pencil/scene-graph/strokes'
+import type { LayoutGrid, SceneNode, SharedStyleKind } from '@onnich/scene-graph'
+import { copyEffects, copyFills, copyLayoutGrids } from '@onnich/scene-graph/copy'
+import { isTextStyleField, SHARED_STYLE_FIELDS } from '@onnich/scene-graph/shared-styles'
+import { STROKE_LINE_KEYS } from '@onnich/scene-graph/strokes'
 
 import { DEFAULT_SHADOW_COLOR, DEFAULT_SHAPE_FILL } from '#core/constants'
 

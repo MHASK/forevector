@@ -2,10 +2,10 @@ import { describe, expect, test } from 'bun:test'
 
 import type * as Y from 'yjs'
 
-import { claimRoot } from '@open-pencil/collab'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
-import { createMemoryRooms } from '@open-pencil/test-support/collab/memory-transport'
+import { claimRoot } from '@onnich/collab'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined, getNodeOrThrow } from '@onnich/test-support/assert'
+import { createMemoryRooms } from '@onnich/test-support/collab/memory-transport'
 
 import { openRoomSession, type RoomSession, type RoomSessionOptions } from '@/app/collab/session'
 import { createEditorStore, type EditorStore } from '@/app/editor/session'
@@ -156,7 +156,7 @@ describe('room sessions', () => {
     })
   })
 
-  // Forevector: cursor updates are throttled, since each goes to every peer and some through TURN.
+  // Cursor updates are throttled, since each goes to every peer and some through TURN.
   test('a burst of cursor moves sends the first at once and settles on the last', async () => {
     await withRooms(async (open, settle) => {
       const host = newStore('Shared')

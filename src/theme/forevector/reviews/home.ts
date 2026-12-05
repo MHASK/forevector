@@ -1,5 +1,5 @@
 /**
- * Forevector: Home › Reviews (user, 2026-12-04: "Reviews"; design `ReviewsHome.dc.html`), on Home's
+ * Home › Reviews (user, 2026-12-04: "Reviews"; design `ReviewsHome.dc.html`), on Home's
  * list (`../work/list.ts`), whose toolbar, rows, columns, faces and times it shares: the 40px group
  * headings over hairlines, the 44 x 28 picture of the frames a review covers, one white sheet per
  * frame, and the 160px file and requester columns.

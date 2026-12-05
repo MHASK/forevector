@@ -1,4 +1,4 @@
-import type { CollabActionReceiver, CollabRoomTransport, JoinCollabRoom } from '@open-pencil/collab'
+import type { CollabActionReceiver, CollabRoomTransport, JoinCollabRoom } from '@onnich/collab'
 
 type MemoryPeer = {
   id: string
@@ -79,7 +79,7 @@ export function createMemoryRooms(): {
       },
       signalingConnected: () => true,
       discoveryMs: 0,
-      // Forevector: the peer's ID as the others know it, which passes are made out to.
+      // The peer's ID as the others know it, which passes are made out to.
       selfId: self.id,
       media: {
         addTrack(track, _stream, peerId) {

@@ -19,7 +19,7 @@ const meta = {
   title: 'Design System/Actions/Copy Button',
   component: AppCopyButton,
   args: {
-    value: 'npx @open-pencil/mcp',
+    value: 'npx @onnich/mcp',
     label: 'Copy command',
     copiedLabel: 'Copied',
     icon: false,

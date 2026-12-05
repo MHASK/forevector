@@ -2,12 +2,9 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { Fill, ImageScaleMode } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
-import {
-  SegmentedControlItem,
-  SegmentedControlRoot
-} from '@open-pencil/vue/primitives/SegmentedControl'
+import type { Fill, ImageScaleMode } from '@onnich/scene-graph'
+import { useMessages } from '@onnich/vue/i18n'
+import { SegmentedControlItem, SegmentedControlRoot } from '@onnich/vue/primitives/SegmentedControl'
 
 import Tip from '@/components/ui/overlay/Tip.vue'
 import segmentedTheme from '@/theme/select/segmented-control'
@@ -45,7 +42,7 @@ function select(value: unknown) {
 </script>
 
 <template>
-  <!-- Forevector: the measured Fit sub-label over its segments: Contain and Cover share the track,
+  <!-- The measured Fit sub-label over its segments: Contain and Cover share the track,
   and our Crop and Tile follow as 28px icon segments, so every framing is one press away. -->
   <div class="flex flex-col" data-slot="fill-fit">
     <span class="mb-1 flex h-4 items-center truncate text-2xs font-caption text-gray-2">

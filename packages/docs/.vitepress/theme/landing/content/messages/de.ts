@@ -13,7 +13,7 @@ export const de: LandingMessages = {
     figma: {
       title: 'Öffne, was du schon hast',
       detail:
-        'OpenPencil liest .fig-Dateien direkt: Seiten, Komponenten, Instanzen, Variablen und Auto-Layout kommen als bearbeitbare Ebenen an, und du kannst wieder als .fig speichern. Füge SVG ein oder öffne HTML und CSS, und auch daraus werden Ebenen, angeordnet wie im Browser.',
+        'Onnich liest .fig-Dateien direkt: Seiten, Komponenten, Instanzen, Variablen und Auto-Layout kommen als bearbeitbare Ebenen an, und du kannst wieder als .fig speichern. Füge SVG ein oder öffne HTML und CSS, und auch daraus werden Ebenen, angeordnet wie im Browser.',
       hint: 'Das ist die Tour der App selbst, eine echte .fig-Datei. Öffne ein Kapitel in den Ebenen und klick dich durch.'
     },
     design: {
@@ -49,7 +49,7 @@ export const de: LandingMessages = {
     linting: {
       title: 'Linting',
       detail:
-        'OpenPencil prüft das Design, während du arbeitest: Kontrast, zu kleine Schrift, Standardnamen, versteckte und leere Ebenen, überflüssige Gruppen. Probleme werden auf der Arbeitsfläche markiert, viele lassen sich mit einem Klick beheben, und dieselben Regeln laufen in der CLI und für Agenten.',
+        'Onnich prüft das Design, während du arbeitest: Kontrast, zu kleine Schrift, Standardnamen, versteckte und leere Ebenen, überflüssige Gruppen. Probleme werden auf der Arbeitsfläche markiert, viele lassen sich mit einem Klick beheben, und dieselben Regeln laufen in der CLI und für Agenten.',
       hint: 'Klicke auf eine Markierung auf der Arbeitsfläche oder wende eine Korrektur aus der Liste an.'
     },
     ai: {
@@ -73,13 +73,13 @@ export const de: LandingMessages = {
     script: {
       title: 'Alles per Skript',
       detail:
-        'Die openpencil-CLI arbeitet mit einer Datei, ohne dass die App läuft, oder steuert die geöffnete App. Untersuche ein Dokument, frage es mit XPath ab, prüfe es mit dem Linter, exportiere es oder führe mit eval Figma-Plugin-Code darauf aus. Der MCP-Server gibt Agenten dieselben Möglichkeiten über stdio oder HTTP.',
+        'Die onnich-CLI arbeitet mit einer Datei, ohne dass die App läuft, oder steuert die geöffnete App. Untersuche ein Dokument, frage es mit XPath ab, prüfe es mit dem Linter, exportiere es oder führe mit eval Figma-Plugin-Code darauf aus. Der MCP-Server gibt Agenten dieselben Möglichkeiten über stdio oder HTTP.',
       hint: 'Führe einen Befehl aus und beobachte die Arbeitsfläche.'
     },
     sdk: {
       title: 'Bau es in dein eigenes Produkt ein',
       detail:
-        'OpenPencil ist ebenso Werkzeugkasten wie App: eine Framework-unabhängige Engine, ein Headless-Vue-SDK und eigene Pakete für Szenengraph und Dateiformate. Bette eine Arbeitsfläche in dein Produkt ein, rendere und prüfe Designs in der CI oder baue einen anderen Editor auf derselben Engine. Jede Arbeitsfläche auf dieser Seite ist dieses SDK, eingebettet in eine Dokumentationsseite.',
+        'Onnich ist ebenso Werkzeugkasten wie App: eine Framework-unabhängige Engine, ein Headless-Vue-SDK und eigene Pakete für Szenengraph und Dateiformate. Bette eine Arbeitsfläche in dein Produkt ein, rendere und prüfe Designs in der CI oder baue einen anderen Editor auf derselben Engine. Jede Arbeitsfläche auf dieser Seite ist dieses SDK, eingebettet in eine Dokumentationsseite.',
       hint: 'Der Code neben der Arbeitsfläche ist alles, was man zum Einbinden braucht.'
     }
   },
@@ -121,7 +121,7 @@ export const de: LandingMessages = {
     shipped: {
       label: 'Erschienen',
       entries: [
-        { title: 'OpenPencil Cloud, auch selbst gehostet' },
+        { title: 'Onnich Cloud, auch selbst gehostet' },
         { title: 'Boards wie in FigJam' },
         { title: 'Webseiten per URL als Ebenen' },
         { title: 'Agent Skills und Subagenten' },
@@ -146,10 +146,6 @@ export const de: LandingMessages = {
         {
           title: 'Websites importieren',
           detail: 'Seiten aus einer URL näher am Browser, in mehreren Fenstergrößen.'
-        },
-        {
-          title: 'OpenPencil auf Android',
-          detail: 'Der Editor auf Android-Smartphones, -Tablets und Foldables.'
         }
       ]
     },
@@ -157,9 +153,8 @@ export const de: LandingMessages = {
       label: 'Als Nächstes',
       leads: [
         {
-          title: 'OpenPencil auf dem Smartphone',
-          detail:
-            'Eine Begleit-App für iOS und Android und der Editor selbst auf Smartphones und Tablets.',
+          title: 'Onnich auf dem Smartphone',
+          detail: 'Eine Begleit-App für iOS und der Editor selbst auf Tablets.',
           features: [
             {
               title: 'Begleit-App',
@@ -233,9 +228,9 @@ export const de: LandingMessages = {
   },
   cloud: {
     badge: 'Jetzt verfügbar',
-    title: 'OpenPencil Cloud',
+    title: 'Onnich Cloud',
     lede: 'Der Design-Arbeitsbereich deines Teams, für dich gehostet. Alle bearbeiten dieselben Dateien live, teilen sie per Link und gestalten mit KI, bezahlt aus den Credits des Plans, ohne etwas zu installieren oder zu betreiben. Starte kostenlos mit 300 MB und exportiere deine Dateien jederzeit als .fig.',
-    signUp: 'OpenPencil Cloud ausprobieren',
+    signUp: 'Onnich Cloud ausprobieren',
     plans: 'Pläne ansehen',
     community: 'Community-Dateien ansehen',
     features: [
@@ -267,9 +262,9 @@ export const de: LandingMessages = {
   },
   closing: {
     title: 'Nimm deine Designs mit.',
-    download: 'OpenPencil herunterladen',
+    download: 'Onnich herunterladen',
     docs: 'Dokumentation lesen',
-    cloud: 'OpenPencil Cloud ausprobieren'
+    cloud: 'Onnich Cloud ausprobieren'
   },
   clipboard: {
     copy: 'Kopieren',
@@ -305,7 +300,7 @@ export const de: LandingMessages = {
     }
   },
   download: {
-    title: 'OpenPencil herunterladen',
+    title: 'Onnich herunterladen',
     lede: 'Die Desktop-App für macOS, Windows und Linux. Kostenlos und quelloffen, ohne Anmeldung.',
     version: 'Version {version}, veröffentlicht am {date}',
     forPlatform: 'Für {platform} herunterladen',
@@ -334,14 +329,9 @@ export const de: LandingMessages = {
       'Die Liste der Downloads konnte nicht geladen werden. Alle Dateien finden Sie auf der Release-Seite auf GitHub.',
     others: {
       title: 'Weitere Wege',
-      homebrew: {
-        title: 'Homebrew',
-        detail:
-          'Die signierte macOS-App aus dem offiziellen Cask. Homebrew prüft jedes Update, daher kann es etwas später ankommen als hier.'
-      },
       web: {
         title: 'Im Browser',
-        detail: 'Derselbe Editor unter cloud.openpencil.dev, ohne Installation.',
+        detail: 'Derselbe Editor unter onnich.com, ohne Installation.',
         action: 'Web-App öffnen'
       },
       cli: {

@@ -54,11 +54,10 @@ export default defineConfig([
     name: 'node',
     entry: {
       'runtime-node': './src/runtime/node/index.ts',
-      // The package's commands, `tomadora-cloud` and `tomadora-services`. Forevector: upstream's
-      // `openpencil-cloud` and `openpencil-services` run them too.
+      // The package's commands, `onnich-cloud` and `onnich-services`.
       'bin/server': './src/runtime/node/main.ts',
       'bin/services': './src/runtime/node/services/main.ts',
-      // Forevector: the collaboration relay's worker thread, beside the code that starts it.
+      // The collaboration relay's worker thread, beside the code that starts it.
       'relay-worker': './src/runtime/node/relay-worker.ts'
     },
     platform: 'node',

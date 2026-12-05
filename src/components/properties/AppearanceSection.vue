@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { PopoverContent, PopoverPortal, PopoverTrigger } from 'reka-ui'
 
-import type { BlendMode } from '@open-pencil/scene-graph'
-import { POINT_COUNT_RANGE } from '@open-pencil/scene-graph/polygon'
-import { MIXED, useNodeProps } from '@open-pencil/vue/controls/node-props'
-import { useVariableModes } from '@open-pencil/vue/controls/variable-modes'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
-import { AppearanceControlsRoot } from '@open-pencil/vue/primitives/AppearanceControls'
+import type { BlendMode } from '@onnich/scene-graph'
+import { POINT_COUNT_RANGE } from '@onnich/scene-graph/polygon'
+import { MIXED, useNodeProps } from '@onnich/vue/controls/node-props'
+import { useVariableModes } from '@onnich/vue/controls/variable-modes'
+import { useMessages } from '@onnich/vue/i18n'
+import { useSceneComputed } from '@onnich/vue/internal/scene-computed'
+import { AppearanceControlsRoot } from '@onnich/vue/primitives/AppearanceControls'
 
 import { offersPassThrough, shownSelectionBlendMode } from '@/app/forevector/design/blend-display'
 import NumberPresetMenu from '@/components/forevector/design/NumberPresetMenu.vue'
@@ -86,7 +86,7 @@ function blendModeGroups(value: BlendMode | null) {
       actions
     }"
   >
-    <!-- Forevector: Radius and Blending as the measured panel has them, two sections in place of
+    <!-- Radius and Blending as the measured panel has them, two sections in place of
     Appearance. Radius holds the slider (up to half the shorter side) beside its 80px field, the
     independent corners toggle in its head, the four corners under it with corner smoothing behind
     the button that ends them, and a polygon's points and a star's ratio. Blending holds opacity

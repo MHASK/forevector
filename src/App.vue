@@ -4,7 +4,7 @@ import { MotionConfig } from 'motion-v'
 import { ConfigProvider, TooltipProvider } from 'reka-ui'
 import { computed } from 'vue'
 
-import { useLocale } from '@open-pencil/vue/i18n'
+import { useLocale } from '@onnich/vue/i18n'
 
 import { useInterfaceDirection } from '@/app/i18n/direction'
 import { interfaceScalePreference } from '@/app/shell/interface-scale'
@@ -18,7 +18,7 @@ const { locale } = useLocale()
 const dir = useInterfaceDirection()
 
 useHead({
-  titleTemplate: (title) => (title ? `${title} – Tomadora` : 'Tomadora'),
+  titleTemplate: (title) => (title ? `${title} – Onnich` : 'Onnich'),
   htmlAttrs: {
     lang: locale,
     dir,

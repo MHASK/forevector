@@ -1,4 +1,4 @@
-import type { CanvasKit, Canvas, Paint, Font } from '@open-pencil/canvaskit'
+import type { CanvasKit, Canvas, Paint, Font } from '@onnich/canvaskit'
 
 import { HUD_FONT_SIZE } from '#core/constants'
 

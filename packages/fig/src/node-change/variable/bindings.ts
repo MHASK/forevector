@@ -3,9 +3,9 @@ import { isPlainObject } from 'es-toolkit'
 import { uniqBy } from 'es-toolkit/array'
 import { invert } from 'es-toolkit/object'
 
-import type { GUID } from '@open-pencil/kiwi/fig'
-import type { Effect as KiwiEffect, VariableConsumptionEntry } from '@open-pencil/kiwi/fig/codec'
-import { guidToString, stringToGuid } from '@open-pencil/kiwi/fig/guid'
+import type { GUID } from '@onnich/kiwi/fig'
+import type { Effect as KiwiEffect, VariableConsumptionEntry } from '@onnich/kiwi/fig/codec'
+import { guidToString, stringToGuid } from '@onnich/kiwi/fig/guid'
 import type {
   SceneNode,
   SceneGraph,
@@ -13,8 +13,8 @@ import type {
   TextBoundVariables,
   Variable,
   VariableType
-} from '@open-pencil/scene-graph'
-import { boundNumberValue, isNumericVariableBindingField } from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph'
+import { boundNumberValue, isNumericVariableBindingField } from '@onnich/scene-graph/variables'
 
 import { cloneRecord } from '../clone'
 import { effectBindingScalesFromKiwi } from './effects'

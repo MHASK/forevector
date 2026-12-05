@@ -14,8 +14,8 @@ import {
 } from 'reka-ui'
 import { computed } from 'vue'
 
-import { useSelectionState } from '@open-pencil/vue/editor/selection-state'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useSelectionState } from '@onnich/vue/editor/selection-state'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { createCanvasMenuActions } from '@/app/editor/canvas/menu/actions'

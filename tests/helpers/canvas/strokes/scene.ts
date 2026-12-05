@@ -5,11 +5,11 @@ import type {
   SceneNode,
   Stroke,
   VectorNetwork
-} from '@open-pencil/scene-graph'
+} from '@onnich/scene-graph'
 import {
   DEFAULT_GRADIENT_TRANSFORM,
   IDENTITY_GRADIENT_TRANSFORM
-} from '@open-pencil/scene-graph/gradient'
+} from '@onnich/scene-graph/gradient'
 
 import { solid } from '../paints'
 

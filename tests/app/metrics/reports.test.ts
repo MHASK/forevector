@@ -3,7 +3,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:tes
 import { omitBy } from 'es-toolkit'
 import { nextTick } from 'vue'
 
-import type { InboxReport, ReportStatus, ReportTriage } from '@open-pencil/feedback/contract'
+import type { InboxReport, ReportStatus, ReportTriage } from '@onnich/feedback/contract'
 
 import { useReportInbox, useReportTriage } from '@/app/metrics/reports'
 
@@ -47,7 +47,7 @@ beforeAll(() => {
     saved.set(name, Object.getOwnPropertyDescriptor(globalThis, name))
   Object.defineProperty(globalThis, 'location', {
     configurable: true,
-    value: { origin: 'https://feedback.openpencil.dev' }
+    value: { origin: 'https://feedback.example.com' }
   })
   Object.defineProperty(globalThis, 'fetch', {
     configurable: true,

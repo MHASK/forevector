@@ -1,5 +1,5 @@
 /**
- * Forevector: Home's Rename and Duplicate for a file on this device and for a file in a git
+ * Home's Rename and Duplicate for a file on this device and for a file in a git
  * folder, which no storage provider renames. The desktop app gives the editor the new name beside
  * the file (`allow_sibling`, `git_place` in `desktop/src`); the file moves or is copied there, and
  * Recents and a tab that has the file open follow it. A git folder's move or copy is one commit.
@@ -10,9 +10,9 @@ import { readFile, rename, writeFile } from '@tauri-apps/plugin-fs'
 import { basename, extname } from 'pathe'
 import * as v from 'valibot'
 
-import type { DocumentKind } from '@open-pencil/scene-graph'
-import { errorMessage } from '@open-pencil/std/errors'
-import { messageStores } from '@open-pencil/vue/i18n'
+import type { DocumentKind } from '@onnich/scene-graph'
+import { errorMessage } from '@onnich/std/errors'
+import { messageStores } from '@onnich/vue/i18n'
 
 import {
   gitBinding,

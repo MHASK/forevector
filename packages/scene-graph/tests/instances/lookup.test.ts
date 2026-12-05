@@ -1,14 +1,14 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@onnich/scene-graph'
 import {
   copySources,
   createInstance,
   findCopy,
   resolveCopyPath,
   swapInstanceComponent
-} from '@open-pencil/scene-graph/instances'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@onnich/scene-graph/instances'
+import { expectDefined } from '@onnich/test-support/assert'
 
 /**
  * A row component holding an instance of a cell, whose own badge, an instance of Old, the row

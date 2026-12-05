@@ -1,8 +1,8 @@
 /**
- * Forevector: the commits a file in a git folder gets (user, 2026-12-04: "all of them").
+ * The commits a file in a git folder gets (user, 2026-12-04: "all of them").
  *
  * - Save version: the version's title is the subject, its description the body, and the title
- *   again in a `Tomadora-Version` trailer. The person is the author.
+ *   again in a `Onnich-Version` trailer. The person is the author.
  * - Merge: the merge's label ("Merged: <task> (#4)") once a branch lands on main.
  * - Checkpoint: after every N minutes of editing (`checkpoints.ts`).
  * - Agent run: `commitAgentRun`, one commit per finished run with the agent as co-author. The
@@ -13,8 +13,8 @@
  * touched. Everyone who edited since the last commit is a co-author. A commit with nothing new
  * in the folder is skipped.
  */
-import { errorMessage } from '@open-pencil/std/errors'
-import { messageStores } from '@open-pencil/vue/i18n'
+import { errorMessage } from '@onnich/std/errors'
+import { messageStores } from '@onnich/vue/i18n'
 
 import type { EditorStore } from '@/app/editor/session'
 import { toast } from '@/app/shell/ui'

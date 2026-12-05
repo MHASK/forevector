@@ -1,12 +1,12 @@
 import { basename, extname } from 'pathe'
 
-import { resolveEditorProfile } from '@open-pencil/core'
-import { htmlImportPageName } from '@open-pencil/core/io/formats/html/naming'
-import { remoteFileTitle } from '@open-pencil/core/io/remote'
-import type { DesignViewport } from '@open-pencil/dom-css'
-import { errorMessage } from '@open-pencil/std/errors'
-import { messageStores } from '@open-pencil/vue/i18n'
-import { nextFrame } from '@open-pencil/vue/shared/frame'
+import { resolveEditorProfile } from '@onnich/core'
+import { htmlImportPageName } from '@onnich/core/io/formats/html/naming'
+import { remoteFileTitle } from '@onnich/core/io/remote'
+import type { DesignViewport } from '@onnich/dom-css'
+import { errorMessage } from '@onnich/std/errors'
+import { messageStores } from '@onnich/vue/i18n'
+import { nextFrame } from '@onnich/vue/shared/frame'
 
 import { describeDiagnosticError, recordDocumentFailure } from '@/app/diagnostics'
 import { applyImportedDocument } from '@/app/document/io/imported-document'
@@ -52,7 +52,7 @@ async function renderedPage(
   try {
     const { renderWebPage } = await import('@/app/document/io/url/render/page')
     const viewport = webPage.viewport ?? (await loadHTMLImporter()).HTML_IMPORT_VIEWPORT
-    // Forevector: a page opened from Open from URL is one the person typed.
+    // A page opened from Open from URL is one the person typed.
     return await renderWebPage(webPage.url, viewport, load.signal, { typedLocal: true })
   } catch {
     load.signal.throwIfAborted()

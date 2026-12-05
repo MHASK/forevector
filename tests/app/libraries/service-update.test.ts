@@ -2,10 +2,10 @@ import { describe, expect, test } from 'bun:test'
 
 import { until } from '@vueuse/core'
 
-import { materializeLibraryAsset, MemoryLibraryCatalog } from '@open-pencil/core/library'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { recordInstanceOverride } from '@open-pencil/scene-graph/instances'
-import { createDeferred } from '@open-pencil/std/async'
+import { materializeLibraryAsset, MemoryLibraryCatalog } from '@onnich/core/library'
+import { SceneGraph, type SceneNode } from '@onnich/scene-graph'
+import { recordInstanceOverride } from '@onnich/scene-graph/instances'
+import { createDeferred } from '@onnich/std/async'
 
 import { setActiveEditorStore } from '@/app/editor/active-store'
 import { createEditorStore, type EditorStore } from '@/app/editor/session'

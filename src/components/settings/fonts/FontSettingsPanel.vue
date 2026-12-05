@@ -5,14 +5,14 @@ import {
   DEFAULT_WEB_FONT_PROVIDER_SETTINGS,
   WEB_FONT_PROVIDER_IDS,
   WEB_FONT_PROVIDER_LABELS
-} from '@open-pencil/core/text'
-import type { WebFontProviderId } from '@open-pencil/core/text'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@onnich/core/text'
+import type { WebFontProviderId } from '@onnich/core/text'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { DEFAULT_ONLINE_FONTS } from '@/app/editor/fonts'
 import { useFontSettings } from '@/app/settings/fonts/use'
 import { isTauri } from '@/app/tauri/env'
-// Forevector: the page's rarer rows fold into one Advanced, as Aura's.
+// The page's rarer rows fold into one Advanced, as Aura's.
 import SettingsAdvanced from '@/components/forevector/settings/SettingsAdvanced.vue'
 import SettingsGroup from '@/components/settings/layout/SettingsGroup.vue'
 import SettingsPage from '@/components/settings/layout/SettingsPage.vue'
@@ -59,7 +59,7 @@ onMounted(() => {
 <template>
   <SettingsPage data-test-id="font-settings-panel">
     <div class="flex flex-col gap-6">
-      <!-- Forevector: the page's opening section, named as the page is, reads as its intro. -->
+      <!-- The page's opening section, named as the page is, reads as its intro. -->
       <SettingsSection intro>
         <template #title>{{ fonts.settingsTitle }}</template>
         <template #description>{{
@@ -84,7 +84,7 @@ onMounted(() => {
             </AppButton>
             <span v-else class="text-sm text-muted">{{ accessStateLabel }}</span>
           </SettingsRow>
-          <!-- Forevector: online fonts are one more row here, not a section named as its row. -->
+          <!-- Online fonts are one more row here, not a section named as its row. -->
           <SettingsRow
             as="label"
             :label="fonts.onlineFonts"
@@ -103,7 +103,7 @@ onMounted(() => {
         </SettingsGroup>
       </SettingsSection>
 
-      <!-- Forevector: which providers, and the downloaded cache, in Advanced as Aura's. -->
+      <!-- Which providers, and the downloaded cache, in Advanced as Aura's. -->
       <SettingsAdvanced>
         <SettingsSection>
           <template #title>{{ fonts.onlineFontProviders }}</template>

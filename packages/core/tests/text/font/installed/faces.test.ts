@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { readFile } from 'node:fs/promises'
 
-import { FONT_FIXTURES } from '@open-pencil/test-support/fonts/files'
+import { FONT_FIXTURES } from '@onnich/test-support/fonts/files'
 
 import {
   chooseInstalledFace,

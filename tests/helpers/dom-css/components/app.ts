@@ -5,8 +5,8 @@ import react from '@vitejs/plugin-react'
 import vue from '@vitejs/plugin-vue'
 import { createServer, type PluginOption, type ViteDevServer } from 'vite'
 
-import { exportStorybook } from '@open-pencil/dom-css'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import { exportStorybook } from '@onnich/dom-css'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 /** A framework the generated components are exported for. */
 export type Framework = 'vue' | 'react'

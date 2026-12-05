@@ -1,16 +1,16 @@
 /**
- * Forevector: what the keyboard shortcuts sheet lists (`app/forevector/shortcuts/sheet`), read
+ * What the keyboard shortcuts sheet lists (`app/forevector/shortcuts/sheet`), read
  * where each key is bound: the tool keys of the document in front, every menu item with a key
- * as the menus show it, the editor's selection keys no menu holds, and Tomadora's own keys.
+ * as the menus show it, the editor's selection keys no menu holds, and Onnich's own keys.
  */
 import { detectPlatform, type HotkeyChord } from '@tanstack/hotkeys'
 import { computed } from 'vue'
 
-import { resolveEditorProfile, type Tool } from '@open-pencil/core'
-import { useEditor } from '@open-pencil/vue'
-import { editorCommandMetadata, formatShortcut } from '@open-pencil/vue/editor/commands'
-import type { MenuEntry } from '@open-pencil/vue/editor/menu-model'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { resolveEditorProfile, type Tool } from '@onnich/core'
+import { useEditor } from '@onnich/vue'
+import { editorCommandMetadata, formatShortcut } from '@onnich/vue/editor/commands'
+import type { MenuEntry } from '@onnich/vue/editor/menu-model'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { COPY_AS_PNG_SHORTCUT } from '@/app/editor/canvas/menu/registry'
 import {

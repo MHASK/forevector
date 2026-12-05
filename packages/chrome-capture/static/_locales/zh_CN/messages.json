@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Tomadora Capture"
+    "message": "Onnich Capture"
   },
   "extDescription": {
-    "message": "复制网页或其中一部分，以可编辑图层的形式粘贴到 Tomadora。所有内容都不会离开你的电脑。"
+    "message": "复制网页或其中一部分，以可编辑图层的形式粘贴到 Onnich。所有内容都不会离开你的电脑。"
   },
   "actionTitle": {
-    "message": "为 Tomadora 复制此页面"
+    "message": "为 Onnich 复制此页面"
   },
   "commandCapturePage": {
     "message": "复制整个页面"
@@ -21,7 +21,7 @@
     "message": "选择元素"
   },
   "popupHint": {
-    "message": "然后粘贴到 Tomadora 文件中。"
+    "message": "然后粘贴到 Onnich 文件中。"
   },
   "popupPrivacy": {
     "message": "所有内容都不会离开你的电脑。"
@@ -30,7 +30,7 @@
     "message": "正在复制…"
   },
   "statusCopied": {
-    "message": "已复制。请粘贴到 Tomadora 文件中。"
+    "message": "已复制。请粘贴到 Onnich 文件中。"
   },
   "statusTooLarge": {
     "message": "此页面太大，无法复制（超过 15 MB）。请改为选择其中一部分。"

@@ -2,7 +2,7 @@ import type { FeedbackServices } from '#feedback/env'
 import type { CalendarDate } from '@internationalized/date'
 import * as v from 'valibot'
 
-import { DEADLINE_MS } from '@open-pencil/std/timing'
+import { DEADLINE_MS } from '@onnich/std/timing'
 
 /**
  * The longest range npm's download counts answer for, about 18 months; older days are not kept.

@@ -2,12 +2,12 @@
 import { tv } from 'tailwind-variants'
 import { ref, watch } from 'vue'
 
-import type { IconOption } from '@open-pencil/core/icons'
-import { colorToHex, parseColor } from '@open-pencil/scene-graph/color'
-import { iconLayerName, type IconOptions } from '@open-pencil/scene-graph/icons'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { useIcon } from '@open-pencil/vue/controls/icon'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { IconOption } from '@onnich/core/icons'
+import { colorToHex, parseColor } from '@onnich/scene-graph/color'
+import { iconLayerName, type IconOptions } from '@onnich/scene-graph/icons'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { useIcon } from '@onnich/vue/controls/icon'
+import { useMessages } from '@onnich/vue/i18n'
 
 import ColorInput from '@/components/ColorPicker/ColorInput.vue'
 import IconPicker from '@/components/icon-picker/IconPicker.vue'

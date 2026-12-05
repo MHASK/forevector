@@ -1,12 +1,12 @@
 /**
- * Forevector: variables and collections as pieces. A variable's lines are its name, type,
+ * Variables and collections as pieces. A variable's lines are its name, type,
  * collection, its value in each mode and its token fields; a collection's are its name, each mode
  * and its default mode.
  */
 import { uniq } from 'es-toolkit'
 
-import type { Variable, VariableCollection } from '@open-pencil/scene-graph'
-import { variableValueReferences } from '@open-pencil/scene-graph/variables'
+import type { Variable, VariableCollection } from '@onnich/scene-graph'
+import { variableValueReferences } from '@onnich/scene-graph/variables'
 
 import { encodeValue, encodedEqual, entryOf } from '../codec'
 import { describeVariableValue } from '../labels'

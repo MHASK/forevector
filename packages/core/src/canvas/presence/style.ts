@@ -1,10 +1,10 @@
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import { PRESENCE_BEVEL } from './bevel'
 import type { PresenceBevel } from './shading'
 
 /*
- * Forevector: how people's and agents' cursors look on the canvas: the pointer, the name label
+ * How people's and agents' cursors look on the canvas: the pointer, the name label
  * that hangs off it, the cursor chat bubble, a remote selection, and the editing label on a
  * frame. Three directions were drawn side by side (scratchpad agents/FP/cursor-directions.png);
  * `DEFAULT_PRESENCE_STYLE` names the one in use, so trying another is a one-line change.

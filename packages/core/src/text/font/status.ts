@@ -1,4 +1,4 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 
 import { DEFAULT_FONT_FAMILY } from '#core/constants'
 import { fontManager, type FontManager } from '#core/text/font/manager'
@@ -20,7 +20,7 @@ export interface DocumentFontFaceStatus {
   /** Why the requested face could not be loaded, when the host reported a reason. */
   reason: FontUnavailableReason | null
   /**
-   * Forevector: drawn in another face only while its own still loads, after its page stopped
+   * Drawn in another face only while its own still loads, after its page stopped
    * waiting for it; not unavailable unless the load fails. Absent otherwise.
    */
   loading?: true

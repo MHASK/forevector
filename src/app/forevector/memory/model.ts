@@ -1,18 +1,18 @@
 /**
- * Forevector: a file's design memory, the durable guidance every agent follows in it (plan:
+ * A file's design memory, the durable guidance every agent follows in it (plan:
  * scratchpad/plans/doop-feature-audit.md, section 7): pinned style references, the rules people
  * wrote, and the rules agents suggested, which only a person turns into rules.
  *
- * It lives in the document node's plugin data under Tomadora's own plugin id, one entry per
+ * It lives in the document node's plugin data under Onnich's own plugin id, one entry per
  * record (`memory.<kind>.<id>`), never one entry for all of it: the room shares the document
- * node's plugin data entry by entry (`bindDocumentSync` in `@open-pencil/collab`), so two people
+ * node's plugin data entry by entry (`bindDocumentSync` in `@onnich/collab`), so two people
  * adding rules at once both keep theirs, and a `.fig` save keeps every entry as Figma keeps a
  * plugin's data. These functions only read and rewrite entries; `./document.ts` puts them on an
  * open document.
  */
 import * as v from 'valibot'
 
-import type { PluginDataEntry } from '@open-pencil/scene-graph'
+import type { PluginDataEntry } from '@onnich/scene-graph'
 
 import {
   memoryReferenceSchema,
@@ -26,7 +26,7 @@ export type MemoryRule = v.InferOutput<typeof memoryRuleSchema>
 export type MemoryReference = v.InferOutput<typeof memoryReferenceSchema>
 export type MemorySuggestion = v.InferOutput<typeof memorySuggestionSchema>
 
-/** The plugin id the memory is kept under, apart from the editor's own `open-pencil` entries. */
+/** The plugin id the memory is kept under, apart from the editor's own `onnich` entries. */
 export const MEMORY_PLUGIN_ID = 'tomadora'
 
 const RECORD_SCHEMAS = {

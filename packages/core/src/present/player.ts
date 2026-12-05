@@ -1,13 +1,13 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@onnich/scene-graph'
 import {
   animatedLayersAt,
   animatesUnder,
   motionTimeline,
   type AnimatedLayer,
   type MotionTimeline
-} from '@open-pencil/scene-graph/motion'
-// Forevector: a prototype's player colours its background and overlays' shade.
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph/motion'
+// A prototype's player colours its background and overlays' shade.
+import type { Color } from '@onnich/scene-graph/primitives'
 import {
   layerAtRest,
   layerFrameAt,
@@ -20,13 +20,13 @@ import {
   type LayerFrame,
   type ResolvedSlideTransition,
   type SlideFrame
-} from '@open-pencil/scene-graph/slides'
-import { easingPosition, easingSeconds, resolveMotion } from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/slides'
+import { easingPosition, easingSeconds, resolveMotion } from '@onnich/scene-graph/variables'
 
 import { withMotionLayout } from '#core/layout/motion'
 
 /**
- * A slide as a presentation draws it. Forevector: a prototype's player also places each frame
+ * A slide as a presentation draws it. A prototype's player also places each frame
  * itself (`place`, in CSS pixels, at a scale), shows only the device's screen of a taller frame
  * (`size`, in the frame's units, from its corner), and washes the frame under an overlay (`shade`).
  */
@@ -47,7 +47,7 @@ export interface PlayerScene {
   islands?: ReadonlySet<string>
   /** The layers the slides' timelines animate, as they are drawn at the moment. */
   motion?: Map<string, AnimatedLayer>
-  /** Forevector: the colour around the slides, black unless a prototype sets its own. */
+  /** The colour around the slides, black unless a prototype sets its own. */
   background?: Color
 }
 

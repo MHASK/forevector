@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { computed, onMounted } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { outdatedInstances } from '@/app/forevector/versions/impacts/outdated'
@@ -19,7 +19,7 @@ import PanelSection from '@/components/ui/panel/PanelSection.vue'
 import usedInTheme from '@/theme/forevector/versions/used-in'
 
 /**
- * Forevector: the Design panel's two versions lines. A selected component lists where it is used
+ * The Design panel's two versions lines. A selected component lists where it is used
  * across the files this device has opened ("Used in": the count, then each file, which opens it);
  * a selected frame whose instances lag their library's latest says so in one muted line. Both read
  * caches, never the files themselves, so the panel stays as quick as it was.

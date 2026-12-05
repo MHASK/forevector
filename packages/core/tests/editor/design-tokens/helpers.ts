@@ -1,6 +1,6 @@
-import { createEditor } from '@open-pencil/core'
-import { SceneGraph, type Variable } from '@open-pencil/scene-graph'
-import { pixelLength } from '@open-pencil/scene-graph/text'
+import { createEditor } from '@onnich/core'
+import { SceneGraph, type Variable } from '@onnich/scene-graph'
+import { pixelLength } from '@onnich/scene-graph/text'
 
 import {
   defaultTokenImportOptions,

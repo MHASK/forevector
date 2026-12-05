@@ -1,13 +1,13 @@
 <!--
-  Forevector: the workspace's Members page: inviting people with a role, who is in the workspace
+  The workspace's Members page: inviting people with a role, who is in the workspace
   with when they joined, and who hasn't joined yet, as the Members dialog's first two tabs were.
   Administrators invite, change roles, remove people, and send again or withdraw invitations.
 -->
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 
-import type { WorkspaceMembers, WorkspaceRole } from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { WorkspaceMembers, WorkspaceRole } from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   changeWorkspaceRole,

@@ -1,4 +1,4 @@
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import { browserSystemClipboard } from '@/app/editor/clipboard/system/browser'
@@ -32,7 +32,7 @@ export async function executeClipboardCommand(
 
 /**
  * Paste from the system clipboard, saying why when nothing was pasted: the clipboard could not
- * be read, or it holds nothing OpenPencil pastes, such as a document or a file of another kind.
+ * be read, or it holds nothing Onnich pastes, such as a document or a file of another kind.
  */
 export async function pasteFromClipboard(
   store: EditorStore,

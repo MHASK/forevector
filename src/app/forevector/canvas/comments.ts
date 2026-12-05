@@ -6,8 +6,8 @@
  */
 import { shallowRef } from 'vue'
 
-import type { CommentThread } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { CommentThread } from '@onnich/scene-graph'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import { useCollabIdentity } from '@/app/collab/identity'
 import { dropUnsent } from '@/app/forevector/comments/discard'

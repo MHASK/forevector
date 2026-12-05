@@ -1,9 +1,9 @@
 import { bytesToHex, hexToBytes } from '@noble/hashes/utils.js'
 
-import type { NodeChange, PluginData } from '@open-pencil/kiwi/fig/codec'
-import { computeImageHash } from '@open-pencil/scene-graph/images'
-import { renameStillPaintImage } from '@open-pencil/scene-graph/paints'
-import { OPEN_PENCIL_PLUGIN_ID } from '@open-pencil/scene-graph/plugin-data'
+import type { NodeChange, PluginData } from '@onnich/kiwi/fig/codec'
+import { computeImageHash } from '@onnich/scene-graph/images'
+import { renameStillPaintImage } from '@onnich/scene-graph/paints'
+import { ONNICH_PLUGIN_ID } from '@onnich/scene-graph/plugin-data'
 
 /** The fields of a paint that reference an image. */
 const IMAGE_FIELDS = ['image', 'imageThumbnail', 'animatedImage'] as const
@@ -36,7 +36,7 @@ function walk(
   visit: {
     image: (image: ImageReference) => void
     pluginData: (entry: PluginData) => void
-    /** Forevector: a video paint's clip. */
+    /** A video paint's clip. */
     video?: (video: ImageReference) => void
   }
 ): void {
@@ -71,7 +71,7 @@ function referenceName(image: ImageReference): string | null {
 }
 
 /**
- * Forevector: the names of the clips the video paints in `changes` play, however deep: records,
+ * The names of the clips the video paints in `changes` play, however deep: records,
  * or the fields a patch sets. An archive keeps them under `videos/` rather than with the images.
  */
 export function videoReferenceNames(changes: unknown): Set<string> {
@@ -117,7 +117,7 @@ export function nameImagesForFigma(
       image.hash = typeof image.hash === 'string' ? renamed : hexToBytes(renamed)
     },
     pluginData(entry) {
-      if (entry.pluginID !== OPEN_PENCIL_PLUGIN_ID) return
+      if (entry.pluginID !== ONNICH_PLUGIN_ID) return
       const renamed = renameStillPaintImage(entry.key, entry.value, figmaName)
       if (renamed !== null) entry.value = renamed
     }
@@ -128,7 +128,7 @@ export function nameImagesForFigma(
 /**
  * `images` as a `.fig` archive stores them: each under the name `names` gave it, or the SHA-1 of
  * its bytes when no record references it, and each name once, so images that were stored twice
- * under different names are written once. Forevector: the video clips among them, named in
+ * under different names are written once. The video clips among them, named in
  * `clips`, go under `videos/` with the names records give them, where Figma reads a video
  * paint's clip.
  */

@@ -3,8 +3,8 @@ import {
   figCheckpointRecords,
   type FigSessionCheckpoint,
   type SavedVariant
-} from '@open-pencil/fig'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+} from '@onnich/fig'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import { figArchive } from '#core/kiwi/fig/session/archive/access'
 import { readerSessionOptions, type FigReaderDiagnostic } from '#core/kiwi/fig/session/options'
@@ -46,16 +46,23 @@ export function readerDiagnostics(graph: SceneGraph): readonly FigReaderDiagnost
   return states.get(graph)?.diagnostics ?? []
 }
 
+/**
+ * Whether `pageId` is a page of the file the reader has not loaded yet. A live
+ * session answers from its pages without a copy of its checkpoint, as a room asks this for each
+ * page its layers sit on (`CollabEditor.isPageLoaded`).
+ */
 export function isReaderPagePending(graph: SceneGraph, pageId: string): boolean {
   const state = states.get(graph)
   if (!state || state.complete) return false
-  const checkpoint = state.session?.checkpoint() ?? state.checkpoint
-  const sourceId = checkpoint?.sources.find(([, graphId]) => graphId === pageId)?.[0]
-  if (!sourceId) return false
   const session = state.session
-  return session
-    ? session.pages.some((page) => page.id === sourceId) && !session.loadedPageIds.has(sourceId)
-    : !checkpoint.loadedPageIds.includes(sourceId)
+  if (session) {
+    const page = session.pages.find((candidate) => session.layerOf(candidate.id) === pageId)
+    return page !== undefined && !session.loadedPageIds.has(page.id)
+  }
+  const checkpoint = state.checkpoint
+  const sourceId = checkpoint?.sources.find(([, graphId]) => graphId === pageId)?.[0]
+  if (!checkpoint || !sourceId) return false
+  return !checkpoint.loadedPageIds.includes(sourceId)
 }
 
 /**
@@ -73,6 +80,37 @@ export async function pendingReaderPageOfNode(
   const [pageGuid] = await archive.recordPages([nodeId])
   const pageId = pageGuid ? figCheckpointRecords(checkpoint).get(pageGuid) : undefined
   return pageId && isReaderPagePending(graph, pageId) ? pageId : null
+}
+
+/**
+ * The pages, not loaded yet, holding any of `nodeIds`, asked of the archive at once,
+ * as a room that saves the document loads the pages its edits name.
+ */
+export async function pendingReaderPagesOfNodes(
+  graph: SceneGraph,
+  nodeIds: Iterable<string>
+): Promise<Set<string>> {
+  const archive = figArchive(graph)
+  const checkpoint = readerCheckpoint(graph)
+  const pages = new Set<string>()
+  if (!archive || !checkpoint || states.get(graph)?.complete) return pages
+  const ids = [...nodeIds]
+  if (ids.length === 0) return pages
+  const records = figCheckpointRecords(checkpoint)
+  for (const pageGuid of await archive.recordPages(ids)) {
+    const pageId = pageGuid ? records.get(pageGuid) : undefined
+    if (pageId && isReaderPagePending(graph, pageId)) pages.add(pageId)
+  }
+  return pages
+}
+
+/**
+ * The records a component loop repair left out of this graph's document, read
+ * without a copy of the reader's checkpoint (`readerCheckpoint`).
+ */
+export function readerDroppedRecords(graph: SceneGraph): readonly string[] {
+  const state = states.get(graph)
+  return state?.session?.droppedRecordIds() ?? state?.checkpoint?.droppedRecordIds ?? []
 }
 
 /** Where the reader stands: which records became which layers, and which pages it loaded. */
@@ -133,7 +171,7 @@ export function populateFigInternalPages(graph: SceneGraph): boolean {
 }
 
 /**
- * Forevector: load every page the reader has not, internal ones included, into the document's own
+ * Load every page the reader has not, internal ones included, into the document's own
  * graph, and release the reader. A document whose layers also come from elsewhere, as a room's
  * do, must not load a page later: its records would land beside the layers the room already gave
  * those GUIDs, under new IDs, and bring back the ones the room removed.

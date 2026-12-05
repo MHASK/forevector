@@ -15,7 +15,7 @@ import { Hono } from 'hono'
 import { fromUint8Array } from 'js-base64'
 
 /*
- * Forevector: the ICE servers and signalling a team server hands its signed-in editors for
+ * The ICE servers and signalling a team server hands its signed-in editors for
  * peer-to-peer rooms, so "Share live" never leans on public brokers or STUN/TURN servers. TURN
  * credentials follow the TURN REST scheme coturn checks with `use-auth-secret`: the username is
  * `<expiry>:<name>` and the password the Base64 HMAC-SHA1 of it under the shared secret. The

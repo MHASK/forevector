@@ -56,7 +56,7 @@ function deviceRecent(document: RecentDocument): OnboardingRecent {
 }
 
 /**
- * Forevector: the last step's recent files. Signed in with a team chosen, the team's files, newest
+ * The last step's recent files. Signed in with a team chosen, the team's files, newest
  * first, each with who made it; otherwise this device's recent files, as Aura lists its recent
  * folders.
  */

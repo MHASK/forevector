@@ -8,11 +8,11 @@ import {
   specBlockOf,
   specBlockType,
   type SpecBlockType
-} from '@open-pencil/core/specs'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { readSpecBlock } from '@open-pencil/scene-graph/specs'
-import { errorMessage } from '@open-pencil/std/errors'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@onnich/core/specs'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { readSpecBlock } from '@onnich/scene-graph/specs'
+import { errorMessage } from '@onnich/std/errors'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import LinkField from '@/components/links/LinkField.vue'

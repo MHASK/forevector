@@ -1,13 +1,13 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { attachedConnectors } from '@open-pencil/scene-graph/connectors'
-import type { GroupFitOptions } from '@open-pencil/scene-graph/group-bounds'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { attachedConnectors } from '@onnich/scene-graph/connectors'
+import type { GroupFitOptions } from '@onnich/scene-graph/group-bounds'
 import {
   createsComponentCycle,
   keepUsedMainComponents,
   usedMainComponents,
   recordInstanceOverride
-} from '@open-pencil/scene-graph/instances'
-import { slotPropertyId } from '@open-pencil/scene-graph/slots'
+} from '@onnich/scene-graph/instances'
+import { slotPropertyId } from '@onnich/scene-graph/slots'
 
 import type { SkiaRenderer } from '#core/canvas'
 import { assertNodeEditable } from '#core/editor/capabilities'

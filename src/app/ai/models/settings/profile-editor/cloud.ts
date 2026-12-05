@@ -1,11 +1,11 @@
 import { computed, ref, watch } from 'vue'
 
-import type { ModelOption } from '@open-pencil/core/constants'
+import type { ModelOption } from '@onnich/core/constants'
 
 import type { AIModelProfileDraft } from '@/app/ai/models'
-import { cloudCatalogModels } from '@/app/ai/providers/openpencil/catalog'
-import { OPENPENCIL_AI_PROVIDER } from '@/app/ai/providers/openpencil/provider'
-import { HOME_CLOUD_AI, type CloudAISource } from '@/app/ai/providers/openpencil/source'
+import { cloudCatalogModels } from '@/app/ai/providers/onnich/catalog'
+import { ONNICH_AI_PROVIDER } from '@/app/ai/providers/onnich/provider'
+import { HOME_CLOUD_AI, type CloudAISource } from '@/app/ai/providers/onnich/source'
 import type { CloudAIWorkspace } from '@/app/cloud/integration'
 
 /**
@@ -33,7 +33,7 @@ export function useCloudModelSelection(
   chooseModel: (modelID: string) => void,
   cloud: CloudAISource = HOME_CLOUD_AI
 ) {
-  const isCloud = computed(() => draft.providerID === OPENPENCIL_AI_PROVIDER)
+  const isCloud = computed(() => draft.providerID === ONNICH_AI_PROVIDER)
   const workspaces = ref<CloudAIWorkspace[]>([])
   const models = ref<ModelOption[]>([])
   // The workspace list and the catalog load separately, so neither's answer hides the other's failure.

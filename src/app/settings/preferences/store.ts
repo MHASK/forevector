@@ -8,9 +8,9 @@ import {
   DEFAULT_SNAPPING_PREFERENCES,
   type NudgePreferences,
   type SnappingPreferences
-} from '@open-pencil/core'
-import { COMMENT_SORTS, type CommentSort } from '@open-pencil/scene-graph/comments'
-import { TOOLBAR_ALIGNS, TOOLBAR_SIDES } from '@open-pencil/vue/primitives/Toolbar'
+} from '@onnich/core'
+import { COMMENT_SORTS, type CommentSort } from '@onnich/scene-graph/comments'
+import { TOOLBAR_ALIGNS, TOOLBAR_SIDES } from '@onnich/vue/primitives/Toolbar'
 
 import { DEFAULT_AGENT_STEPS, resolveAgentStepLimit } from '@/app/ai/reply/step-limit'
 import { WEB_PAGE_SIZES, type WebPageSize } from '@/app/document/io/url/viewport'
@@ -76,9 +76,9 @@ export interface CommentPreferences {
   showOnCanvas: boolean
   /** The comments list and the canvas also show resolved threads. */
   showResolved: boolean
-  /** Forevector: Paper's author select: threads this person started or replied to; '' anyone. */
+  /** Paper's author select: threads this person started or replied to; '' anyone. */
   author: string
-  /** Forevector: Paper's page select: only this page's threads; '' for any page. */
+  /** Paper's page select: only this page's threads; '' for any page. */
   page: string
   sort: CommentSort
 }
@@ -88,7 +88,7 @@ export const USAGE_STATS_CONSENTS = ['unset', 'granted', 'denied'] as const
 export type UsageStatsConsent = (typeof USAGE_STATS_CONSENTS)[number]
 
 export interface SharingPreferences {
-  /** The daily anonymous ping. Forevector: off unless turned on. */
+  /** The daily anonymous ping. Off unless turned on. */
   dailyPing: boolean
   /** Opt-in usage stats; nothing is sent until this is `granted`. */
   usageStats: UsageStatsConsent
@@ -121,7 +121,7 @@ export interface CampaignPreferences {
   records: Record<string, CampaignRecordPreferences>
 }
 
-/** Which events send a system notification while OpenPencil is out of view. */
+/** Which events send a system notification while Onnich is out of view. */
 export interface NotificationPreferences {
   /** An agent waits on a permission request. */
   agentNeedsInput: boolean
@@ -141,12 +141,12 @@ export interface NotificationPreferences {
   cloudStorageFull: boolean
 }
 
-/** How the person's Design instructions meet OpenPencil's: added after them, or in their place. */
+/** How the person's Design instructions meet Onnich's: added after them, or in their place. */
 export const DESIGN_PROMPT_MODES = ['add', 'replace'] as const
 export type DesignPromptMode = (typeof DESIGN_PROMPT_MODES)[number]
 
 /**
- * The prompts the person wrote in place of OpenPencil's; null keeps the built-in one. The Design
+ * The prompts the person wrote in place of Onnich's; null keeps the built-in one. The Design
  * prompt is plain Markdown, which adds to the built-in instructions or replaces them; the others
  * are Knap templates (`src/app/ai/prompts/`).
  */
@@ -170,7 +170,7 @@ export interface AppPreferences {
     animations: AnimationPreference
     accent: AccentPreference
     interfaceScale: InterfaceScale
-    /** Forevector: the desktop window's zoom, null until picked (`forevector/interface-scale`). */
+    /** The desktop window's zoom, null until picked (`forevector/interface-scale`). */
     desktopInterfaceScale: InterfaceScaleStep | null
     /** Whether a right-to-left language mirrors the interface; left-to-right languages ignore it. */
     mirrorInterface: boolean
@@ -202,7 +202,7 @@ export interface AppPreferences {
   }
   editing: {
     snapping: SnappingPreferences
-    /** Forevector: how far the arrow keys move the selection (Settings › Advanced). */
+    /** How far the arrow keys move the selection (Settings › Advanced). */
     nudge: NudgePreferences
   }
   navigation: {
@@ -239,7 +239,7 @@ export const DEFAULT_APP_PREFERENCES: Readonly<AppPreferences> = {
     reasoningDisplay: 'collapsed',
     maxAgentSteps: DEFAULT_AGENT_STEPS,
     changePreviewSize: 'medium',
-    // Forevector: nothing an agent does moves your view unless you follow it, so following
+    // Nothing an agent does moves your view unless you follow it, so following
     // agents as they work is yours to turn on (the chat header's Follow agents).
     followAgents: false,
     compactAutomatically: true,
@@ -265,7 +265,7 @@ export const DEFAULT_APP_PREFERENCES: Readonly<AppPreferences> = {
   toolbar: structuredClone(DEFAULT_TOOLBAR_LAYOUT),
   toolbarDock: { ...DEFAULT_TOOLBAR_DOCK },
   onboarding: { aiSetup: 'pending' },
-  // Forevector: no ping without a yes; sharing is opt-in, like the usage stats.
+  // No ping without a yes; sharing is opt-in, like the usage stats.
   sharing: { dailyPing: false, usageStats: 'unset' },
   donation: { promptAfter: null },
   campaigns: { installedAt: null, lastPromptAt: null, records: {} },
@@ -283,7 +283,7 @@ export const DEFAULT_APP_PREFERENCES: Readonly<AppPreferences> = {
   prompts: { review: null, title: null, summary: null, design: { mode: 'add', text: '' } }
 }
 
-const STORAGE_KEY = 'open-pencil:preferences:v1'
+const STORAGE_KEY = 'onnich:preferences:v1'
 
 /** An object whose fields each fall back to their default, and that is all defaults when absent. */
 function section<TEntries extends v.ObjectEntries>(entries: TEntries) {
@@ -295,7 +295,7 @@ const defaults = DEFAULT_APP_PREFERENCES
 /** A moment as milliseconds since the epoch. */
 const timeSchema = v.pipe(v.number(), v.integer(), v.minValue(0))
 const snapping = defaults.editing.snapping
-/** Forevector: a nudge amount, a positive distance in canvas units. */
+/** A nudge amount, a positive distance in canvas units. */
 const nudgeAmountSchema = v.pipe(v.number(), v.finite(), v.minValue(0.01), v.maxValue(10000))
 
 /** Stored preferences, read field by field so one bad value keeps the rest. */
@@ -530,7 +530,7 @@ export function updateSnappingPreferences(changes: Partial<SnappingPreferences>)
   }
 }
 
-/** Forevector: stores new nudge amounts; `applyNudgePreferences` also hands them to open files. */
+/** Stores new nudge amounts; `applyNudgePreferences` also hands them to open files. */
 export function updateNudgePreferences(changes: Partial<NudgePreferences>): void {
   appPreferences.value = {
     ...stored(),
@@ -595,14 +595,5 @@ export function updateUpdateChannel(channel: UpdateChannelPreference): void {
   appPreferences.value = {
     ...appPreferences.value,
     updates: { ...appPreferences.value.updates, channel }
-  }
-}
-
-export function updatePromptPreferences(changes: Partial<PromptPreferences>): void {
-  // Raw, so the stored value holds plain objects rather than reactive views of them.
-  const current = toRaw(appPreferences.value)
-  appPreferences.value = {
-    ...current,
-    prompts: { ...current.prompts, design: { ...current.prompts.design }, ...changes }
   }
 }

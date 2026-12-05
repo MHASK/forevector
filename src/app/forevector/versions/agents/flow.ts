@@ -1,12 +1,12 @@
 /**
- * Forevector: an Own-copy agent run on its task's branch, from the branch it works on to the review
+ * An Own-copy agent run on its task's branch, from the branch it works on to the review
  * it hands over and what the reviewer does then (scope A of `versions-build.md`). The rules are here,
  * over the work store and a `AgentBranchHost` that makes, opens, snapshots and closes branches,
  * so tests run them on the memory store with a fake engine; `app.ts` binds the host to the app.
  */
 import { compact } from 'es-toolkit'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import type { ChangeSet } from '@/app/forevector/versions/engine/types'
 import { branchOfTask } from '@/app/forevector/versions/model'

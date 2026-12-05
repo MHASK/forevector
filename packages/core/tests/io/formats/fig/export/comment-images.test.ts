@@ -1,17 +1,17 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type CommentImage } from '@open-pencil/scene-graph'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph, type CommentImage } from '@onnich/scene-graph'
 import {
   createCommentReply,
   createCommentThread,
   readComments,
   replyToCommentThread,
   writeComments
-} from '@open-pencil/scene-graph/comments'
-import { computeImageHash } from '@open-pencil/scene-graph/images'
-import { uint8ArrayToArrayBuffer } from '@open-pencil/test-support/paths'
+} from '@onnich/scene-graph/comments'
+import { computeImageHash } from '@onnich/scene-graph/images'
+import { uint8ArrayToArrayBuffer } from '@onnich/test-support/paths'
 
 const SHOT = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 1, 5, 6])
 const REF = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 2, 7, 8])

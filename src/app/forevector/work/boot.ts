@@ -1,5 +1,5 @@
 /**
- * Forevector: starts the synced work store and makes it the app's (`setWorkStore`), before Home
+ * Starts the synced work store and makes it the app's (`setWorkStore`), before Home
  * first draws. Signed out, or in a build without Cloud, it holds this device's space alone.
  */
 import { cloudWorkLink } from '@/app/cloud/integration'

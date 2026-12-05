@@ -23,11 +23,11 @@ async function silentServer() {
   if (!address || typeof address === 'string') throw new Error('The server has no port')
   return {
     accepted,
-    /** Forevector: how many connections it has accepted. */
+    /** How many connections it has accepted. */
     connections: () => connections,
-    /** Forevector: resolves once it accepts its next connection. */
+    /** Resolves once it accepts its next connection. */
     nextConnection: () => once(server, 'connection'),
-    url: `postgresql://openpencil:openpencil@127.0.0.1:${address.port}/openpencil`,
+    url: `postgresql://onnich:onnich@127.0.0.1:${address.port}/onnich`,
     close() {
       for (const socket of sockets) socket.destroy()
       server.close()
@@ -40,7 +40,7 @@ describe('createPostgresCloudDatabase', () => {
     jest.useRealTimers()
   })
 
-  // Forevector: a connection that did not open in time is tried once more, then fails.
+  // A connection that did not open in time is tried once more, then fails.
   test('fails a connection the database never answers, after one more try', async () => {
     const server = await silentServer()
     jest.useFakeTimers()
@@ -70,7 +70,7 @@ describe('createPostgresCloudDatabase', () => {
     }
   })
 
-  // Forevector: only a timed-out connect is retried; a database that refuses fails at once.
+  // Only a timed-out connect is retried; a database that refuses fails at once.
   test('fails a refused connection without trying again', async () => {
     const server = await silentServer()
     const url = server.url

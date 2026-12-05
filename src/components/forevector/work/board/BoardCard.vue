@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { NextAction } from '@/app/forevector/versions/board/card'
 import { openReview } from '@/app/forevector/versions/review/open'
@@ -14,7 +14,7 @@ import { useStageNames } from './stages'
 import type { BoardCard } from './useBoardCards'
 
 /**
- * Forevector: a task on the Board, in Aura's card (`WorkCard`, aura-shell
+ * A task on the Board, in Aura's card (`WorkCard`, aura-shell
  * `components/ui/workspace-preview-card.tsx:67-118`): the file and the page or frame it works on,
  * or its branch's name, with the file's preview on hover; its branch's churn and its stage's glyph;
  * the task's title; who is on it, else the latest note or verdict; and the footer's one next step

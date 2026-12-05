@@ -1,8 +1,8 @@
 import { reactive } from 'vue'
 
-import type { InstanceState } from '@open-pencil/core'
-import { booleanOf, type ControlModel } from '@open-pencil/dom-css/export'
-import { numberSettings, type InteractionState } from '@open-pencil/scene-graph/behaviours'
+import type { InstanceState } from '@onnich/core'
+import { booleanOf, type ControlModel } from '@onnich/dom-css/export'
+import { numberSettings, type InteractionState } from '@onnich/scene-graph/behaviours'
 
 /** What one control of an island holds while it runs. */
 export interface ControlState {

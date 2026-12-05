@@ -1,10 +1,10 @@
 import { expect, test } from 'bun:test'
 
-import type { FigUnreadVariable } from '@open-pencil/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { stringToGuid } from '@open-pencil/kiwi/fig/guid'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import type { FigUnreadVariable } from '@onnich/fig'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { stringToGuid } from '@onnich/kiwi/fig/guid'
+import { SceneGraph } from '@onnich/scene-graph'
+import { guid } from '@onnich/test-support/fig/guid'
 
 import { appendVariableNodeChanges } from '#core/io/formats/fig/export/variables'
 

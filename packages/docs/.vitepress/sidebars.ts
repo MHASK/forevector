@@ -54,7 +54,7 @@ export const sectionMatch = (prefix: string) => ({
 })
 
 /**
- * The Docs section, grouped by what the reader wants to do: the guide, what OpenPencil is, and
+ * The Docs section, grouped by what the reader wants to do: the guide, what Onnich is, and
  * the reference for using the editor. Pages without a translation link to the English page.
  */
 export const docsSidebar = (
@@ -119,22 +119,6 @@ export const docsSidebar = (
     text: labels.about,
     items: [
       { text: labels.features, link: `${prefix}/overview/features` },
-      {
-        text: labels.comparison,
-        link: `${prefix}/overview/comparison/`,
-        collapsed: true,
-        // Product names read the same in every locale.
-        items: [
-          ['Figma', 'figma'],
-          ['Penpot', 'penpot'],
-          ['pen.dev', 'pen-dev'],
-          ['Lunacy', 'lunacy'],
-          ['Paper', 'paper']
-        ].map(([product, page]) => ({
-          text: product,
-          link: `${prefix}/overview/comparison/${page}`
-        }))
-      },
       { text: labels.privacy, link: `${prefix}/overview/privacy` }
     ]
   },
@@ -205,7 +189,7 @@ export const developmentSidebar = (
   }
 ]
 
-/** OpenPencil Cloud, in English only: using it, running a server, and the hosted service's legal documents. */
+/** Onnich Cloud, in English only: using it, running a server, and the hosted service's legal documents. */
 export const cloudSidebar = (): DefaultTheme.SidebarItem[] => [
   {
     text: 'Using Cloud',
@@ -230,14 +214,6 @@ export const cloudSidebar = (): DefaultTheme.SidebarItem[] => [
       { text: 'AI Services', link: '/cloud/self-hosting/ai-services' },
       { text: 'Operations', link: '/cloud/self-hosting/operations' }
     ]
-  },
-  {
-    // The hosted service's own documents: a Cloud server someone else runs has its own.
-    text: 'Hosted Service Legal',
-    items: [
-      { text: 'Terms of Service', link: '/cloud/legal/terms' },
-      { text: 'Privacy Policy', link: '/cloud/legal/privacy' },
-      { text: 'Subprocessors', link: '/cloud/legal/subprocessors' }
-    ]
   }
+  // No hosted-service legal pages; upstream's described its own service.
 ]

@@ -1,5 +1,5 @@
-import type { ClipboardImageResolution, Editor } from '@open-pencil/core'
-import { messageStores } from '@open-pencil/vue/i18n'
+import type { ClipboardImageResolution, Editor } from '@onnich/core'
+import { messageStores } from '@onnich/vue/i18n'
 
 import { toast } from '@/app/shell/ui'
 

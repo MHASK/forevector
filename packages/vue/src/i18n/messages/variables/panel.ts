@@ -72,7 +72,7 @@ export const variablesMessageDefaults = {
   moveToGroup: 'Move to group',
   noGroup: 'No group',
   newGroup: 'New group…',
-  // Forevector: the token row menu's Move up, down, first and last.
+  // The token row menu's Move up, down, first and last.
   moveUp: 'Move up',
   moveDown: 'Move down',
   moveFirst: 'Move first',
@@ -145,7 +145,7 @@ export const variablesMessageDefaults = {
   formulaIf: 'condition, then, otherwise',
   formulaText: 'number as text',
   formulaTruthy: 'value as true or false',
-  unsupportedExpression: params('Tomadora can’t evaluate {name} yet. Saving keeps it as it is.'),
+  unsupportedExpression: params('Onnich can’t evaluate {name} yet. Saving keeps it as it is.'),
   numberedCollection: params('{name} ({number})'),
   appliedMode: params('{collection}: {mode}')
 } as const

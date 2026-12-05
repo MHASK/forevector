@@ -5,9 +5,9 @@ import { readAppURL } from '../src/app-url'
 import { editorPage } from '../src/host/page'
 
 const strings = {
-  connecting: 'Opening Tomadora…',
-  unreachable: 'Tomadora isn’t answering at http://localhost:1440/.',
-  setup: 'Set the address of your Tomadora app to open this file.'
+  connecting: 'Opening Onnich…',
+  unreachable: 'Onnich isn’t answering at http://localhost:1440/.',
+  setup: 'Set the address of your Onnich app to open this file.'
 }
 
 function policyOf(html: string): string {
@@ -16,10 +16,10 @@ function policyOf(html: string): string {
 
 describe('readAppURL', () => {
   test('takes https anywhere and http on this computer only', () => {
-    expect(readAppURL('https://tomadora.example/index.html#x')).toEqual({
+    expect(readAppURL('https://onnich.example/index.html#x')).toEqual({
       ok: true,
-      url: 'https://tomadora.example/index.html',
-      origin: 'https://tomadora.example'
+      url: 'https://onnich.example/index.html',
+      origin: 'https://onnich.example'
     })
     expect(readAppURL(' http://localhost:1440 ')).toMatchObject({
       ok: true,
@@ -28,7 +28,7 @@ describe('readAppURL', () => {
     for (const local of ['http://127.0.0.1:1440', 'http://[::1]:1440', 'http://app.localhost']) {
       expect(readAppURL(local).ok).toBe(true)
     }
-    expect(readAppURL('http://tomadora.example')).toMatchObject({ ok: false, problem: 'insecure' })
+    expect(readAppURL('http://onnich.example')).toMatchObject({ ok: false, problem: 'insecure' })
   })
 
   test('refuses what is not an app address', () => {
@@ -43,8 +43,8 @@ describe('readAppURL', () => {
     ]) {
       expect(readAppURL(bad)).toMatchObject({ ok: false, problem: 'invalid' })
     }
-    expect(readAppURL('https://openpencil.dev')).toMatchObject({ ok: false, problem: 'refused' })
-    expect(readAppURL('https://app.OpenPencil.dev/x')).toMatchObject({
+    expect(readAppURL('https://onnich.dev')).toMatchObject({ ok: false, problem: 'refused' })
+    expect(readAppURL('https://app.Onnich.dev/x')).toMatchObject({
       ok: false,
       problem: 'refused'
     })

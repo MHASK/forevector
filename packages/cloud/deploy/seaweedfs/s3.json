@@ -14,8 +14,8 @@
       "name": "development",
       "credentials": [
         {
-          "accessKey": "openpencil",
-          "secretKey": "openpencil-development-secret"
+          "accessKey": "onnich",
+          "secretKey": "onnich-development-secret"
         }
       ],
       "actions": ["Admin", "Read", "List", "Write"]

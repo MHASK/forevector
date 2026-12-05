@@ -2,16 +2,16 @@ import { expect, test } from 'bun:test'
 
 import { deflateSync } from 'fflate'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer, writeFigArchive } from '@open-pencil/fig'
-import type { GUID } from '@open-pencil/kiwi/fig'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { parseFigBuffer, writeFigArchive } from '@onnich/fig'
+import type { GUID } from '@onnich/kiwi/fig'
 import {
   getCompiledSchema,
   getSchemaBytes,
   initCodec,
   type NodeChange
-} from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
+} from '@onnich/kiwi/fig/codec'
+import { guidToString } from '@onnich/kiwi/fig/guid'
 
 import { readerDiagnostics } from '#core/kiwi/fig/session/document-state'
 

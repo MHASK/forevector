@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { PrototypeTransition } from '@open-pencil/scene-graph'
+import type { PrototypeTransition } from '@onnich/scene-graph'
 
 import {
   ANIMATION_KINDS,
@@ -23,7 +23,7 @@ import { prototypePanelTheme } from '@/theme/forevector/prototype/panel'
 import { usePrototypeLabels } from './labels'
 
 /**
- * Forevector: how an action's destination comes in: Instant or an animation, its direction,
+ * How an action's destination comes in: Instant or an animation, its direction,
  * duration and easing (the easing editor variables use), and whether moving styles animate the
  * layers both frames name alike, as Figma's Animation group in an interaction's details.
  */

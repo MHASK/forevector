@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * Forevector: Tomadora for x86-64 Linux, as a .deb and an AppImage, added to the GitHub release
+ * Onnich for x86-64 Linux, as a .deb and an AppImage, added to the GitHub release
  * `release:mac` publishes, so one `latest.json` serves both (README.md, Forevector releases).
  *
  *   bun run release:linux build --out <dir>   on x86-64 Linux: builds both bundles into <dir>
@@ -32,14 +32,18 @@ import { parseArgs } from 'node:util'
 import { minisignPublicKey, verifyMinisign } from '#release/native/minisign'
 import { assertSignedVersion } from '#release/native/signature'
 import { releaseVersionSchema } from '#release/version'
+import { compact } from 'es-toolkit/array'
 import { decode } from 'js-base64'
 import * as v from 'valibot'
 
 import {
+  remapPathFlags,
   resolveWorkspaceRoot,
   runCommand,
+  withRustflags,
   type CommandRequest
-} from '@open-pencil/package-artifacts-tools'
+} from '@onnich/package-artifacts-tools'
+import { sleep } from '@onnich/std/timing'
 
 import { cargoVersion, feedURL, releaseConfigSchema, releaseTag, type UpdaterFeed } from './feed.ts'
 import {
@@ -67,8 +71,10 @@ const { positionals, values: options } = parseArgs({
 })
 const [command] = positionals
 
-/** How many times, 30 s apart, the published feed is read again before giving up. */
+/** How many times, `FEED_RETRY_MS` apart, the published feed is read again before giving up. */
 const FEED_ATTEMPTS = 20
+/** How long to wait before reading the published feed again: a new release takes a while to show. */
+const FEED_RETRY_MS = 30_000
 const BUILD_TIMEOUT_MS = 180 * 60_000
 const UPLOAD_TIMEOUT_MS = 30 * 60_000
 
@@ -166,7 +172,7 @@ async function build(out: string) {
   const targetDir = process.env.CARGO_TARGET_DIR ?? join(root, 'target')
   // A string, so the target type-checks before and after mcp-server.ts learns Linux.
   const target: string = LINUX_TARGET
-  const mcpServerDir = join(targetDir, 'tomadora-mcp', target)
+  const mcpServerDir = join(targetDir, 'onnich-mcp', target)
   const bundleDir = join(targetDir, target, 'release', 'bundle')
   await rm(bundleDir, { recursive: true, force: true })
   // The bundler writes each bundle's type (deb, AppImage) into this binary in place, which the
@@ -200,7 +206,9 @@ async function build(out: string) {
       env: environment({
         FOREVECTOR_UPDATER_FEED: feed,
         FOREVECTOR_UPDATER_PUBKEY: publicKeyText,
-        VITE_FOREVECTOR_TEAM_SERVER_URL: config.teamServer
+        VITE_FOREVECTOR_TEAM_SERVER_URL: config.teamServer,
+        // The app names its Rust sources without this machine's folders, as the wasm modules do.
+        ...withRustflags(remapPathFlags({ root, targetDir }))
       })
     }
   )
@@ -218,10 +226,10 @@ async function build(out: string) {
     }
   }
   // The package's files as tar names them (`usr/bin/…`, or `./usr/bin/…` from other dpkg-debs).
-  const members = (await run('dpkg-deb', ['-c', deb])).stdout
+  const listed = (await run('dpkg-deb', ['-c', deb])).stdout
     .split('\n')
     .map((line) => line.trim().split(/\s+/).at(-1) ?? '')
-    .filter(Boolean)
+  const members = compact(listed)
   const member = (path: string) => members.find((name) => name.replace(/^\.\//, '') === path)
   const extract = async (name: string) =>
     (await run('sh', ['-c', 'dpkg-deb --fsys-tarfile "$0" | tar -xO "$1"', deb, name])).stdout
@@ -247,9 +255,12 @@ async function build(out: string) {
   )
   if (!desktopEntry) throw new Error(`${assets.deb} has no desktop entry`)
   const entry = await extract(desktopEntry)
-  // Invitations and shared files open in the app through tomadora:// links.
-  if (!/^MimeType=.*x-scheme-handler\/tomadora(;|$)/m.test(entry)) {
-    throw new Error(`${desktopEntry} does not register tomadora:// links:\n${entry}`)
+  // Invitations and shared files open in the app through onnich:// links, and through the links
+  // the release before the rename wrote.
+  for (const scheme of ['onnich', 'tomadora']) {
+    if (!new RegExp(`^MimeType=.*x-scheme-handler/${scheme}(;|$)`, 'm').test(entry)) {
+      throw new Error(`${desktopEntry} does not register ${scheme}:// links:\n${entry}`)
+    }
   }
   console.log(`${desktopEntry}:\n${entry.trim()}`)
 
@@ -392,7 +403,7 @@ async function publish(dir: string) {
   let absent = await missing()
   for (let attempt = 1; absent.length > 0 && attempt <= FEED_ATTEMPTS; attempt++) {
     console.log(`The feed does not offer ${absent.join(', ')} yet; checking again in 30 s`)
-    await new Promise((resolve) => setTimeout(resolve, 30_000))
+    await sleep(FEED_RETRY_MS)
     absent = await missing()
   }
   if (absent.length > 0) {

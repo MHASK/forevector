@@ -1,12 +1,12 @@
 ---
 layout: doc
 title: Guide d’utilisation
-description: Comment concevoir dans OpenPencil — se repérer, dessiner, créer un design system, utiliser l’IA, vérifier et partager votre travail.
+description: Comment concevoir dans Onnich — se repérer, dessiner, créer un design system, utiliser l’IA, vérifier et partager votre travail.
 ---
 
 # Guide d’utilisation
 
-Comment concevoir dans OpenPencil, regroupé selon ce que vous voulez faire. Vous débutez ? Commencez par [Premiers pas](/fr/getting-started).
+Comment concevoir dans Onnich, regroupé selon ce que vous voulez faire. Vous débutez ? Commencez par [Premiers pas](/fr/getting-started).
 
 ::: tip Raccourcis
 Certaines pages affichent les raccourcis de votre clavier, que vous pouvez changer en bas de la barre latérale. Les autres utilisent les touches Mac : <kbd>⌘</kbd> correspond à <kbd>Ctrl</kbd> sous Windows et Linux, <kbd>⌥</kbd> à <kbd>Alt</kbd> et <kbd>⇧</kbd> à <kbd>Shift</kbd>.
@@ -14,7 +14,7 @@ Certaines pages affichent les raccourcis de votre clavier, que vous pouvez chang
 
 ## Bien démarrer
 
-- [Premiers pas](/fr/getting-started) — ouvrir OpenPencil, se repérer et réaliser un premier design
+- [Premiers pas](/fr/getting-started) — ouvrir Onnich, se repérer et réaliser un premier design
 - [Créer une carte adaptative](./responsive-card) — un premier projet, pas à pas : une carte qui s’adapte à toutes les largeurs
 - [Venir de Figma](./coming-from-figma) — importer vos fichiers et calques Figma, et ce qui fonctionne différemment
 - [Venir de pen.dev](./coming-from-pen-dev) — ouvrir des fichiers `.pen` et continuer à travailler avec votre agent IA
@@ -50,16 +50,15 @@ Certaines pages affichent les raccourcis de votre clavier, que vous pouvez chang
 - [Vérifier les designs](./checking-designs) — repérer le texte difficile à lire, les commandes trop petites pour être touchées et les couleurs qui devraient utiliser une variable
 - [Exportation](./exporting) — images, PDF, diapositives et copie vers d’autres applications
 - [Collaboration](./collaboration) — modifier un fichier à plusieurs
-- [OpenPencil Cloud](/cloud/) — des fichiers sur OpenPencil Cloud ou sur le serveur de votre équipe
+- [Onnich Cloud](/cloud/) — des fichiers sur Onnich Cloud ou sur le serveur de votre équipe
 - [Stockage cloud](./cloud-storage) — des fichiers et des bibliothèques dans votre propre bucket compatible S3
 
-## À propos d’OpenPencil
+## À propos d’Onnich
 
-- [Fonctionnalités](/fr/overview/features) — ce que fait OpenPencil
-- [Comparaison](/fr/overview/comparison/) — comment il se compare aux autres outils de design
-- [Confidentialité](/fr/overview/privacy) — ce qu’OpenPencil envoie sur le réseau, et comment le désactiver
+- [Fonctionnalités](/fr/overview/features) — ce que fait Onnich
+- [Confidentialité](/fr/overview/privacy) — ce qu’Onnich envoie sur le réseau, et comment le désactiver
 
 ## Référence
 
 - [Raccourcis clavier](/reference/keyboard-shortcuts) — tous les raccourcis, pour Mac ainsi que pour Windows et Linux
-- [Matrice des fonctionnalités Figma](/fr/reference/figma-compatibility) — les fonctionnalités Figma prises en charge par OpenPencil
+- [Matrice des fonctionnalités Figma](/fr/reference/figma-compatibility) — les fonctionnalités Figma prises en charge par Onnich

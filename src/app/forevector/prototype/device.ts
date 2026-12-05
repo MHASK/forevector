@@ -1,10 +1,10 @@
-import type { PrototypeDevice, SceneNode } from '@open-pencil/scene-graph'
-import type { Color, Vector } from '@open-pencil/scene-graph/primitives'
+import type { PrototypeDevice, SceneNode } from '@onnich/scene-graph'
+import type { Color, Vector } from '@onnich/scene-graph/primitives'
 
 import { FRAME_PRESET_CATEGORIES, type FramePresetCategory } from '@/app/editor/frame-presets'
 
 /**
- * Forevector: the device a prototype plays in. Its presets are the frame tool's phone, tablet and
+ * The device a prototype plays in. Its presets are the frame tool's phone, tablet and
  * desktop sizes; a file keeps one as a custom size named by the preset's ID, so a file from
  * elsewhere keeps its own preset as it was. The player draws a device as a plain outline.
  */

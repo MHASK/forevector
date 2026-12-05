@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { computed, ref } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { ApprovalMode } from '@/app/forevector/teammates/room-agent/protocol'
 import { useRoomAgent } from '@/app/forevector/teammates/room-agent/use-room-agent'
@@ -51,7 +51,7 @@ function submit(key: string, hostPeerId: string | null) {
 </script>
 
 <template>
-  <!-- Forevector: Share's own section, 12 below its footnote in the popover's 12/16 type and
+  <!-- Share's own section, 12 below its footnote in the popover's 12/16 type and
        32px controls, without a dividing line. -->
   <section class="mt-3" data-test-id="room-agent">
     <div class="mb-1.5 text-xs leading-4 font-medium text-gray-1">{{ t.sharedAgent }}</div>

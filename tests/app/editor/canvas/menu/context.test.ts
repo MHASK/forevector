@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { Editor } from '@open-pencil/core'
-import type { EditorCommandId } from '@open-pencil/vue/editor/commands'
-import type { MenuEntry } from '@open-pencil/vue/editor/menu-model'
+import type { Editor } from '@onnich/core'
+import type { EditorCommandId } from '@onnich/vue/editor/commands'
+import type { MenuEntry } from '@onnich/vue/editor/menu-model'
 
 import {
   buildCanvasMenu,
@@ -48,7 +48,7 @@ function outline(entries: readonly MenuEntry[]): string[] {
 }
 
 describe('buildCanvasMenu', () => {
-  // Forevector: Copy link and Copy as by Copy, Copy and Paste properties after the pastes.
+  // Copy link and Copy as by Copy, Copy and Paste properties after the pastes.
   test('a layer gets the clipboard, Copy as, its properties and its commands', () => {
     expect(outline(buildCanvasMenu({ ...state, target: 'layer' }, sources))).toEqual([
       'copy',
@@ -110,7 +110,7 @@ describe('buildCanvasMenu', () => {
     ])
   })
 
-  // Forevector: the reference's short menu over empty canvas, cursor chat only in a room.
+  // The reference's short menu over empty canvas, cursor chat only in a room.
   test('empty canvas gets the pastes, the frames, then how the canvas looks', () => {
     const empty = { ...state, hasSelection: false, target: 'canvas' } as const
     expect(outline(buildCanvasMenu(empty, sources))).toEqual([

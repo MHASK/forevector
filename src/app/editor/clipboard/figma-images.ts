@@ -1,8 +1,8 @@
 import { uniq } from 'es-toolkit'
 import * as v from 'valibot'
 
-import { computeImageHash } from '@open-pencil/scene-graph/images'
-import { DEADLINE_MS } from '@open-pencil/std/timing'
+import { computeImageHash } from '@onnich/scene-graph/images'
+import { DEADLINE_MS } from '@onnich/std/timing'
 
 import { tauriFetch } from '@/app/tauri/http'
 

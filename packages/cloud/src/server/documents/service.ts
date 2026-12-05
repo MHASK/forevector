@@ -291,7 +291,7 @@ export function createDocumentService(
       workspaceId: string,
       input: CreateDocumentInput
     ): Promise<DocumentSummary> {
-      // Forevector: a project's files are added by those who may add files there.
+      // A project's files are added by those who may add files there.
       const access = await loadWorkspaceAccess(database, userId, workspaceId)
       if (!access) throw new DocumentNotFoundError()
       const projectId = input.projectId ?? null

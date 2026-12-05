@@ -1,8 +1,8 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph } from '@onnich/scene-graph'
 import {
   createCommentReply,
   createCommentThread,
@@ -12,8 +12,8 @@ import {
   replyToCommentThread,
   toggleReaction,
   writeComments
-} from '@open-pencil/scene-graph/comments'
-import { uint8ArrayToArrayBuffer } from '@open-pencil/test-support/paths'
+} from '@onnich/scene-graph/comments'
+import { uint8ArrayToArrayBuffer } from '@onnich/test-support/paths'
 
 const AT = '2026-12-04T10:00:00.000Z'
 const LATER = '2026-12-04T10:05:00.000Z'

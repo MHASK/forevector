@@ -1,9 +1,9 @@
 import { describe, test, expect } from 'bun:test'
 
-import { fitCircleArc, isClosedThinCrescent } from '@open-pencil/core/vector'
-import type { VectorNetwork } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { fitCircleArc, isClosedThinCrescent } from '@onnich/core/vector'
+import type { VectorNetwork } from '@onnich/scene-graph'
+import type { Vector } from '@onnich/scene-graph/primitives'
+import { expectDefined } from '@onnich/test-support/assert'
 function makeAnnularWedge(
   cx: number,
   cy: number,

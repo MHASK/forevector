@@ -3,7 +3,7 @@ import { tv } from 'tailwind-variants'
 import { floatingMotion, floatingSurface } from '@/theme/overlay'
 
 /**
- * Forevector: the measured menu. The panel is the translucent panel grey, radius 12.5, padded 4
+ * The measured menu. The panel is the translucent panel grey, radius 12.5, padded 4
  * above and below (forevector/chrome.css draws its surface), at 12/16. A row is 24 tall, padded
  * 3.5 20 4.5 8, its icons 14px in gray-2 and 4 from the label, its shortcut 12px in gray-3 at the
  * end; under the pointer it turns the menu blue with white text and icons. A disabled row fades

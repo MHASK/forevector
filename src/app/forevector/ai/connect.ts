@@ -1,7 +1,7 @@
 import { useEventListener } from '@vueuse/core'
 import { computed, shallowRef, watch } from 'vue'
 
-import { acpAgentFor, IS_BROWSER, providerKind } from '@open-pencil/core/constants'
+import { acpAgentFor, IS_BROWSER, providerKind } from '@onnich/core/constants'
 
 import { agentSetupView } from '@/app/ai/agents/setup/view'
 import { isConfigured } from '@/app/ai/chat/storage'
@@ -25,7 +25,7 @@ import { useAIOnboarding } from '@/app/ai/models/settings/onboarding/use'
 import { detectUserAgent } from '@/app/tauri/command'
 
 /**
- * Forevector: connecting AI, as Aura's first-run Agents step (aura-shell
+ * Connecting AI, as Aura's first-run Agents step (aura-shell
  * `components/onboarding/ConnectAgentScreen.tsx`): one list of what can work on the canvas, each row
  * saying where it stands, and choosing one connects it then and there: an agent already signed in
  * is saved at once, one signed out signs in through its own browser login, a key gets one field,
@@ -415,7 +415,7 @@ export function useAIConnect() {
     failure.value = null
     current.value = access
     phase.value = 'connecting'
-    setup.signIn(access, { keyLabel: 'Tomadora' })
+    setup.signIn(access, { keyLabel: 'Onnich' })
     const stop = watch(
       () => setup.signInStatus(access),
       (status) => {

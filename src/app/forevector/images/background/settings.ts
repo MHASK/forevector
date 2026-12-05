@@ -1,11 +1,11 @@
 /**
- * Forevector: Settings › Integrations › Remove background: who removes backgrounds, and the
+ * Settings › Integrations › Remove background: who removes backgrounds, and the
  * fal or Recraft key, which is the one vectorization uses, so a service needs its key once.
  */
 import { tryOnScopeDispose } from '@vueuse/core'
 import { computed, ref, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useVectorizeSettings } from '@/app/editor/vectorize/settings/use'
 import { settingsErrorMessage } from '@/app/settings/credentials/errors'

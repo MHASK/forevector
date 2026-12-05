@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import HairlineDrawing from '../HairlineDrawing.vue'
 
-/** Forevector: stacked artboards with the front one selected, and a pen: the first thing you will make. */
+/** Stacked artboards with the front one selected, and a pen: the first thing you will make. */
 </script>
 
 <template>

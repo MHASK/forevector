@@ -3,19 +3,19 @@ import { afterEach, describe, expect, test } from 'bun:test'
 
 import * as Y from 'yjs'
 
-import { decodeNodeFromYjs, syncEncodedNodeToYMap } from '@open-pencil/collab'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
+import { decodeNodeFromYjs, syncEncodedNodeToYMap } from '@onnich/collab'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
 import {
   DESIGN_JSX_ELEMENTS,
   DESIGN_JSX_HELPERS,
   transformDesignJSXProgram
-} from '@open-pencil/design-jsx'
+} from '@onnich/design-jsx'
 import {
   SCRIPT_PARAMS_MAX as MCP_SCRIPT_PARAMS_MAX,
   SCRIPT_SOURCE_MAX as MCP_SCRIPT_SOURCE_MAX,
   SCRIPT_TOOLS
-} from '@open-pencil/mcp/tools'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@onnich/mcp/tools'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import {
   resolveDesignJSXValidationLimits,

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { CommentThread } from '@open-pencil/scene-graph'
-import { reviewState } from '@open-pencil/scene-graph/comments'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { CommentThread } from '@onnich/scene-graph'
+import { reviewState } from '@onnich/scene-graph/comments'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { myReviewerIn } from '@/app/forevector/reviews/actions'
@@ -46,7 +46,7 @@ const line = computed(() => {
 </script>
 
 <template>
-  <!-- Forevector: a review's replies line in the comments list: its replies and where it stands
+  <!-- A review's replies line in the comments list: its replies and where it stands
        for you, "1 reply · 1 of 2 approved", "Approved" or "Changes asked". -->
   <span v-if="line" data-test-id="review-list-status">{{ line }}</span>
 </template>

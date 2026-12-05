@@ -2,7 +2,7 @@ import { isEqual } from 'es-toolkit'
 import * as v from 'valibot'
 import { computed, ref, toRaw, watch } from 'vue'
 
-import { OPEN_PENCIL_MCP_SERVER } from '@open-pencil/core/constants'
+import { ONNICH_MCP_SERVER } from '@onnich/core/constants'
 
 import { appCredentialServices } from '@/app/settings/credentials/app'
 import { credentialRef } from '@/app/settings/credentials/reference'
@@ -20,11 +20,11 @@ import type {
 export const MCP_CONNECTION_NAME_MAX_LENGTH = 80
 
 /**
- * Forevector: the names the app's own server goes by, `tomadora` and `open-pencil` from before the
- * rename, which a person's server may not take, nor `<name>_…`: an agent joins server and tool
+ * The names the app's own server goes by, now and before (`RESERVED_MCP_CONNECTION_NAMES`), which
+ * a person's server may not take, nor `<name>_…`: an agent joins server and tool
  * with `_`, so the desktop app refuses a session holding one (`desktop/src/host/acp.rs`).
  */
-const RESERVED_MCP_CONNECTION_NAMES = [OPEN_PENCIL_MCP_SERVER, 'open-pencil']
+const RESERVED_MCP_CONNECTION_NAMES = [ONNICH_MCP_SERVER, 'tomadora']
 
 /** Whether a person's MCP server may not take `name`, as the app's own server goes by it. */
 export function isReservedMCPConnectionName(name: string): boolean {

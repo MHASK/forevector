@@ -6,8 +6,8 @@ import { brand, targetFiles } from './config.ts'
 import type { BrandTarget } from './config.ts'
 import type { BrandFiles } from './web.ts'
 
-/** Tauri emits ICNS chunks from an unordered map; stabilize order without re-encoding images. */
-export function canonicalIcns(data: Buffer): Buffer {
+/** An ICNS file's chunks, each with its own 8-byte type and length header. */
+export function icnsChunks(data: Buffer): Buffer[] {
   assert.ok(data.length >= 8 && data.toString('ascii', 0, 4) === 'icns', 'Invalid ICNS header')
   assert.equal(data.readUInt32BE(4), data.length, 'Invalid ICNS length')
   const chunks: Buffer[] = []
@@ -19,8 +19,24 @@ export function canonicalIcns(data: Buffer): Buffer {
     offset += size
   }
   assert.ok(chunks.length > 0, 'Empty ICNS')
+  return chunks
+}
+
+/** Tauri emits ICNS chunks from an unordered map; stabilize order without re-encoding images. */
+export function canonicalIcns(data: Buffer): Buffer {
+  const chunks = icnsChunks(data)
   chunks.sort((a, b) => Buffer.compare(a.subarray(0, 4), b.subarray(0, 4)))
   return Buffer.concat([data.subarray(0, 8), ...chunks])
+}
+
+/** An ICO file's frames: each one's size, its 16-byte directory entry and its image bytes. */
+export function icoFrames(data: Buffer): { size: number; entry: Buffer; data: Buffer }[] {
+  const sizes = icoSizes(data)
+  return sizes.map((size, index) => {
+    const entry = data.subarray(6 + index * 16, 6 + index * 16 + 16)
+    const start = entry.readUInt32LE(12)
+    return { size, entry, data: data.subarray(start, start + entry.readUInt32LE(8)) }
+  })
 }
 
 export function icoSizes(data: Buffer): number[] {
@@ -64,9 +80,6 @@ export async function validateMaskable(data: Buffer): Promise<void> {
       )
       if (difference < 30) continue
       foreground++
-      // Forevector: the badge stands on the bottom edge, so the dino's jaw and neck run off it as
-      // in a portrait; the hat, eyes and snout, all above the middle, must stay in the safe circle.
-      if (y + 0.5 > info.height / 2) continue
       assert.ok(
         Math.hypot(x + 0.5 - info.width / 2, y + 0.5 - info.height / 2) <= radius,
         'Mark exceeds maskable safe circle'

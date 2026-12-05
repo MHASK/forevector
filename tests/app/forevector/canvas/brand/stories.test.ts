@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import { Window } from 'happy-dom'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { expectDefined } from '@onnich/test-support/assert'
+import { asDouble } from '@onnich/test-support/doubles'
 
 import {
   componentIndex,

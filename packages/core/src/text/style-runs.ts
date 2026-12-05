@@ -1,8 +1,8 @@
 import { omit } from 'es-toolkit/object'
 import { isEqual } from 'es-toolkit/predicate'
 
-import type { CharacterStyleOverride, StyleRun, TextDecoration } from '@open-pencil/scene-graph'
-import { appendStyleRun, characterOverrides, styleRunAt } from '@open-pencil/scene-graph/text'
+import type { CharacterStyleOverride, StyleRun, TextDecoration } from '@onnich/scene-graph'
+import { appendStyleRun, characterOverrides, styleRunAt } from '@onnich/scene-graph/text'
 
 export function getStyleAt(runs: readonly StyleRun[], index: number): CharacterStyleOverride {
   return styleRunAt(runs, index)?.style ?? {}

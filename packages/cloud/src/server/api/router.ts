@@ -1,8 +1,10 @@
+import { readRoomProtocolHeader, ROOM_PROTOCOL_HEADER } from '#cloud/contract'
 import type { CloudAPIEnvironment } from '#cloud/server/api/types'
 import type { CloudSessionResolver } from '#cloud/server/auth'
 import { createBillingRateLimits, type BillingTokenService } from '#cloud/server/billing'
 import type { CollaborationTicketService } from '#cloud/server/collaboration'
 import { createCollaborationRateLimits } from '#cloud/server/collaboration'
+import type { RoomProtocolService } from '#cloud/server/collaboration/room-protocol'
 import type { CommentService } from '#cloud/server/comments'
 import { createCommunityObjectRoutes, type CommunityService } from '#cloud/server/community'
 import type { CloudDatabase } from '#cloud/server/db'
@@ -47,10 +49,15 @@ export type CloudAPIServices = {
   billingTokens?: BillingTokenService
   workspaces: WorkspaceService
   workspaceMembers: WorkspaceMemberService
-  /** Forevector: teams, projects, groups, and workspace sign-in; without them, no such routes. */
+  /** Teams, projects, groups, and workspace sign-in; without them, no such routes. */
   teams?: TeamServices
-  /** Forevector: the server's copy of each project's work space; without it, no such routes. */
+  /** The server's copy of each project's work space; without it, no such routes. */
   work?: WorkService
+  /**
+   * Which room protocol each team file's live room uses; without it, every file's
+   * room uses protocol 1 and no editor is refused for its protocol.
+   */
+  roomProtocol?: RoomProtocolService
 }
 
 export function createPublicCloudAPIRouter(services: CloudAPIServices) {
@@ -132,7 +139,9 @@ export function createCloudAPIRouter(services: CloudAPIServices) {
           createCloudAPIProcedures(services),
           (context: Context<CloudAPIEnvironment>) => ({
             actor: context.get('actor'),
-            grantReach: context.get('grantReach')
+            grantReach: context.get('grantReach'),
+            // The room protocol the editor opens team files' rooms with.
+            roomProtocol: readRoomProtocolHeader(context.req.header(ROOM_PROTOCOL_HEADER))
           })
         )
       )

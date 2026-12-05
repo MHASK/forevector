@@ -28,9 +28,9 @@ vue-tsc is pinned to 3.3.11: later versions report "Cannot find name" for a `v-f
 
 ```json
 {
-  "@open-pencil/canvaskit": "workspace:*",
+  "@onnich/canvaskit": "workspace:*",
   "vue": "^3.5.41",
-  "@open-pencil/taffy": "workspace:*",
+  "@onnich/taffy": "workspace:*",
   "nanoevents": "^9.1.0",
   "sucrase": "^3.35.1",
   "reka-ui": "^2.10.3",

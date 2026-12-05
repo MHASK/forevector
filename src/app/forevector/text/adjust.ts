@@ -4,9 +4,9 @@
  * every selected text layer in one undo step. The steps are pure so they can be tested; the
  * commands read the selection when they run.
  */
-import { fontManager, type FamilyFace } from '@open-pencil/core/text'
-import type { SceneNode, TextLength } from '@open-pencil/scene-graph'
-import { faceLoadKey } from '@open-pencil/scene-graph/font-style'
+import { fontManager, type FamilyFace } from '@onnich/core/text'
+import type { SceneNode, TextLength } from '@onnich/scene-graph'
+import { faceLoadKey } from '@onnich/scene-graph/font-style'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import { loadFont } from '@/app/editor/fonts'

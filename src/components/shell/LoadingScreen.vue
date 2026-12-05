@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
-import { resolvedAppTheme } from '@/app/shell/theme'
 import BrandMark from '@/components/brand/BrandMark.vue'
 
 // The whole window while the app opens what it started with, drawn as the boot splash in
@@ -17,7 +16,8 @@ const libraryMessages = useMessages('panels/libraries')
     :aria-label="libraryMessages.loading"
     class="fixed inset-0 z-50 flex items-center justify-center bg-canvas"
   >
-    <BrandMark variant="app-icon" :appearance="resolvedAppTheme" decorative class="size-10" />
+    <!-- The mark in the text color, as the boot splash draws it (`src/splash/style.css`). -->
+    <BrandMark variant="mark" decorative class="size-10 text-surface" />
     <div
       class="absolute bottom-1/2 left-1/2 h-0.5 w-25 -translate-x-1/2 translate-y-10 overflow-hidden rounded-full bg-surface/8"
     >

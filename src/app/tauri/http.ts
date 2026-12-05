@@ -1,7 +1,7 @@
 import { Channel, invoke } from '@tauri-apps/api/core'
 
-import { randomHex } from '@open-pencil/std/random'
-import { abortReason, untilAborted } from '@open-pencil/std/timing'
+import { randomHex } from '@onnich/std/random'
+import { abortReason, untilAborted } from '@onnich/std/timing'
 
 import type { FetchFunction } from '@/app/http/types'
 

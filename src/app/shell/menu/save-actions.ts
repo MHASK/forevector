@@ -1,4 +1,4 @@
-import { isCanvasTextInput } from '@open-pencil/vue/canvas/text-edit'
+import { isCanvasTextInput } from '@onnich/vue/canvas/text-edit'
 
 import { saveDocument } from '@/app/cloud/integration'
 import { saveWithFeedback } from '@/app/document/io/save/feedback'
@@ -42,16 +42,16 @@ function onDocument(run: (store: EditorStore) => void): () => void {
 export function createSaveMenuActions() {
   return {
     save: onDocument((store) => {
-      // Forevector: a draft saved to a file branches from its next edit (versions/app/placed.ts).
+      // A draft saved to a file branches from its next edit (versions/app/placed.ts).
       void saveWithFeedback(() => savePlacing(store, () => saveDocument(store)), {
         key: store,
         isOpen: () => getTabForStore(store) !== undefined,
         hasUnsavedChanges: () => store.hasUnsavedChanges()
-        // Forevector: a save on a branch says so in the file header (versions/app/saved.ts).
+        // A save on a branch says so in the file header (versions/app/saved.ts).
       }).then((saved) => saved && noteSave(store))
     }),
     'save-as': onDocument((store) => {
-      // Forevector: the file saved to branches from its next edit (versions/app/placed.ts).
+      // The file saved to branches from its next edit (versions/app/placed.ts).
       void saveWithFeedback(() => savePlacing(store, () => store.saveFigFileAs()), {
         key: store,
         isOpen: () => getTabForStore(store) !== undefined,
@@ -59,11 +59,11 @@ export function createSaveMenuActions() {
       })
     }),
     'save-to': onDocument((store) => void openSaveTo(store)),
-    // Forevector: a git folder, and a version that is a commit there (forevector/git).
+    // A git folder, and a version that is a commit there (forevector/git).
     'save-to-git': onDocument((store) => void saveToGitFolder(store)),
     'open-git': () => void openGitFolder(),
     'save-version': onDocument((store) => openSaveVersion(store)),
-    // Forevector: every file's version history, local and shared alike (versions/history).
+    // Every file's version history, local and shared alike (versions/history).
     'version-history': onDocument((store) => openFileHistory(store))
   }
 }

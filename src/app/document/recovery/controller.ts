@@ -18,7 +18,7 @@ interface DocumentRecoveryOptions {
   version: () => number
   buildFigFile: () => Promise<Uint8Array> | Uint8Array
   /** The copy's Home card cover, drawn with the document as `buildFigFile` writes it. */
-  buildCover?: () => Uint8Array | null
+  buildCover?: () => Promise<Uint8Array | null>
   /**
    * Whether autosave writes the document's edits to its own source, which then keeps them; a file
    * saved only by hand still needs a recovery copy of what is unsaved.
@@ -31,6 +31,12 @@ interface DocumentRecoveryOptions {
   timing?: RecoveryCopyTiming
   /** The clock copies are timed by, in milliseconds; tests control it. */
   now?: () => number
+  /**
+   * Resolves once input stops, which a copy written by itself waits for; one asked
+   * for, as the tab closes, does not. Written under a gesture or as it dropped, a copy's 150 ms
+   * on the main thread were a frame of that long.
+   */
+  whenInputStops?: () => Promise<unknown>
 }
 
 export interface DocumentRecoveryController {
@@ -52,7 +58,8 @@ export function createDocumentRecovery({
   store = getRecoveryStore(),
   recoveryId = createCanvasId(),
   timing = RECOVERY_COPY_TIMING,
-  now: clock = () => performance.now()
+  now: clock = () => performance.now(),
+  whenInputStops
 }: DocumentRecoveryOptions): DocumentRecoveryController {
   let id = recoveryId
   let protectedVersion = currentVersion()
@@ -68,9 +75,9 @@ export function createDocumentRecovery({
   let copyTimer: ReturnType<typeof setTimeout> | undefined
 
   /** A copy without a cover still keeps the work, so a failed drawing never stops the write. */
-  function drawCover(): Uint8Array | null {
+  async function drawCover(): Promise<Uint8Array | null> {
     try {
-      return buildCover?.() ?? null
+      return (await buildCover?.()) ?? null
     } catch (error) {
       console.warn('[Recovery] Could not draw the cover:', error)
       return null
@@ -82,8 +89,10 @@ export function createDocumentRecovery({
     if (autosaves() || requestedVersion === protectedVersion) return
     const version = requestedVersion
     const started = clock()
-    const cover = drawCover()
+    // The file is built first, as the document stands; the cover then draws over
+    // slices of the main thread, which may wait for input to stop.
     const bytes = await buildFigFile()
+    const cover = await drawCover()
     if (generation !== lifecycleGeneration || autosaves() || !isEnabled()) return
     await store.write({
       id,
@@ -136,7 +145,8 @@ export function createDocumentRecovery({
       return
     }
     pendingSince = null
-    void persistNow().catch((error) => console.warn('[Recovery] Snapshot failed:', error))
+    const write = whenInputStops ? whenInputStops().then(persistNow) : persistNow()
+    void write.catch((error) => console.warn('[Recovery] Snapshot failed:', error))
   }
 
   const stopVersionWatch: WatchHandle = watch(currentVersion, scheduleCopy)

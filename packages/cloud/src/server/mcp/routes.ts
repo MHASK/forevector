@@ -11,7 +11,7 @@ import {
 import type { CloudAPIEnvironment } from '#cloud/server/api'
 import { resourceChallenge } from '#cloud/server/oauth'
 import {
-  // eslint-disable-next-line @open-pencil/structure/no-mixed-case-acronym-identifiers -- Upstream export spelling.
+  // eslint-disable-next-line @onnich/structure/no-mixed-case-acronym-identifiers -- Upstream export spelling.
   createMcpHandler as createMCPHandler,
   McpServer,
   type AuthInfo
@@ -75,9 +75,9 @@ export function createMCPRoutes(dependencies: MCPRouteDependencies) {
   }
   const handler = createMCPHandler(
     ({ authInfo }) => {
-      // Forevector: the server product's name, and the app's for a paired editor.
+      // The server product's name, and the app's for a paired editor.
       const server = new McpServer(
-        { name: 'Tomadora Cloud', version: CLOUD_PROTOCOL_VERSION },
+        { name: 'Onnich Cloud', version: CLOUD_PROTOCOL_VERSION },
         { instructions: MCP_INSTRUCTIONS }
       )
       if (!authInfo) return server
@@ -85,7 +85,7 @@ export function createMCPRoutes(dependencies: MCPRouteDependencies) {
       const callPaired = dependencies.callPairedTool
       if (pairing.success && callPaired) {
         const paired = new McpServer(
-          { name: 'Tomadora', version: CLOUD_PROTOCOL_VERSION },
+          { name: 'Onnich', version: CLOUD_PROTOCOL_VERSION },
           { instructions: PAIRED_INSTRUCTIONS }
         )
         registerPairedDesignTools(paired, (call) =>

@@ -74,7 +74,7 @@
   "animationsSystem": "システム設定に従う",
   "animationsOff": "オフ",
   "windowFrame": "タイトルバー",
-  "windowFrameDescription": "コンパクトにすると、タブがタイトルバーに入り、Tomadora 独自のウインドウボタンが表示されます。",
+  "windowFrameDescription": "コンパクトにすると、タブがタイトルバーに入り、Onnich 独自のウインドウボタンが表示されます。",
   "windowFrameCompact": "コンパクト",
   "windowFrameSystem": "システム",
   "accentColor": "アクセントカラー",
@@ -133,5 +133,11 @@
   "nudgeAmount": "移動量",
   "nudgeAmountDescription": "矢印キーで選択範囲を移動する距離です。",
   "smallNudge": "小さい移動",
-  "bigNudge": "大きい移動"
+  "bigNudge": "大きい移動",
+  "renderer": "レンダラー",
+  "rendererDescription": "このデバイスでキャンバスを描画する方法です。大きなファイルでは GPU のほうが高速です。",
+  "rendererAuto": "自動",
+  "rendererGpu": "GPU（ベータ）",
+  "rendererClassic": "クラシック",
+  "rendererGpuUnavailable": "GPU には WebGPU または WebGL 2 が必要ですが、このデバイスにはないため、キャンバスはクラシックで描画されます。"
 }

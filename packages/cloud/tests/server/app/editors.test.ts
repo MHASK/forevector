@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-// Forevector: Tomadora's names.
-import { CLOUD_EDITOR_VERSION_HEADER, LEGACY_CLOUD_EDITOR_VERSION_HEADER } from '#cloud/contract'
+// Onnich's names.
+import { CLOUD_EDITOR_VERSION_HEADER } from '#cloud/contract'
 import { requireMinimumEditor } from '#cloud/server/app/editors'
 import { Hono } from 'hono'
 
@@ -11,8 +11,8 @@ function server(minimum: string | undefined) {
     .get('/api/me', (context) => context.text('ok'))
 }
 
-function ask(app: Hono, version?: string, header: string = CLOUD_EDITOR_VERSION_HEADER) {
-  const headers: Record<string, string> = version ? { [header]: version } : {}
+function ask(app: Hono, version?: string) {
+  const headers: Record<string, string> = version ? { [CLOUD_EDITOR_VERSION_HEADER]: version } : {}
   return app.request('/api/me', { headers })
 }
 
@@ -31,12 +31,8 @@ describe('minimum editor version', () => {
     expect((await ask(server('0.17.0'), '0.18.1')).status).toBe(200)
   })
 
-  test('reads the version in Tomadora’s header, or upstream’s from apps before the rename', async () => {
+  test('reads the version in Onnich’s header', () => {
     expect(CLOUD_EDITOR_VERSION_HEADER).toBe('X-Tomadora-Editor-Version')
-    const legacy = (version: string) =>
-      ask(server('0.17.0'), version, LEGACY_CLOUD_EDITOR_VERSION_HEADER)
-    expect((await legacy('0.16.4')).status).toBe(426)
-    expect((await legacy('0.18.0')).status).toBe(200)
   })
 
   test('serves requests that name no version, and every editor when no minimum is set', async () => {

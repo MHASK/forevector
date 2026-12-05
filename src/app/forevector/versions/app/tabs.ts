@@ -1,5 +1,5 @@
 /**
- * Forevector: which tabs show a branch, and where each main file was opened from this session, so
+ * Which tabs show a branch, and where each main file was opened from this session, so
  * the branch menu knows what the tab in front is and can open main again. A tab not listed shows
  * a file's main line.
  */

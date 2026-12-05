@@ -1,4 +1,4 @@
-import type { DonationSource } from '@open-pencil/feedback/contract'
+import type { DonationSource } from '@onnich/feedback/contract'
 
 import { recordCampaignAction } from '@/app/campaigns'
 import { openExternalLink } from '@/app/shell/ui'

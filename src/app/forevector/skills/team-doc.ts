@@ -3,7 +3,7 @@ import { stringify as stringifyYAML } from 'yaml'
 import type * as Y from 'yjs'
 
 /**
- * Forevector: team skills, kept in a project space's Yjs document beside its tasks, so they reach
+ * Team skills, kept in a project space's Yjs document beside its tasks, so they reach
  * every member peer to peer and through the server's copy of the space. One root map, keyed by
  * the skill's name:
  *

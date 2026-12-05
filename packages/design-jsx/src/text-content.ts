@@ -6,16 +6,16 @@ import type {
   SceneNode,
   StyleRun,
   TextParagraphStyle
-} from '@open-pencil/scene-graph'
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
+} from '@onnich/scene-graph'
+import { createDefaultNode } from '@onnich/scene-graph/node-defaults'
 import {
   MAX_LIST_INDENTATION,
   paragraphCount,
   PLAIN_PARAGRAPH,
   trimParagraphStyles,
   appendStyleRun
-} from '@open-pencil/scene-graph/text'
-import { minOf } from '@open-pencil/std/arrays'
+} from '@onnich/scene-graph/text'
+import { minOf } from '@onnich/std/arrays'
 
 import { isComponentProperty } from './components/properties'
 import { parseScriptInput } from './schema'

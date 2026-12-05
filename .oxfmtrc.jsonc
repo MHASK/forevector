@@ -2,6 +2,8 @@
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   // Everything is formatted except what is laid out by hand, by another tool, or by a generator.
   "ignorePatterns": [
+    // Vendored crates, kept as their authors wrote them.
+    "vendor/",
     // Prose, hand-wrapped and translated.
     "**/*.md",
     // Workflows and configuration laid out by hand; Cargo's TOML follows Rust's conventions.
@@ -13,8 +15,8 @@
     "packages/feedback/worker-configuration.d.ts",
     "packages/demos/.webreel/",
     "packages/scene-graph/tests/connectors/*.json",
-    // Forevector: `.tomadora` golden folders hold the format's own canonical JSON, byte for byte.
-    "packages/core/tests/io/formats/tomadora/golden/",
+    // `.tomadora` golden folders hold the format's own canonical JSON, byte for byte.
+    "packages/core/tests/io/formats/onnich/golden/",
     "packages/mermaid/src/upstream/",
     "tools/release/release-packages/src/notices/rust.hbs"
   ],
@@ -28,16 +30,16 @@
     "order": "asc",
     "ignoreCase": true,
     "newlinesBetween": true,
-    "internalPattern": ["@open-pencil/", "@/", "#core/", "#vue/", "#cli/", "#mcp/", "#tests/"],
+    "internalPattern": ["@onnich/", "@/", "#core/", "#vue/", "#cli/", "#mcp/", "#tests/"],
     "customGroups": [
       {
         "groupName": "type-workspace",
-        "elementNamePattern": ["@open-pencil/**"],
+        "elementNamePattern": ["@onnich/**"],
         "modifiers": ["type"]
       },
       {
         "groupName": "workspace",
-        "elementNamePattern": ["@open-pencil/**"]
+        "elementNamePattern": ["@onnich/**"]
       },
       {
         "groupName": "type-app",

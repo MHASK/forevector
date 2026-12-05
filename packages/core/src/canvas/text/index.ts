@@ -1,6 +1,6 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
-import { textLanguageAt, textVerticalOffset } from '@open-pencil/scene-graph/text'
+import type { SceneNode } from '@onnich/scene-graph'
+import type { VisualBounds } from '@onnich/scene-graph/geometry'
+import { textLanguageAt, textVerticalOffset } from '@onnich/scene-graph/text'
 
 import { DEFAULT_FONT_FAMILY } from '#core/constants'
 import { shownCharacters, shownText } from '#core/text/case'
@@ -109,7 +109,7 @@ function observedGlyphReadiness(r: TextRenderer, node: SceneNode): NodeFontReadi
   )
     return 'ready'
 
-  // Forevector: the paragraph the text will be drawn with shows its coverage too, as laid out
+  // The paragraph the text will be drawn with shows its coverage too, as laid out
   // for drawing; text drawn any other way shapes a paragraph of its own for it.
   const missingOccurrences =
     withDrawnText(r, node, (prepared) => {
@@ -306,7 +306,7 @@ export function measureTextInkAsDrawn(
   const inkOf = (layout: TextLayout) =>
     textInkBounds(node, layout, textVerticalOffset(node, layout.getHeight()))
   const compute = () => {
-    // Forevector: the paragraph the text is drawn with, when it shares one, holds its ink too.
+    // The paragraph the text is drawn with, when it shares one, holds its ink too.
     const drawn = withDrawnText(r, node, (prepared) => inkOf(prepared.paragraph))
     if (drawn) return drawn.value
     const layout = buildParagraph(r, node, undefined, { halfLeading: true })

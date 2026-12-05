@@ -1,5 +1,5 @@
-import type { CommentThread } from '@open-pencil/scene-graph'
-import { messageStores } from '@open-pencil/vue/i18n'
+import type { CommentThread } from '@onnich/scene-graph'
+import { messageStores } from '@onnich/vue/i18n'
 
 import { cloudLayerLinkURL } from '@/app/cloud/integration'
 import type { EditorStore } from '@/app/editor/active-store'
@@ -10,14 +10,14 @@ import { isTauri } from '@/app/tauri/env'
 
 /**
  * Copy link, as in Figma: a link that opens the document and selects a layer in it, always in
- * Tomadora's own format. A Cloud document links to its address on its own server with
- * `?node=…`; a file on this computer links through the desktop app's `tomadora://` scheme by its
+ * Onnich's own format. A Cloud document links to its address on its own server with
+ * `?node=…`; a file on this computer links through the desktop app's `onnich://` scheme by its
  * name and the layer's, as the app's deep links do. A file the browser opened has no address.
  */
 
 /** The desktop app's link to open a file by name and select a layer by name. */
 export function desktopLayerLink(path: string, layerName: string): string {
-  const url = new URL('tomadora://open')
+  const url = new URL('onnich://open')
   url.searchParams.set('file', path.split(/[\\/]/).pop() ?? path)
   if (layerName) url.searchParams.set('node', layerName)
   return url.href

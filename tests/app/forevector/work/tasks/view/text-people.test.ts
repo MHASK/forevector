@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { DAY_MS, HOUR_MS, MINUTE_MS } from '@open-pencil/std/timing'
+import { DAY_MS, HOUR_MS, MINUTE_MS } from '@onnich/std/timing'
 
 import { peopleOf, taskAgents, taskPeople } from '@/app/forevector/work/tasks/view/people'
 import {

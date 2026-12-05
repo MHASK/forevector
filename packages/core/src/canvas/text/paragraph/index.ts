@@ -7,18 +7,13 @@ import type {
   TextFontFeatures,
   TextFontVariations,
   TextStyle
-} from '@open-pencil/canvaskit'
-import type {
-  CharacterStyleOverride,
-  ColorProfile,
-  SceneNode,
-  TextCase
-} from '@open-pencil/scene-graph'
-import { normalizeColor, toExtendedSRGB } from '@open-pencil/scene-graph/color'
-import { faceStyleKey, type NamedFace } from '@open-pencil/scene-graph/font-style'
-import { rangeFontStyle } from '@open-pencil/scene-graph/shared-styles'
-import { lineHeightPixels, styleRunPieces, textLengthPixels } from '@open-pencil/scene-graph/text'
-import { resolveNodeTextDirection } from '@open-pencil/scene-graph/text/direction'
+} from '@onnich/canvaskit'
+import type { CharacterStyleOverride, ColorProfile, SceneNode, TextCase } from '@onnich/scene-graph'
+import { normalizeColor, toExtendedSRGB } from '@onnich/scene-graph/color'
+import { faceStyleKey, type NamedFace } from '@onnich/scene-graph/font-style'
+import { rangeFontStyle } from '@onnich/scene-graph/shared-styles'
+import { lineHeightPixels, styleRunPieces, textLengthPixels } from '@onnich/scene-graph/text'
+import { resolveNodeTextDirection } from '@onnich/scene-graph/text/direction'
 
 import {
   pushParagraphStyle,
@@ -28,7 +23,7 @@ import {
 import type { TextRenderer } from '#core/canvas/text/renderer'
 import { DEFAULT_FONT_FAMILY, DEFAULT_FONT_SIZE } from '#core/constants'
 import { autoWidthWrapWidth } from '#core/layout/text-measurement'
-// Forevector: blank lines keep the paragraph's line height (`#core/text/blank-lines`).
+// Blank lines keep the paragraph's line height (`#core/text/blank-lines`).
 import { keepBlankLineHeights } from '#core/text/blank-lines'
 import { shownTextSlice } from '#core/text/case'
 import { ELLIPSIS } from '#core/text/ellipsis'

@@ -1,6 +1,6 @@
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { stringToGuid, UNSET_GUID } from '@open-pencil/kiwi/fig/guid'
-import type { CharacterStyleOverride, SceneNode } from '@open-pencil/scene-graph'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { stringToGuid, UNSET_GUID } from '@onnich/kiwi/fig/guid'
+import type { CharacterStyleOverride, SceneNode } from '@onnich/scene-graph'
 
 import {
   exportedStyleReference,

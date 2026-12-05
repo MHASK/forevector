@@ -1,6 +1,6 @@
 import { defineComponent } from 'vue'
 
-/** A Cloud component in a build without Cloud (`VITE_OPENPENCIL_CLOUD=off`): it renders nothing. */
+/** A Cloud component in a build without Cloud (`VITE_ONNICH_CLOUD=off`): it renders nothing. */
 function absent(name: string) {
   return defineComponent({ name, inheritAttrs: false, render: () => null })
 }
@@ -20,10 +20,12 @@ export const CloudDocumentStatusHost = absent('CloudDocumentStatusHost')
 export const CloudReportButton = absent('CloudReportButton')
 export const CloudVersionDialog = absent('CloudVersionDialog')
 export const CloudVersionHistory = absent('CloudVersionHistory')
-// Forevector: a workspace's teams and projects in Home's sidebar.
+// A workspace's places, teams and projects, and switcher items in Home's sidebar.
 export const CloudWorkspaceTree = absent('CloudWorkspaceTree')
-// Forevector: sharing and saving a canvas project on a team server, outside the editor.
+export const CloudWorkspacePlaces = absent('CloudWorkspacePlaces')
+export const CloudWorkspaceMenu = absent('CloudWorkspaceMenu')
+// Sharing and saving a canvas project on a team server, outside the editor.
 export const CloudDocumentShareDialog = absent('CloudDocumentShareDialog')
 export const CloudSaveToTeamDialog = absent('CloudSaveToTeamDialog')
-// Forevector: the first run's sign-in step, which signs in to a team server.
+// The first run's sign-in step, which signs in to a team server.
 export const CloudOnboardingSignIn = absent('CloudOnboardingSignIn')

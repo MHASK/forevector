@@ -3,14 +3,14 @@ import { clamp } from 'es-toolkit/math'
 import { invert, mapValues, pickBy } from 'es-toolkit/object'
 import { isEmptyObject } from 'es-toolkit/predicate'
 
-import type { PaintFilter } from '@open-pencil/kiwi/fig'
+import type { PaintFilter } from '@onnich/kiwi/fig'
 import type {
   CodeComponentId,
   Effect as KiwiEffect,
   Paint,
   VariableAliasValue
-} from '@open-pencil/kiwi/fig/codec'
-import { guidToString, stringToGuid } from '@open-pencil/kiwi/fig/guid'
+} from '@onnich/kiwi/fig/codec'
+import { guidToString, stringToGuid } from '@onnich/kiwi/fig/guid'
 import type {
   ColorProfile,
   Fill,
@@ -26,10 +26,10 @@ import type {
   GradientTransform,
   StrokeCap,
   StrokeJoin
-} from '@open-pencil/scene-graph'
-import { BLACK, UNSET_GLASS, UNSET_NOISE, UNSET_TEXTURE } from '@open-pencil/scene-graph/constants'
-import { densifyGradientStops, isFigmaShaderPaint } from '@open-pencil/scene-graph/paints'
-import type { Color, Matrix, Vector } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph'
+import { BLACK, UNSET_GLASS, UNSET_NOISE, UNSET_TEXTURE } from '@onnich/scene-graph/constants'
+import { densifyGradientStops, isFigmaShaderPaint } from '@onnich/scene-graph/paints'
+import type { Color, Matrix, Vector } from '@onnich/scene-graph/primitives'
 
 import { staticVariableData } from './variable/expression'
 
@@ -115,7 +115,7 @@ export function fillToKiwiPaint(fill: Fill): Paint {
 }
 
 /**
- * `fill` as a Kiwi paint, its colours in `profile`, the document's. Forevector: a gradient blending
+ * `fill` as a Kiwi paint, its colours in `profile`, the document's. A gradient blending
  * in OKLab or OKLCH is written with stops sampled in that space, since Figma blends only in sRGB;
  * its author's stops travel in the node's `gradientInterpolation` plugin data.
  */

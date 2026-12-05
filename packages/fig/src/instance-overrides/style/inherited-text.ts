@@ -6,7 +6,7 @@ import {
 } from '#fig/node-change/style/lookup'
 import { variableConsumptionEntries } from '#fig/node-change/variable/bindings'
 
-import type { NodeChange, VariableConsumptionEntry } from '@open-pencil/kiwi/fig/codec'
+import type { NodeChange, VariableConsumptionEntry } from '@onnich/kiwi/fig/codec'
 
 import { declareVariableBindingUnits } from '../bindings/variables'
 import type { InstanceOccurrence } from '../occurrence/types'

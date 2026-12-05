@@ -1,9 +1,5 @@
-import type { FontVariation } from '@open-pencil/scene-graph'
-import {
-  styleSpelling,
-  styleToWeight,
-  type FontFamilyStyle
-} from '@open-pencil/scene-graph/font-style'
+import type { FontVariation } from '@onnich/scene-graph'
+import { styleSpelling, styleToWeight, type FontFamilyStyle } from '@onnich/scene-graph/font-style'
 
 import { tableRecords, type TableRecord } from '#core/text/font/installed/sfnt'
 

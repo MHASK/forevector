@@ -1,17 +1,17 @@
 import { describe, expect, test } from 'bun:test'
 
-import { renderTree } from '@open-pencil/core/design-jsx'
+import { renderTree } from '@onnich/core/design-jsx'
 import {
   createSpecNode,
   readSpecMarkdown,
   renderSpecMarkdown,
   replaceSpecBlocks,
   specBlockState
-} from '@open-pencil/core/specs'
-import { Component, Rectangle } from '@open-pencil/design-jsx'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { readSpecBlock } from '@open-pencil/scene-graph/specs'
-import { makeSceneGraph } from '@open-pencil/test-support/scene'
+} from '@onnich/core/specs'
+import { Component, Rectangle } from '@onnich/design-jsx'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { readSpecBlock } from '@onnich/scene-graph/specs'
+import { makeSceneGraph } from '@onnich/test-support/scene'
 
 import {
   insertSpecBlock,

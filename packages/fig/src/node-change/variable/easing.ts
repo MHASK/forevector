@@ -1,13 +1,13 @@
 import * as v from 'valibot'
 
-import type { EasingDataValue } from '@open-pencil/kiwi/fig'
-import type { Easing } from '@open-pencil/scene-graph'
-import { easingSchema } from '@open-pencil/scene-graph/variables'
+import type { EasingDataValue } from '@onnich/kiwi/fig'
+import type { Easing } from '@onnich/scene-graph'
+import { easingSchema } from '@onnich/scene-graph/variables'
 
 /** The mass of every spring Figma writes; a record that leaves it out has this one. */
 const SPRING_MASS = 1
 
-/** An EASING value as a file stores it; one of a kind OpenPencil does not know is refused. */
+/** An EASING value as a file stores it; one of a kind Onnich does not know is refused. */
 export function easingFromKiwi(data: EasingDataValue): Easing {
   const { bezierEasing: bezier, springEasing: spring } = data.easingValue ?? {}
   return v.parse(easingSchema, {

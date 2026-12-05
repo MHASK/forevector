@@ -1,7 +1,7 @@
-import type { Editor } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { getAxisAlignedWorldBounds } from '@open-pencil/scene-graph/coordinate'
-import { computeSelectionBounds } from '@open-pencil/scene-graph/snap'
+import type { Editor } from '@onnich/core'
+import type { SceneNode } from '@onnich/scene-graph'
+import { getAxisAlignedWorldBounds } from '@onnich/scene-graph/coordinate'
+import { computeSelectionBounds } from '@onnich/scene-graph/snap'
 
 import { explicitSnapTargets } from '#vue/shared/input/snap/explicit-targets'
 import {
@@ -69,7 +69,7 @@ export function applyMoveSnap(
     editor,
     explicitSnapTargets(parentId, editor),
     [],
-    // Forevector: moving among siblings snaps to equal spacing, as in Figma.
+    // Moving among siblings snaps to equal spacing, as in Figma.
     { spacing: true }
   )
   editor.setSnapGuides(snap.guides)

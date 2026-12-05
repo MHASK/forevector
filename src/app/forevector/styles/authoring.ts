@@ -3,7 +3,7 @@
  * change needs first (every page's layers, so one not opened yet follows it too), Figma's "Select
  * all with this style", fresh names, and live edits that a drag makes one undo step of.
  */
-import type { SharedStyleKind, SharedStyleType } from '@open-pencil/scene-graph'
+import type { SharedStyleKind, SharedStyleType } from '@onnich/scene-graph'
 
 import type { EditorStore } from '@/app/editor/session/create'
 

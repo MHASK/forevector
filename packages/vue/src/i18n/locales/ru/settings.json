@@ -74,7 +74,7 @@
   "animationsSystem": "Как в системе",
   "animationsOff": "Выключены",
   "windowFrame": "Заголовок окна",
-  "windowFrameDescription": "В компактном режиме вкладки занимают заголовок окна, а кнопки окна рисует Tomadora.",
+  "windowFrameDescription": "В компактном режиме вкладки занимают заголовок окна, а кнопки окна рисует Onnich.",
   "windowFrameCompact": "Компактный",
   "windowFrameSystem": "Системный",
   "accentColor": "Акцентный цвет",
@@ -133,5 +133,11 @@
   "nudgeAmount": "Шаг сдвига",
   "nudgeAmountDescription": "На сколько клавиши со стрелками сдвигают выделение.",
   "smallNudge": "Малый шаг",
-  "bigNudge": "Большой шаг"
+  "bigNudge": "Большой шаг",
+  "renderer": "Отрисовка",
+  "rendererDescription": "Как холст рисуется на этом устройстве. GPU быстрее на больших файлах.",
+  "rendererAuto": "Автоматически",
+  "rendererGpu": "GPU (бета)",
+  "rendererClassic": "Классическая",
+  "rendererGpuUnavailable": "Для GPU нужен WebGPU или WebGL 2, а на этом устройстве их нет, поэтому холст рисуется классически."
 }

@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import { pageScene, waitForSettledScene } from '../page-scene'
 import type * as WideGamutScene from './scene'
@@ -37,7 +37,7 @@ export async function showWideGamutScene(
   page: Page,
   scene: 'createWideGamutScene' | 'createP3RenderingScene' = 'createWideGamutScene'
 ) {
-  await page.evaluate(() => window.openPencil?.getStore?.().setDocumentColorSpace('display-p3'))
+  await page.evaluate(() => window.onnich?.getStore?.().setDocumentColorSpace('display-p3'))
   const { frameId } = await pageScene<typeof WideGamutScene>(
     () => page,
     '/tests/helpers/canvas/color-space/scene.ts'
@@ -56,7 +56,7 @@ export async function focusWideGamutScene(page: Page, frameId: string) {
     const canvas = document.querySelector<HTMLCanvasElement>(
       '[data-test-id="scene-canvas-element"]'
     )
-    const viewport = window.openPencil?.getStore?.().getViewportSize()
+    const viewport = window.onnich?.getStore?.().getViewportSize()
     const dpr = window.devicePixelRatio || 1
     return (
       !!area &&
@@ -69,7 +69,7 @@ export async function focusWideGamutScene(page: Page, frameId: string) {
     )
   })
   await page.evaluate((id) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.onnich?.getStore?.()
     if (!store) throw new Error('Editor unavailable')
     store.select([id])
     store.zoomToSelection()
@@ -87,7 +87,7 @@ export async function sceneBufferState(page: Page) {
     if (!gl) throw new Error('Scene WebGL context unavailable')
     return {
       colorSpace: gl.drawingBufferColorSpace,
-      documentColorSpace: window.openPencil?.getStore?.().graph.documentColorSpace,
+      documentColorSpace: window.onnich?.getStore?.().graph.documentColorSpace,
       error: gl.getError()
     }
   })
@@ -96,7 +96,7 @@ export async function sceneBufferState(page: Page) {
 /** Starts a test from an sRGB document whose page is `pageColor`. */
 export async function resetDocumentProfile(page: Page, pageColor: Color) {
   await page.evaluate((color) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.onnich?.getStore?.()
     if (!store) throw new Error('Editor unavailable')
     store.setDocumentColorSpace('srgb')
     store.setPageColor(color)
@@ -106,7 +106,7 @@ export async function resetDocumentProfile(page: Page, pageColor: Color) {
 /** The document's color profile and its current page's stored color. */
 export function documentProfileState(page: Page) {
   return page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.onnich?.getStore?.()
     if (!store) throw new Error('Editor unavailable')
     return { space: store.state.documentColorSpace, pageColor: store.state.pageColor }
   })

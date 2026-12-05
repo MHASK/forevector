@@ -2,8 +2,8 @@ import {
   generatedFrameKind,
   generatedFrameOwner,
   generatedFrameText
-} from '@open-pencil/scene-graph/generated'
-import { defaultNodeName } from '@open-pencil/scene-graph/node-defaults'
+} from '@onnich/scene-graph/generated'
+import { defaultNodeName } from '@onnich/scene-graph/node-defaults'
 
 import type { EditorContext } from '#core/editor/types'
 

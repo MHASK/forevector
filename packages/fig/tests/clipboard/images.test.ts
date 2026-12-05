@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 
-import { clipboardImages, embedClipboardImages } from '@open-pencil/fig/clipboard'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { computeImageHash } from '@open-pencil/scene-graph/images'
+import { clipboardImages, embedClipboardImages } from '@onnich/fig/clipboard'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { computeImageHash } from '@onnich/scene-graph/images'
 
-// Forevector: a paste reads back the images a copy carries.
+// A paste reads back the images a copy carries.
 describe('clipboardImages', () => {
   it('returns the images a copy embedded, under the names its paints use', () => {
     const bytes = new Uint8Array([137, 80, 78, 71, 1, 2, 3, 4])

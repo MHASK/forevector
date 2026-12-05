@@ -1,35 +1,29 @@
 ---
 pageClass: guide
 title: Agenci programistyczni
-description: Używaj Claude Code, Codex, Cursora lub innego agenta programistycznego, którego już masz, jako AI w aplikacji desktopowej OpenPencil.
+description: Używaj Claude Code, Codex, Cursora lub innego agenta programistycznego, którego już masz, jako AI w aplikacji desktopowej Onnich.
 ---
 
 # Agenci programistyczni
 
-Aplikacja desktopowa może używać jako swojego AI agenta programistycznego, którego już masz: Claude Code, Codex, [Antigravity CLI](#antigravity), Gemini CLI, [Cursora](#cursor), [Grok Build](#grok-build) lub [Pi](#pi). Agent działa na twoim komputerze w ramach twojej subskrypcji, a OpenPencil daje mu narzędzia do pracy na płótnie.
+Aplikacja desktopowa może używać jako swojego AI agenta programistycznego, którego już masz: Claude Code, Codex, [Antigravity CLI](#antigravity), Gemini CLI, [Cursora](#cursor) lub [Grok Build](#grok-build). Agent działa na twoim komputerze w ramach twojej subskrypcji, a Onnich daje mu narzędzia do pracy na płótnie.
 
 Agenci programistyczni wymagają [aplikacji desktopowej](/pl/download): przeglądarka nie może uruchamiać programów na twoim komputerze.
 
 ## Konfigurowanie agenta
 
 1. Zainstaluj łącznik agenta, jak pokazuje jego sekcja poniżej. Claude Code i Codex nie potrzebują żadnego innego programu.
-2. Zainstaluj serwer MCP OpenPencil, który daje agentowi narzędzia do pracy na płótnie:
+2. Otwórz **Ustawienia → Modele → Uruchom konfigurację z przewodnikiem** i wybierz agenta w sekcji **Agenci programistyczni na tym komputerze**.
+3. Sprawdź, czy agent i serwer MCP Onnich, który daje agentowi narzędzia do pracy na płótnie, są widoczne jako zainstalowane. Aplikacja desktopowa zawiera serwer MCP, więc nie trzeba go instalować. **Zainstaluj adapter** instaluje łącznik za ciebie.
+4. Jeśli agent nie jest zalogowany, kliknij **Zaloguj się**. Konfiguracja z przewodnikiem pokazuje konto, którego używa agent, na przykład jego plan i adres e-mail.
 
-   ```sh
-   npm install -g @open-pencil/mcp
-   ```
-
-3. Otwórz **Ustawienia → Modele → Uruchom konfigurację z przewodnikiem** i wybierz agenta w sekcji **Agenci programistyczni na tym komputerze**.
-4. Sprawdź, czy agent i serwer MCP są widoczne jako zainstalowane. **Zainstaluj adapter** instaluje łącznik za ciebie.
-5. Jeśli agent nie jest zalogowany, kliknij **Zaloguj się**. Konfiguracja z przewodnikiem pokazuje konto, którego używa agent, na przykład jego plan i adres e-mail.
-
-**Narzędzia OpenPencil** pokazuje, czy agent ma dostęp do narzędzi płótna. **Sprawdź ponownie** sprawdza jeszcze raz, gdy coś zainstalujesz lub się zalogujesz.
+**Narzędzia Onnich** pokazuje, czy agent ma dostęp do narzędzi płótna. **Sprawdź ponownie** sprawdza jeszcze raz, gdy coś zainstalujesz lub się zalogujesz.
 
 Jeśli używasz już agenta w terminalu, może sam się skonfigurować: kliknij **Kopiuj prompt konfiguracji** na jego karcie i wklej prompt do agenta.
 
 ## Wybieranie modelu i trybu
 
-Agent to model jak każdy inny w **Ustawienia → Modele**, więc może być **Agentem projektowym**, wykonywać **Szybkie zadania**, pisać recenzje jako **Recenzja** albo, jeśli odczytuje obrazy, być modelem **Wizja**. W **Szybkich zadaniach** agent nadaje nazwy rozmowom, ale podsumowania nadal pisze agent projektowy, a Pi nie robi żadnej z tych rzeczy. Tego samego agenta możesz dodać dwa razy z różnymi ustawieniami.
+Agent to model jak każdy inny w **Ustawienia → Modele**, więc może być **Agentem projektowym**, wykonywać **Szybkie zadania**, pisać recenzje jako **Recenzja** albo, jeśli odczytuje obrazy, być modelem **Wizja**. W **Szybkich zadaniach** agent nadaje nazwy rozmowom, ale podsumowania nadal pisze agent projektowy. Tego samego agenta możesz dodać dwa razy z różnymi ustawieniami.
 
 W ustawieniach agenta:
 
@@ -104,23 +98,11 @@ curl -fsSL https://x.ai/cli/install.sh | bash
 
 W Windows użyj polecenia PowerShell z tamtej strony. Uruchom raz `grok login`, aby się zalogować.
 
-## Pi
-
-Pi działa przez program pomocniczy OpenPencil, który wymaga Node.js 22.15 lub nowszego albo Buna. Konfiguracja z przewodnikiem instaluje go jednym kliknięciem; możesz też zainstalować go sam:
-
-```sh
-npm install -g @open-pencil/harness
-```
-
-Pi korzysta z dostawców, do których zalogowałeś się w Pi, więc nie musisz wklejać żadnego klucza. Uruchom `pi`, zaloguj się przez `/login` i wybierz domyślny model przez `/model`. Aby użyć w OpenPencil innego modelu, wpisz go jako `provider/model` w ustawieniach Pi w OpenPencil. Z kluczem [AI Gateway](https://vercel.com/ai-gateway) Pi korzysta zamiast tego z bramy.
-
-Pi nie odczytuje obrazów. Po ponownym uruchomieniu Pi lub OpenPencil rozmowa toczy się dalej w nowej sesji Pi.
-
 ## Rozwiązywanie problemów
 
-- **Nie znaleziono po instalacji.** Aplikacje uruchamiane z Docka lub menu Start nie widzą wszystkich folderów, które widzi terminal. OpenPencil szuka w typowych folderach npm, Buna, Volty, mise i Homebrew. Jeśli twój jest gdzie indziej, dodaj go do `PATH` powłoki logowania i uruchom ponownie OpenPencil.
-- **Wymaga aktualizacji.** Wersja serwera MCP lub programu pomocniczego Pi nie pasuje do wersji aplikacji. Kliknij przycisk aktualizacji albo uruchom polecenie, które pokazuje konfiguracja z przewodnikiem, a potem **Sprawdź ponownie**.
-- **Agent nie ma dostępu do narzędzi OpenPencil** albo nie może edytować płótna. Sprawdź, czy serwer MCP jest widoczny w konfiguracji z przewodnikiem jako zainstalowany i czy działa w **Ustawienia → MCP**. Serwer o nazwie `tomadora` we własnym `config.toml` Codex nie przeszkadza: w czacie aplikacji Codex używa zamiast niego serwera samej aplikacji.
+- **Nie znaleziono po instalacji.** Aplikacje uruchamiane z Docka lub menu Start nie widzą wszystkich folderów, które widzi terminal. Onnich szuka w typowych folderach npm, Buna, Volty, mise i Homebrew. Jeśli twój jest gdzie indziej, dodaj go do `PATH` powłoki logowania i uruchom ponownie Onnich.
+- **Nie znaleziono serwera MCP.** Wydane wersje aplikacji desktopowej zawierają serwer MCP, ale kompilacja zbudowana ze źródeł już nie. Zainstaluj najnowszą wersję, a potem kliknij **Sprawdź ponownie**. Jeśli **Ustawienia → MCP** pokazują, że serwer nie pasuje do tej wersji, być może uruchomiła go inna kopia Onnich: zamknij ją, a potem uruchom Onnich ponownie.
+- **Agent nie ma dostępu do narzędzi Onnich** albo nie może edytować płótna. Sprawdź, czy serwer MCP jest widoczny w konfiguracji z przewodnikiem jako zainstalowany i czy działa w **Ustawienia → MCP**. Serwer o nazwie `onnich` we własnym `config.toml` Codex nie przeszkadza: w czacie aplikacji Codex używa zamiast niego serwera samej aplikacji.
 - **Agent prosi o zalogowanie.** Kliknij **Zaloguj się** w konfiguracji z przewodnikiem albo zaloguj się własnym poleceniem agenta, a potem wyślij wiadomość ponownie.
 
-Agent pracuje we własnym folderze w danych aplikacji OpenPencil, więc nie przejmuje ustawień projektów z twojego folderu domowego. Nadal używa jednak własnych ustawień, takich jak serwery MCP i reguły w `~/.codex` lub `~/.claude`.
+Agent pracuje we własnym folderze w danych aplikacji Onnich, więc nie przejmuje ustawień projektów z twojego folderu domowego. Nadal używa jednak własnych ustawień, takich jak serwery MCP i reguły w `~/.codex` lub `~/.claude`.

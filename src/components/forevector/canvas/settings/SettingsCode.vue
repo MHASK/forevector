@@ -42,7 +42,7 @@ const STEPS: Record<CodeTarget, string[]> = {
   js: ['Save it as tokens.ts and import the values in code, charts or native views.'],
   json: ['Plain W3C design tokens, for any other tool or build step.'],
   ci: [
-    'Run it from the Tomadora repository; it reads the project folder and its libraries.',
+    'Run it from the Onnich repository; it reads the project folder and its libraries.',
     'Add it to CI so the files rebuild on every change to tokens/.'
   ],
   studio: [

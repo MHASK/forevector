@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { parseCSSNumber } from '@open-pencil/scene-graph/css'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { parseCSSNumber } from '@onnich/scene-graph/css'
 
 import type { DesignStyleDeclaration } from '../types'
 import { pickStyle } from './css-values'

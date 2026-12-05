@@ -1,20 +1,20 @@
 import { pick } from 'es-toolkit'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 import {
   parseCSSAlignItems,
   parseCSSFlexDirection,
   parseCSSJustifyContent,
   parseCSSNumber,
   splitCSSValue
-} from '@open-pencil/scene-graph/css'
+} from '@onnich/scene-graph/css'
 import {
   autoLayoutSizingFields,
   fillSizingFields,
   layoutSizing,
   layoutSizingUpdates,
   textAutoResizeFor
-} from '@open-pencil/scene-graph/layout'
+} from '@onnich/scene-graph/layout'
 
 import type { DesignElement, DesignNode, DesignStyleDeclaration } from '../types'
 import { paintsBox } from './box'

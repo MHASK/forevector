@@ -1,13 +1,13 @@
-import { clipPolygon } from '@open-pencil/scene-graph/clipping'
+import { clipPolygon } from '@onnich/scene-graph/clipping'
 import {
   colorToSRGBHex,
   compositeOver,
   contrastRatio,
   convertColor
-} from '@open-pencil/scene-graph/color'
-import { BLACK } from '@open-pencil/scene-graph/constants'
-import { degToRad, rotatedCorners, rotatePoint } from '@open-pencil/scene-graph/geometry'
-import type { Color, Vector } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph/color'
+import { BLACK } from '@onnich/scene-graph/constants'
+import { degToRad, rotatedCorners, rotatePoint } from '@onnich/scene-graph/geometry'
+import type { Color, Vector } from '@onnich/scene-graph/primitives'
 
 import { defineRule } from '#core/lint/rule'
 import type { LintNode, RuleContext } from '#core/lint/types'

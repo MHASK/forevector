@@ -2,24 +2,21 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 
 import { deflateSync } from 'fflate'
 
-import { renderJSX } from '@open-pencil/core/design-jsx'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer, writeFigArchive } from '@open-pencil/fig'
+import { renderJSX } from '@onnich/core/design-jsx'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { parseFigBuffer, writeFigArchive } from '@onnich/fig'
 import {
   getCompiledSchema,
   getSchemaBytes,
   initCodec,
   type NodeChange,
   type Paint
-} from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { guid } from '@open-pencil/test-support/fig/guid'
-import {
-  SHADER_ASSET,
-  shaderDefinitionRecords
-} from '@open-pencil/test-support/fig/shader-definition'
-import { collectAllNodes } from '@open-pencil/test-support/fig/traversal'
+} from '@onnich/kiwi/fig/codec'
+import { SceneGraph, type Fill } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
+import { guid } from '@onnich/test-support/fig/guid'
+import { SHADER_ASSET, shaderDefinitionRecords } from '@onnich/test-support/fig/shader-definition'
+import { collectAllNodes } from '@onnich/test-support/fig/traversal'
 
 const SOLID: Paint = {
   type: 'SOLID',
@@ -192,7 +189,7 @@ describe('Figma shader paints through a .fig archive', () => {
       { assetRef: { key: 'abc', version: 'v1' } }
     ]
   ] as const) {
-    test(`a shader paint made in OpenPencil saves its ${form}`, async () => {
+    test(`a shader paint made in Onnich saves its ${form}`, async () => {
       const graph = new SceneGraph()
       graph.createNode('RECTANGLE', graph.getPages()[0].id, {
         name: 'Plate',

@@ -7,8 +7,8 @@ import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { WebSocketServer, type WebSocket } from 'ws'
 
-import { AUTOMATION_HTTP_PORT } from '@open-pencil/core/constants'
-import { errorMessage } from '@open-pencil/std/errors'
+import { AUTOMATION_HTTP_PORT } from '@onnich/core/constants'
+import { errorMessage } from '@onnich/std/errors'
 
 import {
   bearerToken,
@@ -57,7 +57,7 @@ export {
   type RegisterToolsOptions
 } from '#mcp/tool/registration'
 export type { RPCSender } from '#mcp/tool/rpc'
-import { MAX_TIMER_MS } from '@open-pencil/std/timing'
+import { MAX_TIMER_MS } from '@onnich/std/timing'
 
 export interface ServerHandle {
   /** The Hono app (routes) */
@@ -107,7 +107,7 @@ function createHonoApp(options: {
     return c.json({
       status: browserRPC.isConnected() ? 'ok' : 'no_app',
       version: MCP_VERSION,
-      // Forevector: no install command: the server comes with the app, and the app names its own.
+      // No install command: the server comes with the app, and the app names its own.
       authRequired,
       // Tells the app it reports agent_session_opened, so a chat may wait for its agent.
       agentSessionEvents: true,
@@ -257,7 +257,7 @@ async function buildServerContext(options: ServerOptions) {
     scope: options.scope ?? 'document'
   }
   const mcpRoot = options.mcpRoot ?? null
-  // Auto-generated so all transports require auth by default. Override via OPENPENCIL_MCP_AUTH_TOKEN or authToken option.
+  // Auto-generated so all transports require auth by default. Override via ONNICH_MCP_AUTH_TOKEN or authToken option.
   // Pass authToken: null explicitly to disable auth entirely.
   const authToken =
     options.authToken === undefined ? randomBytes(16).toString('hex') : options.authToken
@@ -274,7 +274,7 @@ async function buildServerContext(options: ServerOptions) {
     process.stderr.write(
       `WARNING: MCP server is running without authentication on TCP port ${httpPort}. ` +
         'Any local process can interact with the server. ' +
-        'Set OPENPENCIL_MCP_AUTH_TOKEN to enable auth, or use PORT=0 for socket-only transport.\n'
+        'Set ONNICH_MCP_AUTH_TOKEN to enable auth, or use PORT=0 for socket-only transport.\n'
     )
   }
 

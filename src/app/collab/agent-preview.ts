@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import type { CollabRoomConnection } from '@open-pencil/collab'
+import type { CollabRoomConnection } from '@onnich/collab'
 
 import { createCanvasJSXPreview } from '@/app/ai/preview/canvas'
 import type { EditorStore } from '@/app/editor/active-store'
@@ -136,7 +136,7 @@ export function shareAgentPreviews(
   let disposed = false
   receive((data, peerId) => {
     if (disposed) return
-    // Forevector: shared agent sessions travel on this channel too (`forevector/teammates/room-agent`).
+    // Shared agent sessions travel on this channel too (`forevector/teammates/room-agent`).
     if (receiveRoomAgentData(store, data, peerId)) return
     const event = decodeAgentPreview(data)
     if (event) router.receive(event, peerId)

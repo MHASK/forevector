@@ -1,5 +1,5 @@
-import type { SkPicture } from '@open-pencil/canvaskit'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SkPicture } from '@onnich/canvaskit'
+import type { SceneNode } from '@onnich/scene-graph'
 
 import { clearPatternTiles, invalidatePatternTargets } from '#core/canvas/patterns/tiles'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
@@ -26,7 +26,7 @@ export interface NodePictureEntry {
   picture: SkPicture
   fontGeneration: number
   /**
-   * Forevector: the finest tile detail the picture holds for; finite when it drew text unshaped
+   * The finest tile detail the picture holds for; finite when it drew text unshaped
    * (`measureTextDetail`), so a finer tile, or any drawing outside one, records it again.
    */
   textDetailUpTo: number
@@ -61,6 +61,19 @@ export function invalidateScenePicture(r: SkiaRenderer): void {
 export function clearNodePictures(r: Pick<SkiaRenderer, 'nodePictures'>): void {
   for (const { picture } of r.nodePictures.values()) picture.delete()
   r.nodePictures.clear()
+}
+
+/**
+ * Lets go of every recorded picture, and the images they hold, but keeps each page's
+ * chunk index, tiles, and shaped text. Another page shown with image previews dropped them all,
+ * so every page shown before drew again from nothing, and a large one built its index again, a
+ * frame of 90 ms.
+ */
+export function releasePictures(r: SkiaRenderer): void {
+  invalidateScenePicture(r)
+  r.tiledScene.releasePictures()
+  clearNodePictures(r)
+  clearPatternTiles(r)
 }
 
 export function invalidateAllPictures(r: SkiaRenderer): void {

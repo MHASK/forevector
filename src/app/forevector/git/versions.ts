@@ -1,12 +1,12 @@
 /**
- * Forevector: how branches treat a main kept in a git folder (phase 1, `plans/git-storage.md` §3).
+ * How branches treat a main kept in a git folder (phase 1, `plans/git-storage.md` §3).
  * Its branches are device copies, as a device file's are: the folder on disk changes only when a
  * branch merges, and that merge is a commit. Phase 2 makes each branch a git ref of its own
  * (`refs.ts`), committed without checking it out.
  */
 import * as v from 'valibot'
 
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
+import { exportFigFile } from '@onnich/core/io/formats/fig'
 
 import type { DocumentBytes } from '@/app/forevector/versions/lifecycle'
 import type { StorageLocation } from '@/app/integrations/storage/types'

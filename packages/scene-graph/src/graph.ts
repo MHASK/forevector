@@ -97,6 +97,8 @@ export class SceneGraph {
   private outsideWrites = 0
   private importedIdGenerator: (() => string) | undefined
   private layoutWrites: LayoutWrites | null = null
+  /** The field changes of the collaborator's batch being applied, by layer. */
+  private peerUpdates: Map<string, Partial<SceneNode>> | null = null
   positionPreviewVersion = 0
   instanceIndex = new Map<string, Set<string>>()
   /** Every connector in the graph, so routing need not scan every layer. */
@@ -185,7 +187,22 @@ export class SceneGraph {
    * instances gained, so this graph must not derive them again under ids of its own.
    */
   applyPeerChangesDuring<T>(write: () => T): T {
-    return this.withScope('peerChanges', () => this.runOutsideEdits(write))
+    // The outermost batch publishes its field changes together once it ends.
+    if (this.peerUpdates) return this.withScope('peerChanges', () => this.runOutsideEdits(write))
+    const updates = new Map<string, Partial<SceneNode>>()
+    this.peerUpdates = updates
+    try {
+      return this.withScope('peerChanges', () => this.runOutsideEdits(write))
+    } finally {
+      this.peerUpdates = null
+      if (updates.size > 0) this.emitter.emit('nodes:updated', updates)
+    }
+  }
+
+  /** Notes a field change for the collaborator's batch being applied, if any. */
+  private notePeerUpdate(id: string, changes: Partial<SceneNode>): void {
+    const updates = this.peerUpdates
+    if (updates) updates.set(id, { ...updates.get(id), ...changes })
   }
 
   /** Whether a collaborator's change is being applied (`applyPeerChangesDuring`). */
@@ -619,10 +636,15 @@ export class SceneGraph {
     const writes = this.layoutWrites
     this.layoutWrites = null
     if (!writes) return
+    // The pass's changes also go out together, after their own `node:updated`.
+    const batch = new Map<string, Partial<SceneNode>>()
     for (const [node, changes, edited] of writes.updates((nodeId) => this.nodes.get(nodeId))) {
       markSourceFieldsEdited(node, edited)
+      this.notePeerUpdate(node.id, changes)
       this.emitter.emit('node:updated', node.id, changes)
+      batch.set(node.id, changes)
     }
+    if (batch.size > 0) this.emitter.emit('layout:updated', batch)
   }
   get isApplyingLayout(): boolean {
     return this.scopeDepths.layout > 0
@@ -769,7 +791,9 @@ export class SceneGraph {
 
   /** Publishes an update now, or leaves it to the running layout, which publishes once it ends. */
   private publishNodeUpdate(id: string, changes: Partial<SceneNode>): void {
-    if (!this.layoutWrites) this.emitter.emit('node:updated', id, changes)
+    if (this.layoutWrites) return
+    this.notePeerUpdate(id, changes)
+    this.emitter.emit('node:updated', id, changes)
   }
 
   reparentNode(nodeId: string, newParentId: string): void {

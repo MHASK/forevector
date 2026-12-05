@@ -74,7 +74,7 @@ export const workspacesContract = {
     .meta(at('GET', '/workspaces/{workspaceId}/entitlements'))
     .input(v.object({ params: workspaceParamsSchema }))
     .output(v.object({ entitlements: workspaceEntitlementsSchema })),
-  // Forevector: invitations waiting for the signed-in account, joined without their links.
+  // Invitations waiting for the signed-in account, joined without their links.
   pendingInvitations: route
     .meta(at('GET', '/workspace-invitations'))
     .output(pendingWorkspaceInvitationsSchema),

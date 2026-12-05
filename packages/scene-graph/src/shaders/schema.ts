@@ -47,7 +47,7 @@ export const shaderPaintSchema = v.object({
 
 export type ShaderPaint = v.InferOutput<typeof shaderPaintSchema>
 
-// Forevector: shader effects (`./effects`), as `.fig` plugin data and outside input keep them.
+// Shader effects (`./effects`), as `.fig` plugin data and outside input keep them.
 const shaderEffectValueSchema = v.union([
   v.pipe(v.number(), v.finite()),
   v.object({

@@ -1,5 +1,5 @@
 /**
- * Forevector: how much agent work one reviewer has open (the report's Capacity gate). A run holds
+ * How much agent work one reviewer has open (the report's Capacity gate). A run holds
  * a place of the person who handed its task to the agent while it works (running, or waiting for
  * them to allow a step) and, in Own copy, while its branch is open, since that branch waits on
  * their review. Each person has at most `AGENT_RUNS_PER_REVIEWER` places; a run past that waits in

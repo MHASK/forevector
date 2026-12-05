@@ -16,8 +16,8 @@
     "rootDir": "src",
     "paths": {
       "#core/*": ["./src/*"],
-      "@open-pencil/core": ["./src/index.ts"],
-      "@open-pencil/core/*": ["./src/*"]
+      "@onnich/core": ["./src/index.ts"],
+      "@onnich/core/*": ["./src/*"]
     }
   },
   "include": ["src"]

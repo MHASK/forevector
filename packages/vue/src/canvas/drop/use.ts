@@ -1,13 +1,13 @@
 import { useEventListener } from '@vueuse/core'
 import { ref, type Ref } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
-import { IMPORTABLE_RASTER_TYPES, isSVGFile, isVideoFile } from '@open-pencil/scene-graph/images'
+import type { Editor } from '@onnich/core'
+import { IMPORTABLE_RASTER_TYPES, isSVGFile, isVideoFile } from '@onnich/scene-graph/images'
 
 import { showSwapTarget, swapDropTarget } from '#vue/canvas/drop/swap'
 import { cycleSafeTarget, findMoveDropTarget } from '#vue/shared/input/drop-target'
 
-const COMPONENT_MIME = 'application/x-openpencil-component'
+const COMPONENT_MIME = 'application/x-onnich-component'
 
 function hasComponentData(e: DragEvent): boolean {
   return e.dataTransfer?.types.includes(COMPONENT_MIME) ?? false
@@ -49,7 +49,7 @@ export function useCanvasDrop(
     e.preventDefault()
     if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy'
     isDraggingOver.value = true
-    // Forevector: ⌥ over an instance outlines the one the drop swaps.
+    // ⌥ over an instance outlines the one the drop swaps.
     const canvas = canvasRef.value
     if (canvas && hasComponentData(e)) {
       const point = dropPoint(e, canvas, editor)
@@ -79,7 +79,7 @@ export function useCanvasDrop(
     const point = dropPoint(e, canvas, editor)
 
     const componentId = e.dataTransfer?.getData(COMPONENT_MIME)
-    // Forevector: an ⌥-drop on an instance swaps it, as Figma's does (`./swap.ts`).
+    // An ⌥-drop on an instance swaps it, as Figma's does (`./swap.ts`).
     const swapped = componentId && e.altKey && swapDropTarget(editor, point.x, point.y, e.metaKey)
     showSwapTarget(editor, null)
     if (componentId && swapped) {
@@ -108,7 +108,7 @@ function hasFileData(e: DragEvent): boolean {
   return e.dataTransfer?.types.includes('Files') ?? false
 }
 
-/** The files the canvas places: pictures, SVG, and (Forevector) video clips as video fills. */
+/** The files the canvas places: pictures, SVG, and video clips as video fills. */
 export function filterCanvasFiles(files: ArrayLike<File> | Iterable<File> | null): File[] {
   if (!files) return []
   return Array.from(files).filter(

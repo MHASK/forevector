@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, inject } from 'vue'
 
-import { WEB_FONT_PROVIDER_IDS } from '@open-pencil/core/text'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { FontPickerRoot, type FontPickerUI } from '@open-pencil/vue/primitives/FontPicker'
+import { WEB_FONT_PROVIDER_IDS } from '@onnich/core/text'
+import { useMessages } from '@onnich/vue/i18n'
+import { FontPickerRoot, type FontPickerUI } from '@onnich/vue/primitives/FontPicker'
 
 import {
   listFamilies,
@@ -25,7 +25,7 @@ const emit = defineEmits<{ select: [family: string] }>()
 const cls = usePopoverUI({
   content: 'w-[var(--reka-combobox-trigger-width)] min-w-56 overflow-hidden p-0'
 })
-// Forevector: in a dialog the trigger is Aura's 32px select, as AppSelect is there.
+// In a dialog the trigger is Aura's 32px select, as AppSelect is there.
 const inDialog = inject(appSelectSizeKey, undefined) === 'md'
 const selectCls = useSelectUI({
   trigger: inDialog
@@ -80,7 +80,7 @@ function loadPreviewFont(family: string, source: string) {
         :aria-label="label"
         :class="selectCls.trigger"
       >
-        <!-- Forevector: a glyph before the family, as the panel's family field shows. -->
+        <!-- A glyph before the family, as the panel's family field shows. -->
         <slot name="leading" />
         <span class="min-w-0 flex-1 truncate text-start" :class="{ 'text-muted': !modelValue }">{{
           modelValue || placeholder

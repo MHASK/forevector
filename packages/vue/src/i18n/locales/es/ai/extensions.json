@@ -36,7 +36,7 @@
   "stdioEnabled": "Usar este servidor",
   "stdioContinue": "Continuar",
   "stdioApproveTitle": "¿Permitir que se ejecute este comando?",
-  "stdioApproveDescription": "Tomadora inicia este programa cuando un modelo necesita sus herramientas, con tu acceso a este equipo. Permítelo solo si confías en él.",
+  "stdioApproveDescription": "Onnich inicia este programa cuando un modelo necesita sus herramientas, con tu acceso a este equipo. Permítelo solo si confías en él.",
   "stdioApproveVariables": "Con {names} definidas.",
   "stdioAllow": "Permitir",
   "stdioBack": "Atrás",

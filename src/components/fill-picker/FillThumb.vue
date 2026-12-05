@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 const {
   url = null,
@@ -13,7 +13,7 @@ const {
 </script>
 
 <template>
-  <!-- Forevector: the measured fill thumbnail, 42 x 32 with radius 2 under a gray-5 hairline; under
+  <!-- The measured fill thumbnail, 42 x 32 with radius 2 under a gray-5 hairline; under
   the pointer or keyboard a black wash says Edit in white 10px. It opens the fill picker. -->
   <button
     type="button"

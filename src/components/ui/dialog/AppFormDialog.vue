@@ -62,7 +62,7 @@ function submit() {
     <form ref="form" novalidate class="flex min-h-0 flex-1 flex-col" @submit.prevent="submit">
       <AppDialogBody :ui="{ body: 'flex flex-col gap-3' }">
         <slot />
-        <!-- Forevector: what went wrong reads as a line of danger text, as under Aura's fields. -->
+        <!-- What went wrong reads as a line of danger text, as under Aura's fields. -->
         <p v-if="error" role="alert" class="text-sm text-error">
           {{ errorHeading ? `${errorHeading}. ${error}` : error }}
         </p>

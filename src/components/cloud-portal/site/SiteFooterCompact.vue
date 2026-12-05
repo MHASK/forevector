@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useSiteIdentity, type SiteLinkTarget } from '@/app/cloud-portal/identity'
 import BrandMark from '@/components/brand/BrandMark.vue'
@@ -42,8 +42,8 @@ const operatorLinks = computed<SiteLinkTarget[]>(() => [
           {{ link.label }}
         </SiteLink>
       </nav>
-      <nav :class="ui.line()" aria-label="Tomadora">
-        <!-- Forevector: with no guides to link yet (`DOCS_URL`), the credit stands as text. -->
+      <nav :class="ui.line()" aria-label="Onnich">
+        <!-- With no guides to link yet (`DOCS_URL`), the credit stands as text. -->
         <SiteLink v-if="DOCS_URL" :href="DOCS_URL" external>
           <span :class="ui.poweredBy()">
             <BrandMark variant="micro" decorative :class="ui.poweredMark()" />

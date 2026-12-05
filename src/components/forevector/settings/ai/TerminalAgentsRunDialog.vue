@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import type { ClaudeCodeRunState } from '@/app/forevector/automation/agent-connect'
 import AppButton from '@/components/ui/button/AppButton.vue'
@@ -11,20 +11,20 @@ import AppFormDialog from '@/components/ui/dialog/AppFormDialog.vue'
 import theme from '@/theme/forevector/settings-agent-connect'
 
 /**
- * Forevector: Run for me, for Claude Code: the exact command, run once only when the person
- * presses Run, and then what it printed and how it ended.
+ * Run for me, for Claude Code: the exact commands, run once only when the person
+ * presses Run, and then what they printed and how they ended.
  */
 const {
   name,
-  command,
+  commands,
   state,
   output = '',
   error = null
 } = defineProps<{
   /** Claude Code, as the agent list names it. */
   name: string
-  /** The command, as the copy field shows it. */
-  command: string
+  /** The commands in the order they run, removals first, as the copy field shows them. */
+  commands: string[]
   state: ClaudeCodeRunState
   output?: string
   error?: string | null
@@ -36,6 +36,11 @@ const t = useMessages('ai/connect')
 const common = useMessages('common')
 const ui = tv(theme)()
 
+const description = computed(() =>
+  commands.length > 1
+    ? t.value.connectRunReplaceDescription({ name })
+    : t.value.connectRunDescription
+)
 const result = computed(() => {
   if (state === 'done') return t.value.connectRunDone({ name })
   if (state === 'failed') return t.value.connectRunFailed({ name })
@@ -52,14 +57,14 @@ function submit() {
     v-model:open="open"
     size="lg"
     :heading="t.connectHeading({ name })"
-    :description="t.connectRunDescription"
+    :description="description"
     :error="error"
     :error-heading="t.connectFailed"
     data-test-id="settings-ai-run-dialog"
     @submit="submit"
   >
     <div dir="ltr" :class="ui.code()" data-test-id="settings-ai-run-command">
-      <div :class="ui.output()">{{ command }}</div>
+      <div v-for="command in commands" :key="command" :class="ui.output()">{{ command }}</div>
     </div>
     <p v-if="result" :class="ui.note()" role="status">{{ result }}</p>
     <div v-if="output" dir="ltr" :class="ui.code()" data-test-id="settings-ai-run-output">

@@ -3,15 +3,15 @@ import { describe, expect, test } from 'bun:test'
 import 'fake-indexeddb/auto'
 import { uniq } from 'es-toolkit'
 
-import { cloudChecksum, type CloudObjectFetch } from '@open-pencil/cloud/client'
-import type { CloudLibrary } from '@open-pencil/cloud/contract'
+import { cloudChecksum, type CloudObjectFetch } from '@onnich/cloud/client'
+import type { CloudLibrary } from '@onnich/cloud/contract'
 import {
   LibraryRevisionConflictError,
   LibraryRevisionIntegrityError,
   readSourceLibraryPublication,
   writeSourceLibraryPublication
-} from '@open-pencil/core/library'
-import { SceneGraph } from '@open-pencil/scene-graph'
+} from '@onnich/core/library'
+import { SceneGraph } from '@onnich/scene-graph'
 
 import { createEditorStore } from '@/app/editor/session'
 import {

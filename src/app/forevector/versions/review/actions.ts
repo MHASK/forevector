@@ -1,5 +1,5 @@
 /**
- * Forevector: what the Review screen writes, in Aura's order of a pull request's life
+ * What the Review screen writes, in Aura's order of a pull request's life
  * (`pr/PrApprovalBar.tsx`, `PrReviewDialog`, `PrMergeDialog`, the comment box and the thread
  * cards): a verdict on the latest round, a comment, a comment pinned to a screen, a reply, a
  * comment resolved, a round asked for, the merge. Records go through the work store; what touches

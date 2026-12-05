@@ -1,12 +1,12 @@
 import type { AgentToolCall, AgentToolCaller, AgentToolOutcome } from '#cloud/contract'
 
-import { COLLAB_ACTIONS, RELAY_SERVER_PEER } from '@open-pencil/collab'
+import { COLLAB_ACTIONS, RELAY_SERVER_PEER } from '@onnich/collab'
 import {
   decodeAutomationMessage,
   encodeAutomationMessage,
   type AutomationMessage
-} from '@open-pencil/collab/automation'
-import { DEADLINE_MS } from '@open-pencil/std/timing'
+} from '@onnich/collab/automation'
+import { DEADLINE_MS } from '@onnich/std/timing'
 
 import type { RelayPeer, RelaySocket } from './connection'
 import { send } from './room'

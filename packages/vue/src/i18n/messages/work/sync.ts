@@ -1,4 +1,4 @@
-/** Forevector: copy for how Home's Board, list and tasks sync between members' devices. */
+/** Copy for how Home's Board, list and tasks sync between members' devices. */
 export const workSyncMessageDefaults = {
   onlyThisDevice: 'Only on this device',
   /** A change to the Board or tasks is on its way to the team. */

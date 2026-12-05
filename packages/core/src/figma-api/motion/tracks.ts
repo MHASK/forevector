@@ -12,7 +12,7 @@ import type {
 import { omit } from 'es-toolkit/object'
 import * as v from 'valibot'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 import {
   defaultKeyframeEasing,
   motionAddress,
@@ -24,7 +24,7 @@ import {
   type KeyframeTrack,
   type KeyframeValue,
   type MotionTarget
-} from '@open-pencil/scene-graph/motion'
+} from '@onnich/scene-graph/motion'
 
 import {
   applyLayerChanges,

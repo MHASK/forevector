@@ -1,6 +1,6 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { compareOrderKeys } from '@open-pencil/scene-graph/order-keys'
-import { appendAll } from '@open-pencil/std/arrays'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { compareOrderKeys } from '@onnich/scene-graph/order-keys'
+import { appendAll } from '@onnich/std/arrays'
 
 function pushTo(groups: Map<string, string[]>, key: string, id: string): void {
   const group = groups.get(key)

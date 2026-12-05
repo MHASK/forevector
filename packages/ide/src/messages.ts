@@ -1,6 +1,6 @@
 /**
  * The messages between the extension and the page it shows in the editor (`webview/main.ts`),
- * which frames the web app and speaks `@open-pencil/embed` to it. Files travel as bytes, which
+ * which frames the web app and speaks `@onnich/embed` to it. Files travel as bytes, which
  * the editor passes across without encoding them. Each side checks what it hears against these
  * schemas and ignores anything else.
  */

@@ -1,10 +1,10 @@
 import 'fake-indexeddb/auto'
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { MEMORY_TOOLS } from '@open-pencil/mcp/tools'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { MEMORY_TOOLS } from '@onnich/mcp/tools'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { executeWithDocumentUndo } from '@/app/automation/execution/editor'
 import { setActiveEditorStore } from '@/app/editor/active-store'
@@ -290,7 +290,7 @@ describe('agents', () => {
 
     expect(prompt).toContain('# Design memory of this file')
     expect(prompt).toContain('- Body text is 14px')
-    expect(APP_AGENT_NAME).toBe('Tomadora agent')
+    expect(APP_AGENT_NAME).toBe('Onnich agent')
   })
 })
 

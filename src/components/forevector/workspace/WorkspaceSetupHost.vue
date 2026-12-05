@@ -1,5 +1,5 @@
 <!--
-  Forevector: the full-window pages for workspaces: an opened invitation link to one, joining one
+  The full-window pages for workspaces: an opened invitation link to one, joining one
   from an invitation waiting for the account, and setting up a new workspace or team.
 -->
 <script setup lang="ts">

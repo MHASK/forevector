@@ -1,10 +1,10 @@
 /**
- * Forevector: how a project space joins its room: over Trystero with the brokers and ICE servers
+ * How a project space joins its room: over Trystero with the brokers and ICE servers
  * the team server or the person's settings give (`resolvePeerTransport`), the room key as its
  * password; over the local test relay when the dev server runs with it. With nothing set up, the
  * room never meets anyone, and the space syncs through the server alone.
  */
-import type { CollabRoomTransport } from '@open-pencil/collab'
+import type { CollabRoomTransport } from '@onnich/collab'
 
 import { deferredCollabRoom } from '@/app/collab/transport/deferred'
 import { resolvePeerTransport } from '@/app/collab/transport/peer-to-peer'

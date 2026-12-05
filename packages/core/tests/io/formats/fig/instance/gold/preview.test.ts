@@ -1,8 +1,8 @@
 import { beforeAll, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { parseFigBuffer } from '@onnich/fig'
 import {
   interpretInstance,
   linkInstanceSourceChildren,
@@ -10,11 +10,11 @@ import {
   materializeComponentClosure,
   materializeInstance,
   type InstanceOccurrence
-} from '@open-pencil/fig/instance-overrides'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { registerTestFont } from '@open-pencil/test-support/fonts/bundled'
-import { readFixtureArrayBuffer } from '@open-pencil/test-support/paths'
+} from '@onnich/fig/instance-overrides'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph } from '@onnich/scene-graph'
+import { registerTestFont } from '@onnich/test-support/fonts/bundled'
+import { readFixtureArrayBuffer } from '@onnich/test-support/paths'
 beforeAll(async () => {
   await registerTestFont()
   await new FigmaAPI(new SceneGraph()).loadFontAsync({ family: 'Inter', style: 'Medium' })

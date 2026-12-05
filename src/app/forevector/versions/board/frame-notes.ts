@@ -1,12 +1,12 @@
 import { computed, watch } from 'vue'
 
 /**
- * Forevector: tells the canvas which top-level frames have an open task on them (`frameTasks`),
+ * Tells the canvas which top-level frames have an open task on them (`frameTasks`),
  * for each open tab's file, a branch's tab showing its main's tasks, and redraws the tabs when the
  * tasks change. Runs while the editor is open.
  */
-import { setFrameNotes, type FrameNote } from '@open-pencil/core/canvas'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import { setFrameNotes, type FrameNote } from '@onnich/core/canvas'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 
 import type { EditorStore } from '@/app/editor/session'
 import { taskFileKey } from '@/app/forevector/work/tasks/view/target'

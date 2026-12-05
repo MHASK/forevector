@@ -3,7 +3,7 @@ import * as v from 'valibot'
 declare const data: { stars: number | null }
 export { data }
 
-const REPOSITORY_URL = 'https://api.github.com/repos/open-pencil/open-pencil'
+const REPOSITORY_URL = 'https://api.github.com/repos/MHASK/forevector'
 
 const repositorySchema = v.pipe(
   v.string(),

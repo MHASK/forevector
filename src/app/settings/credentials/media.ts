@@ -5,7 +5,7 @@ import {
   setPexelsAPIKey,
   setUnsplashAccessKey,
   type StockPhotoKeyCheck
-} from '@open-pencil/core/tools'
+} from '@onnich/core/tools'
 
 import { checkExaKey } from '@/app/ai/search/exa'
 

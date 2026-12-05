@@ -1,14 +1,14 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@onnich/scene-graph'
 import {
   behaviourFromSpec,
   behaviourToSpec,
   mapTransitionVariables,
   resolveTransition,
   transitionVariableIds
-} from '@open-pencil/scene-graph/behaviours'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/behaviours'
+import { easingPreset } from '@onnich/scene-graph/variables'
 
 /**
  * A button set and an instance of it, with a Motion collection whose Reduced mode turns the

@@ -1,10 +1,10 @@
 /**
- * Forevector: the moments between work that carry the app's character: the dino when the app is
- * offline, the torn frame on a lost page, people meeting in a room, and the one quiet status line.
- * Words beside art in characters are mono and muted, as the art is.
+ * The moments between work that carry the app's character: the mark waiting when the
+ * app is offline, the torn frame on a lost page, people meeting in a room, and the one quiet status
+ * line. Words beside art in characters are mono and muted, as the art is.
  */
 
-/** The dino over one plain line, and what to do about it. */
+/** The mark waiting over one plain line, and what to do about it. */
 export const offlineTheme = {
   slots: {
     root: 'flex w-full flex-col items-center text-center',
@@ -14,7 +14,7 @@ export const offlineTheme = {
     actions: 'mt-4 flex items-center gap-2'
   },
   variants: {
-    // In a popover or a row of files the dino stays small.
+    // In a popover or a row of files the mark stays small.
     size: {
       page: { art: 'max-w-[26rem]' },
       compact: { art: 'max-w-[15rem]', heading: 'mt-2 text-xs leading-4' }
@@ -53,7 +53,7 @@ export const roomPeersTheme = {
 
 /**
  * The room tab's own screen draws its art where `AppPlaceholder` puts an icon: the devices meeting
- * while the file is on its way, the dino when the room's servers are out of reach.
+ * while the file is on its way, the mark waiting when the room's servers are out of reach.
  */
 export const roomScreenArt = 'mb-4 size-auto w-[20rem] max-w-full rounded-none bg-transparent'
 

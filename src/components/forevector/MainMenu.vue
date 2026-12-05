@@ -18,7 +18,7 @@ import {
 import { shallowRef } from 'vue'
 import IconChevronRight from '~icons/lucide/chevron-right'
 
-import type { MenuEntry } from '@open-pencil/vue/editor/menu-model'
+import type { MenuEntry } from '@onnich/vue/editor/menu-model'
 
 import { fvMessages as t } from '@/app/forevector/messages'
 import { openSettingsDialog } from '@/app/settings/dialog'

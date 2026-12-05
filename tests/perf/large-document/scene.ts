@@ -4,9 +4,9 @@
  * nowhere), vectors, images, shadows and blurs, and components with many instances. It is built
  * with the scene graph only, so it runs the same under Bun and in the page.
  */
-import { SceneGraph, type Fill, type SceneNode } from '@open-pencil/scene-graph'
-import { computeImageHash } from '@open-pencil/scene-graph/images'
-import { parseSVGPath } from '@open-pencil/scene-graph/parse-path'
+import { SceneGraph, type Fill, type SceneNode } from '@onnich/scene-graph'
+import { computeImageHash } from '@onnich/scene-graph/images'
+import { parseSVGPath } from '@onnich/scene-graph/parse-path'
 
 import {
   autoLayout,

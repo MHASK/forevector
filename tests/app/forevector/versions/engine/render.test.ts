@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { exportBounds } from '@open-pencil/core/io/formats/raster'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import { exportBounds } from '@onnich/core/io/formats/raster'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import { diffPixels, mergeRects } from '@/app/forevector/versions/engine/pixels'
 import {

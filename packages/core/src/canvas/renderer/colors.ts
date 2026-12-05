@@ -1,7 +1,7 @@
-import type { CanvasKit, ColorSpace, ColorType, ImageInfo } from '@open-pencil/canvaskit'
-import type { ColorProfile, SceneGraph } from '@open-pencil/scene-graph'
-import { normalizeColor, toExtendedSRGB } from '@open-pencil/scene-graph/color'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { CanvasKit, ColorSpace, ColorType, ImageInfo } from '@onnich/canvaskit'
+import type { ColorProfile, SceneGraph } from '@onnich/scene-graph'
+import { normalizeColor, toExtendedSRGB } from '@onnich/scene-graph/color'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 /** Skia's color space for a document's. */
 export function skColorSpace(ck: CanvasKit, space: ColorProfile): ColorSpace {

@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import { SceneGraph } from '@onnich/scene-graph'
+import type { Rect } from '@onnich/scene-graph/primitives'
 
 import { computeOverlaps } from '#core/tools/analyze/overlaps'
 

@@ -1,10 +1,10 @@
 import { compact } from 'es-toolkit/array'
 import { computed, type ComputedRef, type Ref } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
-import { BLACK } from '@open-pencil/core/constants'
-import type { SceneNode, Stroke, StrokeCap, StrokeJoin } from '@open-pencil/scene-graph'
-import { cloneVectorNetwork } from '@open-pencil/scene-graph/copy'
+import type { Editor } from '@onnich/core'
+import { BLACK } from '@onnich/core/constants'
+import type { SceneNode, Stroke, StrokeCap, StrokeJoin } from '@onnich/scene-graph'
+import { cloneVectorNetwork } from '@onnich/scene-graph/copy'
 
 import { MIXED } from '#vue/controls/node-props/use'
 import type { MixedValue } from '#vue/controls/node-props/use'
@@ -82,7 +82,7 @@ export function createStrokeGeometryActions(
 
   function runForSelection(label: string, action: (node: SceneNode) => void) {
     const selected = nodes.value
-    // Forevector: the layers are laid out once, not around each in turn.
+    // The layers are laid out once, not around each in turn.
     const run = () => editor.deferringLayout(() => selected.forEach(action))
     if (selected.length > 1) editor.undo.runBatch(label, run)
     else run()
@@ -141,7 +141,7 @@ function alignOf(node: SceneNode): Stroke['align'] {
 
 /** Changes every node's stroke alignment, including the one a node without strokes keeps. */
 export function updateAlign(editor: Editor, nodes: readonly SceneNode[], align: Stroke['align']) {
-  // Forevector: the layers are laid out once, not around each in turn.
+  // The layers are laid out once, not around each in turn.
   editor.undo.runBatch('Change stroke align', () =>
     editor.deferringLayout(() => {
       for (const node of nodes) {

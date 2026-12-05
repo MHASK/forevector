@@ -1,5 +1,5 @@
 /**
- * Forevector: where the agent chat's composer keeps half-typed messages and the Up-arrow recall
+ * Where the agent chat's composer keeps half-typed messages and the Up-arrow recall
  * ring, as Aura keeps them (aura-shell `components/composer/composerDrafts.ts`): one storage key
  * per conversation, an empty draft deleting its key, and the raw text of the messages sent in a
  * conversation, newest last, so a recalled message reads as it was typed. `memory.ts` binds these

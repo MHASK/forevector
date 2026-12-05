@@ -1,24 +1,19 @@
 import { XMLSerializer, type Element as XMLElement } from '@xmldom/xmldom'
 import { compact, isEmptyObject, omit } from 'es-toolkit'
 
-import type { DesignDocument, DesignElement } from '@open-pencil/dom-css'
-import { serializeNode } from '@open-pencil/dom-css/export'
-import { elementSVG, type ElementSVG } from '@open-pencil/dom-css/scene-graph'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { colorToCSS, tryParseColor } from '@open-pencil/scene-graph/color'
-import { BLACK } from '@open-pencil/scene-graph/constants'
+import type { DesignDocument, DesignElement } from '@onnich/dom-css'
+import { serializeNode } from '@onnich/dom-css/export'
+import { elementSVG, type ElementSVG } from '@onnich/dom-css/scene-graph'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { colorToCSS, tryParseColor } from '@onnich/scene-graph/color'
+import { BLACK } from '@onnich/scene-graph/constants'
 import {
   parseCSSColor,
   parseCSSURLReferences,
   parseFragmentReference
-} from '@open-pencil/scene-graph/css'
-import {
-  ICON_NAME,
-  iconLayerName,
-  readIconTint,
-  type IconPaint
-} from '@open-pencil/scene-graph/icons'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph/css'
+import { ICON_NAME, iconLayerName, readIconTint, type IconPaint } from '@onnich/scene-graph/icons'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import { drawIcon, parseIconName } from '#core/icons'
 import { svgIconPaths } from '#core/icons/artwork'
@@ -210,7 +205,7 @@ function svgMarkup(
   return serializeNode({ ...painted, children })
 }
 
-/** An icon name a page gave the SVG, as OpenPencil's HTML export and Iconify write it. */
+/** An icon name a page gave the SVG, as Onnich's HTML export and Iconify write it. */
 function iconName(element: DesignElement): { prefix: string; name: string } | null {
   const attrs: Partial<Record<string, string>> = element.attrs
   const named = attrs['data-icon']

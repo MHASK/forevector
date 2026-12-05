@@ -5,7 +5,7 @@
  */
 import { shallowRef } from 'vue'
 
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import { finishPen } from './drawing'
 import type { PathPoint } from './path'

@@ -1,5 +1,5 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { Canvas } from '@onnich/canvaskit'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
 
 import type { RenderOverlays, SkiaRenderer } from '#core/canvas/renderer/skia'
 import {
@@ -17,7 +17,7 @@ import { cachedGlyphWidth } from './paragraphs'
 import { frameLabelPlacement, labelScreenMatrix } from './transform'
 
 /**
- * Forevector: the name chip the measured canvas shows over a hovered layer, at its top-left just
+ * The name chip the measured canvas shows over a hovered layer, at its top-left just
  * above the hover outline: a component, instance or set always, any other layer once it has a name
  * of its own (not "Rectangle 3", and not a text layer still named after its text). Layers whose
  * name the canvas already shows (a top-level frame's title, a component's label, a section's

@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
 import { afterEach, beforeEach, expect, test } from 'bun:test'
 
-import { followRoomPages } from '@open-pencil/collab'
+import { followRoomPages } from '@onnich/collab'
 
 import { collabEditor } from '@/app/collab/editor'
 import { setActiveEditorStore } from '@/app/editor/active-store'
@@ -9,7 +9,7 @@ import { createEditorStore } from '@/app/editor/session/create'
 import { toast } from '@/app/shell/ui'
 
 /**
- * Forevector: what someone else deletes changes the person's view only where what it showed is
+ * What someone else deletes changes the person's view only where what it showed is
  * gone. A deleted layer leaves the selection quietly; a deleted page moves the view to the page
  * beside it, with a toast, never to some other place.
  */

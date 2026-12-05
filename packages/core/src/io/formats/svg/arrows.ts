@@ -1,4 +1,4 @@
-import type { SceneNode, StrokeCap, VectorNetwork } from '@open-pencil/scene-graph'
+import type { SceneNode, StrokeCap, VectorNetwork } from '@onnich/scene-graph'
 import {
   arrowLinesSegments,
   circleCapRadius,
@@ -9,11 +9,11 @@ import {
   trimArrowShafts,
   triangleCapPoints,
   type ArrowEndpoint
-} from '@open-pencil/scene-graph/arrow-caps'
-import { drawsStroke } from '@open-pencil/scene-graph/geometry'
-import { isDrawnPaint } from '@open-pencil/scene-graph/paints'
-import { addOpenSegmentsToPath, svgPathSink } from '@open-pencil/scene-graph/paths'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph/arrow-caps'
+import { drawsStroke } from '@onnich/scene-graph/geometry'
+import { isDrawnPaint } from '@onnich/scene-graph/paints'
+import { addOpenSegmentsToPath, svgPathSink } from '@onnich/scene-graph/paths'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import { svg, type SVGNode } from './node'
 import { round } from './paths'

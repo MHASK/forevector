@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import { autoFrame, pageId, rect } from '#core-tests/helpers/layout'
 
-import { computeLayout } from '@open-pencil/core/layout'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { computeLayout } from '@onnich/core/layout'
+import { SceneGraph } from '@onnich/scene-graph'
 
 describe('alignment - counter axis', () => {
   test('center cross-axis alignment (horizontal)', () => {

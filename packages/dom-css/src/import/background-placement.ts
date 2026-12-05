@@ -1,7 +1,7 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { TRANSPARENT } from '@open-pencil/scene-graph/constants'
-import { dimension, splitCSSValue } from '@open-pencil/scene-graph/css'
-import type { Matrix, Rect, Size, Vector } from '@open-pencil/scene-graph/primitives'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { TRANSPARENT } from '@onnich/scene-graph/constants'
+import { dimension, splitCSSValue } from '@onnich/scene-graph/css'
+import type { Matrix, Rect, Size, Vector } from '@onnich/scene-graph/primitives'
 
 import type { ContentInsets } from './box'
 import type { BackgroundPicture } from './image-fills'

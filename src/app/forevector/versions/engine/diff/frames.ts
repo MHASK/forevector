@@ -1,5 +1,5 @@
 /**
- * Forevector: a diff's effects and frames. Each layer changed as an effect counts once per frame;
+ * A diff's effects and frames. Each layer changed as an effect counts once per frame;
  * a cause that is a piece gets its effects listed under it. Frames are those holding pieces, then
  * those reached only by effects.
  */

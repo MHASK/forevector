@@ -6,9 +6,9 @@
  */
 import { onScopeDispose, shallowReactive, watch } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
-import type { SkiaRenderer } from '@open-pencil/core/canvas'
-import type { Fill, SceneNode } from '@open-pencil/scene-graph'
+import type { Editor } from '@onnich/core'
+import type { SkiaRenderer } from '@onnich/core/canvas'
+import type { Fill, SceneNode } from '@onnich/scene-graph'
 
 /** The layers whose videos play on the canvas, by id. */
 export const playingVideos = shallowReactive(new Set<string>())

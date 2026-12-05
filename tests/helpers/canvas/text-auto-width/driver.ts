@@ -6,9 +6,9 @@ export function textAutoWidthDriver(page: () => Page) {
   return {
     show() {
       return page().evaluate(async () => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.onnich?.getStore?.()
         if (!store) {
-          throw new Error('OpenPencil store not initialized')
+          throw new Error('Onnich store not initialized')
         }
         const sceneURL = '/tests/helpers/canvas/text-auto-width/scene.ts'
         const scenes: typeof TextAutoWidthScenes = await import(sceneURL)

@@ -1,7 +1,7 @@
 import * as v from 'valibot'
 
-import type { ArcData, SceneNode } from '@open-pencil/scene-graph'
-import { fitEnclosingGroups } from '@open-pencil/scene-graph/group-bounds'
+import type { ArcData, SceneNode } from '@onnich/scene-graph'
+import { fitEnclosingGroups } from '@onnich/scene-graph/group-bounds'
 
 import {
   hostFitOptions,

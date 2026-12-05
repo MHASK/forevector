@@ -1,4 +1,4 @@
-//! Forevector: the editor window's interface scale, Figma's View › Interface scale. It is the
+//! The editor window's interface scale, Figma's View › Interface scale. It is the
 //! webview's own zoom, as a browser zooms a page, so CSS pixels, pointer positions, and the device
 //! pixel ratio stay in step (`src/app/forevector/interface-scale`). The page keeps the scale with
 //! its preferences and sets it as it boots; the app keeps the last one as well, so the next launch

@@ -1,4 +1,4 @@
-import type { NudgePreferences } from '@open-pencil/core'
+import type { NudgePreferences } from '@onnich/core'
 
 import { appPreferences, updateNudgePreferences } from '@/app/settings/preferences/store'
 import { getTabsSnapshot } from '@/app/tabs'

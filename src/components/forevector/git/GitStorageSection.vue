@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   checkpointMinutes,
@@ -37,7 +37,7 @@ function reset() {
 </script>
 
 <template>
-  <!-- Forevector: files kept in a git folder, and how often they get a checkpoint commit. -->
+  <!-- Files kept in a git folder, and how often they get a checkpoint commit. -->
   <SettingsSection v-if="IS_TAURI">
     <template #title>{{ t.settingsHeading }}</template>
     <template #description>{{ t.settingsDescription }}</template>

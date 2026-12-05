@@ -9,8 +9,8 @@ import type {
   VectorNode
 } from '@figma/plugin-typings/plugin-api-standalone'
 
-import type { SceneGraph, SceneNode as CoreSceneNode } from '@open-pencil/scene-graph'
-import type { GroupFitOptions } from '@open-pencil/scene-graph/group-bounds'
+import type { SceneGraph, SceneNode as CoreSceneNode } from '@onnich/scene-graph'
+import type { GroupFitOptions } from '@onnich/scene-graph/group-bounds'
 
 import type { SkiaRenderer } from '#core/canvas'
 import { booleanOperationPaints, createBooleanOperation } from '#core/editor/structure/boolean'

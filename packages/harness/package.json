@@ -1,9 +1,9 @@
 {
-  "name": "@open-pencil/harness",
+  "name": "@onnich/harness",
   "version": "0.18.0-beta.1",
   "private": false,
   "license": "Apache-2.0",
-  "description": "Optional OpenPencil companion CLI for coding-agent Harness sessions",
+  "description": "Optional Onnich companion CLI for coding-agent Harness sessions",
   "type": "module",
   "exports": {
     ".": {
@@ -14,7 +14,7 @@
     }
   },
   "bin": {
-    "openpencil-harness": "./dist/stdio.mjs"
+    "onnich-harness": "./dist/stdio.mjs"
   },
   "scripts": {
     "build": "bunx tsdown --config tsdown.config.ts",
@@ -27,7 +27,6 @@
     "url": "git+https://github.com/MHASK/forevector.git",
     "directory": "packages/harness"
   },
-  "funding": "https://ko-fi.com/dannote",
   "publishConfig": {
     "access": "public",
     "provenance": true
@@ -41,11 +40,11 @@
     "@ai-sdk/harness": "1.0.187",
     "@ai-sdk/harness-pi": "1.0.190",
     "@ai-sdk/sandbox-just-bash": "1.0.187",
-    "@open-pencil/core": "workspace:*",
-    "@open-pencil/std": "workspace:*"
+    "@onnich/core": "workspace:*",
+    "@onnich/std": "workspace:*"
   },
   "devDependencies": {
-    "@open-pencil/package-artifacts-tools": "workspace:*",
+    "@onnich/package-artifacts-tools": "workspace:*",
     "@types/bun": "^1.3.14",
     "typescript": "npm:@typescript/typescript6@^6.0.2"
   }

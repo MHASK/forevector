@@ -18,7 +18,7 @@ import { testClient } from 'hono/testing'
 import * as v from 'valibot'
 
 /*
- * Forevector: a server that stores no team files only coordinates. What it stored while storage was
+ * A server that stores no team files only coordinates. What it stored while storage was
  * on stays readable, and nothing new is written: no document, revision, version, image, upload,
  * object, or room state.
  */
@@ -30,9 +30,9 @@ const base = {
   authSecret: 'integration-test-secret-at-least-32-characters',
   s3Endpoint: 'http://localhost:9000',
   s3Region: 'us-east-1',
-  s3Bucket: 'tomadora',
-  s3AccessKeyId: 'tomadora',
-  s3SecretAccessKey: 'tomadora-secret'
+  s3Bucket: 'onnich',
+  s3AccessKeyId: 'onnich',
+  s3SecretAccessKey: 'onnich-secret'
 } as const
 const storing = parseCloudServerConfig(base)
 const coordinating = parseCloudServerConfig({ ...base, teamFileStorage: false })

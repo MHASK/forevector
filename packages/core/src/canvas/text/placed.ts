@@ -1,14 +1,11 @@
 import { uniq } from 'es-toolkit/array'
 import { isEqual } from 'es-toolkit/predicate'
 
-import type { Paragraph } from '@open-pencil/canvaskit'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { styleRunAt, textLengthPixels } from '@open-pencil/scene-graph/text'
-import {
-  resolveNodeTextDirection,
-  resolveTextDirection
-} from '@open-pencil/scene-graph/text/direction'
-import { appendAll, maxOf, minOf } from '@open-pencil/std/arrays'
+import type { Paragraph } from '@onnich/canvaskit'
+import type { SceneNode } from '@onnich/scene-graph'
+import { styleRunAt, textLengthPixels } from '@onnich/scene-graph/text'
+import { resolveNodeTextDirection, resolveTextDirection } from '@onnich/scene-graph/text/direction'
+import { appendAll, maxOf, minOf } from '@onnich/std/arrays'
 
 import type { TextLayout, TextLayoutMarker } from '#core/canvas/text/layout'
 import type { ParagraphNode } from '#core/canvas/text/paragraph/inputs'

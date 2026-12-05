@@ -4,16 +4,9 @@ import { isAbsolute, join } from 'node:path'
 
 import { mapAsync } from 'es-toolkit'
 
-import {
-  parseNpmPack,
-  runCommand,
-  type WorkspacePackage
-} from '@open-pencil/package-artifacts-tools'
-import {
-  inspectTarball,
-  type TarballInspection
-} from '@open-pencil/package-artifacts-tools/tarball'
-import { toError } from '@open-pencil/std/errors'
+import { parseNpmPack, runCommand, type WorkspacePackage } from '@onnich/package-artifacts-tools'
+import { inspectTarball, type TarballInspection } from '@onnich/package-artifacts-tools/tarball'
+import { toError } from '@onnich/std/errors'
 
 export interface PackedPackageSet {
   inspections: TarballInspection[]

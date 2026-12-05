@@ -2,11 +2,11 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 
 import { getTool, runTool, setupToolTest, type ToolResult } from '#core-tests/helpers/tools'
 
-import { computeAllLayouts, estimateTextSize } from '@open-pencil/core/layout'
-import { fontManager } from '@open-pencil/core/text'
-import { expectDefined, expectFills, getNodeOrThrow } from '@open-pencil/test-support/assert'
-import { registerTestFont } from '@open-pencil/test-support/fonts/bundled'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { computeAllLayouts, estimateTextSize } from '@onnich/core/layout'
+import { fontManager } from '@onnich/core/text'
+import { expectDefined, expectFills, getNodeOrThrow } from '@onnich/test-support/assert'
+import { registerTestFont } from '@onnich/test-support/fonts/bundled'
+import { repoPath } from '@onnich/test-support/paths'
 
 import { graphOf } from '#core/figma-api/graph'
 beforeAll(() => registerTestFont())

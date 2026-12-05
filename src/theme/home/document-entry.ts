@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
-// Forevector: a file as the measured reference's dashboard card (paper-capture/panel-spec.md § 20),
-// exactly, with only Tomadora's own features added in its structure: on the card colour with radius
+// A file as the measured reference's dashboard card (paper-capture/panel-spec.md § 20),
+// exactly, with only Onnich's own features added in its structure: on the card colour with radius
 // 10 in a 1px inset outline, padded 4; its name and the line under it first, padded 6 8 8, each
 // 12px on 18px leading, the name in gray-1 and the line in gray-3; then a 16:9 picture with radius
 // 4 on the thumbnail colour, covering it. The owner's face, 22px and round, ends the name's 22px
@@ -27,17 +27,17 @@ export default {
     status: 'flex shrink-0 items-center gap-1 text-muted',
     metadata: 'block truncate text-xs leading-4 text-muted',
     trailingMetadata: 'hidden shrink-0 text-xs',
-    // Forevector: where the file is, the list's last column.
+    // Where the file is, the list's last column.
     location: 'hidden',
-    // Forevector: a mark centred on the picture's place, as a canvas project's.
+    // A mark centred on the picture's place, as a canvas project's.
     cover: 'size-6 text-muted',
     actions: 'flex shrink-0 items-center gap-1',
-    // Forevector: the star after a starred file's name, as the reference's mark after a name.
+    // The star after a starred file's name, as the reference's mark after a name.
     star: 'size-3.5 shrink-0 text-gray-1 *:fill-current',
-    // Forevector: the field Rename puts over the name, placed and set in its type by the entry.
+    // The field Rename puts over the name, placed and set in its type by the entry.
     renameInput:
       'absolute z-10 min-w-0 rounded-sm bg-file-card px-1 text-gray-1 outline-1 -outline-offset-1 outline-focus',
-    // Forevector: the owner's face at the end of the name's row: their picture, or initials on
+    // The owner's face at the end of the name's row: their picture, or initials on
     // their colour.
     owner:
       'pointer-events-none absolute top-2.5 inset-e-3 flex size-5.5 items-center justify-center overflow-hidden rounded-full text-[0.625rem] font-medium text-white',
@@ -46,7 +46,7 @@ export default {
       'shrink-0 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100 pointer-coarse:opacity-100'
   },
   variants: {
-    // Forevector: whether a card shows its owner's face, which the name stops short of.
+    // Whether a card shows its owner's face, which the name stops short of.
     face: {
       true: {},
       false: {}
@@ -55,10 +55,10 @@ export default {
       design: { kind: 'text-primary' },
       board: { kind: 'text-board', icon: 'text-board' },
       slides: { kind: 'text-slides', icon: 'text-slides' },
-      // Forevector: canvas projects.
+      // Canvas projects.
       canvas: { kind: 'text-primary' }
     },
-    // Forevector: a project as the reference's folder card, a 48px row in the files' grid.
+    // A project as the reference's folder card, a 48px row in the files' grid.
     shape: {
       file: {},
       folder: {}
@@ -118,7 +118,7 @@ export default {
 }
 
 /**
- * Forevector: a card's menu as the reference's (§ 20): as wide as its longest item, padded 4 above
+ * A card's menu as the reference's (§ 20): as wide as its longest item, padded 4 above
  * and below; rows 24 tall at 12px, padded 3.5 12 4.5, with no icons; under the pointer an inset
  * blue pill, 4 from each side with radius 7.5, behind white text; an item it lacks greyed to gray-3;
  * groups part with a line inset 12 from the start and 8 from the end. Overrides of the app's menu.

@@ -1,14 +1,14 @@
 import { expect, setDefaultTimeout, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile, readFigFile } from '@open-pencil/core/io/formats/fig'
-import { headlessRenderer } from '@open-pencil/core/io/formats/raster'
-import { computeAllLayouts, installTextMeasurer } from '@open-pencil/core/layout'
-import { prepareGraphFonts } from '@open-pencil/core/text'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { runsHeavyTests } from '@open-pencil/test-support/heavy'
-import { readFixtureArrayBuffer } from '@open-pencil/test-support/paths'
+import { exportFigFile, parseFigFile, readFigFile } from '@onnich/core/io/formats/fig'
+import { headlessRenderer } from '@onnich/core/io/formats/raster'
+import { computeAllLayouts, installTextMeasurer } from '@onnich/core/layout'
+import { prepareGraphFonts } from '@onnich/core/text'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
+import { runsHeavyTests } from '@onnich/test-support/heavy'
+import { readFixtureArrayBuffer } from '@onnich/test-support/paths'
 
 import { populateAllFigPages } from '#core/io/formats/fig'
 

@@ -12,11 +12,11 @@ import {
   watch
 } from 'vue'
 
-import { resolveEditorProfile } from '@open-pencil/core'
-import { JSX_REFERENCE } from '@open-pencil/design-jsx'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { useEditorEvent } from '@open-pencil/vue/editor/events'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { resolveEditorProfile } from '@onnich/core'
+import { JSX_REFERENCE } from '@onnich/design-jsx'
+import type { SceneNode } from '@onnich/scene-graph'
+import { useEditorEvent } from '@onnich/vue/editor/events'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   commitDOMCodeSession,
@@ -109,7 +109,7 @@ const composing = ref(false)
 /**
  * Generated code needs a selection; without one the panel says so instead of showing a
  * template that looks like a real layer. Writing new Design JSX is an explicit action.
- * Forevector: a hidden tab keeps what it showed, so a selection made meanwhile builds no code
+ * A hidden tab keeps what it showed, so a selection made meanwhile builds no code
  * editor nobody sees; it catches up as the tab opens.
  */
 const showEmptyState = computed((shown?: boolean) =>
@@ -410,7 +410,7 @@ watch(
 
 <template>
   <div data-test-id="code-panel-root" class="flex min-h-0 flex-1 flex-col">
-    <!-- Forevector: the row over the code as Aura's scope row over a change list
+    <!-- The row over the code as Aura's scope row over a change list
     (`.ui-details-change-scope`): 8 all round, its controls 8 apart. -->
     <header class="flex shrink-0 items-center justify-between gap-2 p-2">
       <AppSelect
@@ -461,7 +461,7 @@ watch(
       </template>
     </AppPlaceholder>
 
-    <!-- Forevector: a selected script layer shows its script, its values and Run again. -->
+    <!-- A selected script layer shows its script, its values and Run again. -->
     <ScriptLayerPanel
       v-else-if="showScriptLayer && scriptFrameId"
       :key="scriptFrameId"
@@ -494,7 +494,7 @@ watch(
       {{ error }}
     </div>
 
-    <!-- Forevector: Aura's pinned foot of a details tab (`.ui-details-foot`): 8 all round under a line. -->
+    <!-- Aura's pinned foot of a details tab (`.ui-details-foot`): 8 all round under a line. -->
     <footer
       v-if="!showEmptyState && !showScriptLayer"
       class="flex shrink-0 items-center justify-between gap-2 border-t border-border p-2"
@@ -519,7 +519,7 @@ watch(
           <icon-lucide-rotate-ccw class="size-3" />
           {{ code.reset }}
         </AppButton>
-        <!-- Forevector: Keep as script layer (`src/components/forevector/script`). -->
+        <!-- Keep as script layer (`src/components/forevector/script`). -->
         <KeepScriptButton
           v-if="source === 'design-jsx' && !codeReadOnly"
           :source="draft"

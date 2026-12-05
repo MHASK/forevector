@@ -1,5 +1,5 @@
 /**
- * Forevector: canvas projects stored on a team server, as documents of kind `canvas`: created in a
+ * Canvas projects stored on a team server, as documents of kind `canvas`: created in a
  * workspace's drafts or a project, listed beside its other files, opened and saved by whoever may,
  * and shared through the same share dialog and roles. Their bundles are in `bundle.ts`.
  */
@@ -8,8 +8,8 @@ import {
   downloadCloudImage,
   saveCloudDocument,
   type CloudAPIClient
-} from '@open-pencil/cloud/client'
-import type { DocumentAccess, DocumentSummary } from '@open-pencil/cloud/contract'
+} from '@onnich/cloud/client'
+import type { DocumentAccess, DocumentSummary } from '@onnich/cloud/contract'
 
 import { storageFetch } from '@/app/integrations/storage/s3/fetch'
 

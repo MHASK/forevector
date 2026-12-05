@@ -1,6 +1,6 @@
 import { expect, test } from '#tests/helpers/chat/fixture'
 
-// Forevector: the chat opens in the rail's Agents view; the right panel keeps its Design tab.
+// The chat opens in the rail's Agents view; the right panel keeps its Design tab.
 test('⌘J opens the chat in the Agents view', async ({ chat }) => {
   await chat.designTab.waitFor()
   await chat.page.getByTestId('fv-rail-file').click()

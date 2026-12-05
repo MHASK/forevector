@@ -7,7 +7,7 @@
 import { defineComarkPlugin, type ElementNode } from 'comark'
 import { visit } from 'comark/utils'
 
-import { isMarkdownElement } from '@open-pencil/core/text'
+import { isMarkdownElement } from '@onnich/core/text'
 
 /** The inline component a mention renders as; the chat registers it. */
 export const BOARD_MENTION = 'fv-board-mention'

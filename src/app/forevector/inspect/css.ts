@@ -2,9 +2,9 @@
  * A layer's CSS as Dev Mode shows it and Copy as CSS writes it: the declarations the DOM/CSS
  * projection gives the layer's own box, variables as `var(--name)`, in the person's units.
  */
-import { sceneNodeToDesignDocument, type DesignElement } from '@open-pencil/dom-css/export'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { drawnShaderEffects } from '@open-pencil/scene-graph/shaders'
+import { sceneNodeToDesignDocument, type DesignElement } from '@onnich/dom-css/export'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { drawnShaderEffects } from '@onnich/scene-graph/shaders'
 
 import { convertCSSLengths, inspectUnits, type InspectUnits } from './units'
 

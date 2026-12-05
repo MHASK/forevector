@@ -50,12 +50,12 @@ export async function listDocuments(
   userId: string,
   workspaceId: string
 ): Promise<DocumentSummary[] | undefined> {
-  // Forevector: only the files the person reaches through the workspace's teams and projects.
+  // Only the files the person reaches through the workspace's teams and projects.
   const access = await loadWorkspaceAccess(database, userId, workspaceId)
   if (!access) return undefined
   const rows = await database
     .selectFrom('document')
-    // Forevector: the summary names who made each file, which access also reads.
+    // The summary names who made each file, which access also reads.
     .select(SUMMARY_COLUMNS)
     .where('workspaceId', '=', workspaceId)
     .where('deletedAt', 'is', null)
@@ -120,7 +120,7 @@ export async function listSharedDocuments(
       'document.version',
       'document.createdAt',
       'document.updatedAt',
-      // Forevector: as every document summary has them.
+      // As every document summary has them.
       'document.projectId',
       'document.libraryWorkspaceWide',
       'document.createdBy as documentCreatedBy',

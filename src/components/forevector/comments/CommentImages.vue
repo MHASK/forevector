@@ -2,8 +2,8 @@
 import { useIntervalFn } from '@vueuse/core'
 import { computed, onBeforeUnmount, shallowRef, watch } from 'vue'
 
-import type { CommentImage } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { CommentImage } from '@onnich/scene-graph'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useActiveEditorStoreRef } from '@/app/editor/active-store'
 import { commentImageBlob } from '@/app/forevector/comments/images'

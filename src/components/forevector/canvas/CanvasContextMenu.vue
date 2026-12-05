@@ -16,7 +16,7 @@ import {
 } from 'reka-ui'
 import { computed, shallowRef } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@onnich/std/errors'
 
 import {
   canPaste,

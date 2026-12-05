@@ -1,5 +1,5 @@
 /**
- * Forevector: the design memory as agents read it. Outside agents call `get_design_memory` and
+ * The design memory as agents read it. Outside agents call `get_design_memory` and
  * `suggest_design_rule` over MCP (`packages/mcp/src/tool/memory/`), which the app answers here
  * for the document a call works on; the app's own agent gets the memory with its instructions on
  * every message (`designMemoryPrompt`) and suggests through the same `suggestRule`. Agents never
@@ -24,7 +24,7 @@ import type { DesignMemory, MemoryAuthor, MemoryReference, MemoryRule } from './
 import { MEMORY_TEXT_MAX } from './schema'
 
 /** What the app's own agent goes by in the memory. */
-export const APP_AGENT_NAME = 'Tomadora agent'
+export const APP_AGENT_NAME = 'Onnich agent'
 /** The most reference previews one call returns, and the longest side of each. */
 const MAX_IMAGES = 8
 const IMAGE_SIDE = 512

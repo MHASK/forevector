@@ -1,5 +1,5 @@
 /**
- * Forevector: each kind of file Home knows, as a row of its list and Board: where it is filed, the
+ * Each kind of file Home knows, as a row of its list and Board: where it is filed, the
  * key the work store knows it by, and when it was last active. A canvas project, which the work
  * store cannot hold, has no key and stays off the Board.
  */

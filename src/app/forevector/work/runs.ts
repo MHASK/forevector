@@ -1,12 +1,12 @@
 import * as Y from 'yjs'
 
 /**
- * Forevector: a task's agent run in the synced work store: starting one, its progress and
+ * A task's agent run in the synced work store: starting one, its progress and
  * heartbeat, passing it on, and taking it when its runner left (plan section 6, step 2). The
  * first teammate to take it wins: by the server's compare-and-set when it answers, else by a
  * short contest between peers (`./claims.ts`).
  */
-import { sleep } from '@open-pencil/std/timing'
+import { sleep } from '@onnich/std/timing'
 
 import { claimBase, claimWinner, writeClaim } from './claims'
 import type { Held } from './held'

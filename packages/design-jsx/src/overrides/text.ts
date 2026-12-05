@@ -1,10 +1,10 @@
 import { uniqBy } from 'es-toolkit'
 import * as v from 'valibot'
 
-import type { ColorProfile, Fill, SceneNode, TextLength } from '@open-pencil/scene-graph'
-import { clampLayoutPosition, MAX_TEXT_LENGTH } from '@open-pencil/scene-graph/layout'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { percentLength, pixelLength } from '@open-pencil/scene-graph/text'
+import type { ColorProfile, Fill, SceneNode, TextLength } from '@onnich/scene-graph'
+import { clampLayoutPosition, MAX_TEXT_LENGTH } from '@onnich/scene-graph/layout'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { percentLength, pixelLength } from '@onnich/scene-graph/text'
 
 import { TEXT_DECORATION_STYLE } from '../enums'
 import { parseScriptInput } from '../schema'

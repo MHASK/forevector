@@ -2,7 +2,7 @@
 import { useFocus } from '@vueuse/core'
 import { useTemplateRef } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import AppButton from '@/components/ui/button/AppButton.vue'
 import AppAlertDialogRoot from '@/components/ui/dialog/AppAlertDialogRoot.vue'

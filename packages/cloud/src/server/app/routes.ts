@@ -139,10 +139,12 @@ export function createAppRouters(
     reports: app.reports,
     workspaces: app.workspaces,
     workspaceMembers: app.workspaceMembers,
-    // Forevector: teams, projects, groups, and workspace sign-in.
+    // Teams, projects, groups, and workspace sign-in.
     teams: app.teams,
-    // Forevector: the server's copy of each project's work space.
+    // The server's copy of each project's work space.
     work: app.work,
+    // Which room protocol each team file's live room uses.
+    roomProtocol: app.roomProtocol,
     resolveSession
   }
   const cloudAPI = createCloudAPIRouter({

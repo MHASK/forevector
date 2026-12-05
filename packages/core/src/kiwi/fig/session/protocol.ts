@@ -3,8 +3,8 @@ import type {
   FigPatchedArchiveInput,
   FigRecordPatch,
   FigSessionCheckpoint
-} from '@open-pencil/fig'
-import type { FigPageManifestEntry } from '@open-pencil/kiwi/fig'
+} from '@onnich/fig'
+import type { FigPageManifestEntry } from '@onnich/kiwi/fig'
 
 import type { ParseFigFileOptions } from '#core/io/formats/fig/read'
 import type { SerializedSceneGraph } from '#core/kiwi/fig/parse/transfer'
@@ -129,7 +129,7 @@ export type FigSessionResponse =
    * Some of a page load's new layers, each after its parent, sent ahead of its result so the main
    * thread applies a large page piece by piece.
    */
-  // Forevector: sent with only the fields a new layer would not start with.
+  // Sent with only the fields a new layer would not start with.
   | { type: 'population-chunk'; requestId: string; created: SentLayer[] }
   /** A page load is still advancing; sent at most once a second while it runs. */
   | { type: 'population-progress'; requestId: string }

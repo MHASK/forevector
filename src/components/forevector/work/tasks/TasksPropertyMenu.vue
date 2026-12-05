@@ -17,7 +17,7 @@ import detailTheme from '@/theme/forevector/work/tasks/detail'
 import menuTheme from '@/theme/forevector/work/tasks/menu'
 
 /**
- * Forevector: a property row's one-value picker, Aura's `TaskPropertyMenu` (aura-shell
+ * A property row's one-value picker, Aura's `TaskPropertyMenu` (aura-shell
  * `components/tasks/TaskPropertyMenus.tsx:24-86`): a quiet 24px button showing the value's glyph
  * and name, opening the choices as radio rows. `#icon` draws a value's glyph.
  */

@@ -23,8 +23,8 @@ import {
   type HTMLAttributes
 } from 'vue'
 
-import { useInlineRename } from '@open-pencil/vue/editor/inline-rename'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useInlineRename } from '@onnich/vue/editor/inline-rename'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useCollabIdentity } from '@/app/collab/identity'
 import { initials } from '@/app/presence/initials'
@@ -65,23 +65,23 @@ const {
   disabled?: boolean
   /**
    * The entry's menu, opened by right-clicking, Shift+F10 or the Menu key, or a list row's ⋯; none
-   * without it. Forevector: the reference's items in its groups (`card-menu.ts`).
+   * without it. The reference's items in its groups (`card-menu.ts`).
    */
   menu?: CardMenu
-  /** Forevector: where it is, as the list's last column says, such as a workspace or this device. */
+  /** Where it is, as the list's last column says, such as a workspace or this device. */
   location?: string
   /**
-   * Forevector: a mark of its own in place of the kind's, as a canvas project's frame; with no
+   * A mark of its own in place of the kind's, as a canvas project's frame; with no
    * preview, a card shows it centred on the canvas color.
    */
   icon?: Component
   /**
-   * Forevector: whether it is starred, for its menu's item and the star after its name; left
+   * Whether it is starred, for its menu's item and the star after its name; left
    * out, it has neither. The item emits `star` to toggle it.
    */
   starred?: boolean
   /**
-   * Forevector: whose file it is, whose face a card shows: this device's person when left out,
+   * Whose file it is, whose face a card shows: this device's person when left out,
    * none for null.
    */
   owner?: { id: string; name: string; image?: string | null } | null
@@ -193,7 +193,7 @@ function openMenuFromKeys(event: KeyboardEvent) {
   <!--
     The entry's own element is its root, so a parent's directives and attributes reach it, as the
     preview directives of Home do; under the context menu they would land on a fragment.
-    Forevector: no star or ⋯ on a card, as the reference has none; its face ends the name's row.
+    No star or ⋯ on a card, as the reference has none; its face ends the name's row.
   -->
   <div
     data-slot="document-entry"
@@ -250,7 +250,7 @@ function openMenuFromKeys(event: KeyboardEvent) {
             {{ location }}
           </span>
         </button>
-        <!-- Forevector: Rename edits the name in place, over the name. -->
+        <!-- Rename edits the name in place, over the name. -->
         <input
           v-if="renaming"
           ref="nameInput"

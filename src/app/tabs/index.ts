@@ -34,7 +34,7 @@ export {
   activeTab,
   allTabs,
   closeTab,
-  // Forevector: canvas projects open in tabs of their own.
+  // Canvas projects open in tabs of their own.
   createCanvasTab,
   activeTabId,
   createDocumentTab,
@@ -59,7 +59,7 @@ export {
   withHomePinned,
   type Tab,
   type TabKind,
-  // Forevector: tabs an agent opens behind the one in front.
+  // Tabs an agent opens behind the one in front.
   type TabOpenOptions
 } from '@/app/tabs/state'
 

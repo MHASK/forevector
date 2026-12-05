@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import type { CubicBezier, Easing, EasingCurve } from '@open-pencil/scene-graph'
+import type { CubicBezier, Easing, EasingCurve } from '@onnich/scene-graph'
 import {
   cubicBezierSchema,
   easingBezier,
@@ -8,7 +8,7 @@ import {
   easingSpring,
   springBounce,
   springWithBounce
-} from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/variables'
 
 /** The curve or spring each of the plugin API's easing types stores. */
 const CURVES = {

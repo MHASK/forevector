@@ -1,13 +1,13 @@
 import { afterAll, describe, expect, test } from 'bun:test'
 
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { FigmaAPI, type FigmaFrameNode } from '@open-pencil/core/figma-api'
-import { renderNodesToImage } from '@open-pencil/core/io/formats/raster'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { blurReach } from '@open-pencil/scene-graph/geometry'
-import { maxOf } from '@open-pencil/std/arrays'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SkiaRenderer } from '@onnich/core/canvas'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import { FigmaAPI, type FigmaFrameNode } from '@onnich/core/figma-api'
+import { renderNodesToImage } from '@onnich/core/io/formats/raster'
+import { SceneGraph } from '@onnich/scene-graph'
+import { blurReach } from '@onnich/scene-graph/geometry'
+import { maxOf } from '@onnich/std/arrays'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import {
   blurLevels,

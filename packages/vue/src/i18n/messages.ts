@@ -3,10 +3,10 @@ import { mapValues } from 'es-toolkit'
 
 import { i18n } from '#vue/i18n/create'
 import { aiMessageDefaults } from '#vue/i18n/messages/ai'
-// Forevector: the agent chat's composer, and connecting AI.
+// The agent chat's composer, and connecting AI.
 import { aiComposerMessageDefaults } from '#vue/i18n/messages/ai/composer'
 import { aiConnectMessageDefaults } from '#vue/i18n/messages/ai/connect'
-// Forevector: skills from more places, and MCP servers on this computer, for every agent.
+// Skills from more places, and MCP servers on this computer, for every agent.
 import { aiExtensionsMessageDefaults } from '#vue/i18n/messages/ai/extensions'
 import { automationMessageDefaults } from '#vue/i18n/messages/automation'
 import { cloudMessageDefaults } from '#vue/i18n/messages/cloud/editor'
@@ -24,11 +24,11 @@ import { codeMessageDefaults } from '#vue/i18n/messages/code'
 import { collaborationMessageDefaults } from '#vue/i18n/messages/collaboration'
 import { commandMessageDefaults } from '#vue/i18n/messages/commands'
 import { commentMessageDefaults } from '#vue/i18n/messages/comments'
-// Forevector: comments on the canvas: pins, cards, the composer, "Discard changes?".
+// Comments on the canvas: pins, cards, the composer, "Discard changes?".
 import { commentsCanvasMessageDefaults } from '#vue/i18n/messages/comments/canvas'
-// Forevector: one message of a comment thread: reactions, editing, the emoji picker.
+// One message of a comment thread: reactions, editing, the emoji picker.
 import { commentsMessageMessageDefaults } from '#vue/i18n/messages/comments/message'
-// Forevector: the comments sidebar in Paper's words.
+// The comments sidebar in Paper's words.
 import { commentsPanelMessageDefaults } from '#vue/i18n/messages/comments/panel'
 import { commonMessageDefaults } from '#vue/i18n/messages/common'
 import { credentialsMessageDefaults } from '#vue/i18n/messages/credentials'
@@ -45,13 +45,13 @@ import { panelMessageDefaults } from '#vue/i18n/messages/panels'
 import { behaviourPanelMessageDefaults } from '#vue/i18n/messages/panels/behaviours'
 import { exportPanelMessageDefaults } from '#vue/i18n/messages/panels/export'
 import { inspectPanelMessageDefaults } from '#vue/i18n/messages/panels/inspect'
-// Forevector: Swap instance, Reset, component descriptions (instance essentials).
+// Swap instance, Reset, component descriptions (instance essentials).
 import { instancesPanelMessageDefaults } from '#vue/i18n/messages/panels/instances'
 import { libraryPanelMessageDefaults } from '#vue/i18n/messages/panels/libraries'
-// Forevector: a file's design memory (Brand, Memory).
+// A file's design memory (Brand, Memory).
 import { memoryPanelMessageDefaults } from '#vue/i18n/messages/panels/memory'
 import { pickerPanelMessageDefaults } from '#vue/i18n/messages/panels/pickers'
-// Forevector: the Prototype tab and the prototype player.
+// The Prototype tab and the prototype player.
 import { prototypePanelMessageDefaults } from '#vue/i18n/messages/panels/prototype'
 import { searchPanelMessageDefaults } from '#vue/i18n/messages/panels/search'
 import { stylesPanelMessageDefaults } from '#vue/i18n/messages/panels/styles'
@@ -59,7 +59,7 @@ import { typographyPanelMessageDefaults } from '#vue/i18n/messages/panels/typogr
 import { permissionMessageDefaults } from '#vue/i18n/messages/permission'
 import { recoveryMessageDefaults } from '#vue/i18n/messages/recovery'
 import { renameMessageDefaults } from '#vue/i18n/messages/rename'
-// Forevector: reviews, in the editor and on Home.
+// Reviews, in the editor and on Home.
 import { reviewsEditorMessageDefaults } from '#vue/i18n/messages/reviews/editor'
 import { reviewsHomeMessageDefaults } from '#vue/i18n/messages/reviews/home'
 import { reviewsPanelMessageDefaults } from '#vue/i18n/messages/reviews/panel'
@@ -73,15 +73,15 @@ import { updatesMessageDefaults } from '#vue/i18n/messages/updates'
 import { variableEasingMessageDefaults } from '#vue/i18n/messages/variables/easing'
 import { variablesMessageDefaults } from '#vue/i18n/messages/variables/panel'
 import { variableTypeMessageDefaults } from '#vue/i18n/messages/variables/types'
-// Forevector: the welcome file made after the first run.
+// The welcome file made after the first run.
 import { welcomeMessageDefaults } from '#vue/i18n/messages/welcome'
-// Forevector: a file's Activity tab.
+// A file's Activity tab.
 import { workActivityMessageDefaults } from '#vue/i18n/messages/work/activity'
 import { workAgentMessageDefaults } from '#vue/i18n/messages/work/agent'
-// Forevector: files kept in a git folder.
+// Files kept in a git folder.
 import { workGitMessageDefaults } from '#vue/i18n/messages/work/git'
 import { workHomeMessageDefaults } from '#vue/i18n/messages/work/home'
-// Forevector: where a team file lives.
+// Where a team file lives.
 import { workRoomAccessMessageDefaults } from '#vue/i18n/messages/work/room-access'
 import { workSyncMessageDefaults } from '#vue/i18n/messages/work/sync'
 import { workTasksMessageDefaults } from '#vue/i18n/messages/work/tasks'
@@ -107,7 +107,7 @@ export const messageDefaults = {
   'cloud/portal/plan': planPortalMessageDefaults,
   'cloud/portal/requests': requestPortalMessageDefaults,
   'cloud/portal/tokens': accessTokenPortalMessageDefaults,
-  // Forevector: setting up and joining workspaces.
+  // Setting up and joining workspaces.
   'cloud/setup': cloudSetupMessageDefaults,
   'cloud/teams': cloudTeamsMessageDefaults,
   code: codeMessageDefaults,

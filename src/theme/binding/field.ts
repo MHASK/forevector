@@ -1,9 +1,9 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 const bindingFieldTheme = {
   slots: {
     root: 'min-w-0',
-    // Forevector: the measured token chip, 18 tall with radius 5, padded 1 3, on the chip grey,
+    // The measured token chip, 18 tall with radius 5, padded 1 3, on the chip grey,
     // its name 12/400 in gray-1.
     pill: 'flex h-4.5 min-w-0 flex-1 items-center overflow-hidden rounded-[0.3125rem] bg-chip px-0.75 py-px text-gray-1 outline-none',
     pillLabel: 'min-w-0 flex-1 truncate text-xs font-normal',

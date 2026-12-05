@@ -1,8 +1,8 @@
-import type { Fill, NodeType, SceneNode, Stroke } from '@open-pencil/scene-graph'
-import { DEFAULT_STROKE_WEIGHT } from '@open-pencil/scene-graph/constants'
-import { copyFills, copyStrokes } from '@open-pencil/scene-graph/copy'
-import { figJamColor, figJamPairedStroke } from '@open-pencil/scene-graph/figjam'
-import { SHAPE_WITH_TEXT_SIZE } from '@open-pencil/scene-graph/generated'
+import type { Fill, NodeType, SceneNode, Stroke } from '@onnich/scene-graph'
+import { DEFAULT_STROKE_WEIGHT } from '@onnich/scene-graph/constants'
+import { copyFills, copyStrokes } from '@onnich/scene-graph/copy'
+import { figJamColor, figJamPairedStroke } from '@onnich/scene-graph/figjam'
+import { SHAPE_WITH_TEXT_SIZE } from '@onnich/scene-graph/generated'
 
 import {
   BLACK,
@@ -80,7 +80,7 @@ export function newLayerDefaults(
         height: SHAPE_WITH_TEXT_SIZE,
         shapeWithTextType: 'SQUARE'
       }
-    // Forevector: a slice draws nothing and exports, as Figma's PNG at 1x.
+    // A slice draws nothing and exports, as Figma's PNG at 1x.
     case 'SLICE':
       return { fills: [], exportSettings: [{ scale: 1, format: 'png' }] }
     default:

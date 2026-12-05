@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { applyComponentPropertyValue } from '@open-pencil/scene-graph/components'
-import { recordInstanceOverride } from '@open-pencil/scene-graph/instances'
+import { SceneGraph } from '@onnich/scene-graph'
+import { applyComponentPropertyValue } from '@onnich/scene-graph/components'
+import { recordInstanceOverride } from '@onnich/scene-graph/instances'
 
 function graphWithAssignedLabel() {
   const graph = new SceneGraph()

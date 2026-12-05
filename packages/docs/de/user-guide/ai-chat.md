@@ -15,7 +15,7 @@ Beim ersten Mal fragt dich die geführte Einrichtung, wobei die KI dir helfen so
 - einen [Coding-Agenten](./coding-agents), den du hast, etwa Claude Code oder Codex, in der Desktop-App;
 - ein Konto bei einem KI-Anbieter, etwa OpenRouter, Anthropic, OpenAI oder Google, oder deinen ChatGPT-Tarif;
 - ein Modell, das auf deinem Computer oder dem Server deiner Firma läuft;
-- dein Konto bei [OpenPencil Cloud](/cloud/ai).
+- dein Konto bei [Onnich Cloud](/cloud/ai).
 
 [Modelle und Anbieter](./models-and-providers) listet auf, was jede Möglichkeit braucht. Um die Einrichtung erneut zu starten, öffne **Einstellungen → Modelle → Geführte Einrichtung starten**.
 
@@ -105,14 +105,14 @@ Der Tab **Local MCP** legt die Werkzeuge für [Coding-Agenten und andere MCP-Cli
 
 ::: v-pre
 
-**Einstellungen → Prompts** enthält, was OpenPencil der KI sagt:
+**Einstellungen → Prompts** enthält, was Onnich der KI sagt:
 
-- **Design-Agent**: deine Anweisungen für den Chat, die nach denen von OpenPencil eingefügt werden. **Die von OpenPencil ersetzen** verwendet stattdessen deine; ohne die von OpenPencil nutzt die KI ihre Werkzeuge womöglich schlecht.
+- **Design-Agent**: deine Anweisungen für den Chat, die nach denen von Onnich eingefügt werden. **Die von Onnich ersetzen** verwendet stattdessen deine; ohne die von Onnich nutzt die KI ihre Werkzeuge womöglich schlecht.
 - **Prüfung**, **Chat-Titel** und **Zusammenfassungen beim Komprimieren**: die Prompts für diese Aufgaben. Es sind [Knap](https://knap.md)-Vorlagen, in denen `{{ focus }}` einen Wert einsetzt. Der Editor markiert Fehler und zeigt eine Vorschau des Ergebnisses.
 
 :::
 
-**Auf Standard zurücksetzen** stellt die von OpenPencil wieder her.
+**Auf Standard zurücksetzen** stellt die von Onnich wieder her.
 
 ## Andere Werkzeuge verbinden {#external-mcp-connections}
 
@@ -120,4 +120,4 @@ In der Desktop-App können Coding-Agenten auch andere [MCP](https://modelcontext
 
 ## Benachrichtigt werden
 
-Fragt die KI um Erlaubnis und du antwortest nicht innerhalb weniger Sekunden, schickt OpenPencil eine Benachrichtigung, sodass du in der Zwischenzeit in einer anderen App arbeiten kannst. **Einstellungen → Benachrichtigungen** kann dich auch benachrichtigen, wenn eine Antwort fertig ist. Im Browser klickst du dort zuerst auf **Mitteilungen erlauben**.
+Fragt die KI um Erlaubnis und du antwortest nicht innerhalb weniger Sekunden, schickt Onnich eine Benachrichtigung, sodass du in der Zwischenzeit in einer anderen App arbeiten kannst. **Einstellungen → Benachrichtigungen** kann dich auch benachrichtigen, wenn eine Antwort fertig ist. Im Browser klickst du dort zuerst auf **Mitteilungen erlauben**.

@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { computed, inject, watchEffect } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { callAnswer, useAgentAsks } from '@/app/forevector/asks/asks'
 import { ASKS_ON_SCREEN, showInline } from '@/app/forevector/asks/placement'
@@ -10,7 +10,7 @@ import AgentAskCard from '@/components/forevector/asks/AgentAskCard.vue'
 import approvalTheme from '@/theme/forevector/work/approval'
 
 /**
- * Forevector: the question a call waits on, under the call: an agent's work step (plan section
+ * The question a call waits on, under the call: an agent's work step (plan section
  * 6.5), or a tool call an ACP agent asks the desktop app about. The person answers here while
  * this chat is on screen; otherwise the question shows in the editor's chat or Home's agent pane
  * (`asks/placement.ts`), never in a window over the file. Once answered, it says how.

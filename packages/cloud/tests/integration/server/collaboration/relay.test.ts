@@ -16,7 +16,7 @@ import {
   decodeRoomUpdate,
   MAX_COLLAB_MESSAGE_BYTES,
   RELAY_SERVER_PEER
-} from '@open-pencil/collab'
+} from '@onnich/collab'
 
 const authSecret = 'collaboration-test-secret-at-least-32-characters'
 const relayURL = 'wss://cloud.example.com/api/collaboration/relay'

@@ -1,14 +1,14 @@
 /**
- * Forevector: telling a layer's own change from one it received (diff.md rule 2: count causes,
+ * Telling a layer's own change from one it received (diff.md rule 2: count causes,
  * not effects). A field changed as an effect when:
  * - its component's layer changed it to the same value (component → instances);
  * - the style it uses changed that field (style → layers);
  * - the variable it stays bound to changed what it resolves to (variable → bound layers);
  * - layout gives it: a place in an auto layout flow, a hug or fill size (parent → reflow).
  */
-import type { SceneNode, SharedStyleKind } from '@open-pencil/scene-graph'
-import { layoutSizingInParent, type LayoutSizingAxis } from '@open-pencil/scene-graph/layout'
-import { SHARED_STYLE_FIELDS, sharedStyleRefKey } from '@open-pencil/scene-graph/shared-styles'
+import type { SceneNode, SharedStyleKind } from '@onnich/scene-graph'
+import { layoutSizingInParent, type LayoutSizingAxis } from '@onnich/scene-graph/layout'
+import { SHARED_STYLE_FIELDS, sharedStyleRefKey } from '@onnich/scene-graph/shared-styles'
 
 import { encodedEqual, entryOf, isEncodedObject } from '../codec'
 import { materializeNode } from '../snapshot'

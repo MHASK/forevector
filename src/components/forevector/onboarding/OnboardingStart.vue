@@ -2,9 +2,9 @@
 import { useEventListener, useNow } from '@vueuse/core'
 import { computed, shallowRef } from 'vue'
 
-import { MINUTE_MS } from '@open-pencil/std/timing'
-import { useLocale, useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { MINUTE_MS } from '@onnich/std/timing'
+import { useLocale, useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import type { OnboardingRecent } from '@/app/forevector/onboarding/start'
 import { ageLabel } from '@/app/home/files/time'
@@ -15,7 +15,7 @@ import OnboardingRow from './OnboardingRow.vue'
 import { onboarding } from './ui'
 
 /**
- * Forevector: the last step, as Aura's Open step (`OpenProjectScreen.tsx`): choose a design file or
+ * The last step, as Aura's Open step (`OpenProjectScreen.tsx`): choose a design file or
  * drop one on the window, which the window's own drop handling opens; then the recent files, a
  * new design file, and Go to your files. While a file is dragged over the window the line under
  * the title says it will be opened.

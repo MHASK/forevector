@@ -1,9 +1,9 @@
 import { isEmptyObject, isEqual, omit, pickBy } from 'es-toolkit'
 import * as Y from 'yjs'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { siblingOrderKeys } from '@open-pencil/scene-graph/order-keys'
-import { layerImageHashes } from '@open-pencil/scene-graph/transfer'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { siblingOrderKeys } from '@onnich/scene-graph/order-keys'
+import { layerImageHashes } from '@onnich/scene-graph/transfer'
 
 import type { CollabEditor } from './editor'
 import { decodeNodeFromYjs, DOCUMENT_NODE_FIELDS, syncEncodedNodeToYMap } from './node-codec'
@@ -298,7 +298,7 @@ export function createYjsGraphSync({
         }
         claimRoot(ydoc.getMap('meta'), graph.rootId)
         markTreeFormat(ydoc.getMap('meta'))
-        // Forevector: marked, so what reads edits as they come knows the document arriving.
+        // Marked, so what reads edits as they come knows the document arriving.
       }, ROOM_UPLOAD_ORIGIN)
       heldBack = createLocalEdit()
       recordLocalLayers(sharedTreeOf(ydoc), ynodes, ydoc.getMap('meta'), ynodes.keys())
@@ -387,7 +387,7 @@ export function createYjsGraphSync({
    * opened in several tabs numbers its layers afresh each time, so its copies of layers the room
    * already has would otherwise sit beside the room's own.
    *
-   * Forevector: the layers of `keep.pages`, pages of a room not given its document whole that it
+   * The layers of `keep.pages`, pages of a room not given its document whole that it
    * holds none of the layers of, stay, and go into the room when `keep.share` says this peer may
    * write to it: only the file had them.
    */

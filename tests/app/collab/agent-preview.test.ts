@@ -3,9 +3,9 @@ import { afterEach, describe, expect, test } from 'bun:test'
 import { Awareness } from 'y-protocols/awareness'
 import * as Y from 'yjs'
 
-import { connectCollabRoom } from '@open-pencil/collab'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createMemoryRooms } from '@open-pencil/test-support/collab/memory-transport'
+import { connectCollabRoom } from '@onnich/collab'
+import { SceneGraph } from '@onnich/scene-graph'
+import { createMemoryRooms } from '@onnich/test-support/collab/memory-transport'
 
 import {
   createRemotePreviewRouter,

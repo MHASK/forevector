@@ -452,7 +452,7 @@ export function createDocumentVersionService(
       input: DuplicateDocumentVersionInput
     ): Promise<DocumentSummary> {
       const { document, start } = await openHistory(userId, documentId, false)
-      // Forevector: the copy goes beside the original where the person may add files there, and
+      // The copy goes beside the original where the person may add files there, and
       // among the workspace's drafts otherwise.
       const access = await loadWorkspaceAccess(database, userId, document.workspaceId)
       if (!access) throw new DocumentNotFoundError()

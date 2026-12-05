@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import { initials } from '@/app/presence/initials'
 import AgentLogo from '@/components/forevector/ai/AgentLogo.vue'
@@ -26,7 +26,7 @@ const fill = computed(() => personFill(color))
 </script>
 
 <template>
-  <!-- Forevector: a comment author's 24px face, without the ring a presence avatar carries: their
+  <!-- A comment author's 24px face, without the ring a presence avatar carries: their
        initials on their colour, or the logo of the AI system an agent is. -->
   <span :class="ui.pinFace()" :style="{ background: fill }" aria-hidden="true">
     <AgentLogo v-if="agent" :logo="logo" />

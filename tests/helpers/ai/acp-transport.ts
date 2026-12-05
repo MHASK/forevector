@@ -12,9 +12,9 @@ import {
 } from '@agentclientprotocol/sdk/unstable'
 import type { UIMessage, UIMessageChunk } from 'ai'
 
-import { ACP_AGENTS, type ACPAgentDef } from '@open-pencil/core/constants'
-import { createDeferred } from '@open-pencil/std/async'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { ACP_AGENTS, type ACPAgentDef } from '@onnich/core/constants'
+import { createDeferred } from '@onnich/std/async'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import type { AgentChoices, AgentModelChoices } from '@/app/ai/agents/acp/options'
 import { ACPChatTransport, type ACPStartup } from '@/app/ai/transports/acp'
@@ -57,7 +57,7 @@ export interface FakeAgentOptions {
   updates?: { session?: string; update: SessionUpdate }[]
   /** What the agent offers for choosing its model; none when absent. */
   configOptions?: SessionConfigOption[]
-  /** Options the agent reports on its own while OpenPencil's tools connect. */
+  /** Options the agent reports on its own while Onnich's tools connect. */
   startupOptions?: SessionConfigOption[]
   /** True to keep option changes waiting until `answerChoices`, as a slow agent does. */
   choicesWait?: boolean

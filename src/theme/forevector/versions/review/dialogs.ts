@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: the Review page's approval bar and its two dialogs, Aura's value for value
+ * The Review page's approval bar and its two dialogs, Aura's value for value
  * (aura-shell `pr/PrApprovalBar.tsx`, `pr/PrReviewDialog.tsx`, `pr/PrMergeDialog.tsx`,
  * `pr-review.css`):
  * - `bar`, `group`, `error`: the footer's actions 8 apart; `.ui-git-action-group`, Approve joined

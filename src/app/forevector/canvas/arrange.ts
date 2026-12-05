@@ -32,7 +32,9 @@ export function copySelection(): void {
   const board = selectedBoard.value
   if (element) {
     copied = { kind: 'element', html: element.outerHTML }
-    void navigator.clipboard?.writeText(element.outerHTML).catch(() => undefined)
+    // Outside a secure context the page has no clipboard, though its type says it always does.
+    const clipboard = navigator.clipboard as Clipboard | undefined
+    void clipboard?.writeText(element.outerHTML).catch(() => undefined)
   } else if (board) copied = { kind: 'board', board }
 }
 
@@ -47,7 +49,7 @@ export function paste(): void {
   const board = selectedBoard.value
   if (!board) return
   const element = selectedElement.value
-  const doc = (element ?? boardTop(board)[0])?.ownerDocument
+  const doc = (element ?? boardTop(board).at(0))?.ownerDocument
   if (!doc) return
   const holder = doc.createElement('template')
   holder.innerHTML = clip.html

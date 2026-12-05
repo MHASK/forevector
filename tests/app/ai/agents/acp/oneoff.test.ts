@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { ACP_AGENTS } from '@open-pencil/core/constants'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { ACP_AGENTS } from '@onnich/core/constants'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import {
   AgentImageInputError,
@@ -37,7 +37,7 @@ describe('reading what an agent offers', () => {
     expect(fake.kills()).toBe(1)
   })
 
-  test('opens its session in the workspace, refusing tools, with no OpenPencil tools', async () => {
+  test('opens its session in the workspace, refusing tools, with no Onnich tools', async () => {
     const fake = fakeOneOffAgent()
     await readAgentOffer(agent, fake.startup)
     expect(fake.refusals).toEqual([true])

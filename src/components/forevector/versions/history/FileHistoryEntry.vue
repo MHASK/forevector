@@ -6,7 +6,7 @@ import historyTheme from '@/theme/forevector/versions/history'
 import { motionStyles } from '@/theme/motion/styles'
 
 /**
- * Forevector: one entry on the version history's timeline, as Aura's trace timeline draws one: a
+ * One entry on the version history's timeline, as Aura's trace timeline draws one: a
  * ring joined to the next entry, its title, and a muted line of who and when. An entry this device
  * did not keep is listed and cannot be opened.
  */

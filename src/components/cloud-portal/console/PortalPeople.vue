@@ -8,8 +8,8 @@ import {
   CLOUD_SOCIAL_PROVIDERS,
   type CloudAdminUserFilter,
   type CloudAdminUserMethod
-} from '@open-pencil/cloud/contract'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@onnich/cloud/contract'
+import { useMessages } from '@onnich/vue/i18n'
 
 import {
   usePortalList,

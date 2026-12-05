@@ -3,8 +3,8 @@ import { SplitterGroup, SplitterPanel, SplitterResizeHandle } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { resolveEditorProfile } from '@open-pencil/core'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { resolveEditorProfile } from '@onnich/core'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { leftPanelView } from '@/app/forevector/workspace'
@@ -25,7 +25,7 @@ import SlidesPanel from './slides/SlidesPanel.vue'
 const store = useEditorStore()
 const filmstrip = computed(() => resolveEditorProfile(store.state).filmstrip)
 const panels = useMessages('panels')
-// Forevector: the nav rail picks the view (File, Brand, Checks, Agents), as on /canvas; the
+// The nav rail picks the view (File, Brand, Checks, Agents), as on /canvas; the
 // assets (components) live under Brand. The pane is drawn as Aura's sidebar: its page list
 // (PanePages) and layer rows (Aura's file tree) take theme/forevector/left-pane.ts.
 const splitterStyles = tv(splitterTheme)({ direction: 'vertical' })
@@ -67,15 +67,15 @@ const splitterStyles = tv(splitterTheme)({ direction: 'vertical' })
           <LayerTree data-test-id="layers-tree" :ui="paneLayerTreeUI" />
         </SplitterPanel>
       </SplitterGroup>
-      <!-- Forevector: Pages sized to their rows, Layers right under them, as on /canvas. -->
+      <!-- Pages sized to their rows, Layers right under them, as on /canvas. -->
       <template v-else>
         <DesignPagesSection />
-        <!-- Forevector: the Layers header with Find and replace, its results over the layers. -->
+        <!-- The Layers header with Find and replace, its results over the layers. -->
         <LayerSearchPane>
           <LayerTree data-test-id="layers-tree" :ui="paneLayerTreeUI" />
         </LayerSearchPane>
       </template>
-      <!-- Forevector: one quiet row at the foot: who is in the file and whether it is saved. -->
+      <!-- One quiet row at the foot: who is in the file and whether it is saved. -->
       <EditorStatusLine />
     </div>
   </aside>

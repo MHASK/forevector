@@ -3,7 +3,7 @@ import { tv } from 'tailwind-variants'
 
 import { emptyStateTheme } from '@/theme/forevector/character'
 
-/** Forevector: an empty state: a heading, a line of help and its actions. */
+/** An empty state: a heading, a line of help and its actions. */
 defineProps<{ heading: string; detail?: string }>()
 const ui = tv(emptyStateTheme)()
 </script>

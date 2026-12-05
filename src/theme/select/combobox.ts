@@ -1,9 +1,9 @@
-import { panelFieldBase } from '@open-pencil/theme'
+import { panelFieldBase } from '@onnich/theme'
 
 import { floatingMotion, floatingSurface } from '../overlay'
 
 /**
- * Forevector: the measured list: a popup that grows in, an elevated search field, 11px gray-3
+ * The measured list: a popup that grows in, an elevated search field, 11px gray-3
  * group titles, and menu rows 24 tall at 12/16 with the check in a 12px column at the start and
  * the menu blue under the pointer.
  */

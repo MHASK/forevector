@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs'
 
 import { zipSync } from 'fflate'
 
-import { extractFigThumbnailFromReader } from '@open-pencil/fig'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { extractFigThumbnailFromReader } from '@onnich/fig'
+import { repoPath } from '@onnich/test-support/paths'
 
 function memoryReader(bytes: Uint8Array, ranges: Array<[number, number]>) {
   return {

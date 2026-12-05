@@ -1,13 +1,13 @@
 <script setup lang="ts">
 /**
- * Forevector: after ⌘S or Save on a branch, the file header says where the work went: "Saved to
+ * After ⌘S or Save on a branch, the file header says where the work went: "Saved to
  * <branch> · the file on disk updates when you merge", and Review & merge opens the branch's
  * Review. No toast and no dialog; the line stays until the tab's next edit, and moves no view.
  */
 import { tv } from 'tailwind-variants'
 import { computed, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { diskPathOf } from '@/app/forevector/versions/agents/branch-target'

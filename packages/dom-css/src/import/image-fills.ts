@@ -1,7 +1,7 @@
-import type { Fill, ImageScaleMode, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { TRANSPARENT } from '@open-pencil/scene-graph/constants'
-import { parseCSSURLs, splitCSSLayers } from '@open-pencil/scene-graph/css'
-import { computeImageHash, imageHeader } from '@open-pencil/scene-graph/images'
+import type { Fill, ImageScaleMode, SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { TRANSPARENT } from '@onnich/scene-graph/constants'
+import { parseCSSURLs, splitCSSLayers } from '@onnich/scene-graph/css'
+import { computeImageHash, imageHeader } from '@onnich/scene-graph/images'
 
 import type { DesignElement, DesignStyleDeclaration } from '../types'
 import { borderWidths, contentInsets, type ContentInsets } from './box'

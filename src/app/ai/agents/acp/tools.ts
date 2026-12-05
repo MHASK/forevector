@@ -1,19 +1,19 @@
 import type { McpServer, SessionUpdate } from '@agentclientprotocol/sdk/unstable'
 
-import { OPEN_PENCIL_MCP_SERVER, type ACPAgentDef } from '@open-pencil/core/constants'
+import { ONNICH_MCP_SERVER, type ACPAgentDef } from '@onnich/core/constants'
 
 import { buildACPMCPServers } from '@/app/integrations/mcp'
 import { linkChatAgent } from '@/app/integrations/mcp/link'
 
 import { textFromContent } from './events'
 
-/** Whether an agent's session reached OpenPencil's tools; null when the server cannot tell. */
+/** Whether an agent's session reached Onnich's tools; null when the server cannot tell. */
 export type OwnToolsOutcome =
   | { connected: true }
   | { connected: false; reason: string | null }
   | { connected: null }
 
-/** What an ACP agent's new session needs to reach OpenPencil's tools, and how to tell it did. */
+/** What an ACP agent's new session needs to reach Onnich's tools, and how to tell it did. */
 export interface OwnToolsLink {
   /** The id the agent's MCP session and tool calls carry, which ties them to this chat. */
   chat: string
@@ -26,7 +26,7 @@ export interface OwnToolsLink {
 }
 
 /**
- * Links a new ACP session to OpenPencil's MCP server. Codex reports a server it could not start
+ * Links a new ACP session to Onnich's MCP server. Codex reports a server it could not start
  * as a failed tool call before any prompt, which gives the reason when the agent never connects.
  */
 export async function linkOwnTools(
@@ -43,7 +43,7 @@ export async function linkOwnTools(
     noteUpdate(update) {
       if (update.sessionUpdate !== 'tool_call' || update.status !== 'failed') return
       const text = textFromContent(update.content ?? undefined)
-      if (text?.includes(OPEN_PENCIL_MCP_SERVER)) failures.push(text)
+      if (text?.includes(ONNICH_MCP_SERVER)) failures.push(text)
     },
     async outcome() {
       const connected = await link.connected()
@@ -54,10 +54,10 @@ export async function linkOwnTools(
   }
 }
 
-/** The agent never opened its session with OpenPencil's MCP server, so it has no design tools. */
+/** The agent never opened its session with Onnich's MCP server, so it has no design tools. */
 export function toolsUnreachableError(agentDef: ACPAgentDef, reason: string | null): Error {
   return new Error(
-    `${agentDef.name} couldn't reach Tomadora's tools, so your message wasn't sent.` +
+    `${agentDef.name} couldn't reach Onnich's tools, so your message wasn't sent.` +
       (reason ? ` ${agentDef.name} reported: ${reason}` : '')
   )
 }

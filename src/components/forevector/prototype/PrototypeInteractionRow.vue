@@ -8,8 +8,8 @@ import type {
   PrototypeReaction,
   PrototypeTriggerType,
   SceneNode
-} from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@onnich/scene-graph'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { keyCodesOf, keysLabel } from '@/app/forevector/prototype/keys'
@@ -36,7 +36,7 @@ import { usePrototypeLabels } from './labels'
 import PrototypeActionFields from './PrototypeActionFields.vue'
 
 /**
- * Forevector: an interaction in the Prototype tab, as Figma UI3 lists one: its trigger, then what
+ * An interaction in the Prototype tab, as Figma UI3 lists one: its trigger, then what
  * it does or where it goes; pressing it opens the interaction's details beside the panel, and the
  * minus at its end takes it away.
  */

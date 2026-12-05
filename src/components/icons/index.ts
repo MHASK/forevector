@@ -31,12 +31,12 @@ import IconStickyNote from '~icons/lucide/sticky-note'
 import IconTriangle from '~icons/lucide/triangle'
 import IconType from '~icons/lucide/type'
 
-import type { Tool } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { readIcon } from '@open-pencil/scene-graph/icons'
-import type { ShapeWithTextType } from '@open-pencil/scene-graph/shape-with-text'
-import { slotPropertyId } from '@open-pencil/scene-graph/slots'
-import type { LayerOutline } from '@open-pencil/vue/primitives/LayerTree'
+import type { Tool } from '@onnich/core'
+import type { SceneNode } from '@onnich/scene-graph'
+import { readIcon } from '@onnich/scene-graph/icons'
+import type { ShapeWithTextType } from '@onnich/scene-graph/shape-with-text'
+import { slotPropertyId } from '@onnich/scene-graph/slots'
+import type { LayerOutline } from '@onnich/vue/primitives/LayerTree'
 
 import { outlineIcon } from './outlines'
 import { SHAPE_KIND_ICONS } from './shapes'
@@ -105,7 +105,7 @@ export function nodeIcon(node: {
   shapeWithTextType?: ShapeWithTextType
   outline?: LayerOutline
   image?: boolean
-  /** Forevector: a video fill, which Figma marks with its own icon. */
+  /** A video fill, which Figma marks with its own icon. */
   video?: boolean
   mask?: boolean
 }) {

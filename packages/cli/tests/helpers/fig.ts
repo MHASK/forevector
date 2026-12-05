@@ -2,11 +2,11 @@ import { mkdtemp } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-import { BUILTIN_IO_FORMATS, IORegistry } from '@open-pencil/core/io'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { imageSize } from '@open-pencil/scene-graph/images'
-import type { Size } from '@open-pencil/scene-graph/primitives'
+import { BUILTIN_IO_FORMATS, IORegistry } from '@onnich/core/io'
+import { parseFigBuffer } from '@onnich/fig'
+import { SceneGraph } from '@onnich/scene-graph'
+import { imageSize } from '@onnich/scene-graph/images'
+import type { Size } from '@onnich/scene-graph/primitives'
 
 import { loadDocument } from '#cli/headless'
 
@@ -35,7 +35,7 @@ export async function writeFourPageFig() {
     })
     graph.createNode('RECTANGLE', frame.id, { name: 'Box', width: 10, height: 10 })
   }
-  const path = join(await mkdtemp(join(tmpdir(), 'open-pencil-pages-')), 'pages.fig')
+  const path = join(await mkdtemp(join(tmpdir(), 'onnich-pages-')), 'pages.fig')
   await Bun.write(path, (await new IORegistry(BUILTIN_IO_FORMATS).writeDocument('fig', graph)).data)
   const loaded = await loadDocument(path)
   return { path, pageIds: loaded.getPages().map((page) => page.id) }

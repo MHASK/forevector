@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: "Used in" and "Outdated components" in the Design panel, on the panel's own section
+ * "Used in" and "Outdated components" in the Design panel, on the panel's own section
  * edge (`panel/section.ts`: a hairline under, 16 at the start, 8 at the end): the count 12px
  * muted, each file a quiet row that opens it, its uses at its end in mono figures; the outdated
  * line a single muted row.

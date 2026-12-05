@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
 import { describe, expect, test } from 'bun:test'
 
-import type { Fill, Stroke } from '@open-pencil/scene-graph'
+import type { Fill, Stroke } from '@onnich/scene-graph'
 
 import { createEditorStore } from '@/app/editor/session'
 import {

@@ -1,4 +1,4 @@
-import type { RasterPixels } from '@open-pencil/core/io/formats/raster'
+import type { RasterPixels } from '@onnich/core/io/formats/raster'
 
 /**
  * Puts `pixels` on `canvas`, sized to them, in the color space they are in. A canvas keeps the

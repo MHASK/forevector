@@ -1,4 +1,4 @@
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@onnich/core'
 
 import { nameInGroup, reorderedVariableIds, type TokenGroup } from '@/app/editor/tokens/model'
 import { movedTokenOrder, type TokenMove } from '@/app/forevector/variables/move'
@@ -55,7 +55,7 @@ export function useTokenActions(editor: Editor, copyName: (name: string) => stri
   }
 
   /**
-   * Forevector: Move up, down, first or last, for the selected tokens among the rows on screen
+   * Move up, down, first or last, for the selected tokens among the rows on screen
    * (`app/forevector/variables/move`). One undo step; nothing when they are already there.
    */
   function move(

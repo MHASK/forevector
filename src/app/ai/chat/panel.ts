@@ -2,7 +2,7 @@ import { ref, type Ref } from 'vue'
 
 import { getActiveEditorStoreOrNull, type EditorStore } from '@/app/editor/active-store'
 
-// Forevector: `prototype` is the Prototype tab, beside Design; `changes`, `reviews` and `checks`
+// `prototype` is the Prototype tab, beside Design; `changes`, `reviews` and `checks`
 // follow the review state the panel's header shows (reviews/header.ts).
 export type PropertiesTab =
   | 'design'

@@ -1,5 +1,5 @@
-import type { ImageInfo, Surface } from '@open-pencil/canvaskit'
-import type { ColorProfile } from '@open-pencil/scene-graph'
+import type { ImageInfo, Surface } from '@onnich/canvaskit'
+import type { ColorProfile } from '@onnich/scene-graph'
 
 import { documentImageInfo } from '#core/canvas/renderer/colors'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
@@ -9,7 +9,7 @@ import { TILE_DEVICE_SIZE } from './geometry'
 /**
  * An offscreen surface on the renderer's own backend, or null when it cannot make one, such as a
  * half-float surface on a WebGL context without float color buffers. CanvasKit returns null for
- * that since open-pencil/skia@1b658c75d3 and threw before, so a throw counts as null too.
+ * that in the build `packages/canvaskit` pins; other builds throw, so a throw counts as null too.
  */
 export function makeOffscreenSurface(renderer: SkiaRenderer, info: ImageInfo): Surface | null {
   try {

@@ -1,12 +1,12 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import { createEditor, executeAtomicTool, type DocumentChange } from '@open-pencil/core'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { OpenPencilAPI } from '@open-pencil/core/openpencil-api'
-import { ALL_TOOLS, type ToolDef } from '@open-pencil/core/tools'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { captureGraphCheckpoint } from '@open-pencil/scene-graph/checkpoint'
-import { registerTestFont } from '@open-pencil/test-support/fonts/bundled'
+import { createEditor, executeAtomicTool, type DocumentChange } from '@onnich/core'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { OnnichAPI } from '@onnich/core/onnich-api'
+import { ALL_TOOLS, type ToolDef } from '@onnich/core/tools'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { captureGraphCheckpoint } from '@onnich/scene-graph/checkpoint'
+import { registerTestFont } from '@onnich/test-support/fonts/bundled'
 
 import { diffFields } from '#core/editor/history/diff'
 import { isAtomicTool } from '#core/tools/schema'
@@ -82,7 +82,7 @@ function build() {
   expect(inInstance.rect).not.toBe(inner.rect)
 
   // Bound layers, for the variable tools; the binding on an instance layer is its own.
-  const api = new OpenPencilAPI(figma)
+  const api = new OnnichAPI(figma)
   for (const targets of [plain, inInstance]) {
     api.bindVariable(targets.rect, 'fills/0/color', color)
     api.bindVariable(targets.rect, 'opacity', size)

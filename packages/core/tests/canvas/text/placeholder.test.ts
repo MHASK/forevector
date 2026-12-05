@@ -1,14 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import {
-  createConnector,
-  connectorSublayers,
-  freeEndpoint
-} from '@open-pencil/scene-graph/connectors'
-import { createSticky, stickySublayers } from '@open-pencil/scene-graph/generated'
-import { percentLength } from '@open-pencil/scene-graph/text'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph } from '@onnich/scene-graph'
+import { createConnector, connectorSublayers, freeEndpoint } from '@onnich/scene-graph/connectors'
+import { createSticky, stickySublayers } from '@onnich/scene-graph/generated'
+import { percentLength } from '@onnich/scene-graph/text'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { connectorLabelPlaceholderNode, stickyPlaceholderNode } from '#core/canvas/text/placeholder'
 

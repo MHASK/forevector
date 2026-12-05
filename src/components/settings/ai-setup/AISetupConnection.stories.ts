@@ -1,26 +1,19 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { expect, within } from 'storybook/test'
 
-import { ACP_AGENTS, type ACPAgentID } from '@open-pencil/core/constants'
+import { ACP_AGENTS, type ACPAgentID } from '@onnich/core/constants'
 
 import type { AgentAccount } from '@/app/ai/agents/setup/accounts'
 import type { DetectedAgent } from '@/app/ai/agents/setup/discovery'
-import type { AgentSetupState, PiSetupState } from '@/app/ai/agents/setup/view'
+import type { AgentSetupState } from '@/app/ai/agents/setup/view'
 
 import AISetupConnection from './AISetupConnection.vue'
 
 interface Args {
-  providerID:
-    | 'openrouter'
-    | 'anthropic'
-    | 'openai-compatible'
-    | 'acp:claude-code'
-    | 'acp:codex'
-    | 'harness:pi'
+  providerID: 'openrouter' | 'anthropic' | 'openai-compatible' | 'acp:claude-code' | 'acp:codex'
   signInStatus: 'idle' | 'waiting' | 'verifying' | 'blocked' | 'cancelled' | 'expired' | 'failed'
   account: { label: string; freeTier: boolean } | null
   agentSetup?: AgentSetupState
-  piSetup?: PiSetupState
   hasSavedKey: boolean
   recommended: boolean
 }
@@ -37,11 +30,8 @@ function agentSetup(overrides: Partial<AgentSetupState>): AgentSetupState {
     scanning: false,
     detected: null,
     bridge: false,
-    bridgeOutdated: false,
-    bridgeCommand: 'npm i -g @open-pencil/mcp@0.15.1',
     npm: true,
     installingAgent: false,
-    installingBridge: false,
     error: null,
     ...overrides
   }
@@ -57,26 +47,6 @@ function account(overrides: Partial<AgentAccount>): AgentAccount {
     signInURL: null,
     acceptsCode: false,
     tools: null,
-    error: null,
-    ...overrides
-  }
-}
-
-function piSetup(overrides: Partial<PiSetupState>): PiSetupState {
-  return {
-    supported: true,
-    checked: true,
-    scanning: false,
-    companion: false,
-    companionOutdated: false,
-    companionCommand: 'npm i -g @open-pencil/harness@0.15.1',
-    bridge: false,
-    bridgeOutdated: false,
-    bridgeCommand: 'npm i -g @open-pencil/mcp@0.15.1',
-    npm: true,
-    installingCompanion: false,
-    installingBridge: false,
-    defaultModel: null,
     error: null,
     ...overrides
   }
@@ -129,7 +99,7 @@ export const OpenRouterWaiting: Story = {
 }
 export const OpenRouterVerifying: Story = { args: { signInStatus: 'verifying' } }
 export const OpenRouterSignedIn: Story = {
-  args: { account: { label: 'Tomadora', freeTier: false } },
+  args: { account: { label: 'Onnich', freeTier: false } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.getByRole('status')).toHaveTextContent('Signed in to OpenRouter')
@@ -138,7 +108,7 @@ export const OpenRouterSignedIn: Story = {
   }
 }
 export const OpenRouterSignedInWithoutCredits: Story = {
-  args: { account: { label: 'Tomadora', freeTier: true } }
+  args: { account: { label: 'Onnich', freeTier: true } }
 }
 export const OpenRouterPopupBlocked: Story = { args: { signInStatus: 'blocked' } }
 export const OpenRouterFailed: Story = { args: { signInStatus: 'failed' } }
@@ -186,8 +156,11 @@ export const CodingAgentNeedsAdapter: Story = {
     await expect(
       canvas.getByText('Installing runs npm i -g @agentclientprotocol/codex-acp.')
     ).toBeVisible()
-    await expect(canvas.getByRole('button', { name: 'Install MCP server' })).toBeVisible()
-    // Forevector: no coding agents guide to link yet (`CODING_AGENTS_GUIDE_URL`).
+    // The desktop app ships the MCP server: a build without it says so, with nothing to install.
+    await expect(canvas.getByText(/Onnich MCP server · not found/)).toBeVisible()
+    await expect(canvas.getByText(/This build doesn’t include it/)).toBeVisible()
+    await expect(canvas.queryByRole('button', { name: /MCP server/ })).toBeNull()
+    // No coding agents guide to link yet (`CODING_AGENTS_GUIDE_URL`).
     await expect(canvas.queryByRole('link', { name: 'Learn more' })).toBeNull()
   }
 }
@@ -201,7 +174,7 @@ export const CodingAgentNeedsNpm: Story = {
     const canvas = within(canvasElement)
     await expect(canvas.getByText('npm i -g @agentclientprotocol/claude-agent-acp')).toBeVisible()
     await expect(canvas.queryByRole('button', { name: 'Install adapter' })).toBeNull()
-    await expect(canvas.getByText(/npm i -g @open-pencil\/mcp@/)).toBeVisible()
+    await expect(canvas.queryByText(/mcp@/)).toBeNull()
   }
 }
 export const CodingAgentSignedIn: Story = {
@@ -220,7 +193,7 @@ export const CodingAgentSignedIn: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.getByText(/Claude Max · ada@example\.com/)).toBeVisible()
-    await expect(canvas.getByText(/Tomadora tools · connected/)).toBeVisible()
+    await expect(canvas.getByText(/Onnich tools · connected/)).toBeVisible()
     await expect(canvas.queryByRole('button', { name: 'Sign in' })).toBeNull()
   }
 }
@@ -237,15 +210,15 @@ export const CodingAgentToolsUnreachable: Story = {
         tools: {
           connected: false,
           reason:
-            '[codex-acp] MCP server `open-pencil` was not started, because the Codex config already defines an MCP server with this name.'
+            '[codex-acp] MCP server `onnich` was not started, because the Codex config already defines an MCP server with this name.'
         }
       })
     })
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await expect(canvas.getByText(/Tomadora tools · not reachable/)).toBeVisible()
-    await expect(canvas.getByText(/Codex can’t reach Tomadora’s tools/)).toBeVisible()
+    await expect(canvas.getByText(/Onnich tools · not reachable/)).toBeVisible()
+    await expect(canvas.getByText(/Codex can’t reach Onnich’s tools/)).toBeVisible()
     await expect(canvas.getByText(/already defines an MCP server/)).toBeVisible()
   }
 }
@@ -304,57 +277,5 @@ export const CodingAgentOtherAdapter: Story = {
     ).toBeVisible()
     await expect(canvas.getByText('npm i -g @agentclientprotocol/codex-acp')).toBeVisible()
     await expect(canvas.queryByText(/Account/)).toBeNull()
-  }
-}
-export const PiNeedsCompanion: Story = {
-  args: {
-    providerID: 'harness:pi',
-    recommended: false,
-    piSetup: piSetup({ defaultModel: 'openai-codex/gpt-5.6' })
-  },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    await expect(canvas.getByRole('button', { name: 'Install companion' })).toBeVisible()
-    await expect(canvas.getByText(/openai-codex\/gpt-5\.6/)).toBeVisible()
-    await expect(canvas.queryByLabelText('API Key')).toBeNull()
-  }
-}
-export const PiReady: Story = {
-  args: {
-    providerID: 'harness:pi',
-    recommended: false,
-    piSetup: piSetup({ companion: true, bridge: true, defaultModel: 'openai-codex/gpt-5.6' })
-  },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    await expect(canvas.queryByRole('button', { name: 'Install companion' })).toBeNull()
-    await expect(canvas.queryByText(/npm i -g/)).toBeNull()
-  }
-}
-export const PiNeedsNpm: Story = {
-  args: { providerID: 'harness:pi', recommended: false, piSetup: piSetup({ npm: false }) },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    await expect(canvas.getByText(/npm i -g @open-pencil\/harness@/)).toBeVisible()
-  }
-}
-export const PiOutdatedMCPFromBun: Story = {
-  args: {
-    providerID: 'harness:pi',
-    recommended: false,
-    piSetup: piSetup({
-      companion: true,
-      bridge: true,
-      bridgeOutdated: true,
-      bridgeCommand: 'bun add -g @open-pencil/mcp@0.15.1',
-      defaultModel: 'openai-codex/gpt-5.6',
-      error: 'canvas-install'
-    })
-  },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    await expect(canvas.getByText(/Tomadora MCP server · update needed/)).toBeVisible()
-    await expect(canvas.getByRole('button', { name: 'Update MCP server' })).toBeVisible()
-    await expect(canvas.getByText('bun add -g @open-pencil/mcp@0.15.1')).toBeVisible()
   }
 }

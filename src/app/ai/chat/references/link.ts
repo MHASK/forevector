@@ -1,6 +1,6 @@
 /**
- * References to things in Tomadora, written in chat text as Markdown links with the
- * `tomadora:` scheme: `[Hero](tomadora://node/12:34)`. People insert them from the
+ * References to things in Onnich, written in chat text as Markdown links with the
+ * `onnich:` scheme: `[Hero](onnich://node/12:34)`. People insert them from the
  * composer and the model cites what it touched with them; the chat shows them as chips. A
  * command chosen from `/` is one too, named by the command (`./command.ts`).
  */
@@ -20,14 +20,14 @@ export interface ChatReferenceMatch {
   end: number
 }
 
-// Forevector: references are written with the product's scheme and still read with upstream's,
-// which chats saved before the rename hold.
-const SCHEME = 'tomadora://'
-const SCHEMES = [SCHEME, 'openpencil://'] as const
+// References are written with the product's scheme and still read with the older one,
+// which chats saved earlier hold.
+const SCHEME = 'onnich://'
+const SCHEMES = [SCHEME, 'tomadora://'] as const
 const KINDS: ReadonlySet<string> = new Set<ChatReferenceKind>(['node', 'page', 'skill', 'command'])
 
 /** A link whose label holds no unescaped `]` or line break and whose URL has no space. */
-const LINK = /\[((?:\\.|[^\]\\\n])*)\]\((?:tomadora|openpencil):\/\/([a-z]+)\/([^)\s]+)\)/g
+const LINK = /\[((?:\\.|[^\]\\\n])*)\]\((?:onnich|tomadora):\/\/([a-z]+)\/([^)\s]+)\)/g
 
 function isKind(kind: string): kind is ChatReferenceKind {
   return KINDS.has(kind)

@@ -3,13 +3,13 @@ import { useRafFn } from '@vueuse/core'
 import { tv } from 'tailwind-variants'
 import { computed, h, shallowRef, watch } from 'vue'
 
-import { SECOND_MS } from '@open-pencil/std/timing'
+import { SECOND_MS } from '@onnich/std/timing'
 
 import { animationsEnabled } from '@/app/shell/motion'
 import { typedTextTheme } from '@/theme/forevector/editor-character'
 
 /**
- * Forevector: a line an agent writes, typed in at reading speed with a block cursor. The whole
+ * A line an agent writes, typed in at reading speed with a block cursor. The whole
  * text is in the page from the start, the part not typed yet unseen, so nothing that reads it
  * waits, and the line never reflows. Text that is not `typing`, or any text under reduced motion,
  * shows whole at once. `cursor` keeps the block after the text, blinking once all of it is typed,

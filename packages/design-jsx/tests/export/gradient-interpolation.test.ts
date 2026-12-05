@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { linearGradient, sceneNodeToJSX } from '#design-jsx/index'
 
-import type { GradientInterpolation } from '@open-pencil/scene-graph'
+import type { GradientInterpolation } from '@onnich/scene-graph'
 
 import { makeGraph, pageId } from './helpers'
 

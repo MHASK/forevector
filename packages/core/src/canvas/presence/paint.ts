@@ -1,12 +1,12 @@
-import type { Canvas, Path } from '@open-pencil/canvaskit'
-import type { Color, Rect } from '@open-pencil/scene-graph/primitives'
+import type { Canvas, Path } from '@onnich/canvaskit'
+import type { Color, Rect } from '@onnich/scene-graph/primitives'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 
 import type { PathStep } from './pointer'
 
 /*
- * Forevector: the paint the presence drawing shares: path steps made into CanvasKit paths,
+ * The paint the presence drawing shares: path steps made into CanvasKit paths,
  * colours, the shared stroke and its reset, soft shadows, and rounded boxes.
  */
 

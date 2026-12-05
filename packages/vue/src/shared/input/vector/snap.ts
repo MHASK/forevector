@@ -1,6 +1,6 @@
-import type { Editor, NodeEditState } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+import type { Editor, NodeEditState } from '@onnich/core'
+import type { SceneNode } from '@onnich/scene-graph'
+import type { Rect, Vector } from '@onnich/scene-graph/primitives'
 
 import { explicitSnapTargets } from '#vue/shared/input/snap/explicit-targets'
 import {

@@ -19,13 +19,13 @@ import {
   type CollaborationRelay,
   type CollaborationRelayOptions
 } from '#cloud/server'
-// Forevector: rooms save nothing on a server that doesn't store team files.
+// Rooms save nothing on a server that doesn't store team files.
 import { readOnlyCollaborationStateStore } from '#cloud/server/documents/storage'
 import { DurableObject } from 'cloudflare:workers'
 import type { Context } from 'hono'
 import * as v from 'valibot'
 
-import { MAX_COLLAB_MESSAGE_BYTES } from '@open-pencil/collab'
+import { MAX_COLLAB_MESSAGE_BYTES } from '@onnich/collab'
 
 import type { CloudflareCloudEnvironment, PreparedCloudflareCloud } from '../environment'
 import { inMaintenance, MAINTENANCE_CLOSE_CODE, maintenanceResponse } from '../maintenance'

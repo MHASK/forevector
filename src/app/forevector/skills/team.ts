@@ -1,5 +1,5 @@
 /**
- * Forevector: the team's skills for the open document: those its project's space holds
+ * The team's skills for the open document: those its project's space holds
  * (`./team-doc.ts`). A file outside a project, or a device not signed in to its server, has no
  * team skills, and nothing can be shared from it. The skills library reads them on each refresh
  * and refreshes again when a teammate shares or takes one back.

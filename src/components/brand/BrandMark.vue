@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { tv } from 'tailwind-variants'
-import { computed } from 'vue'
 
 import brandMarkTheme from '@/theme/brand'
 
@@ -8,32 +7,35 @@ import type { BrandMarkProps } from './types'
 
 const brandMark = tv(brandMarkTheme)
 
-const {
-  variant = 'micro',
-  appearance = 'light',
-  decorative = false,
-  class: className
-} = defineProps<BrandMarkProps>()
-
-const sources = {
-  mark: 'mark',
-  micro: 'mark-micro',
-  mono: 'mark-mono',
-  'app-icon': 'app-icon'
-} as const
-const source = computed(() => {
-  // The ivory tile owns its background and always uses the light palette.
-  const suffix = variant !== 'app-icon' && appearance === 'dark' ? '-dark' : ''
-  return `/brand/${sources[variant]}${suffix}.svg`
-})
+const { variant = 'micro', decorative = false, class: className } = defineProps<BrandMarkProps>()
 </script>
 
+<!--
+  The mark is drawn inline in the surrounding text color (the brand masters in
+  `assets/brand`, through the `fv` icon collection), `micro` being its 16px hinted master; the app
+  icon stays the sand tile image, for the places that show the app itself.
+-->
 <template>
   <img
-    :src="source"
+    v-if="variant === 'app-icon'"
+    src="/brand/app-icon.svg"
     :class="brandMark({ class: className })"
-    :alt="decorative ? '' : 'Tomadora'"
+    :alt="decorative ? '' : 'Onnich'"
     width="16"
     height="16"
+  />
+  <icon-fv-brand-mark-micro
+    v-else-if="variant === 'micro'"
+    :class="brandMark({ class: className })"
+    :role="decorative ? undefined : 'img'"
+    :aria-label="decorative ? undefined : 'Onnich'"
+    :aria-hidden="decorative ? 'true' : undefined"
+  />
+  <icon-fv-brand-mark
+    v-else
+    :class="brandMark({ class: className })"
+    :role="decorative ? undefined : 'img'"
+    :aria-label="decorative ? undefined : 'Onnich'"
+    :aria-hidden="decorative ? 'true' : undefined"
   />
 </template>

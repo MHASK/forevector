@@ -29,10 +29,10 @@ export class ServicesConfigError extends Error {
   }
 }
 
-// Forevector: `TOMADORA_SERVICES_*`, which also reads upstream's `OPENPENCIL_SERVICES_*`.
+// The default secret names; each is also read under its older name.
 const DEFAULT_SECRET_NAMES = {
   databaseURL: 'DATABASE_URL',
-  upstreamKey: 'TOMADORA_SERVICES_UPSTREAM_KEY'
+  upstreamKey: 'ONNICH_SERVICES_UPSTREAM_KEY'
 } as const
 
 const textSchema = v.pipe(v.string(), v.trim(), v.minLength(1))

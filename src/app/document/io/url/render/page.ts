@@ -1,8 +1,8 @@
 import { invoke } from '@tauri-apps/api/core'
 import * as v from 'valibot'
 
-import type { DesignViewport } from '@open-pencil/dom-css'
-import { randomHex } from '@open-pencil/std/random'
+import type { DesignViewport } from '@onnich/dom-css'
+import { randomHex } from '@onnich/std/random'
 
 import settleSource from '@/app/document/io/url/render/scripts/settle.ts?script'
 import snapshotSource from '@/app/document/io/url/render/scripts/snapshot.ts?script'
@@ -17,7 +17,7 @@ export type RenderedWebPage = v.InferOutput<typeof renderedPageSchema>
  * export, which the bundle leaves on the global the inline-script build names.
  */
 function answering(source: string): string {
-  return `${source}\n;openPencilInlineScript`
+  return `${source}\n;onnichInlineScript`
 }
 
 /** The scripts the desktop app runs in a page it renders, as the webview runs them. */
@@ -30,7 +30,7 @@ export const RENDER_SCRIPTS = {
  * Tries to render a web page in a hidden desktop webview of `viewport`'s size, where its scripts
  * run and build it, as a browser shows it, and reads back the document they built. Rejects when
  * the page cannot be rendered, and when `signal` aborts, which closes the page at once.
- * Forevector: only a public page renders, and it reaches public addresses only; `typedLocal` says
+ * Only a public page renders, and it reaches public addresses only; `typedLocal` says
  * the person typed the address, which lets one on this computer render too
  * (`desktop/src/network/page.rs`).
  */

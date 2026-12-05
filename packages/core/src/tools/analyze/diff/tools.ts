@@ -1,8 +1,8 @@
 import * as v from 'valibot'
 
-import { parseJSXAttributes, sceneNodeAttributes, sceneNodeToJSX } from '@open-pencil/design-jsx'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { errorMessage } from '@open-pencil/std/errors'
+import { parseJSXAttributes, sceneNodeAttributes, sceneNodeToJSX } from '@onnich/design-jsx'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { errorMessage } from '@onnich/std/errors'
 
 import { graphOf } from '#core/figma-api/graph'
 import {
@@ -132,6 +132,16 @@ export const diffApply = defineTool({
       false
     )
   }),
+  // The layers its hunks change, and those they add children to.
+  targets: (_figma, { patch }) => {
+    try {
+      return parseOperations(patch).map((operation) =>
+        operation.kind === 'add' ? operation.parentId : operation.id
+      )
+    } catch {
+      return []
+    }
+  },
   execute: async (figma, args) => {
     let operations: DiffOperation[]
     try {

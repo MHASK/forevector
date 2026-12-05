@@ -4,10 +4,10 @@ import type {
   VariableLiteral,
   VariableType,
   VariableValue
-} from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { isEasing, variableValueReferences } from '@open-pencil/scene-graph/variables'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@onnich/scene-graph'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { isEasing, variableValueReferences } from '@onnich/scene-graph/variables'
+import { appendAll } from '@onnich/std/arrays'
 
 import { figmaEasing, storedEasing, type FigmaEasing } from './easing'
 

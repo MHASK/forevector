@@ -8,7 +8,7 @@
  */
 import { computed, shallowRef, triggerRef, watch } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@onnich/std/errors'
 
 import {
   cloudCanvasFailureOf,

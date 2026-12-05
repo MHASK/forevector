@@ -5,8 +5,8 @@ import {
   createCloudPortalClient,
   discoverCloud,
   type CloudPortalClient
-} from '@open-pencil/cloud/client'
-import type { CloudAccountStatus, CloudDiscovery } from '@open-pencil/cloud/contract'
+} from '@onnich/cloud/client'
+import type { CloudAccountStatus, CloudDiscovery } from '@onnich/cloud/contract'
 
 import { onCloudLocaleChange, tellCloudLocale } from '@/app/cloud/sessions/locale'
 

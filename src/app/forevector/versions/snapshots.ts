@@ -1,5 +1,5 @@
 /**
- * Forevector: where snapshots of design content are kept: a branch's base (main at the fork) and
+ * Where snapshots of design content are kept: a branch's base (main at the fork) and
  * each review round's head. They are bytes on the device that took them, in IndexedDB
  * (`fv-versions-snapshots`), named in records by a `SnapshotRef`; they never enter a work space,
  * so neither peers' space sync nor the server's text copy carries them. What the bytes hold is the

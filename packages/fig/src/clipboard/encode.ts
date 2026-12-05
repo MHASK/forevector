@@ -1,9 +1,9 @@
 import { deflateSync } from 'fflate'
 import { encode, fromUint8Array } from 'js-base64'
 
-import { getCompiledSchema, getSchemaBytes } from '@open-pencil/kiwi/fig/codec'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { buildFigKiwi } from '@open-pencil/kiwi/fig/container'
+import { getCompiledSchema, getSchemaBytes } from '@onnich/kiwi/fig/codec'
+import type { NodeChange } from '@onnich/kiwi/fig/codec'
+import { buildFigKiwi } from '@onnich/kiwi/fig/container'
 
 /** What a clipboard payload is for: layers to paste, or Copy properties' look for Paste properties. */
 export type FigmaClipboardAssetType = 'UNKNOWN' | 'STYLE_PROPERTIES'
@@ -20,7 +20,7 @@ export function encodeFigmaClipboard(
     sessionID: 0,
     ackID: 0,
     pasteID,
-    // Forevector: the source names the rebranded app; nothing reads it back but as an opaque key.
+    // The source names the rebranded app; nothing reads it back but as an opaque key.
     pasteFileKey: 'tomadora',
     pasteAssetType: assetType,
     nodeChanges,

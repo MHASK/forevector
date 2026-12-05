@@ -37,8 +37,8 @@ export const APP_MENU_SCHEMA = [
  * sit between them. Only the labels and shortcuts are shared here.
  */
 export const APP_MENU_APP_ITEMS = [
-  { id: 'about', label: 'About Tomadora' },
+  { id: 'about', label: 'About Onnich' },
   CHECK_UPDATES_MENU_ITEM,
   SETTINGS_MENU_ITEM,
-  { id: 'quit', label: 'Quit Tomadora', shortcut: 'Mod+Q' }
+  { id: 'quit', label: 'Quit Onnich', shortcut: 'Mod+Q' }
 ] satisfies AppMenuActionItem[]

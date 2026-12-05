@@ -1,4 +1,4 @@
-import { AI_PROVIDERS } from '@open-pencil/core/constants'
+import { AI_PROVIDERS } from '@onnich/core/constants'
 
 import { profileModelID } from '@/app/ai/models/language-model'
 import type {

@@ -15,8 +15,8 @@ import { createAgentPairingHub, parseCloudServerConfig } from '#cloud/server'
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client'
 import * as v from 'valibot'
 
-import { COLLAB_ACTIONS, RELAY_SERVER_PEER } from '@open-pencil/collab'
-import { decodeAutomationMessage, encodeAutomationMessage } from '@open-pencil/collab/automation'
+import { COLLAB_ACTIONS, RELAY_SERVER_PEER } from '@onnich/collab'
+import { decodeAutomationMessage, encodeAutomationMessage } from '@onnich/collab/automation'
 
 const config = parseCloudServerConfig({ ...accountAuthenticationConfig, agentPairing: true })
 const token = `opg_${'5e'.repeat(32)}`
@@ -138,8 +138,8 @@ describe('MCP for an agent paired with an editor tab', () => {
     await withAgent(`opg_${'77'.repeat(32)}`, async (client) => {
       const result = await client.callTool({ name: 'get_page_tree', arguments: {} })
       expect(result.isError).toBe(true)
-      // Forevector: Tomadora's names.
-      expect(v.parse(textSchema, result).content[0].text).toContain('Tomadora is not open')
+      // Onnich's names.
+      expect(v.parse(textSchema, result).content[0].text).toContain('Onnich is not open')
     })
   })
 })

@@ -1,11 +1,11 @@
 import type { DesignElement, DesignElementMode, DesignStyleDeclaration } from '#dom-css/types'
 import { isEqual } from 'es-toolkit/predicate'
 
-import type { Fill, SceneGraph, SceneNode, Variable } from '@open-pencil/scene-graph'
-import { parseCSSNumber, parseCSSShadows, splitCSSLayers } from '@open-pencil/scene-graph/css'
-import { ICON_PAINTS, type IconPaint } from '@open-pencil/scene-graph/icons'
-import { layoutSizing } from '@open-pencil/scene-graph/layout'
-import { effectBindingField } from '@open-pencil/scene-graph/variables'
+import type { Fill, SceneGraph, SceneNode, Variable } from '@onnich/scene-graph'
+import { parseCSSNumber, parseCSSShadows, splitCSSLayers } from '@onnich/scene-graph/css'
+import { ICON_PAINTS, type IconPaint } from '@onnich/scene-graph/icons'
+import { layoutSizing } from '@onnich/scene-graph/layout'
+import { effectBindingField } from '@onnich/scene-graph/variables'
 
 import { drawsBorder, firstStrokeProperty, ringOf } from '../box'
 import { anyCSSColor, mergedStyle } from '../css-values'

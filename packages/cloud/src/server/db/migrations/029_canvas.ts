@@ -3,7 +3,7 @@ import { sql, type Kysely } from 'kysely'
 import { replaceChecks } from './schema'
 
 /**
- * Forevector: a document can be a canvas, a project of HTML artboards stored as canvas bundles.
+ * A document can be a canvas, a project of HTML artboards stored as canvas bundles.
  * A canvas never becomes a design, so a rollback refuses while any canvas is left rather than
  * leave a bundle where a `.fig` file is expected; delete them, or export them as folders, first.
  */

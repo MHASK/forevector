@@ -1,9 +1,9 @@
 import { expect, type Page } from '@playwright/test'
 
-import type { EditorState } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { colorToHex } from '@open-pencil/scene-graph/color'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { EditorState } from '@onnich/core'
+import type { SceneNode } from '@onnich/scene-graph'
+import { colorToHex } from '@onnich/scene-graph/color'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import { showView } from '#tests/helpers/canvas/page-scene'
 import { toolbarToolTestId } from '#tests/helpers/test-ids'
@@ -57,8 +57,8 @@ export function toolDriver(page: () => Page, tool: GeneratedFrameTool, switchNam
     /** Probe: the page's layers the tool makes, the last placed last, each with its children. */
     layers(): Promise<ToolLayer[]> {
       return page().evaluate((type) => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        const store = window.onnich?.getStore?.()
+        if (!store) throw new Error('Onnich store not initialized')
         return store.graph
           .getChildren(store.state.currentPageId)
           .filter((node) => node.type === type)
@@ -69,8 +69,8 @@ export function toolDriver(page: () => Page, tool: GeneratedFrameTool, switchNam
     /** Probe: the active tool, the selection, the text being typed into, and the attach target. */
     focus(): Promise<ToolFocus> {
       return page().evaluate(() => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        const store = window.onnich?.getStore?.()
+        if (!store) throw new Error('Onnich store not initialized')
         return {
           tool: store.state.activeTool,
           selected: [...store.state.selectedIds],

@@ -1,9 +1,9 @@
 import { beforeAll, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import { expectDefined } from '@onnich/test-support/assert'
+import { repoPath } from '@onnich/test-support/paths'
 
 import { LabelParagraphCache } from '#core/canvas/labels/paragraphs'
 import { resolveLabelFontCoverage } from '#core/canvas/renderer/fonts'

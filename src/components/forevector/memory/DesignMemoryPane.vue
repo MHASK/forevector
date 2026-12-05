@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Forevector: Memory, a page of Brand in the Design editor's left pane: the file's design memory
+ * Memory, a page of Brand in the Design editor's left pane: the file's design memory
  * (`src/app/forevector/memory`). Rules people and agents follow here, with who added each and
  * when; frames pinned as the file's look; and the rules agents suggest, which wait for a person
  * to accept or dismiss them. Agents read it through get_design_memory, and the app's own agent
@@ -8,8 +8,8 @@
  */
 import { computed, shallowRef } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { personAuthor } from '@/app/forevector/memory/author'
 import {

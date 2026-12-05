@@ -8,9 +8,9 @@
  */
 import { computed, shallowRef, watch } from 'vue'
 
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import type { Rect } from '@onnich/scene-graph/primitives'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import {

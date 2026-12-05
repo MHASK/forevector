@@ -1,13 +1,15 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
 import {
+  claudeCodeOldEntries,
   connectPlan,
   parseConnectPreview,
   previewConnect,
+  replaceInClaudeCode,
   writeConnect
 } from '@/app/forevector/automation/agent-connect'
 
-import { clearTauriMocks, mockTauriIPC } from '#tests/helpers/tauri/mocks'
+import { clearTauriMocks, mockHost, mockTauriIPC } from '#tests/helpers/tauri/mocks'
 
 /**
  * What the desktop app answers for a Codex file with another server's token in it
@@ -24,7 +26,7 @@ const CODEX_PREVIEW = {
         { kind: 'gap', count: 14 },
         { kind: 'same', text: 'http_headers = { Authorization = "••••••" }' },
         { kind: 'add', text: '' },
-        { kind: 'add', text: '[mcp_servers.tomadora]' }
+        { kind: 'add', text: '[mcp_servers.onnich]' }
       ],
       unchanged: false
     },
@@ -116,6 +118,61 @@ describe('one-click connect preview', () => {
         cmd: 'agent_config_write',
         args: { target: 'codex', port: 7640, approve: true, digest: CODEX_PREVIEW.digest }
       }
+    ])
+  })
+})
+
+describe('Run for me in Claude Code', () => {
+  test('reads the older names under which Claude Code holds this app', async () => {
+    await mockTauriIPC((cmd) => (cmd === 'claude_code_old_entries' ? ['tomadora'] : null))
+    expect(await claudeCodeOldEntries()).toEqual(['tomadora'])
+    await mockTauriIPC(() => [1])
+    await expect(claudeCodeOldEntries()).rejects.toThrow()
+  })
+
+  test('removes the entry under an older name, then adds the app', async () => {
+    const said = ['Removed MCP server tomadora\n', 'Added stdio MCP server onnich\n']
+    const host = await mockHost({
+      onStart: (start) =>
+        queueMicrotask(() => {
+          start.emit({ type: 'stdout', data: said.shift() ?? '' })
+          start.emit({ type: 'close', code: 0, signal: null })
+        })
+    })
+    expect(await replaceInClaudeCode(['tomadora'], 7640)).toEqual({
+      output: 'Removed MCP server tomadora\nAdded stdio MCP server onnich',
+      code: 0
+    })
+    expect(host.started.map((start) => start.program)).toEqual([
+      { kind: 'removeFromClaudeCode', name: 'tomadora' },
+      { kind: 'addToClaudeCode', port: 7640 }
+    ])
+  })
+
+  test('stops before the add when a removal fails', async () => {
+    const host = await mockHost({
+      onStart: (start) =>
+        queueMicrotask(() => {
+          start.emit({ type: 'stderr', data: 'No MCP server found' })
+          start.emit({ type: 'close', code: 1, signal: null })
+        })
+    })
+    expect(await replaceInClaudeCode(['tomadora'], null)).toEqual({
+      output: 'No MCP server found',
+      code: 1
+    })
+    expect(host.started.map((start) => start.program)).toEqual([
+      { kind: 'removeFromClaudeCode', name: 'tomadora' }
+    ])
+  })
+
+  test('only adds when Claude Code holds no older entry', async () => {
+    const host = await mockHost({
+      onStart: (start) => queueMicrotask(() => start.emit({ type: 'close', code: 0, signal: null }))
+    })
+    expect(await replaceInClaudeCode([], null)).toEqual({ output: '', code: 0 })
+    expect(host.started.map((start) => start.program)).toEqual([
+      { kind: 'addToClaudeCode', port: null }
     ])
   })
 })

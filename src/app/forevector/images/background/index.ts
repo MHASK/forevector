@@ -1,5 +1,5 @@
 /**
- * Forevector: Remove background on an image layer, on this Mac (Apple Vision) or through the
+ * Remove background on an image layer, on this Mac (Apple Vision) or through the
  * person's own fal or Recraft key. The canvas menu reaches it through `canRemoveImageBackground`
  * and `removeImageBackground`.
  */

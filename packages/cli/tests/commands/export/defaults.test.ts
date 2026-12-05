@@ -6,14 +6,14 @@ import { join } from 'node:path'
 import { runCLI } from '#cli-tests/helpers/run'
 import { unzipSync } from 'fflate'
 
-import { BUILTIN_IO_FORMATS, IORegistry } from '@open-pencil/core/io'
-import { createRect, firstPageId, makeSceneGraph } from '@open-pencil/test-support/scene'
+import { BUILTIN_IO_FORMATS, IORegistry } from '@onnich/core/io'
+import { createRect, firstPageId, makeSceneGraph } from '@onnich/test-support/scene'
 setDefaultTimeout(30_000)
 
 const io = new IORegistry(BUILTIN_IO_FORMATS)
 
 async function createFigFixture() {
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-export-cli-'))
+  const dir = await mkdtemp(join(tmpdir(), 'onnich-export-cli-'))
   const figPath = join(dir, 'card.fig')
   const graph = makeSceneGraph('Export Page')
   const firstFrame = graph.createNode('FRAME', firstPageId(graph), {

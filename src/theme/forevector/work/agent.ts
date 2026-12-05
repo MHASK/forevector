@@ -1,5 +1,5 @@
 /**
- * Forevector: the agent pane beside Home's list, Aura's panel on Home value for value
+ * The agent pane beside Home's list, Aura's panel on Home value for value
  * (aura-shell `components/home/home-aura-panel.css`): the row, the pane at the width dragged, the
  * slim header on the sidebar colour, the body the chat draws itself in, and the empty state.
  */
@@ -34,7 +34,7 @@ export default {
 }
 
 /**
- * Forevector: a task's agent run, in the Agent run section of its detail: the run's state and
+ * A task's agent run, in the Agent run section of its detail: the run's state and
  * step on one line, its summary and changes, and its controls in a row of small buttons.
  */
 export const taskAgentTheme = {
@@ -55,7 +55,7 @@ export const taskAgentTheme = {
     agentItem: 'flex min-w-0 items-center gap-2',
     agentName: 'truncate',
     menuChevron: 'size-3 opacity-70',
-    // Forevector versions: the menu's mode rows, a check's room at the start (Aura's menu check
+    // Versions: the menu's mode rows, a check's room at the start (Aura's menu check
     // rows), the mode's name and its one line muted under it.
     modeCheck: 'flex size-4 shrink-0 items-center justify-center',
     modeText: 'flex min-w-0 flex-col',

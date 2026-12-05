@@ -1,5 +1,5 @@
-import type { SceneNode, TextCase } from '@open-pencil/scene-graph'
-import { styleRunPieces } from '@open-pencil/scene-graph/text'
+import type { SceneNode, TextCase } from '@onnich/scene-graph'
+import { styleRunPieces } from '@onnich/scene-graph/text'
 
 type CasedText = Pick<SceneNode, 'text' | 'textCase' | 'styleRuns'>
 

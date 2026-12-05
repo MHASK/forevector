@@ -22,8 +22,7 @@ export function provideChannelSlider(context: ChannelSliderContext) {
 
 export function useChannelSlider(): ChannelSliderContext {
   const context = inject(CHANNEL_SLIDER_KEY)
-  // Forevector: messages carry the rebranded prefix.
-  if (!context)
-    throw new Error('[tomadora] ChannelSlider part must be used inside ChannelSliderRoot')
+  // Messages carry the rebranded prefix.
+  if (!context) throw new Error('[onnich] ChannelSlider part must be used inside ChannelSliderRoot')
   return context
 }

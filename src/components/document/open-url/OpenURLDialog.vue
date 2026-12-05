@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef, useTemplateRef } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { openURLDialogOpen, submitOpenURL } from '@/app/document/io/url/dialog'
 import { parseWebAddress } from '@/app/document/io/url/open'
@@ -21,7 +21,7 @@ import { IS_TAURI } from '@/constants'
 /**
  * File → Open from URL…: one line saying what an address may hold, the address, and why it could
  * not open under it. Under them, how a web page opens: the window size it is laid out at and, on
- * desktop, whether its scripts run first; both are remembered for the next open. Forevector: laid
+ * desktop, whether its scripts run first; both are remembered for the next open. Laid
  * out as the dialogs of Aura are, Cancel and Open in the footer. The dialog closes once the address
  * is read, and the new tab shows the rest of the open.
  */
@@ -139,7 +139,7 @@ async function submit() {
             {{ files.openURLRunScripts }}
           </label>
         </div>
-        <!-- Forevector: the web app says plainly that only the desktop app runs a page's scripts. -->
+        <!-- The web app says plainly that only the desktop app runs a page's scripts. -->
         <p v-if="!IS_TAURI" class="text-xs text-muted" data-test-id="open-url-scripts-desktop">
           {{ files.openURLScriptsDesktopOnly }}
         </p>

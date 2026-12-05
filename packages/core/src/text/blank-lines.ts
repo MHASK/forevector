@@ -1,5 +1,5 @@
 /**
- * Forevector: CanvasKit rounds every line of a paragraph to whole pixels once one of its lines
+ * CanvasKit rounds every line of a paragraph to whole pixels once one of its lines
  * holds nothing but spaces, so 8 px text on 9.6 px lines drew 10 px lines, and ASCII art imported
  * from HTML (a `<pre>` with blank rows) grew taller than its box. A line that starts with a
  * no-break space is not blank to it and keeps its height, so a blank line is laid out with its

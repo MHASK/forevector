@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'bun:test'
 
-import { sceneNodeToDesignDocument } from '@open-pencil/dom-css/export'
+import { sceneNodeToDesignDocument } from '@onnich/dom-css/export'
 import {
   SceneGraph,
   type ColorProfile,
   type FillType,
   type GradientInterpolation
-} from '@open-pencil/scene-graph'
+} from '@onnich/scene-graph'
 
 /** The `background-image` a box with one red-to-blue gradient projects to. */
 function backgroundImage(

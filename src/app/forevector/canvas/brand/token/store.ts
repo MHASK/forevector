@@ -7,7 +7,7 @@
 import { useIntervalFn } from '@vueuse/core'
 import { shallowRef, watch } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@onnich/std/errors'
 
 import {
   canWrite,
@@ -274,14 +274,17 @@ export function startTokens(fromCanvas: boolean): void {
   void saveTokens()
 }
 
+/** Loads the tokens again when their files changed on disk, unless this tab is saving them by then. */
+async function reloadIfChanged(source: ProjectSource): Promise<void> {
+  const time = (await fileTimes(source, [METADATA])).get(METADATA)
+  if (time !== undefined && time !== modified && !saving) await loadTokens()
+}
+
 export function useTokenSync(): void {
   watch(project, () => void loadTokens(), { immediate: true })
   useIntervalFn(() => {
     const current = project.value
     if (!current || !canWrite(current.source) || saving) return
-    void (async () => {
-      const time = (await fileTimes(current.source, [METADATA])).get(METADATA)
-      if (time !== undefined && time !== modified && !saving) await loadTokens()
-    })()
+    void reloadIfChanged(current.source)
   }, WATCH_INTERVAL_MS)
 }

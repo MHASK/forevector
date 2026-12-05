@@ -1,7 +1,7 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
- * Forevector: a task's detail in the Tasks tab, Aura's `TaskDetailPane` drawn `embedded` (aura-shell
+ * A task's detail in the Tasks tab, Aura's `TaskDetailPane` drawn `embedded` (aura-shell
  * `components/tasks/TaskDetailPane.tsx`, `components/FullscreenOverlay.tsx`) value for value:
  * - `frame`: `.ui-focus-embedded` (focus-overlay.css:28-36), laid over the tab's body.
  * - `header`, `leading`, `spacer`, `actions`: `SurfaceHeader` (ui/SurfaceHeader.tsx:61-85): at

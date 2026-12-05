@@ -9,21 +9,21 @@ import type {
   DocumentKind,
   EnabledLibraryBinding,
   PluginDataEntry
-} from '@open-pencil/scene-graph'
-import { colorProfileSchema } from '@open-pencil/scene-graph/color'
-import { commentThreadsSchema } from '@open-pencil/scene-graph/comments'
+} from '@onnich/scene-graph'
+import { colorProfileSchema } from '@onnich/scene-graph/color'
+import { commentThreadsSchema } from '@onnich/scene-graph/comments'
 import {
   isPluginDataEntry,
-  OPEN_PENCIL_PLUGIN_DATA,
+  ONNICH_PLUGIN_DATA,
   readPluginData,
   withPluginData
-} from '@open-pencil/scene-graph/plugin-data'
+} from '@onnich/scene-graph/plugin-data'
 
 import type { CollabEditor } from '../editor'
 import { changedIds, writeChanges, type YRecords } from '../records'
 import { readRoot, type YMeta } from '../shared-tree/fields'
 
-const { comments } = OPEN_PENCIL_PLUGIN_DATA
+const { comments } = ONNICH_PLUGIN_DATA
 const COLOR_SPACE_KEY = 'colorSpace'
 const KIND_KEY = 'documentKind'
 /** A thread's replies are a map of their own by id, so replies written at once all stay. */
@@ -192,7 +192,7 @@ export function bindDocumentSync({
     // A joining tab's own document is not the room's until it follows the room.
     if (receiving || !holdsRoomRoot()) return
     if (!editor.isReadOnly()) write()
-    // Forevector: a peer who may comment but not edit sends its comment threads alone.
+    // A peer who may comment but not edit sends its comment threads alone.
     else if (syncsComments && editor.canComment?.()) writeComments()
   }
 
@@ -210,7 +210,7 @@ export function bindDocumentSync({
     sent = structuredClone(next)
   }
 
-  /** Forevector: writes the comment threads that changed, and counts nothing else as sent. */
+  /** Writes the comment threads that changed, and counts nothing else as sent. */
   function writeComments() {
     const next = readDocumentData(editor)
     ydoc.transact(() => {

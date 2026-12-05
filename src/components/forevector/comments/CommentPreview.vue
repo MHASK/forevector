@@ -2,9 +2,9 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { CommentThread } from '@open-pencil/scene-graph'
-import { liveReplies } from '@open-pencil/scene-graph/comments'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { CommentThread } from '@onnich/scene-graph'
+import { liveReplies } from '@onnich/scene-graph/comments'
+import { useMessages } from '@onnich/vue/i18n'
 
 import CommentMessage from '@/components/comments/CommentMessage.vue'
 import theme from '@/theme/forevector/comments/canvas'
@@ -17,7 +17,7 @@ const replies = computed(() => liveReplies(thread).length)
 </script>
 
 <template>
-  <!-- Forevector: what a pin says under the pointer, beside it: its first message and how many
+  <!-- What a pin says under the pointer, beside it: its first message and how many
        replies follow, without the card's header. -->
   <div :class="ui.preview()" data-fv-chrome data-slot="comment-preview" aria-hidden="true">
     <CommentMessage

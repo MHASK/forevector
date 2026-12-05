@@ -1,5 +1,5 @@
-import { CloudPortalAPIError, type CloudAuthFailure } from '@open-pencil/cloud/client'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { CloudPortalAPIError, type CloudAuthFailure } from '@onnich/cloud/client'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { cloudAuthFailureMessage } from '@/app/cloud/sessions/account-form'
 

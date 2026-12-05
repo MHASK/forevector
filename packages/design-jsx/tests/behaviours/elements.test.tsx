@@ -1,4 +1,4 @@
-/** @jsxImportSource @open-pencil/design-jsx */
+/** @jsxImportSource @onnich/design-jsx */
 import { describe, expect, test } from 'bun:test'
 
 import { REKA_ELEMENTS } from '#design-jsx/behaviours'

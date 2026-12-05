@@ -1,9 +1,9 @@
 /**
- * Forevector: what an Own-copy run hands over when it finishes on its branch (`plans/diff.md`,
+ * What an Own-copy run hands over when it finishes on its branch (`plans/diff.md`,
  * "Simplified for design"): the run's summary, the screens it changed, and a link to its chat.
  * Pure over a `SceneGraph` and E's `ChangeSet`, so tests build one without a renderer.
  */
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@onnich/scene-graph'
 
 import type { ChangeSet, FrameChange } from '@/app/forevector/versions/engine/types'
 

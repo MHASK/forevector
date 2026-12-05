@@ -1,5 +1,5 @@
 /**
- * Forevector: the Review screen's left column, Changed screens (plans: `diff.md`, Simplified for
+ * The Review screen's left column, Changed screens (plans: `diff.md`, Simplified for
  * design): the screens (top-level frames) the branch changed, grouped by page, each with its
  * letter; then "Also affected", the screens changed only through a shared component, variable or
  * style, each saying what reached it. A screen whose changes are all nudges is left out.

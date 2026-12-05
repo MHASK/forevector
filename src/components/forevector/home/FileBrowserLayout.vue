@@ -5,8 +5,8 @@ import { SplitterGroup, SplitterPanel, SplitterResizeHandle } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { computed, ref, useTemplateRef, watch } from 'vue'
 
-import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useViewportKind } from '@onnich/vue/editor/viewport-kind'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { dismissLostLink, lostLink } from '@/app/forevector/character/lost'
 import { homeLocation } from '@/app/home/location'
@@ -23,13 +23,13 @@ import NotFoundPage from './NotFoundPage.vue'
 import { fileBrowser } from './ui'
 
 /**
- * Forevector: Home as Figma's file browser: the places on the side, the page's header with what
+ * Home as Figma's file browser: the places on the side, the page's header with what
  * can be created, then its files. Phones get the places and the search above the files instead
  * of the sidebar, so either shows once. Files dragged over the main area are imported, with an
  * outline and a line saying so while they hover. A broken or expired link shows the lost page in
  * place of the files.
  */
-// Forevector: a `bare` page, such as the Board or Home's list, lays out and scrolls its own parts.
+// A `bare` page, such as the Board or Home's list, lays out and scrolls its own parts.
 const { bare = false } = defineProps<{ bare?: boolean }>()
 const emit = defineEmits<{ dropFiles: [transfer: DataTransfer] }>()
 const { isMobile } = useViewportKind()
@@ -112,7 +112,7 @@ function drop(event: DragEvent) {
 </script>
 
 <template>
-  <!-- Forevector: the sidebar's edge drags as the editor's sidebars' do (the same splitter handle,
+  <!-- The sidebar's edge drags as the editor's sidebars' do (the same splitter handle,
        `EditorWorkspace.vue`), its width kept on this device in rem (`app/shell/layout-storage.ts`);
        the arrow keys move it too, and a double click puts it back to its first width. The splitter
        takes percent of the row, so the sizes follow the row's measured width. -->

@@ -2,13 +2,8 @@ import { expect, test } from 'bun:test'
 
 import { corePackagePath } from '#core-tests/helpers/paths'
 
-import type {
-  CanvasKit,
-  FontCollection,
-  Paragraph,
-  TypefaceFontProvider
-} from '@open-pencil/canvaskit'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { CanvasKit, FontCollection, Paragraph, TypefaceFontProvider } from '@onnich/canvaskit'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { getCanvasKit } from '#core/canvaskit'
 import { makeParagraphBuilder } from '#core/text/font/collection'

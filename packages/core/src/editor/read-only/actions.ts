@@ -63,7 +63,7 @@ export const READ_ONLY_ACTIONS: ReadonlySet<string> = new Set([
   'screenToCanvas',
   'selectionSpacing',
   'snapshotPage',
-  // Forevector: reads the canvas, its `/` menu and the layer menu make as they draw; refused,
+  // Reads the canvas, its `/` menu and the layer menu make as they draw; refused,
   // they threw while a version was viewed, so no menu opened and the panels stopped updating.
   'canArrangeNodes',
   'canAutoArrangeNodes',
@@ -73,11 +73,11 @@ export const READ_ONLY_ACTIONS: ReadonlySet<string> = new Set([
   'statusWorkflow',
   'validateComponentSet',
   'variantsToLoad',
-  // Forevector: reads for the instance Reset menu and Push changes.
+  // Reads for the instance Reset menu and Push changes.
   'canPushOverridesToMainComponent',
   'getOverriddenProperties',
   'hasInstanceOverrides',
-  // Forevector: the Local styles list and the layers using a style.
+  // The Local styles list and the layers using a style.
   'listSharedStyles',
   'sharedStyleUserPages',
 
@@ -94,7 +94,7 @@ export const READ_ONLY_ACTIONS: ReadonlySet<string> = new Set([
   'selectNextSibling',
   'selectParent',
   'selectPreviousSibling',
-  'selectSharedStyleUsers', // Forevector: Select all with this style
+  'selectSharedStyleUsers', // Select all with this style
   'setCodeFocusNode',
   'setHoveredNode',
   'setMarquee',
@@ -207,7 +207,7 @@ export const READ_ONLY_ACTIONS: ReadonlySet<string> = new Set([
   'requestRender',
   'requestRepaint',
   'runLayoutForNode',
-  // Forevector: what it runs is checked as it runs.
+  // What it runs is checked as it runs.
   'deferringLayout',
   'setCanvasKit',
   'setNavigationPhase',

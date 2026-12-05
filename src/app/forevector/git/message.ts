@@ -1,8 +1,8 @@
 /**
- * Forevector: a commit's message as Tomadora writes it into a person's repository: a one-line
+ * A commit's message as Onnich writes it into a person's repository: a one-line
  * subject, an optional body, then trailers git and forges read. Everyone who edited since the last
  * commit is a `Co-authored-by`, people and agents alike ("Codex · Nblessing"); a saved version
- * carries its title in `Tomadora-Version`, so the history panel can tell versions from
+ * carries its title in `Onnich-Version`, so the history panel can tell versions from
  * checkpoints without tags.
  */
 
@@ -67,9 +67,9 @@ export function commitMessage(input: CommitMessageInput): string {
   if (body) parts.push(body)
   const trailers = distinctCoAuthors(input.coAuthors ?? [], input.author ?? null).map(coAuthorLine)
   const version = input.version ? oneLine(input.version) : ''
-  if (version) trailers.push(`Tomadora-Version: ${version}`)
+  if (version) trailers.push(`Onnich-Version: ${version}`)
   const task = input.task ? oneLine(input.task) : ''
-  if (task) trailers.push(`Tomadora-Task: ${task}`)
+  if (task) trailers.push(`Onnich-Task: ${task}`)
   if (trailers.length > 0) parts.push(trailers.join('\n'))
   return `${parts.join('\n\n')}\n`
 }

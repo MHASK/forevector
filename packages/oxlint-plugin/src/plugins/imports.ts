@@ -6,9 +6,9 @@ import {
 } from '#oxlint-plugin/rules/imports'
 import { definePlugin } from '@oxlint/plugins'
 
-/** OpenPencil's imports and paths rules, named `@open-pencil/imports/<rule>`. Every rule is off until a configuration turns it on. */
+/** Onnich's imports and paths rules, named `@onnich/imports/<rule>`. Every rule is off until a configuration turns it on. */
 export default definePlugin({
-  meta: { name: '@open-pencil/imports' },
+  meta: { name: '@onnich/imports' },
   rules: {
     'no-cwd-relative-paths': noCwdRelativePaths,
     'no-deep-parent-relative-imports': noDeepParentRelativeImports,

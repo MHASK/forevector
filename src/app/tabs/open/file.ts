@@ -1,10 +1,10 @@
 import { filename } from 'pathe/utils'
 
-import { BUILTIN_IO_FORMATS, IORegistry } from '@open-pencil/core/io'
-import type { DesignViewport } from '@open-pencil/dom-css'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { createDeferred } from '@open-pencil/std/async'
-import { nextFrame } from '@open-pencil/vue/shared/frame'
+import { BUILTIN_IO_FORMATS, IORegistry } from '@onnich/core/io'
+import type { DesignViewport } from '@onnich/dom-css'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { createDeferred } from '@onnich/std/async'
+import { nextFrame } from '@onnich/vue/shared/frame'
 
 import { documentAssetReader } from '@/app/document/io/assets'
 import { readFigDocument } from '@/app/document/io/fig'
@@ -55,7 +55,7 @@ export interface OpenInTabOptions {
   /** Cancels the open, as the user cancelling it does: the tab it was opening closes. */
   signal?: AbortSignal
   /**
-   * Forevector: false opens the file behind the tab in front, as an agent does, and leaves a tab
+   * False opens the file behind the tab in front, as an agent does, and leaves a tab
    * that already has it where it is; the open then resolves without waiting for a canvas.
    */
   activate?: boolean
@@ -78,7 +78,7 @@ export async function openFileInNewTab(
     const pending = await fileOpenCoordinator.findPending(identity)
     if (pending) {
       const tab = getTabForStore(pending.store)
-      // Forevector: an open behind the tab in front brings no tab forward.
+      // An open behind the tab in front brings no tab forward.
       if (tab && activate) switchTab(tab.id)
       return { kind: 'pending' as const, completion: pending.completion, store: pending.store }
     }

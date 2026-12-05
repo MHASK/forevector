@@ -2,14 +2,14 @@ import { afterEach, describe, expect, test } from 'bun:test'
 
 import type { SessionNotification, SessionUpdate } from '@agentclientprotocol/sdk/unstable'
 
-import { OPEN_PENCIL_MCP_SERVER } from '@open-pencil/core/constants'
+import { ONNICH_MCP_SERVER } from '@onnich/core/constants'
 
 import { noteSubagents } from '@/app/ai/agents/acp/subagents'
 import { restAgents, withSubagent } from '@/app/automation/agents'
 
 const CHAT = '0123456789abcdef'
 const ROOT = 'session-root'
-const TOOL = `mcp__${OPEN_PENCIL_MCP_SERVER}__create_shape`
+const TOOL = `mcp__${ONNICH_MCP_SERVER}__create_shape`
 
 afterEach(() => restAgents('acp'))
 
@@ -23,7 +23,7 @@ function call(id: string, status: 'pending' | 'completed' = 'pending'): SessionU
   return { sessionUpdate: 'tool_call_update', toolCallId: id, title: TOOL, status }
 }
 
-/** The subagent a tool call of the chat's agent belongs to, as OpenPencil's MCP server sees it. */
+/** The subagent a tool call of the chat's agent belongs to, as Onnich's MCP server sees it. */
 function subagentOf(id: string, chat = CHAT): string | undefined {
   return withSubagent({ session: 'session-1', kind: 'acp', chat, call: id }).subagent
 }

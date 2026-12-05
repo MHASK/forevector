@@ -6,7 +6,7 @@ description: Przechowywanie dokumentów i bibliotek komponentów we własnym zas
 
 # Przechowywanie w chmurze
 
-OpenPencil może przechowywać dokumenty w twoim własnym zasobniku w dowolnej usłudze zgodnej z S3: AWS S3, Backblaze B2, Cloudflare R2, MinIO i innych. Nie ma po drodze żadnego serwera OpenPencil; edytor łączy się z zasobnikiem bezpośrednio, używając twoich kluczy dostępu.
+Onnich może przechowywać dokumenty w twoim własnym zasobniku w dowolnej usłudze zgodnej z S3: AWS S3, Backblaze B2, Cloudflare R2, MinIO i innych. Nie ma po drodze żadnego serwera Onnich; edytor łączy się z zasobnikiem bezpośrednio, używając twoich kluczy dostępu.
 
 ## Łączenie zasobnika
 
@@ -27,7 +27,7 @@ Przykłady punktów końcowych:
 - Cloudflare R2: `https://<account-id>.r2.cloudflarestorage.com`
 - MinIO: `http://localhost:9000` lub adres, pod którym nasłuchuje twój serwer
 
-Wybierz **Testuj połączenie**, aby przed zapisaniem sprawdzić punkt końcowy, klucze i zasobnik, a potem **Zapisz**. OpenPencil sam dodaje zasobnik do punktu końcowego, jako `{endpoint}/{bucket}/{key}`, więc nie wpisuj nazwy zasobnika w punkt końcowy.
+Wybierz **Testuj połączenie**, aby przed zapisaniem sprawdzić punkt końcowy, klucze i zasobnik, a potem **Zapisz**. Onnich sam dodaje zasobnik do punktu końcowego, jako `{endpoint}/{bucket}/{key}`, więc nie wpisuj nazwy zasobnika w punkt końcowy.
 
 W aplikacji desktopowej klucze dostępu są przechowywane w systemowym magazynie poświadczeń. W przeglądarce są szyfrowane w pamięci przeglądarki albo przechowywane tylko do zamknięcia sesji, gdy opcja **Ustawienia → Ogólne → Zapamiętaj klucze API na tym urządzeniu** jest wyłączona.
 
@@ -35,21 +35,21 @@ W aplikacji desktopowej klucze dostępu są przechowywane w systemowym magazynie
 
 Przeglądarka może połączyć się tylko z zasobnikiem, który przyjmuje żądania ze źródła strony, więc aplikacja webowa potrzebuje w zasobniku reguły CORS. Aplikacja desktopowa wysyła żądania natywnie i jej nie potrzebuje.
 
-Dodaj regułę podobną do tej, ze źródłami, z których otwierasz OpenPencil:
+Dodaj regułę podobną do tej, ze źródłami, z których otwierasz Onnich:
 
 ```json
 [
   {
     "AllowedHeaders": ["*"],
     "AllowedMethods": ["GET", "PUT", "POST", "DELETE", "HEAD"],
-    "AllowedOrigins": ["https://cloud.openpencil.dev"],
+    "AllowedOrigins": ["https://onnich.com"],
     "ExposeHeaders": ["ETag", "Content-Range", "x-amz-request-id", "x-amz-id-2", "x-amz-version-id"],
     "MaxAgeSeconds": 3600
   }
 ]
 ```
 
-Aplikacja webowa przenosi się z app.openpencil.dev na cloud.openpencil.dev: do reguły ustawionej dla starego adresu trzeba dodać nowy. Ustawisz ją w konsoli AWS w sekcji zasobnika **Permissions → Cross-origin resource sharing**, w panelu Cloudflare w sekcji zasobnika R2 **Settings → CORS policy** albo za pomocą CLI swojego dostawcy. Gdy reguły brakuje, **Testuj połączenie** zgłasza, że przeglądarka nie mogła połączyć się z zasobnikiem z bieżącej witryny.
+Aplikacja webowa przenosi się z onnich.com na onnich.com: do reguły ustawionej dla starego adresu trzeba dodać nowy. Ustawisz ją w konsoli AWS w sekcji zasobnika **Permissions → Cross-origin resource sharing**, w panelu Cloudflare w sekcji zasobnika R2 **Settings → CORS policy** albo za pomocą CLI swojego dostawcy. Gdy reguły brakuje, **Testuj połączenie** zgłasza, że przeglądarka nie mogła połączyć się z zasobnikiem z bieżącej witryny.
 
 ## Zapisywanie dokumentu w magazynie
 
@@ -71,7 +71,7 @@ Zasobnik może też przechowywać biblioteki komponentów. W **Zasoby → Zarzą
 
 ## Co jest w zasobniku
 
-OpenPencil zapisuje tylko pod dwoma prefiksami i nie rusza niczego innego w zasobniku:
+Onnich zapisuje tylko pod dwoma prefiksami i nie rusza niczego innego w zasobniku:
 
 - `open_pencil_storage/canvases/` — każdy dokument jako `<id>.fig`, a jego nazwa i czas modyfikacji w `<id>.meta.json`.
 - `open-pencil/libraries/` — plik `manifest.json` każdej biblioteki i jej opublikowane wersje.

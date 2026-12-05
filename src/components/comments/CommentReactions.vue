@@ -2,8 +2,8 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { CommentReaction } from '@open-pencil/scene-graph'
-import { useLocale, useMessages } from '@open-pencil/vue/i18n'
+import type { CommentReaction } from '@onnich/scene-graph'
+import { useLocale, useMessages } from '@onnich/vue/i18n'
 
 import Tip from '@/components/ui/overlay/Tip.vue'
 import theme from '@/theme/forevector/comments/message'

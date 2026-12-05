@@ -1,5 +1,5 @@
 /**
- * Forevector: a file keeps one key (`@/app/document/identity`). A file the browser opened from a
+ * A file keeps one key (`@/app/document/identity`). A file the browser opened from a
  * handle used to be known by other keys too: its tab's `recovery:<id>` before its handle's key
  * came, or the chat's `browser-file:<uuid>`. What was kept under one of those moves to the file's
  * key as soon as this device learns it, so the Board, Start, a branch's compare and a task's link

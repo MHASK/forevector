@@ -2,11 +2,11 @@ import { describe, test, expect, beforeEach } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { renderNodesToSVG } from '@open-pencil/core/io/formats/svg'
-import { importSVG } from '@open-pencil/core/tools'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { FigmaAPI } from '@onnich/core/figma-api'
+import { renderNodesToSVG } from '@onnich/core/io/formats/svg'
+import { importSVG } from '@onnich/core/tools'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined, getNodeOrThrow } from '@onnich/test-support/assert'
 let graph: SceneGraph
 let figma: FigmaAPI
 

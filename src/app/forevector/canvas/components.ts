@@ -53,7 +53,7 @@ export function hasVariants(element: Element): boolean {
 function componentNames(): Set<string> {
   const names = new Set<string>()
   for (const board of Object.keys(project.value?.manifest.boards ?? {})) {
-    const doc = boardTop(board)[0]?.ownerDocument
+    const doc = boardTop(board).at(0)?.ownerDocument
     for (const element of doc?.querySelectorAll(`[${COMPONENT}]`) ?? []) {
       names.add(element.getAttribute(COMPONENT) ?? '')
     }

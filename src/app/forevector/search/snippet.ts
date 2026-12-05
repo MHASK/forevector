@@ -1,7 +1,7 @@
-import { findTextRanges, searchNeedle } from '@open-pencil/core'
+import { findTextRanges, searchNeedle } from '@onnich/core'
 
 /**
- * Forevector: how a search result shows what matched: a text layer's words from just before its
+ * How a search result shows what matched: a text layer's words from just before its
  * first match, and the matching characters marked.
  */
 

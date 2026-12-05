@@ -64,7 +64,7 @@ async function accountNames(
   return new Map(users.map((user) => [user.id, user.name]))
 }
 
-/** Forevector: the person's access across each of these workspaces they belong to. */
+/** The person's access across each of these workspaces they belong to. */
 async function workspaceAccesses(
   database: Kysely<CloudDatabase>,
   userId: string,
@@ -138,7 +138,7 @@ export function createDocumentTrash(
         database,
         rows.map((row) => row.deletedBy)
       )
-      // Forevector: what the person may do with each, through the workspace's teams and projects.
+      // What the person may do with each, through the workspace's teams and projects.
       const accesses = await workspaceAccesses(
         database,
         userId,

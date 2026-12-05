@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { MIXED } from '@open-pencil/vue/controls/node-props'
-import { useSelectionLayout, type TextResizeMode } from '@open-pencil/vue/controls/selection-layout'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { MIXED } from '@onnich/vue/controls/node-props'
+import { useSelectionLayout, type TextResizeMode } from '@onnich/vue/controls/selection-layout'
+import { useMessages } from '@onnich/vue/i18n'
 
 import Tip from '@/components/ui/overlay/Tip.vue'
 import SegmentedControl from '@/components/ui/select/SegmentedControl.vue'
@@ -25,7 +25,7 @@ const options = computed(() => [
 </script>
 
 <template>
-  <!-- Forevector: the resizing modes as one measured segmented row, unlabelled. -->
+  <!-- The resizing modes as one measured segmented row, unlabelled. -->
   <SegmentedControl
     :model-value="mode"
     :options="options"

@@ -9,9 +9,9 @@ import { useEventListener } from '@vueuse/core'
 import { ContextMenuContent, ContextMenuItem, ContextMenuPortal } from 'reka-ui'
 import { shallowRef, useTemplateRef } from 'vue'
 
-import type { OverrideProperty } from '@open-pencil/core'
-import { useSelectionState } from '@open-pencil/vue/editor/selection-state'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { OverrideProperty } from '@onnich/core'
+import { useSelectionState } from '@onnich/vue/editor/selection-state'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { RESET_LABELS, sectionOverrideProperty } from '@/app/forevector/instances/reset'

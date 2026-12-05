@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import EmptyState from '@/components/forevector/character/EmptyState.vue'
 import AppButton from '@/components/ui/button/AppButton.vue'
 
-/** Forevector: a team with only you in it, and Invite where you may invite. */
+/** A team with only you in it, and Invite where you may invite. */
 const { canInvite = false } = defineProps<{ team: string; canInvite?: boolean }>()
 const emit = defineEmits<{ invite: [] }>()
 const files = useMessages('files')

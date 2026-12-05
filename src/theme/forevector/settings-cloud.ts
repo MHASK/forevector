@@ -1,7 +1,7 @@
 import serversTheme from '@/theme/cloud/servers'
 
 /**
- * Forevector: the Cloud servers on Settings' Account page drawn as Aura's account rows
+ * The Cloud servers on Settings' Account page drawn as Aura's account rows
  * (`AccountOverview.tsx`): open rows split by hairlines with 24px of air, the server's name in 14px
  * at weight 450 with its address and whether Home shows it after it in the muted colour, plain text
  * rather than a chip, who is signed in on the 14px muted line under it, and its buttons at the end.

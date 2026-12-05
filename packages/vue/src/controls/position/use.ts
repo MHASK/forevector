@@ -6,9 +6,9 @@ import {
   panelPositionChange,
   panelRotation,
   panelRotationChange
-} from '@open-pencil/core/geometry'
-import type { NumericNodeProperty, SceneNode } from '@open-pencil/scene-graph'
-import { layerRotates } from '@open-pencil/scene-graph/generated'
+} from '@onnich/core/geometry'
+import type { NumericNodeProperty, SceneNode } from '@onnich/scene-graph'
+import { layerRotates } from '@onnich/scene-graph/generated'
 
 import { MIXED, useNodeProps, type MixedValue } from '#vue/controls/node-props/use'
 import { usePanelSize } from '#vue/controls/panel-size/use'

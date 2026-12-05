@@ -1,11 +1,11 @@
-import type { Canvas, Path } from '@open-pencil/canvaskit'
+import type { Canvas, Path } from '@onnich/canvaskit'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 
 import { agentLogoArt, type AgentLogoArt } from './agent-logos'
 
 /*
- * Forevector: an agent's mark before its name on the canvas: the logo of the AI system it is, as
+ * An agent's mark before its name on the canvas: the logo of the AI system it is, as
  * Settings shows it (`agent-logos.ts`), filled from its grid in the label's text colour, or for an
  * agent with no logo the app's agent glyph (Lucide `bot`, ISC), stroked from its 24px grid.
  */

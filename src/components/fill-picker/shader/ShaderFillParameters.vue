@@ -2,13 +2,13 @@
 import { useEventListener } from '@vueuse/core'
 import { computed, onBeforeUnmount, onMounted, shallowRef } from 'vue'
 
-import type { ShaderPreset } from '@open-pencil/scene-graph/shaders'
+import type { ShaderPreset } from '@onnich/scene-graph/shaders'
 import {
   loadShaderCatalog,
   setShaderEffectProp,
   shaderEffectLabel,
   type ShaderEffect
-} from '@open-pencil/vue/controls/shader'
+} from '@onnich/vue/controls/shader'
 
 import ShaderEffectControls from './ShaderEffectControls.vue'
 
@@ -64,7 +64,7 @@ function set(index: number, key: string, value: unknown) {
 </script>
 
 <template>
-  <!-- Forevector: a shader fill's parameters under its row, as the measured panel lists a shader's:
+  <!-- A shader fill's parameters under its row, as the measured panel lists a shader's:
   each effect's settings in its order, top first, named when the shader stacks several. A drag,
   here or in a colour's picker, is one step: changes made while a press is held commit on its
   release, others at once. -->

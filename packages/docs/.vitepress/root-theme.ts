@@ -13,7 +13,7 @@ import {
 const DEVELOPERS_NAV = { reference: 'Reference', development: 'Contributing' }
 
 export const rootThemeConfig = (): DefaultTheme.Config => ({
-  logo: { light: '/brand/mark.svg', dark: '/brand/mark-dark.svg', alt: 'OpenPencil' },
+  logo: { light: '/brand/mark.svg', dark: '/brand/mark-dark.svg', alt: 'Onnich' },
   search: { provider: 'local' },
 
   nav: [
@@ -39,12 +39,12 @@ export const rootThemeConfig = (): DefaultTheme.Config => ({
 
   // From 1320px wide GitHub is a button of its own beside the editor's instead
   // (`theme/site/GitHubButton.vue`); narrower, the menus list it here.
+  // Onnich's repository, and no community chat yet.
   socialLinks: [
-    { icon: 'github', link: 'https://github.com/open-pencil/open-pencil', ariaLabel: 'GitHub' },
-    { icon: 'discord', link: 'https://discord.gg/4wXc9fuZfm', ariaLabel: 'Discord' }
+    { icon: 'github', link: 'https://github.com/MHASK/forevector', ariaLabel: 'GitHub' }
   ],
 
   editLink: {
-    pattern: 'https://github.com/open-pencil/open-pencil/edit/master/packages/docs/:path'
+    pattern: 'https://github.com/MHASK/forevector/edit/main/packages/docs/:path'
   }
 })

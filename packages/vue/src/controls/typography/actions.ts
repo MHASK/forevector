@@ -1,13 +1,8 @@
 import { computed } from 'vue'
 import type { ComputedRef } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
-import {
-  faceForStyle,
-  fontFeaturesSync,
-  fontManager,
-  nearestFamilyFace
-} from '@open-pencil/core/text'
+import type { Editor } from '@onnich/core'
+import { faceForStyle, fontFeaturesSync, fontManager, nearestFamilyFace } from '@onnich/core/text'
 import type {
   Fill,
   LeadingTrim,
@@ -16,9 +11,9 @@ import type {
   TextLength,
   TextListType,
   TextParagraphSpacingField
-} from '@open-pencil/scene-graph'
-import { faceLoadKey, faceStyleKey } from '@open-pencil/scene-graph/font-style'
-import { generatedFrameText } from '@open-pencil/scene-graph/generated'
+} from '@onnich/scene-graph'
+import { faceLoadKey, faceStyleKey } from '@onnich/scene-graph/font-style'
+import { generatedFrameText } from '@onnich/scene-graph/generated'
 
 import {
   createTextListActions,
@@ -37,7 +32,8 @@ import {
 } from '#vue/controls/typography/features'
 import type { UseTypographyOptions } from '#vue/controls/typography/use'
 import { useUndoBatch } from '#vue/controls/undo-batch/use'
-import { selectedNodesAsShown } from '#vue/editor/selection-state/nodes'
+import { selectedNodesAsShown, useSelectedNodeState } from '#vue/editor/selection-state/nodes'
+import { equalComputed } from '#vue/internal/scene-computed/equal'
 import { useSceneComputed } from '#vue/internal/scene-computed/use'
 import { useNodeFontStatus } from '#vue/shared/font-status/use'
 
@@ -76,11 +72,24 @@ function typographyTargets(editor: Editor): SceneNode[] {
 }
 
 /**
+ * Selected text layers are the panel's shared copies of them, which keep their
+ * identity and change in place property by property, so typing into a text layer draws again
+ * only the fields that read what changed; a sticky note or shape's text is read from the graph.
+ */
+function useTypographyTargets(editor: Editor): ComputedRef<SceneNode[]> {
+  const { nodes: selected } = useSelectedNodeState(editor)
+  const generated = useSceneComputed<SceneNode[]>(() => typographyTargets(editor))
+  return computed(() =>
+    selected.value.every((node) => node.type === 'TEXT') ? selected.value : generated.value
+  )
+}
+
+/**
  * Typography of the selected text layers and the text of sticky notes and shapes. With other layers selected too,
  * Figma shows the text's typography and edits only the text, so `nodes` holds just the text.
  */
 export function createTypographyState(editor: Editor) {
-  const nodes = useSceneComputed<SceneNode[]>(() => typographyTargets(editor))
+  const nodes = useTypographyTargets(editor)
   const node = computed<SceneNode | null>(() => nodes.value.at(0) ?? null)
   const { missingFonts, hasMissingFonts } = useNodeFontStatus(() => node.value)
   const fontFamily = computed(() => node.value?.fontFamily ?? '')
@@ -119,8 +128,12 @@ export function createTypographyState(editor: Editor) {
     return sharedValue(nodes.value.map((n) => featureEnabled(n.fontFeatures, tag)))
   }
 
-  /** The features the first text's font offers, by section, once the font is loaded. */
-  const fontFeatures = useSceneComputed<FontFeatureSections | null>(() => {
+  /**
+   * The features the first text's font offers, by section, once the font is loaded.
+   * kept while they are the same (`equalComputed`), as each key typed listed them again.
+   */
+  const fontFeatures = equalComputed<FontFeatureSections | null>(() => {
+    void editor.state.sceneVersion
     const first = node.value
     const available = first && fontFeaturesSync(first.fontFamily, faceStyleKey(first))
     return available ? fontFeatureSections(available) : null

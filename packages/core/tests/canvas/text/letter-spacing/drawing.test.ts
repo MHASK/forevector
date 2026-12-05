@@ -16,10 +16,10 @@ import {
   type Props
 } from '#core-tests/helpers/text/letter-spacing'
 
-import type { Canvas, ShapedLine } from '@open-pencil/canvaskit'
-import { minOf } from '@open-pencil/std/arrays'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import type { Canvas, ShapedLine } from '@onnich/canvaskit'
+import { minOf } from '@onnich/std/arrays'
+import { expectDefined } from '@onnich/test-support/assert'
+import { asDouble } from '@onnich/test-support/doubles'
 
 beforeAll(loadSpacedTextFonts)
 afterAll(releaseSpacedTextFonts)

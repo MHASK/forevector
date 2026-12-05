@@ -2,11 +2,11 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { resolveEditorProfile } from '@open-pencil/core'
-import { readableForeground } from '@open-pencil/scene-graph/color'
-import { BLACK } from '@open-pencil/scene-graph/constants'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
+import { resolveEditorProfile } from '@onnich/core'
+import { readableForeground } from '@onnich/scene-graph/color'
+import { BLACK } from '@onnich/scene-graph/constants'
+import { useMessages } from '@onnich/vue/i18n'
+import { useSceneComputed } from '@onnich/vue/internal/scene-computed'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { toolShortcutLabels } from '@/app/editor/toolbar/shortcuts'
@@ -18,7 +18,7 @@ import { canvasEmptyHintTheme } from '@/theme/forevector/editor-character'
 import AsciiArt from './AsciiArt.vue'
 
 /**
- * Forevector: a brand-new page shows the one gesture that starts everything: a frame dragged
+ * A brand-new page shows the one gesture that starts everything: a frame dragged
  * out, its size live in the accent, and the key that draws one. It goes as soon as the page holds
  * anything, and shows only where that key draws a frame (not on a board, a deck's own keys, or a
  * file opened to view).

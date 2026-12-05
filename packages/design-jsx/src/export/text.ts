@@ -1,11 +1,7 @@
 import { isEmptyObject, isEqual, omitBy, pick } from 'es-toolkit'
 
-import { jsx, type SyntaxNode } from '@open-pencil/emit'
-import type {
-  SceneNode,
-  TextParagraphSpacingField,
-  TextParagraphStyle
-} from '@open-pencil/scene-graph'
+import { jsx, type SyntaxNode } from '@onnich/emit'
+import type { SceneNode, TextParagraphSpacingField, TextParagraphStyle } from '@onnich/scene-graph'
 import {
   hasParagraphSpacing,
   MAX_LIST_INDENTATION,
@@ -13,7 +9,7 @@ import {
   textParagraphRanges,
   withParagraphSpacing,
   characterOverrides
-} from '@open-pencil/scene-graph/text'
+} from '@onnich/scene-graph/text'
 
 import { TEXT_CASE, TEXT_DECORATION } from '../enums'
 import { AUTO, textLengthJSX } from '../overrides/text'

@@ -1,5 +1,5 @@
 /**
- * Forevector: an instance's and a component's header in the Design panel: the Swap instance
+ * An instance's and a component's header in the Design panel: the Swap instance
  * picker, the Reset menu for overrides, a component's description and documentation link, and
  * the Create component options for a selection of several layers.
  */

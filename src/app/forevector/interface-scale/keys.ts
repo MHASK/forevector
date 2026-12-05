@@ -1,5 +1,5 @@
 /**
- * Forevector: the interface scale's keys in the desktop app. View › Interface scale's own keys
+ * The interface scale's keys in the desktop app. View › Interface scale's own keys
  * (⌥⇧⌘=, ⌥⇧⌘−, ⌥⇧⌘0) work everywhere. Where no canvas takes the zoom keys, on Home, a New file
  * tab, or Settings, ⌘+, ⌘− and ⌘0 scale the interface, as a browser's do its page; with a
  * document or a canvas project in front they keep zooming the canvas, as in Figma. Each key is
@@ -8,7 +8,7 @@
  */
 import type { HotkeyChord } from '@tanstack/hotkeys'
 
-import type { EditorShortcut } from '@open-pencil/vue/editor/keyboard'
+import type { EditorShortcut } from '@onnich/vue/editor/keyboard'
 
 import { ZOOM_IN_KEYS, ZOOM_OUT_KEY } from '@/app/forevector/editing/zoom'
 import { settingsDialogOpen } from '@/app/settings/dialog'

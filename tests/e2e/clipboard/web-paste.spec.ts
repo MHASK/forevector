@@ -1,4 +1,4 @@
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { expect, test, useEditorSetup } from '#tests/e2e/fixtures'
 
@@ -6,7 +6,7 @@ const editor = useEditorSetup()
 
 const WEB_HTML =
   '<h2 style="font-size: 32px; font-weight: 700">Design without lock-in</h2>' +
-  '<p>Open files and <a href="https://openpencil.dev">an editor</a>.</p>' +
+  '<p>Open files and <a href="https://example.com">an editor</a>.</p>' +
   '<div style="display: flex; gap: 8px"><span style="background-color: rgb(37, 99, 235); padding: 8px 12px">Get started</span></div>'
 const WEB_TEXT = 'Design without lock-in\nOpen files and an editor.\nGet started'
 const SOURCE =
@@ -24,8 +24,8 @@ type Layer = { type: string; text: string; links: string[]; children: Layer[] }
 
 function pageLayers() {
   return editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const describe = (id: string): Layer => {
       const node = store.graph.getNode(id)
       if (!node) throw new Error(`Missing layer ${id}`)
@@ -68,7 +68,7 @@ test('a web page pastes as text with its links, and the notice pastes it as laye
 
   await expect
     .poll(pageLayers)
-    .toEqual([{ type: 'TEXT', text: WEB_TEXT, links: ['https://openpencil.dev'], children: [] }])
+    .toEqual([{ type: 'TEXT', text: WEB_TEXT, links: ['https://example.com'], children: [] }])
   await layersOffer().click()
 
   await expect
@@ -87,7 +87,7 @@ test('a sentence copied from a page pastes as text without offering layers', asy
   await paste({
     'text/html':
       `<span style="${textStyle}; display: inline !important;">Open files and </span>` +
-      `<a href="https://openpencil.dev/" style="${textStyle}">an editor</a>`,
+      `<a href="https://example.com/" style="${textStyle}">an editor</a>`,
     'text/plain': 'Open files and an editor'
   })
 
@@ -95,7 +95,7 @@ test('a sentence copied from a page pastes as text without offering layers', asy
     {
       type: 'TEXT',
       text: 'Open files and an editor',
-      links: ['https://openpencil.dev/'],
+      links: ['https://example.com/'],
       children: []
     }
   ])
@@ -104,8 +104,8 @@ test('a sentence copied from a page pastes as text without offering layers', asy
 
 function linkRuns() {
   return editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     return store.graph
       .getChildren(store.state.currentPageId)
       .flatMap((node) =>

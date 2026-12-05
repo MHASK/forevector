@@ -1,8 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@onnich/test-support/assert'
 
-import type { AIChatInstance } from '@/app/ai/chat/instance'
 import { createMessageQueue } from '@/app/ai/chat/queue'
 import {
   directionAxes,
@@ -22,7 +21,7 @@ import { enqueueSteer, lastWaiting } from '@/app/forevector/work/agent/steer'
 import { createMemoryWorkStore, DEVICE_SPACE_INFO } from '@/app/forevector/work/memory'
 import { DEVICE_SPACE } from '@/app/forevector/work/model'
 import type { WorkHost } from '@/app/forevector/work/tools/host'
-import type { WorkActor } from '@/app/forevector/work/types'
+import type { AgentRun, WorkActor } from '@/app/forevector/work/types'
 
 const MO: WorkActor = { user: 'mo', device: 'mo-laptop' }
 const TARGET = { fileKey: 'file:/landing.fig', label: 'Landing', pageId: 'page:1' }
@@ -44,12 +43,38 @@ async function landing() {
 
 /** A host that records which tasks it handed to this device's agent. */
 function hostStarting(started: string[]): WorkHost {
+  const unused = () => {
+    throw new Error('not in these tests')
+  }
   return {
+    files: unused,
+    projects: unused,
+    open: unused,
+    create: unused,
+    brand: unused,
     startRun: (task: string) => {
       started.push(task)
-      return Promise.resolve({ id: `run-${task}` })
+      return Promise.resolve(startedRun(task))
     }
-  } as unknown as WorkHost
+  }
+}
+
+/** A run that has just started on `task`. */
+function startedRun(task: string): AgentRun {
+  return {
+    id: `run-${task}`,
+    state: 'running',
+    step: null,
+    summary: null,
+    note: null,
+    changes: [],
+    startedAt: 0,
+    endedAt: null,
+    versionId: null,
+    heartbeatAt: null,
+    claim: null,
+    passed: null
+  }
 }
 
 describe('splitting a task across agents', () => {
@@ -150,7 +175,7 @@ describe('directions along an axis', () => {
   })
 
   test('the chat’s /directions reads what to explore; a long one makes a short title', () => {
-    const link = '[/directions](tomadora://command/directions)'
+    const link = '[/directions](onnich://command/directions)'
     expect(directionsBrief({ displayText: `${link} a darker hero` })).toBe('a darker hero')
     expect(directionsBrief({ displayText: 'a darker hero' })).toBeNull()
     const long = `Explore ${'very '.repeat(30)}bold heroes`
@@ -162,7 +187,7 @@ describe('directions along an axis', () => {
 describe('steering a run', () => {
   test('a steer and a follow-up wait in the run’s queue, steer first', () => {
     const queue = createMessageQueue()
-    const instance = { queue } as unknown as AIChatInstance
+    const instance = { queue }
     expect(enqueueSteer(instance, '   ', 'steer')).toBe(false)
     expect(enqueueSteer(instance, 'Then add a footer', 'follow-up')).toBe(true)
     expect(enqueueSteer(instance, 'Use the brand blue', 'steer')).toBe(true)

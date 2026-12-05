@@ -7,7 +7,7 @@ import {
   ContextMenuSeparator
 } from 'reka-ui'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { TASK_STATUSES } from '@/app/forevector/work/model'
 import type { Task, TaskStatus } from '@/app/forevector/work/types'
@@ -18,7 +18,7 @@ import { useMenuUI } from '@/components/ui/menu/menu'
 import { useTaskNames } from './names'
 
 /**
- * Forevector: the menu a task row or card opens on a right-click, Aura's `TaskMenuItems`
+ * The menu a task row or card opens on a right-click, Aura's `TaskMenuItems`
  * (aura-shell `components/tasks/taskFacts.tsx:102-131`): Move to each status, the current one not
  * pickable, then Open task and Copy the handle. Aura's "Open in new tab" has no counterpart: the
  * tab shows one task at a time.

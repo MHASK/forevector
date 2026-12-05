@@ -1,16 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 
 import { agentScanFrame } from '@/app/forevector/character/agent-scan'
-import { at, grid, looping, rowsFor, text, type Frame } from '@/app/forevector/character/ascii'
-import { dinoFrame } from '@/app/forevector/character/dino'
+import { at, grid, INK, looping, rowsFor, text, type Frame } from '@/app/forevector/character/ascii'
 import { emptyCanvasFrame } from '@/app/forevector/character/empty-canvas'
 import { glyphFor, toneGlyph } from '@/app/forevector/character/glyphs'
-import {
-  heroFrame,
-  heroSceneFor,
-  ONBOARDING_HERO_VARIANTS,
-  HERO_STEPS
-} from '@/app/forevector/character/onboarding'
+import { markFrame } from '@/app/forevector/character/mark'
+import { heroFrame, heroSceneFor, HERO_STEPS } from '@/app/forevector/character/onboarding'
 import { built } from '@/app/forevector/character/onboarding/scene'
 import { peersFrame } from '@/app/forevector/character/peers'
 import { line, plot, raster } from '@/app/forevector/character/raster'
@@ -51,7 +46,7 @@ describe('plotting a raster', () => {
 })
 
 const PIECES: [string, Frame][] = [
-  ['dino', dinoFrame],
+  ['mark', markFrame],
   ['torn', tornFrame],
   ['agent scan', agentScanFrame],
   ['empty canvas', emptyCanvasFrame('Frame 1')],
@@ -75,6 +70,30 @@ describe('every picture', () => {
   }
 })
 
+describe('the mark waiting', () => {
+  const size = { cols: 96, rows: rowsFor(96, markFrame.aspect ?? 1), label: 1.5 }
+
+  test('breathes only its dot, and comes round to rest', () => {
+    const rest = markFrame(0, size)
+    const full = markFrame(2.4, size)
+    let changed = 0
+    let lowest = 0
+    for (let i = 0; i < rest.ch.length; i++) {
+      if (rest.ch[i] === full.ch[i]) continue
+      changed++
+      lowest = Math.max(lowest, Math.floor(i / size.cols))
+    }
+    expect(changed).toBeGreaterThan(0)
+    expect(lowest).toBeLessThan(size.rows * 0.4)
+    expect(text(markFrame(4.8, size))).toBe(text(rest))
+  })
+
+  test('draws its resting triangle in the dim ink', () => {
+    const g = markFrame(0, size)
+    expect(g.ink.filter((ink) => ink === INK.dim).length).toBeGreaterThan(20)
+  })
+})
+
 describe('a looping picture', () => {
   test('remembers each step of its loop and hands it back', () => {
     let drawn = 0
@@ -90,26 +109,22 @@ describe('a looping picture', () => {
 })
 
 describe('the onboarding hero', () => {
-  test('draws every option at every step on its grid', () => {
+  test('draws every step on its grid', () => {
     const size = { cols: 140, rows: 22, label: 1.4 }
-    for (const variant of ONBOARDING_HERO_VARIANTS) {
-      HERO_STEPS.forEach((step, i) => {
-        const frame = heroFrame(variant, { step, from: i ? HERO_STEPS[i - 1] : null, at: 1 })
-        for (const t of [1, 2.5, 6]) expect(frame(t, size).ch.length).toBe(140 * 22)
-      })
-    }
+    HERO_STEPS.forEach((step, i) => {
+      const frame = heroFrame({ step, from: i ? HERO_STEPS[i - 1] : null, at: 1 })
+      for (const t of [1, 2.5, 6]) expect(frame(t, size).ch.length).toBe(140 * 22)
+    })
   })
 
   test('draws a frame at hero size well inside the frame budget, once warm', () => {
     // Measured at about 0.5 to 0.8 ms a frame; the bound leaves room for a slow machine.
     const size = { cols: 140, rows: 22, label: 1.4 }
-    for (const variant of ONBOARDING_HERO_VARIANTS) {
-      const frame = heroFrame(variant, { step: 'start', from: 'ai', at: 0 })
-      frame(0, size)
-      const start = performance.now()
-      for (let i = 0; i < 48; i++) frame(i / 24, size)
-      expect((performance.now() - start) / 48).toBeLessThan(4)
-    }
+    const frame = heroFrame({ step: 'start', from: 'ai', at: 0 })
+    frame(0, size)
+    const start = performance.now()
+    for (let i = 0; i < 48; i++) frame(i / 24, size)
+    expect((performance.now() - start) / 48).toBeLessThan(4)
   })
 
   test('builds a step on the ones before it, and takes down one it went back from', () => {

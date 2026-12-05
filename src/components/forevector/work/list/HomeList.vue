@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { computed, ref, useTemplateRef, watch } from 'vue'
 
-import { useLocale, useMessages } from '@open-pencil/vue/i18n'
+import { useLocale, useMessages } from '@onnich/vue/i18n'
 
 import { monogram } from '@/app/forevector/work/monogram'
 import {
@@ -25,7 +25,7 @@ import HomeListFilters from './HomeListFilters.vue'
 import HomeListRowView from './HomeListRow.vue'
 
 /**
- * Forevector: Home's list of files, Aura's `CloudHome` (aura-shell `components/ui/cloud-home.tsx`):
+ * Home's list of files, Aura's `CloudHome` (aura-shell `components/ui/cloud-home.tsx`):
  * its toolbar with the search, the teammates' faces, the filters and Create, then a row per file,
  * newest first, walked with the arrow keys, Home and End. `projects` opens it on those projects,
  * as Drafts or a project in the sidebar does. With nothing to show it says whether nothing is

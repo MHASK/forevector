@@ -1,8 +1,8 @@
 import { once, uniq } from 'es-toolkit'
 
-import { generatedFrameOwner } from '@open-pencil/scene-graph/generated'
-import { resolveNodeLayoutDirection } from '@open-pencil/scene-graph/text/direction'
-import { computeLayout as computeBoxes, type LayoutNode } from '@open-pencil/taffy'
+import { generatedFrameOwner } from '@onnich/scene-graph/generated'
+import { resolveNodeLayoutDirection } from '@onnich/scene-graph/text/direction'
+import { computeLayout as computeBoxes, type LayoutNode } from '@onnich/taffy'
 
 import { applyComputedLayout } from './layout/apply'
 import {
@@ -42,9 +42,9 @@ export {
   type TextBaselineMeasurer,
   type TextMeasurer
 } from './layout/text-measurement'
-import type { LayoutSizing, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { connectorSublayers, layoutConnector } from '@open-pencil/scene-graph/connectors'
-import { heldHugAxes, inLayoutFlow, layoutSizing } from '@open-pencil/scene-graph/layout'
+import type { LayoutSizing, SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { connectorSublayers, layoutConnector } from '@onnich/scene-graph/connectors'
+import { heldHugAxes, inLayoutFlow, layoutSizing } from '@onnich/scene-graph/layout'
 
 import {
   alignCappedFill,
@@ -71,7 +71,7 @@ function computeLayoutInternal(graph: SceneGraph, frameId: string): void {
   fitShapeWithTextFrame(graph, frame)
 
   const rootDirection = resolveComputedLayoutDirection(graph, frame)
-  // Forevector: a build reads each frame's flow once (`duringFlexBuild`).
+  // A build reads each frame's flow once (`duringFlexBuild`).
   const root =
     frame.layoutMode === 'GRID'
       ? buildGridTree(graph, frame, rootDirection)
@@ -105,7 +105,7 @@ export function computeLayoutsAround(graph: SceneGraph, id: string): void {
 }
 
 /**
- * Forevector: `computeLayoutsAround` each of `ids`, laying out each layer and each auto layout
+ * `computeLayoutsAround` each of `ids`, laying out each layer and each auto layout
  * around them once; a layer inside another of them is laid out with it, and the frames around
  * them are laid out after all of them, the deepest first.
  */
@@ -217,7 +217,7 @@ export function computeSubtreeLayouts(
 }
 
 /**
- * Forevector: lays out a page as it loads, as `computeAllLayouts` does within
+ * Lays out a page as it loads, as `computeAllLayouts` does within
  * `applyDerivedLayoutDuring`, its top-level layers a few at a time with `pause` between them once
  * a slice has run `sliceMs`: one pass over a large page held the main thread half a second. The
  * page's own layers lay out apart, so the result is one pass's.

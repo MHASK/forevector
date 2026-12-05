@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { firstPageId, makeSceneGraph } from '@open-pencil/test-support/scene'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { firstPageId, makeSceneGraph } from '@onnich/test-support/scene'
 
 import { createSVGNodes } from '#core/io/formats/svg'
 

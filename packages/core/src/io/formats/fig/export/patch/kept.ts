@@ -1,5 +1,5 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { unusedKeptComponents } from '@open-pencil/scene-graph/instances'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { unusedKeptComponents } from '@onnich/scene-graph/instances'
 
 /**
  * Records the kept main components an instance still uses, which no edit records, and the

@@ -1,9 +1,9 @@
 import { once } from 'es-toolkit'
 
-import type { Canvas, ImageFilter } from '@open-pencil/canvaskit'
-import type { Effect, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
-import Matrix from '@open-pencil/scene-graph/matrix'
+import type { Canvas, ImageFilter } from '@onnich/canvaskit'
+import type { Effect, SceneGraph, SceneNode } from '@onnich/scene-graph'
+import type { VisualBounds } from '@onnich/scene-graph/geometry'
+import Matrix from '@onnich/scene-graph/matrix'
 
 import { resetEffectLayerPaint } from '#core/canvas/renderer/paints'
 import type { RenderOverlays, SkiaRenderer } from '#core/canvas/renderer/skia'

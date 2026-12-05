@@ -1,7 +1,7 @@
 import { count, params } from '@nanostores/i18n'
 
 /**
- * Forevector: Dev Mode's Inspect tab, which reads the selection out for building it: its box,
+ * Dev Mode's Inspect tab, which reads the selection out for building it: its box,
  * layout, type, colours, effects, CSS and assets, every value copied on a click.
  */
 export const inspectPanelMessageDefaults = {

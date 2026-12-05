@@ -1,5 +1,5 @@
-import type { DerivedTextGlyph, TextPathData } from '@open-pencil/scene-graph'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import type { DerivedTextGlyph, TextPathData } from '@onnich/scene-graph'
+import type { Rect } from '@onnich/scene-graph/primitives'
 
 import { nearestArcPoint, pointAtArc, sampleTextPath, type PathPoint } from './sampling'
 

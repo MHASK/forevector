@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@onnich/test-support/assert'
 import {
   artboard,
   bitmap,
@@ -15,7 +15,7 @@ import {
   sharedStyle,
   style,
   swatch
-} from '@open-pencil/test-support/sketch/archive'
+} from '@onnich/test-support/sketch/archive'
 
 import { readLayers } from './helpers/read'
 

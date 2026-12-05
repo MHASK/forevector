@@ -1,8 +1,8 @@
 import { params } from '@nanostores/i18n'
 
 /**
- * Forevector: copy for files kept in a git folder, on the desktop app: saving there, the file
- * header's repository and branch, Save version as a commit, and the commits Tomadora makes.
+ * Copy for files kept in a git folder, on the desktop app: saving there, the file
+ * header's repository and branch, Save version as a commit, and the commits Onnich makes.
  * Commit subjects are in the person's language; trailers stay English, as git expects.
  */
 export const workGitMessageDefaults = {
@@ -22,7 +22,7 @@ export const workGitMessageDefaults = {
   bareRepo: params('{repo} has no working folder to save into'),
   detachedHead: params('{repo} isn’t on a branch. Check out a branch, then try again.'),
   repoBusy: params('{repo} is in the middle of a merge or rebase. Finish it, then try again.'),
-  newerFormat: 'This file was saved by a newer version of Tomadora, so it opens read only.',
+  newerFormat: 'This file was saved by a newer version of Onnich, so it opens read only.',
 
   // Opening from a git folder
   /** The folder picker's title. */

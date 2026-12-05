@@ -5,11 +5,11 @@ import type {
   NodeType,
   SceneGraph,
   SceneNode
-} from '@open-pencil/scene-graph'
-import { CORNER_FIELDS } from '@open-pencil/scene-graph/fields'
-import type { FontFamilyStyle } from '@open-pencil/scene-graph/font-style'
-import { fillSizingFields } from '@open-pencil/scene-graph/layout'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@onnich/scene-graph'
+import { CORNER_FIELDS } from '@onnich/scene-graph/fields'
+import type { FontFamilyStyle } from '@onnich/scene-graph/font-style'
+import { fillSizingFields } from '@onnich/scene-graph/layout'
+import type { Color } from '@onnich/scene-graph/primitives'
 
 import { convertEffects } from './effects'
 import { ellipseArc } from './geometry'

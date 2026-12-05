@@ -5,7 +5,7 @@ import type {
   InboxFrame,
   InboxReport,
   ReportStatus
-} from '@open-pencil/feedback/contract'
+} from '@onnich/feedback/contract'
 
 export const REPORT_STATUS_LABELS: Record<
   ReportStatus,
@@ -56,7 +56,7 @@ export function reportBuild(report: InboxReport): string {
 
 /** A new email to the sender, its subject naming the report so the reply can be found again. */
 export function replyLink(report: InboxReport): string {
-  const subject = `Your Tomadora report ${report.id.slice(0, 8)}`
+  const subject = `Your Onnich report ${report.id.slice(0, 8)}`
   return `mailto:${report.email ?? ''}?subject=${encodeURIComponent(subject)}`
 }
 

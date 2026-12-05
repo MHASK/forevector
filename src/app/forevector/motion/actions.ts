@@ -4,17 +4,18 @@
  */
 import { omit } from 'es-toolkit'
 
-import type { Editor } from '@open-pencil/core'
-import type { Easing, SceneNode } from '@open-pencil/scene-graph'
+import type { Editor } from '@onnich/core'
+import type { Easing, SceneNode } from '@onnich/scene-graph'
 import {
   motionTimeline,
   type KeyframeTrack,
   type KeyframeValue,
   type MotionTimeline
-} from '@open-pencil/scene-graph/motion'
+} from '@onnich/scene-graph/motion'
 
 import {
   keyframeAt,
+  trackOf,
   valueAt,
   withEasing,
   withKeyframe,
@@ -71,7 +72,7 @@ export function toggleKeyframe(
 ): void {
   const node = editor.graph.getNode(nodeId)
   if (!node) return
-  const track = node.keyframeTracks[address]
+  const track = trackOf(node, address)
   if (track && keyframeAt(track, time)) {
     setTrack(editor, node, address, withoutKeyframes(track, [time]), 'Delete keyframe')
     return

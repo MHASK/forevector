@@ -1,6 +1,6 @@
 import { watch } from 'vue'
 
-import type { PresenceChat, PresenceCursor } from '@open-pencil/core/canvas'
+import type { PresenceChat, PresenceCursor } from '@onnich/core/canvas'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import type { TrackedCursor } from '@/app/presence/motion/cursor'
@@ -11,7 +11,7 @@ import { CURSOR_PHYSICS, resetLean, restingLean, stepLean, type Lean } from './p
 import { approach, snapSpring, springAt, stepSpring, type Spring } from './spring'
 
 /*
- * Forevector: people's and agents' cursors as the canvas draws them. Each one follows its owner on
+ * People's and agents' cursors as the canvas draws them. Each one follows its owner on
  * a spring, leaning about its tip as it goes with its label trailing a little (`physics.ts`),
  * fades in when they arrive and out when they leave (or go to another page), folds a person's
  * name label away and dims after half a minute without moving (an agent's stays while it works),

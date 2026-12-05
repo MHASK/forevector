@@ -4,8 +4,8 @@ import {
 } from '#fig/node-change/variable/bindings'
 import { effectBindingScales } from '#fig/node-change/variable/effects'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { forEachInstanceOverride } from '@open-pencil/scene-graph/instances/overrides'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { forEachInstanceOverride } from '@onnich/scene-graph/instances/overrides'
 
 /** Apply resolved scalar layout values after hierarchy and explicit modes exist. */
 export function applyDocumentLayoutBindings(

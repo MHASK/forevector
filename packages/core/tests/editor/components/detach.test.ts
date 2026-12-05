@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { recordInstanceOverride } from '@open-pencil/scene-graph/instances'
+import { createEditor } from '@onnich/core'
+import { recordInstanceOverride } from '@onnich/scene-graph/instances'
 
 test('undoing a detach gives the instances it held back the overrides they had', () => {
   const editor = createEditor()

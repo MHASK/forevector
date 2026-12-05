@@ -1,12 +1,12 @@
 import { uniq } from 'es-toolkit'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { connectorsAffectedBy, layoutConnector } from '@open-pencil/scene-graph/connectors'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { connectorsAffectedBy, layoutConnector } from '@onnich/scene-graph/connectors'
 import {
   collectSceneMutation,
   mutationLayoutScopeIds,
   type SceneMutationImpact
-} from '@open-pencil/scene-graph/mutation-impact'
+} from '@onnich/scene-graph/mutation-impact'
 
 import { computeAllLayouts, computeLayoutsAround, computeLayoutsAroundEach } from '#core/layout'
 
@@ -17,7 +17,7 @@ export interface MutationWithLayout<T> {
 }
 
 export function createLayoutRunner(getGraph: () => SceneGraph) {
-  /** Forevector: the layers laid out when `deferringLayout`'s edit ends. */
+  /** The layers laid out when `deferringLayout`'s edit ends. */
   let deferred: Set<string> | null = null
 
   function runLayoutForNode(id: string) {
@@ -29,7 +29,7 @@ export function createLayoutRunner(getGraph: () => SceneGraph) {
   }
 
   /**
-   * Forevector: runs `edit` and lays out what it asked to once, at its end, rather than at each
+   * Runs `edit` and lays out what it asked to once, at its end, rather than at each
    * ask. A resize commits every layer its frame's constraints placed, and laid out around each
    * in turn, a board of a thousand layers was laid out a thousand times.
    */
@@ -52,7 +52,7 @@ export function createLayoutRunner(getGraph: () => SceneGraph) {
    */
   function runLayoutForParents(parentIds: Iterable<string>) {
     const graph = getGraph()
-    // Forevector: each parent, and each frame around them, once.
+    // Each parent, and each frame around them, once.
     deferringLayout(() => {
       for (const id of uniq([...parentIds])) {
         if (graph.getNode(id)?.layoutMode !== 'NONE') runLayoutForNode(id)
@@ -102,7 +102,7 @@ export function createLayoutRunner(getGraph: () => SceneGraph) {
    */
   function runLayoutForImpact(impact: SceneMutationImpact): boolean {
     const scopeIds = compactLayoutScope(impact)
-    // Forevector: the frames around the scopes once, not once per scope inside them.
+    // The frames around the scopes once, not once per scope inside them.
     deferringLayout(() => {
       for (const id of scopeIds) runLayoutForNode(id)
     })

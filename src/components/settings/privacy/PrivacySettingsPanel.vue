@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useSharingSettings } from '@/app/telemetry/settings'
 import SettingsGroup from '@/components/settings/layout/SettingsGroup.vue'
@@ -26,7 +26,7 @@ const { dailyPing, usageStats, unofficialBuild, disabledByEnvironment } = useSha
       v-else-if="disabledByEnvironment"
       :heading="diagnostics.sharingDisabledByEnvironment"
     />
-    <!-- Forevector: nothing is sent until our own server takes stats, so nothing asks yet. -->
+    <!-- Nothing is sent until our own server takes stats, so nothing asks yet. -->
     <SettingsGroup v-if="!unofficialBuild">
       <SettingsRow
         :label="diagnostics.sharingPing"
@@ -41,7 +41,7 @@ const { dailyPing, usageStats, unofficialBuild, disabledByEnvironment } = useSha
         <AppSwitch v-model="usageStats" :label="diagnostics.sharingUsageStats" />
       </SettingsRow>
     </SettingsGroup>
-    <!-- Forevector: a help line under the rows, as Aura's (12px on 18px, 16px clear). -->
+    <!-- A help line under the rows, as Aura's (12px on 18px, 16px clear). -->
     <p class="mt-4 text-xs leading-4.5 text-muted">{{ diagnostics.sharingLocalData }}</p>
   </SettingsSection>
 </template>

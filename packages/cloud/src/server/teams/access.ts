@@ -16,7 +16,7 @@ import type { CloudDatabase } from '#cloud/server/db'
 import type { Kysely, Transaction } from 'kysely'
 
 /**
- * Forevector: who may do what with a file, from every level that can grant it. The order is
+ * Who may do what with a file, from every level that can grant it. The order is
  * workspace role, then team role, then project role, then the file's own grants, each inherited
  * downwards, and the most permissive grant that applies wins, with three rules over all of them:
  *
@@ -53,7 +53,7 @@ export function strongestPermission(
   let strongest: DocumentPermission | null = null
   for (const permission of permissions) {
     if (permission === 'edit') return 'edit'
-    // Forevector: commenting is between viewing and editing.
+    // Commenting is between viewing and editing.
     if (permission === 'comment') strongest = 'comment'
     if (permission === 'view' && !strongest) strongest = 'view'
   }

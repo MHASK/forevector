@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useMessages } from '@open-pencil/vue/i18n'
-import { PositionControlsRoot } from '@open-pencil/vue/primitives/PositionControls'
+import { useMessages } from '@onnich/vue/i18n'
+import { PositionControlsRoot } from '@onnich/vue/primitives/PositionControls'
 
 import { useLayoutRows } from '@/app/forevector/design/use-layout-rows'
 import NumberField from '@/components/inputs/NumberField.vue'
@@ -13,7 +13,7 @@ const rows = useLayoutRows()
 </script>
 
 <template>
-  <!-- Forevector: the Layout section's first row, X, Y and the angle on the 80 grid. Rotate 90
+  <!-- The Layout section's first row, X, Y and the angle on the 80 grid. Rotate 90
   degrees is the angle field's end cell. An in-flow layer of an auto layout keeps X and Y in place,
   dimmed and read-only, as its auto layout places it; the angle beside them does not move. -->
   <PositionControlsRoot v-slot="{ active, xValue, yValue, rotationValue, rotates, actions }">

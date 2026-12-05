@@ -1,26 +1,26 @@
-import { cloudMCPResource } from '@open-pencil/cloud/contract'
+import { cloudMCPResource } from '@onnich/cloud/contract'
 
 /**
- * The name an agent gives the connection, which its tools appear under. Forevector: the product's
- * name, so an agent's tools read `mcp__tomadora__*`.
+ * The name an agent gives the connection, which its tools appear under. The product's
+ * name, so an agent's tools read `mcp__onnich__*`.
  */
-export const SERVER_NAME = 'tomadora'
+export const SERVER_NAME = 'onnich'
 
-/** Forevector: the environment variable Codex reads the pairing token from. */
+/** The environment variable Codex reads the pairing token from. */
 export const CODEX_TOKEN_VARIABLE = 'TOMADORA_MCP_TOKEN'
 
 /**
  * What a person gives their agent to pair it with this browser: instructions it can follow on its own,
  * the Claude Code command, the configuration other MCP clients take, all naming the endpoint
- * and the pairing token, and Forevector: the Codex command, which reads the token from
+ * and the pairing token, and the Codex command, which reads the token from
  * `CODEX_TOKEN_VARIABLE` as Codex takes a bearer token only from the environment.
  */
 export function agentPairingSetup(mcpURL: string, token: string) {
   const header = `Authorization: Bearer ${token}`
   return {
     instructions: [
-      `Connect to Tomadora: add an MCP server named "${SERVER_NAME}" over Streamable HTTP at ${mcpURL}, sending the header "${header}".`,
-      'Its tools work on the documents open in Tomadora in my browser, which I am watching. Start with list_documents, and create_document if none is open.'
+      `Connect to Onnich: add an MCP server named "${SERVER_NAME}" over Streamable HTTP at ${mcpURL}, sending the header "${header}".`,
+      'Its tools work on the documents open in Onnich in my browser, which I am watching. Start with list_documents, and create_document if none is open.'
     ].join(' '),
     claudeCode: `claude mcp add --transport http ${SERVER_NAME} ${mcpURL} --header "${header}"`,
     codex: [

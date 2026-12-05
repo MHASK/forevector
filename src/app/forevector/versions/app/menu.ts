@@ -1,5 +1,5 @@
 /**
- * Forevector: what the file header's branch menu shows for a tab (`BranchMenu.vue`): the line the
+ * What the file header's branch menu shows for a tab (`BranchMenu.vue`): the line the
  * tab is on, main or a branch; the file's open branches, the person's own first, each with its
  * task and stage; the file's tasks that could start a branch; and why the branch in front cannot
  * merge yet, if it cannot, its clashes with main counted, and whether this person may edit it, for

@@ -16,9 +16,11 @@ export {
 export {
   isReaderPagePending as isFigPagePending,
   pendingReaderPageOfNode as pendingFigPageOfNode,
+  // The pages a room's edits name, at once.
+  pendingReaderPagesOfNodes as pendingFigPagesOfNodes,
   populateFigPage,
   populateAllFigPages,
-  // Forevector: a document that follows a room loads whole before the room's layers reach it.
+  // A document that follows a room loads whole before the room's layers reach it.
   populateWholeFigDocument,
   readerDiagnostics
 } from '#core/kiwi/fig/session/document-state'

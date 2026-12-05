@@ -1,5 +1,5 @@
-import type { Tool } from '@open-pencil/core'
-import { svgDataURL } from '@open-pencil/scene-graph/images'
+import type { Tool } from '@onnich/core'
+import { svgDataURL } from '@onnich/scene-graph/images'
 
 import commentCursorSVG from '#vue/shared/assets/cursors/comment.svg?raw'
 import eyedropperCursorSVG from '#vue/shared/assets/cursors/eyedropper.svg?raw'

@@ -2,11 +2,11 @@ import { afterAll, beforeAll, expect, test } from 'bun:test'
 
 import { computed, effectScope, nextTick, shallowRef } from 'vue'
 
-import { createEditor } from '@open-pencil/core'
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { facesFromStyles, fontManager, WEB_FONT_PROVIDER_IDS } from '@open-pencil/core/text'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import { createEditor } from '@onnich/core'
+import { SkiaRenderer } from '@onnich/core/canvas'
+import { getCanvasKit } from '@onnich/core/canvaskit'
+import { facesFromStyles, fontManager, WEB_FONT_PROVIDER_IDS } from '@onnich/core/text'
+import type { SceneNode } from '@onnich/scene-graph'
 
 import { createTypographyActions } from '#vue/controls/typography/actions'
 import { createTypographyAxes } from '#vue/controls/typography/axes'

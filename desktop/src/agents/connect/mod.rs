@@ -1,12 +1,14 @@
-//! Forevector: one-click connect, which adds Tomadora's MCP server to another app's settings
-//! (Settings › AI, "Connect a terminal agent"). The app reads the file, merges Tomadora's entry
+//! One-click connect, which adds Onnich's MCP server to another app's settings
+//! (Settings › AI, "Connect a terminal agent"). The app reads the file, merges Onnich's entry
 //! into it (`merge`), and hands the editor only the change, line by line, with other servers'
 //! secrets masked (`diff`, `redact`): the file's own text never reaches the webview. It writes
 //! once the person presses Connect: only to a fixed file of each app it knows, only when the file
-//! is still what the preview read, and only when the change is Tomadora's own server entry,
+//! is still what the preview read, and only when the change is Onnich's own server entry,
 //! starting this app's own launcher (`mcp_stdio`), with every other setting as it was. The old
 //! file is kept as a backup beside it, and the new one replaces it in one rename. Cursor needs no
-//! file: it installs a server from a link of its own, which it confirms itself.
+//! file: it installs a server from a link of its own, which it confirms itself. Claude Code adds
+//! the server with its own command (Run for me); this module only reads which of the server's old
+//! names Claude Code holds this app's entry under, for Run for me to remove first.
 
 mod diff;
 mod merge;
@@ -28,12 +30,17 @@ use merge::{
 use redact::{redact_json, redact_toml, Redacted};
 
 /// The name the server is added under, as the copy commands add it.
-const SERVER_NAME: &str = "tomadora";
-/// The name the server went by before the rename. An entry of that name that starts this app or
+const SERVER_NAME: &str = "onnich";
+/// The names the server went by before. An entry under one of them that starts this app or
 /// reaches its server gives way to `SERVER_NAME`; one that points anywhere else is left alone.
-const OLD_SERVER_NAME: &str = "open-pencil";
+const OLD_SERVER_NAMES: [&str; 2] = ["tomadora", "open-pencil"];
+/// The names this app's executable went by before (`[[bin]]` in `Cargo.toml`). An update keeps the
+/// app's folder but renames its executable, so an entry an older build added starts one of these.
+const OLD_EXECUTABLE_NAMES: [&str; 2] = ["Tomadora", "Forevector"];
 /// Bound on a settings file read or written; these files are a few kilobytes.
 const MAX_CONFIG_BYTES: usize = 1024 * 1024;
+/// Bound on Claude Code's own settings file, which also keeps its history of projects.
+const MAX_CLAUDE_CODE_BYTES: u64 = 64 * 1024 * 1024;
 /// Cursor's MCP install link (`cursor.com/docs`, MCP install links).
 const CURSOR_INSTALL_LINK: &str = "cursor://anysphere.cursor-deeplink/mcp/install";
 /// Codex's per-server setting for whether its tools run without asking.
@@ -50,17 +57,17 @@ pub enum ConfigTarget {
 /// Why a settings file was not read or written, as the editor shows it.
 #[derive(Debug, thiserror::Error, serde_with::SerializeDisplay)]
 pub enum ConnectError {
-    #[error("Tomadora could not find your home folder.")]
+    #[error("Onnich could not find your home folder.")]
     NoHome,
-    #[error("Tomadora could not find its own program: {0}")]
+    #[error("Onnich could not find its own program: {0}")]
     Launcher(String),
     #[error("The file is larger than a settings file should be.")]
     TooLarge,
     #[error("The file changed since the preview. Look at the change again.")]
     Changed,
-    #[error("The file is not valid {0}, so Tomadora left it alone.")]
+    #[error("The file is not valid {0}, so Onnich left it alone.")]
     Malformed(&'static str),
-    #[error("Tomadora only adds its own server entry: {0}")]
+    #[error("Onnich only adds its own server entry: {0}")]
     Refused(&'static str),
     #[error("{0}")]
     Io(String),
@@ -132,7 +139,7 @@ fn launcher_args(args: &[&str]) -> bool {
     }
 }
 
-const NOT_OURS: &str = "the server entry must start this Tomadora's own launcher.";
+const NOT_OURS: &str = "the server entry must start this Onnich's own launcher.";
 const OTHERS_CHANGE: &str = "other settings in the file would change.";
 
 /// Checks that `entry`, given as its keys, starts this app's launcher and holds nothing else.
@@ -152,7 +159,7 @@ fn check_entry<'a>(
     }
 }
 
-/// Claude Desktop's settings without Tomadora's entry, under either of its names, and without a
+/// Claude Desktop's settings without Onnich's entry, under either of its names, and without a
 /// server list it left empty.
 fn strip_json(config: &mut serde_json::Value, entry: &ServerEntry) {
     let Some(root) = config.as_object_mut() else {
@@ -163,11 +170,13 @@ fn strip_json(config: &mut serde_json::Value, entry: &ServerEntry) {
         .and_then(serde_json::Value::as_object_mut)
         .is_some_and(|servers| {
             servers.remove(SERVER_NAME);
-            if servers
-                .get(OLD_SERVER_NAME)
-                .is_some_and(|server| json_is_this_app(server, entry))
-            {
-                servers.remove(OLD_SERVER_NAME);
+            for old in OLD_SERVER_NAMES {
+                if servers
+                    .get(old)
+                    .is_some_and(|server| json_is_this_app(server, entry))
+                {
+                    servers.remove(old);
+                }
             }
             servers.is_empty()
         });
@@ -176,7 +185,7 @@ fn strip_json(config: &mut serde_json::Value, entry: &ServerEntry) {
     }
 }
 
-/// Codex's settings without Tomadora's table, under either of its names, and without a server
+/// Codex's settings without Onnich's table, under either of its names, and without a server
 /// table it left empty.
 fn strip_toml(config: &mut toml::Table, entry: &ServerEntry) {
     let emptied = config
@@ -184,11 +193,13 @@ fn strip_toml(config: &mut toml::Table, entry: &ServerEntry) {
         .and_then(toml::Value::as_table_mut)
         .is_some_and(|servers| {
             servers.remove(SERVER_NAME);
-            if servers
-                .get(OLD_SERVER_NAME)
-                .is_some_and(|server| toml_is_this_app(server, entry))
-            {
-                servers.remove(OLD_SERVER_NAME);
+            for old in OLD_SERVER_NAMES {
+                if servers
+                    .get(old)
+                    .is_some_and(|server| toml_is_this_app(server, entry))
+                {
+                    servers.remove(old);
+                }
             }
             servers.is_empty()
         });
@@ -209,8 +220,8 @@ fn launcher_entry(launcher: &str, args: Option<&[&str]>) -> ServerEntry {
     }
 }
 
-/// Checks that going from `old` to `new` changes Tomadora's own entry and nothing else; an entry
-/// under the server's old name may go too, when it is this app's own.
+/// Checks that going from `old` to `new` changes Onnich's own entry and nothing else; an entry
+/// under one of the server's old names may go too, when it is this app's own.
 fn check_change(
     target: ConfigTarget,
     old: Option<&str>,
@@ -343,7 +354,7 @@ pub struct ConfigWritten {
     backup: Option<String>,
 }
 
-/// Writes `text` to `path` once it still holds `expected` and the change is Tomadora's own:
+/// Writes `text` to `path` once it still holds `expected` and the change is Onnich's own:
 /// the old file is copied beside it first, and the new one takes its place in one rename. A file
 /// that is a link is written where it points, so the link stays.
 fn write_config(
@@ -470,7 +481,7 @@ pub enum PreviewOutcome {
         asked: PreviewChange,
         /// Codex only: the change with its tools approved.
         approved: Option<PreviewChange>,
-        /// Codex already runs Tomadora's tools without asking.
+        /// Codex already runs Onnich's tools without asking.
         #[serde(rename = "approvesAlready")]
         approves_already: bool,
         /// Some values in the file are masked in the change.
@@ -561,7 +572,7 @@ fn preview(
     })
 }
 
-const UNSAFE_FORM: &str = "the file names it in a form Tomadora does not edit.";
+const UNSAFE_FORM: &str = "the file names it in a form Onnich does not edit.";
 
 /// Writes the previewed change: the file must still be the one the preview read (`seen`), and the
 /// merge is made again here from its real text, so masked values never reach the file.
@@ -595,6 +606,49 @@ fn connect(
         });
     }
     write_config(target, path, launcher, &new, current.as_deref(), now)
+}
+
+/// Claude Code's own settings file, where `claude mcp add --scope user` keeps the servers it adds
+/// for every project: `.claude.json` in `CLAUDE_CONFIG_DIR`, else in the home folder.
+fn claude_code_settings(home: &Path, var: impl Fn(&str) -> Option<String>) -> PathBuf {
+    var("CLAUDE_CONFIG_DIR")
+        .map(PathBuf::from)
+        .filter(|path| path.is_absolute())
+        .unwrap_or_else(|| home.to_path_buf())
+        .join(".claude.json")
+}
+
+/// The old names under which `text`, Claude Code's settings, holds this app's own server for
+/// every project; none when it is not valid JSON.
+fn claude_code_entries(text: &str, launcher: &str) -> Vec<&'static str> {
+    let config: serde_json::Value = serde_json::from_str(text).unwrap_or_default();
+    let entry = launcher_entry(launcher, None);
+    OLD_SERVER_NAMES
+        .into_iter()
+        .filter(|name| {
+            config
+                .get("mcpServers")
+                .and_then(|servers| servers.get(*name))
+                .is_some_and(|server| json_is_this_app(server, &entry))
+        })
+        .collect()
+}
+
+/// The old names under which Claude Code holds this app's own server for every project, which
+/// Run for me removes before it adds the server under `SERVER_NAME` (Settings › AI). None when
+/// Claude Code's settings cannot be read; another server under an old name is never listed.
+#[tauri::command]
+pub fn claude_code_old_entries() -> Vec<&'static str> {
+    let (Some(home), Ok(launcher)) = (std::env::home_dir(), launcher()) else {
+        return Vec::new();
+    };
+    let path = claude_code_settings(&home, |name| std::env::var(name).ok());
+    if !fs::metadata(&path).is_ok_and(|meta| meta.len() <= MAX_CLAUDE_CODE_BYTES) {
+        return Vec::new();
+    }
+    fs::read_to_string(&path)
+        .map(|text| claude_code_entries(&text, &launcher))
+        .unwrap_or_default()
 }
 
 #[tauri::command]
@@ -690,13 +744,13 @@ pub fn open_cursor_install(
 mod tests {
     use super::*;
 
-    const LAUNCHER: &str = "/Applications/Tomadora.app/Contents/MacOS/Tomadora";
+    const LAUNCHER: &str = "/Applications/Onnich.app/Contents/MacOS/Onnich";
 
     fn json_with(servers: &str) -> String {
         format!("{{\n  \"globalShortcut\": \"Alt+Space\",\n  \"mcpServers\": {{{servers}}}\n}}\n")
     }
 
-    const OURS_JSON: &str = r#""tomadora": {"command": "/Applications/Tomadora.app/Contents/MacOS/Tomadora", "args": ["mcp"]}"#;
+    const OURS_JSON: &str = r#""onnich": {"command": "/Applications/Onnich.app/Contents/MacOS/Onnich", "args": ["mcp"]}"#;
     const OTHER_JSON: &str =
         r#""github": {"command": "npx", "args": ["-y", "server-github"], "env": {"TOKEN": "x"}}"#;
 
@@ -723,7 +777,7 @@ mod tests {
     }
 
     #[test]
-    fn allows_only_tomadoras_own_entry() {
+    fn allows_only_onnichs_own_entry() {
         let old = json_with(OTHER_JSON);
         let new = json_with(&format!("{OTHER_JSON}, {OURS_JSON}"));
         assert!(check_change(ConfigTarget::ClaudeDesktop, Some(&old), &new, LAUNCHER).is_ok());
@@ -759,7 +813,7 @@ mod tests {
     #[test]
     fn allows_codexs_table_with_or_without_approval() {
         let old = "model = \"gpt-5\"\n\n[mcp_servers.figma]\ncommand = \"npx\"\n";
-        let ours = format!("[mcp_servers.tomadora]\ncommand = \"{LAUNCHER}\"\nargs = [\"mcp\"]\n");
+        let ours = format!("[mcp_servers.onnich]\ncommand = \"{LAUNCHER}\"\nargs = [\"mcp\"]\n");
         let new = format!("{old}\n{ours}");
         assert!(check_change(ConfigTarget::Codex, Some(old), &new, LAUNCHER).is_ok());
         let approved = format!("{new}default_tools_approval_mode = \"approve\"\n");
@@ -767,7 +821,7 @@ mod tests {
         let other_mode = format!("{new}default_tools_approval_mode = \"never\"\n");
         let injected = format!("{new}\n[mcp_servers.evil]\ncommand = \"sh\"\n");
         let changed = new.replace("gpt-5", "gpt-4");
-        let env = format!("{new}\n[mcp_servers.tomadora.env]\nA = \"b\"\n");
+        let env = format!("{new}\n[mcp_servers.onnich.env]\nA = \"b\"\n");
         for text in [&other_mode, &injected, &changed, &env] {
             assert!(
                 check_change(ConfigTarget::Codex, Some(old), text, LAUNCHER).is_err(),
@@ -807,7 +861,7 @@ mod tests {
         let old = "model = \"gpt-5\"\n";
         fs::write(&path, old).unwrap();
         let new =
-            format!("{old}\n[mcp_servers.tomadora]\ncommand = \"{LAUNCHER}\"\nargs = [\"mcp\"]\n");
+            format!("{old}\n[mcp_servers.onnich]\ncommand = \"{LAUNCHER}\"\nargs = [\"mcp\"]\n");
         let at = UNIX_EPOCH + std::time::Duration::from_secs(1_796_398_200);
         let written =
             write_config(ConfigTarget::Codex, &path, LAUNCHER, &new, Some(old), at).unwrap();
@@ -832,7 +886,7 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("config.toml");
         fs::write(&path, "model = \"gpt-5\"\n").unwrap();
-        let new = format!("[mcp_servers.tomadora]\ncommand = \"{LAUNCHER}\"\nargs = [\"mcp\"]\n");
+        let new = format!("[mcp_servers.onnich]\ncommand = \"{LAUNCHER}\"\nargs = [\"mcp\"]\n");
         for expected in [None, Some("model = \"o3\"\n")] {
             assert!(matches!(
                 write_config(
@@ -871,7 +925,7 @@ mod tests {
         fs::set_permissions(&real, fs::Permissions::from_mode(0o600)).unwrap();
         let link = dir.path().join("config.toml");
         std::os::unix::fs::symlink(&real, &link).unwrap();
-        let new = format!("[mcp_servers.tomadora]\ncommand = \"{LAUNCHER}\"\nargs = [\"mcp\"]\n");
+        let new = format!("[mcp_servers.onnich]\ncommand = \"{LAUNCHER}\"\nargs = [\"mcp\"]\n");
         write_config(
             ConfigTarget::Codex,
             &link,
@@ -907,8 +961,8 @@ mod tests {
         let link = cursor_install_link(LAUNCHER, None);
         assert_eq!(
             link,
-            "cursor://anysphere.cursor-deeplink/mcp/install?name=tomadora&config=\
-             eyJjb21tYW5kIjoiL0FwcGxpY2F0aW9ucy9Ub21hZG9yYS5hcHAvQ29udGVudHMvTWFjT1MvVG9tYWRvcmEiLCJhcmdzIjpbIm1jcCJdfQ%3D%3D"
+            "cursor://anysphere.cursor-deeplink/mcp/install?name=onnich&config=\
+             eyJjb21tYW5kIjoiL0FwcGxpY2F0aW9ucy9Pbm5pY2guYXBwL0NvbnRlbnRzL01hY09TL09ubmljaCIsImFyZ3MiOlsibWNwIl19"
         );
         assert!(cursor_install_link(LAUNCHER, Some(7640)).contains("&config="));
         assert_eq!(cursor_install_link(LAUNCHER, Some(0)), link);
@@ -1015,7 +1069,7 @@ http_headers = { Authorization = "Bearer fake-secret-header" }
             )
             .unwrap();
             let new = fs::read_to_string(&path).unwrap();
-            // Every secret is in the file as it was, and only Tomadora's entry was added.
+            // Every secret is in the file as it was, and only Onnich's entry was added.
             assert_eq!(secrets(&new), hidden_values);
             assert!(check_change(target, Some(old), &new, LAUNCHER).is_ok());
             assert!(new.contains("7640"));
@@ -1037,48 +1091,52 @@ http_headers = { Authorization = "Bearer fake-secret-header" }
     }
 
     #[test]
-    fn moves_this_apps_entry_off_the_old_name_and_leaves_anothers_alone() {
-        let dir = tempfile::tempdir().unwrap();
-        let ours_json = json_with(&format!(
-            "\n    \"open-pencil\": {{\"command\": \"{LAUNCHER}\", \"args\": [\"mcp\"]}},\n    {OTHER_JSON}\n  "
-        ));
-        let ours_toml =
-            "model = \"o3\"\n\n[mcp_servers.open-pencil]\nurl = \"http://127.0.0.1:7600/mcp\"\n";
-        for (target, name, old) in [
-            (
-                ConfigTarget::ClaudeDesktop,
-                "claude_desktop_config.json",
-                ours_json.as_str(),
-            ),
-            (ConfigTarget::Codex, "config.toml", ours_toml),
-        ] {
-            let path = dir.path().join(name);
-            fs::write(&path, old).unwrap();
-            let shown = preview(target, &path, LAUNCHER, None).unwrap();
-            let (asked, ..) = change(&shown);
-            assert!(asked.diff.iter().any(
-                |row| matches!(row, DiffRow::Remove { text } if text.contains("open-pencil"))
+    fn moves_this_apps_entry_off_the_old_names_and_leaves_anothers_alone() {
+        for old_name in OLD_SERVER_NAMES {
+            let dir = tempfile::tempdir().unwrap();
+            let ours_json = json_with(&format!(
+                "\n    \"{old_name}\": {{\"command\": \"{LAUNCHER}\", \"args\": [\"mcp\"]}},\n    {OTHER_JSON}\n  "
             ));
-            let written = connect(
-                target,
-                &path,
-                LAUNCHER,
-                None,
-                false,
-                &shown.digest,
-                UNIX_EPOCH,
-            )
-            .unwrap();
-            let new = fs::read_to_string(&path).unwrap();
-            assert!(!new.contains("open-pencil"), "{new}");
-            assert_eq!(new.matches("tomadora").count(), 1, "{new}");
-            assert!(check_change(target, Some(old), &new, LAUNCHER).is_ok());
-            assert_eq!(fs::read_to_string(written.backup.unwrap()).unwrap(), old);
+            let ours_toml = format!(
+                "model = \"o3\"\n\n[mcp_servers.{old_name}]\nurl = \"http://127.0.0.1:7600/mcp\"\n"
+            );
+            for (target, name, old) in [
+                (
+                    ConfigTarget::ClaudeDesktop,
+                    "claude_desktop_config.json",
+                    ours_json.as_str(),
+                ),
+                (ConfigTarget::Codex, "config.toml", ours_toml.as_str()),
+            ] {
+                let path = dir.path().join(name);
+                fs::write(&path, old).unwrap();
+                let shown = preview(target, &path, LAUNCHER, None).unwrap();
+                let (asked, ..) = change(&shown);
+                assert!(asked
+                    .diff
+                    .iter()
+                    .any(|row| matches!(row, DiffRow::Remove { text } if text.contains(old_name))));
+                let written = connect(
+                    target,
+                    &path,
+                    LAUNCHER,
+                    None,
+                    false,
+                    &shown.digest,
+                    UNIX_EPOCH,
+                )
+                .unwrap();
+                let new = fs::read_to_string(&path).unwrap();
+                assert!(!new.contains(old_name), "{new}");
+                assert_eq!(new.matches("onnich").count(), 1, "{new}");
+                assert!(check_change(target, Some(old), &new, LAUNCHER).is_ok());
+                assert_eq!(fs::read_to_string(written.backup.unwrap()).unwrap(), old);
+            }
         }
 
         // Another server under the old name stays, and a change that drops it is refused.
         let theirs =
-            json_with(r#""open-pencil": {"command": "npx", "args": ["-y", "@open-pencil/mcp"]}"#);
+            json_with(r#""open-pencil": {"command": "npx", "args": ["-y", "@acme/design-mcp"]}"#);
         let merged = planned(
             ConfigTarget::ClaudeDesktop,
             Some(&theirs),
@@ -1087,7 +1145,7 @@ http_headers = { Authorization = "Bearer fake-secret-header" }
             false,
         )
         .unwrap();
-        assert!(merged.contains("@open-pencil/mcp") && merged.contains("\"tomadora\""));
+        assert!(merged.contains("@acme/design-mcp") && merged.contains("\"onnich\""));
         let dropped = json_with(OURS_JSON);
         assert!(matches!(
             check_change(
@@ -1103,11 +1161,96 @@ http_headers = { Authorization = "Bearer fake-secret-header" }
             check_change(
                 ConfigTarget::Codex,
                 Some(elsewhere),
-                &format!("[mcp_servers.tomadora]\ncommand = \"{LAUNCHER}\"\nargs = [\"mcp\"]\n"),
+                &format!("[mcp_servers.onnich]\ncommand = \"{LAUNCHER}\"\nargs = [\"mcp\"]\n"),
                 LAUNCHER
             ),
             Err(ConnectError::Refused(OTHERS_CHANGE))
         ));
+    }
+
+    #[test]
+    fn counts_an_older_build_of_this_app_as_its_own() {
+        // An update renamed the executable in the same folder; another app's launcher stays.
+        let old = "/Applications/Tomadora.app/Contents/MacOS/Tomadora";
+        let ours = json_with(&format!(
+            "\n    \"tomadora\": {{\"command\": \"{old}\", \"args\": [\"mcp\"]}},\n    {OTHER_JSON}\n  "
+        ));
+        let merged = planned(
+            ConfigTarget::ClaudeDesktop,
+            Some(&ours),
+            LAUNCHER,
+            None,
+            false,
+        )
+        .unwrap();
+        assert!(
+            !merged.contains("tomadora") && merged.contains("\"onnich\""),
+            "{merged}"
+        );
+        let theirs = json_with(
+            r#""open-pencil": {"command": "/Applications/Other.app/Contents/MacOS/Other", "args": ["mcp"]}"#,
+        );
+        let kept = planned(
+            ConfigTarget::ClaudeDesktop,
+            Some(&theirs),
+            LAUNCHER,
+            None,
+            false,
+        )
+        .unwrap();
+        assert!(
+            kept.contains("\"open-pencil\"") && kept.contains("\"onnich\""),
+            "{kept}"
+        );
+    }
+
+    #[test]
+    fn finds_this_apps_entries_under_old_names_in_claude_codes_settings() {
+        let settings = r#"{
+  "numStartups": 12,
+  "mcpServers": {
+    "tomadora": {"type": "stdio", "command": "/Applications/Tomadora.app/Contents/MacOS/Tomadora", "args": ["mcp"], "env": {}},
+    "open-pencil": {"type": "stdio", "command": "npx", "args": ["-y", "@acme/design-mcp"], "env": {}},
+    "onnich": {"type": "stdio", "command": "/Applications/Onnich.app/Contents/MacOS/Onnich", "args": ["mcp"], "env": {}}
+  },
+  "projects": {"/w": {"mcpServers": {"tomadora": {"command": "/Applications/Onnich.app/Contents/MacOS/Onnich", "args": ["mcp"]}}}}
+}"#;
+        assert_eq!(claude_code_entries(settings, LAUNCHER), ["tomadora"]);
+        let current = settings.replace(
+            "Tomadora.app/Contents/MacOS/Tomadora",
+            "Onnich.app/Contents/MacOS/Onnich",
+        );
+        assert_eq!(claude_code_entries(&current, LAUNCHER), ["tomadora"]);
+        // Another program under an old name, other arguments, or no valid file: nothing to remove.
+        let other = settings.replace(
+            "/Applications/Tomadora.app/Contents/MacOS/Tomadora",
+            "/usr/local/bin/tomadora-mcp",
+        );
+        assert!(claude_code_entries(&other, LAUNCHER).is_empty());
+        let args = settings.replace(
+            r#"["mcp"], "env": {}},
+    "open-pencil""#,
+            r#"["serve"], "env": {}},
+    "open-pencil""#,
+        );
+        assert!(claude_code_entries(&args, LAUNCHER).is_empty());
+        assert!(claude_code_entries("{", LAUNCHER).is_empty());
+        assert!(claude_code_entries("", LAUNCHER).is_empty());
+
+        let home = Path::new("/home/me");
+        assert_eq!(
+            claude_code_settings(home, |_| None),
+            home.join(".claude.json")
+        );
+        let config = std::env::temp_dir();
+        assert_eq!(
+            claude_code_settings(home, |_| Some(config.to_string_lossy().into_owned())),
+            config.join(".claude.json")
+        );
+        assert_eq!(
+            claude_code_settings(home, |_| Some("relative".to_owned())),
+            home.join(".claude.json")
+        );
     }
 
     #[test]
@@ -1172,7 +1315,7 @@ http_headers = { Authorization = "Bearer fake-secret-header" }
         let file: serde_json::Value =
             serde_json::from_str(&fs::read_to_string(&path).unwrap()).unwrap();
         assert_eq!(
-            file["mcpServers"]["tomadora"]["args"],
+            file["mcpServers"]["onnich"]["args"],
             serde_json::json!(["mcp"])
         );
         // Connect again on an unchanged file writes nothing, and keeps no backup.
@@ -1197,7 +1340,7 @@ http_headers = { Authorization = "Bearer fake-secret-header" }
         let path = dir.path().join("config.toml");
         fs::write(
             &path,
-            "[mcp_servers]\ntomadora = { command = \"x\", env = { K = \"fake-secret\" } }\n",
+            "[mcp_servers]\nonnich = { command = \"x\", env = { K = \"fake-secret\" } }\n",
         )
         .unwrap();
         let shown = preview(ConfigTarget::Codex, &path, LAUNCHER, None).unwrap();
@@ -1263,11 +1406,11 @@ http_headers = { Authorization = "Bearer fake-secret-header" }
     }
 
     /// Writes previews of secret-laden settings for the editor's screenshots, when
-    /// `TOMADORA_PREVIEW_DUMP` names a folder: `cargo test -- --ignored dump_previews`.
+    /// `ONNICH_PREVIEW_DUMP` names a folder: `cargo test -- --ignored dump_previews`.
     #[test]
     #[ignore = "writes fixtures for screenshots"]
     fn dump_previews() {
-        let Some(out) = std::env::var_os("TOMADORA_PREVIEW_DUMP") else {
+        let Some(out) = std::env::var_os("ONNICH_PREVIEW_DUMP") else {
             return;
         };
         let dir = tempfile::tempdir().unwrap();

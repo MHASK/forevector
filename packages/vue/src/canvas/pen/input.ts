@@ -1,8 +1,8 @@
 import type { Ref } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
-import { PEN_CLOSE_MIN_POINTS, PEN_CLOSE_THRESHOLD } from '@open-pencil/core/constants'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Editor } from '@onnich/core'
+import { PEN_CLOSE_MIN_POINTS, PEN_CLOSE_THRESHOLD } from '@onnich/core/constants'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 import { createPenDrag, handlePenDragMove } from '#vue/canvas/pen/drag'
 import { placePenPoint } from '#vue/canvas/pen/place'

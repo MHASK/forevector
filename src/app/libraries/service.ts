@@ -1,6 +1,6 @@
 import { markRaw, shallowRef } from 'vue'
 
-import { fittedLayerRenderer, renderNodesToImage } from '@open-pencil/core/io/formats/raster'
+import { fittedLayerRenderer, renderNodesToImage } from '@onnich/core/io/formats/raster'
 import {
   materializeLibraryAsset,
   ensureLibraryAssetKeys,
@@ -24,14 +24,14 @@ import {
   type PublishLibraryInput,
   type LibraryAssetChange,
   type LibraryThumbnailRenderer
-} from '@open-pencil/core/library'
+} from '@onnich/core/library'
 import type {
   ComponentCatalog,
   ComponentCatalogInsertInput,
   ComponentCatalogLibraryAsset
-} from '@open-pencil/core/tools'
-import { appendAll } from '@open-pencil/std/arrays'
-import type { LibraryAssetSource } from '@open-pencil/vue/controls/library-assets'
+} from '@onnich/core/tools'
+import { appendAll } from '@onnich/std/arrays'
+import type { LibraryAssetSource } from '@onnich/vue/controls/library-assets'
 
 import { getActiveEditorStoreOrNull } from '@/app/editor/active-store'
 import type { EditorStore } from '@/app/editor/session'

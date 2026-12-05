@@ -1,6 +1,6 @@
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import type { ShapedText } from '@open-pencil/fig/node-change'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { CanvasKit } from '@onnich/canvaskit'
+import type { ShapedText } from '@onnich/fig/node-change'
+import type { SceneNode } from '@onnich/scene-graph'
 
 import { shapeText } from '#core/canvas/text/shape'
 import { fontManager } from '#core/text/font/manager'

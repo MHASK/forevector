@@ -9,7 +9,7 @@ import type {
 import type { CloudContractClient } from './contract'
 
 /**
- * Forevector: the server's copy of a project's work space: pulling what a device's copy lacks,
+ * The server's copy of a project's work space: pulling what a device's copy lacks,
  * pushing what the server lacks, and claiming a run its runner left. Updates and state vectors
  * travel as Base64.
  */

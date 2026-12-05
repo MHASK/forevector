@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type Stroke } from '@open-pencil/scene-graph'
-import { colorToFill } from '@open-pencil/scene-graph/color'
+import { SceneGraph, type Stroke } from '@onnich/scene-graph'
+import { colorToFill } from '@onnich/scene-graph/color'
 import {
   copiedComponentLayerId,
   setInstanceOverride
-} from '@open-pencil/scene-graph/instances/overrides'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { reconcileVariableBindings } from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/instances/overrides'
+import type { Color } from '@onnich/scene-graph/primitives'
+import { reconcileVariableBindings } from '@onnich/scene-graph/variables'
 
 function must<T>(value: T | null | undefined, what: string): T {
   if (value === null || value === undefined) throw new Error(`Missing ${what}`)

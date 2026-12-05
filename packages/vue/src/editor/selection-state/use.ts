@@ -1,12 +1,12 @@
 import { computed } from 'vue'
 
-import { readIcon } from '@open-pencil/scene-graph/icons'
+import { readIcon } from '@onnich/scene-graph/icons'
 import {
   canCreateSlot as canBecomeSlot,
   slotOwner,
   slotPropertyId
-} from '@open-pencil/scene-graph/slots'
-import { canBeDocumentThumbnail } from '@open-pencil/scene-graph/thumbnail'
+} from '@onnich/scene-graph/slots'
+import { canBeDocumentThumbnail } from '@onnich/scene-graph/thumbnail'
 
 import { useEditor } from '#vue/editor/context'
 import { useSelectedNodeState } from '#vue/editor/selection-state/nodes'

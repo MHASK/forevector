@@ -1,10 +1,10 @@
-import type { Canvas, InputRRect, Path } from '@open-pencil/canvaskit'
-import type { Color, Vector } from '@open-pencil/scene-graph/primitives'
+import type { Canvas, InputRRect, Path } from '@onnich/canvaskit'
+import type { Color, Vector } from '@onnich/scene-graph/primitives'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 
 /*
- * Forevector: the semi-3D bevel a person's colour takes on the canvas, in the language of the
+ * The semi-3D bevel a person's colour takes on the canvas, in the language of the
  * panel's controls: the fill a little lighter at the top fading into the colour, then a little
  * darker toward the bottom, a thin light line inside the top edge and a darker one inside the
  * bottom, a crisp dark rim outside, and a layered soft shadow. The values come from the token

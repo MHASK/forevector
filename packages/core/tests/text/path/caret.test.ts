@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { DerivedTextGlyph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { DerivedTextGlyph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { pathTextCaret, pathTextIndexAt, pathTextSelectionQuads } from '#core/text/path'
 

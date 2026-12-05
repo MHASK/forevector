@@ -8,10 +8,10 @@ import * as v from 'valibot'
  * environment variables that hold them. `../deployment.ts` reads it into the server's configuration.
  */
 
-/** PostHog's EU Cloud ingestion host, where OpenPencil's own project is. */
+/** PostHog's EU Cloud ingestion host, where Onnich's own project is. */
 const POSTHOG_DEFAULT_HOST = 'https://eu.i.posthog.com'
 
-// Forevector: `TOMADORA_CLOUD_*`, which also reads upstream's `OPENPENCIL_CLOUD_*` (`../environment.ts`).
+// The default secret names; each is also read under its older name (`../environment.ts`).
 const DEFAULT_SECRET_NAMES = {
   databaseURL: 'DATABASE_URL',
   authSecret: 'BETTER_AUTH_SECRET',
@@ -22,12 +22,12 @@ const DEFAULT_SECRET_NAMES = {
   s3AccessKeyId: 'S3_ACCESS_KEY_ID',
   s3SecretAccessKey: 'S3_SECRET_ACCESS_KEY',
   s3SessionToken: 'S3_SESSION_TOKEN',
-  smtpUser: 'TOMADORA_CLOUD_SMTP_USER',
-  smtpPassword: 'TOMADORA_CLOUD_SMTP_PASSWORD',
+  smtpUser: 'ONNICH_CLOUD_SMTP_USER',
+  smtpPassword: 'ONNICH_CLOUD_SMTP_PASSWORD',
   turnstileSecretKey: 'TURNSTILE_SECRET_KEY',
-  servicesSigningKey: 'TOMADORA_CLOUD_SERVICES_SIGNING_KEY',
-  internalServiceToken: 'TOMADORA_CLOUD_SERVICE_TOKEN',
-  usageReportToken: 'TOMADORA_CLOUD_USAGE_TOKEN',
+  servicesSigningKey: 'ONNICH_CLOUD_SERVICES_SIGNING_KEY',
+  internalServiceToken: 'ONNICH_CLOUD_SERVICE_TOKEN',
+  usageReportToken: 'ONNICH_CLOUD_USAGE_TOKEN',
   posthogProjectAPIKey: 'POSTHOG_PROJECT_API_KEY'
 } as const
 
@@ -39,7 +39,7 @@ const configurableTextSchema = v.union([textSchema, secretReferenceSchema])
 const defaultReference = (name: string) => v.optional(secretReferenceSchema, { from_env: name })
 
 /**
- * Forevector: `[collaboration.peer_to_peer]`, what signed-in editors use for peer-to-peer rooms:
+ * `[collaboration.peer_to_peer]`, what signed-in editors use for peer-to-peer rooms:
  * this server's signalling, and STUN/TURN servers with TURN credentials signed by coturn's
  * `static-auth-secret` (its `use-auth-secret` REST scheme), which defaults to `TURN_SECRET`.
  */
@@ -204,13 +204,13 @@ export const cloudDeploymentConfigSchema = v.strictObject({
         trusted_device_lifetime_days: 14
       }
     ),
-    // Passkeys belong to public_url's host and origin. Forevector: named for the product by default.
+    // Passkeys belong to public_url's host and origin. Named for the product by default.
     passkeys: v.optional(
       v.strictObject({
         enabled: v.optional(v.boolean(), false),
-        rp_name: v.optional(textSchema, 'Tomadora')
+        rp_name: v.optional(textSchema, 'Onnich')
       }),
-      { enabled: false, rp_name: 'Tomadora' }
+      { enabled: false, rp_name: 'Onnich' }
     ),
     captcha: v.optional(
       v.strictObject({
@@ -262,12 +262,18 @@ export const cloudDeploymentConfigSchema = v.strictObject({
       relay_url: v.optional(urlSchema),
       maximum_message_bytes: v.optional(positiveIntegerSchema),
       maximum_connections_per_room: v.optional(positiveIntegerSchema),
-      // Forevector: the most one room's document may hold, and whether rooms' joins,
+      // The most one room's document may hold, and whether rooms' joins,
       // departures, and traffic are logged as counts (on unless set to false).
       maximum_room_bytes: v.optional(positiveIntegerSchema),
       activity_logs: v.optional(v.boolean(), true),
-      // Forevector: peer-to-peer rooms meet through this server and relay through its TURN.
-      peer_to_peer: v.optional(peerToPeerSchema)
+      // Peer-to-peer rooms meet through this server and relay through its TURN.
+      peer_to_peer: v.optional(peerToPeerSchema),
+      /**
+       * "on", the default, moves team files' live rooms to room protocol 2 as editors
+       * on 2 open them; "off" keeps new moves from happening. A server from before it refuses a
+       * file naming it, so take it out before rolling back.
+       */
+      room_protocol_v2: v.optional(v.picklist(['off', 'on']), 'on')
     }),
     {}
   ),
@@ -276,7 +282,7 @@ export const cloudDeploymentConfigSchema = v.strictObject({
       retention_days: v.optional(v.pipe(v.number(), v.integer(), v.minValue(0)), 30),
       purge_grace_days: v.optional(v.pipe(v.number(), v.integer(), v.minValue(0)), 7),
       /**
-       * Forevector: "on" stores team files on this server (documents, versions, thumbnails,
+       * "on" stores team files on this server (documents, versions, thumbnails,
        * images, live rooms' state); "off", the default, only coordinates: team files live on
        * members' devices and sync peer to peer, and files stored before stay readable, unchanged.
        */

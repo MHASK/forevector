@@ -1,12 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import {
-  useComponentProperties,
-  useExposedInstances
-} from '@open-pencil/vue/controls/component-props'
-import { useSlotProperties } from '@open-pencil/vue/controls/slots'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useComponentProperties, useExposedInstances } from '@onnich/vue/controls/component-props'
+import { useSlotProperties } from '@onnich/vue/controls/slots'
+import { useMessages } from '@onnich/vue/i18n'
 
 import AssetThumbnail from '@/components/assets-panel/AssetThumbnail.vue'
 import PanelSection from '@/components/ui/panel/PanelSection.vue'

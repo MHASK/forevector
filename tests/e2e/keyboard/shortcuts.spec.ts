@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { expect, test, useEditorSetup } from '#tests/e2e/fixtures'
 const editor = useEditorSetup()
@@ -13,24 +13,24 @@ const observedShortcutSchema = v.pipe(
 
 function getActiveTool() {
   return editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     return store.state.activeTool
   })
 }
 
 function getSelectedCount() {
   return editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     return store.state.selectedIds.size
   })
 }
 
 function getPageChildren() {
   return editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     return store.graph.getChildren(store.state.currentPageId).map((n) => ({
       id: n.id,
       type: n.type,
@@ -42,24 +42,24 @@ function getPageChildren() {
 
 function getUIVisible() {
   return editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     return store.state.showUI
   })
 }
 
 function getZoom() {
   return editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     return store.state.zoom
   })
 }
 
 function getSelectedOpacity() {
   return editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const id = [...store.state.selectedIds][0]
     return id ? store.graph.getNode(id)?.opacity : undefined
   })
@@ -136,8 +136,8 @@ test.describe('selection shortcuts', () => {
 
   test('⌘R starts inline rename for one layer', async () => {
     const id = await editor.page.evaluate(() => {
-      const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      const store = window.onnich?.getStore?.()
+      if (!store) throw new Error('Onnich store not initialized')
       const node = store.graph.createNode('RECTANGLE', store.state.currentPageId)
       store.select([node.id])
       return node.id
@@ -155,8 +155,8 @@ test.describe('selection shortcuts', () => {
 
   test('⌘R opens bulk rename for multiple layers', async () => {
     const ids = await editor.page.evaluate(() => {
-      const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      const store = window.onnich?.getStore?.()
+      if (!store) throw new Error('Onnich store not initialized')
       const first = store.graph.createNode('RECTANGLE', store.state.currentPageId)
       const second = store.graph.createNode('RECTANGLE', store.state.currentPageId)
       store.select([first.id, second.id])
@@ -204,8 +204,8 @@ test.describe('z-order shortcuts', () => {
 
     // Select the first (bottom) node
     await editor.page.evaluate((id) => {
-      const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      const store = window.onnich?.getStore?.()
+      if (!store) throw new Error('Onnich store not initialized')
       store.select([id])
     }, firstId)
     await editor.canvas.waitForRender()
@@ -223,8 +223,8 @@ test.describe('z-order shortcuts', () => {
 
     // Select the last (top) node
     await editor.page.evaluate((id) => {
-      const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      const store = window.onnich?.getStore?.()
+      if (!store) throw new Error('Onnich store not initialized')
       store.select([id])
     }, lastId)
     await editor.canvas.waitForRender()
@@ -363,8 +363,8 @@ test.describe('opacity shortcuts', () => {
 test.describe('zoom shortcuts', () => {
   test('⌘=, ⌘+ and ⌘- zoom the canvas and prevent browser defaults', async () => {
     await editor.page.evaluate(() => {
-      const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      const store = window.onnich?.getStore?.()
+      if (!store) throw new Error('Onnich store not initialized')
       store.zoomTo100()
     })
 
@@ -407,8 +407,8 @@ test.describe('zoom shortcuts', () => {
 
   test('Figma plus and minus shortcuts zoom around the active canvas center', async () => {
     await editor.page.evaluate(() => {
-      const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      const store = window.onnich?.getStore?.()
+      if (!store) throw new Error('Onnich store not initialized')
       store.zoomTo100()
       store.splitPane(store.activePaneId.value, 'horizontal')
     })
@@ -435,8 +435,8 @@ test.describe('zoom shortcuts', () => {
 
     const readCenter = () =>
       editor.page.evaluate(() => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        const store = window.onnich?.getStore?.()
+        if (!store) throw new Error('Onnich store not initialized')
         const center = store.viewportCanvasCenter()
         return { center, canvasPoint: store.screenToCanvas(center.x, center.y) }
       })
@@ -464,8 +464,8 @@ test.describe('zoom shortcuts', () => {
     const inactivePaneId = await inactiveCanvas.getAttribute('data-pane-id')
     if (!inactivePaneId) throw new Error('Expected inactive canvas pane')
     await editor.page.evaluate((paneId) => {
-      const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      const store = window.onnich?.getStore?.()
+      if (!store) throw new Error('Onnich store not initialized')
       store.closePane(paneId)
     }, inactivePaneId)
     await expect(editor.page.locator('[data-active-pane]')).toHaveCount(1)
@@ -483,8 +483,8 @@ test.describe('zoom shortcuts', () => {
 
     // Set zoom to something other than 100%
     await editor.page.evaluate(() => {
-      const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      const store = window.onnich?.getStore?.()
+      if (!store) throw new Error('Onnich store not initialized')
       store.state.zoom = 2
     })
     await editor.canvas.waitForRender()
@@ -499,8 +499,8 @@ test.describe('zoom shortcuts', () => {
   /** Each page layer's box on screen, and whether it lies wholly inside the canvas. */
   async function screenBoxes() {
     return editor.page.evaluate(() => {
-      const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      const store = window.onnich?.getStore?.()
+      if (!store) throw new Error('Onnich store not initialized')
       const { x: halfWidth, y: halfHeight } = store.viewportCanvasCenter()
       const { zoom, panX, panY } = store.state
       return store.graph.getChildren(store.state.currentPageId).map((node) => {
@@ -522,12 +522,12 @@ test.describe('zoom shortcuts', () => {
     test(label, async () => {
       await editor.canvas.clearCanvas()
       // Two 60 × 60 rectangles 200 px apart, drawn in screen pixels at 100%.
-      await editor.page.evaluate(() => window.openPencil?.getStore?.()?.zoomTo100())
+      await editor.page.evaluate(() => window.onnich?.getStore?.()?.zoomTo100())
       await editor.canvas.drawRect(100, 100, 60, 60)
       await editor.canvas.drawRect(300, 250, 60, 60)
       await editor.page.evaluate(() => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        const store = window.onnich?.getStore?.()
+        if (!store) throw new Error('Onnich store not initialized')
         const [first] = store.graph.getChildren(store.state.currentPageId)
         if (!first) throw new Error('Expected a layer on the page')
         store.select([first.id])
@@ -559,16 +559,16 @@ test.describe('auto-layout shortcut', () => {
 
     // Change to frame type for auto-layout
     await editor.page.evaluate(() => {
-      const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      const store = window.onnich?.getStore?.()
+      if (!store) throw new Error('Onnich store not initialized')
       const nodes = [...store.state.selectedIds]
       if (nodes[0]) store.updateNode(nodes[0], { type: 'FRAME' })
     })
     await editor.canvas.waitForRender()
 
     const layoutBefore = await editor.page.evaluate(() => {
-      const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      const store = window.onnich?.getStore?.()
+      if (!store) throw new Error('Onnich store not initialized')
       const nodes = [...store.state.selectedIds]
       return store.graph.getNode(nodes[0])?.layoutMode
     })
@@ -578,8 +578,8 @@ test.describe('auto-layout shortcut', () => {
     await editor.canvas.waitForRender()
 
     const layoutAfter = await editor.page.evaluate(() => {
-      const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      const store = window.onnich?.getStore?.()
+      if (!store) throw new Error('Onnich store not initialized')
       const nodes = [...store.state.selectedIds]
       return store.graph.getNode(nodes[0])?.layoutMode
     })
@@ -590,8 +590,8 @@ test.describe('auto-layout shortcut', () => {
     await editor.canvas.waitForRender()
 
     const layoutFinal = await editor.page.evaluate(() => {
-      const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      const store = window.onnich?.getStore?.()
+      if (!store) throw new Error('Onnich store not initialized')
       const nodes = [...store.state.selectedIds]
       return store.graph.getNode(nodes[0])?.layoutMode
     })

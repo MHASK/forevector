@@ -2,7 +2,7 @@
 import { computedAsync } from '@vueuse/core'
 import { ref } from 'vue'
 
-import type { RenderedTransactionalEmail } from '@open-pencil/cloud/email'
+import type { RenderedTransactionalEmail } from '@onnich/cloud/email'
 
 import { AppTabsContent, AppTabsList, AppTabsRoot, AppTabsTrigger } from '@/components/ui/tabs'
 

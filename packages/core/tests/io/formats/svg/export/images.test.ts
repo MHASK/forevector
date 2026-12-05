@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { renderNodesToSVG } from '@open-pencil/core/io/formats/svg'
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
+import { renderNodesToSVG } from '@onnich/core/io/formats/svg'
+import { SceneGraph, type Fill } from '@onnich/scene-graph'
 
 import { pngHeader } from './helpers'
 

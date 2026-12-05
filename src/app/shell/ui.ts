@@ -2,8 +2,8 @@ import { invoke } from '@tauri-apps/api/core'
 import { useEventListener } from '@vueuse/core'
 import { ref, toRaw } from 'vue'
 
-import { RefusedEditError } from '@open-pencil/core'
-import { errorMessage } from '@open-pencil/std/errors'
+import { RefusedEditError } from '@onnich/core'
+import { errorMessage } from '@onnich/std/errors'
 
 import { recordRuntimeError } from '@/app/diagnostics'
 import { reportErrorAction } from '@/app/reports/state'
@@ -17,7 +17,7 @@ export interface ToastAction {
   label: string
   /** Gets the toast it was clicked on, for actions that close it once their work is done. */
   run: (toastId: number) => void
-  /** Forevector: how long the offer stays, for a quick one such as a resolved comment's Undo. */
+  /** How long the offer stays, for a quick one such as a resolved comment's Undo. */
   duration?: number
 }
 
@@ -109,7 +109,7 @@ function trim() {
 export function toastDuration(entry: Toast): number {
   if (entry.progress || entry.sticky) return 0
   // A toast that offers an action stays long enough to reach it.
-  // Forevector: unless the action says how long it stays.
+  // Unless the action says how long it stays.
   if (entry.variant !== 'error' && entry.action?.duration) return entry.action.duration
   return entry.variant === 'error' || entry.action ? ERROR_TOAST_DURATION : TOAST_DURATION
 }
@@ -144,8 +144,9 @@ function startProgress(
   }
 }
 
-function info(message: string, action?: ToastAction) {
-  push(message, 'default', action)
+/** Returns the toast's ID, for a notice its owner takes away once it no longer holds. */
+function info(message: string, action?: ToastAction, options?: { separate?: boolean }): number {
+  return push(message, 'default', action, false, options?.separate)
 }
 
 function warning(message: string, action?: ToastAction, options?: { sticky?: boolean }): number {
@@ -182,7 +183,7 @@ function setupGlobalErrorHandler() {
       e.preventDefault()
       return
     }
-    // Forevector: a browser notice, not a fault: a layout change during a ResizeObserver pass
+    // A browser notice, not a fault: a layout change during a ResizeObserver pass
     // (a tooltip label growing as a status changes) is delivered next frame. Never toast it.
     if (!e.error && e.message.startsWith('ResizeObserver loop')) {
       e.preventDefault()

@@ -1,7 +1,7 @@
 ---
 pageClass: guide
 title: Sharing and Teams
-description: Share OpenPencil Cloud documents by invitation or link, embed them in other sites, work in team workspaces, edit together, and report a shared document.
+description: Share Onnich Cloud documents by invitation or link, embed them in other sites, work in team workspaces, edit together, and report a shared document.
 ---
 
 # Sharing and Teams
@@ -23,7 +23,7 @@ They get an email with a link, and the invitation expires after seven days. Chan
 2. Choose **Can view** or **Can edit** beside it.
 3. Click **Copy link**.
 
-Where the server allows it, people open the link without an account. Otherwise they sign in to the server first, and the dialog says which. Some workspaces' plans turn links off, and the dialog says so too.
+Where the server allows it, people open the link without an account. Otherwise they sign in to the server first, and the dialog says which. A server can turn links off for a workspace, and the dialog says so too.
 
 The server keeps only a fingerprint of each link, so a link can be copied only on the device that made it. On other devices, **Reset link** makes a new one you can copy, and the old link stops working. **Only people with access** turns the link off.
 
@@ -34,7 +34,7 @@ A document shared with **Anyone with the link** can appear inside another site's
 1. In **Share**, click **Copy embed code**.
 2. Paste it into the page's HTML.
 
-The frame starts at 800 by 450 pixels; change its `width` and `height` to fit the page. It shows the document read-only, with its pages, **Zoom to fit**, and **Open in OpenPencil**, and keeps up with edits as people make them. Nobody in the document sees who is looking at it.
+The frame starts at 800 by 450 pixels; change its `width` and `height` to fit the page. It shows the document read-only, with its pages, **Zoom to fit**, and **Open in Onnich**, and keeps up with edits as people make them. Nobody in the document sees who is looking at it.
 
 - Add `?theme=light` or `?theme=dark` to the frame's address, before the `#`, to choose its colors. Otherwise it follows the visitor's system.
 - The frame never uses the visitor's account, so a document whose link needs signing in doesn't show.
@@ -46,7 +46,7 @@ A page that adds an `embedder` parameter with its origin to the frame's address,
 
 ## Open an Invitation
 
-1. Open the link in the invitation email. OpenPencil shows who invited you, to which document, and on which server. If you've never used that server, it warns you to sign in only if you trust it.
+1. Open the link in the invitation email. Onnich shows who invited you, to which document, and on which server. If you've never used that server, it warns you to sign in only if you trust it.
 2. Sign in with the address the invitation was sent to. If you're signed in as someone else, choose **Use another account**.
 3. Accept the invitation.
 
@@ -56,7 +56,7 @@ Invitation and share links open in the browser. To use the desktop app, choose *
 
 ## Make a Team Workspace
 
-1. On Home, click **+** beside **OpenPencil Cloud** in the sidebar.
+1. On Home, click **+** beside **Onnich Cloud** in the sidebar.
 2. Name the workspace. You're its admin.
 3. Click **Members** in the workspace's header, and invite people by email as an **Admin**, **Editor**, or **Viewer**.
 
@@ -80,7 +80,7 @@ Anyone can leave a workspace except its last admin: make someone else an admin f
 
 Opening a Cloud document joins its live session: everyone who has it open sees each other's cursors and edits as they happen. One person's app saves the document for everyone, so editing together never makes your changes conflict.
 
-People who open a link without an account, where the server allows it, join under the name OpenPencil gives them, or one they chose. They edit when the link allows it, but their app never saves to the server; someone signed in who can edit saves for them. Until then the live session keeps their edits, and the saved document and its version history catch up once that person opens it.
+People who open a link without an account, where the server allows it, join under the name Onnich gives them, or one they chose. They edit when the link allows it, but their app never saves to the server; someone signed in who can edit saves for them. Until then the live session keeps their edits, and the saved document and its version history catch up once that person opens it.
 
 ## Report a Shared Document
 
@@ -92,4 +92,4 @@ A document opened from a share link has a flag button, **Report this file**, bes
 
 On a server that sends email, which the hosted service does, you then get a confirmation that the report arrived, and later what the administrators decided. Only the server's administrators see the report. They can dismiss it, or block the document so nobody can open it, its owner included, until they restore it.
 
-On a server that sends email, the owner of the document's workspace gets an email when it's blocked, with the administrators' reason and where to contest it, and another when it's restored. On the hosted service you can also write to [abuse@openpencil.dev](mailto:abuse@openpencil.dev).
+On a server that sends email, the owner of the document's workspace gets an email when it's blocked, with the administrators' reason and where to contest it, and another when it's restored.

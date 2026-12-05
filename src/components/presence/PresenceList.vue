@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { tv } from 'tailwind-variants'
 
-import { colorToCSS } from '@open-pencil/scene-graph/color'
-import { useInlineRename } from '@open-pencil/vue/editor/inline-rename'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { colorToCSS } from '@onnich/scene-graph/color'
+import { useInlineRename } from '@onnich/vue/editor/inline-rename'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { initials } from '@/app/presence/initials'
 import type { FollowTarget } from '@/app/presence/types'
@@ -84,7 +84,7 @@ function followLabel(name: string, target: FollowTarget): string {
       </div>
       <ul v-if="person.agents.length > 0">
         <li v-for="agent in person.agents" :key="agent.id" data-slot="agent" :class="ui.agent()">
-          <!-- Forevector: the logo of the AI system the agent is, in its own colour. -->
+          <!-- The logo of the AI system the agent is, in its own colour. -->
           <AgentLogo
             :logo="agent.logo"
             :class="ui.agentIcon()"

@@ -6,9 +6,9 @@ import {
   type Fill,
   type SceneNode,
   type ShaderEffectKind
-} from '@open-pencil/scene-graph'
-import { createShaderEffect } from '@open-pencil/scene-graph/shaders'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@onnich/scene-graph'
+import { createShaderEffect } from '@onnich/scene-graph/shaders'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { getCanvasKit } from '#core/canvaskit'

@@ -15,16 +15,13 @@ export function vectorEditDriver(page: () => Page) {
 
     /** Opens the layer's path for editing. */
     open(id: string) {
-      return page().evaluate(
-        (nodeId) => window.openPencil?.getStore?.().enterNodeEditMode(nodeId),
-        id
-      )
+      return page().evaluate((nodeId) => window.onnich?.getStore?.().enterNodeEditMode(nodeId), id)
     },
 
     /** The open path's points, rounded to whole pixels, and whether redo has a step. */
     pathState() {
       return page().evaluate(() => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.onnich?.getStore?.()
         const vertices = store?.getNodeEditState()?.vertices ?? []
         return {
           points: vertices.map(({ x, y }) => ({ x: Math.round(x), y: Math.round(y) })),
@@ -34,18 +31,16 @@ export function vectorEditDriver(page: () => Page) {
     },
 
     select(id: string) {
-      return page().evaluate((nodeId) => window.openPencil?.getStore?.().select([nodeId]), id)
+      return page().evaluate((nodeId) => window.onnich?.getStore?.().select([nodeId]), id)
     },
 
     /** The layer whose path is open for editing, if any. */
     editedNode() {
-      return page().evaluate(
-        () => window.openPencil?.getStore?.().state.nodeEditState?.nodeId ?? null
-      )
+      return page().evaluate(() => window.onnich?.getStore?.().state.nodeEditState?.nodeId ?? null)
     },
 
     closeEdit() {
-      return page().evaluate(() => window.openPencil?.getStore?.().exitNodeEditMode(true))
+      return page().evaluate(() => window.onnich?.getStore?.().exitNodeEditMode(true))
     }
   }
 }

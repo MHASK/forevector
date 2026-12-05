@@ -1,8 +1,4 @@
 <script setup lang="ts">
-/**
- * One level of the main menu: its items, checkboxes, separators and submenus. A submenu renders
- * this component again, which Vue resolves by the file's own name.
- */
 import {
   DropdownMenuCheckboxItem,
   DropdownMenuItem,
@@ -16,19 +12,10 @@ import {
 import { computed } from 'vue'
 import IconChevronRight from '~icons/lucide/chevron-right'
 
-import type { MenuEntry } from '@open-pencil/vue/editor/menu-model'
+import type { MenuEntry } from '@onnich/vue/editor/menu-model'
+import { vTestId } from '@onnich/vue/testing'
 
-import {
-  hasMenuSubItems,
-  isMenuCheckbox,
-  isMenuSeparator,
-  menuChecked,
-  menuDisabled,
-  menuLabel,
-  menuShortcut,
-  menuSubItems,
-  updateMenuChecked
-} from '@/app/shell/menu/entry'
+import { menuRows } from '@/app/forevector/menus/rows'
 import AppShortcutText from '@/components/ui/menu/AppShortcutText.vue'
 import { useMenuUI } from '@/components/ui/menu/menu'
 import MenuScrollArea from '@/components/ui/menu/MenuScrollArea.vue'
@@ -36,57 +23,64 @@ import MenuScrollArea from '@/components/ui/menu/MenuScrollArea.vue'
 const { entries } = defineProps<{ entries: readonly MenuEntry[] }>()
 const emit = defineEmits<{ choose: [entry: MenuEntry] }>()
 
-const menuCls = useMenuUI()
+const rows = computed(() => menuRows(entries))
+const plainCls = useMenuUI({ separator: 'ms-2' })
+const checkColumnCls = useMenuUI({ item: 'relative ps-6', subTrigger: 'ps-6' })
 const subMenuCls = useMenuUI({ content: 'min-w-48' })
-/**
- * Forevector: a level with checkboxes keeps Figma's 24px check column before every label, so
- * checked, unchecked, and plain rows line up (research/figma-overlays.md).
- */
-const checks = computed(() => entries.some(isMenuCheckbox))
-const checkCls = useMenuUI({ item: 'ps-1 gap-1' })
-const indentedCls = useMenuUI({ item: 'ps-6', subTrigger: 'ps-6' })
 </script>
 
 <template>
-  <template v-for="(item, i) in entries" :key="i">
-    <DropdownMenuSeparator v-if="isMenuSeparator(item)" :class="menuCls.separator" />
-    <DropdownMenuSub v-else-if="hasMenuSubItems(item)">
+  <!--
+    One menu of the app's menu model: its items, checkboxes, separators and submenus, a submenu
+    rendering this component again. A menu with a checkbox keeps the 24px check column before every
+    label (app/forevector/menus/rows.ts): each row starts its label at 24, the check sits at 4 in
+    the column, and the group lines start with the labels, as they do at 8 in a menu without one.
+  -->
+  <template v-for="(row, i) in rows" :key="i">
+    <DropdownMenuSeparator
+      v-if="row.kind === 'separator'"
+      :class="row.checkColumn ? checkColumnCls.separator : plainCls.separator"
+    />
+    <DropdownMenuSub v-else-if="row.kind === 'submenu'">
       <DropdownMenuSubTrigger
-        :class="checks ? indentedCls.subTrigger : menuCls.subTrigger"
-        :disabled="menuDisabled(item)"
+        v-test-id="row.entry.testId"
+        :class="row.checkColumn ? checkColumnCls.subTrigger : plainCls.subTrigger"
+        :disabled="row.entry.disabled"
       >
-        <span class="flex-1">{{ menuLabel(item) }}</span>
-        <IconChevronRight data-direction="reading" class="size-3 text-surface" />
+        <span class="flex-1">{{ row.entry.label }}</span>
+        <IconChevronRight data-direction="reading" class="size-3" />
       </DropdownMenuSubTrigger>
       <DropdownMenuPortal>
         <DropdownMenuSubContent :side-offset="4" :align-offset="-8" :class="subMenuCls.content">
           <MenuScrollArea>
-            <MainMenuEntries :entries="menuSubItems(item)" @choose="emit('choose', $event)" />
+            <MainMenuEntries :entries="row.entry.sub ?? []" @choose="emit('choose', $event)" />
           </MenuScrollArea>
         </DropdownMenuSubContent>
       </DropdownMenuPortal>
     </DropdownMenuSub>
     <DropdownMenuCheckboxItem
-      v-else-if="isMenuCheckbox(item)"
-      :model-value="menuChecked(item)"
-      :class="checkCls.item"
-      @update:model-value="updateMenuChecked(item, $event as boolean)"
+      v-else-if="row.kind === 'checkbox'"
+      v-test-id="row.entry.testId"
+      :model-value="row.entry.checked"
+      :class="checkColumnCls.item"
+      :disabled="row.entry.disabled"
+      @update:model-value="row.entry.onCheckedChange?.($event === true)"
     >
-      <span class="flex size-4 shrink-0 items-center justify-center">
-        <DropdownMenuItemIndicator class="flex text-surface">
-          <icon-lucide-check class="size-3.5" />
-        </DropdownMenuItemIndicator>
-      </span>
-      <span class="ms-1 flex-1">{{ menuLabel(item) }}</span>
+      <DropdownMenuItemIndicator class="absolute inset-s-1 flex size-4 items-center justify-center">
+        <icon-lucide-check class="size-3.5" />
+      </DropdownMenuItemIndicator>
+      <span class="flex-1">{{ row.entry.label }}</span>
+      <AppShortcutText v-if="row.entry.shortcut">{{ row.entry.shortcut }}</AppShortcutText>
     </DropdownMenuCheckboxItem>
     <DropdownMenuItem
       v-else
-      :class="checks ? indentedCls.item : menuCls.item"
-      :disabled="menuDisabled(item)"
-      @select="emit('choose', item)"
+      v-test-id="row.entry.testId"
+      :class="row.checkColumn ? checkColumnCls.item : plainCls.item"
+      :disabled="row.entry.disabled"
+      @select="emit('choose', row.entry)"
     >
-      <span class="flex-1">{{ menuLabel(item) }}</span>
-      <AppShortcutText v-if="menuShortcut(item)">{{ menuShortcut(item) }}</AppShortcutText>
+      <span class="flex-1">{{ row.entry.label }}</span>
+      <AppShortcutText v-if="row.entry.shortcut">{{ row.entry.shortcut }}</AppShortcutText>
     </DropdownMenuItem>
   </template>
 </template>

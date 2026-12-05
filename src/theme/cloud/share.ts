@@ -1,7 +1,7 @@
-import { panelFieldBase } from '@open-pencil/theme'
+import { panelFieldBase } from '@onnich/theme'
 
 /**
- * Forevector: a Cloud document's Share, in the measured Share popover's frame (panel-spec § 18a),
+ * A Cloud document's Share, in the measured Share popover's frame (panel-spec § 18a),
  * with the parts it shares with the live room's Share in `forevector/share-popover`. The invite
  * field is the large elevated field, 32 tall, radius 7.5, its icon in a 32px cell and its text 30
  * in, a role picker at its end once it holds an address, and Invite beside it. People are rows 32

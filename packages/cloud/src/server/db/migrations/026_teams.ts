@@ -3,7 +3,7 @@ import { sql, type Kysely } from 'kysely'
 import { addChecks, addIndexes, dropTables, now, PERMISSIONS, required, ROLES } from './schema'
 
 /**
- * Forevector: a workspace's teams and their projects, groups of its members, and the roles each
+ * A workspace's teams and their projects, groups of its members, and the roles each
  * gives over the files in them. A document gains the project it is filed under; every document
  * there is already stays in none, one of its workspace's drafts, so nothing anyone reaches
  * changes. A library gains whether it reaches the whole workspace or its team alone: every

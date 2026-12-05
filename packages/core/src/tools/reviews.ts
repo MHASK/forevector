@@ -1,7 +1,7 @@
 /**
- * Forevector: reviews for agents (user, 2026-12-04: "Reviews"). A review is a comment thread
+ * Reviews for agents (user, 2026-12-04: "Reviews"). A review is a comment thread
  * pinned on the frames it covers, with reviewers who approve or ask for changes
- * (`@open-pencil/scene-graph/comments` `review.ts`); these tools write the thread and its decision
+ * (`@onnich/scene-graph/comments` `review.ts`); these tools write the thread and its decision
  * replies through `readComments` / `writeComments`, as the comment tools do, so a review travels
  * with the file and its room. The app keeps the rest: what the frames were at approval, reopening
  * when a covered frame changes, and Home's summaries (`src/app/forevector/reviews/watch.ts`).
@@ -12,12 +12,7 @@
  */
 import * as v from 'valibot'
 
-import type {
-  CommentReviewer,
-  CommentThread,
-  SceneGraph,
-  SceneNode
-} from '@open-pencil/scene-graph'
+import type { CommentReviewer, CommentThread, SceneGraph, SceneNode } from '@onnich/scene-graph'
 import {
   agentReviewerId,
   askReviewAgain,
@@ -34,10 +29,10 @@ import {
   reviewState,
   writeComments,
   type CommentAuthor
-} from '@open-pencil/scene-graph/comments'
+} from '@onnich/scene-graph/comments'
 
 import { graphOf } from '#core/figma-api/graph'
-import { defineTool, toolFailure, type ToolExposure } from '#core/tools/schema'
+import { defineTool, noTargets, toolFailure, type ToolExposure } from '#core/tools/schema'
 
 /** Who reviews and asks when the app names no agent. */
 const UNNAMED_AGENT = 'Agent'
@@ -350,6 +345,8 @@ export const requestReview = defineTool({
     known: knownSchema
   }),
   inputExposure: { caller: HIDDEN, known: HIDDEN },
+  // A review is a comment pinned on its frames, which stay as they are.
+  targets: noTargets,
   execute: (figma, { frames: ids, title, note, reviewers: asked, caller, known = [] }) => {
     try {
       const graph = graphOf(figma)
@@ -499,6 +496,7 @@ export const decideReviewTool = defineTool({
     caller: callerSchema
   }),
   inputExposure: { caller: HIDDEN },
+  targets: noTargets,
   execute: (figma, { id, decision, text, caller }) => {
     try {
       const graph = graphOf(figma)

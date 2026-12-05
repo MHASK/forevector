@@ -49,12 +49,12 @@ export const EDITOR_COMMAND_METADATA = {
     shortcut: 'Mod+Alt+K',
     contextTestId: 'context-create-component'
   },
-  // Forevector: as in Figma, ⇧⌘K is Place image/video (File → Place…), not Combine as variants.
+  // As in Figma, ⇧⌘K is Place image/video (File → Place…), not Combine as variants.
   'selection.createComponentSet': {},
   'selection.detachInstance': { shortcut: 'Mod+Alt+B' },
   'selection.detachIcon': {},
   'selection.goToMainComponent': {},
-  // Forevector: the instance's Reset all changes and Push changes, and Create multiple components.
+  // The instance's Reset all changes and Push changes, and Create multiple components.
   'selection.resetAllOverrides': { contextTestId: 'context-reset-all-overrides' },
   'selection.pushOverridesToMain': { contextTestId: 'context-push-overrides' },
   'selection.createMultipleComponents': { contextTestId: 'context-create-multiple-components' },

@@ -16,7 +16,7 @@
     "types": ["bun"],
     "paths": {
       "#sketch/*": ["./src/*"],
-      "@open-pencil/sketch": ["./src/index.ts"]
+      "@onnich/sketch": ["./src/index.ts"]
     }
   },
   "include": ["src/**/*.ts"],

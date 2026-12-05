@@ -1,5 +1,5 @@
 /**
- * Forevector: an HTML project, the selection (a frame, or several layers) or a page as a web page
+ * An HTML project, the selection (a frame, or several layers) or a page as a web page
  * in a zip: `index.html`, its stylesheet and the pictures it shows as files beside it in
  * `index.assets/`, all in one folder named after what was exported. It is the HTML export the
  * Export section makes, standalone with its assets in files. Fonts are named, not shipped, so
@@ -12,10 +12,10 @@ import {
   IORegistry,
   type ExportRequest,
   type HTMLExportOptions
-} from '@open-pencil/core/io'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { errorMessage } from '@open-pencil/std/errors'
-import { messageStores } from '@open-pencil/vue/i18n'
+} from '@onnich/core/io'
+import type { SceneGraph } from '@onnich/scene-graph'
+import { errorMessage } from '@onnich/std/errors'
+import { messageStores } from '@onnich/vue/i18n'
 
 import { getExportBaseName, getExportBytes, type ExportedFile } from '@/app/document/export/files'
 import type { EditorStore } from '@/app/editor/active-store'

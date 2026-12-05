@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'bun:test'
 
-import * as figModule from '@open-pencil/core/io/formats/fig'
-import * as layoutModule from '@open-pencil/core/layout'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import * as figModule from '@onnich/core/io/formats/fig'
+import * as layoutModule from '@onnich/core/layout'
+import { SceneGraph } from '@onnich/scene-graph'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { resolveBrowserFileURL } from '@/app/document/io/browser'
 import type { DocumentSourceIdentity } from '@/app/document/io/types'
@@ -37,7 +37,7 @@ function setupGlobals() {
         return 0
       },
       cancelAnimationFrame: vi.fn(),
-      openPencil: {},
+      onnich: {},
       location: { href: 'http://localhost/' },
       addEventListener: vi.fn(),
       removeEventListener: vi.fn()

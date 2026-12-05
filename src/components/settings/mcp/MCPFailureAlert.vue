@@ -2,9 +2,8 @@
 import { compact } from 'es-toolkit/array'
 import { computed, ref } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
-import { mcpServerSetupView, type MCPServerSetupState } from '@/app/ai/agents/setup/view'
 import {
   restartFixesMCPFailure,
   type MCPFailure,
@@ -12,68 +11,27 @@ import {
 } from '@/app/automation/mcp/failure'
 import { mcpServerSetupPrompt, needsMCPInstall } from '@/app/automation/mcp/setup-prompt'
 import { APP_VERSION } from '@/app/runtime/version'
-import { useSetupProblemMessage } from '@/components/settings/agents/problem'
-import SettingsLink from '@/components/settings/layout/SettingsLink.vue'
 import AppButton from '@/components/ui/button/AppButton.vue'
 import AppCopyButton from '@/components/ui/button/AppCopyButton.vue'
 import AppCollapsible from '@/components/ui/collapsible/AppCollapsible.vue'
 import AppAlert from '@/components/ui/feedback/AppAlert.vue'
-import AppCopyField from '@/components/ui/input/AppCopyField.vue'
-import { NODE_DOWNLOAD_URL } from '@/constants'
 
-/** Where one-click installation is unavailable, only the manual fallback applies. */
-const MANUAL_SETUP: MCPServerSetupState = {
-  supported: false,
-  checked: true,
-  bridge: false,
-  bridgeOutdated: false,
-  bridgeCommand: '',
-  npm: false,
-  installingBridge: false,
-  error: null
-}
-
-// The alert carries the fix: install or update, or restart where that is what fixes it; the
-// section header hides its own Restart while the alert offers one.
 const {
   failure,
-  setup,
   restarting = false,
   externallyManaged = false
 } = defineProps<{
   failure: MCPFailure
-  /** The MCP server's install state, for one-click installation on the desktop. */
-  setup?: MCPServerSetupState
   restarting?: boolean
   externallyManaged?: boolean
 }>()
-const emit = defineEmits<{ install: []; restart: []; check: [] }>()
+const emit = defineEmits<{ restart: [] }>()
 const restartFixes = computed(() => restartFixesMCPFailure(failure))
+const releaseFixes = computed(() => needsMCPInstall(failure))
 
 const automation = useMessages('automation')
-const ai = useMessages('ai')
 const common = useMessages('common')
-const setupProblemMessage = useSetupProblemMessage()
 const detailsOpen = ref(false)
-
-/** One-click install or update first; a command and an agent prompt only where it cannot help. */
-const installView = computed(() =>
-  needsMCPInstall(failure) ? mcpServerSetupView(setup ?? MANUAL_SETUP) : null
-)
-const installAction = computed(() => {
-  const bridge = installView.value?.bridge
-  if (!bridge?.action) return null
-  if (bridge.installing) {
-    return bridge.action === 'update'
-      ? automation.value.mcpUpdating
-      : ai.value.aiSetupAgentInstalling
-  }
-  return bridge.action === 'update'
-    ? ai.value.aiSetupAgentUpdateMCP
-    : ai.value.aiSetupAgentInstallMCP
-})
-const problem = computed(() => installView.value?.problem ?? null)
-const manualCommand = computed(() => installView.value?.manualCommand ?? null)
 
 /** Translated copy for each reason; the technical detail stays secondary. */
 const copy$ = computed(() => {
@@ -114,7 +72,7 @@ const copy$ = computed(() => {
         endpoint: failure.detail ?? 'the local server'
       })
     },
-    // Forevector: a server no editor registered with.
+    // A server no editor registered with.
     'editor-not-connected': {
       heading: messages.mcpFailureEditor,
       description: messages.mcpFailureEditorHint
@@ -152,24 +110,9 @@ const details = computed(() =>
     :description="copy$.description"
     data-test-id="settings-mcp-failure"
   >
-    <template v-if="problem || manualCommand || detail" #details>
+    <template v-if="detail" #details>
       <!-- Guidance reads like the description; only the heading carries the error colour. -->
       <div class="flex flex-col gap-2 leading-relaxed text-surface">
-        <p v-if="problem" data-test-id="settings-mcp-install-problem">
-          {{ setupProblemMessage(problem) }}
-          <SettingsLink v-if="problem === 'needs-npm'" :href="NODE_DOWNLOAD_URL"
-            >Node.js</SettingsLink
-          >
-        </p>
-        <template v-if="manualCommand">
-          <p>{{ automation.mcpInstallByHand }}</p>
-          <AppCopyField
-            :value="manualCommand"
-            :copy-label="common.copy"
-            :copied-label="common.copied"
-            data-test-id="settings-mcp-install-command"
-          />
-        </template>
         <AppCollapsible
           v-if="detail"
           v-model:open="detailsOpen"
@@ -185,25 +128,15 @@ const details = computed(() =>
       </div>
     </template>
     <template #actions>
-      <AppButton
-        v-if="installAction"
-        size="xs"
-        color="primary"
-        variant="solid"
-        :loading="installView?.bridge.installing"
-        data-test-id="settings-mcp-install"
-        @click="emit('install')"
-        >{{ installAction }}</AppButton
-      >
-      <!-- Forevector: the prompt points at the server the app ships, not at an install command. -->
+      <!-- The prompt points at the server the app ships, not at an install command. -->
       <AppCopyButton
-        v-if="manualCommand"
+        v-if="releaseFixes"
         :value="mcpServerSetupPrompt(failure)"
         :label="automation.mcpCopyAgentPrompt"
         :copied-label="common.copied"
         size="xs"
-        :color="installAction ? 'neutral' : 'primary'"
-        :variant="installAction ? 'outline' : 'solid'"
+        color="primary"
+        variant="solid"
         data-test-id="settings-mcp-copy-agent-prompt"
       />
       <AppButton
@@ -216,14 +149,6 @@ const details = computed(() =>
         data-test-id="settings-mcp-restart"
         @click="emit('restart')"
         >{{ externallyManaged ? automation.externallyManaged : automation.restart }}</AppButton
-      >
-      <AppButton
-        v-if="problem === 'needs-npm'"
-        size="xs"
-        variant="outline"
-        data-test-id="settings-mcp-check-again"
-        @click="emit('check')"
-        >{{ ai.aiSetupAgentCheckAgain }}</AppButton
       >
       <AppCopyButton
         :value="details"

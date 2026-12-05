@@ -2,8 +2,8 @@
 import { PopoverContent, PopoverPortal } from 'reka-ui'
 import { computed } from 'vue'
 
-import type { PlacedStatusLabel } from '@open-pencil/core/canvas'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { PlacedStatusLabel } from '@onnich/core/canvas'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { openStatusesDialog } from '@/app/editor/statuses/dialog'

@@ -1,10 +1,7 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { copyImages } from '@open-pencil/scene-graph/images'
-import { layerDependencies } from '@open-pencil/scene-graph/transfer'
-import {
-  captureAppliedBoundPaints,
-  type AppliedBoundPaints
-} from '@open-pencil/scene-graph/variables'
+import type { SceneGraph, SceneNode } from '@onnich/scene-graph'
+import { copyImages } from '@onnich/scene-graph/images'
+import { layerDependencies } from '@onnich/scene-graph/transfer'
+import { captureAppliedBoundPaints, type AppliedBoundPaints } from '@onnich/scene-graph/variables'
 
 import { clipboardPlacement, type ClipboardPlacement } from './placement'
 import { captureClipboardVariables, type ClipboardVariables } from './variables'

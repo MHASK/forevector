@@ -20,10 +20,10 @@ import {
   type AlphaType
 } from '#core-tests/helpers/adjusted-images'
 
-import type { Image } from '@open-pencil/canvaskit'
-import { SceneGraph, type ImageFilters } from '@open-pencil/scene-graph'
-import { computeImageHash } from '@open-pencil/scene-graph/images'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { Image } from '@onnich/canvaskit'
+import { SceneGraph, type ImageFilters } from '@onnich/scene-graph'
+import { computeImageHash } from '@onnich/scene-graph/images'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { PALETTE_ROW } from '#core/canvas/images/baked'
 import { createImageCache } from '#core/canvas/images/cache'

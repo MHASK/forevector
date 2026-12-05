@@ -1,7 +1,7 @@
 import { floatingSurface } from '@/theme/overlay'
 
 /**
- * Forevector: the keyboard shortcuts sheet, as the reference's Hotkeys sheet: a floating panel at
+ * The keyboard shortcuts sheet, as the reference's Hotkeys sheet: a floating panel at
  * the editor's top left, 280 wide and as tall as the window allows, its title and close over a
  * search field, then each group named in gray-3 over 28px rows, the key on the right in a key cap.
  */

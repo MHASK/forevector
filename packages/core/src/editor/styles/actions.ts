@@ -1,5 +1,5 @@
 /**
- * Forevector: making and managing local styles from the panel, as Figma does: create one from a
+ * Making and managing local styles from the panel, as Figma does: create one from a
  * layer's value and apply it at once, edit its name, description and value with every layer that
  * uses it following, duplicate, regroup, reorder and delete it, and select what uses it. Each is
  * one undo step recorded through `recordEdit`, so collaboration, saving and versions see a style
@@ -8,8 +8,8 @@
  */
 import { isEqual } from 'es-toolkit'
 
-import type { SceneNode, SharedStyleKind } from '@open-pencil/scene-graph'
-import { createDefaultSourceMetadata } from '@open-pencil/scene-graph/node-defaults'
+import type { SceneNode, SharedStyleKind } from '@onnich/scene-graph'
+import { createDefaultSourceMetadata } from '@onnich/scene-graph/node-defaults'
 import {
   FACE_KEYS,
   internalCanvas,
@@ -17,7 +17,7 @@ import {
   newSharedStyleId,
   SHARED_STYLE_FIELDS,
   sharedStyleTypeForKind
-} from '@open-pencil/scene-graph/shared-styles'
+} from '@onnich/scene-graph/shared-styles'
 
 import { groupFitOptions } from '#core/canvas/boolean'
 import { recordEdit } from '#core/editor/history/edit'

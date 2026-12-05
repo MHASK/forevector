@@ -3,9 +3,9 @@ import { useLocalStorage, useNow } from '@vueuse/core'
 import { tv } from 'tailwind-variants'
 import { computed, ref, shallowRef, watch } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
-import { MINUTE_MS } from '@open-pencil/std/timing'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { errorMessage } from '@onnich/std/errors'
+import { MINUTE_MS } from '@onnich/std/timing'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { designModelProfiles } from '@/app/ai/models/store'
 import { listHomeCloudMembers } from '@/app/cloud/integration'
@@ -42,7 +42,7 @@ import TasksToolbar, { type TasksLens } from './TasksToolbar.vue'
 import type { TaskOpen } from './types'
 
 /**
- * Forevector: the right panel's Tasks tab, Aura's embedded `TasksBoard` (aura-shell
+ * The right panel's Tasks tab, Aura's embedded `TasksBoard` (aura-shell
  * `components/TasksBoard.tsx:948-1189`) at the panel's width: the view strip and toolbar, the
  * filters in force, then the List or the Board of the tasks in this file's project, or on this
  * device for a file outside one; the bar over them while tasks are picked out, the new-task dialog,
@@ -55,7 +55,7 @@ const work = useWorkStore()
 const editor = useEditorStore()
 const now = useNow({ interval: MINUTE_MS })
 
-const lens = useLocalStorage<TasksLens>('open-pencil:tasks-lens', 'board')
+const lens = useLocalStorage<TasksLens>('onnich:tasks-lens', 'board')
 const filters = shallowRef<TaskFilters>(NO_FILTERS)
 const orderBy = ref<TaskOrderBy>('updated')
 const orderDir = ref<TaskOrderDir>('desc')

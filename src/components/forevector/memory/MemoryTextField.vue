@@ -1,12 +1,12 @@
 <script setup lang="ts">
 /**
- * Forevector: writing a rule or a note in place, in the pane field, which wraps the one line a
+ * Writing a rule or a note in place, in the pane field, which wraps the one line a
  * rule is. Enter keeps it and Escape leaves it. Leaving the field keeps what was written, as
  * renaming a layer does. An empty field leaves things as they were, unless it may be cleared (a note).
  */
 import { onMounted, shallowRef, useTemplateRef } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { MEMORY_TEXT_MAX } from '@/app/forevector/memory/schema'
 import { memory as ui } from '@/theme/forevector/memory'

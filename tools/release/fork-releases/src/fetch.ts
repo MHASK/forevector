@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { join, relative } from 'node:path'
 
-import { discoverPublicPackages } from '@open-pencil/package-artifacts-tools'
+import { discoverPublicPackages } from '@onnich/package-artifacts-tools'
 
 import { DIST, RELEASE_FILE, readRelease, releaseFileURL, type Release, sha256 } from './release'
 
@@ -61,7 +61,7 @@ export async function fetchRelease(packageDir: string, options?: FetchOptions): 
   return fetchFiles(packageDir, await readRelease(packageDir), options)
 }
 
-/** The directories of the workspace's published packages that pin a fork release. */
+/** The directories of the workspace's published packages that pin a prebuilt release. */
 export async function pinnedPackages(root: string): Promise<string[]> {
   const packages = await discoverPublicPackages(root)
   return packages

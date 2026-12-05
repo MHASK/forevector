@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * The artboard canvas's toolbelt, built from OpenPencil's own toolbar parts (its theme, buttons,
+ * The artboard canvas's toolbelt, built from Onnich's own toolbar parts (its theme, buttons,
  * menus, icons and labels), so it looks and works as the editor's does: Move, Hand and Scale;
  * Frame, Section and Slice; the shapes; Pen and Pencil; Text; the sticky note; Comment; then
  * Ask agent.

@@ -5,9 +5,9 @@ import {
   presetTracks,
   type MotionPreset,
   type MotionPresetKind
-} from '@open-pencil/scene-graph/motion'
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/motion'
+import { createDefaultNode } from '@onnich/scene-graph/node-defaults'
+import { easingPreset } from '@onnich/scene-graph/variables'
 
 const preset = (
   kind: MotionPresetKind,

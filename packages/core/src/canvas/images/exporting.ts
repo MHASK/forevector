@@ -1,5 +1,5 @@
-import type { Canvas, Image } from '@open-pencil/canvaskit'
-import type { ImageFilters, SceneNode, Stroke } from '@open-pencil/scene-graph'
+import type { Canvas, Image } from '@onnich/canvaskit'
+import type { ImageFilters, SceneNode, Stroke } from '@onnich/scene-graph'
 
 import { ResourceCache } from '#core/cache/resource'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

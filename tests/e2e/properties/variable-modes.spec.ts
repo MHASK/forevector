@@ -5,8 +5,8 @@ const editor = useEditorSetup()
 
 test('a frame’s theme row shows the inherited mode, sets another for what is in it, and Auto clears it', async () => {
   const ids = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const { graph } = store
     const theme = graph.createCollection('Theme')
     graph.renameMode(theme.id, theme.defaultModeId, 'Light')
@@ -20,7 +20,7 @@ test('a frame’s theme row shows the inherited mode, sets another for what is i
   const modeOf = (id: string) =>
     editor.page.evaluate(
       ({ id, collection }) => {
-        const graph = window.openPencil?.getStore?.().graph
+        const graph = window.onnich?.getStore?.().graph
         const modeId = graph?.getNodeVariableModeId(id, collection)
         return graph?.variableCollections.get(collection)?.modes.find((m) => m.modeId === modeId)
           ?.name

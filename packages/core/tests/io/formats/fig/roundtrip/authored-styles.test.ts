@@ -3,9 +3,9 @@ import { describe, expect, setDefaultTimeout, test } from 'bun:test'
 import { open } from '#core-tests/helpers/fig/archive'
 import { fixtureBytes, layerNamed } from '#core-tests/helpers/fig/patch'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
+import { exportFigFile, parseFigFile } from '@onnich/core/io/formats/fig'
+import { initCodec } from '@onnich/kiwi/fig/codec'
+import { SceneGraph, type Fill } from '@onnich/scene-graph'
 
 import { createEditor } from '#core/editor'
 

@@ -2,8 +2,8 @@ import { createDeepSeek } from '@ai-sdk/deepseek'
 import { createGoogleGenerativeAI } from '@ai-sdk/google'
 import { createOpenRouter } from '@openrouter/ai-sdk-provider'
 
-import { providerKind } from '@open-pencil/core/constants'
-import type { AIProviderID } from '@open-pencil/core/constants'
+import { providerKind } from '@onnich/core/constants'
+import type { AIProviderID } from '@onnich/core/constants'
 
 import { profileModelID } from '@/app/ai/models/language-model'
 import { chatGPTAdapter } from '@/app/ai/providers/chatgpt/adapter'
@@ -21,8 +21,8 @@ const MODEL_PROVIDER_ADAPTERS = {
       const provider = createOpenRouter({
         apiKey: config.apiKey,
         fetch: runtime.fetch,
-        // Forevector: no HTTP-Referer; OpenRouter keys apps by it, so upstream's would retitle theirs.
-        headers: { 'X-OpenRouter-Title': 'Tomadora' }
+        // No HTTP-Referer, which OpenRouter keys apps by; the title alone names the app.
+        headers: { 'X-OpenRouter-Title': 'Onnich' }
       })
       return provider(profileModelID(config))
     }
@@ -52,7 +52,7 @@ const MODEL_PROVIDER_ADAPTERS = {
     baseURL: (config) => config.customBaseURL
   }),
   // The base URL and the token-carrying fetch come from Cloud's AI service, not from settings.
-  openpencil: createOpenAICompatibleAdapter({
+  onnich: createOpenAICompatibleAdapter({
     baseURL: (config) => config.customBaseURL,
     mode: 'chat'
   })

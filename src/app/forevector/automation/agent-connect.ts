@@ -1,24 +1,25 @@
 import { invoke } from '@tauri-apps/api/core'
+import { compact } from 'es-toolkit/array'
 import * as v from 'valibot'
 
-import { startHostProgram } from '@/app/tauri/host'
+import { startHostProgram, type HostProgram } from '@/app/tauri/host'
 
 /**
- * Forevector: one-click connect on the desktop. The desktop app reads the settings file of the
- * app, merges Tomadora's entry into it, and hands the editor only the change, line by line, with
+ * One-click connect on the desktop. The desktop app reads the settings file of the
+ * app, merges Onnich's entry into it, and hands the editor only the change, line by line, with
  * the secrets of other servers masked: the text of the file never reaches the editor
  * (`desktop/src/agents/connect`). Connect sends back which change the person saw and the digest of
  * the file it was made from; the desktop app makes the change again from the real file and writes
- * it only if the file is unchanged and the change is Tomadora's own.
+ * it only if the file is unchanged and the change is Onnich's own.
  */
 
-/** An app whose settings file the desktop app may add Tomadora to. */
+/** An app whose settings file the desktop app may add Onnich to. */
 export type ConfigTarget = 'claude-desktop' | 'codex'
 
 /** Claude Desktop, by its own name; it is no coding agent, so the agent list does not name it. */
 export const CLAUDE_DESKTOP_NAME = 'Claude Desktop'
 
-/** The server entry an MCP client starts: the app's own launcher (`Tomadora mcp`). */
+/** The server entry an MCP client starts: the app's own launcher (`Onnich mcp`). */
 export interface ServerEntry {
   command: string
   args: readonly string[]
@@ -32,7 +33,7 @@ const diffRowSchema = v.union([
 export type DiffRow = v.InferOutput<typeof diffRowSchema>
 
 const refusalSchema = v.picklist(['malformed', 'unsafe-form'])
-/** Why a file is left alone: it is not valid, or it holds Tomadora in a form not safe to edit. */
+/** Why a file is left alone: it is not valid, or it holds Onnich in a form not safe to edit. */
 export type MergeRefusal = v.InferOutput<typeof refusalSchema>
 
 const changeSchema = v.object({ diff: v.array(diffRowSchema), unchanged: v.boolean() })
@@ -151,26 +152,60 @@ export async function openCursorInstall(port: number | null): Promise<void> {
 /** Where Run for me is: not run yet, running, or ended well or with an error. */
 export type ClaudeCodeRunState = 'idle' | 'running' | 'done' | 'failed'
 
-/** What Claude Code's `claude mcp add` said, and how it ended. */
+/** What Claude Code's `claude mcp` commands said, and how the last one ended. */
 export interface ClaudeCodeRun {
   output: string
   code: number | null
 }
 
+type ClaudeCodeProgram = Extract<HostProgram, { kind: 'addToClaudeCode' | 'removeFromClaudeCode' }>
+
 /**
- * Runs Claude Code's own `claude mcp add` for the app's launcher, through the desktop app's table
- * of programs, and resolves once it exits.
+ * Runs one of Claude Code's own `claude mcp` commands through the desktop app's table of
+ * programs, and resolves once it exits.
  */
-export function addToClaudeCode(port: number | null): Promise<ClaudeCodeRun> {
+function runClaudeCode(program: ClaudeCodeProgram): Promise<ClaudeCodeRun> {
   return new Promise((resolve, reject) => {
     let output = ''
-    startHostProgram(
-      { kind: 'addToClaudeCode', port },
-      {
-        onStdout: (data) => (output += data),
-        onStderr: (data) => (output += data),
-        onClose: ({ code }) => resolve({ output: output.trim(), code })
-      }
-    ).catch(reject)
+    startHostProgram(program, {
+      onStdout: (data) => (output += data),
+      onStderr: (data) => (output += data),
+      onClose: ({ code }) => resolve({ output: output.trim(), code })
+    }).catch(reject)
   })
+}
+
+/** Runs Claude Code's own `claude mcp add` for the app's launcher, and resolves once it exits. */
+export function addToClaudeCode(port: number | null): Promise<ClaudeCodeRun> {
+  return runClaudeCode({ kind: 'addToClaudeCode', port })
+}
+
+/**
+ * The older names under which Claude Code holds this app's own server for every project, as the
+ * desktop app reads Claude Code's settings; none when it cannot read them. Another server under
+ * such a name is never listed.
+ */
+export async function claudeCodeOldEntries(): Promise<string[]> {
+  return v.parse(v.array(v.string()), await invoke<unknown>('claude_code_old_entries'))
+}
+
+/**
+ * Run for me: removes this app's entry under each of `oldNames` (`claudeCodeOldEntries`), so
+ * Claude Code does not list the server twice, then adds it under its name. It stops at the first
+ * command that fails; the output joins what each one printed.
+ */
+export async function replaceInClaudeCode(
+  oldNames: readonly string[],
+  port: number | null
+): Promise<ClaudeCodeRun> {
+  const outputs: string[] = []
+  const ended = (run: ClaudeCodeRun): ClaudeCodeRun => {
+    outputs.push(run.output)
+    return { output: compact(outputs).join('\n'), code: run.code }
+  }
+  for (const name of oldNames) {
+    const removed = ended(await runClaudeCode({ kind: 'removeFromClaudeCode', name }))
+    if (removed.code !== 0) return removed
+  }
+  return ended(await addToClaudeCode(port))
 }

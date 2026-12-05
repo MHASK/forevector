@@ -1,9 +1,9 @@
 import * as v from 'valibot'
 
-import { CONNECTOR_LABEL_FONT } from '@open-pencil/scene-graph/connectors'
-import { faceLoadKey } from '@open-pencil/scene-graph/font-style'
+import { CONNECTOR_LABEL_FONT } from '@onnich/scene-graph/connectors'
+import { faceLoadKey } from '@onnich/scene-graph/font-style'
 
-import { layoutPosition, defineTool, nodeSummary } from '#core/tools/schema'
+import { layoutPosition, defineTool, noTargets, nodeSummary } from '#core/tools/schema'
 
 const MAGNETS = ['AUTO', 'TOP', 'RIGHT', 'BOTTOM', 'LEFT', 'CENTER'] as const
 const CAPS = [
@@ -50,6 +50,8 @@ export const createConnectorTool = defineTool({
     label: v.optional(v.pipe(v.string(), v.description('Text on the line'))),
     name: v.optional(v.pipe(v.string(), v.description('Layer name')))
   }),
+  // The connector goes on the page and follows the layers it joins without changing them.
+  targets: noTargets,
   fonts: (_figma, args) =>
     args.label
       ? [

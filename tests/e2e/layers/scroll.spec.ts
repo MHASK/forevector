@@ -10,8 +10,8 @@ test('pages and layers panels scroll inside splitter panes', async ({ page }) =>
 
   // Adding a page opens it, so the layers go on the first page and the editor returns there.
   const firstPageId = await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const pageId = store.state.currentPageId
     for (let i = 0; i < 80; i++) {
       store.graph.createNode('RECTANGLE', pageId, {
@@ -27,7 +27,7 @@ test('pages and layers panels scroll inside splitter panes', async ({ page }) =>
     return pageId
   })
   await expect
-    .poll(() => page.evaluate(() => window.openPencil?.getStore?.()?.state.currentPageId))
+    .poll(() => page.evaluate(() => window.onnich?.getStore?.()?.state.currentPageId))
     .toBe(firstPageId)
   await canvas.waitForRender()
 
@@ -57,8 +57,8 @@ for (const direction of ['ltr', 'rtl'] as const) {
     await canvas.clearCanvas()
 
     const ids = await page.evaluate(() => {
-      const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      const store = window.onnich?.getStore?.()
+      if (!store) throw new Error('Onnich store not initialized')
       let parentId = store.state.currentPageId
       const created: string[] = []
       for (let i = 0; i < 16; i++) {
@@ -81,7 +81,7 @@ for (const direction of ['ltr', 'rtl'] as const) {
     await canvas.waitForRender()
 
     const select = (id: string) =>
-      page.evaluate((nodeId) => window.openPencil?.getStore?.()?.select([nodeId]), id)
+      page.evaluate((nodeId) => window.onnich?.getStore?.()?.select([nodeId]), id)
     const scroller = page.getByTestId('layers-scroll')
     const leafRow = page.locator(`[data-node-id="${ids.at(-1)}"] [data-slot="row"]`)
 
@@ -109,7 +109,7 @@ for (const direction of ['ltr', 'rtl'] as const) {
     // A longer name widens the list, so scrolled to its end the new name ends in view, uncut.
     await page.evaluate(
       (id) =>
-        window.openPencil?.getStore?.()?.renameNode(id, 'Deep layer renamed to a much longer name'),
+        window.onnich?.getStore?.()?.renameNode(id, 'Deep layer renamed to a much longer name'),
       ids.at(-1) ?? ''
     )
     await expect(leafRow).toContainText('much longer name')

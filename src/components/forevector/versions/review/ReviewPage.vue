@@ -3,8 +3,8 @@ import { DialogTitle } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { computed, provide, watch } from 'vue'
 
-import { formatShortcut } from '@open-pencil/vue/editor/commands'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { formatShortcut } from '@onnich/vue/editor/commands'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { MAIN_NAME } from '@/app/forevector/versions/model'
 import { createFrameRenders, REVIEW_RENDERS } from '@/app/forevector/versions/review/frames'
@@ -24,7 +24,7 @@ import ReviewConversation from './side/ReviewConversation.vue'
 import ScreenStage from './stage/ScreenStage.vue'
 
 /**
- * Forevector: one branch's Review screen (plans: `diff.md`, Simplified for design), in Aura's
+ * One branch's Review screen (plans: `diff.md`, Simplified for design), in Aura's
  * pull request look: one screen, no tabs. The header names the task and `branch → main` and holds
  * Approve, Request changes and Merge; under it the changed screens on the left, the open screen
  * before and after in the centre, and the Notes and Conversation on the right.

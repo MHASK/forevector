@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type CommentReviewer } from '@open-pencil/scene-graph'
+import { SceneGraph, type CommentReviewer } from '@onnich/scene-graph'
 import {
   approvalIsCurrent,
   approveReview,
@@ -11,7 +11,7 @@ import {
   reopenReview,
   reviewState,
   writeComments
-} from '@open-pencil/scene-graph/comments'
+} from '@onnich/scene-graph/comments'
 
 const MO: CommentReviewer = { id: 'person:mo', kind: 'person', name: 'Mo', userId: 'mo' }
 const NB: CommentReviewer = { id: 'person:nb', kind: 'person', name: 'Nblessing', userId: 'nb' }

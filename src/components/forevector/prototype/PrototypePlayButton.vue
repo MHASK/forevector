@@ -8,9 +8,9 @@ import {
 } from 'reka-ui'
 import { computed } from 'vue'
 
-import { resolveEditorProfile } from '@open-pencil/core'
-import { formatShortcut } from '@open-pencil/vue/editor/commands'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { resolveEditorProfile } from '@onnich/core'
+import { formatShortcut } from '@onnich/vue/editor/commands'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { openPrototypePlayer, playerRequest } from '@/app/forevector/prototype/player/open'
@@ -24,7 +24,7 @@ import { usePrototypeLabels } from './labels'
 import PrototypePlayer from './PrototypePlayer.vue'
 
 /**
- * Forevector: Play at the top of the right panel, as Figma UI3's: in a design it presents the
+ * Play at the top of the right panel, as Figma UI3's: in a design it presents the
  * prototype from the selected frame or the first flow; its menu also offers Preview, which runs
  * the design's live components on the canvas, and Copy prototype link, a link that plays it for
  * whoever opens it (`prototype/link.ts`). A deck keeps Play as Preview.

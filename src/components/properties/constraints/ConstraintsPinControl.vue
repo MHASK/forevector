@@ -7,9 +7,9 @@ import {
   type ConstraintAxis,
   type ConstraintEdge,
   type ConstraintValue
-} from '@open-pencil/vue/controls/constraints'
-import { useMessages } from '@open-pencil/vue/i18n'
-import type { ConstraintsControlActions } from '@open-pencil/vue/primitives/ConstraintsControl'
+} from '@onnich/vue/controls/constraints'
+import { useMessages } from '@onnich/vue/i18n'
+import type { ConstraintsControlActions } from '@onnich/vue/primitives/ConstraintsControl'
 
 import Tip from '@/components/ui/overlay/Tip.vue'
 import constraintsTheme from '@/theme/constraints'

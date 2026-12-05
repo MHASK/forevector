@@ -1,5 +1,5 @@
 /**
- * Forevector: the file header's branch menu, after Aura's (aura-shell `nav/HeaderBranch.tsx` and
+ * The file header's branch menu, after Aura's (aura-shell `nav/HeaderBranch.tsx` and
  * `components/ui/branch-switcher.css`). The button sits in the header's detail line, in its 12px
  * muted text: a branch glyph, the name in the mono face, and a chevron, at most 13.75rem wide (220);
  * it gives way before the file's place does.
@@ -10,7 +10,7 @@
  * branch is current, with no "Current" chip beside the name (user: no chips or badges); "Current"
  * is read out to screen readers only.
  */
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 export default {
   slots: {

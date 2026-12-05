@@ -1,7 +1,7 @@
 import { count, params, type TranslationFunction } from '@nanostores/i18n'
 
 /**
- * Forevector: copy for versions: the branch menu, the Review, every file's version history and
+ * Copy for versions: the branch menu, the Review, every file's version history and
  * "Used in", in Aura's words.
  */
 export const workVersionsMessageDefaults = {

@@ -1,13 +1,13 @@
 import { shallowRef } from 'vue'
 
-import { createCloudAPIClient } from '@open-pencil/cloud/client'
+import { createCloudAPIClient } from '@onnich/cloud/client'
 import {
   cloudCommunityDesktopLinkURL,
   cloudCommunityURL,
   type CloudDiscovery,
   type CommunityDocument
-} from '@open-pencil/cloud/contract'
-import { errorMessage } from '@open-pencil/std/errors'
+} from '@onnich/cloud/contract'
+import { errorMessage } from '@onnich/std/errors'
 
 /** The gallery's documents as a page reads them: loading, read, or failed with a message. */
 export type CommunityListState =

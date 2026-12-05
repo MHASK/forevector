@@ -15,7 +15,7 @@ type Args = {
 
 const official: CloudServerEntry = {
   id: 'official',
-  host: 'cloud.openpencil.dev',
+  host: 'onnich.com',
   kind: 'official',
   account: { id: 'user-ana', name: 'Ana Duarte', email: 'ana@studio.example' },
   session: 'signed-in',

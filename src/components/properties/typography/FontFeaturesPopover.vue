@@ -3,10 +3,10 @@ import { uniq } from 'es-toolkit'
 import { PopoverClose, PopoverContent, PopoverPortal, PopoverTrigger } from 'reka-ui'
 import { computed, ref, useSlots, watch } from 'vue'
 
-import type { FontFeatureInfo } from '@open-pencil/core/text'
-import type { FontFeature } from '@open-pencil/scene-graph'
-import { focusStyles } from '@open-pencil/theme'
-import type { MixedValue } from '@open-pencil/vue/controls/node-props'
+import type { FontFeatureInfo } from '@onnich/core/text'
+import type { FontFeature } from '@onnich/scene-graph'
+import { focusStyles } from '@onnich/theme'
+import type { MixedValue } from '@onnich/vue/controls/node-props'
 import {
   numberPositionChanges,
   numberPositionOf,
@@ -15,9 +15,9 @@ import {
   type FontFeatureSections,
   type NumberPosition,
   type NumberStyle
-} from '@open-pencil/vue/controls/typography'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useRetainedPopup } from '@open-pencil/vue/lifecycle/retention'
+} from '@onnich/vue/controls/typography'
+import { useMessages } from '@onnich/vue/i18n'
+import { useRetainedPopup } from '@onnich/vue/lifecycle/retention'
 
 import AppButton from '@/components/ui/button/AppButton.vue'
 import { useInlineSide } from '@/components/ui/direction/inline-side'
@@ -144,7 +144,7 @@ const groups = computed(() => {
 
 <template>
   <AppPopoverRoot v-model:open="popupOpen">
-    <!-- Forevector: a header button can open the features; the list then stands beside the
+    <!-- A header button can open the features; the list then stands beside the
     section, out of the panel, as the text settings do. -->
     <span v-if="$slots.trigger" ref="triggerWrap" class="contents">
       <PopoverTrigger as-child>

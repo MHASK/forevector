@@ -81,7 +81,7 @@ export {
   parseOverlapSeverity
 } from './analyze/overlaps/params'
 export { setPexelsAPIKey, setUnsplashAccessKey } from './stock-photo'
-// Forevector: the host sets where `generate_image` makes pictures.
+// The host sets where `generate_image` makes pictures.
 export {
   canFillWithGeneratedImage,
   generatedImageName,
@@ -97,7 +97,7 @@ export {
   type ImageGenerationRequest,
   type ImageGenerator
 } from './generate-image'
-// Forevector: the host's video reader draws `set_video_fill` poster frames.
+// The host's video reader draws `set_video_fill` poster frames.
 export { MAX_VIDEO_FILL_BYTES, setVideoFillReader } from './modify'
 export {
   MAX_WEB_SEARCH_QUERY_LENGTH,

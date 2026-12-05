@@ -1,5 +1,5 @@
-import type { VectorSegment } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { VectorSegment } from '@onnich/scene-graph'
+import type { Vector } from '@onnich/scene-graph/primitives'
 
 export type VectorHandleField = 'tangentStart' | 'tangentEnd'
 

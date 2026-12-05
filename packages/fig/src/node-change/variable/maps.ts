@@ -1,5 +1,5 @@
-import type { GUID } from '@open-pencil/kiwi/fig'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
+import type { GUID } from '@onnich/kiwi/fig'
+import { guidToString } from '@onnich/kiwi/fig/guid'
 
 import type { VariableConsumptionSource } from './bindings'
 

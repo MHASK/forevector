@@ -3,9 +3,9 @@ import { expect, test } from 'bun:test'
 import { collectSceneDependencies } from '#fig/document/dependency-closure'
 import { createSourceIndex } from '#fig/instance-overrides/source-index'
 
-import { materializeDocument } from '@open-pencil/fig'
-import type { NodeChange, Paint } from '@open-pencil/kiwi/fig/codec'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import { materializeDocument } from '@onnich/fig'
+import type { NodeChange, Paint } from '@onnich/kiwi/fig/codec'
+import { guid } from '@onnich/test-support/fig/guid'
 
 test('retains external preferred choices separately from required component dependencies', () => {
   const changes = [

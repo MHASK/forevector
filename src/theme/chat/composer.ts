@@ -1,7 +1,7 @@
 import { EditorView } from '@codemirror/view'
 
 /**
- * The chat's message field. Forevector: Aura's composer field (aura-shell
+ * The chat's message field. Aura's composer field (aura-shell
  * `components/ui/interface.css` 1185-1213, `.ui-composer textarea`): 14px at 1.5 and weight 350,
  * padded 4 16 4 18, at least 88 tall and scrolling past 188, the placeholder in `--ui-faint`. The
  * field's 12 above and 48 below, which keeps the footer's row clear, are the host's

@@ -7,14 +7,14 @@ import {
   segmentProgress,
   trackValueAt,
   type KeyframeTrack
-} from '@open-pencil/scene-graph/motion'
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
+} from '@onnich/scene-graph/motion'
+import { createDefaultNode } from '@onnich/scene-graph/node-defaults'
 import {
   easingForBezier,
   easingPreset,
   settleSpan,
   springWithBounce
-} from '@open-pencil/scene-graph/variables'
+} from '@onnich/scene-graph/variables'
 
 const at = (time: number, value: number, curve: Parameters<typeof easingPreset>[0] = 'LINEAR') => ({
   time,

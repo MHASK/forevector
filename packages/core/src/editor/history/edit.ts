@@ -1,4 +1,4 @@
-import type { UndoEntry } from '@open-pencil/scene-graph/undo'
+import type { UndoEntry } from '@onnich/scene-graph/undo'
 
 import {
   captureDocumentChange,

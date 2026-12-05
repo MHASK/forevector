@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import type { KeyframeTrack } from '@open-pencil/scene-graph/motion'
+import { createEditor } from '@onnich/core'
+import type { KeyframeTrack } from '@onnich/scene-graph/motion'
 
 const LINEAR = { easing: 'LINEAR' } as const
 
@@ -26,7 +26,7 @@ function setup() {
   return { editor, frame, layer }
 }
 
-// Forevector: Motion mode's playhead draws a frame's timeline on the canvas.
+// Motion mode's playhead draws a frame's timeline on the canvas.
 describe('motion preview', () => {
   test('shows each animating layer as the timeline has it at the playhead', () => {
     const { editor, frame, layer } = setup()

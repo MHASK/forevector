@@ -1,4 +1,4 @@
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@onnich/std/errors'
 
 import type { FigmaAPI } from '#core/figma-api'
 import { graphOf } from '#core/figma-api/graph'
@@ -7,7 +7,7 @@ import type { FigmaNodeProxy } from '#core/figma-api/proxy'
 
 import type { StockPhotoProvider, StockPhotoResult } from './providers'
 
-// Forevector: exported for `generate_image`, which takes the same targets.
+// Exported for `generate_image`, which takes the same targets.
 export const STOCK_PHOTO_TARGET_TYPES: ReadonlySet<FigmaNodeProxy['type']> = new Set([
   'FRAME',
   'SLOT',
@@ -45,7 +45,7 @@ type Download = { request: PhotoRequest; photo: StockPhotoResult; bytes: Uint8Ar
 
 /** Finds and downloads the photo `request` asks for, writing nothing. */
 /**
- * Why `node` cannot take a photo, or `null` when it can. Forevector: shared with `generate_image`,
+ * Why `node` cannot take a photo, or `null` when it can. Shared with `generate_image`,
  * which names its own kind of target.
  */
 export function targetProblem(node: FigmaNodeProxy, kind = 'stock photo'): string | null {

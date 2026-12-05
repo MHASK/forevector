@@ -1,5 +1,5 @@
-import { isRecord } from '@open-pencil/std/records'
-import { SECOND_MS } from '@open-pencil/std/timing'
+import { isRecord } from '@onnich/std/records'
+import { SECOND_MS } from '@onnich/std/timing'
 
 /**
  * How long each layer of a tool call waits. Each caller waits a little longer than what it calls,
@@ -16,17 +16,17 @@ export const SERVER_RPC_DEADLINE_MS = APP_WAIT_DEADLINE_MS + APP_RPC_DEADLINE_MS
 export const CLIENT_RPC_DEADLINE_MS = SERVER_RPC_DEADLINE_MS + 5 * SECOND_MS
 
 /**
- * Forevector: how long the app may take to answer a call that waits on a slow outside step: a
+ * How long the app may take to answer a call that waits on a slow outside step: a
  * picture an image service makes (`gpt-image-1` often takes 20 to 60 s), or a web page the desktop
  * app lays out in a hidden window, running its scripts first.
  */
 export const SLOW_APP_RPC_DEADLINE_MS = 120 * SECOND_MS
 
-/** Forevector: tools whose calls get `SLOW_APP_RPC_DEADLINE_MS` rather than the default. */
+/** Tools whose calls get `SLOW_APP_RPC_DEADLINE_MS` rather than the default. */
 const SLOW_TOOLS: ReadonlySet<string> = new Set(['generate_image'])
 
 /**
- * Forevector: whether a request to the app (`{ command, args }`, as `/rpc` and the app's socket
+ * Whether a request to the app (`{ command, args }`, as `/rpc` and the app's socket
  * carry it) is one that waits on a slow outside step (`SLOW_APP_RPC_DEADLINE_MS`).
  */
 export function isSlowRPC(body: Record<string, unknown>): boolean {
@@ -37,7 +37,7 @@ export function isSlowRPC(body: Record<string, unknown>): boolean {
   return false
 }
 
-/** Forevector: each layer's deadline for one request, the slow ones' longer at every layer. */
+/** Each layer's deadline for one request, the slow ones' longer at every layer. */
 export function rpcDeadlines(body: Record<string, unknown>): {
   app: number
   server: number

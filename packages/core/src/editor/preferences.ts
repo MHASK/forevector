@@ -10,7 +10,7 @@ export const DEFAULT_SNAPPING_PREFERENCES: Readonly<SnappingPreferences> = {
   pixelGrid: true
 }
 
-/** Forevector: how far the arrow keys move the selection, as Figma's Nudge amount preferences. */
+/** How far the arrow keys move the selection, as Figma's Nudge amount preferences. */
 export interface NudgePreferences {
   /** An arrow key alone. */
   small: number

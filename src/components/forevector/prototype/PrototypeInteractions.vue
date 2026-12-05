@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { shallowRef } from 'vue'
 
-import type { PrototypeReaction, SceneNode } from '@open-pencil/scene-graph'
+import type { PrototypeReaction, SceneNode } from '@onnich/scene-graph'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { editPrototype } from '@/app/forevector/prototype/edit'
@@ -15,7 +15,7 @@ import { usePrototypeLabels } from './labels'
 import PrototypeInteractionRow from './PrototypeInteractionRow.vue'
 
 /**
- * Forevector: the selected layer's interactions, as Figma UI3's Interactions section: a row for
+ * The selected layer's interactions, as Figma UI3's Interactions section: a row for
  * each, the plus adding one whose details open at once.
  */
 const { node } = defineProps<{ node: SceneNode }>()

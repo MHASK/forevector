@@ -28,7 +28,7 @@ function keepFocus(el: Element) {
 </script>
 
 <template>
-  <!-- Forevector: a panel row that comes and goes with the layer's state. It opens and closes its
+  <!-- A panel row that comes and goes with the layer's state. It opens and closes its
   height, its opacity and the 8px gap above it over 120ms, so the rows under it slide rather than
   jump, and it does not move at all under reduced motion. A row that leaves while it holds focus
   hands the focus to the control that replaces it (`focusTo`), else to the nearest button before it

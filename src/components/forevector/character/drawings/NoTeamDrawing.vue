@@ -2,7 +2,7 @@
 import HairlineDrawing from '../HairlineDrawing.vue'
 
 /**
- * Forevector: your cursor in a file, and a dashed seat waiting for the next person. `file` names
+ * Your cursor in a file, and a dashed seat waiting for the next person. `file` names
  * the file's frame and `you` labels your cursor.
  */
 const { file = 'Landing page', you = 'you' } = defineProps<{ file?: string; you?: string }>()

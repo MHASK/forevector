@@ -3,9 +3,9 @@ import { PopoverContent, PopoverPortal, PopoverTrigger } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { computed, onBeforeUnmount, shallowRef, watch } from 'vue'
 
-import { worldRectToScreen, type ViewportTransform } from '@open-pencil/core/geometry'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { worldRectToScreen, type ViewportTransform } from '@onnich/core/geometry'
+import type { Rect } from '@onnich/scene-graph/primitives'
+import { useMessages } from '@onnich/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { suggestionsIn } from '@/app/forevector/versions/agents/suggest/app'
@@ -22,7 +22,7 @@ import { floatingSurface } from '@/theme/overlay'
 import SuggestionList from './SuggestionList.vue'
 
 /**
- * Forevector: a Suggest run's suggestions over the canvas of the document they are for: a bar,
+ * A Suggest run's suggestions over the canvas of the document they are for: a bar,
  * "Claude is suggesting 4 changes in 2 frames", with Preview and the list to accept or reject
  * them. Preview draws each suggested frame in place as the agent left it, its changed regions
  * washed, without touching the document. Nothing here moves the person's view.

@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { StarredItem } from '@open-pencil/cloud/contract'
+import type { StarredItem } from '@onnich/cloud/contract'
 
 import type { RecentCanvas } from '@/app/forevector/canvas/recents'
-import type { RecentsItem } from '@/app/forevector/home-recents'
+import type { RecentsItem } from '@/app/forevector/home/recents'
 import {
   mergeStarred,
   recentStar,

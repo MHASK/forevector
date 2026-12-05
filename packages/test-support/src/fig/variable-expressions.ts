@@ -1,4 +1,4 @@
-import type { VariableDataEntry } from '@open-pencil/kiwi/fig/codec'
+import type { VariableDataEntry } from '@onnich/kiwi/fig/codec'
 
 import { guid } from './guid'
 

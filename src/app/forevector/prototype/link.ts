@@ -1,5 +1,5 @@
 /**
- * Forevector: a shareable prototype link, `/proto/<room>?page=<page>&start=<frame>`. Its room is
+ * A shareable prototype link, `/proto/<room>?page=<page>&start=<frame>`. Its room is
  * the file's live-sharing room: whoever opens the link joins that room, gets the file from the
  * people in it, never from a server, and sees only the prototype, played from its frame. The room
  * ID is the access, as for a room link: whoever has the link and can reach the file can view it.

@@ -3,8 +3,8 @@ import type { ChatTransport, FinishReason, ToolSet, UIMessage } from 'ai'
 import type { ComputedRef, Ref } from 'vue'
 import { ref } from 'vue'
 
-import { acpAgentFor, AI_PROVIDERS } from '@open-pencil/core/constants'
-import type { AIProviderID } from '@open-pencil/core/constants'
+import { acpAgentFor, AI_PROVIDERS } from '@onnich/core/constants'
+import type { AIProviderID } from '@onnich/core/constants'
 
 import { agentOwnChoices, type AgentChoices } from '@/app/ai/agents/acp/options'
 import type { HarnessAuth } from '@/app/ai/agents/pi/process'
@@ -28,8 +28,8 @@ import {
   type AIModelProfileId
 } from '@/app/ai/models'
 import { profileModelID, resolveLanguageModelID } from '@/app/ai/models/language-model'
-import { cloudCreditRefusal } from '@/app/ai/providers/openpencil/failure'
-import { OPENPENCIL_AI_PROVIDER } from '@/app/ai/providers/openpencil/provider'
+import { cloudCreditRefusal } from '@/app/ai/providers/onnich/failure'
+import { ONNICH_AI_PROVIDER } from '@/app/ai/providers/onnich/provider'
 import { settleMessage } from '@/app/ai/reply/settle'
 import { harnessSkills } from '@/app/ai/skills/harness'
 import { currentRun } from '@/app/ai/tools'
@@ -63,17 +63,17 @@ type ChatSessionOptions = {
   providerID: Ref<AIProviderID>
   credentialsReady: Promise<void>
   getActiveEditorStore: () => EditorStore
-  /** Forevector: the chat's tools and prompt, as a chat instance sets them (`instance.ts`). */
+  /** The chat's tools and prompt, as a chat instance sets them (`instance.ts`). */
   toolset?: ChatToolset
   /**
-   * Forevector: whether the person has a message waiting to go in mid-turn; the editor chat's
+   * Whether the person has a message waiting to go in mid-turn; the editor chat's
    * queue unless its instance has its own.
    */
   yieldWhen?: () => boolean
-  /** Forevector: whether a reply that ends notifies; an agent run notifies for itself. */
+  /** Whether a reply that ends notifies; an agent run notifies for itself. */
   notifyReplies?: boolean
   /**
-   * Forevector: the chat's lane in its document, so its replies run beside other chats' there
+   * The chat's lane in its document, so its replies run beside other chats' there
    * (`reply/run.ts`); the editor chat's when left out. `laneTask` names the task its agent
    * says it works on.
    */
@@ -82,7 +82,7 @@ type ChatSessionOptions = {
 }
 
 /**
- * Forevector: what a chat instance's built-in chat offers the model. The editor chat offers the
+ * What a chat instance's built-in chat offers the model. The editor chat offers the
  * design tools on the document in front; Home's chat offers the work tools instead, and an agent
  * run both.
  */
@@ -96,7 +96,7 @@ export interface ChatToolset {
 }
 
 /**
- * Forevector: what a chat's transport is built with, handed to a test's stand-in transport, so a
+ * What a chat's transport is built with, handed to a test's stand-in transport, so a
  * scripted model can answer Home's chat and agent runs with their own tools as well as the
  * editor's.
  */
@@ -129,7 +129,7 @@ export async function createACPTransport(
   onAgentError?: (error: unknown) => void,
   model?: string,
   choices?: AgentChoicesLink,
-  // Forevector: the chat's lane in its document (`reply/run.ts`).
+  // The chat's lane in its document (`reply/run.ts`).
   lane?: string
 ) {
   const agentDef = acpAgentFor(providerID)
@@ -347,7 +347,7 @@ export function createChatSessionManager({
           }),
           permissionMode: runtime.role.profile.harnessPermissionMode ?? 'allow-edits'
         },
-        // Forevector: an instance's own prompt, as Home's.
+        // An instance's own prompt, as Home's.
         instructions: (await toolset?.instructions?.()) ?? systemPrompt(),
         mcpServers: await buildPiMCPServers(),
         skills: await harnessSkills()
@@ -395,9 +395,9 @@ export function createChatSessionManager({
       diagnosticContext,
       recorder: runRecorder,
       yieldWhen,
-      // Forevector: an instance's own tools and prompt, and its lane in the document.
+      // An instance's own tools and prompt, and its lane in the document.
       designTools: toolset?.designTools,
-      // Forevector: the person's own MCP servers' tools too (`integrations/mcp/tools.ts`).
+      // The person's own MCP servers' tools too (`integrations/mcp/tools.ts`).
       extraTools: {
         ...(await (await import('@/app/integrations/mcp/tools')).userMCPTools()),
         ...toolset?.extra?.(store)
@@ -469,7 +469,7 @@ export function createChatSessionManager({
           )
           const classified = classifyAIChatError(reportedError, { signInOnly })
           const refusal =
-            chatProviderID === OPENPENCIL_AI_PROVIDER ? cloudCreditRefusal(reportedError) : null
+            chatProviderID === ONNICH_AI_PROVIDER ? cloudCreditRefusal(reportedError) : null
           failure.value = refusal
             ? {
                 ...classified,

@@ -1,5 +1,5 @@
 /**
- * Forevector: putting a file in a git folder, and opening one from there.
+ * Putting a file in a git folder, and opening one from there.
  *
  * - "Save to a Git Folder…" (File menu, and Save to's "Git folder…"): the person picks a folder in
  *   a repository; the file is written there as `<Name>.tomadora` and committed once ("Add
@@ -12,8 +12,8 @@ import { open } from '@tauri-apps/plugin-dialog'
 import { stat } from '@tauri-apps/plugin-fs'
 import { shallowRef } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
-import { messageStores } from '@open-pencil/vue/i18n'
+import { errorMessage } from '@onnich/std/errors'
+import { messageStores } from '@onnich/vue/i18n'
 
 import type { EditorStore } from '@/app/editor/session'
 import { toast } from '@/app/shell/ui'

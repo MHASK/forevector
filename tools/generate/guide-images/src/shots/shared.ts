@@ -1,6 +1,6 @@
 import type { Locator, Page } from '@playwright/test'
 
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import type { Rect } from '@onnich/scene-graph/primitives'
 
 import { boxOf, buildScene, layerBox, showPlain, within, type Keyboard } from '../app.ts'
 import type { CloudSession } from '../cloud.ts'

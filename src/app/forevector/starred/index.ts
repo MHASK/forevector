@@ -1,14 +1,14 @@
 /**
- * Forevector: Home's Starred, as Figma's sidebar lists it under the team. The team server keeps
+ * Home's Starred, as Figma's sidebar lists it under the team. The team server keeps
  * the stars of its files and projects per workspace and account; this device keeps the stars of
  * what is on it, so stars work signed out too. One list holds both, newest star first.
  */
 import { createSharedComposable, useLocalStorage } from '@vueuse/core'
 import { computed, ref, shallowRef, watch } from 'vue'
 
-import type { StarredItem } from '@open-pencil/cloud/contract'
-import { errorMessage } from '@open-pencil/std/errors'
-import { messageStores } from '@open-pencil/vue/i18n'
+import type { StarredItem } from '@onnich/cloud/contract'
+import { errorMessage } from '@onnich/std/errors'
+import { messageStores } from '@onnich/vue/i18n'
 
 import {
   CLOUD_STORAGE_PROVIDER_ID,
@@ -17,7 +17,7 @@ import {
   starCloud,
   unstarCloud
 } from '@/app/cloud/integration'
-import type { RecentsItem } from '@/app/forevector/home-recents'
+import type { RecentsItem } from '@/app/forevector/home/recents'
 import { useHomeLocations } from '@/app/home/locations'
 import { toast } from '@/app/shell/ui'
 
@@ -57,7 +57,7 @@ function useStarScope() {
     const serverId = places.serverId.value
     if (!serverId) return null
     const own = places.workspaces.value.filter((workspace) => !workspace.public)
-    const workspace = own.find((entry) => entry.id === last.value) ?? own[0]
+    const workspace = own.find((entry) => entry.id === last.value) ?? own.at(0)
     return workspace ? { serverId, workspaceId: workspace.id } : null
   })
 }

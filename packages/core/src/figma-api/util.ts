@@ -133,10 +133,10 @@ function solidPaint(color: string | RGB | RGBA, overrides?: Partial<SolidPaint>)
   return { ...overrides, type: 'SOLID', color: { r, g, b }, opacity: a }
 }
 
-/** Figma normalizes for its rich-text editors, which OpenPencil does not have. */
+/** Figma normalizes for its rich-text editors, which Onnich does not have. */
 function normalizeMarkdown(): string {
-  // Forevector: errors scripts see name the rebranded app.
-  throw new Error('in normalizeMarkdown: Tomadora does not support rich-text Markdown')
+  // Errors scripts see name the rebranded app.
+  throw new Error('in normalizeMarkdown: Onnich does not support rich-text Markdown')
 }
 
 /** Figma's `figma.util`, whose functions a script may call detached (`const rgb = figma.util.rgb`). */

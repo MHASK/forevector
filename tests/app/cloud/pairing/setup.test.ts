@@ -13,11 +13,11 @@ describe('agent pairing setup', () => {
     expect(setup.instructions).toContain(url)
     expect(setup.instructions).toContain(`Authorization: Bearer ${token}`)
     expect(setup.claudeCode).toBe(
-      `claude mcp add --transport http tomadora ${url} --header "Authorization: Bearer ${token}"`
+      `claude mcp add --transport http onnich ${url} --header "Authorization: Bearer ${token}"`
     )
     expect(setup.codex).toBe(
       `export TOMADORA_MCP_TOKEN=${token}\n` +
-        `codex mcp add tomadora --url ${url} --bearer-token-env-var TOMADORA_MCP_TOKEN`
+        `codex mcp add onnich --url ${url} --bearer-token-env-var TOMADORA_MCP_TOKEN`
     )
     expect(
       v.parse(
@@ -26,7 +26,7 @@ describe('agent pairing setup', () => {
           v.parseJson(),
           v.object({
             mcpServers: v.object({
-              tomadora: v.object({
+              onnich: v.object({
                 url: v.string(),
                 headers: v.object({ Authorization: v.string() })
               })
@@ -34,13 +34,13 @@ describe('agent pairing setup', () => {
           })
         ),
         setup.config
-      ).mcpServers.tomadora
+      ).mcpServers.onnich
     ).toEqual({ url, headers: { Authorization: `Bearer ${token}` } })
   })
 
   test('adds the server with no token for an agent that signs in', () => {
     expect(agentSignInCommand('https://cloud.example.com')).toBe(
-      `claude mcp add --transport http tomadora ${url}`
+      `claude mcp add --transport http onnich ${url}`
     )
   })
 })

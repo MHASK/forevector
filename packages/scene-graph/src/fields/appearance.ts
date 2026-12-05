@@ -5,7 +5,7 @@ export const PAINT_FIELDS = [
   'fills',
   'strokes',
   'effects',
-  // Forevector: CSS-style layer filters paint with the rest of the layer's look.
+  // CSS-style layer filters paint with the rest of the layer's look.
   'filters',
   'opacity',
   'blendMode'

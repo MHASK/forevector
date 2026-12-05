@@ -1,4 +1,4 @@
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { expect, test, useEditorSetup } from '#tests/e2e/fixtures'
 import { getSelectedNode } from '#tests/helpers/store'
@@ -7,8 +7,8 @@ const editor = useEditorSetup()
 
 function getPageChildren() {
   return editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     return store.graph.getChildren(store.state.currentPageId).map((n) => ({
       type: n.type,
       name: n.name,
@@ -21,8 +21,8 @@ test('pressing T activates text tool', async () => {
   await editor.page.keyboard.press('t')
 
   const tool = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     return store.state.activeTool
   })
   expect(tool).toBe('TEXT')
@@ -78,8 +78,8 @@ test('dragging with the text tool creates a fixed-width text box', async () => {
   expect(node.textAutoResize).toBe('NONE')
 
   const editingTextId = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     return store.state.editingTextId
   })
   expect(editingTextId).toBe(node.id)
@@ -90,8 +90,8 @@ test('creating text via store works', async () => {
   await editor.canvas.waitForRender()
 
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const id = store.createShape('TEXT', 100, 300, 200, 30)
     store.graph.updateNode(id, { text: 'Hello World', fontSize: 24, fontFamily: 'Inter' })
     store.select([id])
@@ -131,8 +131,8 @@ test('Enter key opens text editing and selects all without erasing', async () =>
   await editor.canvas.waitForRender()
 
   const textId = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const id = store.createShape('TEXT', 300, 300, 200, 30)
     store.graph.updateNode(id, { text: 'Keep this text' })
     store.select([id])
@@ -149,15 +149,15 @@ test('Enter key opens text editing and selects all without erasing', async () =>
   await editor.page.waitForTimeout(200)
 
   const editing = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     return store.state.editingTextId
   })
   expect(editing).toBe(textId)
 
   const after = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const id = store.state.editingTextId
     if (!id) return null
     return store.graph.getNode(id)?.text ?? null
@@ -168,8 +168,8 @@ test('Enter key opens text editing and selects all without erasing', async () =>
 test('the undo shortcut undoes a panel edit made while text is edited', async () => {
   await editor.page.keyboard.press('Escape')
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.onnich?.getStore?.()
+    if (!store) throw new Error('Onnich store not initialized')
     const id = store.createShape('TEXT', 300, 400, 200, 30)
     store.graph.updateNode(id, { text: 'Keep this text' })
     store.select([id])
@@ -179,8 +179,8 @@ test('the undo shortcut undoes a panel edit made while text is edited', async ()
   await editor.page.keyboard.press('Enter')
   const runs = () =>
     editor.page.evaluate(() => {
-      const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      const store = window.onnich?.getStore?.()
+      if (!store) throw new Error('Onnich store not initialized')
       const id = store.state.editingTextId
       return id ? (store.graph.getNode(id)?.styleRuns ?? null) : null
     })

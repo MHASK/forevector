@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { PenDocument, PenNode } from '@open-pencil/pen'
-import { percentLength } from '@open-pencil/scene-graph/text'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import type { PenDocument, PenNode } from '@onnich/pen'
+import { percentLength } from '@onnich/scene-graph/text'
+import { getNodeOrThrow } from '@onnich/test-support/assert'
 
 import { parseDocument } from './helpers/document'
 

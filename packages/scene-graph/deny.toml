@@ -22,7 +22,7 @@ multiple-versions = "deny"
 wildcards = "deny"
 allow-wildcard-paths = true
 
-# Crates come from crates.io, or from the forks and repositories named here.
+# Crates come from crates.io, or from the Git repositories named here.
 [sources]
 unknown-registry = "deny"
 unknown-git = "deny"

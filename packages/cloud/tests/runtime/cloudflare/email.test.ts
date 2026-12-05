@@ -8,7 +8,7 @@ import { TransactionalEmailTransportError } from '#cloud/server'
 
 const envelope = {
   deliveryId: 'delivery-id',
-  // Forevector: Tomadora's names.
+  // Onnich's names.
   from: 'notifications@example.com',
   to: 'person@example.com',
   subject: 'Welcome',

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@onnich/test-support/assert'
 
 import { CanvasHelper } from '#tests/helpers/canvas'
 
@@ -13,8 +13,8 @@ test.describe('SkPicture scene caching', () => {
     await page.goto('/?test&no-chrome&no-rulers')
     await helper.waitForInit()
     await page.evaluate(() => {
-      const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      const store = window.onnich?.getStore?.()
+      if (!store) throw new Error('Onnich store not initialized')
       const pageId = store.state.currentPageId
       store.graph.createNode('FRAME', pageId, {
         name: 'Container',
@@ -63,8 +63,8 @@ test.describe('SkPicture scene caching', () => {
   async function cycleHover({ realMouse = false, mutate = false } = {}) {
     const framePoint = await helper.page.evaluate(
       ({ mutate, realMouse }) => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        const store = window.onnich?.getStore?.()
+        if (!store) throw new Error('Onnich store not initialized')
         const page = store.graph.getNode(store.state.currentPageId)
         if (!page) throw new Error('Current page not found')
         const frame = page.childIds.find((id: string) => store.graph.getNode(id)?.type === 'FRAME')
@@ -84,19 +84,19 @@ test.describe('SkPicture scene caching', () => {
       const box = expectDefined(await helper.canvas.boundingBox(), 'canvas bounds')
       await helper.page.mouse.move(box.x + 800, box.y + 600)
     }
-    await helper.page.evaluate(() => window.openPencil?.getStore?.()?.setHoveredNode(null))
+    await helper.page.evaluate(() => window.onnich?.getStore?.()?.setHoveredNode(null))
     await helper.waitForRender()
   }
 
   test('stale scene picture is invalidated after font load', async () => {
     await helper.page.evaluate(() => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.onnich?.getStore?.()
       if (!store?.renderer) throw new Error('Renderer not initialized')
       store.renderer.invalidateScenePicture()
       store.requestRender()
     })
     await helper.waitForRender()
-    await helper.page.evaluate(() => window.openPencil?.getStore?.()?.requestRender())
+    await helper.page.evaluate(() => window.onnich?.getStore?.()?.requestRender())
     await helper.waitForRender()
     const baseline = await helper.screenshotCanvas()
     await cycleHover()
@@ -104,7 +104,7 @@ test.describe('SkPicture scene caching', () => {
   })
 
   test('text survives hover on/off cycle', async () => {
-    await helper.page.evaluate(() => window.openPencil?.getStore?.()?.requestRender())
+    await helper.page.evaluate(() => window.onnich?.getStore?.()?.requestRender())
     await helper.waitForRender()
     const baseline = await helper.screenshotCanvas()
     await cycleHover()
@@ -112,7 +112,7 @@ test.describe('SkPicture scene caching', () => {
   })
 
   test('text survives multiple hover cycles', async () => {
-    await helper.page.evaluate(() => window.openPencil?.getStore?.()?.setHoveredNode(null))
+    await helper.page.evaluate(() => window.onnich?.getStore?.()?.setHoveredNode(null))
     await helper.waitForRender()
     const baseline = await helper.screenshotCanvas()
     for (let i = 0; i < 10; i++) await cycleHover()
@@ -120,7 +120,7 @@ test.describe('SkPicture scene caching', () => {
   })
 
   test('text survives real mouse hover on/off', async () => {
-    await helper.page.evaluate(() => window.openPencil?.getStore?.()?.setHoveredNode(null))
+    await helper.page.evaluate(() => window.onnich?.getStore?.()?.setHoveredNode(null))
     await helper.waitForRender()
     const baseline = await helper.screenshotCanvas()
     await cycleHover({ realMouse: true })
@@ -128,7 +128,7 @@ test.describe('SkPicture scene caching', () => {
   })
 
   test('text survives scene change then hover cycle', async () => {
-    await helper.page.evaluate(() => window.openPencil?.getStore?.()?.requestRender())
+    await helper.page.evaluate(() => window.onnich?.getStore?.()?.requestRender())
     await helper.waitForRender()
     await cycleHover({ mutate: true })
     const afterHover = await helper.screenshotCanvas()

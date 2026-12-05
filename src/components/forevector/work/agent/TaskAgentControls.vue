@@ -17,9 +17,9 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed, shallowRef } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { errorMessage } from '@onnich/std/errors'
+import { useMessages } from '@onnich/vue/i18n'
+import { vTestId } from '@onnich/vue/testing'
 
 import {
   AGENT_RUNS_PER_REVIEWER,
@@ -75,7 +75,7 @@ import { useMenuUI } from '@/components/ui/menu/menu'
 import { taskAgentTheme } from '@/theme/forevector/work/agent'
 
 /**
- * Forevector: a task's agent run, in the Agent run section of its detail. Start in agent is
+ * A task's agent run, in the Agent run section of its detail. Start in agent is
  * Aura's `StartInAgentButton` (aura-shell `components/tasks/StartInAgentButton.tsx`:162-245)
  * without its vendor icons and running sessions: a small solid button with the bot glyph and a
  * chevron, opening "Start this task in…" over the agents this person can hand it to. Then the
@@ -83,7 +83,7 @@ import { taskAgentTheme } from '@/theme/forevector/work/agent'
  * for a teammate once the runner left, and the review of a finished run (Accept, Send back, Take
  * over, Revert run).
  *
- * Forevector versions: the menu also picks how the agent edits (Live, Suggestions, Own copy; the
+ * Versions: the menu also picks how the agent edits (Live, Suggestions, Own copy; the
  * project's default ticked) and offers directions, sibling tasks each with its own Review; a Live
  * run says how many layers it changed, with Undo; a Suggest run lists its suggestions; an Own-copy
  * run says how many screens it changed, with Review opening its branch's Review screen in place of

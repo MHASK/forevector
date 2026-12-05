@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useTemplateRef, watch, type ComponentPublicInstance } from 'vue'
 
-import type { StatusWorkflowPreset } from '@open-pencil/scene-graph/statuses'
-import { useDocumentShortcuts } from '@open-pencil/vue/editor/keyboard'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useFlatReorderDrag } from '@open-pencil/vue/shared/drag'
+import type { StatusWorkflowPreset } from '@onnich/scene-graph/statuses'
+import { useDocumentShortcuts } from '@onnich/vue/editor/keyboard'
+import { useMessages } from '@onnich/vue/i18n'
+import { useFlatReorderDrag } from '@onnich/vue/shared/drag'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { useStatusWorkflowDraft } from '@/app/editor/statuses/workflow'

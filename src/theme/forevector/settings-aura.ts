@@ -1,7 +1,7 @@
 import type { SettingsLayoutTheme } from '@/app/forevector/settings/layout'
 
 /**
- * Forevector: a settings page as Aura's, its values ported from `interface.css` and
+ * A settings page as Aura's, its values ported from `interface.css` and
  * `settings-blocks.css`:
  *
  * - `.ui-settings-page`: full width, 24px 40px 80px; at 700px and under, 24px 20px.

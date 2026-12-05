@@ -1,5 +1,5 @@
-import type { SceneGraph, Stroke } from '@open-pencil/scene-graph'
-import { polygonBlob } from '@open-pencil/test-support/geometry'
+import type { SceneGraph, Stroke } from '@onnich/scene-graph'
+import { polygonBlob } from '@onnich/test-support/geometry'
 
 import { solid } from '../paints'
 

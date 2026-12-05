@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "dev.openpencil/mcp",
-  "title": "Tomadora",
-  "description": "Read, create, and edit designs in the running Tomadora editor, and export them.",
-  "websiteUrl": "https://tomadora.com",
+  "name": "com.tomadora/mcp",
+  "title": "Onnich",
+  "description": "Read, create, and edit designs in the running Onnich editor, and export them.",
+  "websiteUrl": "https://onnich.com",
   "repository": {
     "url": "https://github.com/MHASK/forevector",
     "source": "github",
@@ -11,7 +11,7 @@
   },
   "icons": [
     {
-      "src": "https://tomadora.com/site/favicon.png",
+      "src": "https://onnich.com/site/favicon.png",
       "mimeType": "image/png",
       "sizes": ["any"]
     }
@@ -20,20 +20,20 @@
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
-      "identifier": "@open-pencil/mcp",
+      "identifier": "@onnich/mcp",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
-          "name": "OPENPENCIL_MCP_ROOT",
+          "name": "ONNICH_MCP_ROOT",
           "description": "Directory that file tools may read and write. Defaults to the current working directory, or the home directory on Windows.",
           "format": "filepath",
           "isRequired": false
         },
         {
-          "name": "OPENPENCIL_MCP_SCOPE",
+          "name": "ONNICH_MCP_SCOPE",
           "description": "Set to \"selection\" to let the client read only the selected layers. Defaults to the app setting.",
           "format": "string",
           "isRequired": false,

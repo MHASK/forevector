@@ -1,8 +1,8 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@onnich/theme'
 
 /**
  * The menu button at the end of a field. It is the same 20px cell as the variable button beside it,
- * so a field's trailing controls sit on one rhythm and share hover and open states. Forevector: the
+ * so a field's trailing controls sit on one rhythm and share hover and open states. The
  * measured chevron cell, 20 wide and the field's full 24 tall, its 8px chevron in gray-2 that turns
  * gray-1 under the pointer or while its menu is open; no fill of its own.
  */

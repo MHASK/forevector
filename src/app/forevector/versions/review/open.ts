@@ -1,5 +1,5 @@
 /**
- * Forevector: which branch the Review screen shows (plans: `diff.md`, Simplified for design). The
+ * Which branch the Review screen shows (plans: `diff.md`, Simplified for design). The
  * screen lies over the whole window, as Aura's pull request view does, and anything that names a
  * branch opens it: the file header's branch menu, a task's detail, a Board card. Escape closes it
  * and leaves the window as it was, on the file.
